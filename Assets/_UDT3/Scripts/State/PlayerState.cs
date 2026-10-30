@@ -43,6 +43,14 @@ namespace UDT3.State
 
         public int Gold => gold;
         public int Fatigue => fatigue;
+        // A persisted birthday completion owns this zero-slot recovery. Energy is
+        // intentionally left alone; the next plan derives its budget from fatigue.
+        internal bool TryClearFatigueForBirthday(int expectedFatigue)
+        {
+            if (fatigue != expectedFatigue || fatigue < 0 || fatigue > 100) return false;
+            fatigue = 0;
+            return true;
+        }
         public int EnergyBudgetCurrent => energyBudgetCurrent;
         public string PlayerName => playerName;
         public IReadOnlyList<StatStateEntry> Stats => stats;

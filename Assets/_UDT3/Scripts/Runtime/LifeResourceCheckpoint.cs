@@ -22,6 +22,8 @@ namespace UDT3.Runtime
                 return false;
             if ((state.RoutineDialogue?.HasActive == true && !state.RoutineDialogue.Active.CompletionCommitted) ||
                 (state.VisitPrelude != null && !state.VisitPrelude.Completed)) return false;
+            if (state.Birthdays?.HasCompletedAt(snapshot.HalfMonthOffset) == true &&
+                state.Birthdays.Validate(state, out _)) return true;
             if (coreVisitActive) return true;
 
             string eventId = state.CurrentEventId.Value;

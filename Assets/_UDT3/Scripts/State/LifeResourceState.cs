@@ -95,6 +95,7 @@ namespace UDT3.State
     {
         [SerializeField] private string activityId, efficiencyStatId;
         [SerializeField] private int goldDeltaBase, energyCost, fatigueDelta;
+        [SerializeField] private int wageBonusPercent;
         [SerializeField] private bool isWage;
         public string ActivityId => activityId;
         public int GoldDeltaBase => goldDeltaBase;
@@ -102,12 +103,14 @@ namespace UDT3.State
         public int FatigueDelta => fatigueDelta;
         public bool IsWage => isWage;
         public string EfficiencyStatId => efficiencyStatId;
+        public int WageBonusPercent => wageBonusPercent;
         internal LifeResourceInputState(ActivityResourceInput input)
         {
             activityId = input.ActivityId; efficiencyStatId = input.EfficiencyStatId; goldDeltaBase = input.GoldDeltaBase;
             energyCost = input.EnergyCost; fatigueDelta = input.FatigueDelta; isWage = input.IsWage;
+            wageBonusPercent = input.WageBonusPercent;
         }
-        internal ActivityResourceInput ToInput() => new ActivityResourceInput(activityId, goldDeltaBase, energyCost, fatigueDelta, isWage, efficiencyStatId);
+        internal ActivityResourceInput ToInput() => new ActivityResourceInput(activityId, goldDeltaBase, energyCost, fatigueDelta, isWage, efficiencyStatId, wageBonusPercent);
     }
 
     [Serializable]

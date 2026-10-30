@@ -8,7 +8,9 @@ namespace UDT3.State
     [Serializable]
     public class RunState
     {
-        public const int CurrentSaveVersion = 23;
+        public const int CurrentSaveVersion = 24;
+        [SerializeField] private BirthdayProgressState birthdayProgress;
+        public BirthdayProgressState Birthdays => birthdayProgress;
         // Save22 pins the rules of this run; SaveVersion alone never selects a growth curve.
         [SerializeField] private string progressionProfileId;
         [SerializeField] private string progressionDefinitionHash;
@@ -287,14 +289,18 @@ namespace UDT3.State
         public bool TryUpgradeLegacyVersion()
         {
             int originalVersion = saveVersion;
+            if (originalVersion < 24 && birthdayProgress?.HasPayload == true) return false;
             if (!TryUpgradeLegacyVersionCore()) return false;
             if (originalVersion < 23)
             {
                 if (trustQuests == null || !trustQuests.TryUpgradeLegacySchema(this) ||
                     !ExplorationProgressState.TryUpgradeLegacy(this, originalVersion)) return false;
             }
+            if (originalVersion < 24)
+                birthdayProgress = BirthdayProgressState.Create(halfMonthIndex + 1);
             return trustQuests != null && trustQuests.SchemaVersion == 2 && ValidateTrustQuestEnvelope() &&
-                ExplorationProgressState.Validate(this) && ValidateProgressionProfile();
+                ExplorationProgressState.Validate(this) && ValidateProgressionProfile() &&
+                birthdayProgress != null && birthdayProgress.Validate(this, out _);
         }
 
         private bool TryUpgradeLegacyVersionCore()
@@ -356,6 +362,7 @@ namespace UDT3.State
             if(saveVersion==20)saveVersion=CurrentSaveVersion;
             if(saveVersion==21)saveVersion=CurrentSaveVersion;
             if(saveVersion==22)saveVersion=CurrentSaveVersion;
+            if(saveVersion==23)saveVersion=CurrentSaveVersion;
             if (saveVersion == CurrentSaveVersion)
                 return ValidateCoreHistoryEnvelope() && (VisitPrelude==null || VisitPrelude.Validate(this)) && ValidateVisitAbsences() && ValidateLifePolicyEnvelope(false) && (!hasLifeProgress ||
                     (lifeProgress.IsActivityHistoryValid() && lifeProgress.IsPreviousPlanValid())) &&
@@ -519,6 +526,7 @@ namespace UDT3.State
             return new RunState
             {
                 saveVersion = CurrentSaveVersion,
+                birthdayProgress = BirthdayProgressState.Create(0),
                 progressionProfileId = growthProfile.Id,
                 progressionDefinitionHash = growthProfile.DefinitionHash,
                 runId = "DEBUG_U2",

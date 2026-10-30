@@ -62,6 +62,12 @@ namespace UDT3.UI
             if(content==null){
                 try{Initialize(flow,life);}catch(Exception e){Fail("전투 화면 복원 실패: "+e.Message);return;}
             }
+            if(life.IsBirthdayPresentation)
+            {
+                presenting=false;if(battle!=null)battle.enabled=false;
+                if(!life.enabled)life.ResumeFromCore();
+                return;
+            }
             if(State==null)
             {
                 if(life.IsSaveBlocked || life.LifeRunState.LifeCoreVisitActive || life.CoreHost?.IsCoreActive==true ||
@@ -84,6 +90,12 @@ namespace UDT3.UI
                 presenting=false;
                 if(battle!=null){Destroy(battle.gameObject);battle=null;}
                 if(!life.LifeRunState.LifeCoreVisitActive && life.CoreHost?.IsCoreActive!=true)life.ResumeFromCore();
+                return;
+            }
+            if(State.Phase==CombatFlowPhase.AdvanceCalendar && life.TryOpenBirthdayAfterCombat())
+            {
+                presenting=false;if(battle!=null)battle.enabled=false;
+                if(!life.enabled)life.ResumeFromCore();
                 return;
             }
             presenting=true;life.enabled=false;

@@ -28,6 +28,16 @@ namespace UDT3.Runtime
         private readonly StatXpOverflowPolicy policy;
         private Func<string, bool> isActivityAvailable;
         public void SetActivityAvailability(Func<string, bool> evaluator) => isActivityAvailable = evaluator;
+        private Func<int, ActivityGrowthInput, ActivityGrowthInput> decorateSlotGrowth;
+        private Func<int, ActivityResourceInput, ActivityResourceInput> decorateSlotResources;
+
+        // A pure projection hook. Confirm/preview may call this repeatedly; applying an
+        // actual receipt and consuming a reward remain the caller's separate transaction.
+        // Restored settlements always keep their saved inputs, without invoking this hook.
+        public void SetSlotRewardDecorators(
+            Func<int, ActivityGrowthInput, ActivityGrowthInput> growth,
+            Func<int, ActivityResourceInput, ActivityResourceInput> resources)
+        { decorateSlotGrowth = growth; decorateSlotResources = resources; }
 
         private bool CheckActivityAvailability(out PlanXpSettlementFailure failure)
         {
@@ -107,7 +117,8 @@ namespace UDT3.Runtime
             PlanXpSettlement created = null;
             if (ResourceMode == LifeResourceMode.Resources &&
                 !PlanXpSettlement.TryCreate(candidate, Player, resolve, policy, activeResourcePolicy, resolveResources,
-                    CurrentDate.Year, ResourceBudgetLimit, out created, out failure)) return false;
+                    CurrentDate.Year, ResourceBudgetLimit, out created, out failure,
+                    decorateSlotGrowth, decorateSlotResources)) return false;
             // Publish only after full validation; a failed confirmation leaves the editable draft intact.
             Plan = candidate;
             Settlement = created;
@@ -138,7 +149,8 @@ namespace UDT3.Runtime
             if (!TryCloneDraft(out HalfMonthPlan candidate, out failure)) return false;
             if (!candidate.TryConfirm(out _, out _)) { failure = PlanXpSettlementFailure.PlanIncomplete; return false; }
             if (!PlanXpSettlement.TryPreview(candidate, Player, resolve, policy, activeResourcePolicy, resolveResources,
-                CurrentDate.Year, ResourceBudgetLimit, out PlanXpSettlement preview, out failure)) return false;
+                CurrentDate.Year, ResourceBudgetLimit, out PlanXpSettlement preview, out failure,
+                decorateSlotGrowth, decorateSlotResources)) return false;
             changes = preview.ResourceChanges;
             return true;
         }
@@ -178,8 +190,10 @@ namespace UDT3.Runtime
                 PlanXpSettlement created;
                 bool success = ResourceMode == LifeResourceMode.Resources
                     ? PlanXpSettlement.TryCreate(Plan, Player, resolve, policy, activeResourcePolicy, resolveResources,
-                        CurrentDate.Year, ResourceBudgetLimit, out created, out failure)
-                    : PlanXpSettlement.TryCreate(Plan, Player, resolve, policy, out created, out failure);
+                        CurrentDate.Year, ResourceBudgetLimit, out created, out failure,
+                        decorateSlotGrowth, decorateSlotResources)
+                    : PlanXpSettlement.TryCreate(Plan, Player, resolve, policy, out created, out failure,
+                        decorateSlotGrowth);
                 if (!success) return false;
                 Settlement = created;
             }

@@ -1,0 +1,78 @@
+Birthday runtime implementation / 2026-10-30
+
+Owned files
+Assets/_UDT3/Scripts/State/BirthdayProgressState.cs (+meta)
+Assets/_UDT3/Scripts/Runtime/BirthdayService.cs (+meta)
+
+Approved content
+Source manuscript fingerprint d1a168934030a704dceac0b7fb535d2600beefcd47eb9612ad14883aff2382d2.
+Common scene ordinal counts completed birthdays in this save, not calendar-year number.
+Friends URIYA/DEBORAH/TIMOTHY are always present and have no individual attendance counters.
+Regular NPCs are frozen in descending affinity, stable NPC ID ascending on ties, maximum two.
+Meeting evidence is completed general dialogue, an explicit meaningful interaction index,
+or a non-birthday actual affinity receipt (onboarding/recovery/receiver meeting).
+A bare affinity value and this birthday's own reward are never meeting evidence.
+Each guest's dialogue uses that guest's completed attendance count + 1.
+
+Execution boundary
+TryBegin runs only at a fully settled half-month boundary. The life owner waits until the
+last activity's dialogue/result review and any scheduled Core have finished.
+Combat Completed is safe. Combat AdvanceCalendar is also safe when SourceHalfMonth is the
+current half-month: combat and recovery already finished but the calendar has not moved.
+The life owner must acknowledge pending combat recovery affinity before opening the birthday.
+Core-active, unfinished exploration, recovery and unfinished combat are rejected.
+ValidateCalendarBinding checks the frozen occurrence against the actual calendar frame.
+
+State and persistence
+BirthdayProgressState.Create(0) for a new run; legacy migration uses current offset + 1.
+No missed/current legacy birthday is synthesized or retroactively paid.
+The ledger stores the exact attendees, personal attendance numbers, line count/cursor,
+completed reward flag, pre-reward fatigue and capped affinity receipt values.
+TryAdvance checks the expected occurrence and line index. TrySkipToLast moves the cursor only.
+TryComplete applies fatigue 0 and each attendee's capped +10 once.
+Regular NPC affinity uses existing TrustQuestService receipts and threshold/card behavior.
+Friends use capped relationship changes and their birthday receipt, without NPC card claims.
+An uncommitted birthday that already owns a regular-NPC reward receipt is rejected as partial.
+The caller persists the whole changed RunState once, blocks on failure and retries that snapshot.
+
+Next-half reward
+The owner-approved bonus rate is +25%. WORK and LEARN each have one token per attendee NPC.
+Only eligible, already-active card IDs supplied by the life owner at completion are captured.
+Newly unlocked cards are not silently added later. Friends have no WORK/LEARN tokens.
+The token is valid only at occurrence offset + 1; no token is issued outside the final calendar.
+WORK extra gold is floor(actual base wage * 25 / 100).
+LEARN extra XP is floor(each base stat grant * 25 / 100).
+There is no invented minimum-one reward or additional immediate birthday XP.
+Projection hooks freeze the first eligible slot per token; token consumption waits for actual payment.
+TryQuoteBonus calculates metadata only and never grants XP or gold.
+TryConsumeBonus requires the life owner to first capture the actual paid settlement in RunState.
+It verifies activity, slot, total gold delta and each awarded stat XP against the quote before consumption.
+Repeated identical consumption is idempotent. Later activities and later half-months cannot reuse it.
+Consumed current-half tokens are cross-checked against the actual frozen settlement receipts.
+
+Code review findings relayed to root and confirmed in latest source
+- Birthday presentation exceptions at both DrawPresentationLayout input-lock guards.
+- A reader rejected while host save/menu is blocked must be released and rebuilt from its durable cursor.
+- FlowSession player name is synchronized from the loaded RunState for PLAYER speaker labels.
+- Reward decorators bind before ConfirmPlan, removing Update-order dependence.
+- C01's introduction combat owns its handoff; birthday is inserted after combat/recovery and before advance.
+- StartNextPlan rechecks save blocking after the birthday gate before mutating the calendar.
+
+Recommended play audits (not asserted PASS by this code-review report)
+1. Fourth-slot visit ends -> its result reviewed -> birthday -> next-half home.
+2. Middle birthday line round-trip; menu, log, auto, skip, focus loss and save-retry.
+3. May 31 birthday with C01 -> mandatory combat -> recovery affinity -> birthday -> June home once.
+4. Final half-month birthday -> no out-of-calendar tokens -> home.
+5. WORK/WORK/LEARN/LEARN for one NPC -> only first WORK and first LEARN receive 25%.
+6. Resume after first paid bonus -> remaining activities retain base rewards.
+
+Remaining minor presentation observations
+Completion notice is transient; a reload after durable birthday completion may return to results
+without replaying that notice. It must still permit ordinary next-plan progress and never repay.
+Rebuilding a one-line PrologueScreenView changes its entity-based dialogue-log identity, so opening
+and closing a host menu may log the same currently displayed line twice. A stable host occurrence/line
+identity is a future presentation refinement, not a reward or progression change.
+
+This report did not run Unity, open Owner save files, publish a build, push Git or modify the approved manuscript.
+
+Final integration resolution (2026-10-30): the later SequenceReaderIdentity change now keeps the birthday dialogue log identifier stable across reader recreation; the earlier suggested improvement above is resolved. See integration_receipt.json for executed tests and remaining limits.

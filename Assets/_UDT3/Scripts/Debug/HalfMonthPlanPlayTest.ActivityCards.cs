@@ -137,6 +137,7 @@ namespace UDT3.DebugTools
                 }
                 GUI.enabled = previousEnabled;
                 DrawGrowthCardContent(rect, activity, available, affordable);
+                DrawBirthdayActivityBonusFrame(rect, activity.ActivityId.Value);
                 DrawActivityNewDot(rect, activity.ActivityId.Value);
                 GUI.color = previousColor;
                 GUI.contentColor = previousContentColor;

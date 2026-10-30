@@ -96,15 +96,18 @@ namespace UDT3.Runtime
         public int FatigueDelta { get; }
         public bool IsWage { get; }
         public string EfficiencyStatId { get; }
+        public int WageBonusPercent { get; }
         public ActivityResourceInput(string activityId, int goldDeltaBase, int energyCost, int fatigueDelta,
-            bool isWage = false, string efficiencyStatId = null)
+            bool isWage = false, string efficiencyStatId = null, int wageBonusPercent = 0)
         {
             if (!PlanXpSettlement.ValidId(activityId) || energyCost < 0 ||
                 (isWage && (goldDeltaBase <= 0 || !PlanXpSettlement.ValidId(efficiencyStatId))) ||
-                (!isWage && !string.IsNullOrEmpty(efficiencyStatId)))
+                (!isWage && !string.IsNullOrEmpty(efficiencyStatId)) ||
+                (wageBonusPercent != 0 && wageBonusPercent != 25) || (!isWage && wageBonusPercent != 0))
                 throw new ArgumentException("Invalid explicit activity resource input.");
             ActivityId = activityId; GoldDeltaBase = goldDeltaBase; EnergyCost = energyCost;
             FatigueDelta = fatigueDelta; IsWage = isWage; EfficiencyStatId = efficiencyStatId;
+            WageBonusPercent = wageBonusPercent;
         }
     }
 
@@ -117,12 +120,17 @@ namespace UDT3.Runtime
         public int AfterEnergy { get; }
         public int AfterFatigue { get; }
         public int GoldDelta => AfterGold - BeforeGold;
+        public int BonusGoldDelta { get; }
+        public int BaseGoldDelta => GoldDelta - BonusGoldDelta;
         public int EnergyDelta => AfterEnergy - BeforeEnergy;
         public int FatigueDelta => AfterFatigue - BeforeFatigue;
-        internal ActivityResourceChange(ResourceProgress before, ResourceProgress after)
+        internal ActivityResourceChange(ResourceProgress before, ResourceProgress after, int bonusGoldDelta = 0)
         {
+            if (bonusGoldDelta < 0 || (bonusGoldDelta > 0 && (long)after.Gold - before.Gold < bonusGoldDelta))
+                throw new ArgumentException("Invalid additional wage amount.");
             BeforeGold = before.Gold; BeforeEnergy = before.Energy; BeforeFatigue = before.Fatigue;
             AfterGold = after.Gold; AfterEnergy = after.Energy; AfterFatigue = after.Fatigue;
+            BonusGoldDelta = bonusGoldDelta;
         }
         internal ResourceProgress Before => new ResourceProgress(BeforeGold, BeforeEnergy, BeforeFatigue);
         internal ResourceProgress After => new ResourceProgress(AfterGold, AfterEnergy, AfterFatigue);
@@ -155,6 +163,7 @@ namespace UDT3.Runtime
             try
             {
                 long goldDelta = input.GoldDeltaBase;
+                long bonusGoldDelta = 0;
                 if (input.IsWage)
                 {
                     if (!stats.TryGetValue(input.EfficiencyStatId, out StatGrowthProgress stat))
@@ -162,6 +171,10 @@ namespace UDT3.Runtime
                     // Freeze the pre-XP stat projection. Round once using positive integer half-up.
                     long numerator = checked((long)input.GoldDeltaBase * policy.WageYearPercents[year - 1] * policy.GetEfficiencyPercent(stat.Value));
                     goldDelta = checked(numerator + 5000) / 10000;
+                    // The bonus uses the actual rounded year/efficiency wage, not
+                    // a modified base wage. Positive integer division floors the extra.
+                    bonusGoldDelta = checked(goldDelta * input.WageBonusPercent) / 100;
+                    goldDelta = checked(goldDelta + bonusGoldDelta);
                 }
                 long afterGold = before.Gold + goldDelta;
                 if (afterGold < 0) { failure = PlanXpSettlementFailure.InsufficientGold; return false; }
@@ -169,7 +182,7 @@ namespace UDT3.Runtime
                 if (input.EnergyCost > before.Energy) { failure = PlanXpSettlementFailure.InsufficientEnergy; return false; }
                 long fatigue = (long)before.Fatigue + input.FatigueDelta;
                 int afterFatigue = (int)Math.Max(policy.FatigueMinimum, Math.Min(policy.FatigueMaximum, fatigue));
-                change = new ActivityResourceChange(before, new ResourceProgress((int)afterGold, before.Energy - input.EnergyCost, afterFatigue));
+                change = new ActivityResourceChange(before, new ResourceProgress((int)afterGold, before.Energy - input.EnergyCost, afterFatigue), (int)bonusGoldDelta);
                 failure = PlanXpSettlementFailure.None;
                 return true;
             }

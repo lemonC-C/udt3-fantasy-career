@@ -49,8 +49,10 @@ namespace UDT3.DebugTools
         // Arm only on a fresh press of a non-choice line. A choice's release cannot skip its reply.
         private void Update()
         {
-            TickReturnedCorePlan();
             TickLifeTransitions();
+            TickBirthdayPresentation();
+            if (IsBirthdayPresentation) { dialoguePointerSnapshot = null; return; }
+            TickReturnedCorePlan();
             TickActivityDayClock();
             TickExplorationActivity();
             TickChiefGuidePopup();

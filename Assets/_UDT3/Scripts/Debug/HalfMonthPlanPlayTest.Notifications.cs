@@ -23,6 +23,8 @@ namespace UDT3.DebugTools
         }
         public bool HasUnreadActivityMenu(string modeId)
         {
+            if(catalog!=null)foreach(var entry in catalog.Cards)
+                if(entry.ModeId.Value==modeId && HasBirthdayActivityBonus(entry.ActivityId.Value))return true;
             if(modeId=="REST_HOME") return false;
             if(IsChiefOnboardingPending)return modeId=="VISIT" && !MenuEntrySeen(ChiefVisitMenuSeenTag);
             if(catalog!=null)foreach(var activity in catalog.Cards)
@@ -98,7 +100,7 @@ namespace UDT3.DebugTools
         }
         private void DrawActivityNewDot(Rect cardRect, string activityId)
         {
-            if(!openedMenuNewEntries.Contains(activityId)) return;
+            if(!openedMenuNewEntries.Contains(activityId) && !HasBirthdayActivityBonus(activityId)) return;
             EnsureActivityNoticeTextures();
             Color previous=GUI.color;GUI.color=Color.white;
             SceneUiDrawing.DrawTexture(new Rect(cardRect.xMax-16,cardRect.y+6,10,10),activityNoticeCircle,

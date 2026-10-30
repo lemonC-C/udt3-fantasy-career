@@ -20,7 +20,22 @@ namespace UDT3.Runtime
             }
         }
         public static string Id => IsFullAlpha ? "full-alpha-v1" : "demo-v122";
-        public static string SaveFileName => IsFullAlpha ? "full_alpha_slot0.json" : "game_flow_prototype_slot0.json";
+        public static string SaveFileName
+        {
+            get
+            {
+#if UNITY_EDITOR
+                // Isolated batch play checks must never borrow an existing player's slot.
+                if (Application.companyName == "UDT3_AutomatedAudit")
+                {
+                    string audit = UnityEditor.SessionState.GetString("UDT3.Audit.SaveFileOverride", "");
+                    if (audit.StartsWith("birthday_integration_audit_", System.StringComparison.Ordinal) &&
+                        System.IO.Path.GetFileName(audit) == audit && audit.EndsWith(".json", System.StringComparison.Ordinal)) return audit;
+                }
+#endif
+                return IsFullAlpha ? "full_alpha_slot0.json" : "game_flow_prototype_slot0.json";
+            }
+        }
         public static string PolicyResource => IsFullAlpha ? "Production/FirstYearAlpha" : "Demo/ExperiencePolicy";
     }
 }

@@ -81,6 +81,9 @@ namespace UDT3.UI
         private bool ownsMusic;
         private Action sequenceCompleted;
         private bool sequenceMode;
+        // An owning saved event can retain its log identity when its current
+        // line's presentation is rebuilt after pausing or retrying a save.
+        [NonSerialized] public string SequenceReaderIdentity;
         private UDT3.Runtime.MemoryCaptureRequest completionMemory;
         private bool hostPresentation;
         private bool hostPageTransitions, hostSequencePageShown;
@@ -397,7 +400,7 @@ namespace UDT3.UI
             bool player=PresentedDialogue&&page!=null&&page.speaker=="PLAYER";
             string npcId=PresentedDialogue&&!player?page?.npcId??"":"";
             var media=DialogueReaderUI.FindPortraitMedia(npcId,portraits);
-            DialogueReaderUI.Bind(this,"sequence:"+GetEntityId()+":"+cursor+":"+readingIndex,PresentedDialogue?PresentedSpeaker:"",CurrentText,TextComplete,!transitioning&&Time.unscaledTime>=readyAt&&(flow==null||!flow.IsUiTransitioning),RevealNow,Advance,panel,size,player,npcId,PresentedPortrait,media?.relationshipFaceCrop);
+            DialogueReaderUI.Bind(this,(string.IsNullOrEmpty(SequenceReaderIdentity)?"sequence:"+GetEntityId():SequenceReaderIdentity)+":"+cursor+":"+readingIndex,PresentedDialogue?PresentedSpeaker:"",CurrentText,TextComplete,!transitioning&&Time.unscaledTime>=readyAt&&(flow==null||!flow.IsUiTransitioning),RevealNow,Advance,panel,size,player,npcId,PresentedPortrait,media?.relationshipFaceCrop);
         }
         private void OnApplicationFocus(bool focused) { if (!focused) { armed = false; held = 0; } }
         private void OnDestroy()

@@ -150,6 +150,8 @@ namespace UDT3.DebugTools
                     if (!RunStateFileStore.TryLoad(LifeSavePath, out RunState loaded, out _) ||
                         loaded.LifeProgress == null || loaded.HalfMonthIndex != loaded.LifeProgress.HalfMonthOffset)
                         throw new InvalidOperationException("생활 저장 상태가 올바르지 않습니다. 원본은 덮어쓰지 않습니다.");
+                    if(!BirthdayService.ValidateCalendarBinding(loaded,calendarDefinition.CreateCalendar(),out string birthdayReason))
+                        throw new InvalidOperationException("생일 달력 복원 실패: "+birthdayReason);
                     if (!TryRestoreProgress(calendarDefinition.CreateCalendar(), loaded.PlayerState,
                         loaded.LifeProgress, out HalfMonthXpProgression restored, out string reason,
                         LifeResourceCheckpoint.AllowsCoreResourceChanges(loaded, loaded.LifeProgress)))
@@ -205,6 +207,8 @@ namespace UDT3.DebugTools
                 return false;
             }
             lifeRunState.SetLifeProgress(snapshot, HalfMonthOffset, coreVisitActive);
+            if(!BirthdayService.ValidateCalendarBinding(lifeRunState,calendar,out string birthdayValidationReason))
+            { BlockLifeRestore(birthdayValidationReason); return false; }
             bool saved = RunStateFileStore.TrySave(lifeRunState, LifeSavePath, out _);
             saveBlocked = !saved;
             if(saved)automaticSelectionNeedsCheckpoint=false;
@@ -322,6 +326,7 @@ namespace UDT3.DebugTools
 
         public bool ConfirmPlan()
         {
+            BindBirthdayRewardDecorators();
             if(IsChiefScheduleGuideBlocking)return false;
             if (!CanEdit()) return false;
             if (PersistenceEnabled)
@@ -353,6 +358,7 @@ namespace UDT3.DebugTools
 
         public bool TryPreviewGrowth(out PlanGrowthPreview preview)
         {
+            BindBirthdayRewardDecorators();
             preview = null;
             if (plan == null || catalog == null || player == null || (settlement != null && settlement.NextSlotIndex != 0) ||
                 !plan.TryGetConfirmed(out IReadOnlyList<string> snapshot, out _))
@@ -362,7 +368,7 @@ namespace UDT3.DebugTools
                 catalog.Validate();
                 int frozenIndex = 0;
                 Func<string, ActivityGrowthInput> previewInput = settlement == null
-                    ? ResolveInput
+                    ? id => DecorateBirthdayXp(frozenIndex++, ResolveInput(id))
                     : id => settlement.Entries[frozenIndex++];
                 preview = PlanGrowthPreviewCalculator.Evaluate(snapshot, previewInput, statId =>
                 {
@@ -466,6 +472,12 @@ namespace UDT3.DebugTools
         {
             if (IsCoreInputLocked() || IsExplorationRecoveryPending || HasPendingRoutineDialogue || progression == null ||
                 !ReferenceEquals(expectedPlan, plan)) return false;
+            // C01's introduction encounter owns this handoff until its aftermath
+            // is complete. A fast click must not bypass it or start a birthday early.
+            if(!DemoExperiencePolicy.Enabled && lifeRunState?.CurrentEventId.Value=="EV_CORE_C01" &&
+                lifeRunState.EventStates.IsCompleted("EV_CORE_C01") &&
+                lifeRunState.MemoryState.FindEventMemoryRecord("EV_CORE_C01")?.CompletedAtHalfMonthIndex==HalfMonthOffset &&
+                lifeRunState.CombatProgress?.Phase!=CombatFlowPhase.Completed) return false;
             LifeCorePlayTest host = CoreHost;
             if (host != null && host.IsScheduleEnabled && !host.CanAdvanceCalendar)
             {
@@ -476,6 +488,8 @@ namespace UDT3.DebugTools
             {
                 ValidateCatalogForPlan();
                 if (!AcknowledgeActivityResultAffinity()) return false;
+                if (TryOpenBirthdayBeforeNextPlan()) return true;
+                if (IsSaveBlocked) return false;
                 if (!progression.TryStartNextPlan(expectedPlan, out PlanCalendarFailure failure))
                     return RejectCalendar(failure);
                 // A returned visit belongs to the previous plan; release its host before a later reservation.
@@ -519,6 +533,7 @@ namespace UDT3.DebugTools
 
         public bool ApplySlotXp(HalfMonthPlan expectedPlan, int expectedSlotIndex)
         {
+            BindBirthdayRewardDecorators();
             if (IsCoreInputLocked() || IsExplorationRecoveryPending || HasPendingRoutineDialogue || progression == null) return false;
             if (settlement != null && ReferenceEquals(expectedPlan, plan) && expectedSlotIndex > 0 &&
                 expectedSlotIndex == settlement.NextSlotIndex && !AcknowledgeActivityResultAffinity()) return false;
@@ -545,6 +560,7 @@ namespace UDT3.DebugTools
             // The progression rejects an old plan command; its session owns frozen XP inputs.
             if (!progression.TryApplySlot(expectedPlan, expectedSlotIndex, out PlanXpReceipt receipt,
                 out PlanXpSettlementFailure failure)) return RejectSettlement(failure);
+            if (!CommitBirthdayActivityBonus(workCard, receipt)) return false;
             if (workCard != null && workCard.FamiliarityGain > 0)
             {
                 var relation=lifeRunState.RelationStates.GetOrCreate(workCard.OwnerNpcId.Value);int before=relation.Familiarity;
@@ -794,7 +810,7 @@ namespace UDT3.DebugTools
                 lifeRunState?.RoutineDialogue, HalfMonthOffset, lifeRunState?.TrustQuests);
         }
 
-        private bool IsCoreInputLocked() => IsSaveBlocked || suspendedForCore ||
+        private bool IsCoreInputLocked() => IsBirthdayPresentation || IsSaveBlocked || suspendedForCore ||
             (CoreHost != null && CoreHost.IsCoreActive) ||
             (PersistenceEnabled && lifeRunState != null && lifeRunState.LifeCoreVisitActive);
 
@@ -950,8 +966,8 @@ namespace UDT3.DebugTools
             if(OwnsExplorationCombatPresentation)return;
             var menu=FindAnyObjectByType<UDT3.UI.LifeMenuView>();if(menu!=null && menu.IsOpen){HandleEscape();return;}
             if(sceneUi==null) { DrawPresentationLayout(); return; }
-            if(IsCoreInputLocked() && !IsSaveBlocked) return;
-            string group=IsExplorationRecoveryPending ? "Visit Exploration Recovery" : currentScreen == PlanScreen.TrustHandover ? "Visit Trust Handover" :
+            if(IsCoreInputLocked() && !IsSaveBlocked && !IsBirthdayPresentation) return;
+            string group=IsBirthdayPresentation ? "Visit Birthday" : IsExplorationRecoveryPending ? "Visit Exploration Recovery" : currentScreen == PlanScreen.TrustHandover ? "Visit Trust Handover" :
                 currentScreen == PlanScreen.Quests ? "Life · Quests" : currentScreen == PlanScreen.Exploration ?
                 (lifeRunState?.ExplorationProgress?.InCombat == true ? "Combat Exploration" : "Life · Exploration") :
                 PresentChiefOnboarding ? (IsChiefOnboardingChoosing ? "Chief Choices" : "Chief Dialogue") :
@@ -974,7 +990,7 @@ namespace UDT3.DebugTools
                 }
                 return;
             }
-            if (IsCoreInputLocked() || plan == null || calendar == null || player == null) return;
+            if ((IsCoreInputLocked() && !IsBirthdayPresentation) || plan == null || calendar == null || player == null) return;
             if (Event.current.type == EventType.Layout)
             {
                 Action command = pendingUiAction;
@@ -990,7 +1006,7 @@ namespace UDT3.DebugTools
                     exit();
                     AfterDialogueSceneExit(wasChief);
                 }
-                if (!isActiveAndEnabled || IsCoreInputLocked()) return;
+                if (!isActiveAndEnabled || (IsCoreInputLocked() && !IsBirthdayPresentation)) return;
                 // One landscape layout. Smaller windows scale it instead of switching to portrait panels.
                 Rect viewport = LifeLandscapeViewport.Resolve(Screen.width, Screen.height, Screen.safeArea,
                     out viewScale, out Vector2 viewSize);
@@ -1039,6 +1055,12 @@ namespace UDT3.DebugTools
                 if(sceneUi!=null)sceneUi.ContentOpacity=1;
                 DrawExplorationRecovery();
                 GUI.matrix=oldMatrix;GUI.color=oldColor;GUI.enabled=oldEnabled;
+                return;
+            }
+            if (IsBirthdayPresentation)
+            {
+                DrawBirthdayPresentation();
+                GUI.matrix=oldMatrix; GUI.color=oldColor; GUI.enabled=oldEnabled;
                 return;
             }
             if (IsVisitPresentation || IsChiefDialogueScene)
@@ -1934,7 +1956,7 @@ namespace UDT3.DebugTools
         public bool IsVisitPresentation => !visitResultReady && !visitPausedForAffinity && currentScreen == PlanScreen.Results && settlement != null &&
             settlement.Receipts.Count > 0 && catalog.FindCard(ResultActivityId(resultActivitySlot))?.EffectiveVisitsPerHalfMonth > 0;
         public bool IsVisitDialogueVisible => IsVisitPresentation && DialogueSceneFrame.ContentAlpha > 0;
-        public string CurrentPresentationNpcId => IsExplorationRecoveryPending ? ExplorationSlotSession.RecoveryNpcId :
+        public string CurrentPresentationNpcId => IsBirthdayPresentation ? "" : IsExplorationRecoveryPending ? ExplorationSlotSession.RecoveryNpcId :
             currentScreen == PlanScreen.TrustHandover ? ActiveTrustQuest?.NpcId ?? "" : IsChiefDialogueScene ? "NPC_CHIEF" :
             (currentScreen == PlanScreen.Results && settlement?.Receipts.Count > 0)
                 ? catalog.FindCard(ResultActivityId(resultActivitySlot))?.OwnerNpcId.Value ?? "" : "";
@@ -2174,7 +2196,7 @@ namespace UDT3.DebugTools
                 QueueView(() => { if (showTestTools) { showTestTools = false; ResetPlan(); } else showTestTools = true; });
         }
 
-        public string CurrentPresentationActivityModeId => currentScreen==PlanScreen.Results && settlement!=null
+        public string CurrentPresentationActivityModeId => !IsBirthdayPresentation && currentScreen==PlanScreen.Results && settlement!=null
             ? PresentationModeForActivity(catalog.FindCard(ResultActivityId(Mathf.Clamp(resultActivitySlot,0,plan.SlotCount-1))), resultActivitySlot) : "";
         private Texture2D ResolveActivityTexture(string id)
         {
@@ -2510,7 +2532,7 @@ namespace UDT3.DebugTools
             Texture2D texture = GameGuiTheme.CreateTexture(color, rounded, radius, width, height);
             presentationTextures.Add(texture); return texture;
         }
-        private void OnDisable() { if(manualExplorationView!=null)manualExplorationView.gameObject.SetActive(false); StopAllCoroutines();localPresentationBusy=false;menuEntering=false;menuPresentationAlpha=1;authoredDialogue?.ResetContext();dialoguePointerSnapshot = null; pendingUiAction = null; ResetVisitMapFocus(); }
+        private void OnDisable() { ReleaseBirthdayReader(); if(manualExplorationView!=null)manualExplorationView.gameObject.SetActive(false); StopAllCoroutines();localPresentationBusy=false;menuEntering=false;menuPresentationAlpha=1;authoredDialogue?.ResetContext();dialoguePointerSnapshot = null; pendingUiAction = null; ResetVisitMapFocus(); }
         private void OnDestroy() { ReleaseManualExplorationView(); ReleaseExplorationCombatPresentation(); ReleaseVisuals(); }
         private void ReleaseVisuals()
         {

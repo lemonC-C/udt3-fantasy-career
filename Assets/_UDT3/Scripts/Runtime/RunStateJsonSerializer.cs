@@ -34,6 +34,7 @@ namespace UDT3.Runtime
             }
 
             if (!DemoLifeTendency.ValidateHistory(runState)) return false;
+            if (!BirthdaySaveEnvelope.ValidateState(runState)) return false;
 
             if (runState.SaveVersion >= 18 && !runState.ValidateMemoryCardEnvelope())
             {
@@ -86,6 +87,9 @@ namespace UDT3.Runtime
 
                 return false;
             }
+
+            if (!BirthdaySaveEnvelope.Validate(json, runState))
+            { runState = null; Debug.LogWarning("[UDT3] Birthday checkpoint envelope rejected."); return false; }
 
             if (!DemoLifeTendency.ValidateHistory(runState))
             { runState = null; Debug.LogWarning("[UDT3] Choice observation history rejected."); return false; }

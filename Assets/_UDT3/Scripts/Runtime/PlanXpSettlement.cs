@@ -88,25 +88,35 @@ namespace UDT3.Runtime
 
         public static bool TryCreate(HalfMonthPlan plan, PlayerState player,
             Func<string, ActivityGrowthInput> resolve, StatXpOverflowPolicy policy,
-            out PlanXpSettlement session, out PlanXpSettlementFailure failure)
-            => TryCreateInternal(plan, player, resolve, policy, null, null, 0, 0, true, out session, out failure);
+            out PlanXpSettlement session, out PlanXpSettlementFailure failure,
+            Func<int, ActivityGrowthInput, ActivityGrowthInput> decorateGrowth = null)
+            => TryCreateInternal(plan, player, resolve, policy, null, null, 0, 0, true, out session, out failure,
+                decorateGrowth, null);
 
         public static bool TryCreate(HalfMonthPlan plan, PlayerState player,
             Func<string, ActivityGrowthInput> resolve, StatXpOverflowPolicy policy,
             LifeResourcePolicy resourcePolicy, Func<string, ActivityResourceInput> resolveResources, int year, int budget,
-            out PlanXpSettlement session, out PlanXpSettlementFailure failure)
-            => TryCreateInternal(plan, player, resolve, policy, resourcePolicy, resolveResources, year, budget, true, out session, out failure);
+            out PlanXpSettlement session, out PlanXpSettlementFailure failure,
+            Func<int, ActivityGrowthInput, ActivityGrowthInput> decorateGrowth = null,
+            Func<int, ActivityResourceInput, ActivityResourceInput> decorateResources = null)
+            => TryCreateInternal(plan, player, resolve, policy, resourcePolicy, resolveResources, year, budget, true, out session, out failure,
+                decorateGrowth, decorateResources);
 
         internal static bool TryPreview(HalfMonthPlan plan, PlayerState player,
             Func<string, ActivityGrowthInput> resolve, StatXpOverflowPolicy policy,
             LifeResourcePolicy resources, Func<string, ActivityResourceInput> resolveResources, int year, int budget,
-            out PlanXpSettlement session, out PlanXpSettlementFailure failure)
-            => TryCreateInternal(plan, player, resolve, policy, resources, resolveResources, year, budget, false, out session, out failure);
+            out PlanXpSettlement session, out PlanXpSettlementFailure failure,
+            Func<int, ActivityGrowthInput, ActivityGrowthInput> decorateGrowth = null,
+            Func<int, ActivityResourceInput, ActivityResourceInput> decorateResources = null)
+            => TryCreateInternal(plan, player, resolve, policy, resources, resolveResources, year, budget, false, out session, out failure,
+                decorateGrowth, decorateResources);
 
         private static bool TryCreateInternal(HalfMonthPlan plan, PlayerState player,
             Func<string, ActivityGrowthInput> resolve, StatXpOverflowPolicy policy,
             LifeResourcePolicy resourcePolicy, Func<string, ActivityResourceInput> resolveResources, int year, int budget, bool claim,
-            out PlanXpSettlement session, out PlanXpSettlementFailure failure)
+            out PlanXpSettlement session, out PlanXpSettlementFailure failure,
+            Func<int, ActivityGrowthInput, ActivityGrowthInput> decorateGrowth,
+            Func<int, ActivityResourceInput, ActivityResourceInput> decorateResources)
         {
             session = null;
             if (plan == null || !plan.TryGetConfirmed(out IReadOnlyList<string> confirmed, out _))
@@ -137,11 +147,24 @@ namespace UDT3.Runtime
             for (int i = 0; i < entries.Length; i++)
             {
                 ActivityGrowthStep step = projection.Steps[i];
-                entries[i] = step.Input;
+                try
+                {
+                    entries[i] = decorateGrowth == null ? step.Input : decorateGrowth(i, step.Input);
+                    if (entries[i] == null || !string.Equals(entries[i].ActivityId, step.ActivityId, StringComparison.Ordinal))
+                        return Fail(PlanXpSettlementFailure.InvalidContent, out failure);
+                    entries[i].Validate();
+                }
+                catch (ArgumentException) { return Fail(PlanXpSettlementFailure.InvalidContent, out failure); }
+                catch (InvalidOperationException) { return Fail(PlanXpSettlementFailure.InvalidContent, out failure); }
+                catch (OverflowException) { return Fail(PlanXpSettlementFailure.ArithmeticOverflow, out failure); }
                 if (useResources)
                 {
                     ActivityResourceInput resource;
-                    try { resource = resolveResources(step.ActivityId); }
+                    try
+                    {
+                        resource = resolveResources(step.ActivityId);
+                        if (resource != null && decorateResources != null) resource = decorateResources(i, resource);
+                    }
                     catch (ArgumentException) { return Fail(PlanXpSettlementFailure.InvalidContent, out failure); }
                     catch (InvalidOperationException) { return Fail(PlanXpSettlementFailure.InvalidContent, out failure); }
                     catch (OverflowException) { return Fail(PlanXpSettlementFailure.ArithmeticOverflow, out failure); }
@@ -240,7 +263,7 @@ namespace UDT3.Runtime
                 ActivityResourceChange old = resourceChanges[i];
                 rebased[i - NextSlotIndex] = new ActivityResourceChange(
                     new ResourceProgress(old.BeforeGold - price, old.BeforeEnergy, old.BeforeFatigue),
-                    new ResourceProgress(old.AfterGold - price, old.AfterEnergy, old.AfterFatigue));
+                    new ResourceProgress(old.AfterGold - price, old.AfterEnergy, old.AfterFatigue), old.BonusGoldDelta);
             }
             if (!player.TryPurchaseUniqueItem(itemId, price, gold)) { reason = "PURCHASE_STATE_CHANGED"; return false; }
             purchases.Add(purchase);

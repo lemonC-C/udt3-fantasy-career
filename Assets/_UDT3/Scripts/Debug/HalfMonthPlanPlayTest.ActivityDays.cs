@@ -137,7 +137,8 @@ namespace UDT3.DebugTools
                 narrativeStyle.fontSize--;
             Label(narrativeRect, narrative, narrativeStyle, "ActivityDayNarrative");
             var rewardInner = Inset(growth, 14);
-            const float rewardHeight = 52, rewardGap = 10, gaugeHeight = 80;
+            float rewardHeight = (receipt.ResourceChange?.BonusGoldDelta > 0 || BirthdayExtraXpAt(receipt.SlotIndex)>0) ? 72 : 52;
+            const float rewardGap = 10, gaugeHeight = 80;
             bool fatigueGauge = activity.ModeId.Value == "REST_FRIEND" && receipt.HasResources;
             bool affinityGauge = CurrentActivityAffinityGain != null;
             int gaugeCount = (fatigueGauge ? 1 : 0) + (affinityGauge ? 1 : 0);
@@ -210,7 +211,11 @@ namespace UDT3.DebugTools
                 ActivityDayText(13, TextAnchor.MiddleLeft, true), "ActivityDayRewardsHeading");
             var rewards = new List<string>();
             int gold = receipt.HasResources ? receipt.ResourceChange.GoldDelta : 0;
-            if (gold > 0) rewards.Add("소지금 +" + gold + " G");
+            int extraGold=receipt.HasResources?receipt.ResourceChange.BonusGoldDelta:0;
+            int extraXp=BirthdayExtraXpAt(receipt.SlotIndex);
+            if (gold > 0) rewards.Add("소지금 +" + (gold-extraGold) + " G");
+            if (extraGold>0) rewards.Add("생일 추가 +"+extraGold+" G");
+            if (extraXp>0) rewards.Add("생일 추가 +"+extraXp+" XP");
             if (rewards.Count == 0 && gold == 0) rewards.Add("추가 보상 없음");
             float y = area.y + 24;
             foreach (string reward in rewards)
