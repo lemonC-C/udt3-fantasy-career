@@ -73,3 +73,5 @@ Git LFS 사용량과 예산은 [GitHub 공식 안내](https://docs.github.com/en
 생일 표시 후속 보완: 무지개 끝선·두께, 원래→증가 임금(증가액만 굵게), 세 친구 캐릭터/로그 사진 연결을 검증했습니다. 검수 증거는 `Documentation/Review/birthday_visual_refine_20261030`에 있습니다.
 
 생일 연출 후속 보완: 테두리 가로·세로 각각2 확장, 진입 페이드/대기/dim, 활동형 보상 결과와 결과 재시작, 퇴장 페이드/검정1초/다음 홈 연결을 검증했습니다. 검수 증거는 `Documentation/Review/birthday_cinematic_20261030`에 있습니다.
+
+생일 결과 후속 보완: 고정 친구3명은 친밀도 결과 행에서만 제외하고, 선물상자에 둘러싸인 익명 인물 전용 일러스트를 연결했습니다. 실제 UI·저장 재개·기존 보상 검증 및 Windows 빌드를 완료했습니다. 검수 증거와 생성 프롬프트는 `Documentation/Review/birthday_result_art_20261031`에 있습니다.

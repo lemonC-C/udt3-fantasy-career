@@ -88,10 +88,10 @@ namespace UDT3.DebugTools
                 ActivityDayText(16, TextAnchor.MiddleCenter, true), "BirthdayResultTitle");
             var media = new Rect(inner.x, inner.y + 25 + gap, inner.width, mediaHeight);
             Box(media, activityDayTrack, "BirthdayResultMediaFrame");
-            var artwork = EventBackgroundCatalog.BirthdayOr(sceneBackgroundSprite);
+            var artwork = EventBackgroundCatalog.BirthdayResultOr(sceneBackgroundSprite);
             if (artwork != null)
                 SceneUiDrawing.DrawSprite(media, artwork, ScaleMode.ScaleToFit, "BirthdayResultIllustration");
-            const string description = "생일 축하를 마쳤습니다.\n피로 회복과 참석자별 친밀도 변화를 확인하세요.";
+            const string description = "생일 축하를 마쳤습니다.\n피로 회복과 참석 NPC의 친밀도 변화를 확인하세요.";
             Label(new Rect(inner.x, media.yMax + gap, inner.width, descriptionHeight), description,
                 ActivityDayText(12), "BirthdayResultDescription");
             DrawBirthdayResultRewards(Inset(result, 14));
@@ -128,24 +128,31 @@ namespace UDT3.DebugTools
             Label(new Rect(fatigueArea.x, fatigueArea.y + 35, fatigueArea.width, 16), fatigueDetail,
                 ActivityDayText(10), "BirthdayResultFatigueDetail");
 
-            Label(new Rect(area.x, area.y + 95, area.width, 18), "참석자 친밀도",
-                ActivityDayText(12, TextAnchor.MiddleLeft, true), "BirthdayResultAffinityHeading");
             float bonusHeight = birthdayResultBonuses.Count == 0 ? 0 : 23 + birthdayResultBonuses.Count * 17;
             float bonusY = area.yMax - bonusHeight;
             float affinityY = area.y + 119;
-            int attendeeCount = birthdayResultOccurrence.Attendees?.Count ?? 0;
-            float rowHeight = Mathf.Min(35, (bonusY - (bonusHeight > 0 ? 10 : 0) - affinityY) / Mathf.Max(1, attendeeCount));
-            if (birthdayResultOccurrence.Attendees != null)
-                for (int i = 0; i < birthdayResultOccurrence.Attendees.Count; i++)
+            var attendees = birthdayResultOccurrence.Attendees;
+            int npcCount = 0;
+            if (attendees != null)
+                foreach (var attendee in attendees)
+                    if (attendee != null && !attendee.IsFriend) npcCount++;
+            if (npcCount > 0)
+                Label(new Rect(area.x, area.y + 95, area.width, 18), "참석 NPC 친밀도",
+                    ActivityDayText(12, TextAnchor.MiddleLeft, true), "BirthdayResultAffinityHeading");
+            float rowHeight = Mathf.Min(35, (bonusY - (bonusHeight > 0 ? 10 : 0) - affinityY) / Mathf.Max(1, npcCount));
+            int rowIndex = 0;
+            if (attendees != null)
+                foreach (var attendee in attendees)
                 {
-                    var attendee = birthdayResultOccurrence.Attendees[i];
-                    if (attendee == null) continue;
+                    // Fixed friends still receive their rewards; this panel lists only NPC guests.
+                    if (attendee == null || attendee.IsFriend) continue;
                     int after = attendee.AffinityBefore + attendee.AffinityDelta;
                     int current = lifeRunState?.RelationStates?.Find(attendee.ParticipantId)?.Familiarity ?? after;
                     var affinity = ActivityResultGaugePresentation.At(attendee.AffinityBefore, after, current, 100, BirthdayResultAnimationProgress);
-                    DrawBirthdayCompactResultGauge(new Rect(area.x, affinityY + i * rowHeight, area.width, rowHeight),
+                    DrawBirthdayCompactResultGauge(new Rect(area.x, affinityY + rowIndex * rowHeight, area.width, rowHeight),
                         BirthdayResultParticipantName(attendee.ParticipantId), affinity, activityAffinityFill,
-                        "BirthdayResultAffinity" + i, true);
+                        "BirthdayResultAffinity" + rowIndex, true);
+                    rowIndex++;
                 }
 
             if (birthdayResultBonuses.Count == 0) return;
