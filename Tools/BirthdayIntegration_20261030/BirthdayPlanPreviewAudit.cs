@@ -68,17 +68,18 @@ namespace UDT3.EditorTools
                 string birthdayBefore=JsonUtility.ToJson(run.Birthdays),playerBefore=JsonUtility.ToJson(player);
                 Picker(host,0);
                 Require(host.HasBirthdayActivityBonus(work.ActivityId.Value)&&host.HasBirthdayActivityBonus(learn.ActivityId.Value),"Unreserved gifts must be visible");
-                Require(host.BirthdayActivityBonusPreviewText(work.ActivityId.Value)=="생일 임금 +25%"&&
-                    host.BirthdayActivityBonusPreviewText(learn.ActivityId.Value)=="생일 XP +25%","Explicit card preview is missing");
+                Require(host.BirthdayActivityBonusPreviewText(learn.ActivityId.Value)=="생일 XP +25%","Explicit lesson preview is missing");
                 AssertCardGrowth(host,learn,true);
                 int baseGold=(int)Invoke(host,"ResolveActivityCardGoldDelta",work);
                 Require((int)Invoke(host,"BirthdayActivityCardGoldDelta",work)==baseGold+BirthdayService.ExtraAmount(baseGold),"Card wage preview did not include its extra quarter");
+                AssertMoneyRuns(host,work,baseGold,true);
 
                 Put(life,1,work);Picker(host,2);
                 Require(host.BirthdayBonusReservationSlot(work.ActivityId.Value)==1&&!host.HasBirthdayActivityBonus(work.ActivityId.Value)&&
                     host.BirthdayActivityBonusPreviewText(work.ActivityId.Value)=="","Later picker still advertises a reserved WORK gift");
                 Require(!(bool)Invoke(host,"HasActivityCardNewDot",work.ActivityId.Value),"Later picker still draws the birthday red dot");
                 Require((int)Invoke(host,"BirthdayActivityCardGoldDelta",work)==baseGold,"Later wage card still includes the reserved extra");
+                AssertMoneyRuns(host,work,baseGold,false);
                 Require(host.HasBirthdayActivityBonus(learn.ActivityId.Value),"WORK reservation hid the independent LEARN gift");
                 Require((bool)Invoke(host,"HasActivityCardNewDot",learn.ActivityId.Value),"Independent available LEARN gift lost its red dot");
                 Picker(host,1);Require(host.HasBirthdayActivityBonus(work.ActivityId.Value),"Editing the reservation's own slot lost its preview");
@@ -86,7 +87,7 @@ namespace UDT3.EditorTools
                 Require(!host.HasBirthdayActivityBonus(work.ActivityId.Value),"Calendar/menu availability reused a stale selected slot");
                 Picker(host,0);Require(host.HasBirthdayActivityBonus(work.ActivityId.Value),"An earlier insertion must preview chronological takeover");
                 Put(life,0,work);
-                Require(host.BirthdayBonusReservationSlot(work.ActivityId.Value)==0&&host.BirthdayPlanBonusPreviewText(0)=="생일 임금 +25%"&&
+                Require(host.BirthdayBonusReservationSlot(work.ActivityId.Value)==0&&host.BirthdayPlanBonusPreviewText(0)=="돈 +25%"&&
                     host.BirthdayPlanBonusPreviewText(1)=="","Plan preview failed to transfer the one WORK gift to its first slot");
                 Require(life.Plan.TryClearSlot(0,out _),"Clear reservation failed");
                 Require(host.BirthdayBonusReservationSlot(work.ActivityId.Value)==1&&host.BirthdayPlanBonusPreviewText(1)!="","Clearing an earlier slot failed to restore the later reservation");
@@ -130,7 +131,7 @@ namespace UDT3.EditorTools
             try
             {
                 Require(texture.GetPixel(0,0).a==0&&texture.GetPixel(140,380).a==0,"Frame covers the rounded corner or card content");
-                Require(texture.GetPixel(140,3).a>.99f&&texture.GetPixel(140,7).a>.99f&&texture.GetPixel(140,10).a==0,"Frame is not a four-logical-pixel ring");
+                Require(texture.GetPixel(140,3).a>.99f&&texture.GetPixel(140,11).a>.99f&&texture.GetPixel(140,14).a==0,"Frame is not a six-logical-pixel ring");
                 Require(texture.GetPixel(2,2).a==0&&texture.GetPixel(12,4).a>.5f,"Frame corners do not follow the native 12px rounding");
                 var left=texture.GetPixel(3,380);var right=texture.GetPixel(276,380);
                 Require(Mathf.Abs(left.r-right.r)+Mathf.Abs(left.g-right.g)+Mathf.Abs(left.b-right.b)>.5f,"Frame lost its continuous rainbow colors");
@@ -138,6 +139,82 @@ namespace UDT3.EditorTools
                 Require(Mathf.Abs(phase0.r-phase1.r)+Mathf.Abs(phase0.g-phase1.g)+Mathf.Abs(phase0.b-phase1.b)>.5f,"Native rainbow does not visibly move with its animation phase");
             }
             finally {UnityEngine.Object.DestroyImmediate(texture);}
+            AuditNativeFrame();
+        }
+        private static void AuditNativeFrame()
+        {
+            var canvas=new GameObject("Disposable birthday frame Canvas",typeof(RectTransform),typeof(Canvas));
+            var texture=GameGuiTheme.CreateTexture(Color.white,true,12);
+            var sprite=Sprite.Create(texture,new Rect(0,0,64,64),new Vector2(.5f,.5f),100,0,
+                SpriteMeshType.FullRect,new Vector4(20,20,20,20));
+            try
+            {
+                var card=new GameObject("Disposable native card",typeof(RectTransform),typeof(UnityEngine.UI.Button));
+                card.transform.SetParent(canvas.transform,false);
+                var cardRect=card.GetComponent<RectTransform>();cardRect.sizeDelta=new Vector2(320,720);
+                var background=new GameObject("Native sliced card image",typeof(RectTransform),typeof(UnityEngine.UI.Image));
+                background.transform.SetParent(card.transform,false);
+                var image=background.GetComponent<UnityEngine.UI.Image>();image.sprite=sprite;image.type=UnityEngine.UI.Image.Type.Sliced;
+                SceneUiRenderer.Stretch(image.rectTransform);
+                card.GetComponent<UnityEngine.UI.Button>().targetGraphic=image;
+                var overlay=new GameObject("Disposable frame",typeof(RectTransform),typeof(RoundedRainbowFrame));
+                var frame=overlay.GetComponent<RoundedRainbowFrame>();
+                frame.Configure(12,6,2,Color.white,image);
+                Require(frame.transform.parent==image.transform,"Native frame does not follow the visible card image");
+                Require((float)typeof(RoundedRainbowFrame).GetField("radius",Private).GetValue(frame)==12/image.pixelsPerUnit,
+                    "Native sliced corners were incorrectly multiplied by the logical projection scale");
+                Require((float)typeof(RoundedRainbowFrame).GetField("thickness",Private).GetValue(frame)==12,
+                    "Native frame lost its six-logical-pixel width");
+                image.rectTransform.offsetMin=new Vector2(3,4);image.rectTransform.offsetMax=new Vector2(-5,-6);
+                cardRect.sizeDelta+=new Vector2(20,30);
+                AssertSameCorners(frame.rectTransform,image.rectTransform);
+                var feedback=card.AddComponent<FlowButtonPressFeedback>();
+                // EditMode fixtures do not receive the runtime lifecycle callbacks.
+                // Initialize this owned component exactly as entering Play would.
+                typeof(FlowButtonPressFeedback).GetMethod("Awake",Private).Invoke(feedback,null);
+                typeof(FlowButtonPressFeedback).GetMethod("OnEnable",Private).Invoke(feedback,null);
+                var pointer=new UnityEngine.EventSystems.PointerEventData(null) {
+                    button=UnityEngine.EventSystems.PointerEventData.InputButton.Left,pointerId=41
+                };
+                feedback.OnPointerDown(pointer);
+                Require(Mathf.Abs(card.transform.localScale.x-feedback.pressedScale)<.0001f,"Press fixture did not shrink the card");
+                AssertSameCorners(frame.rectTransform,image.rectTransform);
+                feedback.OnPointerUp(pointer);
+
+                // A large viewport can make a six-logical-pixel band wider than the
+                // fixed sliced corner. Its inner corner must collapse without inversion.
+                frame.Configure(12,6,3,Color.white,image);
+                using(var mesh=new UnityEngine.UI.VertexHelper())
+                {
+                    typeof(RoundedRainbowFrame).GetMethod("OnPopulateMesh",Private,null,new[]{typeof(UnityEngine.UI.VertexHelper)},null).Invoke(frame,new object[]{mesh});
+                    Rect bounds=frame.GetPixelAdjustedRect();
+                    for(int i=3;i<mesh.currentVertCount;i+=4)
+                    {
+                        var vertex=new UnityEngine.UIVertex();mesh.PopulateUIVertex(ref vertex,i);
+                        Require(vertex.position.x>=bounds.xMin+18-.001f&&vertex.position.x<=bounds.xMax-18+.001f&&
+                            vertex.position.y>=bounds.yMin+18-.001f&&vertex.position.y<=bounds.yMax-18+.001f,
+                            "Thick native frame inverted an inner rounded corner");
+                    }
+                }
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(canvas);UnityEngine.Object.DestroyImmediate(sprite);UnityEngine.Object.DestroyImmediate(texture);
+            }
+        }
+        private static void AssertSameCorners(RectTransform frame,RectTransform image)
+        {
+            var frameCorners=new Vector3[4];var imageCorners=new Vector3[4];
+            frame.GetWorldCorners(frameCorners);image.GetWorldCorners(imageCorners);
+            for(int i=0;i<4;i++)Require(Vector3.Distance(frameCorners[i],imageCorners[i])<.001f,
+                "Native frame detached from the actual image under authored offsets, resize or press");
+        }
+        private static void AssertMoneyRuns(HalfMonthPlanPlayTest host,PlanActivityCard card,int baseGold,bool bonus)
+        {
+            var runs=(string[])Invoke(host,"BirthdayActivityCardMoneyRuns",card);
+            Require(runs.Length==2&&runs[0]=="돈 +"+baseGold+"G"+(bonus?" → ":""),"Wage base/arrow preview differs from the actual rounded wage");
+            Require(runs[1]==(bonus?(baseGold+BirthdayService.ExtraAmount(baseGold))+"G":""),"The separate bold final amount differs from its floored quarter reward");
+            Require(!string.Join("",runs).Contains("생일 임금")&&!string.Join("",runs).Contains("<"),"Wage preview retains the separate bonus phrase or text markup");
         }
         private static void AssertCardGrowth(HalfMonthPlanPlayTest host,PlanActivityCard card,bool bonus)
         {

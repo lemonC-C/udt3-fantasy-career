@@ -251,7 +251,7 @@ namespace UDT3.UI
             backdrop.enabled = backdrop.sprite != null;
             if(hostPageTransitions)hostSequencePageShown=true;
             portrait.sprite = !page.dialogue || PresentedPlayer ? null : page.portraitOverride != null ? page.portraitOverride :
-                portraits != null && !string.IsNullOrEmpty(page.npcId) ? portraits.Find(page.npcId)?.portraitSprite : null;
+                DialogueReaderUI.FindPortraitMedia(page.npcId, portraits)?.portraitSprite;
             portrait.enabled = portrait.sprite != null;
             narration.gameObject.SetActive(!page.dialogue); dialoguePanel.gameObject.SetActive(page.dialogue);
             speaker.text = page.speaker == "PLAYER" ? session.playerName : page.speaker;

@@ -76,7 +76,7 @@ namespace UDT3.DebugTools
             birthdayPage = ScriptableObject.CreateInstance<DialogueSequenceManuscript>();
             birthdayPage.pages = new[] { new PrologueScreenView.Page {
                 section=1, background=0, text=line.Text, dialogue=!line.IsNarration,
-                speaker=line.IsPlayer ? "PLAYER" : line.SpeakerLabel, npcId=line.IsPlayer ? "PLAYER" : line.SpeakerId
+                speaker=line.IsPlayer ? "PLAYER" : line.SpeakerLabel, npcId=line.IsNarration ? "" : line.SpeakerId
             }};
             birthdayPage.font = typography?.StoryFont;
             birthdayPage.letterboxHeight = 0;
@@ -211,7 +211,7 @@ namespace UDT3.DebugTools
             return BirthdayBonusPreviewText(ReservedBirthdayBonus(slot,plan.GetSlot(slot)));
         }
         private static string BirthdayBonusPreviewText(BirthdayBonusTokenState token) => token==null ? "" :
-            token.ModeId=="WORK" ? "생일 임금 +25%" : "생일 XP +25%";
+            token.ModeId=="WORK" ? "돈 +25%" : "생일 XP +25%";
         private BirthdayBonusTokenState ReservedBirthdayBonus(int slot,string activityId)
         {
             if (DemoExperiencePolicy.Enabled || lifeRunState == null || plan == null || slot<0 || slot>=plan.SlotCount) return null;
@@ -264,7 +264,7 @@ namespace UDT3.DebugTools
         }
         public bool HasBirthdayActivityBonus(string activityId) => PreviewBirthdayActivityBonus(activityId)!=null;
         private readonly Dictionary<Vector2Int,Texture2D> birthdayBonusFrames=new Dictionary<Vector2Int,Texture2D>();
-        private const float BirthdayBonusFrameRadius=12, BirthdayBonusFrameWidth=4;
+        private const float BirthdayBonusFrameRadius=12, BirthdayBonusFrameWidth=6;
         private void DrawBirthdayActivityBonusFrame(Rect rect,string activityId)
         {
             if(!HasBirthdayActivityBonus(activityId))return;
@@ -280,9 +280,13 @@ namespace UDT3.DebugTools
                 birthdayBonusFrames[size]=texture;presentationTextures.Add(texture);
             }
             Color old=GUI.color;
+            Matrix4x4 matrix=GUI.matrix;
+            for(int i=buttonVisuals.Count-1;i>=0;i--)
+                if(buttonVisuals[i].Area==rect)
+                {ApplyButtonPress(rect,buttonVisuals[i].Amount);break;}
             GUI.color=old*new Color(1,1,1,.92f+.08f*Mathf.Sin((float)Time.realtimeSinceStartupAsDouble*2));
             SceneUiDrawing.DrawTexture(rect,texture,ScaleMode.StretchToFill,"BirthdayActivityBonusFrame");
-            GUI.color=old;
+            GUI.color=old;GUI.matrix=matrix;
         }
         private static Texture2D CreateBirthdayActivityBonusFrameTexture(int width,int height)
         {

@@ -424,7 +424,7 @@ namespace UDT3.UI
             var frame=node.GetComponent<RoundedRainbowFrame>();
             if(frame==null)frame=node.gameObject.AddComponent<RoundedRainbowFrame>();
             float scale=GUI.matrix.MultiplyVector(Vector3.right).magnitude/canvas.scaleFactor;
-            frame.Configure(radius*scale,thickness*scale,scale,GUI.color);
+            frame.Configure(radius,thickness,scale,GUI.color,parent?.button!=null ? parent.image : null);
             Capture(node,parent);
         }
         public void DrawSprite(Rect rect,Sprite sprite,ScaleMode mode=ScaleMode.ScaleToFit,[CallerMemberName]string caller="")

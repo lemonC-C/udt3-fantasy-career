@@ -170,9 +170,10 @@ namespace UDT3.DebugTools
             int goldDelta = BirthdayActivityCardGoldDelta(activity);
             ActivityGrowthInput growth = BirthdayActivityCardGrowth(activity);
             var birthdayBonus=PreviewBirthdayActivityBonus(activity.ActivityId.Value);
+            bool showBirthdayXpBonus=birthdayBonus?.ModeId=="LEARN";
             int xpRows = 0;
             foreach (var grant in growth.XpGrants) if (grant.Xp > 0) xpRows++;
-            int resultRows = xpRows + (goldDelta > 0 ? 1 : 0) + 1 + (birthdayBonus!=null ? 1 : 0);
+            int resultRows = xpRows + (goldDelta > 0 ? 1 : 0) + 1 + (showBirthdayXpBonus ? 1 : 0);
             float resultHeight = resultRows * lineHeight;
             float resultTop = rect.yMax - edge - resultHeight;
             int costRows = 1 + (goldDelta < 0 ? 1 : 0);
@@ -215,11 +216,13 @@ namespace UDT3.DebugTools
             }
             if (goldDelta > 0)
             {
+                string[] money=BirthdayActivityCardMoneyRuns(activity);
+                var moneyStyle=new GUIStyle(detailStyle) {fontStyle=FontStyle.Normal};
                 DrawGrowthCardExpected(new Rect(rect.x + edge, y, rect.width - edge * 2, lineHeight),
-                    "돈 +" + goldDelta + "G", ActivityCardGlyph.Coin, detailStyle);
+                    money[0], ActivityCardGlyph.Coin, moneyStyle,money[1]);
                 y += lineHeight;
             }
-            if(birthdayBonus!=null)
+            if(showBirthdayXpBonus)
             {
                 var bonusRect=new Rect(rect.x+edge,y,rect.width-edge*2,lineHeight);
                 string bonusText=BirthdayBonusPreviewText(birthdayBonus);
@@ -239,6 +242,15 @@ namespace UDT3.DebugTools
             int gold=ResolveActivityCardGoldDelta(activity);
             return PreviewBirthdayActivityBonus(activity.ActivityId.Value)?.ModeId=="WORK"&&gold>0
                 ? checked(gold+BirthdayService.ExtraAmount(gold)) : gold;
+        }
+        private string[] BirthdayActivityCardMoneyRuns(PlanActivityCard activity)
+        {
+            // Resolve the same rounded year/efficiency wage used by settlement before
+            // adding the floored birthday quarter. Only the final amount is emphasized.
+            int gold=ResolveActivityCardGoldDelta(activity);
+            string normal="돈 +"+gold+"G";
+            return PreviewBirthdayActivityBonus(activity.ActivityId.Value)?.ModeId=="WORK"&&gold>0
+                ? new[]{normal+" → ",checked(gold+BirthdayService.ExtraAmount(gold))+"G"} : new[]{normal,""};
         }
         private ActivityGrowthInput BirthdayActivityCardGrowth(PlanActivityCard activity)
         {
@@ -285,17 +297,34 @@ namespace UDT3.DebugTools
             GUI.color = previous;
         }
 
-        private void DrawGrowthCardExpected(Rect row, string text, ActivityCardGlyph glyph, GUIStyle style)
+        private void DrawGrowthCardExpected(Rect row, string text, ActivityCardGlyph glyph, GUIStyle style,string boldSuffix="")
         {
-            DrawGrowthCardToken(row, text, glyph, style, "DrawGrowthCardExpected");
+            DrawGrowthCardToken(row, text, glyph, style, "DrawGrowthCardExpected",boldSuffix);
         }
 
-        private void DrawGrowthCardToken(Rect row, string text, ActivityCardGlyph glyph, GUIStyle style, string caller)
+        private void DrawGrowthCardToken(Rect row, string text, ActivityCardGlyph glyph, GUIStyle style, string caller,string boldSuffix="")
         {
             const float iconSize = 13;
             // These are one-line resource tokens. IMGUI and Canvas text round glyph
             // widths differently, so an exact CalcSize width can wrap the last glyph.
             var tokenStyle = new GUIStyle(style) { wordWrap = false };
+            if(!string.IsNullOrEmpty(boldSuffix))
+            {
+                var finalStyle=new GUIStyle(tokenStyle) {fontStyle=FontStyle.Bold};
+                float normalWidth=Mathf.Ceil(tokenStyle.CalcSize(new GUIContent(text)).x)+2;
+                float finalWidth=Mathf.Ceil(finalStyle.CalcSize(new GUIContent(boldSuffix)).x)+2;
+                float tokenLeft=row.center.x-(iconSize+5+normalWidth+finalWidth)*.5f;
+                SceneUiDrawing.DrawTexture(new Rect(tokenLeft,row.center.y-iconSize*.5f,iconSize,iconSize),
+                    GetActivityResourceIcon(glyph),ScaleMode.ScaleToFit,caller+"Icon");
+                Rect normalRect=new Rect(tokenLeft+iconSize+5,row.y,normalWidth,row.height);
+                Rect finalRect=new Rect(normalRect.xMax,row.y,finalWidth,row.height);
+                Label(normalRect,text,tokenStyle,"BirthdayActivityWageBase");
+                Label(finalRect,boldSuffix,finalStyle,"BirthdayActivityWageFinal");
+                CheckGrowthActivityText(normalRect,text,tokenStyle);
+                CheckGrowthActivityText(finalRect,boldSuffix,finalStyle);
+                if(Event.current.type==EventType.Repaint&&finalRect.xMax>row.xMax+.25f)ActivityCardTextFits=false;
+                return;
+            }
             float textWidth = Mathf.Min(row.width - iconSize - 5,
                 Mathf.Ceil(tokenStyle.CalcSize(new GUIContent(text)).x) + 2);
             float left = row.center.x - (iconSize + 5 + textWidth) * .5f;
