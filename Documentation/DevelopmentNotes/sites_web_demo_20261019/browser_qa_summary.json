@@ -1,0 +1,1920 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_FINAL_LOCAL_REPRESENTATIVE_PATH_WITH_RECORDED_WARNINGS",
+  "generatedAtUtc": "2026-10-19T15:29:44.452597+00:00",
+  "scope": "Read-only artifact review and copies. Final local browser path only. No Unity/checkout/Notion modifications or deployment by this analysis.",
+  "finalRun": {
+    "build": "WebBuildFinal",
+    "originObservedInLog": "http://127.0.0.1:8109",
+    "playerName": "WebFinal",
+    "runId": "6168b22457ae401c80e335a2993ceeb9",
+    "capturedStartUtc": "2026-10-19T14:44:19.604000+00:00",
+    "capturedEndUtc": "2026-10-19T15:19:52.632000+00:00",
+    "eventCount": 477,
+    "eventTypeCounts": {
+      "log": 468,
+      "warning": 9
+    },
+    "pageerrorCountRecorded": 0,
+    "requestfailedCountRecorded": 0,
+    "consoleErrorTypeCountRecorded": 0,
+    "audioCaptureCount": 0,
+    "saveCheckpointCount": 142,
+    "saveCheckpointFailures": 0,
+    "checkpointReasonCounts": {
+      "LIFE_STARTED": 1,
+      "CHIEF_VISIT_HIGHLIGHT_READY": 1,
+      "ACTIVITY_MENU_NOTIFICATIONS_READ": 6,
+      "CHIEF_ONBOARDING_COMPLETED": 1,
+      "CHIEF_GUIDE_POPUP_DISMISSED": 7,
+      "PLAN_DRAFT_CHANGED": 24,
+      "MEMORY_GUIDE_STARTED": 1,
+      "MEMORY_GUIDE_ACKNOWLEDGED": 1,
+      "MEMORY_CARDS_VIEWED": 1,
+      "MEMORY_DECK_CHANGED": 1,
+      "MEMORY_DECK_SAVED": 1,
+      "PLAN_CONFIRMED": 6,
+      "ACTIVITY_XP_APPLIED": 24,
+      "ROUTINE_DIALOGUE_LINE": 7,
+      "ROUTINE_DIALOGUE_CHOICE": 1,
+      "ROUTINE_DIALOGUE_COMPLETED": 1,
+      "HALF_MONTH_ADVANCED": 5,
+      "LEARNING_TRIAL_GOLD_GRANTED": 1,
+      "CORE_ENTERED": 1,
+      "CORE_PRESENTATION_PERFORMED_V3": 13,
+      "CORE_NODE_ADVANCED_V3": 10,
+      "RESPONSIBILITY_CONFIRMED": 1,
+      "STYLE_CONFIRMED": 1,
+      "STAT_CONTINUE_CONFIRMED": 1,
+      "EVENT_COMPLETED": 1,
+      "CORE_RETURNED": 1,
+      "COMBAT_ENTERED": 1,
+      "COMBAT_ENTRY_NARRATION_COMPLETED": 1,
+      "COMBAT_GUIDE_STEP": 4,
+      "COMBAT_TURN": 14,
+      "DEMO_SEVEN_TURNS_ENDED": 1,
+      "COMBAT_AFTERMATH": 1,
+      "DEMO_ENDING_COMPLETED": 1
+    },
+    "procedure": {
+      "naturalMouseKeyboardInput": true,
+      "saveFixtureOrForcedSaveInjection": false,
+      "source": "Root operator execution observation",
+      "artifactCorroboration": {
+        "visitPreludeExplicitTest": false,
+        "activityHistoryKnownFromOffset": 0,
+        "activityHistorySkippedSlots": 0
+      },
+      "limit": "Sequential checkpoints corroborate progression; console/save artifacts alone do not independently prove every input action."
+    }
+  },
+  "verifiedChecks": [
+    {
+      "id": "prologue",
+      "status": "PASS",
+      "evidence": [
+        "FLAG_PROLOGUE_COMPLETE",
+        "CARD_PROLOGUE_RETURN_DAY completionEvidenceId",
+        "browser_qa_captures/final-prologue-mid.png"
+      ],
+      "eventIndexes0": [
+        112
+      ]
+    },
+    {
+      "id": "chief_onboarding",
+      "status": "PASS",
+      "evidence": [
+        "TAG_FLOW_CHIEF_ONBOARDING_COMPLETED",
+        "TAG_FLOW_CHIEF_ONBOARDING_FIRST_1",
+        "TAG_FLOW_CHIEF_ONBOARDING_SECOND_1"
+      ],
+      "eventIndexes0": [
+        126
+      ]
+    },
+    {
+      "id": "first_half_visit_training_guides",
+      "status": "PASS",
+      "evidence": [
+        "TAG_UI_CHIEF_FIRST_GUIDE_COMPLETED",
+        "TAG_UI_CHIEF_SECOND_GUIDE_COMPLETED",
+        "TAG_UI_CHIEF_FREE_SLOTS_ACKNOWLEDGED"
+      ],
+      "actualPriorActivityCounts": {
+        "ACT_VISIT_INNKEEPER": 1,
+        "ACT_TRAIN_SELF_STAMINA_BASIC": 1
+      }
+    },
+    {
+      "id": "memory_card_guide",
+      "status": "PASS",
+      "evidence": [
+        "TAG_UI_APRIL_MEMORY_GUIDE_STARTED",
+        "TAG_UI_APRIL_MEMORY_GUIDE_ACKNOWLEDGED",
+        "TAG_UI_APRIL_MEMORY_GUIDE_MENU_OPENED",
+        "TAG_UI_APRIL_MEMORY_GUIDE_CARD_SELECTED",
+        "TAG_UI_APRIL_MEMORY_GUIDE_COMPLETED"
+      ],
+      "eventIndexes0": [
+        152,
+        154,
+        156,
+        158,
+        160
+      ],
+      "note": "Viewed, changed and explicitly saved once; final deck retains Return Day in equipped slot0."
+    },
+    {
+      "id": "second_half_work_learn_guides",
+      "status": "PASS",
+      "evidence": [
+        "TAG_UI_WORK_GUIDE_COMPLETED",
+        "TAG_UI_LEARN_GUIDE_COMPLETED",
+        "TAG_UI_LEARNING_TRIAL_60G_GRANTED",
+        "TAG_UI_LEARNING_TRIAL_NOTICE_ACKNOWLEDGED",
+        "TAG_UI_ECONOMY_FREE_SLOTS_ACKNOWLEDGED"
+      ],
+      "actualPriorActivityCounts": {
+        "ACT_WORK_INNKEEPER_ROOM_TABLE_PREP": 1,
+        "ACT_LEARN_INSTRUCTOR_STAMINA_BASIC": 1
+      },
+      "lessonGrantCheckpointCount": 1
+    },
+    {
+      "id": "six_half_month_progression",
+      "status": "PASS",
+      "planConfirmedCount": 6,
+      "activitySettlementCount": 24,
+      "advanceCount": 5,
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "appliedSlotsByOffset": {
+        "0": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "1": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "2": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "3": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "4": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "5": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "finalHalfMonthIndex": 5,
+      "finalNextSlotIndex": 4
+    },
+    {
+      "id": "c01_responsibility_method_insufficient_ability_fallback",
+      "status": "PASS",
+      "eventId": "EV_CORE_C01",
+      "responsibility": "CHO_C01_V3_RESP_A",
+      "method": "CHO_C01_V3_A_J",
+      "axis": "AXIS_JP",
+      "side": "STYLE_J",
+      "gate": {
+        "stat": "STAT_CRAFT",
+        "current": 10,
+        "required": 16,
+        "enabled": false,
+        "stage": "BASIC",
+        "eventIndexes0": [
+          359
+        ]
+      },
+      "fallbackEventIndexes0": [
+        366
+      ],
+      "depth": "NONE",
+      "result": "RES_C01_V3_A_BASE",
+      "completedAtHalfMonthIndex": 5,
+      "completedEventIds": [
+        "EV_CORE_C01"
+      ],
+      "limit": "Verifies locked BASIC and Continue fallback only; does not verify successful BASIC/DEEP use or other responsibilities."
+    },
+    {
+      "id": "return_day_card_equip_and_use",
+      "status": "PASS",
+      "cardId": "CARD_PROLOGUE_RETURN_DAY",
+      "imprint": {
+        "execution": 2,
+        "insight": 2,
+        "connection": 2
+      },
+      "equippedSlotIndex0": 0,
+      "combatDefinitionCard": {
+        "key": "CARD_PROLOGUE_RETURN_DAY",
+        "title": "귀환의 날",
+        "description": "그런데도 마을은 그들을 환영했다.",
+        "values": {
+          "execution": 2,
+          "insight": 2,
+          "connection": 2
+        }
+      },
+      "decisionsUsingCard": [
+        {
+          "turn1Based": 1,
+          "axis": 0,
+          "cardIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "seven_turn_combat_and_ending",
+      "status": "PASS",
+      "combatPhaseValue": 7,
+      "combatPhaseName": "Completed",
+      "phaseEnumEvidence": "Assets/_UDT3/Scripts/State/RunCombatState.cs:9",
+      "combatGuideStep": 4,
+      "decisionCount": 7,
+      "decisions": [
+        {
+          "axis": 0,
+          "cardIndex": 0
+        },
+        {
+          "axis": 0,
+          "cardIndex": -1
+        },
+        {
+          "axis": 1,
+          "cardIndex": -1
+        },
+        {
+          "axis": 0,
+          "cardIndex": -1
+        },
+        {
+          "axis": 0,
+          "cardIndex": -1
+        },
+        {
+          "axis": 2,
+          "cardIndex": -1
+        },
+        {
+          "axis": 0,
+          "cardIndex": -1
+        }
+      ],
+      "directDemoEnding": true,
+      "sevenTurnEndingEventIndexes0": [
+        458
+      ],
+      "completionEventIndexes0": [
+        464
+      ],
+      "quitEventIndexes0": [
+        465
+      ],
+      "combatTurnCheckpointCount": 14,
+      "note": "14 COMBAT_TURN save checkpoints are not14 turns; saved decisions count is7."
+    },
+    {
+      "id": "host_ended_no_bridge_panel",
+      "status": "PASS_VISUAL_AND_OPERATOR_OBSERVED",
+      "screenshot": "browser_qa_captures/final-demo-complete.png",
+      "visualReviewerObservation": "Viewed1280x720 capture: host says demo ended and progress saved; restart button visible; no bridge status/error overlay visible.",
+      "domStateSource": "Root operator reported ended state; no standalone DOM-state JSON supplied."
+    },
+    {
+      "id": "final_persistent_save",
+      "status": "PASS_OPERATOR_OBSERVED_WITH_FINAL_SAVE_SNAPSHOT",
+      "snapshotCount": 1,
+      "idbfsPath": "/idbfs/c8586ebbb15eaee73e1d4d5b19bddf9c/UDT3_DebugSave/game_flow_prototype_slot0.json",
+      "saveVersion": 20,
+      "runId": "6168b22457ae401c80e335a2993ceeb9",
+      "playerName": "WebFinal",
+      "hasCombatProgress": true,
+      "combatPhase": 7,
+      "hasLifeProgress": true,
+      "lifeCoreVisitActive": false,
+      "lastCheckpointEventIndexes0": [
+        464
+      ],
+      "provenance": "Root directly observed final IndexedDB save and exported final snapshot. Supplied wrapper has path/data, not transaction metadata. Final-build postreload byte-equality is not inferred."
+    }
+  ],
+  "warningsAndAudioLimits": {
+    "warningTypeCount": 9,
+    "warningEvents": [
+      {
+        "eventIndex0": 79,
+        "type": "warning",
+        "text": "Shader 'Hidden/Universal Render Pipeline/Edge Adaptive Spatial Upsampling' is not supported or has been stripped from the build (in 'Blit FSR Upscaling'). PostProcessing render passes will not execute.\n",
+        "at": 1792421072627
+      },
+      {
+        "eventIndex0": 119,
+        "type": "warning",
+        "text": "[.WebGL-0x1a5428694600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "at": 1792421450501
+      },
+      {
+        "eventIndex0": 133,
+        "type": "warning",
+        "text": "[.WebGL-0x1a5428694600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "at": 1792421596932
+      },
+      {
+        "eventIndex0": 134,
+        "type": "warning",
+        "text": "[.WebGL-0x1a5428694600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "at": 1792421597849
+      },
+      {
+        "eventIndex0": 470,
+        "type": "warning",
+        "text": "WebGL: INVALID_ENUM: bindFramebuffer: invalid target",
+        "at": 1792423192622
+      },
+      {
+        "eventIndex0": 471,
+        "type": "warning",
+        "text": "WebGL: INVALID_OPERATION: framebufferTexture2D: no framebuffer bound",
+        "at": 1792423192622
+      },
+      {
+        "eventIndex0": 472,
+        "type": "warning",
+        "text": "WebGL: INVALID_OPERATION: framebufferRenderbuffer: no framebuffer bound",
+        "at": 1792423192623
+      },
+      {
+        "eventIndex0": 473,
+        "type": "warning",
+        "text": "WebGL: INVALID_OPERATION: drawBuffers: BACK or NONE",
+        "at": 1792423192623
+      },
+      {
+        "eventIndex0": 474,
+        "type": "warning",
+        "text": "WebGL: INVALID_ENUM: bindFramebuffer: invalid target",
+        "at": 1792423192623
+      }
+    ],
+    "soundMetadataMessages": {
+      "count": 19,
+      "loggedTypes": {
+        "log": 19
+      },
+      "eventIndexes0": [
+        85,
+        96,
+        98,
+        100,
+        102,
+        104,
+        106,
+        114,
+        121,
+        123,
+        128,
+        166,
+        190,
+        225,
+        230,
+        234,
+        416,
+        420,
+        460
+      ],
+      "message": "Trying to get metadata of sound which is not loaded."
+    },
+    "urpUnsupportedOrStrippedMessages": {
+      "count": 23,
+      "eventIndexes0": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "impactStatedByLog": "Specified post-processing passes will not execute.",
+      "distinctMessages": [
+        "Shader 'Hidden/Universal Render Pipeline/Bloom' is not supported or has been stripped from the build (in 'BloomPostProcessPass'). PostProcessing render passes will not execute.",
+        "Shader 'Hidden/Universal Render Pipeline/BokehDepthOfField' is not supported or has been stripped from the build (in 'DepthOfFieldBokehPostProcessPass'). PostProcessing render passes will not execute.",
+        "Shader 'Hidden/Universal Render Pipeline/CameraMotionBlur' is not supported or has been stripped from the build (in 'MotionBlurPostProcessPass'). PostProcessing render passes will not execute.",
+        "Shader 'Hidden/Universal Render Pipeline/Edge Adaptive Spatial Upsampling' is not supported or has been stripped from the build (in 'Blit FSR Upscaling'). PostProcessing render passes will not execute.",
+        "Shader 'Hidden/Universal Render Pipeline/GaussianDepthOfField' is not supported or has been stripped from the build (in 'DepthOfFieldGaussianPostProcessPass'). PostProcessing render passes will not execute.",
+        "Shader 'Hidden/Universal Render Pipeline/PaniniProjection' is not supported or has been stripped from the build (in 'PaniniProjectionPostProcessPass'). PostProcessing render passes will not execute."
+      ]
+    },
+    "shutdownWebGlWarnings": {
+      "count": 5,
+      "eventIndexes0": [
+        470,
+        471,
+        472,
+        473,
+        474
+      ],
+      "timing": "After Quitting... and input-module shutdown in captured order."
+    },
+    "earlierAudioContextObservation": {
+      "operatorReportedState": "running",
+      "scope": "Earlier browser observation, not final-log audio verification",
+      "finalAudioArrayEmpty": true,
+      "fullAudioPlaybackOrFidelityVerified": false
+    },
+    "interpretation": "Recorded pageerror/requestfailed0 does not mean warning-free runtime. Sound metadata and missing URP post-processing warnings remain recorded despite path completion."
+  },
+  "priorBuildReloadCheck": {
+    "status": "EARLIER_OPERATOR_OBSERVED_PASS_SEPARATE_FROM_FINAL_RUN",
+    "reloadSaveBytesUnchangedReported": true,
+    "continueSucceededReported": true,
+    "evidence": [
+      "browser_qa_prior_evidence/save-before-reload.json",
+      "browser_qa_prior_evidence/reloaded-title.png",
+      "browser_qa_prior_evidence/continue-slots.png"
+    ],
+    "limit": "No final-build before/after reload pair is compared here. Do not attribute earlier byte equality or Continue success to all477 final events."
+  },
+  "deploymentEvidence": {
+    "operatorReportedWorkerAndR2Deployment": "Succeeded",
+    "uploadReportStatus": "PASS",
+    "origin": "https://udt3-unity-demo-20261019.happycurry1.chatgpt.site",
+    "completedAtUtc": "2026-10-19T15:19:25.323Z",
+    "r2RecordCount": 22,
+    "r2BytesSummed": 409973771,
+    "r2TotalBytesReported": 409973771,
+    "all22Sha256FieldsWellFormed": true,
+    "all22HostedHeadVerifiedReported": true,
+    "validationLevel": "Existing report read and consistency checked; this subtask did not repeat uploads/remote HEAD.",
+    "privateAccessChecks": [
+      {
+        "path": "/",
+        "status": 401,
+        "contentType": "text/html; charset=utf-8",
+        "redirect": false
+      },
+      {
+        "path": "/unity/chunks/0d8ee4b556e9cac9fe78355e-0000.bin",
+        "status": 401,
+        "contentType": "text/html; charset=utf-8",
+        "redirect": false
+      }
+    ],
+    "productionBrowserVerification": "Separate root task; no production play result inferred here."
+  },
+  "deploymentIssueHistory": {
+    "scope": "Earlier technical delivery attempts, separate from final local gameplay errors.",
+    "source": "Root execution report; not browser-qa-events.json entries.",
+    "attempts": [
+      {
+        "issue": "Initial archive rejected at256MB limit",
+        "resolution": "Delivery strategy redesigned; not a gameplay failure."
+      },
+      {
+        "issue": "Remote attempt hit512MB string limit",
+        "resolution": "Worker host plus R2 assets used; final provided upload report PASS."
+      }
+    ]
+  },
+  "evidenceManifest": [
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\browser-qa-events.json",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser-qa-events.json",
+      "bytes": 92180,
+      "sha256": "c0c3019859cff2239dcb0ce5de55d553a63c6d2563912a05c3e5cebc87740093",
+      "label": "browser-qa-events.json",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T15:20:03.820124+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-test-saves.json",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\final-test-saves.json",
+      "bytes": 30651,
+      "sha256": "fbc97f1692492ab1297e384a9e70ad52c5fc3030ac6f9c1be16ead0bf3d8240a",
+      "label": "final-test-saves.json",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T15:20:03.834136+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\r2-upload-report.json",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\r2-upload-report.json",
+      "bytes": 5022,
+      "sha256": "81213c1f28a56da1e625a2a34c024b666c5b289f927e468323dcccca2ff40a3f",
+      "label": "r2-upload-report.json",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T15:19:25.341384+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\private-access-check.json",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\private-access-check.json",
+      "bytes": 276,
+      "sha256": "0d83c330fe4b705e78918cd171c877f237e6b052adaca5c2b8777ee49cd406ea",
+      "label": "private-access-check.json",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T15:23:17.476838+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\save-before-reload.json",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_prior_evidence\\save-before-reload.json",
+      "bytes": 11470,
+      "sha256": "7262d25437350d4cca6209029eba59a873fd8ab26a82cc3e0dbdcc1bc818ffa3",
+      "label": "Earlier build pre-reload snapshot",
+      "runScope": "earlier build",
+      "sourceModifiedUtc": "2026-10-19T14:19:20.918037+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-character.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_captures\\final-character.png",
+      "bytes": 1361838,
+      "sha256": "49292ccf7121fd125a6a111065cf3877b77df3baa39b602eb3769dd78b9e8f5d",
+      "label": "Character entry",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T14:45:55.768087+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-prologue-mid.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_captures\\final-prologue-mid.png",
+      "bytes": 1398285,
+      "sha256": "271cb375dd2e2f562162766c7e7328a452783ba8270bd5d62c7bee91a55a1717",
+      "label": "Prologue",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T14:47:02.110405+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-chief-choice.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_captures\\final-chief-choice.png",
+      "bytes": 1159434,
+      "sha256": "d57cb078102cf6a2c8cbeb4148b861a9369e2e17b75c7fbd0e559c07f67a967c",
+      "label": "Chief onboarding",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T14:51:09.969892+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-plan-guide.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_captures\\final-plan-guide.png",
+      "bytes": 973380,
+      "sha256": "8968cac036494bf4b29dc5df9ccfda6a47d8bc87bb19c2eb62c8168372714dd7",
+      "label": "First-half guide",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T14:53:26.066084+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-first-visit.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_captures\\final-first-visit.png",
+      "bytes": 871896,
+      "sha256": "22c612cbea4a30bc6110099543f35532458d9bc62c67e7e71f47ee0b69e95106",
+      "label": "Guided visit",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T14:54:45.927171+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-work-learn-plan.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_captures\\final-work-learn-plan.png",
+      "bytes": 971545,
+      "sha256": "16e7c1375d92002b897850b1c0c813c299e85456cb8d6b093ffceaeb826d678a",
+      "label": "Second-half work/learn",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T15:01:20.393359+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-free-plan.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_captures\\final-free-plan.png",
+      "bytes": 807692,
+      "sha256": "710db300b8b3477cd3ef6d123fdc45e575e13ef7e5ff3f71b2b1477da4c3383f",
+      "label": "Natural free planning",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T14:58:24.704607+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-c01-start.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_captures\\final-c01-start.png",
+      "bytes": 1531176,
+      "sha256": "63f556e9565f8b4343871bb7a73b287290f4ba0721c0b1313b99b7dfbe3dea14",
+      "label": "C01 entry",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T15:07:25.280354+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-c01-choice.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_captures\\final-c01-choice.png",
+      "bytes": 1171366,
+      "sha256": "e0c6712960e7fefb60030229c262d83fcc1908309c0c10ac8e460451ef319746",
+      "label": "C01 responsibility",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T15:09:45.870541+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-c01-method.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_captures\\final-c01-method.png",
+      "bytes": 1324906,
+      "sha256": "f27798458013676fa0c47e25c40c6768f5b790cab6f188fd32d18ca581ba3b0f",
+      "label": "C01 method",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T15:10:50.955956+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-c01-ability.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_captures\\final-c01-ability.png",
+      "bytes": 1359041,
+      "sha256": "31531309d59db6567579d159256f182782e40d62d1d45d825e74bae693a34a09",
+      "label": "Craft16 locked and fallback",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T15:11:33.607463+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-c01-conclusion.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_captures\\final-c01-conclusion.png",
+      "bytes": 1500644,
+      "sha256": "fbe7222ba8c2115e5779a9df095d2076098203e8031e2f1c09c89f29bc7319cb",
+      "label": "C01 conclusion",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T15:13:09.141845+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-combat-card.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_captures\\final-combat-card.png",
+      "bytes": 1522198,
+      "sha256": "30bd2dc31cfc85fe3bd978f9f7a6e1aec35dcc5a721d4904398a72130355da30",
+      "label": "Return-day2/2/2 combat card",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T15:15:47.995979+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-card-boost2.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_captures\\final-card-boost2.png",
+      "bytes": 1337821,
+      "sha256": "ecc31da18910aeddf06ee18a0d0844d58be6454dc79d2ba7aa72db508adf0299",
+      "label": "Card boost",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T15:16:58.844532+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-combat-turns.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_captures\\final-combat-turns.png",
+      "bytes": 1341399,
+      "sha256": "7dba126c673af563ec24c760cde1d56aadeee72ccccc33a01d9d881dc7a71273",
+      "label": "Combat turns",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T15:18:22.807618+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-seven-turns.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_captures\\final-seven-turns.png",
+      "bytes": 8885,
+      "sha256": "61bf3d6722fd9f21138390fdb5ea8a12bff79561c9792b8d011b2e0d699ee434",
+      "label": "After seventh turn",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T15:19:13.865472+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\final-demo-complete.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_captures\\final-demo-complete.png",
+      "bytes": 11037,
+      "sha256": "9ec6940a75903f3c3774f8e4ebfb53e04a5693deb5a7bebacdd0dae58e36668f",
+      "label": "Ended host screen, no bridge overlay visible",
+      "runScope": "final",
+      "sourceModifiedUtc": "2026-10-19T15:20:03.812117+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\reloaded-title.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_prior_evidence\\reloaded-title.png",
+      "bytes": 1456274,
+      "sha256": "7ca75a9b3dcd979994f5d903d3e2f097715a9438928108f6629fefe6c432e25b",
+      "label": "Earlier build reload/Continue observation",
+      "runScope": "earlier build",
+      "sourceModifiedUtc": "2026-10-19T14:19:53.211572+00:00",
+      "copyBytesVerified": true
+    },
+    {
+      "source": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\continue-slots.png",
+      "copy": "N:\\개인\\0게임개발\\UDT3\\output\\sites_web_demo_20261019\\browser_qa_prior_evidence\\continue-slots.png",
+      "bytes": 1364775,
+      "sha256": "6b178e6f734355488345da88042a1b8f886e4143ba1833712eb950d720076573",
+      "label": "Earlier build reload/Continue observation",
+      "runScope": "earlier build",
+      "sourceModifiedUtc": "2026-10-19T14:20:25.171595+00:00",
+      "copyBytesVerified": true
+    }
+  ],
+  "checkpointEvidence": [
+    {
+      "eventIndex0": 112,
+      "reason": "LIFE_STARTED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:50:10.925000+00:00"
+    },
+    {
+      "eventIndex0": 116,
+      "reason": "CHIEF_VISIT_HIGHLIGHT_READY",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:50:15.549000+00:00"
+    },
+    {
+      "eventIndex0": 118,
+      "reason": "ACTIVITY_MENU_NOTIFICATIONS_READ",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:50:49.669000+00:00"
+    },
+    {
+      "eventIndex0": 126,
+      "reason": "CHIEF_ONBOARDING_COMPLETED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:53:03.211000+00:00"
+    },
+    {
+      "eventIndex0": 130,
+      "reason": "CHIEF_GUIDE_POPUP_DISMISSED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:53:12.169000+00:00"
+    },
+    {
+      "eventIndex0": 132,
+      "reason": "ACTIVITY_MENU_NOTIFICATIONS_READ",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:53:16.628000+00:00"
+    },
+    {
+      "eventIndex0": 136,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:53:19.429000+00:00"
+    },
+    {
+      "eventIndex0": 138,
+      "reason": "CHIEF_GUIDE_POPUP_DISMISSED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:53:20.462000+00:00"
+    },
+    {
+      "eventIndex0": 140,
+      "reason": "ACTIVITY_MENU_NOTIFICATIONS_READ",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:53:23.159000+00:00"
+    },
+    {
+      "eventIndex0": 142,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:53:24.721000+00:00"
+    },
+    {
+      "eventIndex0": 144,
+      "reason": "CHIEF_GUIDE_POPUP_DISMISSED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:53:30.316000+00:00"
+    },
+    {
+      "eventIndex0": 146,
+      "reason": "ACTIVITY_MENU_NOTIFICATIONS_READ",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:54:18.556000+00:00"
+    },
+    {
+      "eventIndex0": 148,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:54:18.556000+00:00"
+    },
+    {
+      "eventIndex0": 150,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:54:21.249000+00:00"
+    },
+    {
+      "eventIndex0": 152,
+      "reason": "MEMORY_GUIDE_STARTED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:54:22.627000+00:00"
+    },
+    {
+      "eventIndex0": 154,
+      "reason": "MEMORY_GUIDE_ACKNOWLEDGED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:54:23.675000+00:00"
+    },
+    {
+      "eventIndex0": 156,
+      "reason": "MEMORY_CARDS_VIEWED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:54:24.941000+00:00"
+    },
+    {
+      "eventIndex0": 158,
+      "reason": "MEMORY_DECK_CHANGED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:54:26.060000+00:00"
+    },
+    {
+      "eventIndex0": 160,
+      "reason": "MEMORY_DECK_SAVED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:54:26.789000+00:00"
+    },
+    {
+      "eventIndex0": 162,
+      "reason": "PLAN_CONFIRMED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:54:33.082000+00:00"
+    },
+    {
+      "eventIndex0": 164,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 1,
+      "atUtc": "2026-10-19T14:54:33.082000+00:00"
+    },
+    {
+      "eventIndex0": 168,
+      "reason": "ROUTINE_DIALOGUE_LINE",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 1,
+      "atUtc": "2026-10-19T14:54:39.156000+00:00"
+    },
+    {
+      "eventIndex0": 170,
+      "reason": "ROUTINE_DIALOGUE_LINE",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 1,
+      "atUtc": "2026-10-19T14:54:39.951000+00:00"
+    },
+    {
+      "eventIndex0": 172,
+      "reason": "ROUTINE_DIALOGUE_LINE",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 1,
+      "atUtc": "2026-10-19T14:54:41.176000+00:00"
+    },
+    {
+      "eventIndex0": 174,
+      "reason": "ROUTINE_DIALOGUE_LINE",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 1,
+      "atUtc": "2026-10-19T14:54:42.115000+00:00"
+    },
+    {
+      "eventIndex0": 176,
+      "reason": "ROUTINE_DIALOGUE_CHOICE",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 1,
+      "atUtc": "2026-10-19T14:55:26.014000+00:00"
+    },
+    {
+      "eventIndex0": 178,
+      "reason": "ROUTINE_DIALOGUE_LINE",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 1,
+      "atUtc": "2026-10-19T14:55:27.166000+00:00"
+    },
+    {
+      "eventIndex0": 180,
+      "reason": "ROUTINE_DIALOGUE_LINE",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 1,
+      "atUtc": "2026-10-19T14:55:28.201000+00:00"
+    },
+    {
+      "eventIndex0": 182,
+      "reason": "ROUTINE_DIALOGUE_LINE",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 1,
+      "atUtc": "2026-10-19T14:55:29.204000+00:00"
+    },
+    {
+      "eventIndex0": 185,
+      "reason": "ROUTINE_DIALOGUE_COMPLETED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 1,
+      "atUtc": "2026-10-19T14:55:31.099000+00:00"
+    },
+    {
+      "eventIndex0": 188,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 2,
+      "atUtc": "2026-10-19T14:55:32.170000+00:00"
+    },
+    {
+      "eventIndex0": 192,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 3,
+      "atUtc": "2026-10-19T14:55:42.780000+00:00"
+    },
+    {
+      "eventIndex0": 194,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 0,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T14:55:47.577000+00:00"
+    },
+    {
+      "eventIndex0": 196,
+      "reason": "HALF_MONTH_ADVANCED",
+      "saved": true,
+      "halfMonth": 1,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:57:20.499000+00:00"
+    },
+    {
+      "eventIndex0": 198,
+      "reason": "CHIEF_GUIDE_POPUP_DISMISSED",
+      "saved": true,
+      "halfMonth": 1,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T14:57:25.101000+00:00"
+    },
+    {
+      "eventIndex0": 200,
+      "reason": "ACTIVITY_MENU_NOTIFICATIONS_READ",
+      "saved": true,
+      "halfMonth": 1,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:01:11.395000+00:00"
+    },
+    {
+      "eventIndex0": 202,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 1,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:01:12.952000+00:00"
+    },
+    {
+      "eventIndex0": 204,
+      "reason": "CHIEF_GUIDE_POPUP_DISMISSED",
+      "saved": true,
+      "halfMonth": 1,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:01:14.058000+00:00"
+    },
+    {
+      "eventIndex0": 206,
+      "reason": "ACTIVITY_MENU_NOTIFICATIONS_READ",
+      "saved": true,
+      "halfMonth": 1,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:01:16.856000+00:00"
+    },
+    {
+      "eventIndex0": 208,
+      "reason": "LEARNING_TRIAL_GOLD_GRANTED",
+      "saved": true,
+      "halfMonth": 1,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:01:16.856000+00:00"
+    },
+    {
+      "eventIndex0": 210,
+      "reason": "CHIEF_GUIDE_POPUP_DISMISSED",
+      "saved": true,
+      "halfMonth": 1,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:01:17.875000+00:00"
+    },
+    {
+      "eventIndex0": 212,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 1,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:01:19.108000+00:00"
+    },
+    {
+      "eventIndex0": 214,
+      "reason": "CHIEF_GUIDE_POPUP_DISMISSED",
+      "saved": true,
+      "halfMonth": 1,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:01:24.653000+00:00"
+    },
+    {
+      "eventIndex0": 216,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 1,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:01:37.615000+00:00"
+    },
+    {
+      "eventIndex0": 218,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 1,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:01:40.308000+00:00"
+    },
+    {
+      "eventIndex0": 220,
+      "reason": "PLAN_CONFIRMED",
+      "saved": true,
+      "halfMonth": 1,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:01:42.117000+00:00"
+    },
+    {
+      "eventIndex0": 223,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 1,
+      "appliedSlots": 1,
+      "atUtc": "2026-10-19T15:01:42.117000+00:00"
+    },
+    {
+      "eventIndex0": 228,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 1,
+      "appliedSlots": 2,
+      "atUtc": "2026-10-19T15:02:03.433000+00:00"
+    },
+    {
+      "eventIndex0": 232,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 1,
+      "appliedSlots": 3,
+      "atUtc": "2026-10-19T15:02:09.436000+00:00"
+    },
+    {
+      "eventIndex0": 236,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 1,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:02:14.298000+00:00"
+    },
+    {
+      "eventIndex0": 238,
+      "reason": "HALF_MONTH_ADVANCED",
+      "saved": true,
+      "halfMonth": 2,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:02:21.487000+00:00"
+    },
+    {
+      "eventIndex0": 240,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 2,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:02:44.839000+00:00"
+    },
+    {
+      "eventIndex0": 242,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 2,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:02:47.425000+00:00"
+    },
+    {
+      "eventIndex0": 244,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 2,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:02:49.981000+00:00"
+    },
+    {
+      "eventIndex0": 246,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 2,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:02:52.562000+00:00"
+    },
+    {
+      "eventIndex0": 248,
+      "reason": "PLAN_CONFIRMED",
+      "saved": true,
+      "halfMonth": 2,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:02:54.361000+00:00"
+    },
+    {
+      "eventIndex0": 250,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 2,
+      "appliedSlots": 1,
+      "atUtc": "2026-10-19T15:02:54.362000+00:00"
+    },
+    {
+      "eventIndex0": 252,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 2,
+      "appliedSlots": 2,
+      "atUtc": "2026-10-19T15:02:59.223000+00:00"
+    },
+    {
+      "eventIndex0": 254,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 2,
+      "appliedSlots": 3,
+      "atUtc": "2026-10-19T15:03:05.177000+00:00"
+    },
+    {
+      "eventIndex0": 256,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 2,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:03:11.160000+00:00"
+    },
+    {
+      "eventIndex0": 258,
+      "reason": "HALF_MONTH_ADVANCED",
+      "saved": true,
+      "halfMonth": 3,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:03:18.299000+00:00"
+    },
+    {
+      "eventIndex0": 260,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 3,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:03:47.926000+00:00"
+    },
+    {
+      "eventIndex0": 262,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 3,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:03:50.505000+00:00"
+    },
+    {
+      "eventIndex0": 264,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 3,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:03:53.127000+00:00"
+    },
+    {
+      "eventIndex0": 266,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 3,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:03:55.652000+00:00"
+    },
+    {
+      "eventIndex0": 268,
+      "reason": "PLAN_CONFIRMED",
+      "saved": true,
+      "halfMonth": 3,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:03:57.432000+00:00"
+    },
+    {
+      "eventIndex0": 270,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 3,
+      "appliedSlots": 1,
+      "atUtc": "2026-10-19T15:03:57.434000+00:00"
+    },
+    {
+      "eventIndex0": 272,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 3,
+      "appliedSlots": 2,
+      "atUtc": "2026-10-19T15:04:02.309000+00:00"
+    },
+    {
+      "eventIndex0": 274,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 3,
+      "appliedSlots": 3,
+      "atUtc": "2026-10-19T15:04:08.279000+00:00"
+    },
+    {
+      "eventIndex0": 276,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 3,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:04:14.276000+00:00"
+    },
+    {
+      "eventIndex0": 278,
+      "reason": "HALF_MONTH_ADVANCED",
+      "saved": true,
+      "halfMonth": 4,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:04:21.374000+00:00"
+    },
+    {
+      "eventIndex0": 280,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 4,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:04:54.045000+00:00"
+    },
+    {
+      "eventIndex0": 282,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 4,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:04:56.594000+00:00"
+    },
+    {
+      "eventIndex0": 284,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 4,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:04:59.203000+00:00"
+    },
+    {
+      "eventIndex0": 286,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 4,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:05:01.780000+00:00"
+    },
+    {
+      "eventIndex0": 288,
+      "reason": "PLAN_CONFIRMED",
+      "saved": true,
+      "halfMonth": 4,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:05:03.578000+00:00"
+    },
+    {
+      "eventIndex0": 290,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 4,
+      "appliedSlots": 1,
+      "atUtc": "2026-10-19T15:05:03.578000+00:00"
+    },
+    {
+      "eventIndex0": 292,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 4,
+      "appliedSlots": 2,
+      "atUtc": "2026-10-19T15:05:08.398000+00:00"
+    },
+    {
+      "eventIndex0": 294,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 4,
+      "appliedSlots": 3,
+      "atUtc": "2026-10-19T15:05:14.382000+00:00"
+    },
+    {
+      "eventIndex0": 296,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 4,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:05:20.350000+00:00"
+    },
+    {
+      "eventIndex0": 298,
+      "reason": "HALF_MONTH_ADVANCED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:05:27.674000+00:00"
+    },
+    {
+      "eventIndex0": 300,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:06:46.463000+00:00"
+    },
+    {
+      "eventIndex0": 302,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:06:49.010000+00:00"
+    },
+    {
+      "eventIndex0": 304,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:06:51.594000+00:00"
+    },
+    {
+      "eventIndex0": 306,
+      "reason": "PLAN_DRAFT_CHANGED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:06:54.209000+00:00"
+    },
+    {
+      "eventIndex0": 308,
+      "reason": "PLAN_CONFIRMED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 0,
+      "atUtc": "2026-10-19T15:06:56.077000+00:00"
+    },
+    {
+      "eventIndex0": 310,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 1,
+      "atUtc": "2026-10-19T15:06:56.077000+00:00"
+    },
+    {
+      "eventIndex0": 312,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 2,
+      "atUtc": "2026-10-19T15:07:00.888000+00:00"
+    },
+    {
+      "eventIndex0": 314,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 3,
+      "atUtc": "2026-10-19T15:07:06.838000+00:00"
+    },
+    {
+      "eventIndex0": 316,
+      "reason": "ACTIVITY_XP_APPLIED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:07:12.858000+00:00"
+    },
+    {
+      "eventIndex0": 319,
+      "reason": "CORE_ENTERED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:07:20.058000+00:00"
+    },
+    {
+      "eventIndex0": 321,
+      "reason": "CORE_PRESENTATION_PERFORMED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:08:28.963000+00:00"
+    },
+    {
+      "eventIndex0": 324,
+      "reason": "CORE_NODE_ADVANCED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:08:30.249000+00:00"
+    },
+    {
+      "eventIndex0": 326,
+      "reason": "CORE_PRESENTATION_PERFORMED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:08:30.949000+00:00"
+    },
+    {
+      "eventIndex0": 329,
+      "reason": "CORE_NODE_ADVANCED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:08:32.271000+00:00"
+    },
+    {
+      "eventIndex0": 331,
+      "reason": "CORE_PRESENTATION_PERFORMED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:08:35.027000+00:00"
+    },
+    {
+      "eventIndex0": 334,
+      "reason": "CORE_NODE_ADVANCED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:08:36.370000+00:00"
+    },
+    {
+      "eventIndex0": 336,
+      "reason": "CORE_PRESENTATION_PERFORMED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:09:34.999000+00:00"
+    },
+    {
+      "eventIndex0": 340,
+      "reason": "CORE_NODE_ADVANCED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:09:36.092000+00:00"
+    },
+    {
+      "eventIndex0": 342,
+      "reason": "CORE_PRESENTATION_PERFORMED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:09:36.943000+00:00"
+    },
+    {
+      "eventIndex0": 351,
+      "reason": "RESPONSIBILITY_CONFIRMED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:10:42.971000+00:00"
+    },
+    {
+      "eventIndex0": 353,
+      "reason": "CORE_PRESENTATION_PERFORMED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:10:43.382000+00:00"
+    },
+    {
+      "eventIndex0": 361,
+      "reason": "STYLE_CONFIRMED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:11:26.508000+00:00"
+    },
+    {
+      "eventIndex0": 365,
+      "reason": "CORE_PRESENTATION_PERFORMED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:11:27.399000+00:00"
+    },
+    {
+      "eventIndex0": 370,
+      "reason": "STAT_CONTINUE_CONFIRMED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:12:55.925000+00:00"
+    },
+    {
+      "eventIndex0": 373,
+      "reason": "CORE_PRESENTATION_PERFORMED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:12:58.754000+00:00"
+    },
+    {
+      "eventIndex0": 376,
+      "reason": "CORE_NODE_ADVANCED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:12:59.901000+00:00"
+    },
+    {
+      "eventIndex0": 378,
+      "reason": "CORE_PRESENTATION_PERFORMED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:13:00.864000+00:00"
+    },
+    {
+      "eventIndex0": 381,
+      "reason": "CORE_NODE_ADVANCED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:13:01.928000+00:00"
+    },
+    {
+      "eventIndex0": 383,
+      "reason": "CORE_PRESENTATION_PERFORMED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:13:02.834000+00:00"
+    },
+    {
+      "eventIndex0": 386,
+      "reason": "CORE_NODE_ADVANCED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:13:04.010000+00:00"
+    },
+    {
+      "eventIndex0": 390,
+      "reason": "CORE_PRESENTATION_PERFORMED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:13:05.769000+00:00"
+    },
+    {
+      "eventIndex0": 393,
+      "reason": "CORE_NODE_ADVANCED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:13:07.007000+00:00"
+    },
+    {
+      "eventIndex0": 395,
+      "reason": "CORE_PRESENTATION_PERFORMED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:14:24.375000+00:00"
+    },
+    {
+      "eventIndex0": 398,
+      "reason": "CORE_NODE_ADVANCED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:14:25.073000+00:00"
+    },
+    {
+      "eventIndex0": 400,
+      "reason": "CORE_PRESENTATION_PERFORMED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:14:25.917000+00:00"
+    },
+    {
+      "eventIndex0": 406,
+      "reason": "EVENT_COMPLETED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:14:27.050000+00:00"
+    },
+    {
+      "eventIndex0": 410,
+      "reason": "CORE_NODE_ADVANCED_V3",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:14:27.052000+00:00"
+    },
+    {
+      "eventIndex0": 412,
+      "reason": "CORE_RETURNED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:14:28.270000+00:00"
+    },
+    {
+      "eventIndex0": 414,
+      "reason": "COMBAT_ENTERED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:14:28.270000+00:00"
+    },
+    {
+      "eventIndex0": 418,
+      "reason": "COMBAT_ENTRY_NARRATION_COMPLETED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:14:29.032000+00:00"
+    },
+    {
+      "eventIndex0": 422,
+      "reason": "COMBAT_GUIDE_STEP",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:15:41.470000+00:00"
+    },
+    {
+      "eventIndex0": 424,
+      "reason": "COMBAT_GUIDE_STEP",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:15:42.608000+00:00"
+    },
+    {
+      "eventIndex0": 426,
+      "reason": "COMBAT_GUIDE_STEP",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:15:43.760000+00:00"
+    },
+    {
+      "eventIndex0": 428,
+      "reason": "COMBAT_GUIDE_STEP",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:15:44.943000+00:00"
+    },
+    {
+      "eventIndex0": 430,
+      "reason": "COMBAT_TURN",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:16:54.727000+00:00"
+    },
+    {
+      "eventIndex0": 432,
+      "reason": "COMBAT_TURN",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:16:57.204000+00:00"
+    },
+    {
+      "eventIndex0": 434,
+      "reason": "COMBAT_TURN",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:18:09.375000+00:00"
+    },
+    {
+      "eventIndex0": 436,
+      "reason": "COMBAT_TURN",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:18:11.813000+00:00"
+    },
+    {
+      "eventIndex0": 438,
+      "reason": "COMBAT_TURN",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:18:16.272000+00:00"
+    },
+    {
+      "eventIndex0": 440,
+      "reason": "COMBAT_TURN",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:18:18.751000+00:00"
+    },
+    {
+      "eventIndex0": 442,
+      "reason": "COMBAT_TURN",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:18:46.149000+00:00"
+    },
+    {
+      "eventIndex0": 444,
+      "reason": "COMBAT_TURN",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:18:48.587000+00:00"
+    },
+    {
+      "eventIndex0": 446,
+      "reason": "COMBAT_TURN",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:18:53.290000+00:00"
+    },
+    {
+      "eventIndex0": 448,
+      "reason": "COMBAT_TURN",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:18:55.745000+00:00"
+    },
+    {
+      "eventIndex0": 450,
+      "reason": "COMBAT_TURN",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:19:00.450000+00:00"
+    },
+    {
+      "eventIndex0": 452,
+      "reason": "COMBAT_TURN",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:19:02.942000+00:00"
+    },
+    {
+      "eventIndex0": 454,
+      "reason": "COMBAT_TURN",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:19:07.580000+00:00"
+    },
+    {
+      "eventIndex0": 456,
+      "reason": "COMBAT_TURN",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:19:10.029000+00:00"
+    },
+    {
+      "eventIndex0": 458,
+      "reason": "DEMO_SEVEN_TURNS_ENDED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:19:12.094000+00:00"
+    },
+    {
+      "eventIndex0": 462,
+      "reason": "COMBAT_AFTERMATH",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:19:52.354000+00:00"
+    },
+    {
+      "eventIndex0": 464,
+      "reason": "DEMO_ENDING_COMPLETED",
+      "saved": true,
+      "halfMonth": 5,
+      "appliedSlots": 4,
+      "atUtc": "2026-10-19T15:19:52.354000+00:00"
+    }
+  ],
+  "boundaries": [
+    "Original Unity unchanged by this task",
+    "Clone unchanged by this task",
+    "Site checkout unchanged by this task",
+    "No Notion update",
+    "No deployment",
+    "Only report-folder evidence copies and browser_qa_summary.json written"
+  ]
+}

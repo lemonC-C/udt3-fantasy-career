@@ -1,0 +1,14 @@
+﻿using System;
+using System.IO;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.DebugTools;
+namespace UDT3.EditorTools {public static class DemoSimulationParityAudit {
+public static void Execute(){if(Application.companyName!="UDT3_PrologueAudit")throw new Exception("isolated only");var random=new System.Random(20261015);var proto=MemoryCombatPrototype.Load();int checks=0;for(int sample=0;sample<3000;sample++){
+var b=new[]{random.Next(1,11),random.Next(1,11),random.Next(1,11)};int e0=random.Next(6),e1=random.Next(6-e0);var e=new[]{e0,e1,5-e0-e1};int comp=random.Next(10,101),offset=random.Next(4),policy=random.Next(2),boost=random.Next(-1,7);var actionAxes=new int[7];var choices=new int[7];var actions=new CombatActionDefinition[7];for(int t=0;t<7;t++){actionAxes[t]=random.Next(3);choices[t]=random.Next(3);actions[t]=proto.actions[actionAxes[t]*4];}
+var cards=boost<0?new CombatCardDefinition[0]:new[]{new CombatCardDefinition("simulation-card","검증 기억","검증용 입력",new CombatVector(2,2,2))};var def=CombatEncounterDefinition.CreateAxisSelection(cards,actions,new CombatVector(e[0],e[1],e[2]),comp,comp+offset,new CombatVector(b[0],b[1],b[2]),(CombatAxisComparison)policy);if(!MemoryCombatSession.TryCreate(def,out var session,out var reason))throw new Exception(reason);
+for(int t=0;t<7&&!session.IsFinished;t++){if(!session.TryDecide(t,(CombatAxis)choices[t],t==boost?0:-1,out var receipt,out reason))throw new Exception(reason);if(receipt.BaseAxisValue!=b[choices[t]]||receipt.BoostAxisValue!=(t==boost?2:0))throw new Exception("one-turn vector mismatch");checks++;if(!session.IsFinished&&!session.TryAdvanceTurn(out reason))throw new Exception(reason);}
+int expected=DemoCardSimulation.Run(b,e,comp,offset,policy,actionAxes,choices,boost);if((int)session.Outcome-1!=expected)throw new Exception("simulation vs production sample="+sample);checks++;}
+string text="PASS samples=3000 checks="+checks+" | production MemoryCombatSession differential | sum5, +0..3,222,0/1card,2comparisons | no production saves";File.WriteAllText("D:/unity/project/UDT3/UDT3/Tools/CombatDemoSimulation_20261015/UNITY-PARITY.txt",text);Debug.Log("DEMO SIMULATION PARITY "+text);
+}}}

@@ -1,0 +1,64 @@
+{
+  "status": "READY_AWAITING_ROOT_PACKAGE_PATH",
+  "harness": "D:/unity/project/UDT3/Review/web_progressive_start_20261029/validate_progressive_web.py",
+  "commandTemplate": "python -u validate_progressive_web.py --package-root <root-approved-package> --strict-autoplay --interactive --out <fresh-evidence-directory>",
+  "scope": "Real browser input and observation only. No Unity/project/Site edits and no game API, save or PlayerPrefs injection.",
+  "primaryContext": [
+    "Navigate in a fresh anonymous Edge context; no keyboard, mouse, Playwright evaluate or input probes before actual Start.",
+    "Observe initial preparing state: Start disabled, Unity canvas has layout but opacity 0 and pointer-events none, telemetry OFF, document activation false.",
+    "wait-ready; checkpoint cold-prepared; record total transferred bytes and compare packaged startupBytes. Assert no LIFE media requested before trusted Start.",
+    "Capture lightweight prepared HTML title through CDP without granting activation.",
+    "Actual trusted Start; observe pointer-release-to-playing and first visible frames. Real Unity AudioContext must become running, not merely the host unlock context.",
+    "Assert no second base/loader/framework/wasm download caused by Start; inspect before/after Unity instance evidence supplied by harness.",
+    "Open New Game, use visible native Korean name input, confirm, and play all 37 prologue pages through real held click batches.",
+    "At home verify background, guide, world map and village-square confirmation; complete two chief choices using top options.",
+    "Plan first-slot Huram visit, second-slot basic physical training, two solo rests; execute. Read Huram visit and select one normal visible choice.",
+    "Capture Huram portrait, role text, first real visit illustration, affinity 0 to 4 and Next button.",
+    "Reload the same QA context, wait-ready, trusted Start, title Continue, select visible automatic save; verify same completed visit result restored.",
+    "Close browser/server and write a bounded findings report with exact reached screens, network phases, audio evidence and unplayed paths."
+  ],
+  "secondaryContext": {
+    "status": "WAITING_HARNESS_LIFE_NETWORK_RULE_SUPPORT",
+    "requiredNetworkControls": ["Delay selected LIFE response until explicit release", "Fail LIFE once then allow Retry request", "Record fault actions separately from telemetry and unexpected runtime errors"],
+    "flow": [
+      "Fresh second context. Verify no LIFE request before Start, install LIFE delay/fail-once rule without any page activation.",
+      "Optional hidden-input probe runs here and is explicitly marked trusted pre-start input; do not use its audio result as first-gesture proof.",
+      "Start and enter prologue while LIFE is paused/failed; verify prologue remains playable and home waits for media instead of rendering missing assets or advancing rewards.",
+      "For delay: release network request and verify home proceeds normally.",
+      "For failure: reach media retry overlay, capture, use its actual Retry button after rule permits the next request, verify eventual home/map with no duplicate calendar/XP/choice progress.",
+      "Expected injected network failures remain labeled expected. New independent errors are investigated and reported."
+    ]
+  },
+  "knownCoordinates1280x720": {
+    "warning": "Coordinates are only prior UI references; verify current screenshots and transition readiness.",
+    "titleNewGame": [640, 398],
+    "titleContinue": [640, 449],
+    "nameInput": [624, 252],
+    "characterConfirm": [772, 632],
+    "prologueAdvanceAnyScreen": [936, 435],
+    "safeDialogueAdvanceOutsideChoices": [1000, 600],
+    "initialHomeVisit": [640, 401],
+    "villageSquare": [705, 440],
+    "mapConfirmYes": [540, 402],
+    "chiefFirstTopChoice": [640, 293],
+    "chiefSecondTopChoice": [640, 326],
+    "homeSchedule": [640, 325],
+    "calendarSlotCenters": [[875, 220], [875, 286], [875, 350], [875, 416]],
+    "activityVisit": [570, 365],
+    "huramMap": [1037, 357],
+    "activityTraining": [147, 365],
+    "basicTrainingCard": [117, 300],
+    "activitySoloRest": [710, 350],
+    "planExecute": [767, 632],
+    "huramThirdChoice": [640, 426],
+    "titleAutomaticSave": [640, 216]
+  },
+  "inputTiming": {"holdMs": 400, "screenTransitionAfterMs": 1400, "dialogueAfterMs": 350, "batchMaxMs": 45000},
+  "reportingLimits": [
+    "AudioContext running proves browser activation, not measured audible clip quality.",
+    "Cold and warm navigation totals must be separated; a whole-session sum is not initial download size.",
+    "A normal native-input string test does not automate OS Korean IME composition keystrokes.",
+    "C01, combat and ending are not claimed runtime-tested unless actually reached in this run.",
+    "A passing prepared event alone does not prove home/portrait/result AssetBundle binding; actual normal play remains necessary."
+  ]
+}

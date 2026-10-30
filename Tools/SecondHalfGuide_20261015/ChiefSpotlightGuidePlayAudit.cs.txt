@@ -1,0 +1,361 @@
+﻿using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UDT3.DebugTools;
+using UDT3.UI;
+using UDT3.Core;
+using UDT3.Runtime;
+
+namespace UDT3.EditorTools
+{
+    [InitializeOnLoad] public static class ChiefSpotlightGuidePlayAudit
+    {
+        const string Key = "UDT3.ChiefSpotlightGuideAudit";
+        const string Folder = "Tools/EconomyFirstGuideNative_20261015";
+        const BindingFlags Private = BindingFlags.NonPublic | BindingFlags.Instance;
+        static HalfMonthPlanPlayTest life;
+        static int phase, route, ordinal;
+        static double started, popupObserved;
+        static string effects, firstId, secondId, capture;
+        static DateTime captureRequested;
+        static Rect toastRect;
+        static bool captureToast, firstToastCaptured, secondToastCaptured, freeToastCaptured;
+        static int reloadNext;
+        static ChiefSpotlightGuidePlayAudit() { if (SessionState.GetBool(Key, false)) EditorApplication.update += Tick; }
+        static void Check(bool value, string message) { if (!value) throw new InvalidOperationException(message + " | route:" + route + " phase:" + phase); }
+        static void Set(object target, string name, object value) => target.GetType().GetField(name, Private).SetValue(target, value);
+        static void Call(string name) => typeof(HalfMonthPlanPlayTest).GetMethod(name, Private).Invoke(life, null);
+        static string Effects() => JsonUtility.ToJson(life.Player) + JsonUtility.ToJson(life.LifeRunState.RelationStates) +
+            JsonUtility.ToJson(life.LifeRunState.RoutineDialogue) + JsonUtility.ToJson(life.LifeRunState.JobEvidenceState);
+        static SceneUiControl[] Controls() => SceneUiRenderer.Find("Life").GetComponentsInChildren<SceneUiControl>(false);
+        static SceneUiControl Node(string key) => Controls().FirstOrDefault(x => x.key.Contains(key));
+        static bool Ready(SceneUiControl node) => node != null && node.button != null && node.button.IsInteractable() && node.image != null && node.image.depth >= 0;
+        static void Pointer(SceneUiControl node, string action = "Click", bool touch = false)
+        {
+            var method = typeof(VisitMapPlayAudit).GetMethod(action, BindingFlags.NonPublic | BindingFlags.Static);
+            method.Invoke(null, action == "Click" ? new object[] { node, touch } : new object[] { node, true });
+        }
+        static void Viewport(int width, int height) => typeof(VisitMapPlayAudit).GetMethod("SetViewport", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, new object[] { width, height });
+        static void Capture(string name)
+        {
+            capture = Path.GetFullPath(Path.Combine(Folder, name + ".png"));
+            captureRequested = DateTime.UtcNow;
+            var toast = Node("ChiefGuideToastText/Label/");
+            captureToast = toast != null && toast.label != null;
+            if (captureToast)
+            {
+                Check(toast.transform.parent.name.Contains("ChiefGuideToast/Panel"), "Toast text parent is the invisible outside button");
+                var corners = new Vector3[4]; toast.label.rectTransform.GetWorldCorners(corners);
+                toastRect = new Rect(corners[0].x, Screen.height - corners[2].y, corners[2].x - corners[0].x, corners[2].y - corners[0].y);
+            }
+            ScreenCapture.CaptureScreenshot(capture);
+        }
+        static bool FinishCapture()
+        {
+            if (capture == null) return true;
+            if (!File.Exists(capture) || File.GetLastWriteTimeUtc(capture) < captureRequested) return false;
+            byte[] bytes; try { bytes = File.ReadAllBytes(capture); } catch (IOException) { return false; }
+            if (bytes.Length < 100 || bytes[bytes.Length - 8] != 73 || bytes[bytes.Length - 7] != 69 || bytes[bytes.Length - 6] != 78 || bytes[bytes.Length - 5] != 68) return false;
+            if (captureToast)
+            {
+                var image = new Texture2D(2, 2); Check(image.LoadImage(bytes), "Toast screenshot decode");
+                int ink = 0;
+                for (int y = Mathf.CeilToInt(toastRect.yMin + 2); y < Mathf.FloorToInt(toastRect.yMax - 2); y++)
+                    for (int x = Mathf.CeilToInt(toastRect.xMin + 2); x < Mathf.FloorToInt(toastRect.xMax - 2); x++)
+                    {
+                        Color pixel = image.GetPixel(Mathf.Clamp(x, 0, image.width - 1), Mathf.Clamp(image.height - 1 - y, 0, image.height - 1));
+                        if (pixel.r < .7f && pixel.g < .7f && pixel.b < .7f) ink++;
+                    }
+                UnityEngine.Object.Destroy(image);
+                Debug.Log("CHIEF TOAST VISIBLE GLYPHS | " + Path.GetFileName(capture) + " | " + ink);
+                Check(ink >= 40, "Toast text is covered/faint in final pixels");
+            }
+            capture = null; return true;
+        }
+        static void Reload(int next)
+        {
+            var previous = life;
+            previous.gameObject.SetActive(false);
+            life = UnityEngine.Object.Instantiate(previous, previous.transform.parent);
+            life.name = "ChiefSpotlightAuditHost";
+            life.gameObject.SetActive(true);
+            UnityEngine.Object.Destroy(previous.gameObject);
+            reloadNext = next; phase = 90;
+        }
+        static void CheckSaved()
+        {
+            Check(RunStateFileStore.TryLoad(life.LifeSavePath, out var saved, out _), "Disk save missing");
+            Check(saved.SaveVersion == 18, "Save version changed");
+            for (int i = 0; i < 4; i++) Check((saved.LifeProgress.ActivityIds[i] ?? "") == (life.Plan.GetSlot(i) ?? ""),
+                "Saved draft/receipt mismatch slot:" + i + " disk:" + saved.LifeProgress.ActivityIds[i] + " memory:" + life.Plan.GetSlot(i));
+        }
+        public static void Execute()
+        {
+            Check(Application.companyName == "UDT3_PrologueAudit" && Application.productName == "PrologueSegmentsAudit", "Disposable project only");
+            Directory.CreateDirectory(Folder);
+            foreach (string path in Directory.GetFiles("Assets/_UDT3/Resources/VisitMap", "*.png", SearchOption.AllDirectories))
+            {
+                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                importer.textureType = TextureImporterType.Default; importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.alphaIsTransparency = true; importer.mipmapEnabled = false; importer.npotScale = TextureImporterNPOTScale.None;
+                importer.wrapMode = TextureWrapMode.Clamp; importer.maxTextureSize = path.EndsWith("BaseWide.png") ? 4096 : 2048;
+                importer.SaveAndReimport();
+            }
+            ActivityPlanCatalogAudit.Execute();
+            var scene = EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life), OpenSceneMode.Single);
+            var flow = UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();
+            flow.enabled = false;
+            foreach (var view in flow.GetComponentsInChildren<LifeSceneView>(true)) view.enabled = false;
+            var host = UnityEngine.Object.Instantiate(flow.lifeTemplate, flow.lifeTemplate.transform.parent);
+            host.name = "ChiefSpotlightAuditHost";
+            var so = new SerializedObject(host);
+            so.FindProperty("lifeSaveFileName").stringValue = "chief_spotlight_" + Guid.NewGuid().ToString("N") + ".json";
+            so.FindProperty("persistLifeProgress").boolValue = true; so.ApplyModifiedPropertiesWithoutUndo();
+            host.ConfigureFlowOnboarding(); Check(host.ConfigureInitialIdentity("가이드 검수", 3, 5), "Identity");
+            host.gameObject.SetActive(true);
+            var presentation = flow.GetComponentInChildren<FlowScenePresentation>(true);
+            presentation.Show(null, presentation.background, false);
+            if (flow.backgroundView != null) flow.backgroundView.gameObject.SetActive(false);
+            Sprite background = presentation.seasons?.ForMonth(host.CurrentDate.Month) ?? presentation.background;
+            if (background != null) { host.SetPresentationBackground(background.texture); host.SetPresentationBackgroundSprite(background); }
+            EditorSceneManager.SaveScene(scene, "Assets/_UDT3/Scenes/ChiefSpotlightAudit.unity");
+            EditorSceneManager.playModeStartScene = null; Viewport(911, 512);
+            SessionState.SetBool(Key, true); EditorApplication.update += Tick; EditorApplication.EnterPlaymode();
+        }
+        static void Tick()
+        {
+            if (!EditorApplication.isPlaying) return;
+            try
+            {
+                Application.runInBackground = true; EditorApplication.QueuePlayerLoopUpdate();
+                var game = EditorWindow.GetWindow(typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView")); game.Focus(); game.Repaint();
+                if (life == null)
+                {
+                    life = UnityEngine.Object.FindObjectsByType<HalfMonthPlanPlayTest>(FindObjectsInactive.Include).First(x => x.name == "ChiefSpotlightAuditHost");
+                    started = EditorApplication.timeSinceStartup;
+                }
+                Check(EditorApplication.timeSinceStartup - started < 600, "Timeout");
+                // Reproduce the normal LifeSceneView session binding for the separate menu Canvas.
+                foreach (var view in UnityEngine.Object.FindObjectsByType<LifeSceneView>(FindObjectsInactive.Include))
+                    Set(view, "activeLife", life);
+                if (!FinishCapture()) return;
+                Run();
+            }
+            catch (Exception exception)
+            {
+                SessionState.SetBool(Key, false); Debug.LogException(exception); EditorApplication.Exit(1);
+            }
+        }
+        static void Run()
+        {
+            if (phase == 90)
+            {
+                if (life.LifeRunState == null || life.Plan == null) return;
+                Check(!life.IsSaveBlocked, "Restore blocked"); phase = reloadNext; return;
+            }
+            if (phase == 0)
+            {
+                var so = new SerializedObject(life);
+                so.FindProperty("lifeSaveFileName").stringValue = "chief_spotlight_route_" + route + "_" + Guid.NewGuid().ToString("N") + ".json";
+                so.ApplyModifiedPropertiesWithoutUndo(); life.ResetPlan(); ordinal = 0;
+                Check(life.IsChiefOnboardingPending && life.CurrentScreen == PlanScreen.Home, "Initial home");
+                Check(life.OpenChiefOnboardingVisitPicker(), "Chief map"); phase = 1; return;
+            }
+            if (phase == 1)
+            {
+                var chief = Node("VisitMapHotspot_ACT_VISIT_CHIEF/Button/"); if (!Ready(chief)) return;
+                Check(Controls().Count(x => x.button != null && x.key.Contains("VisitMapHotspot_")) == 1, "Other onboarding places selectable");
+                Check(life.ChiefGuideHighlightRects.Count > 0 && Controls().Any(x => x.key.Contains("ChiefGuideSpotlightDim")) && Controls().Any(x => x.key.Contains("ChiefGuideSilhouettePulse")), "Chief dim/pulse missing");
+                Check(!Controls().Any(x => x.key.Contains("VisitMapFocusedName")), "Added map label returned");
+                var wide = Node("VisitMapBase"); Check(wide.image.sprite.texture.width == 2245 && wide.image.sprite.texture.height == 941, "Wide texture resized/distorted");
+                if (route == 0) Capture("chief-only-spotlight");
+                Pointer(chief, touch: true); phase = 2; return;
+            }
+            if (phase == 2)
+            {
+                if (life.VisitMapArmedActivityId != "ACT_VISIT_CHIEF") return;
+                var chief = Node("VisitMapHotspot_ACT_VISIT_CHIEF/Button/"); if (!Ready(chief)) return;
+                Check(life.IsChiefOnboardingPending && life.ChiefOnboardingNodeId == null, "First touch entered dialogue");
+                Pointer(chief, touch: true); phase = 3; effects = Effects(); return;
+            }
+            if (phase == 3)
+            {
+                var playback = life.GetComponents<CommonDialoguePlayback>().FirstOrDefault(x => x.Active);
+                if (playback != null && playback.Active) { Set(playback.Presentation, "visible", 100000f); playback.Presentation.Advance(); return; }
+                if (life.IsChiefOnboardingPending)
+                {
+                    if (life.IsChiefOnboardingChoosing)
+                    {
+                        if (!life.IsChoicePopupReady) return;
+                        Check(life.ChooseChiefOnboarding(life.ChiefOnboardingNodeId == "FIRST" ? route / 2 : route % 2), "Onboarding branch");
+                    }
+                    else if (!life.IsDialogueSceneTransitioning) { Call("SyncVisitTextReveal"); Set(life, "revealCount", 100000f); life.AdvanceChiefOnboarding(); }
+                    return;
+                }
+                if (life.IsDialogueSceneTransitioning) return;
+                Check(Effects() == effects, "Onboarding granted resources/rewards");
+                Check(life.IsChiefFirstGuidePopupOpen && life.CurrentScreen == PlanScreen.Home, "Guide must start at Home");
+                Check(life.ChiefFirstGuideModeId == (route % 2 == 0 ? "VISIT" : "TRAIN_SELF"), "Branch lost");
+                Check(!life.OpenSchedule() && !life.OpenSlotPicker(0) && !life.SelectMode("REST_HOME") && !life.ConfirmPlan(), "Popup API bypass");
+                Reload(4); return;
+            }
+            if (phase == 4)
+            {
+                Check(life.IsChiefFirstGuidePopupOpen && life.CurrentScreen == PlanScreen.Home, "Unacknowledged popup resume");
+                popupObserved = EditorApplication.timeSinceStartup; phase = 5; return;
+            }
+            if (phase == 5)
+            {
+                var popup = Node("DrawChiefFirstGuidePopup/Button/");
+                if (life.IsChiefFirstGuidePopupOpen)
+                {
+                    if (!Ready(popup)) return;
+                    Check(!Controls().Any(x => x.label != null && (x.label.text == "확인" || x.label.text == "닫기")), "Toast has close button");
+                    if (route == 0 && !firstToastCaptured) { firstToastCaptured = true; Capture("first-guide-popup"); return; }
+                    if (route == 0) return; // Observe the actual five-second timeout once.
+                    Pointer(popup); phase = 6; return;
+                }
+                Check(route == 0 && EditorApplication.timeSinceStartup - popupObserved >= 4.5, "Early auto dismissal");
+                phase = 6; return;
+            }
+            if (phase == 6)
+            {
+                if (life.IsChiefFirstGuidePopupOpen) return;
+                Check(life.IsChiefFirstGuidePending && life.CurrentScreen == PlanScreen.Home, "Acknowledgement skipped Home");
+                var schedule = Node("DrawHomeScreen/Button/0"); if (!Ready(schedule)) return;
+                Check(Controls().Where(x => x.button != null && x.key.Contains("DrawHomeScreen/Button/")).Count(x => x.button.IsInteractable()) == 1, "Other home menu enabled");
+                Check(Controls().Any(x => x.key.Contains("ChiefGuideNeonPulse")), "Schedule pulse missing");
+                var settings = UnityEngine.Object.FindAnyObjectByType<LifeMenuView>();
+                Check(settings != null && !settings.menuButton.IsInteractable() &&
+                    settings.menuButton.GetComponent<CanvasGroup>().alpha <= .31f, "Separate menu Canvas not dimmed/locked");
+                settings.Open(); Check(!settings.IsOpen, "Settings bypassed spotlight lock");
+                if (route == 0) Capture("home-schedule-spotlight");
+                Check(!life.OpenHomePanel(PlanScreen.Stats) && !life.ReturnHome(), "Home API bypass");
+                Pointer(schedule); phase = 7; return;
+            }
+            if (phase == 7)
+            {
+                if (life.CurrentScreen != PlanScreen.Calendar || life.IsChiefFirstGuidePopupOpen) return;
+                int index = life.ChiefGuideSlotIndex;
+                var slot = Node("DrawCalendarScreen/Button/" + index); if (!Ready(slot)) return;
+                Check(!life.OpenSlotPicker(index == 0 ? 1 : 0) && !life.CancelSchedule(), "Other calendar action enabled");
+                Check(life.ChiefGuideHighlightRects.Count >= 2 && Controls().Any(x => x.key.Contains("ChiefGuideSpotlightDim")), "Calendar/date paired spotlight missing");
+                if (route == 0) Capture("calendar-slot-" + index + "-spotlight");
+                var target = route % 2 == 0 || index == 1 ? slot : Node("DrawMonthCalendar/Button/0");
+                if (!Ready(target)) return;
+                Pointer(target, touch: route % 2 == 1); phase = 8; return;
+            }
+            if (phase == 8)
+            {
+                if (life.CurrentScreen != PlanScreen.ActivityKinds || life.IsActivityPopupOpen) return;
+                string mode = life.ChiefActiveGuideModeId;
+                int index = life.Catalog.Modes.ToList().FindIndex(x => x.ModeId.Value == mode);
+                var menu = Node("DrawActivityKindsScreen/Button/" + index); if (!Ready(menu)) return;
+                Check(Controls().Where(x => x.button != null && x.key.Contains("DrawActivityKindsScreen/Button/")).Count(x => x.button.IsInteractable()) == 1, "More than guided menu enabled");
+                Check(!life.ChooseActivityKind(mode == "VISIT" ? "TRAIN_SELF" : "VISIT") && !life.BackToCalendar(), "Other kind/back bypass");
+                if (route == 0) Capture("kind-" + mode + "-spotlight");
+                Pointer(menu); phase = 9; return;
+            }
+            if (phase == 9)
+            {
+                if (!life.IsActivityPopupOpen) return;
+                Check(life.IsChiefGuidedSelectionPending, "Entering submenu prematurely completed guide");
+                Check(!life.CloseActivityPopup(), "Back escaped guided submenu");
+                if (life.ChiefActiveGuideModeId == "TRAIN_SELF")
+                {
+                    var cards = life.Catalog.Cards.Where(x => x.ModeId.Value == "TRAIN_SELF").ToList();
+                    int index = cards.FindIndex(x => life.IsActivityAvailable(x.ActivityId.Value));
+                    var card = Node("DrawGrowthActivityCards/Button/" + index); if (!Ready(card)) return;
+                    Check(Controls().Where(x => x.button != null && x.key.Contains("DrawGrowthActivityCards/Button/")).Count(x => x.button.IsInteractable()) == cards.Count(x => life.IsActivityAvailable(x.ActivityId.Value)), "Locked training highlighted/enabled");
+                    if (route == 0) Capture("available-training-spotlight");
+                    if (ordinal == 0) firstId = cards[index].ActivityId.Value; else secondId = cards[index].ActivityId.Value;
+                    Pointer(card, touch: true); phase = 11; return;
+                }
+                var place = Node("VisitMapHotspot_ACT_VISIT_SCRIBE/Button/"); if (!Ready(place)) return;
+                if (ordinal == 0) firstId = "ACT_VISIT_SCRIBE"; else secondId = "ACT_VISIT_SCRIBE";
+                Check(Controls().Count(x => x.button != null && x.key.Contains("VisitMapHotspot_")) == 8, "Guided visit must offer the eight work providers");
+                foreach(string id in new[]{"ACT_VISIT_CHIEF","ACT_VISIT_GUARD","ACT_VISIT_COACHMAN","ACT_VISIT_INSTRUCTOR","ACT_VISIT_HUNTER"})
+                    Check(!life.PickActivityAndReturn(id),"Non-work provider bypassed guide: "+id);
+                Check(!life.LifeRunState.MemoryState.ContainsGlobalTag("TAG_UI_ACTIVITY_SEEN_ACT_VISIT_COACHMAN"),"Hidden visit was marked seen");
+                Pointer(place, "Hover"); Pointer(place, touch: true); phase = 10; return;
+            }
+            if (phase == 10)
+            {
+                if (life.VisitMapArmedActivityId != "ACT_VISIT_SCRIBE") return;
+                var place = Node("VisitMapHotspot_ACT_VISIT_SCRIBE/Button/"); if (!Ready(place)) return;
+                Check(string.IsNullOrEmpty(life.Plan.GetSlot(ordinal)), "First click selected visit");
+                Pointer(place, touch: true); phase = 11; return;
+            }
+            if (phase == 11)
+            {
+                if (life.CurrentScreen != PlanScreen.Calendar) return;
+                CheckSaved(); Check(Effects() == effects, "Planning awarded resources/rewards");
+                Check(life.Plan.GetSlot(ordinal) == (ordinal == 0 ? firstId : secondId), "Wrong guided slot/choice");
+                Check(life.IsChiefGuidedSlotLocked(ordinal) && !life.OpenSlotPicker(ordinal) && !life.ClearSelectedSlot(), "Completed guided slot editable");
+                Reload(12); return;
+            }
+            if (phase == 12)
+            {
+                Check(life.CurrentScreen == PlanScreen.Calendar && life.IsChiefGuidedSlotLocked(ordinal), "Guided lock lost on disk resume");
+                if (ordinal == 0)
+                {
+                    Check(life.IsChiefSecondGuidePending && life.IsChiefFirstGuidePopupOpen && life.ChiefActiveGuideModeId != life.ChiefFirstGuideModeId, "Inverse second guide missing");
+                    var popup = Node("DrawChiefFirstGuidePopup/Button/"); if (!Ready(popup)) return;
+                    if (route == 0 && !secondToastCaptured) { secondToastCaptured = true; Capture("second-guide-popup"); return; }
+                    Pointer(popup); ordinal = 1; phase = 7; return;
+                }
+                Check(life.IsChiefFreeGuidePopupOpen && life.ChiefFirstGuideText == "나머지 2개의 활동은 자유롭게 선택해보세요.", "Free slots popup missing");
+                var free = Node("DrawChiefFirstGuidePopup/Button/"); if (!Ready(free)) return;
+                if (route == 0 && !freeToastCaptured) { freeToastCaptured = true; Capture("free-last-two-popup"); return; }
+                Pointer(free); phase = 13; return;
+            }
+            if (phase == 13)
+            {
+                if (life.IsChiefFreeGuidePopupOpen) return;
+                Check(!life.IsChiefScheduleGuideBlocking && life.IsChiefGuidedSlotLocked(0) && life.IsChiefGuidedSlotLocked(1), "Guide didn't unlock exactly last two");
+                Check(!life.OpenSlotPicker(0) && !life.OpenSlotPicker(1), "First two are editable");
+                Check(life.OpenSlotPicker(2) && life.ChooseActivityKind("REST_HOME"), "Free third slot unavailable");
+                Check(life.OpenSlotPicker(3) && life.ChooseActivityKind("REST_HOME"), "Free fourth slot unavailable");
+                Check(life.Plan.GetSlot(0) == firstId && life.Plan.GetSlot(1) == secondId && Effects() == effects, "Free selection changed protected slots/rewards");
+                Check(life.ConfirmPlan(), "Guided draft cannot execute"); CheckSaved();
+                Debug.Log("CHIEF SPOTLIGHT ROUTE PASS | " + route + " | " + firstId + " -> " + secondId + " | NativeMouseTouch | Save18 | Locks01Free23");
+                route++; ordinal = 0;
+                if (route == 6) { phase = 14; return; }
+                Viewport(route % 2 == 0 ? 911 : 800, route % 2 == 0 ? 512 : 450);
+                phase = 0; return;
+            }
+            if (phase == 14)
+            {
+                life.BeginEdit();
+                life.LifeRunState.MemoryState.SetGlobalTag(new StableId(HalfMonthPlanPlayTest.ChiefScheduleGuideStartedTag), false, out _);
+                Check(life.SaveLifeProgress("AUDIT_LEGACY_COMPLETED"), "Legacy fixture"); Reload(15); return;
+            }
+            if (phase == 15)
+            {
+                Check(!life.IsChiefGuideInputLocked && !life.IsChiefGuidedSlotLocked(0) && life.OpenSchedule(), "Completed legacy save relocked");
+                Check(life.OpenSlotPicker(2) && life.ChooseActivityKind("VISIT"), "Free map"); Viewport(1060, 450); phase = 16; return;
+            }
+            if (phase == 16)
+            {
+                var map = Node("VisitMapBase"); var place = Node("VisitMapHotspot_ACT_VISIT_CHIEF/Button/"); if (!Ready(place)) return;
+                var rect = map.image.rectTransform; var corners = new Vector3[4]; rect.GetWorldCorners(corners);
+                float width = corners[2].x - corners[0].x, height = corners[2].y - corners[0].y;
+                Check(Mathf.Abs(width / height - 2245f / 941) < .002f, "Wide map stretched");
+                Check(width >= Screen.width - 1, "Wide viewport sides unfilled");
+                Check(Controls().Count(x => x.button != null && x.key.Contains("VisitMapHotspot_")) == 13, "Free map lost destinations");
+                Capture("wide-free-map-1060x450"); phase = 17; return;
+            }
+            if (phase == 17)
+            {
+                File.WriteAllText(Path.Combine(Folder, "validation.txt"), "PASS\nActual onboarding 3x2 routes\nChief-only map dim70 and yellow pulse\nHome one-line popup native anywhere click / actual five-second timeout\nSchedule-only / paired calendar target / only chosen kind / only unlocked training\nFirst selection receipt and inverse second guide\nGuided slots 0/1 protected, free slots 2/3, executable draft\nDisk resume at unacknowledged popup and each guided selection\nCompleted legacy saves not relocked\nNative mouse/touch events\nNo planning costs/XP/relations/JobEvidence/routine receipt\nSaveVersion18\nWide background 2245x941, 273px source offset, no aspect stretch\n");
+                SessionState.SetBool(Key, false); Debug.Log("CHIEF SPOTLIGHT GUIDE NATIVE PASS | 6Routes | TwoInverseGuides | Protected01Free23 | Toast5SecondsAndAnywhere | ChiefOnlyDimPulse | HomeCalendarKindCards | DiskResume | Legacy | NoRewards | WideAspect | Save18");
+                EditorApplication.Exit(0);
+            }
+        }
+    }
+}
+

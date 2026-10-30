@@ -1,0 +1,270 @@
+{
+  "status": "PASS_INDEPENDENT_DESKTOP_VISUAL_AND_SOURCE_REVIEW_OWNER_DESIGN_APPROVAL_PENDING",
+  "reviewer": "/root/w4_playable_audit",
+  "date": "2026-10-06",
+  "audit": "audit-03",
+  "reviewOnly": true,
+  "assetsEditedByReview": false,
+  "verifiedDesktopScreens": [
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "logicalDesktopViewports": [
+    [
+      1120,
+      720
+    ],
+    [
+      1120,
+      820
+    ]
+  ],
+  "minimumViewport": {
+    "dimensions": [
+      800,
+      480
+    ],
+    "basis": "Read-only geometry and font metrics only; no runtime capture",
+    "runtimePassClaimed": false,
+    "geometry": "Responsibility options use 94px rows. Spoken responsibility actions y70..292 and dialogue y306..456; compact speaker badge y22..60 and title inset154 avoid overlap. Narration responsibility panel y72..222 and actions y234..456."
+  },
+  "sourceHashes": {
+    "Assets/_UDT3/Scripts/UI/GameGuiTheme.cs": "6f5d1a43c268f998d1246244cf88387a01749ac2ad74ed987b58f1993dc76b96",
+    "Assets/_UDT3/Scripts/UI/CorePresentationView.cs": "9367a3947a42940ca117c2cec8127bf5b8a304c9da7a2b5ab120f2c1878380b3",
+    "Assets/_UDT3/Scripts/Debug/CoreProductionPlayTest.cs": "f7b5a8ac1c4ac60c786b2c8a8474675e2b4b60d75e6ebb77120adba4f2a7cfc7",
+    "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs": "5dc8ff0b71ddd1b2897e8b8aba47e45b9caaf200e99b35ea219416a6cd69699a"
+  },
+  "visualFindings": [],
+  "resourceFinding": "Generated textures owned and disposed by theme; borrowed imported font assets are not destroyed; HalfMonth texture factory retains the original pixel formula and ownership list. No concrete resource/lifecycle defect found.",
+  "inputFinding": "Actual InputSystem mouse update probe passed release guard and two outside-pointer cancellation cases. Physical mouse/touch subjective play remains Owner task.",
+  "resolvedFindings": [
+    "Speaker title height26 clipped the actual 21px KERISKEDU_B line at required height27.8125; final header32 and audit03 fit checks passed.",
+    "Pointer exit/focus loss could be mistaken for release; final code retains physical-held tracking and clears the pending press identity on invalid pointer.",
+    "Small-window responsibility rows previously too short; final fixed94 rows, compact speaker badge, title inset154 were reviewed geometrically."
+  ],
+  "approvedReferenceScreens": [
+    "Tools/TextReveal_20261004/audit-02/screenshots/last-line-0.png",
+    "Tools/TextReveal_20261004/audit-02/screenshots/choice-0-1100.png"
+  ],
+  "styleChecks": {
+    "panelRgb": [
+      255,
+      253,
+      249
+    ],
+    "choiceRgb": [
+      222,
+      233,
+      218
+    ],
+    "inkRgb": [
+      55,
+      72,
+      60
+    ],
+    "roundedPanels": true,
+    "npcDialogueBottom": true,
+    "narrationCenter": true,
+    "npcPortraitOnlyNpcLine": true,
+    "titleInterfaceStoryFontsShared": true,
+    "stableLeftToRightTypewriter": true,
+    "entryOnlyFade": true,
+    "choiceCaptionsFullyVisible": true
+  },
+  "scopeGuard": {
+    "lifeDiffLimitedToSharedPaletteAndPixelIdenticalTextureFactory": true,
+    "lifeDiff": "--- \n\n+++ \n\n@@ -2023,9 +2023,9 @@\n\n             typography.Validate();\n             koreanFont = typography.InterfaceFont;\n-            Color ink = new Color32(55, 72, 60, 255), muted = new Color32(103, 116, 102, 255);\n-            pageTexture = MakePresentationTexture(new Color32(246, 243, 235, 255), false);\n-            panelTexture = MakePresentationTexture(new Color32(255, 253, 249, 255));\n-            hoverTexture = MakePresentationTexture(new Color32(222, 233, 218, 255), true, 12);\n-            tealTexture = MakePresentationTexture(new Color32(79, 116, 93, 255), true, 12);\n+            Color ink = GameGuiTheme.Ink, muted = GameGuiTheme.MutedInk;\n+            pageTexture = MakePresentationTexture(GameGuiTheme.PageColor, false);\n+            panelTexture = MakePresentationTexture(GameGuiTheme.PanelColor);\n+            hoverTexture = MakePresentationTexture(GameGuiTheme.ButtonColor, true, 12);\n+            tealTexture = MakePresentationTexture(GameGuiTheme.PrimaryColor, true, 12);\n             overlayTexture = MakePresentationTexture(new Color32(42, 54, 44, 112), false);\n             decorationTexture = MakePresentationTexture(new Color32(220, 214, 235, 180), true, 32);\n@@ -2103,20 +2103,6 @@\n\n         private Texture2D MakePresentationTexture(Color color, bool rounded = true, float radius = 20, int width = 64, int height = 64)\n         {\n-            Texture2D texture = new Texture2D(width, height, TextureFormat.RGBA32, false)\n-            { hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };\n-            Color[] pixels = new Color[width * height];\n-            for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)\n-            {\n-                Color pixel = color;\n-                if (rounded)\n-                {\n-                    float dx = Mathf.Max(radius - (x + .5f), (x + .5f) - (width - radius));\n-                    float dy = Mathf.Max(radius - (y + .5f), (y + .5f) - (height - radius));\n-                    float distance = Mathf.Sqrt(Mathf.Max(dx, 0) * Mathf.Max(dx, 0) + Mathf.Max(dy, 0) * Mathf.Max(dy, 0));\n-                    pixel.a *= Mathf.Clamp01(radius - distance + .5f);\n-                }\n-                pixels[y * width + x] = pixel;\n-            }\n-            texture.SetPixels(pixels); texture.Apply(); presentationTextures.Add(texture); return texture;\n+            Texture2D texture = GameGuiTheme.CreateTexture(color, rounded, radius, width, height);\n+            presentationTextures.Add(texture); return texture;\n         }\n         private void OnDisable() { dialoguePointerSnapshot = null; pendingUiAction = null; ReleaseVisuals(); }",
+    "beforeAfterManifests": {
+      "source": {
+        "count": 1161,
+        "equal": true
+      },
+      "isolated": {
+        "count": 1034,
+        "equal": true
+      }
+    },
+    "ownerSaveFingerprintsEqual": true,
+    "dialogueAndStableIdAuthority": "Audit source179/208 lines and 26 routes exact checked; implementation does not invent source dialogue or Stable IDs.",
+    "saveRulesAndMigrationFilesEditedByThisReview": false
+  },
+  "auditResult": {
+    "exitCode": 0,
+    "compileErrors": 0,
+    "compileWarnings": 0,
+    "status": "PASS_PLAYTEST_READY_OWNER_APPROVAL_PENDING",
+    "routes": 26,
+    "screenshots": 15,
+    "actualPlayEntries": 4,
+    "checkpointRestarts": 2,
+    "actualLifeActivities": 24,
+    "actualCoreLayoutCaptures": 12,
+    "outsidePointerCancelChecks": 2,
+    "assertions": 63356
+  },
+  "limitations": [
+    "800x480 not captured in Unity.",
+    "A screenshot proves layout in the captured frame, not transition motion or subjective feel.",
+    "Synthetic mouse delivery is not physical device testing.",
+    "C02 automatic world-calendar scheduling is outside this scope.",
+    "Owner design approval is pending."
+  ],
+  "screenshots": [
+    {
+      "file": "01-c01-opening-1280.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "90296d36ee98ed80dc85c5197543cd899b4db41340865fe757459b87f359f660",
+      "independentlyViewed": true,
+      "blockingVisualFinding": null
+    },
+    {
+      "file": "02-c01-resumed-1920.png",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sha256": "bef477037a8a4138221157d073e3d18ee2b726eab8528c005df5b80766522959",
+      "independentlyViewed": true,
+      "blockingVisualFinding": null
+    },
+    {
+      "file": "03-c02-opening-1920.png",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sha256": "78124055c8b6b8746d32e8c3e860fd846952b3ef2cb99f32ddcc59050289d4e3",
+      "independentlyViewed": true,
+      "blockingVisualFinding": null
+    },
+    {
+      "file": "04-c02-completed-1920.png",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sha256": "1cec1d1a3177f2da4635c1860d966231e37e91e581f686d426f0880efb3060f4",
+      "independentlyViewed": true,
+      "blockingVisualFinding": null
+    },
+    {
+      "file": "05-life-calendar-1280.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "6c21c5e7e0419d2724d4824a1831c37a2fff372ee134892f3e6194447c50eeff",
+      "independentlyViewed": true,
+      "blockingVisualFinding": null
+    },
+    {
+      "file": "06-life-scheduled-core-1280.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "90296d36ee98ed80dc85c5197543cd899b4db41340865fe757459b87f359f660",
+      "independentlyViewed": true,
+      "blockingVisualFinding": null
+    },
+    {
+      "file": "07-life-return-1920.png",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sha256": "d5912a0b1a487ef9a2e793ac445c43b4b41d5919155b763746120662fbac033a",
+      "independentlyViewed": true,
+      "blockingVisualFinding": null
+    },
+    {
+      "file": "08-life-next-calendar-1920.png",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sha256": "3e723109d2c5922f5ba7a630ff213ea2ab06eadbf8a2a7c2a109070381aae6cf",
+      "independentlyViewed": true,
+      "blockingVisualFinding": null
+    },
+    {
+      "file": "09-c01-responsibility-1280.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "1fe9d08e9d13fb70dccdf521a759198f617e12804c4ce2e6ba1b5e0456478861",
+      "independentlyViewed": true,
+      "blockingVisualFinding": null
+    },
+    {
+      "file": "10-c01-style-1280.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "b2fc6e76eb770467aec352369cb937de3490e9a199114a3c387536e6ac356173",
+      "independentlyViewed": true,
+      "blockingVisualFinding": null
+    },
+    {
+      "file": "11-c01-basic-gate-1920.png",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sha256": "1928954a21e1120357653ed9b4c22a1c96a65162351d3bcad867f65d502cdcef",
+      "independentlyViewed": true,
+      "blockingVisualFinding": null
+    },
+    {
+      "file": "12-c02-responsibility-1920.png",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sha256": "391eba35913909b16f55444b39ed902aea10466547228151793c879d65324183",
+      "independentlyViewed": true,
+      "blockingVisualFinding": null
+    },
+    {
+      "file": "13-c02-style-1920.png",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sha256": "cbeb7f1ceb8d03990cdc73701054027b48c5d31c3b61b8d9d1278ffb2494b613",
+      "independentlyViewed": true,
+      "blockingVisualFinding": null
+    },
+    {
+      "file": "14-c02-basic-gate-1920.png",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sha256": "0205074a7ed8645860cd285ff5461c2b75938bfbb4895cb7ef915451c12d3450",
+      "independentlyViewed": true,
+      "blockingVisualFinding": null
+    },
+    {
+      "file": "15-c02-trader-style-1920.png",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sha256": "9608f35449471e0a9e90a219a7c3bbed55162a30f95b0c6e4e4d755040413c92",
+      "independentlyViewed": true,
+      "blockingVisualFinding": null
+    }
+  ]
+}

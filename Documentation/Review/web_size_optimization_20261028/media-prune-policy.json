@@ -1,0 +1,44 @@
+{
+  "scope": "Disposable WebGL clone only. Preserve spring and summer media; prune typed autumn and winter life-media references only. This supersedes the earlier audit suggestion to remove every non-spring season.",
+  "projectGuard": "D:/CodexData/temp/UDT3-Sites-Web-20261019/Project",
+  "entryPoint": "UDT3.EditorTools.DemoMediaPruner.Apply",
+  "keepSummer": true,
+  "removeWinterLife": true,
+  "sourceAssetsModifiedByAuthoring": false,
+  "cloneAssetsModifiedByAuthoring": false,
+  "execution": "Helper is authored for the parent's isolated batch Editor. This artifact does not assert a completed Unity execution.",
+  "preserve": [
+    "All fourteen enabled build scenes in their existing order",
+    "All spring and summer NPC, scene, actor and activity seasonal media",
+    "Every NPC portrait and expression, memory card and C01 event reference",
+    "ExplorationMusic.pastureBattle and the demo encounter presentation media",
+    "Every serialized reference and complete serialized content of PrologueManuscript and DialogueSequenceManuscript, including winter prologue pages, backgrounds, portraits, music and sounds"
+  ],
+  "pruneReferences": [
+    "Known SeasonalBackgrounds owners: NpcMediaCatalog, ActivityMediaCatalog, FlowScenePresentation, FlowNpcActor; autumn and optionally winter fields only",
+    "FlowMusicPalette.autumn and optionally winter; spring and summer are preserved",
+    "Disabled exploration and non-pasture battle music fields; ExplorationMusic Resource and pastureBattle are preserved"
+  ],
+  "moveResourcesOutsideResources": [
+    "Assets/_UDT3/Resources/Exploration -> Assets/_WebDemoExcluded/Exploration",
+    "Assets/_UDT3/Resources/ManuscriptReview -> Assets/_WebDemoExcluded/ManuscriptReview"
+  ],
+  "calendarEvidence": {
+    "productionScene": "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity scheduleDefinition GUID 244c4c48ad8937d479efec88d629a6dd",
+    "schedule": "Assets/_UDT3/Data/System/LifeCoreSchedule_Full18.asset: first C01 is fixed at year 1, May, second half, with no candidate dates",
+    "beforeBattle": "ContinueAfterResults enters the due C01 before StartNextPlan; DemoCombatFlow requires its completion at the current offset. Date remains May second half (offset 5).",
+    "sevenTurnEnding": "DemoCombatFlow.FinishBattle uses BeginDirectDemoEnding after seven turns; this path does not advance the calendar.",
+    "retreatOrFaintEnding": "RunCombatState advances through aftermath/recovery to AdvanceCalendar. HalfMonthPlanPlayTest.AdvanceAfterCombat calls TryInterruptAndStartNextPlan, incrementing offset 5 to 6 (June first half), then MarkCalendarAdvanced enters EndingNarration.",
+    "decision": "Summer references are reachable on a real demo aftermath path and must remain to preserve presentation."
+  },
+  "checks": [
+    "Fail outside the exact clone or outside batch Editor",
+    "Require demo enabled and exploration disabled",
+    "Snapshot and compare complete manuscript serialization and object references before and after",
+    "Snapshot stable catalogs including summer and spring references; autumn and winter are the only excluded seasonal fields",
+    "Snapshot scene prologue/combat direct references and known scene owners including summer references",
+    "Compare all NPC portraits/expressions, activity spring backgrounds and pasture battle identity",
+    "Require all fourteen scene paths unchanged",
+    "Report pre/post dependencies and any remaining exploration dependencies; do not indiscriminately delete files"
+  ]
+}

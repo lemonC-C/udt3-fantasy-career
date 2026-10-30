@@ -1,0 +1,342 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UDT3.Core;
+using UDT3.DebugTools;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+
+namespace UDT3.EditorTools
+{
+    // Disposable-project-only evidence. Does not add gameplay or edit production scenes.
+    [InitializeOnLoad]
+    public static class ChiefOnboardingPortraitPlayAudit
+    {
+        const string Key="UDT3.ChiefOnboardingPortraitPlay.";
+        const string Folder="Tools/ChiefOnboardingPortrait_20261013/evidence";
+        const string InstanceName="Chief portrait · isolated native UI";
+        static HalfMonthPlanPlayTest life;
+        static double next;
+        static int Phase { get=>SessionState.GetInt(Key+"Phase",0); set=>SessionState.SetInt(Key+"Phase",value); }
+        static bool Active=>SessionState.GetBool(Key+"Active",false);
+        static string Saved(string name)=>SessionState.GetString(Key+name,"");
+        static ChiefOnboardingPortraitPlayAudit() { if(Active) Attach(); }
+        public static void Execute()
+        {
+            RoutineDialogueAudit.RequireIsolated();
+            Check(!EditorApplication.isPlayingOrWillChangePlaymode && !Active,"Audit must start outside Play.");
+            Check(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null,"Actual graphics required.");
+            Check(RunState.CurrentSaveVersion==17,"This presentation change must preserve Save17.");
+            Directory.CreateDirectory(Folder);
+            Save("SourceSceneHash",Hash(FlowSceneController.ScenePath(GameFlowScreen.Life)));
+            Save("DefaultSaveHash",RoutineDialogueAudit.Fingerprint(RunStateFileStore.GetDebugSavePath()));
+            Save("FlowSaveHash",RoutineDialogueAudit.Fingerprint(FlowSceneController.SavePath));
+            Save("OwnerSaveHash",RoutineDialogueAudit.Fingerprint(Path.Combine(Application.persistentDataPath,
+                RunStateFileStore.DebugFolderName,"life_phase7_full18_owner.json")));
+            Save("CatalogHash",Hash("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset"));
+            Save("ChiefSourceHash",Hash("Assets/_UDT3/Resources/FlowOnboarding/ChiefOnboarding.json"));
+            Save("StartScene",AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+            SessionState.SetBool(Key+"PlayOptions",EditorSettings.enterPlayModeOptionsEnabled);
+            EditorSettings.enterPlayModeOptionsEnabled=false;
+            var scene=EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life),OpenSceneMode.Single);
+            var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();
+            Check(flow!=null && flow.lifeTemplate!=null && flow.lifeTemplate.sceneUi!=null,"Native life template required.");
+            Save("MediaPath",AssetDatabase.GetAssetPath(flow.npcMedia));Save("MediaHash",Hash(Saved("MediaPath")));
+            flow.enabled=false;
+            foreach(var view in flow.GetComponentsInChildren<LifeSceneView>(true))view.enabled=false;
+            var presentation=flow.GetComponentInChildren<FlowScenePresentation>(true);
+            Check(presentation!=null && presentation.backgroundImage!=null,"Authored scene presentation required.");
+            presentation.backgroundImage.transform.parent.gameObject.SetActive(false);
+            if(flow.backgroundView!=null)flow.backgroundView.gameObject.SetActive(false);
+            var clone=UnityEngine.Object.Instantiate(flow.lifeTemplate,flow.lifeTemplate.transform.parent);
+            clone.name=InstanceName;
+            Check(!clone.gameObject.activeInHierarchy,"Clone must be inactive before configuration.");
+            var settings=new SerializedObject(clone);
+            settings.FindProperty("lifeSaveFileName").stringValue="chief_portrait_"+Guid.NewGuid().ToString("N")+".json";
+            settings.FindProperty("persistLifeProgress").boolValue=true;
+            settings.FindProperty("dialogueCharactersPerSecond").floatValue=100000;
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            clone.ConfigureFlowOnboarding();
+            Check(clone.ConfigureInitialIdentity("초상화 검수",3,5),"Audit identity failed.");
+            clone.gameObject.SetActive(true);
+            var detachedOwner=new SerializedObject(flow);
+            detachedOwner.FindProperty("activeLife").objectReferenceValue=clone;
+            detachedOwner.ApplyModifiedPropertiesWithoutUndo();
+            string path="Assets/_UDT3/Scenes/ChiefPortraitAudit_"+Guid.NewGuid().ToString("N")+".unity";
+            Check(EditorSceneManager.SaveScene(scene,path),"Detached scene save failed.");
+            EditorSceneManager.playModeStartScene=null;
+            SessionState.SetBool(Key+"Active",true);
+            SessionState.SetInt(Key+"Checks",0);
+            SessionState.SetFloat(Key+"Deadline",(float)EditorApplication.timeSinceStartup+300);
+            Phase=10;Attach();ShowGameView(911,512);EditorApplication.EnterPlaymode();
+        }
+        static void Save(string name,string value)=>SessionState.SetString(Key+name,value);
+        static void Attach() { EditorApplication.update-=Tick;EditorApplication.update+=Tick; }
+        static void Check(bool okay,string reason)
+        {
+            SessionState.SetInt(Key+"Checks",SessionState.GetInt(Key+"Checks",0)+1);
+            if(!okay)throw new InvalidOperationException(reason);
+        }
+        static SceneUiControl[] Nodes()=>life.sceneUi.GetComponentsInChildren<SceneUiControl>(false);
+        static void Click(string caption)
+        {
+            var control=Nodes().FirstOrDefault(x=>x.button!=null && x.button.IsInteractable() &&
+                x.GetComponentsInChildren<UnityEngine.UI.Text>().Any(t=>t.text==caption));
+            Check(control!=null,"Actual native button missing: "+caption);
+            var pointer=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left};
+            ExecuteEvents.Execute(control.gameObject,pointer,ExecuteEvents.pointerDownHandler);
+            ExecuteEvents.Execute(control.gameObject,pointer,ExecuteEvents.pointerUpHandler);
+            control.button.onClick.Invoke();
+        }
+        static string ResourceState()=>JsonUtility.ToJson(life.Player)+"|"+life.HalfMonthOffset+"|"+life.Plan.IsConfirmed;
+        static Rect ScreenRect(RectTransform rect)
+        {
+            var corners=new Vector3[4];rect.GetWorldCorners(corners);
+            var lo=RectTransformUtility.WorldToScreenPoint(null,corners[0]);
+            var hi=RectTransformUtility.WorldToScreenPoint(null,corners[2]);
+            return Rect.MinMaxRect(lo.x,lo.y,hi.x,hi.y);
+        }
+        static SourceData source;
+        static int route,stage,routeLines,totalLines,totalChoices;
+        static readonly System.Collections.Generic.HashSet<string> visitedNodes=new System.Collections.Generic.HashSet<string>();
+        static readonly System.Collections.Generic.HashSet<string> visitedLines=new System.Collections.Generic.HashSet<string>();
+        static readonly System.Collections.Generic.HashSet<string> routeSeen=new System.Collections.Generic.HashSet<string>();
+        static string initialEffects;
+        static string[] initialTags;
+        static FlowNpcActor actor;
+        static NpcMediaCatalog originalMedia,fixtureMedia;
+        static object originalVisuals;
+        static Sprite actorSprite,mediaSprite;
+        static Texture2D activityTexture;
+        static string capturePending;
+        static int Captured()=>SessionState.GetInt(Key+"Captured",0);
+        static object Get(string name)=>typeof(HalfMonthPlanPlayTest).GetField(name,BindingFlags.Instance|BindingFlags.NonPublic).GetValue(life);
+        static void Set(string name,object value)=>typeof(HalfMonthPlanPlayTest).GetField(name,BindingFlags.Instance|BindingFlags.NonPublic).SetValue(life,value);
+        static object Invoke(string name,params object[] args)=>typeof(HalfMonthPlanPlayTest).GetMethod(name,BindingFlags.Instance|BindingFlags.NonPublic).Invoke(life,args);
+        static string Effects()=>ResourceState()+"|"+JsonUtility.ToJson(life.LifeRunState.RelationStates)+"|"+
+            JsonUtility.ToJson(life.LifeRunState.RoutineDialogue)+"|"+string.Join("|",Enumerable.Range(0,life.Plan.SlotCount).Select(life.Plan.GetSlot));
+        static SceneUiControl[] PortraitNodes()=>Nodes().Where(x=>x.key.Contains("/DrawChiefPortrait/")).ToArray();
+        static SourceNode Current=>source.nodes.Single(x=>x.id==life.ChiefOnboardingNodeId);
+        static int LineIndex=>(int)Get("chiefLine");
+        static (string speaker,string body,bool narration) Expected(string line)
+        {
+            int pipe=line.IndexOf(" | ",StringComparison.Ordinal);
+            if(pipe>=0)
+            {
+                string who=line.Substring(0,pipe).Trim();
+                return(who=="연출" || who=="안내"?"":who,line.Substring(pipe+3),who=="연출" || who=="안내");
+            }
+            if(line.StartsWith("이드로 “",StringComparison.Ordinal))return("이드로",line.Substring(4),false);
+            if(line.StartsWith("나 “",StringComparison.Ordinal))return("나",line.Substring(2),false);
+            return("",line,true);
+        }
+        static void Ready(int phase,float delay=.02f)
+        {Phase=phase;SessionState.SetInt(Key+"StableDraw",life==null?-1:life.DrawCount);next=EditorApplication.timeSinceStartup+delay;}
+        static bool Fresh()=>life!=null && life.DrawCount>=SessionState.GetInt(Key+"StableDraw",0)+2 && EditorApplication.timeSinceStartup>=next;
+        static void CompleteText()
+        {Invoke("SyncVisitTextReveal");Set("revealCount",(float)((int[])Get("revealElements")).Length);}
+        static void PrepareRoute()
+        {
+            if(route>0)life.ResetPlan();
+            Check(life.IsChiefOnboardingPending && life.OpenChiefOnboardingVisitPicker() && life.StartChiefOnboarding(),"Start fresh real onboarding route.");
+            initialEffects=Effects();initialTags=life.LifeRunState.MemoryState.GlobalTags.Select(x=>x.Value).ToArray();routeLines=0;routeSeen.Clear();
+            CompleteText();Ready(20);
+        }
+        static void CheckEffects(bool finished)
+        {
+            Check(Effects()==initialEffects,"Onboarding changed XP/resources/relationships/routine completion/calendar/draft.");
+            var memory=life.LifeRunState.MemoryState;
+            Check(!memory.ContainsGlobalTag("TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED") && memory.EventMemoryRecords.Count==0 &&
+                memory.NpcMemoryTagsByNpc.Count==0 && memory.FriendMemoryTagsByFriend.Count==0,"Onboarding minted ordinary memory or conversation evidence.");
+            var added=memory.GlobalTags.Select(x=>x.Value).Except(initialTags).ToArray();
+            if(!finished)Check(added.Length==0,"Onboarding awarded tags before completion.");
+            else
+            {
+                var expected=new[]{HalfMonthPlanPlayTest.ChiefOnboardingCompleteTag,
+                    "TAG_FLOW_CHIEF_ONBOARDING_FIRST_"+(route/3+1),"TAG_FLOW_CHIEF_ONBOARDING_SECOND_"+(route%3+1)};
+                Check(added.Length==3 && expected.All(added.Contains),"Onboarding completion changed choice/completion flag contract.");
+            }
+        }
+        static void VerifyCurrent()
+        {
+            CheckEffects(false);visitedNodes.Add(Current.id);
+            if(life.IsChiefOnboardingChoosing)
+            {
+                Check(!life.IsChiefNpcSpeaking && PortraitNodes().Length==0,"Choice must hide chief portrait.");
+                Check(Current.options.Length==3,"Existing three owner choices changed.");
+                foreach(string option in Current.options)Check(Nodes().Any(x=>x.button!=null && x.label!=null && x.label.text==option),"Approved native choice missing.");
+                return;
+            }
+            string raw=Current.lines[LineIndex];var parsed=Expected(raw);
+            Check(raw==life.ChiefOnboardingLine,"Approved source line changed.");
+            Check((string)Invoke("FullVisitText")==parsed.body,"FullVisitText/typewriter source differs from displayed body.");
+            Check((string)Get("revealText")==parsed.body,"Reveal text differs from approved body.");
+            Check(life.IsVisitTextComplete,"Bulk route line must be completely revealed.");
+            var text=Nodes().SingleOrDefault(x=>x.label!=null && x.key.Contains("/ResultLabel/Label/"));
+            Check(text!=null && text.label.text==parsed.body,"Native complete dialogue body differs from original punctuation/newlines.");
+            Check(text.label.preferredHeight<=text.label.rectTransform.rect.height+2,"Chief dialogue text clipped: "+raw);
+            var panel=Nodes().Single(x=>x.key.Contains("/DrawChiefOnboarding/Panel/"));
+            Rect pr=ScreenRect(panel.GetComponent<RectTransform>());
+            if(parsed.narration)Check(Mathf.Abs(pr.center.y-Screen.height*.5f)<3,"Narration must remain central.");
+            else Check(pr.center.y<Screen.height*.35f,"Chief/player speech must remain below.");
+            Check(life.IsChiefNpcSpeaking==(parsed.speaker=="이드로"),"Portrait speaker classification wrong at "+Current.id+":"+LineIndex);
+            var portraits=PortraitNodes();
+            if(parsed.speaker=="이드로")
+            {
+                Check(portraits.Any(x=>x.key.Contains("/Panel/")) && portraits.Any(x=>x.label!=null && x.label.text=="이드로\n이미지 준비 중"),"Real all-null portrait must use existing placeholder.");
+                Rect bounds=ScreenRect(portraits.First(x=>x.key.Contains("/Panel/")).GetComponent<RectTransform>());
+                Check(Mathf.Abs(bounds.center.x-Screen.width*.5f)<2 && bounds.width>100,"Chief portrait must be central and visible.");
+            }
+            else Check(portraits.Length==0,"Narration/player must hide chief portrait.");
+            Check(Nodes().Any(x=>x.label!=null && x.key.Contains("/DrawVisitNextHint/") && x.label.text=="다음"),"Fully revealed body must show Next.");
+            visitedLines.Add(Current.id+":"+LineIndex);if(routeSeen.Add(Current.id+":"+LineIndex)){routeLines++;totalLines++;}
+        }
+        static bool CaptureRepresentative()
+        {
+            string kind=life.IsChiefOnboardingChoosing?"choice":Expected(life.ChiefOnboardingLine).speaker=="이드로"?"chief":
+                Expected(life.ChiefOnboardingLine).narration?"narration":"player";
+            int index=Array.IndexOf(new[]{"narration","chief","player","choice"},kind);
+            if(route>0 || (Captured()&(1<<index))!=0)return false;
+            capturePending=kind;Capture(kind+"-911x512");SessionState.SetInt(Key+"CaptureIndex",index);Ready(31,.15f);return true;
+        }
+        static void Capture(string name)=>ScreenCapture.CaptureScreenshot(Folder+"/"+name+".png");
+        static void Walk()
+        {
+            if(life.IsChiefOnboardingChoosing)
+            {int pick=Current.id=="FIRST"?route/3:route%3;Click(Current.options[pick]);totalChoices++;Ready(21);return;}
+            Check(life.AdvanceChiefOnboarding(),"Approved source traversal failed.");
+            if(!life.IsChiefOnboardingPending){Ready(40);return;}
+            CompleteText();Ready(20);
+        }
+        static void TestTypewriter()
+        {
+            Set("dialogueCharactersPerSecond",28f);Invoke("SyncVisitTextReveal");Set("revealCount",0f);Set("revealHeldSeconds",0f);
+            Check(!life.IsVisitTextComplete,"New live chief text must begin incomplete.");
+            string identity=life.ChiefOnboardingNodeId+":"+LineIndex;
+            Invoke("ProcessDialoguePointer",true,false,false,0,new Vector2(Screen.width*.5f,Screen.height*.5f),false);
+            Invoke("ProcessDialoguePointer",false,true,false,0,new Vector2(Screen.width*.5f,Screen.height*.5f),false);
+            Check(identity==life.ChiefOnboardingNodeId+":"+LineIndex,"Fresh click skipped unfinished text.");
+            Invoke("StepVisitTextReveal",.1f,false);float normal=(float)Get("revealCount");
+            Check(normal>0 && normal<3.1f,"Normal28cps reveal does not preserve ordinary speed.");
+            Set("revealCount",0f);Set("revealHeldSeconds",0f);
+            Invoke("StepVisitTextReveal",.1f,true);Invoke("StepVisitTextReveal",.1f,true);Invoke("StepVisitTextReveal",.1f,true);
+            Check((float)Get("revealCount")>normal*3,"Hold did not accelerate after threshold.");
+            Set("revealCount",1f);Ready(51,.02f);
+        }
+        static Texture2D Texture(string name,Color color)
+        {
+            var t=new Texture2D(16,24){name=name};t.SetPixels(Enumerable.Repeat(color,16*24).ToArray());t.Apply();return t;
+        }
+        static void PrepareFallbacks()
+        {
+            actor=FlowNpcActor.Find("NPC_CHIEF");Check(actor!=null && actor.portrait==null,"Existing chief actor must be present/all-null.");
+            var flow=life.GetComponentInParent<FlowSceneController>();originalMedia=flow.npcMedia;
+            Check(originalMedia!=null && originalMedia.Find("NPC_CHIEF")?.portraitSprite==null,"Real media catalog must have no portrait.");
+            fixtureMedia=UnityEngine.Object.Instantiate(originalMedia);flow.npcMedia=fixtureMedia;
+            originalVisuals=Get("activityVisuals");
+            actorSprite=Sprite.Create(Texture("audit-chief-actor",Color.cyan),new Rect(0,0,16,24),Vector2.one*.5f);
+            mediaSprite=Sprite.Create(Texture("audit-chief-media",Color.magenta),new Rect(0,0,16,24),Vector2.one*.5f);
+            activityTexture=Texture("audit-chief-activity",Color.yellow);
+            var field=typeof(HalfMonthPlanPlayTest).GetField("activityVisuals",BindingFlags.Instance|BindingFlags.NonPublic);
+            var type=field.FieldType.GetElementType();var visual=Activator.CreateInstance(type,true);
+            type.GetField("activityId").SetValue(visual,"ACT_VISIT_CHIEF");type.GetField("npcPortrait").SetValue(visual,activityTexture);
+            var array=Array.CreateInstance(type,1);array.SetValue(visual,0);field.SetValue(life,array);
+            fixtureMedia.Find("NPC_CHIEF").portraitSprite=mediaSprite;actor.portrait=actorSprite;
+            Ready(61);
+        }
+        static void VerifyFixture(Texture2D expected)
+        {
+            var image=PortraitNodes().Single(x=>x.key.Contains("/Image/") && x.image!=null);
+            Check(image.image.sprite!=null && image.image.sprite.texture==expected,"NPC portrait fallback priority wrong.");
+            Check(Effects()==initialEffects,"Memory-only portrait fixture granted game effects.");
+        }
+        static void RestoreFallbacks()
+        {actor.portrait=null;life.GetComponentInParent<FlowSceneController>().npcMedia=originalMedia;Set("activityVisuals",originalVisuals);}
+        static void Tick()
+        {
+            try
+            {
+                if(!Active)return;EditorApplication.QueuePlayerLoopUpdate();SceneUiRenderer.CaptureHierarchy=false;
+                if(EditorApplication.timeSinceStartup>SessionState.GetFloat(Key+"Deadline",0))throw new TimeoutException("Chief audit phase "+Phase);
+                if(Phase==99 && !EditorApplication.isPlayingOrWillChangePlaymode){Finish();return;}
+                if(!EditorApplication.isPlaying)return;
+                if(life==null)
+                {
+                    life=UnityEngine.Object.FindObjectsByType<HalfMonthPlanPlayTest>(FindObjectsInactive.Exclude).FirstOrDefault(x=>x.name==InstanceName);
+                    if(life==null || life.Plan==null || life.DrawCount==0)return;
+                    var p=life.GetComponentInParent<FlowSceneController>().GetComponentInChildren<FlowScenePresentation>(true);
+                    var bg=p.seasons?.ForMonth(life.CurrentDate.Month)??p.background;life.SetPresentationBackground(bg.texture);life.SetPresentationBackgroundSprite(bg);
+                    File.WriteAllText(Folder+"/route-results.csv","first,second,lines\n");
+                    source=JsonUtility.FromJson<SourceData>(Resources.Load<TextAsset>("FlowOnboarding/ChiefOnboarding").text);
+                    Check(source.nodes.Length==18 && source.nodes.Sum(x=>x.lines.Length)==104,"Approved source catalog changed.");
+                    route=totalLines=totalChoices=0;SessionState.SetInt(Key+"Captured",0);ShowGameView(911,512);Ready(10,.2f);
+                }
+                Check(!life.IsSaveBlocked,"Actual onboarding save blocked: "+life.Feedback);if(!Fresh())return;
+                switch(Phase)
+                {
+                    case 10:PrepareRoute();break;
+                    case 20:
+                        VerifyCurrent();
+                        if(CaptureRepresentative())break;
+                        if(route==0 && Current.id=="OPEN" && LineIndex==3 && stage==0){stage=1;TestTypewriter();break;}
+                        if(route==0 && Current.id=="OPEN" && LineIndex==3 && stage==2){stage=3;PrepareFallbacks();break;}
+                        Walk();break;
+                    case 21:CompleteText();Ready(20);break;
+                    case 31:
+                        if(!CapturedAtSize(capturePending+"-911x512",911,512))return;
+                        ShowGameView(800,450);Ready(32,.2f);break;
+                    case 32:Capture(capturePending+"-800x450");Ready(33,.15f);break;
+                    case 33:
+                        if(!CapturedAtSize(capturePending+"-800x450",800,450))return;
+                        SessionState.SetInt(Key+"Captured",Captured() | 1<<SessionState.GetInt(Key+"CaptureIndex",0));
+                        ShowGameView(911,512);Ready(20,.2f);break;
+                    case 40:
+                        Check(!life.IsChiefOnboardingPending && !life.IsChiefNpcSpeaking && PortraitNodes().Length==0,"Completion must hide chief portrait.");
+                        CheckEffects(true);Check(life.CurrentScreen==PlanScreen.Home,"Completion must return existing home.");
+                        File.AppendAllText(Folder+"/route-results.csv",(route/3+1)+","+(route%3+1)+","+routeLines+"\n");
+                        route++;if(route<9)PrepareRoute();else {Check(totalLines==342 && totalChoices==18 && visitedNodes.Count==18 && visitedLines.Count==104,"Nine route coverage incomplete.");Phase=99;EditorApplication.ExitPlaymode();}break;
+                    case 51:
+                        Check(!life.IsVisitTextComplete && !Nodes().Any(x=>x.label!=null && x.key.Contains("/DrawVisitNextHint/")),"Partial text displayed Next.");
+                        string shown=Nodes().Single(x=>x.label!=null && x.key.Contains("/ResultLabel/Label/")).label.text;
+                        Check(shown.Length>0 && shown.Length<Expected(life.ChiefOnboardingLine).body.Length && Expected(life.ChiefOnboardingLine).body.StartsWith(shown,StringComparison.Ordinal),"Visible typewriter content is not source prefix.");
+                        CompleteText();Set("dialogueCharactersPerSecond",100000f);stage=2;Ready(20);break;
+                    case 61:VerifyFixture(actorSprite.texture);actor.portrait=null;Ready(62);break;
+                    case 62:VerifyFixture(mediaSprite.texture);fixtureMedia.Find("NPC_CHIEF").portraitSprite=null;Ready(63);break;
+                    case 63:VerifyFixture(activityTexture);RestoreFallbacks();Ready(20);break;
+                }
+            }
+            catch(Exception e)
+            {SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;Debug.LogError("[UDT3] CHIEF PORTRAIT PLAY AUDIT FAIL | Phase:"+Phase+" | "+e);RestoreEditor();EditorApplication.Exit(1);}
+        }
+        [Serializable] class SourceData { public SourceNode[] nodes; }
+        [Serializable] class SourceNode { public string id,next; public string[] lines,options,targets; }
+        static void Finish()
+        {
+            Check(Hash(FlowSceneController.ScenePath(GameFlowScreen.Life))==Saved("SourceSceneHash") && Hash("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset")==Saved("CatalogHash") &&
+                Hash("Assets/_UDT3/Resources/FlowOnboarding/ChiefOnboarding.json")==Saved("ChiefSourceHash") && Hash(Saved("MediaPath"))==Saved("MediaHash"),"Audit edited approved content/scene/media assets.");
+            Check(RoutineDialogueAudit.Fingerprint(RunStateFileStore.GetDebugSavePath())==Saved("DefaultSaveHash") &&
+                RoutineDialogueAudit.Fingerprint(FlowSceneController.SavePath)==Saved("FlowSaveHash") &&
+                RoutineDialogueAudit.Fingerprint(Path.Combine(Application.persistentDataPath,RunStateFileStore.DebugFolderName,"life_phase7_full18_owner.json"))==Saved("OwnerSaveHash"),"Audit touched protected saves.");
+            RestoreEditor();int checks=SessionState.GetInt(Key+"Checks",0);
+            File.WriteAllText(Folder+"/chief-portrait-play-report.json","{\"status\":\"PASS\",\"checks\":"+checks+",\"routes\":9,\"routeLines\":342,\"uniqueLines\":104,\"nodes\":18,\"choices\":18,"+
+                "\"npcOnlyPortrait\":true,\"quotedBranchesBodyNewlinesPreserved\":true,\"typewriterAndNextGate\":true,\"actorMediaActivityPlaceholderFallback\":true,"+
+                "\"effectsUnchangedOnlyExistingCompletionChoiceFlags\":true,\"sourceJsonSceneMediaAndOwnerSavesUnchanged\":true,\"renderProfiles\":[\"911x512\",\"800x450\"]}");
+            SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;Debug.Log("[UDT3] CHIEF PORTRAIT PLAY AUDIT PASS | Routes9/Lines342/Unique104/Nodes18/Choices18 | NpcOnly:PASS | R31R32R33:PIPE_AND_QUOTES_UNEDITED | TypewriterNext:PASS | ActorMediaActivityPlaceholder:PASS | Effects:UNCHANGED | Checks:"+checks);EditorApplication.Exit(0);
+        }
+        static void RestoreEditor()
+        {typeof(TrainingMultiStatPlayAudit).GetMethod("RestoreEditor",BindingFlags.Static|BindingFlags.NonPublic)?.Invoke(null,null);EditorSettings.enterPlayModeOptionsEnabled=SessionState.GetBool(Key+"PlayOptions",false);EditorSceneManager.playModeStartScene=string.IsNullOrEmpty(Saved("StartScene"))?null:AssetDatabase.LoadAssetAtPath<SceneAsset>(Saved("StartScene"));}
+        static string Hash(string path){using(var sha=SHA256.Create())return File.Exists(path)?Convert.ToBase64String(sha.ComputeHash(File.ReadAllBytes(path))):"ABSENT";}
+        static bool CapturedAtSize(string name,int width,int height)
+        {string path=Folder+"/"+name+".png";if(!File.Exists(path))return false;byte[] png=File.ReadAllBytes(path);if(png.Length<24)return false;int w=png[16]<<24|png[17]<<16|png[18]<<8|png[19],h=png[20]<<24|png[21]<<16|png[22]<<8|png[23];Check(w==width && h==height,"PNG profile differs.");return true;}
+        static void ShowGameView(int width,int height)=>typeof(TrainingMultiStatPlayAudit).GetMethod("ShowGameView",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{width,height});
+    }
+}
+#endif

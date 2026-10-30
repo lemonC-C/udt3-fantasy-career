@@ -1,0 +1,308 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UDT3.Core;
+using UDT3.DebugTools;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+
+namespace UDT3.EditorTools
+{
+    // Disposable-project-only evidence. Does not add gameplay or edit production scenes.
+    [InitializeOnLoad]
+    public static class LearningVisibleOnlyPlayAudit
+    {
+        const string Key="UDT3.LearningVisibleOnlyPlay.";
+        const string Folder="Tools/LearningVisibleOnly_20261013/evidence";
+        const string InstanceName="Learning visible only · isolated native UI";
+        static HalfMonthPlanPlayTest life;
+        static double next;
+        static int Phase { get=>SessionState.GetInt(Key+"Phase",0); set=>SessionState.SetInt(Key+"Phase",value); }
+        static bool Active=>SessionState.GetBool(Key+"Active",false);
+        static string Saved(string name)=>SessionState.GetString(Key+name,"");
+        static LearningVisibleOnlyPlayAudit() { if(Active) Attach(); }
+        public static void Execute()
+        {
+            RoutineDialogueAudit.RequireIsolated();
+            Check(!EditorApplication.isPlayingOrWillChangePlaymode && !Active,"Audit must start outside Play.");
+            Check(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null,"Actual graphics required.");
+            Check(RunState.CurrentSaveVersion==17,"This presentation change must preserve Save17.");
+            Directory.CreateDirectory(Folder);
+            Save("SourceSceneHash",Hash(FlowSceneController.ScenePath(GameFlowScreen.Life)));
+            Save("DefaultSaveHash",RoutineDialogueAudit.Fingerprint(RunStateFileStore.GetDebugSavePath()));
+            Save("FlowSaveHash",RoutineDialogueAudit.Fingerprint(FlowSceneController.SavePath));
+            Save("OwnerSaveHash",RoutineDialogueAudit.Fingerprint(Path.Combine(Application.persistentDataPath,
+                RunStateFileStore.DebugFolderName,"life_phase7_full18_owner.json")));
+            Save("CatalogHash",Hash("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset"));
+            Save("StartScene",AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+            SessionState.SetBool(Key+"PlayOptions",EditorSettings.enterPlayModeOptionsEnabled);
+            EditorSettings.enterPlayModeOptionsEnabled=false;
+            var scene=EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life),OpenSceneMode.Single);
+            var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();
+            Check(flow!=null && flow.lifeTemplate!=null && flow.lifeTemplate.sceneUi!=null,"Native life template required.");
+            flow.enabled=false;
+            foreach(var view in flow.GetComponentsInChildren<LifeSceneView>(true))view.enabled=false;
+            var presentation=flow.GetComponentInChildren<FlowScenePresentation>(true);
+            Check(presentation!=null && presentation.backgroundImage!=null,"Authored scene presentation required.");
+            presentation.backgroundImage.transform.parent.gameObject.SetActive(false);
+            if(flow.backgroundView!=null)flow.backgroundView.gameObject.SetActive(false);
+            var clone=UnityEngine.Object.Instantiate(flow.lifeTemplate,flow.lifeTemplate.transform.parent);
+            clone.name=InstanceName;
+            Check(!clone.gameObject.activeInHierarchy,"Clone must be inactive before configuration.");
+            var settings=new SerializedObject(clone);
+            settings.FindProperty("lifeSaveFileName").stringValue="learning_visibility_"+Guid.NewGuid().ToString("N")+".json";
+            settings.FindProperty("persistLifeProgress").boolValue=true;
+            settings.FindProperty("dialogueCharactersPerSecond").floatValue=100000;
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            clone.ConfigureFlowOnboarding();
+            Check(clone.ConfigureInitialIdentity("배움 검수",3,5),"Audit identity failed.");
+            clone.gameObject.SetActive(true);
+            var detachedOwner=new SerializedObject(flow);
+            detachedOwner.FindProperty("activeLife").objectReferenceValue=clone;
+            detachedOwner.ApplyModifiedPropertiesWithoutUndo();
+            string path="Assets/_UDT3/Scenes/LearningVisibleOnlyAudit_"+Guid.NewGuid().ToString("N")+".unity";
+            Check(EditorSceneManager.SaveScene(scene,path),"Detached scene save failed.");
+            EditorSceneManager.playModeStartScene=null;
+            SessionState.SetBool(Key+"Active",true);
+            SessionState.SetInt(Key+"Checks",0);
+            SessionState.SetFloat(Key+"Deadline",(float)EditorApplication.timeSinceStartup+180);
+            Phase=10;Attach();ShowGameView(911,512);EditorApplication.EnterPlaymode();
+        }
+        static void Save(string name,string value)=>SessionState.SetString(Key+name,value);
+        static void Attach() { EditorApplication.update-=Tick;EditorApplication.update+=Tick; }
+        static void Check(bool okay,string reason)
+        {
+            SessionState.SetInt(Key+"Checks",SessionState.GetInt(Key+"Checks",0)+1);
+            if(!okay)throw new InvalidOperationException(reason);
+        }
+        static SceneUiControl[] Nodes()=>life.sceneUi.GetComponentsInChildren<SceneUiControl>(false);
+        static void Click(string caption)
+        {
+            var control=Nodes().FirstOrDefault(x=>x.button!=null && x.button.IsInteractable() &&
+                x.GetComponentsInChildren<UnityEngine.UI.Text>().Any(t=>t.text==caption));
+            Check(control!=null,"Actual native button missing: "+caption);
+            var pointer=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left};
+            ExecuteEvents.Execute(control.gameObject,pointer,ExecuteEvents.pointerDownHandler);
+            ExecuteEvents.Execute(control.gameObject,pointer,ExecuteEvents.pointerUpHandler);
+            control.button.onClick.Invoke();
+        }
+        static string ResourceState()=>JsonUtility.ToJson(life.Player)+"|"+life.HalfMonthOffset+"|"+life.Plan.IsConfirmed;
+        static Rect ScreenRect(RectTransform rect)
+        {
+            var corners=new Vector3[4];rect.GetWorldCorners(corners);
+            var lo=RectTransformUtility.WorldToScreenPoint(null,corners[0]);
+            var hi=RectTransformUtility.WorldToScreenPoint(null,corners[2]);
+            return Rect.MinMaxRect(lo.x,lo.y,hi.x,hi.y);
+        }
+        static string LearningTitle(string name)
+        {
+            name=name.Trim();if(name.EndsWith("배우기",StringComparison.Ordinal))name=name.Substring(0,name.Length-3).TrimEnd();
+            return name+"\n배우기";
+        }
+        static void VerifyLearn(int expected)
+        {
+            Check(life.CurrentScreen==PlanScreen.ActivityKinds && life.IsActivityPopupOpen,"Learning picker unavailable.");
+            var lessons=life.Catalog.Cards.Where(x=>x.ModeId.Value=="LEARN").ToArray();
+            var visible=lessons.Where(x=>life.IsActivityAvailable(x.ActivityId.Value)).ToArray();
+            var nodes=Nodes();
+            var cards=nodes.Where(x=>x.button!=null && x.key.Contains("DrawTrainingScreen/Button/")).ToArray();
+            var labels=nodes.Where(x=>x.label!=null && x.key.Contains("DrawLearnCardContent/")).ToArray();
+            Check(lessons.Length==12 && visible.Length==expected && cards.Length==expected &&
+                life.RenderedPopupActivityCount==expected,"Only unlocked lessons must be rendered.");
+            Check(life.ActivityMenuEventCount("LEARN")==expected && !life.HasUnreadActivityMenu("LEARN"),"Visible menu count/read acknowledgement mismatch.");
+            Check(life.ActivityCardTextFits,"Learning content overflow.");
+            foreach(var card in visible)
+            {
+                Check(labels.Any(x=>x.label.text==LearningTitle(card.DisplayName)),"Unlocked lesson title missing: "+card.ActivityId.Value);
+                Check(life.LifeRunState.MemoryState.ContainsGlobalTag("TAG_UI_ACTIVITY_SEEN_"+card.ActivityId.Value),"Rendered lesson not acknowledged.");
+            }
+            foreach(var card in lessons.Except(visible))
+            {
+                Check(!labels.Any(x=>x.label.text==LearningTitle(card.DisplayName)),"Locked title still displayed: "+card.ActivityId.Value);
+                Check(!nodes.Any(x=>x.label!=null && x.label.text==card.LockReason),"Locked explanation still displayed.");
+                Check(!life.LifeRunState.MemoryState.ContainsGlobalTag("TAG_UI_ACTIVITY_SEEN_"+card.ActivityId.Value),"Hidden lesson incorrectly acknowledged.");
+            }
+            for(int i=0;i<cards.Length;i++)
+            {
+                Check(cards[i].button.IsInteractable(),"A visible lesson must be selectable.");
+                Rect rect=ScreenRect(cards[i].GetComponent<RectTransform>());
+                Check(rect.xMin>=-1 && rect.yMin>=-1 && rect.xMax<=Screen.width+1 && rect.yMax<=Screen.height+1,"Lesson card beyond viewport.");
+                for(int j=i+1;j<cards.Length;j++)Check(!rect.Overlaps(ScreenRect(cards[j].GetComponent<RectTransform>())),"Lesson buttons overlap.");
+            }
+            foreach(var label in labels)
+            {
+                Check(label.label.isActiveAndEnabled && label.label.color.a>0 && !label.label.canvasRenderer.cull &&
+                    label.label.canvasRenderer.GetInheritedAlpha()>0,"Lesson text invisible.");
+                Check(label.label.preferredHeight<=label.label.rectTransform.rect.height+2,"Native lesson text clipped: "+label.label.text);
+            }
+            Check(ResourceState()==Saved("Resources"),"Opening/reading lesson menu charged resources, XP or time.");
+        }
+        static void VerifyBadge(string mode,int expected,string caption)
+        {
+            Check(life.ActivityMenuEventCount(mode)==expected,"Menu badge count wrong.");
+            int index=life.Catalog.Modes.Select(x=>x.ModeId.Value).ToList().IndexOf(mode);
+            var labels=Nodes().Where(x=>x.label!=null && x.key.Contains("DrawActivityMenuBadge/Label/")).ToArray();
+            Check(index>=0 && index<labels.Length && labels[index].label.text==caption,"Native badge differs from expected "+caption+" for "+mode);
+        }
+        static bool Fresh()
+        {
+            if(life.PresentedScreenOpacity<.999f)return false;
+            int old=SessionState.GetInt(Key+"StableDraw",-1);
+            if(old<0){SessionState.SetInt(Key+"StableDraw",life.DrawCount);SessionState.SetInt(Key+"StableFrame",Time.frameCount);return false;}
+            return life.DrawCount>=old+2 && Time.frameCount>=SessionState.GetInt(Key+"StableFrame",0)+2;
+        }
+        static void Advance(int phase)
+        {
+            Phase=phase;SessionState.SetInt(Key+"StableDraw",-1);next=EditorApplication.timeSinceStartup+.4;
+        }
+        static void Capture(string name)=>ScreenCapture.CaptureScreenshot(Folder+"/"+name+".png");
+        static void Tick()
+        {
+            if(!Active)return;
+            try
+            {
+                EditorApplication.QueuePlayerLoopUpdate();SceneUiRenderer.CaptureHierarchy=false;
+                if(EditorApplication.timeSinceStartup>SessionState.GetFloat(Key+"Deadline",0))throw new TimeoutException("Learning audit phase "+Phase);
+                if(Phase==99 && !EditorApplication.isPlayingOrWillChangePlaymode){Finish();return;}
+                if(!EditorApplication.isPlaying)return;
+                if(life==null)
+                {
+                    life=UnityEngine.Object.FindObjectsByType<HalfMonthPlanPlayTest>(FindObjectsInactive.Exclude).FirstOrDefault(x=>x.name==InstanceName);
+                    if(life==null || life.Plan==null || life.DrawCount==0)return;
+                    var presentation=life.GetComponentInParent<FlowSceneController>().GetComponentInChildren<FlowScenePresentation>(true);
+                    Sprite background=presentation.seasons?.ForMonth(life.CurrentDate.Month)??presentation.background;
+                    Check(background!=null,"Authored seasonal background missing.");
+                    life.SetPresentationBackground(background.texture);life.SetPresentationBackgroundSprite(background);
+                    ShowGameView(911,512);Advance(10);
+                }
+                Check(!life.IsSaveBlocked,"Actual save/restore failed: "+life.Feedback);
+                if(EditorApplication.timeSinceStartup<next || !Fresh())return;
+                switch(Phase)
+                {
+                    case 10:
+                        Check(life.IsChiefOnboardingPending && life.OpenChiefOnboardingVisitPicker() && life.StartChiefOnboarding(),"Start actual chief onboarding.");
+                        int guard=0;while(life.IsChiefOnboardingPending && guard++<200)
+                            Check(life.IsChiefOnboardingChoosing?life.ChooseChiefOnboarding(0):life.AdvanceChiefOnboarding(),"Finish real chief onboarding.");
+                        Check(!life.IsChiefOnboardingPending && life.Player.InventoryIds.Count==0 &&
+                            !life.LifeRunState.MemoryState.ContainsGlobalTag("TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED"),"Onboarding minted ordinary conversation or books.");
+                        Save("Resources",ResourceState());Advance(101);break;
+                    case 101: Click("스케줄");Advance(11);break;
+                    case 11: Check(life.OpenSlotPicker(0),"Open slot.");Advance(12);break;
+                    case 12:
+                        Check(life.ActivityMenuEventCount("LEARN")==1 && life.HasUnreadActivityMenu("LEARN"),"Initially only Dido lesson unlocks.");
+                        VerifyBadge("LEARN",1,"!");Capture("kinds-initial-new");Click("배우기");Advance(13);break;
+                    case 13:
+                        Check(Screen.width==911 && Screen.height==512,"911x512 profile missing.");VerifyLearn(1);Capture("learn-one-911x512");
+                        Advance(131);break;
+                    case 131:
+                        if(!CapturedAtSize("learn-one-911x512",911,512))return;
+                        ShowGameView(800,450);Advance(14);break;
+                    case 14:
+                        Check(Screen.width==800 && Screen.height==450,"800x450 profile missing.");VerifyLearn(1);Capture("learn-one-800x450");
+                        Advance(141);break;
+                    case 141:
+                        if(!CapturedAtSize("learn-one-800x450",800,450))return;
+                        ShowGameView(911,512);Click("뒤로가기");Advance(15);break;
+                    case 15:
+                        VerifyBadge("LEARN",1,"1");
+                        var guardedLesson=life.Catalog.Cards.First(x=>x.ModeId.Value=="LEARN" && x.OwnerNpcId.Value=="NPC_GUARD");
+                        var relation=life.LifeRunState.RelationStates.GetOrCreate(guardedLesson.OwnerNpcId.Value);
+                        Check(relation.SetStageForDebug(2),"Set disposable Stage2 fixture.");
+                        Check(!life.IsActivityAvailable(guardedLesson.ActivityId.Value),"Stage2 without Trust must remain hidden.");
+                        Save("NewLesson",guardedLesson.ActivityId.Value);Click("배우기");Advance(151);break;
+                    case 151:
+                        VerifyLearn(1);Capture("learn-stage-two-without-trust-hidden");Click("뒤로가기");Advance(152);break;
+                    case 152:
+                        VerifyBadge("LEARN",1,"1");
+                        var trusted=life.LifeRunState.RelationStates.Find(life.Catalog.FindCard(Saved("NewLesson")).OwnerNpcId.Value);
+                        JsonUtility.FromJsonOverwrite("{\"trustEvidenceIds\":[{\"value\":\"@audit-only/trust\"}]}",trusted);
+                        Check(life.IsActivityAvailable(Saved("NewLesson")),"Existing valid Trust fixture did not unlock lesson.");
+                        Advance(16);break;
+                    case 16:
+                        Check(life.HasUnreadActivityMenu("LEARN"),"New lesson must produce unread alert.");VerifyBadge("LEARN",2,"!");
+                        Capture("kinds-new-trusted-lesson");Click("배우기");Advance(17);break;
+                    case 17: VerifyLearn(2);Capture("learn-two-trusted");
+                        var selected=life.Catalog.FindCard(Saved("NewLesson"));Click(LearningTitle(selected.DisplayName));Advance(18);break;
+                    case 18:
+                        Check(life.CurrentScreen==PlanScreen.Calendar && life.Plan.GetSlot(0)==Saved("NewLesson"),"Native lesson choice must return calendar with correct ID.");
+                        Check(ResourceState()==Saved("Resources"),"Selecting lesson consumed resources, XP or time.");
+                        Check(life.OpenSlotPicker(1),"Open next slot.");Advance(19);break;
+                    case 19: VerifyBadge("LEARN",2,"2");Click("개인수련");Advance(20);break;
+                    case 20:
+                        var training=life.Catalog.Cards.Where(x=>x.ModeId.Value=="TRAIN_SELF").ToArray();
+                        var trainNodes=Nodes().Where(x=>x.button!=null && x.key.Contains("DrawSelfTrainingCards/Button/")).ToArray();
+                        Check(training.Length==7 && trainNodes.Length==7 && life.RenderedPopupActivityCount==7,"Learning filter must retain all seven self-training cards.");
+                        Check(trainNodes.Count(x=>!x.button.interactable)==training.Count(x=>!life.IsActivityAvailable(x.ActivityId.Value)),"Self-training locks changed.");
+                        Check(trainNodes.Any(x=>!x.button.interactable),"Unowned book and conversation training remain visibly locked.");
+                        Capture("training-seven-locks-retained");Click("뒤로가기");Advance(21);break;
+                    case 21: Click("방문");Advance(22);break;
+                    case 22:
+                        var visits=Nodes().Where(x=>x.button!=null && x.key.Contains("DrawTrainingScreen/Button/")).ToArray();
+                        Check(life.RenderedPopupActivityCount==13 && visits.Length==13 && visits.All(x=>x.button.IsInteractable()),"All thirteen visit locations must remain visible.");
+                        Check(ResourceState()==Saved("Resources"),"Menu-only traversal changed resources, XP or time.");
+                        Capture("visit-thirteen-retained");Advance(23);break;
+                    case 23:
+                        foreach(string name in Screenshots)Check(File.Exists(Folder+"/"+name+".png"),"Capture missing: "+name);
+                        Phase=99;EditorApplication.ExitPlaymode();return;
+                }
+            }
+            catch(Exception error)
+            {
+                SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;
+                Debug.LogError("[UDT3] LEARNING VISIBLE ONLY PLAY AUDIT FAIL | Phase:"+Phase+" | "+error);
+                RestoreEditor();EditorApplication.Exit(1);
+            }
+        }
+        static readonly string[] Screenshots={"kinds-initial-new","learn-one-911x512","learn-one-800x450","learn-stage-two-without-trust-hidden",
+            "kinds-new-trusted-lesson","learn-two-trusted","training-seven-locks-retained","visit-thirteen-retained"};
+        static void Finish()
+        {
+            Check(Hash(FlowSceneController.ScenePath(GameFlowScreen.Life))==Saved("SourceSceneHash") &&
+                Hash("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset")==Saved("CatalogHash"),"Audit changed production scene or catalog.");
+            Check(RoutineDialogueAudit.Fingerprint(RunStateFileStore.GetDebugSavePath())==Saved("DefaultSaveHash") &&
+                RoutineDialogueAudit.Fingerprint(FlowSceneController.SavePath)==Saved("FlowSaveHash") &&
+                RoutineDialogueAudit.Fingerprint(Path.Combine(Application.persistentDataPath,RunStateFileStore.DebugFolderName,
+                "life_phase7_full18_owner.json"))==Saved("OwnerSaveHash"),"Audit touched default/flow/Owner saves.");
+            RestoreEditor();
+            int checks=SessionState.GetInt(Key+"Checks",0);
+            File.WriteAllText(Folder+"/native-play-report.json","{\"status\":\"PASS\",\"checks\":"+checks+
+                ",\"initialVisibleLessons\":1,\"trustedVisibleLessons\":2,\"hiddenLessonsAcknowledged\":false,"+
+                "\"nativeUnreadBadgeAndCounts\":true,\"learnSelectionReturnsCalendar\":true,\"resourcesXpTimeUnchanged\":true,"+
+                "\"trainingSevenIncludingLocksRetained\":true,\"visitsThirteenRetained\":true,"+
+                "\"renderProfiles\":[\"911x512\",\"800x450\"],\"saveVersion\":17,\"ownerSceneAndSavesUnchanged\":true}");
+            SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;
+            Debug.Log("[UDT3] LEARNING VISIBLE ONLY PLAY AUDIT PASS | Initial:1 | TrustedFixture:2 | LockedTitlesAndHints:HIDDEN"+
+                " | NewAlertAndCounts:PASS | HiddenAck:REJECTED | NativeChooseToCalendar:PASS | ResourcesXpTime:UNCHANGED"+
+                " | Training7LocksAndVisit13:RETAINED | Profiles:911x512/800x450 | SaveVersion:17 | Checks:"+checks);
+            EditorApplication.Exit(0);
+        }
+        static void RestoreEditor()
+        {
+            typeof(TrainingMultiStatPlayAudit).GetMethod("RestoreEditor",BindingFlags.Static|BindingFlags.NonPublic)?.Invoke(null,null);
+            EditorSettings.enterPlayModeOptionsEnabled=SessionState.GetBool(Key+"PlayOptions",false);
+            EditorSceneManager.playModeStartScene=string.IsNullOrEmpty(Saved("StartScene"))?null:AssetDatabase.LoadAssetAtPath<SceneAsset>(Saved("StartScene"));
+        }
+        static string Hash(string path)
+        { using(var sha=SHA256.Create())return File.Exists(path)?Convert.ToBase64String(sha.ComputeHash(File.ReadAllBytes(path))):"ABSENT"; }
+        static bool CapturedAtSize(string name,int width,int height)
+        {
+            string path=Folder+"/"+name+".png";if(!File.Exists(path))return false;
+            byte[] png=File.ReadAllBytes(path);if(png.Length<24)return false;
+            int actualWidth=png[16]<<24|png[17]<<16|png[18]<<8|png[19];
+            int actualHeight=png[20]<<24|png[21]<<16|png[22]<<8|png[23];
+            Check(actualWidth==width && actualHeight==height,"Captured PNG dimensions differ from requested profile.");
+            return true;
+        }
+        static void ShowGameView(int width,int height)=>typeof(TrainingMultiStatPlayAudit)
+            .GetMethod("ShowGameView",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{width,height});
+    }
+}
+#endif

@@ -1,0 +1,120 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using UDT3.UI;
+namespace UDT3.EditorTools {
+    public static class DialogueBookAuthoring {
+        public static bool CanMove(DialogueBook book,int index,int direction){
+            int other=index+direction;
+            if(Math.Abs(direction)!=1||index<0||index>=book.entries.Length||other<0||other>=book.entries.Length)return false;
+            var a=book.entries[index];var b=book.entries[other];
+            string Group(string path)=>System.Text.RegularExpressions.Regex.Replace(path,@"(lines(?:\.Array\.data)?\[)\d+(\](?:/text|\.text)?)$","$1*$2");
+            return a.manuscript!=null&&b.manuscript!=null&&Group(a.path)==Group(b.path)&&a.path!=b.path;
+        }
+        public static void Move(DialogueBook book,int index,int direction){
+            if(!CanMove(book,index,direction))throw new InvalidOperationException("선택지·분기 경계를 넘어 대사를 이동할 수 없습니다.");
+            var a=book.entries[index].manuscript;var b=book.entries[index+direction].manuscript;
+            Undo.RecordObjects(new UnityEngine.Object[]{a,b},"대사 순서 변경");
+            // Move the complete presentation together; original cursor anchors and branch rules stay put.
+            (a.pages,b.pages)=(b.pages,a.pages);(a.backgrounds,b.backgrounds)=(b.backgrounds,a.backgrounds);
+            (a.font,b.font)=(b.font,a.font);(a.portraits,b.portraits)=(b.portraits,a.portraits);
+            (a.letterboxHeight,b.letterboxHeight)=(b.letterboxHeight,a.letterboxHeight);(a.omitted,b.omitted)=(b.omitted,a.omitted);
+            EditorUtility.SetDirty(a);EditorUtility.SetDirty(b);AssetDatabase.SaveAssetIfDirty(a);AssetDatabase.SaveAssetIfDirty(b);
+        }
+        public static IEnumerable<KeyValuePair<string,string>> Lines(UnityEngine.Object source) {
+            if(source is TextAsset) {
+                foreach(var t in DialogueManuscriptIO.Parse(File.ReadAllText(AssetDatabase.GetAssetPath(source))))
+                    if(t.path.EndsWith("/text")||System.Text.RegularExpressions.Regex.IsMatch(t.path,@"/lines\[\d+\]$"))
+                        yield return new KeyValuePair<string,string>(t.path,t.value);
+            } else {
+                var so=new SerializedObject(source);var p=so.GetIterator();
+                while(p.Next(true))if(p.propertyType==SerializedPropertyType.String&&p.propertyPath.EndsWith(".text"))
+                    yield return new KeyValuePair<string,string>(p.propertyPath,p.stringValue);
+            }
+        }
+        public static DialogueBook Open(UnityEngine.Object source) {
+            string dir="Assets/_UDT3/Editor/DialogueAuthoring/Books";Directory.CreateDirectory(dir);AssetDatabase.Refresh();
+            string path=dir+"/"+source.name+"_"+AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(source))+".asset";
+            var book=AssetDatabase.LoadAssetAtPath<DialogueBook>(path);
+            if(book==null){book=ScriptableObject.CreateInstance<DialogueBook>();book.source=source;AssetDatabase.CreateAsset(book,path);}
+            var entries=new List<DialogueBook.Entry>();
+            foreach(var line in Lines(source)) {
+                if(DialogueSequenceAuthoring.Target(source,line.Key,out _,out _,out _)==null)continue;
+                DialogueSequenceAuthoring.Open(source,line.Key,line.Value);
+                entries.Add(new DialogueBook.Entry{path=line.Key,manuscript=(DialogueSequenceManuscript)Selection.activeObject});
+            }
+            book.entries=entries.ToArray();EditorUtility.SetDirty(book);AssetDatabase.SaveAssetIfDirty(book);
+            Selection.activeObject=book;EditorGUIUtility.PingObject(book);return book;
+        }
+        public static void OpenContaining(DialogueSequenceManuscript sequence) {
+            foreach(string guid in AssetDatabase.FindAssets("t:DialogueBook")) {
+                var book=AssetDatabase.LoadAssetAtPath<DialogueBook>(AssetDatabase.GUIDToAssetPath(guid));
+                if(book.entries.Any(e=>e.manuscript==sequence)){Open(book.source);return;}
+            }
+            var sources=AssetDatabase.FindAssets("t:TextAsset",new[]{"Assets/_UDT3/Resources"})
+                .Concat(AssetDatabase.FindAssets("t:CoreEventDefinition",new[]{"Assets/_UDT3/Data"}));
+            foreach(string guid in sources) {
+                var source=AssetDatabase.LoadMainAssetAtPath(AssetDatabase.GUIDToAssetPath(guid));
+                if(source is TextAsset&&!AssetDatabase.GetAssetPath(source).EndsWith(".json"))continue;
+                foreach(var line in Lines(source))if(DialogueSequenceAuthoring.Target(source,line.Key,out _,out _,out _)==sequence.targetKey){Open(source);return;}
+            }
+            EditorUtility.DisplayDialog("연결 원고 확인","이 연출의 원본 대화 파일을 찾지 못했습니다. 공통 원고 편집기에서 원본을 선택해 주세요.","확인");
+        }
+    }
+    [CustomEditor(typeof(DialogueBook))]
+    public sealed class DialogueBookEditor : Editor {
+        int selected;string search="";Editor child;
+        void OnDisable(){if(child!=null)DestroyImmediate(child);}
+        public override void OnInspectorGUI() {
+            var book=(DialogueBook)target;
+            EditorGUILayout.LabelField(book.source!=null?book.source.name:"대화 전체 원고",EditorStyles.boldLabel);
+            EditorGUILayout.HelpBox("대화 전체의 대사·나레이션을 한 곳에서 편집합니다. 선택지별 갈래도 포함하며, 목록 순서가 모든 갈래의 연속 재생을 뜻하지는 않습니다. 각 원본 대사 안에 페이지와 누적 문장을 추가할 수 있습니다.",MessageType.Info);
+            using(new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode))
+                if(GUILayout.Button("전체 목록 새로고침 · 기존 수정 보존")){DialogueBookAuthoring.Open(book.source);return;}
+            using(new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode))
+                if(GUILayout.Button("대화 전체 저장")){
+                    string error=null;
+                    for(int i=0;i<book.entries.Length;i++){
+                        var item=book.entries[i];string detail=item.manuscript==null?"연결된 원고가 없습니다.":item.manuscript.ValidationError();
+                        if(detail!=null){error=$"전체 대사 {i+1:000}번 ({item.path})\n{detail}";break;}
+                    }
+                    if(error!=null)EditorUtility.DisplayDialog("원고 확인",error,"확인");
+                    else foreach(var entryToSave in book.entries)if(entryToSave.manuscript!=null)AssetDatabase.SaveAssetIfDirty(entryToSave.manuscript);
+                }
+            search=EditorGUILayout.TextField("본문·분기 검색",search);
+            var indexes=Enumerable.Range(0,book.entries.Length).Where(i=>book.entries[i].manuscript!=null&&
+                (string.IsNullOrEmpty(search)||book.entries[i].path.IndexOf(search,StringComparison.OrdinalIgnoreCase)>=0||
+                 book.entries[i].manuscript.pages.Any(p=>p.text.IndexOf(search,StringComparison.OrdinalIgnoreCase)>=0))).ToArray();
+            EditorGUILayout.LabelField($"전체 대사 {book.entries.Length}개 · 검색 {indexes.Length}개");
+            if(indexes.Length==0)return;
+            selected=Mathf.Clamp(selected,0,indexes.Length-1);
+            string[] labels=indexes.Select(i=>{var e=book.entries[i];var p=e.manuscript.pages.FirstOrDefault();string text=p?.text??"빈 원고";return (e.manuscript.omitted?"[삭제됨] ":"")+$"{i+1:000} · {p?.speaker} · "+text.Replace('\n',' ');}).ToArray();
+            selected=EditorGUILayout.Popup("편집할 대사",selected,labels);
+            using(new EditorGUILayout.HorizontalScope()) {
+                using(new EditorGUI.DisabledScope(selected==0))if(GUILayout.Button("이전 대사"))selected--;
+                using(new EditorGUI.DisabledScope(selected==indexes.Length-1))if(GUILayout.Button("다음 대사"))selected++;
+            }
+            var entry=book.entries[indexes[selected]];
+            EditorGUILayout.LabelField("원본 위치 · 분기",entry.path,EditorStyles.wordWrappedMiniLabel);
+            string current=DialogueBookAuthoring.Lines(book.source).FirstOrDefault(p=>p.Key==entry.path).Value;
+            if(current!=entry.manuscript.sourceText){
+                EditorGUILayout.HelpBox("원본 대사가 변경되었습니다. 아래 연출 원고를 검토한 뒤 연결 기준을 갱신하세요.",MessageType.Warning);
+                using(new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode||current==null))
+                    if(GUILayout.Button("검토 완료 · 연결 기준 갱신")){Undo.RecordObject(entry.manuscript,"연결 기준 갱신");entry.manuscript.sourceText=current;EditorUtility.SetDirty(entry.manuscript);AssetDatabase.SaveAssetIfDirty(entry.manuscript);}
+            }
+            if(child==null||child.target!=entry.manuscript){if(child!=null)DestroyImmediate(child);child=CreateEditor(entry.manuscript);}
+            var pageEditor=child as PrologueManuscriptEditor;
+            if(pageEditor!=null){
+                int sourceIndex=indexes[selected];
+                System.Action<int> move=direction=>{DialogueBookAuthoring.Move(book,sourceIndex,direction);selected=Mathf.Max(0,Array.IndexOf(indexes,sourceIndex+direction));GUIUtility.ExitGUI();};
+                pageEditor.previousDialogue=string.IsNullOrEmpty(search)&&DialogueBookAuthoring.CanMove(book,sourceIndex,-1)?()=>move(-1):(Action)null;
+                pageEditor.nextDialogue=string.IsNullOrEmpty(search)&&DialogueBookAuthoring.CanMove(book,sourceIndex,1)?()=>move(1):(Action)null;
+                pageEditor.insideWholeBook=true;
+            }
+            child.OnInspectorGUI();
+        }
+    }
+}

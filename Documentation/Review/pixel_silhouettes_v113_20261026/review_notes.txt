@@ -1,0 +1,9 @@
+v113 subtle pixel art silhouettes
+- Existing29 native silhouette scenes retain cute proportions, task poses, props and two frames.
+- Rendered output uses uniform2x2cells within384x216 (effective192x108) and Point filtering for crisp display.
+- Coverage-aware cell selection retains thin blue accents. Palette returns exact navy/blue with original opacity levels38floor/180secondaryfigure/255foreground; partial antialias fringe removed.
+- Light floor line aligned to pixel cells; background transparency remains.
+- Actual SceneUiRenderer.SpriteFor uses source texture filtering unchanged, including IMGUI fallback.
+- All other v112 production source/data hashes unchanged, including menu/prose/balance content.
+- QA: bothframescelluniformity, pointfilter, palette/alpha,29uniquescenes,41supportedcatalogcards, caching, framechanges and edgepadding passed. Exported contact sheet visually reviewed.
+- No native game screenshot or physical pointer playthrough performed in this headless session.

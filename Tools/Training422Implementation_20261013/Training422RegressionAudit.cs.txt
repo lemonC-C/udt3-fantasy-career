@@ -1,0 +1,40 @@
+#if UNITY_EDITOR
+using System.IO;
+using UnityEditor;
+namespace UDT3.EditorTools
+{
+    public static class Training422RegressionAudit
+    {
+        public static void Execute()
+        {
+            RoutineDialogueAudit.RequireIsolated();
+            StatGrowthAudit.Execute();
+            ActivityPlanCatalogAudit.Execute();
+            PlanXpSettlementAudit.Execute();
+            LifePersistenceAudit.Execute();
+            VisitAbsenceAudit.Execute();
+            string[] preserved = { "Assets/_UDT3/Data/CoreEvents/C01_Test.asset",
+                "Assets/_UDT3/Data/CoreEvents/C02_Test.asset", CoreEventCatalogBuilder.CatalogPath };
+            var bytes = new byte[preserved.Length][];
+            for (int i = 0; i < bytes.Length; i++) bytes[i] = File.ReadAllBytes(preserved[i]);
+            try
+            {
+                var catalog = AssetDatabase.LoadAssetAtPath<UDT3.Core.CoreEventCatalog>(CoreEventCatalogBuilder.CatalogPath);
+                var serialized = new SerializedObject(catalog);
+                var events = serialized.FindProperty("coreEvents"); events.arraySize = 2;
+                events.GetArrayElementAtIndex(0).objectReferenceValue = AssetDatabase.LoadAssetAtPath<UDT3.Core.CoreEventDefinition>(preserved[0]);
+                events.GetArrayElementAtIndex(1).objectReferenceValue = AssetDatabase.LoadAssetAtPath<UDT3.Core.CoreEventDefinition>(preserved[1]);
+                serialized.FindProperty("defaultEventId").FindPropertyRelative("value").stringValue = "EV_CORE_C01";
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                C02Phase7Audit.Execute();
+            }
+            finally
+            {
+                for (int i = 0; i < bytes.Length; i++)
+                { File.WriteAllBytes(preserved[i], bytes[i]); AssetDatabase.ImportAsset(preserved[i], ImportAssetOptions.ForceUpdate); }
+            }
+            UnityEngine.Debug.Log("[UDT3] TRAINING422 REGRESSION PASS | Growth/Plan/AtomicXp/DiskResume | C01/C02 checked routes | Save17 | Catalog restored");
+        }
+    }
+}
+#endif

@@ -1,0 +1,57 @@
+{
+  "status": "ALL_FINAL_DISK_BYTES_AND_JSON_OBJECTS_MATCH_INTENDED_VALUES",
+  "method": "unique temporary file + flush + fsync + os.replace; temporary readback; each target immediate readback; all targets readback after final generation",
+  "previousFailureObserved": "Before repair the main manuscript contained changes JSON and the preservation receipt contained review-package JSON. Distinct inode values ruled out hardlinks; the underlying cause was not established.",
+  "cause": "UNDETERMINED_NOT_CLAIMED_NETWORK_FILESYSTEM_CAUSE",
+  "artifactReceipts": [
+    {
+      "file": "C01_v3_공통_전체분기_전문.txt",
+      "bytes": 11115,
+      "sha256": "db316e823688010f83f6bd55a1f178326c10613373436b2013ac38dd979821c1",
+      "matchesIntendedBytesAndValue": true
+    },
+    {
+      "file": "C01_v3_정상28경로_연속읽기.txt",
+      "bytes": 60994,
+      "sha256": "15d4fcf0057c8923acba36c924ea843683adfb198f73eee6799c79eff232b159",
+      "matchesIntendedBytesAndValue": true
+    },
+    {
+      "file": "C01_representative_manuscript_v3_REVIEW.json",
+      "bytes": 109455,
+      "sha256": "17c9adee0b76d8fafaaf2898d6363455c1bce19cd60522448c402badcf036755",
+      "matchesIntendedBytesAndValue": true
+    },
+    {
+      "file": "C01_v3_변경표_동일조건비교.json",
+      "bytes": 25268,
+      "sha256": "84d6895cdd87269344e6006fcdd3c71914658ecaf068205af840365f6732712f",
+      "matchesIntendedBytesAndValue": true
+    },
+    {
+      "file": "C01_v3_정적원고검사.json",
+      "bytes": 4205,
+      "sha256": "276d426622e0e2f95570ed545939a5aa5c679a458e4e3873e8876ceab1a8e5a9",
+      "matchesIntendedBytesAndValue": true
+    },
+    {
+      "file": "C01_v3_source_preservation_receipt.json",
+      "bytes": 2156,
+      "sha256": "d3510a7700f70ada2213f6a439469b1b655e3fad9226d1721760de01601c3f82",
+      "matchesIntendedBytesAndValue": true
+    },
+    {
+      "file": "C01_v3_review_package.json",
+      "bytes": 1343,
+      "sha256": "2cf4be9757028621b64c7091587434c6ecb9b36778338f732d4c74bc3321232d",
+      "matchesIntendedBytesAndValue": true
+    }
+  ],
+  "schemaChecks": {
+    "mainVersion": "C01_REPRESENTATIVE_MANUSCRIPT_V3_20261018",
+    "mainRoutes": 28,
+    "mainProfiles": 44,
+    "sourceReceiptBeforeAfterEqual": true
+  },
+  "verificationBoundary": "This checks disk persistence and manuscript structure only, not Unity execution or owner text approval."
+}

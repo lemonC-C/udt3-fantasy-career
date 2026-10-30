@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_GUARD_MICRO_01",
+  "npcId": "NPC_GUARD",
+  "activityId": "ACT_VISIT_GUARD",
+  "openingNodeId": "N_GUARD_MICRO_01_BODY",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_GUARD_FIRST_VISIT",
+  "situationTitle": "앉을 곳부터",
+  "situationText": "사용 조건\n같은 반달 두 번째 실제 만남. 순찰 교대 완료, 공공 위험 없음. Stage 0 이상.\n브나야가 초소 바깥 통행로에서 떨어진 의자를 가리킨다.\n거긴 사람들이 지나는 자리야. 이쪽이 편하다.\n일 보러 온 게 아니어도 앉아도 돼.",
+  "requiredVisitOrdinal": 2,
+  "nodes": [
+    {
+      "nodeId": "N_GUARD_MICRO_01_BODY",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "브나야가 초소 바깥 통행로에서 떨어진 의자를 가리킨다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "거긴 사람들이 지나는 자리야. 이쪽이 편하다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "일 보러 온 게 아니어도 앉아도 돼."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "BEN-M01",
+    "sourceTextSha256": "4beb572b00836b498fd87e6d8952657fe7b5a62cfc1eb4df3de2f2d49434d1b8",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

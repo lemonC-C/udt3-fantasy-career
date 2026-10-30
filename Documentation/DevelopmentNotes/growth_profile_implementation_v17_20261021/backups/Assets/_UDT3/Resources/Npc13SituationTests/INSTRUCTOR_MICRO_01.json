@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_INSTRUCTOR_MICRO_01",
+  "npcId": "NPC_INSTRUCTOR",
+  "activityId": "ACT_VISIT_INSTRUCTOR",
+  "openingNodeId": "N_INSTRUCTOR_MICRO_01_BODY",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_INSTRUCTOR_FIRST_VISIT",
+  "situationTitle": "연습장 밖의 걸상",
+  "situationText": "사용 조건\n같은 반달 두 번째 실제 만남. 훈련 안전구역 밖. Stage 0 이상.\n디도가 훈련선 밖의 걸상을 가리킨다.\n여긴 연습하는 자리가 아니야. 앉아도 된다.\n찾아왔다고 매번 몸부터 움직일 필요는 없고.",
+  "requiredVisitOrdinal": 2,
+  "nodes": [
+    {
+      "nodeId": "N_INSTRUCTOR_MICRO_01_BODY",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "디도가 훈련선 밖의 걸상을 가리킨다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "여긴 연습하는 자리가 아니야. 앉아도 된다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "찾아왔다고 매번 몸부터 움직일 필요는 없고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "TITUS-M01",
+    "sourceTextSha256": "1c73c17ed8b966b4fb840075cab180f247d41711480f472bf1c5cc0f641adb13",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

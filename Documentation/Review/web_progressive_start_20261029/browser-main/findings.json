@@ -1,0 +1,82 @@
+{
+  "status": "FAIL_FAST_CONTINUE_SCENE_BINDING",
+  "package": "D:/CodexData/temp/UDT3-Sites-Web-20261019/PackageProgressive_20261029",
+  "manifestVersion": "f5ffa5478e156d0035d692cc",
+  "browserAndOwnedServerClosed": true,
+  "gameStateInjected": false,
+  "ownerProfileUsed": false,
+  "baselineEligible": true,
+  "strictAutoplay": true,
+  "diagnosticsGrantUserGesture": false,
+  "passedObservations": [
+    "Cold HTML preparation began with Start disabled and no user activation.",
+    "Ready required a running but visually/input-hidden Unity instance, loaded prologue bundle and prepared title. Canvas had layout, opacity0 and pointer-events none.",
+    "Cold prestart LIFE requests0, activation false, telemetry attempts0; observed encoded transfer75,182,873bytes including host and headers.",
+    "Trusted actual Start resumed the native Unity AudioContext, distinguished from the separate host-unlock context.",
+    "Start reused the prepared Unity instance. LIFE first requested only after actual Start.",
+    "Korean string was accepted by the real native name input. OS IME composition keys were not automated.",
+    "All 37 prologue pages advanced normally to Home; map, chief choices, activity planning and Huram visit dialogue rendered.",
+    "First real Huram visit result rendered its anonymous illustration, affinity0 to4, and Next button.",
+    "Warm reload retained the automatic QA save and displayed it through the title Continue UI."
+  ],
+  "failedObservation": {
+    "route": "Normal browser reload -> prepared Start -> title Continue -> select visible automatic save",
+    "symptom": "LIFE preparation reached91% then failed scene binding and left the retry gate instead of restoring the visit result.",
+    "message": "Media scene child was not found: 05_Life · 생활과 C01~C18",
+    "exception": "System.InvalidOperationException",
+    "stack": "UDT3.UI.WebProgressiveMedia.FindTransform(UnityEngine.SceneManagement.Scene, WebProgressiveMediaManifest.SceneBinding)",
+    "networkFaultInjected": false,
+    "requiredFollowup": "Fix lifecycle-safe scene binding and rerun actual fast Continue and fault Retry on the rebuilt package before release."
+  },
+  "startupMeasurements": {
+    "packagedBaseBytes": 36290425,
+    "packagedPrologueBytes": 38839034,
+    "packagedStartupBytes": 75129459,
+    "packagedLifeBytes": 100284463,
+    "coldPreparedObservedEncodedBytes": 75182873,
+    "warmPreparedObservedEncodedBytes": 51490,
+    "cold": {"releaseToPlayingMs": 51.0, "releaseToFirstVisibleRafMs": 1613.1, "releaseToSecondVisibleRafMs": 2601.0, "sameUnityInstance": true, "gameAudioContextRunningAfterActualStart": true, "prestartActivation": false, "prestartLifeRequests": 0},
+    "warm": {"releaseToPlayingMs": 48.6, "releaseToSecondVisibleRafMs": 2430.7, "sameUnityInstance": true, "gameAudioContextRunningAfterActualStart": true, "prestartActivation": false, "prestartLifeRequests": 0},
+    "coldTimelineEpochMs": {
+      "startObservation": 1793208709167.8,
+      "nativeUnityAudioRunning": 1793208709387.6,
+      "pointerRelease": 1793208709658.4,
+      "hostPlaying": 1793208709709.4,
+      "lifeRequest": 1793208709763.9028,
+      "firstVisibleRaf": 1793208711271.5,
+      "secondVisibleRaf": 1793208712259.4
+    },
+    "frameGapContext": {"beforeStartRecentReadyMaxMs": 80, "afterStartRecentPlayingMaxMs": 2039.9, "faultBrowserCreatedEpochMs": 1793208822528},
+    "interpretationLimit": "CSS playing transition and rendered frame timing are different. Do not call51ms the first visible frame. Cold Start timing occurred before the second browser was created; software WebGL and unmeasured host workload remain limitations."
+  },
+  "screenshots": {
+    "preparedHtml": "01-prepared.png",
+    "settledTitle": "03-start-settled.png",
+    "prologue": "06-prologue-entry.png",
+    "home": "10-after-ninety-prologue-clicks.png",
+    "worldMap": "16-guided-visit-map.png",
+    "npcPortrait": "20-huram-portrait-check.png",
+    "actualVisitResult": "22-after-first-visit.png",
+    "actualSaveList": "23-after-reload-continue-click.png",
+    "continueAt91Percent": "24-after-save-selection.png",
+    "failedContinueRetryGate": "25-continue-completion-check.png"
+  },
+  "runtimeErrors": 0,
+  "unexpectedBindingWarnings": 1,
+  "telemetryAttempts": 0,
+  "statisticsConsentAndAllowedRemainedFalse": true,
+  "harnessInputIssue": {
+    "count": 1,
+    "message": "Expecting ',' delimiter: line2 column1 (char511)",
+    "cause": "Windows PTY truncated a long JSON batch line before parsing; no game input from that rejected command was executed.",
+    "correction": "Remaining input used short5-click batch lines. Raw receipt retains the original parsing rejection."
+  },
+  "limits": [
+    "This first package is not release-ready despite successful startup and first-visit rendering.",
+    "C01, combat, ending, other activities and full NPC-expression coverage were not played.",
+    "AudioContext running is activation evidence, not measured audible output or clip quality.",
+    "Whole-session transfer includes a separate reload. Use per-navigation checkpoints for cold/warm comparisons.",
+    "Two concurrent software WebGL contexts later caused severe memory pressure; later run durations are not performance benchmarks. Cold Start timing preceded that overlap."
+  ],
+  "rawReceipt": "browser-verification.json"
+}

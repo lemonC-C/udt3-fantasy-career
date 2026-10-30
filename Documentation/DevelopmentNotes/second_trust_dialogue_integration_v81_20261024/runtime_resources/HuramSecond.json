@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_HURAM_TRUST_02",
+  "npcId": "NPC_BLACKSMITH",
+  "handoverSceneId": "DLG_BLACKSMITH_TRUST_02_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "후람",
+          "text": "날을 갈 때 쓰는 돌도 먼저 닳더라. 도구만 보고 있었네."
+        },
+        {
+          "speaker": "후람",
+          "text": "서쪽 광야에서 연마석 원석 세 개만 구해다줄래? 새 숫돌 만들 재료가 필요해."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "서쪽 광야 · 연마석 원석 3개"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n연마석 원석 3개가 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n연마석 원석 3개"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "연마석 원석 세 개 가져왔어요."
+        },
+        {
+          "speaker": "후람",
+          "text": "좋아. 쓰던 숫돌 옆에 놓아줘."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "후람이 받은 원석의 면을 살펴보고, 닳은 숫돌 곁에 나란히 놓는다."
+        },
+        {
+          "speaker": "후람",
+          "text": "어느 면부터 쓸지 봐야겠네. 다듬는 건 여기서 해볼게."
+        },
+        {
+          "speaker": "후람",
+          "text": "고맙다. 이것도 쓸 수 있을 때 미리 챙겨둬야지."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "날을 세울 돌",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v79_OWNER_APPROVED_v80",
+    "approvedSourceSha256": "0410ab10625243c88b085d897bddba1096a9b888bf0cba9b882f8461af53d75a",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\second_trust_dialogue_approval_v80_20261024\\approved_second13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

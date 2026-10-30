@@ -1,0 +1,19 @@
+### CURRENT 2026-10-27 — 웹 한국어 이름 입력 수정 / Sites 저장 버전 9
+
+이름 칸에서 한글 조합을 할 수 없다는 Owner 보고를 반영했다. 실제 이름 UI는 TMP가 아닌 legacy UnityEngine.UI.InputField이며, Standard·CharacterValidation None·20자 제한이라 한글을 거부하는 프로젝트 검증 규칙은 없었다. 실제 입력 폰트에는 한글 완성형 11,172자가 모두 있다. Unity Web IME 지원 한계와 브라우저 DOM 키보드 캡처 요구사항은 공식 문서 https://docs.unity3d.com/6000.0/Documentation/Manual/IMEInput.html 및 https://docs.unity3d.com/6000.0/Documentation/ScriptReference/WebGLInput-captureAllKeyboardInput.html 로 확인했다.
+
+최종 동작: 기존 이름 칸과 같은 화면 위치에 투명 HTML input을 배치하고 브라우저가 한글 조합·수정·붙여넣기를 처리한다. 조합 중 자모는 Unity에 전송하지 않고 조합 완료·일반 input·blur에서 이름 전체를 기존 InputField.text로 전달한다. 조합 확정 Enter가 게임 확인이나 다음 화면으로 전달되지 않으며, 기존 생일 확인과 Trim/1~20자 검증·프로필 저장을 그대로 사용한다. 입력하는 동안만 Unity 키보드 캡처를 해제하고 blur/씬 종료에서 원래 값을 복구한다. 요청 ID로 이전 화면의 늦은 메시지를 차단하고 크기 변경·전체화면·모바일 viewport에 맞춰 이름 칸 좌표를 조정한다.
+
+표시 보완: 기존 InputPlaceholderOnFocus가 LateUpdate에서 안내문을 다시 표시하는 경쟁을 없애기 위해 DOM 렌더링 소유 중에만 해당 helper를 비활성화하고 종료 시 원복한다. 호스트 스크립트가 없거나 실패하면 원래 Unity 입력을 유지한다. 게임 오류 화면에서는 DOM 이름 칸을 숨긴다. 이름을 통계·서버·로그·별도 저장소에 추가하지 않는다.
+
+구현: web-host/name-input.js, index.html 스크립트 연결, host.css, tools/build-worker.mjs의 선택 자산 임베드. 웹 클론 전용 WebNameInputBridge.cs와 UDT3NameInput.jslib는 tools/install-web-name-input.py로 설치한다. 원본 Unity CharacterCreationView와 Windows 릴리스는 수정하지 않았다. 브라우저 저장 식별자는 DefaultCompany/UDT3, 게임 콘텐츠는 v121로 유지한다. 통계 DB와 수집 정책도 그대로다.
+
+배포 완료: https://udt3.happycurry1.chatgpt.site / source commit 8f68c985789c29f0ff774ff71e4627f95bfe66d8 / Sites 저장 버전 9 / deployment appgdep_6ae03189e84c819188f3ff9714d399a9 / 새 Unity 파일 버전 4e1b96a96e424712ec13f756. 다운로드 537,664,289 bytes. 이전 v121과 더 오래된 loader·data·framework·wasm 주소도 유지한다. 기존 탭은 새로고침 후 수정본을 사용한다.
+
+검증: 이름 조합·Enter229·blur 최종값·caret·지연 instance·씬 정리·리사이즈·개인정보 분리 11개를 포함한 Node 68개 PASS. 실제 jslib VM 계약 13개 PASS. 최종 Unity WebGL 빌드 322.06초, 오류 0, 경고 5(기존 TMP 큰 메서드 분리 3, FindFirstObjectByType deprecated 안내 2). 최종 framework에 네이티브 이름 브리지 참조 12개 포함 확인. 원본 프로젝트 3,450파일 SHA 동일, 씬·타이포그래피·저장 식별자 유지. 새 스크립트 SHA·새 manifest·기존/신규 자산·익명 admin401·임시 업로드404를 포함한 공개 HTTP 검증 20개 PASS. 임시 업로드 secret은 삭제했고 환경 revision6에는 소유자 통계 정책 secret만 남아 있다. 배포 후 Git 작업 트리는 깨끗하다.
+
+검수 범위 구분: 실제 OS 한글 키보드/브라우저에서 직접 조합 입력하는 검수는 이 환경에서 수행하지 않았다. 조합 이벤트 자동 검증, 컴파일·최종 배포 파일 검증과 기존 v121의 이전 브라우저 검수는 구분한다. 새 수정본의 전체 엔딩·모바일·브라우저 재접속 검수도 수행했다고 표기하지 않는다.
+
+증거: D:/unity/project/UDT3/Review/sites_korean_input_20261027 의 build-verification.json, sites-web-korean-input-build-report.json, compiled-plugin-verification.json, r2-upload-report.json, published-verification.json, site-publication.json. 임시 업로드용 Sites버전8은 기존 게임을 유지한 준비 배포였으며 최종 버전9에서는 업로드를 다시 차단했다.
+
+

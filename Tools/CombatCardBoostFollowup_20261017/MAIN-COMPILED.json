@@ -1,0 +1,36 @@
+[
+  {
+    "method": "get_BoostCardFadeStart",
+    "il": [
+      "IL_0000: ldc.r4 1.12",
+      "IL_0005: ret"
+    ]
+  },
+  {
+    "method": "get_BoostNumbersStart",
+    "il": [
+      "IL_0000: ldarg.0",
+      "IL_0001: call System.Single UDT3.DebugTools.MemoryCombatPlayTest::get_BoostCardFadeStart()",
+      "IL_0006: ldc.r4 0.18",
+      "IL_000b: add",
+      "IL_000c: ret"
+    ]
+  },
+  {
+    "method": "MemoryCardUnavailable",
+    "il": [
+      "IL_0000: ldarg.0",
+      "IL_0001: ldfld UDT3.Runtime.MemoryCombatSession UDT3.DebugTools.MemoryCombatPlayTest::session",
+      "IL_0006: ldarg.1",
+      "IL_0007: callvirt System.Boolean UDT3.Runtime.MemoryCombatSession::IsCardUsed(System.Int32)",
+      "IL_000c: brtrue.s IL_0018",
+      "IL_000e: ldarg.0",
+      "IL_000f: ldfld System.Int32 UDT3.DebugTools.MemoryCombatPlayTest::pendingBoost",
+      "IL_0014: ldarg.1",
+      "IL_0015: ceq",
+      "IL_0017: ret",
+      "IL_0018: ldc.i4.1",
+      "IL_0019: ret"
+    ]
+  }
+]

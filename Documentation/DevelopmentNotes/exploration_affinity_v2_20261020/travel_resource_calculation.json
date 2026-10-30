@@ -1,0 +1,105 @@
+{
+  "date": "2026-10-20",
+  "status": "User rules plus explicitly separated planning examples; no implementation changes",
+  "confirmed": {
+    "activity_slot_days": [
+      4,
+      4,
+      4,
+      3
+    ],
+    "tiles_per_reserve_unit": 10,
+    "camping": "Fixed time passes; current reserve restored to maximum",
+    "encounters": "No ability-stat modifier to encounter probability; map/theme opponents",
+    "retreat": "Return and continue with next planned activity",
+    "faint": "Skip remaining activities of the current half-month",
+    "quest_collection": "Retain acquired items; collect missing quantities in later exploration",
+    "npc_memory": "Grant the corresponding NPC memory card upon affinity100"
+  },
+  "existing_conversion_kept_as_reference": {
+    "formula": "maximum reserve=floor(sum of9stats/9)",
+    "range": [
+      10,
+      100
+    ],
+    "full_movement_capacity_tiles": [
+      100,
+      1000
+    ]
+  },
+  "proposed_precision": {
+    "integer_ticks_per_reserve": 10,
+    "movement_cost_ticks_per_tile": 1,
+    "fractional_examples": [
+      {
+        "tiles_moved": 0,
+        "remaining_ticks": 100,
+        "reserve": 10.0
+      },
+      {
+        "tiles_moved": 1,
+        "remaining_ticks": 99,
+        "reserve": 9.9
+      },
+      {
+        "tiles_moved": 49,
+        "remaining_ticks": 51,
+        "reserve": 5.1
+      },
+      {
+        "tiles_moved": 50,
+        "remaining_ticks": 50,
+        "reserve": 5.0
+      },
+      {
+        "tiles_moved": 90,
+        "remaining_ticks": 10,
+        "reserve": 1.0
+      },
+      {
+        "tiles_moved": 99,
+        "remaining_ticks": 1,
+        "reserve": 0.1
+      },
+      {
+        "tiles_moved": 100,
+        "remaining_ticks": 0,
+        "reserve": 0.0
+      }
+    ]
+  },
+  "not_automatically_faint_outside_combat": "Recommendation: zero reserve during movement stops movement and requires rest; not an automatic battle KO",
+  "time_formula": "T_move + T_search + T_camp + T_battle + T_return <= slot_days * active_hours_per_day; count return distance only once",
+  "unfixed_time_parameters": [
+    "active hours per day or elapsed-time clock",
+    "time per tile",
+    "camp duration",
+    "search duration",
+    "battle duration",
+    "return time and reserve cost"
+  ],
+  "illustrative_time_case_not_adopted": {
+    "active_hours_per_day": 8,
+    "tiles_per_hour": 10,
+    "round_trip_tiles": 180,
+    "camps": 1,
+    "camp_hours": 2,
+    "searches": 3,
+    "search_hours_each": 1,
+    "battles": 1,
+    "battle_hours_each": 2,
+    "total_hours": 25.0,
+    "three_day_budget_hours": 24,
+    "four_day_budget_hours": 32,
+    "fits_three_days": false,
+    "fits_four_days": true,
+    "limits": "Time feasibility only, using a one-point illustrative combat reserve loss. Not a regional distance table or win-rate model."
+  },
+  "superseded_or_unverified": [
+    "Exploration retreat no longer skips the rest of the half-month",
+    "Old19-sortie schedule assumed destination reachability; not verified under time/camping movement",
+    "Old encounter sensitivity assumed retreat andKO both lost remaininghalf-month slots; no longer applicable",
+    "Existing enemy vigor=current battle startingreserve+k would scale down enemies after travel; propose independent theme/enemy vigor",
+    "Previous v1 maximumone encounter per exploration is retained as baseline pending explicit reconsideration; map-probability application must be specified"
+  ]
+}

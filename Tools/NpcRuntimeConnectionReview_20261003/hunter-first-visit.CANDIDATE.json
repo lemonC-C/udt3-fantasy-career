@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_HUNTER_FIRST_VISIT",
+  "npcId": "NPC_HUNTER",
+  "activityId": "ACT_VISIT_HUNTER",
+  "openingNodeId": "N_HUNTER_FIRST_VISIT_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": true,
+  "completionGlobalTagId": "TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED",
+  "nodes": [
+    {
+      "nodeId": "N_HUNTER_FIRST_VISIT_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "에단이 장비를 내려놓고 신발의 흙을 턴다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "안녕하세요."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "에단이 고개를 든다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HUNTER",
+          "speakerLabel": "에단",
+          "text": "안녕."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HUNTER_FIRST_VISIT_CHOICE"
+    },
+    {
+      "nodeId": "N_HUNTER_FIRST_VISIT_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_HUNTER_FIRST_VISIT_OUTSIDE",
+          "text": "바깥에 다녀오셨어요?",
+          "nextNodeId": "N_HUNTER_FIRST_VISIT_REPLY_01"
+        },
+        {
+          "choiceId": "CH_HUNTER_FIRST_VISIT_WORK",
+          "text": "여기서는 어떤 일을 하세요?",
+          "nextNodeId": "N_HUNTER_FIRST_VISIT_REPLY_02"
+        },
+        {
+          "choiceId": "CH_HUNTER_FIRST_VISIT_WATCH_MAINTENANCE",
+          "text": "손질하시는 걸 잠깐 봐도 될까요?",
+          "nextNodeId": "N_HUNTER_FIRST_VISIT_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_HUNTER_FIRST_VISIT_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "바깥에 다녀오셨어요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HUNTER",
+          "speakerLabel": "에단",
+          "text": "숲."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HUNTER_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_HUNTER_FIRST_VISIT_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "여기서는 어떤 일을 하세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HUNTER",
+          "speakerLabel": "에단",
+          "text": "손질."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "손에 든 장비를 조금 들어 보인다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HUNTER_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_HUNTER_FIRST_VISIT_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "손질하시는 걸 잠깐 봐도 될까요?"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "에단이 날카로운 도구를 닫아 보관하고, 안전하게 볼 수 있는 자리를 가리킨다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HUNTER",
+          "speakerLabel": "에단",
+          "text": "거기."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HUNTER_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_HUNTER_FIRST_VISIT_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "에단은 당신을 안쪽으로 이끌지 않고 손질을 이어간다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "title": "문밖의 흙",
+    "stableIdApprovalStatus": "CANDIDATE_ONLY_NOT_OWNER_ADOPTED_NOT_REGISTERED",
+    "contentApprovalStatus": "OWNER_APPROVED_CONTENT_LOCK_20260930",
+    "sourceLabel": "ETHAN-F",
+    "sourceIndexSha256": "0b7d7e930a20b79b4e33bbdbf5dbdb455c8fb925a1fb094cf29f9a14408d8021",
+    "sourceApprovalPages": [
+      602
+    ],
+    "productionEnabled": false,
+    "requiresIndependentPromotionAfterOwnerIdAdoption": true,
+    "presentationLocalSpeakerKeys": [],
+    "localSpeakerKeyContract": "LOCAL:resident is a scene-local display role, never an NPC registry, relation, memory or Save identity.",
+    "requiredContext": "Actual first general conversation after onboarding, Stage 0, NPC present/not urgent, authored setting true. No inferred past history.",
+    "saveVersionChange": false
+  }
+}

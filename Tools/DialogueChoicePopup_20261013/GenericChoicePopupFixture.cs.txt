@@ -1,0 +1,44 @@
+#if UNITY_EDITOR
+using UnityEngine;
+using UDT3.UI;
+namespace UDT3.EditorTools
+{
+    // Layout-only fixture. Contains no runner, stable ID registry, save writer or gameplay choice effect.
+    public sealed class GenericChoicePopupFixture : MonoBehaviour
+    {
+        public GameTypography fonts;
+        public string[] options;
+        public string retained,title;
+        public bool spoken;
+        public Sprite background;
+        public int DrawCount;
+        public Rect Popup,Retained;
+        public bool TextsFit;
+        public float Scale;
+        GameGuiTheme theme;
+        void OnGUI()
+        {
+            var renderer=SceneUiRenderer.Find("Core");
+            using(renderer.Begin(this,"Pure five-option layout"))
+            {
+                if(theme==null)theme=new GameGuiTheme(fonts);
+                var previousMatrix=GUI.matrix;var previousColor=GUI.color;bool previousEnabled=GUI.enabled;
+                var viewport=LifeLandscapeViewport.Resolve(Screen.width,Screen.height,Screen.safeArea,out float scale,out Vector2 size);
+                GUI.matrix=Matrix4x4.identity;GUI.color=Color.white;
+                if(background!=null)SceneUiDrawing.DrawSprite(new Rect(0,0,Screen.width,Screen.height),background,ScaleMode.ScaleAndCrop);
+                GUI.color=new Color(0,0,0,DialogueScenePresentation.BackgroundDimAlpha);SceneUiDrawing.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=Color.white;
+                GUI.matrix=Matrix4x4.TRS(viewport.position,Quaternion.identity,new Vector3(scale,scale,1));
+                if(!string.IsNullOrEmpty(title))SceneUiDrawing.Label(new Rect(32,20,size.x-64,44),title,theme.Label(29,GameTextRole.Title,TextAnchor.MiddleCenter));
+                Rect panel=new Rect(32,spoken?size.y-174:(size.y-150)*.5f,size.x-64,150);
+                SceneUiDrawing.Box(panel,GUIContent.none,theme.Panel,"PureRetainedDialogue");
+                SceneUiDrawing.Label(new Rect(panel.x+20,panel.y+22,panel.width-170,114),retained,theme.Label(16,GameTextRole.Story),"PureRetainedText");
+                var source=new ChoicePopupOption[options.Length];for(int i=0;i<source.Length;i++)source[i]=new ChoicePopupOption(options[i]);
+                ChoicePopupPresentation.Draw(size,panel,source,fonts,Time.realtimeSinceStartupAsDouble-1,true,out Rect popup,out bool fit,minimumTop:84);
+                if(Event.current.type==EventType.Repaint){DrawCount++;Scale=scale;Retained=panel;Popup=popup;TextsFit=fit;}
+                GUI.matrix=previousMatrix;GUI.color=previousColor;GUI.enabled=previousEnabled;
+            }
+        }
+        void OnDestroy(){theme?.Dispose();}
+    }
+}
+#endif

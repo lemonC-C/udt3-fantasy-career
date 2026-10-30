@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_HERBALIST_STAGE0_ROUTINE_A",
+  "npcId": "NPC_HERBALIST",
+  "activityId": "ACT_VISIT_HERBALIST",
+  "openingNodeId": "N_HERBALIST_STAGE0_ROUTINE_A_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_HERBALIST_FIRST_VISIT",
+  "situationTitle": "향이 다른 두 채반",
+  "situationText": "Stage 0\n비슷해 보이는 잎이 두 채반에 따로 펼쳐져 있다.\n보기엔 닮았지?\n뵈뵈가 두 잎을 번갈아 들어 향을 맡는다.\n그래도 말릴 때는 따로 둬.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_A_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "비슷해 보이는 잎이 두 채반에 따로 펼쳐져 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "보기엔 닮았지?"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "뵈뵈가 두 잎을 번갈아 들어 향을 맡는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "그래도 말릴 때는 따로 둬."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_A_CHOICE"
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_A_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_HERBALIST_STAGE0_ROUTINE_A_OPTION_01",
+          "text": "“보기엔 정말 비슷하네요.”",
+          "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_A_REPLY_01"
+        },
+        {
+          "choiceId": "CH_HERBALIST_STAGE0_ROUTINE_A_OPTION_02",
+          "text": "“같이 두면 안 되는 이유가 있어요?”",
+          "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_A_REPLY_02"
+        },
+        {
+          "choiceId": "CH_HERBALIST_STAGE0_ROUTINE_A_OPTION_03",
+          "text": "“향으로도 구분하세요?”",
+          "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_A_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_A_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "보기엔 정말 비슷하네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "색도 비슷하지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "그래도 마르는 속도하고 남는 향이 조금 달라."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_A_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "같이 두면 안 되는 이유가 있어요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "바람을 더 받아야 하는 쪽이 있고, 덜 받아야 하는 쪽이 있어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "처음엔 나눠두는 게 편해."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_A_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "향으로도 구분하세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "향도 보고, 색도 보고, 만졌을 때도 보고."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "하나만 보고 정하면 가끔 틀려."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_A_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "뵈뵈가 두 채반 사이의 간격을 조금 더 벌린다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "PHOEBE-S0A",
+    "sourceTextSha256": "2b99e725c2e8b81b1a2bb95ac1ab9491ccd131575e2d5c8b410a58fb6ce6708d",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

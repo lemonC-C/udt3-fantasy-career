@@ -1,0 +1,79 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UDT3.UI;
+namespace UDT3.EditorTools {
+    public static class SceneFlowMigrationAudit {
+        const string Out="D:/unity/project/UDT3/UDT3/Tools/SceneFlowEditing_20261016";
+        static SceneFlowDirector.Step Curtain(string name,float alpha,float seconds)=>new SceneFlowDirector.Step{label=name,effect=SceneFlowDirector.Effect.BlackCurtain,alpha=alpha,seconds=seconds};
+        static SceneFlowDirector.Step Fade(string name,CanvasGroup target,float alpha,float seconds)=>new SceneFlowDirector.Step{label=name,effect=SceneFlowDirector.Effect.FadeGroup,groups=new[]{target},alpha=alpha,seconds=seconds};
+        static CanvasGroup Group(GameObject target,string purpose){var group=target.GetComponent<CanvasGroup>()??target.AddComponent<CanvasGroup>();var note=target.GetComponent<SceneFlowGroup>()??target.AddComponent<SceneFlowGroup>();note.purpose=purpose;return group;}
+        static Transform Folder(Transform root,string name){var obj=new GameObject(name);obj.transform.SetParent(root,false);return obj.transform;}
+        public static void Execute(){
+            if(Application.companyName!="UDT3_PrologueAudit")throw new Exception("Isolation required");
+            var report=new List<string>();
+            foreach(GameFlowScreen screen in Enum.GetValues(typeof(GameFlowScreen))){
+                var scene=EditorSceneManager.OpenScene(FlowSceneController.ScenePath(screen));
+                var flow=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<FlowSceneController>(true)).Single();
+                if(flow.TransitionPlan!=null)throw new Exception("Already migrated; do not replace Owner edits");
+                string[] names={"00 부트","01 타이틀","02 이름과 생일","03 프롤로그","04 인게임"};flow.name=names[(int)screen]+" · 화면 구성과 이동";
+                var presentation=flow.GetComponentInChildren<FlowScenePresentation>(true);
+                var settings=flow.transform.Cast<Transform>().FirstOrDefault(t=>t.name.StartsWith("Settings"));if(settings!=null)settings.name="20 설정 · 원고·이미지·화면 연결";
+                float musicDelay=1,musicFade=1;
+                foreach(var old in flow.GetComponentsInChildren<FlowTransitionSettings>(true)){musicDelay=old.musicDelay;musicFade=old.musicFadeIn;UnityEngine.Object.DestroyImmediate(old);}
+                foreach(var old in flow.GetComponentsInChildren<FlowUiTransition>(true))UnityEngine.Object.DestroyImmediate(old);
+                if(settings!=null)foreach(var t in settings.Cast<Transform>().ToArray())if(t.name.StartsWith("Music")&&t.childCount==0&&t.GetComponents<Component>().Length==1)UnityEngine.Object.DestroyImmediate(t.gameObject);
+                var editor=Folder(flow.transform,"00 화면 전환 편집 · 여기서 순서와 시간 수정");
+                var plan=editor.gameObject.AddComponent<SceneFlowDirector>();plan.screenName=names[(int)screen];plan.musicDelay=musicDelay;plan.musicFadeIn=musicFade;
+                plan.description="등장 단계와 목적지별 퇴장 단계가 이 씬 전환의 유일한 설정입니다. 배치·크기는 화면 UI에서 수정합니다. 저장·대화·보상은 개발 로직에 남습니다.";
+                var canvasFolder=Folder(flow.transform,"10 화면 UI · 배치와 묶음");
+                var systemFolder=Folder(flow.transform,"90 시스템 · 카메라·입력 [이동 불필요]");
+                foreach(var child in flow.transform.Cast<Transform>().ToArray()){
+                    if(child==editor||child==canvasFolder||child==systemFolder||child==settings)continue;
+                    if(child.GetComponent<Canvas>()!=null)child.SetParent(canvasFolder,true);
+                    else if(child.GetComponent<Camera>()!=null||child.GetComponent<UnityEngine.EventSystems.EventSystem>()!=null)child.SetParent(systemFolder,true);
+                }
+                if(presentation?.backgroundImage!=null)Group(presentation.backgroundImage.transform.parent.gameObject,"배경 묶음입니다. 배경·음악 유지 이동에서는 이 화면과 같은 이미지를 다음 씬에서 재사용합니다.");
+                if(screen==GameFlowScreen.Boot){
+                    var logo=flow.GetComponentInChildren<BootLogoView>(true);if(logo==null||logo.logo==null)throw new Exception("Boot logo missing");
+                    logo.gameObject.name="로고 이미지 설정 · 시간은 00 전환 편집";Group(logo.logo.gameObject,"로고만 나타나고 사라지는 묶음입니다. 위치·크기는 RectTransform 또는 로고 이미지 설정에서 수정합니다.");
+                    var bg=new GameObject("흰 배경 · 부트 화면",typeof(RectTransform),typeof(Image),typeof(CanvasGroup));bg.transform.SetParent(logo.logo.transform.parent,false);bg.transform.SetAsFirstSibling();
+                    var rect=bg.GetComponent<RectTransform>();rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;rect.offsetMin=rect.offsetMax=Vector2.zero;bg.GetComponent<Image>().color=Color.white;bg.GetComponent<Image>().raycastTarget=false;
+                    Group(bg,"부트의 흰 배경입니다. 검정 전환막이 걷히면 먼저 보이고, 그 다음 로고가 나타납니다.");
+                    // Existing Boot background must not cover the new white stage or change its colour.
+                    if(presentation?.backgroundImage!=null){presentation.backgroundImage.enabled=false;presentation.backgroundImage.transform.parent.gameObject.SetActive(false);}
+                    if(flow.backgroundView!=null)flow.backgroundView.enabled=false;
+                    plan.startBlack=true;plan.initiallyHidden=new[]{logo.logo};
+                    plan.entrance=new[]{new SceneFlowDirector.Step{label="검정 화면 잠시 유지",effect=SceneFlowDirector.Effect.Wait,seconds=.3f},Curtain("흰 배경 페이드 인",0,.6f),Fade("로고 페이드 인",logo.logo,1,.6f),new SceneFlowDirector.Step{label="로고를 2초 동안 보기",effect=SceneFlowDirector.Effect.Wait,seconds=2},Curtain("전체 화면을 검정으로 가리기",1,.6f)};
+                    plan.advanceAfterEntrance=true;plan.entranceDestination=GameFlowScreen.Title;plan.routes=new[]{new SceneFlowDirector.Route{label="타이틀로 · 검정 상태 이어받기",destination=GameFlowScreen.Title}};
+                }else{
+                    plan.entrance=new[]{Curtain("이 씬의 배경 나타내기",0,.3f)};
+                    var destinations=screen==GameFlowScreen.Title?new[]{GameFlowScreen.CharacterCreation,GameFlowScreen.Life}:
+                        screen==GameFlowScreen.CharacterCreation?new[]{GameFlowScreen.Title,GameFlowScreen.Prologue}:
+                        screen==GameFlowScreen.Prologue?new[]{GameFlowScreen.CharacterCreation,GameFlowScreen.Life}:new[]{GameFlowScreen.Title};
+                    CanvasGroup content=null;
+                    if(screen==GameFlowScreen.Title){var view=flow.GetComponentInChildren<TitleScreenView>(true);content=Group(view.titlePanel,"타이틀과 메뉴 묶음입니다. 배경은 이 묶음 밖에 두어 캐릭터 생성으로 이어갈 때 유지합니다.");Group(view.continuePanel,"이어하기 슬롯 화면입니다. 저장 복원은 기존 버튼 로직이 담당합니다.");}
+                    if(screen==GameFlowScreen.CharacterCreation){var view=flow.GetComponentInChildren<CharacterCreationView>(true);content=Group(view.nameInput.transform.parent.gameObject,"이름과 생일 입력 화면 묶음입니다. 배경은 포함하지 않습니다.");}
+                    if(content!=null){plan.initiallyHidden=new[]{content};plan.entrance=new[]{Curtain("검정막 걷기 · 배경 표시",0,.25f),Fade("화면 UI 나타내기",content,1,.2f)};}
+                    plan.routes=destinations.Select(next=>{
+                        bool keep=(screen==GameFlowScreen.Title&&next==GameFlowScreen.CharacterCreation)||(screen==GameFlowScreen.CharacterCreation&&next==GameFlowScreen.Title);
+                        return new SceneFlowDirector.Route{label=names[(int)next]+(keep?" · 배경·음악 유지":" · 검정 전환"),destination=next,keepBackgroundAndMusic=keep,
+                            steps=keep&&content!=null?new[]{Fade("현재 UI만 사라지기 · 배경 유지",content,0,.2f)}:new[]{Curtain("전체 화면 검정으로 가리기",1,.3f)}};
+                    }).ToArray();
+                    if(screen==GameFlowScreen.Prologue)foreach(var route in plan.routes.Where(r=>r.destination==GameFlowScreen.Life))
+                        route.steps=new[]{new SceneFlowDirector.Step{label="마지막 배경 여운",effect=SceneFlowDirector.Effect.Wait,seconds=.4f},Curtain("전체 화면 검정으로 가리기",1,.3f)};
+                }
+                var error=plan.ValidationError();if(error!=null)throw new Exception(error);
+                if(!EditorSceneManager.SaveScene(scene))throw new Exception("Scene save failed");
+                report.Add(screen+" entry="+plan.entrance.Length+" destinations="+string.Join(",",plan.routes.Select(r=>r.destination.ToString())));
+            }
+            File.WriteAllLines(Out+"/MIGRATION.txt",report);
+            Debug.Log("[UDT3] SCENE FLOW MIGRATION PASS | Scenes:5 | OldSceneTransitionComponents:0");
+        }
+    }
+}

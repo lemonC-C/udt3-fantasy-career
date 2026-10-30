@@ -1,0 +1,3335 @@
+{
+  "date": "2026-10-20",
+  "status": "Proposal arithmetic; no Notion, runtime, or original HTML was modified.",
+  "stat_count": 9,
+  "stat_count_note": "Current source has nine stats. User's expression 'ten' requires clarification; no tenth stat invented.",
+  "start_stat": 10,
+  "cap": 100,
+  "years": 5,
+  "slots_per_year": 96,
+  "festival_elapsed_slots": [
+    12,
+    108,
+    204,
+    300,
+    396
+  ],
+  "assumptions": [
+    "New activity rates and 1200 event XP are a provisional route-design scenario provided by the XP-route agent.",
+    "No activity multiplier or reward is official until adopted. The 1200 event XP is not a sum of actual verified event rewards.",
+    "Exact ordering, money, fatigue, prerequisites, route access and fixed XP secondary allocations are NOT validated here.",
+    "Calendar model: March start, April midpoint festival, 12 elapsed slots. Exact approved festival half is unresolved.",
+    "Uniform accrual is a comparison assumption; event timing sensitivity is separately shown.",
+    "Nine stats share one budget. A stat reaching 100 consumes its full cumulative XP; overflow is not silently recycled.",
+    "Target-cap profiles are allocation feasibility examples, not optimal executable life schedules.",
+    "3 caps in ordinary play is an attainable target, not a hard mathematical maximum or an ending requirement."
+  ],
+  "provisional_activity_xp_rates": {
+    "train": 12,
+    "work": 14,
+    "learn": 40,
+    "visit": 0,
+    "home_rest": 0,
+    "friend_rest": 8,
+    "explore": 24,
+    "quest": 24
+  },
+  "routes": {
+    "normal": {
+      "counts_per_year": {
+        "train": 18,
+        "work": 25,
+        "learn": 4,
+        "visit": 10,
+        "home_rest": 16,
+        "friend_rest": 8,
+        "explore": 8,
+        "quest": 7
+      },
+      "slot_total_five_years": 480,
+      "activity_xp_per_year": 1150,
+      "activity_xp_five_years": 5750,
+      "event_xp_five_years": 1200,
+      "total_xp_five_years": 6950
+    },
+    "tight": {
+      "counts_per_year": {
+        "train": 35,
+        "work": 24,
+        "learn": 10,
+        "visit": 2,
+        "home_rest": 10,
+        "friend_rest": 4,
+        "explore": 8,
+        "quest": 3
+      },
+      "slot_total_five_years": 480,
+      "activity_xp_per_year": 1452,
+      "activity_xp_five_years": 7260,
+      "event_xp_five_years": 1200,
+      "total_xp_five_years": 8460
+    }
+  },
+  "candidate_curves": {
+    "original_2700": {
+      "formula": "8 + floor((S-10)/2)",
+      "next_xp_at_10_30_50_70_90_99": [
+        8,
+        18,
+        28,
+        38,
+        48,
+        52
+      ],
+      "cumulative_anchors": {
+        "10": 0,
+        "20": 100,
+        "30": 250,
+        "40": 450,
+        "50": 700,
+        "60": 1000,
+        "70": 1350,
+        "80": 1750,
+        "90": 2200,
+        "100": 2700
+      },
+      "three_caps_only": 8100,
+      "six_caps_only": 16200,
+      "seven_caps_only": 18900,
+      "nine_caps_only": 24300,
+      "three_caps_other_six_50": 12300,
+      "six_caps_other_three_50": 18300,
+      "absolute_cap_count_upper_bound_by_route": {
+        "normal": 2,
+        "tight": 3
+      }
+    },
+    "gentle_1170": {
+      "formula": "6 + floor((S-10)/6)",
+      "next_xp_at_10_30_50_70_90_99": [
+        6,
+        9,
+        12,
+        16,
+        19,
+        20
+      ],
+      "cumulative_anchors": {
+        "10": 0,
+        "20": 64,
+        "30": 144,
+        "40": 240,
+        "50": 354,
+        "60": 484,
+        "70": 630,
+        "80": 794,
+        "90": 974,
+        "100": 1170
+      },
+      "three_caps_only": 3510,
+      "six_caps_only": 7020,
+      "seven_caps_only": 8190,
+      "nine_caps_only": 10530,
+      "three_caps_other_six_50": 5634,
+      "six_caps_other_three_50": 8082,
+      "absolute_cap_count_upper_bound_by_route": {
+        "normal": 5,
+        "tight": 7
+      }
+    },
+    "recommended_1260": {
+      "formula": "7 + floor((S-10)/6)",
+      "next_xp_at_10_30_50_70_90_99": [
+        7,
+        10,
+        13,
+        17,
+        20,
+        21
+      ],
+      "cumulative_anchors": {
+        "10": 0,
+        "20": 74,
+        "30": 164,
+        "40": 270,
+        "50": 394,
+        "60": 534,
+        "70": 690,
+        "80": 864,
+        "90": 1054,
+        "100": 1260
+      },
+      "three_caps_only": 3780,
+      "six_caps_only": 7560,
+      "seven_caps_only": 8820,
+      "nine_caps_only": 11340,
+      "three_caps_other_six_50": 6144,
+      "six_caps_other_three_50": 8742,
+      "absolute_cap_count_upper_bound_by_route": {
+        "normal": 5,
+        "tight": 6
+      }
+    },
+    "quadratic_1516": {
+      "formula": "4 + floor((S-10)^2/200)",
+      "next_xp_at_10_30_50_70_90_99": [
+        4,
+        6,
+        12,
+        22,
+        36,
+        43
+      ],
+      "cumulative_anchors": {
+        "10": 0,
+        "20": 40,
+        "30": 85,
+        "40": 151,
+        "50": 246,
+        "60": 382,
+        "70": 567,
+        "80": 811,
+        "90": 1124,
+        "100": 1516
+      },
+      "three_caps_only": 4548,
+      "six_caps_only": 9096,
+      "seven_caps_only": 10612,
+      "nine_caps_only": 13644,
+      "three_caps_other_six_50": 6024,
+      "six_caps_other_three_50": 9834,
+      "absolute_cap_count_upper_bound_by_route": {
+        "normal": 4,
+        "tight": 5
+      }
+    },
+    "backloaded_2220": {
+      "formula": "2 + floor((S-10)/10)^2",
+      "next_xp_at_10_30_50_70_90_99": [
+        2,
+        6,
+        18,
+        38,
+        66,
+        66
+      ],
+      "cumulative_anchors": {
+        "10": 0,
+        "20": 20,
+        "30": 50,
+        "40": 110,
+        "50": 220,
+        "60": 400,
+        "70": 670,
+        "80": 1050,
+        "90": 1560,
+        "100": 2220
+      },
+      "three_caps_only": 6660,
+      "six_caps_only": 13320,
+      "seven_caps_only": 15540,
+      "nine_caps_only": 19980,
+      "three_caps_other_six_50": 7980,
+      "six_caps_other_three_50": 13980,
+      "absolute_cap_count_upper_bound_by_route": {
+        "normal": 3,
+        "tight": 3
+      }
+    }
+  },
+  "recommended_profiles": {
+    "normal": {
+      "target_indices": [
+        0,
+        1,
+        2
+      ],
+      "shares": [
+        0.18129496402877698,
+        0.18129496402877698,
+        0.18129496402877698,
+        0.07601918465227818,
+        0.07601918465227818,
+        0.07601918465227818,
+        0.07601918465227818,
+        0.07601918465227818,
+        0.07601918465227818
+      ],
+      "final": {
+        "budget": 6950.0,
+        "stats": [
+          100,
+          100,
+          100,
+          59,
+          59,
+          59,
+          59,
+          59,
+          59
+        ],
+        "cap_count": 3,
+        "paid_xp": 6894,
+        "progress_xp": 56.0,
+        "cap_overflow_xp": 0.0,
+        "shares": [
+          0.18129496402877698,
+          0.18129496402877698,
+          0.18129496402877698,
+          0.07601918465227818,
+          0.07601918465227818,
+          0.07601918465227818,
+          0.07601918465227818,
+          0.07601918465227818,
+          0.07601918465227818
+        ],
+        "field_geometric_means": [
+          100.0,
+          59.0,
+          59.0
+        ],
+        "music_arithmetic_mean": 59.0
+      },
+      "year_ends": [
+        {
+          "year": 1,
+          "budget": 1390.0,
+          "stats": [
+            38,
+            38,
+            38,
+            23,
+            23,
+            23,
+            23,
+            23,
+            23
+          ],
+          "cap_count": 0,
+          "paid_xp": 1338,
+          "progress_xp": 52.0,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.18129496402877698,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            38.0,
+            23.0,
+            23.0
+          ],
+          "music_arithmetic_mean": 23.0
+        },
+        {
+          "year": 2,
+          "budget": 2780.0,
+          "stats": [
+            58,
+            58,
+            58,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34
+          ],
+          "cap_count": 0,
+          "paid_xp": 2736,
+          "progress_xp": 44.0,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.18129496402877698,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            58.0,
+            34.0,
+            34.0
+          ],
+          "music_arithmetic_mean": 34.0
+        },
+        {
+          "year": 3,
+          "budget": 4170.0,
+          "stats": [
+            73,
+            73,
+            73,
+            43,
+            43,
+            43,
+            43,
+            43,
+            43
+          ],
+          "cap_count": 0,
+          "paid_xp": 4059,
+          "progress_xp": 111.0,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.18129496402877698,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            73.0,
+            43.0,
+            43.0
+          ],
+          "music_arithmetic_mean": 43.0
+        },
+        {
+          "year": 4,
+          "budget": 5560.0,
+          "stats": [
+            87,
+            87,
+            87,
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
+          ],
+          "cap_count": 0,
+          "paid_xp": 5505,
+          "progress_xp": 55.0,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.18129496402877698,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            87.0,
+            52.0,
+            52.0
+          ],
+          "music_arithmetic_mean": 52.0
+        },
+        {
+          "year": 5,
+          "budget": 6950.0,
+          "stats": [
+            100,
+            100,
+            100,
+            59,
+            59,
+            59,
+            59,
+            59,
+            59
+          ],
+          "cap_count": 3,
+          "paid_xp": 6894,
+          "progress_xp": 56.0,
+          "cap_overflow_xp": 0.0,
+          "shares": [
+            0.18129496402877698,
+            0.18129496402877698,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            100.0,
+            59.0,
+            59.0
+          ],
+          "music_arithmetic_mean": 59.0
+        }
+      ],
+      "festivals_uniform_accrual": [
+        {
+          "festival": 1,
+          "elapsed_slots": 12,
+          "budget": 173.75,
+          "stats": [
+            14,
+            14,
+            14,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ],
+          "cap_count": 0,
+          "paid_xp": 126,
+          "progress_xp": 47.75,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.18129496402877698,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            14.0,
+            11.0,
+            11.0
+          ],
+          "music_arithmetic_mean": 11.0
+        },
+        {
+          "festival": 2,
+          "elapsed_slots": 108,
+          "budget": 1563.75,
+          "stats": [
+            41,
+            41,
+            41,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "cap_count": 0,
+          "paid_xp": 1548,
+          "progress_xp": 15.75,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.18129496402877698,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            41.0,
+            25.0,
+            25.0
+          ],
+          "music_arithmetic_mean": 25.0
+        },
+        {
+          "festival": 3,
+          "elapsed_slots": 204,
+          "budget": 2953.75,
+          "stats": [
+            60,
+            60,
+            60,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ],
+          "cap_count": 0,
+          "paid_xp": 2892,
+          "progress_xp": 61.75,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.18129496402877698,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            60.0,
+            35.0,
+            35.0
+          ],
+          "music_arithmetic_mean": 35.0
+        },
+        {
+          "festival": 4,
+          "elapsed_slots": 300,
+          "budget": 4343.75,
+          "stats": [
+            75,
+            75,
+            75,
+            45,
+            45,
+            45,
+            45,
+            45,
+            45
+          ],
+          "cap_count": 0,
+          "paid_xp": 4305,
+          "progress_xp": 38.75,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.18129496402877698,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            75.0,
+            45.0,
+            45.0
+          ],
+          "music_arithmetic_mean": 45.0
+        },
+        {
+          "festival": 5,
+          "elapsed_slots": 396,
+          "budget": 5733.75,
+          "stats": [
+            89,
+            89,
+            89,
+            53,
+            53,
+            53,
+            53,
+            53,
+            53
+          ],
+          "cap_count": 0,
+          "paid_xp": 5706,
+          "progress_xp": 27.75,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.18129496402877698,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            89.0,
+            53.0,
+            53.0
+          ],
+          "music_arithmetic_mean": 53.0
+        }
+      ],
+      "event_timing_sensitivity": [
+        {
+          "festival": 1,
+          "scenarios": {
+            "current_year_events_after_festival": {
+              "budget": 143.75,
+              "stats": [
+                13,
+                13,
+                13,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11
+              ],
+              "cap_count": 0,
+              "paid_xp": 105,
+              "progress_xp": 38.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.18129496402877698,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                13.0,
+                11.0,
+                11.0
+              ],
+              "music_arithmetic_mean": 11.0
+            },
+            "events_uniform_in_year": {
+              "budget": 173.75,
+              "stats": [
+                14,
+                14,
+                14,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11
+              ],
+              "cap_count": 0,
+              "paid_xp": 126,
+              "progress_xp": 47.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.18129496402877698,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                14.0,
+                11.0,
+                11.0
+              ],
+              "music_arithmetic_mean": 11.0
+            },
+            "current_year_events_before_festival": {
+              "budget": 383.75,
+              "stats": [
+                19,
+                19,
+                19,
+                14,
+                14,
+                14,
+                14,
+                14,
+                14
+              ],
+              "cap_count": 0,
+              "paid_xp": 366,
+              "progress_xp": 17.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.18129496402877698,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                19.0,
+                14.0,
+                14.0
+              ],
+              "music_arithmetic_mean": 14.0
+            }
+          }
+        },
+        {
+          "festival": 2,
+          "scenarios": {
+            "current_year_events_after_festival": {
+              "budget": 1533.75,
+              "stats": [
+                40,
+                40,
+                40,
+                24,
+                24,
+                24,
+                24,
+                24,
+                24
+              ],
+              "cap_count": 0,
+              "paid_xp": 1458,
+              "progress_xp": 75.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.18129496402877698,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                40.0,
+                24.0,
+                24.0
+              ],
+              "music_arithmetic_mean": 24.0
+            },
+            "events_uniform_in_year": {
+              "budget": 1563.75,
+              "stats": [
+                41,
+                41,
+                41,
+                25,
+                25,
+                25,
+                25,
+                25,
+                25
+              ],
+              "cap_count": 0,
+              "paid_xp": 1548,
+              "progress_xp": 15.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.18129496402877698,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                41.0,
+                25.0,
+                25.0
+              ],
+              "music_arithmetic_mean": 25.0
+            },
+            "current_year_events_before_festival": {
+              "budget": 1773.75,
+              "stats": [
+                44,
+                44,
+                44,
+                26,
+                26,
+                26,
+                26,
+                26,
+                26
+              ],
+              "cap_count": 0,
+              "paid_xp": 1710,
+              "progress_xp": 63.74999999999999,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.18129496402877698,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                44.0,
+                26.0,
+                26.0
+              ],
+              "music_arithmetic_mean": 26.0
+            }
+          }
+        },
+        {
+          "festival": 3,
+          "scenarios": {
+            "current_year_events_after_festival": {
+              "budget": 2923.75,
+              "stats": [
+                59,
+                59,
+                59,
+                35,
+                35,
+                35,
+                35,
+                35,
+                35
+              ],
+              "cap_count": 0,
+              "paid_xp": 2847,
+              "progress_xp": 76.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.18129496402877698,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                59.0,
+                35.0,
+                35.0
+              ],
+              "music_arithmetic_mean": 35.0
+            },
+            "events_uniform_in_year": {
+              "budget": 2953.75,
+              "stats": [
+                60,
+                60,
+                60,
+                35,
+                35,
+                35,
+                35,
+                35,
+                35
+              ],
+              "cap_count": 0,
+              "paid_xp": 2892,
+              "progress_xp": 61.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.18129496402877698,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                60.0,
+                35.0,
+                35.0
+              ],
+              "music_arithmetic_mean": 35.0
+            },
+            "current_year_events_before_festival": {
+              "budget": 3163.75,
+              "stats": [
+                62,
+                62,
+                62,
+                37,
+                37,
+                37,
+                37,
+                37,
+                37
+              ],
+              "cap_count": 0,
+              "paid_xp": 3114,
+              "progress_xp": 49.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.18129496402877698,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                62.0,
+                37.0,
+                37.0
+              ],
+              "music_arithmetic_mean": 37.0
+            }
+          }
+        },
+        {
+          "festival": 4,
+          "scenarios": {
+            "current_year_events_after_festival": {
+              "budget": 4313.75,
+              "stats": [
+                75,
+                75,
+                75,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ],
+              "cap_count": 0,
+              "paid_xp": 4233,
+              "progress_xp": 80.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.18129496402877698,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                75.0,
+                44.0,
+                44.0
+              ],
+              "music_arithmetic_mean": 44.0
+            },
+            "events_uniform_in_year": {
+              "budget": 4343.75,
+              "stats": [
+                75,
+                75,
+                75,
+                45,
+                45,
+                45,
+                45,
+                45,
+                45
+              ],
+              "cap_count": 0,
+              "paid_xp": 4305,
+              "progress_xp": 38.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.18129496402877698,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                75.0,
+                45.0,
+                45.0
+              ],
+              "music_arithmetic_mean": 45.0
+            },
+            "current_year_events_before_festival": {
+              "budget": 4553.75,
+              "stats": [
+                77,
+                77,
+                77,
+                46,
+                46,
+                46,
+                46,
+                46,
+                46
+              ],
+              "cap_count": 0,
+              "paid_xp": 4482,
+              "progress_xp": 71.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.18129496402877698,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                77.0,
+                46.0,
+                46.0
+              ],
+              "music_arithmetic_mean": 46.0
+            }
+          }
+        },
+        {
+          "festival": 5,
+          "scenarios": {
+            "current_year_events_after_festival": {
+              "budget": 5703.75,
+              "stats": [
+                89,
+                89,
+                89,
+                52,
+                52,
+                52,
+                52,
+                52,
+                52
+              ],
+              "cap_count": 0,
+              "paid_xp": 5622,
+              "progress_xp": 81.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.18129496402877698,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                89.0,
+                52.0,
+                52.0
+              ],
+              "music_arithmetic_mean": 52.0
+            },
+            "events_uniform_in_year": {
+              "budget": 5733.75,
+              "stats": [
+                89,
+                89,
+                89,
+                53,
+                53,
+                53,
+                53,
+                53,
+                53
+              ],
+              "cap_count": 0,
+              "paid_xp": 5706,
+              "progress_xp": 27.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.18129496402877698,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                89.0,
+                53.0,
+                53.0
+              ],
+              "music_arithmetic_mean": 53.0
+            },
+            "current_year_events_before_festival": {
+              "budget": 5943.75,
+              "stats": [
+                91,
+                91,
+                91,
+                54,
+                54,
+                54,
+                54,
+                54,
+                54
+              ],
+              "cap_count": 0,
+              "paid_xp": 5910,
+              "progress_xp": 33.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.18129496402877698,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                91.0,
+                54.0,
+                54.0
+              ],
+              "music_arithmetic_mean": 54.0
+            }
+          }
+        }
+      ]
+    },
+    "normal_crossfield": {
+      "target_indices": [
+        0,
+        3,
+        6
+      ],
+      "shares": [
+        0.18129496402877698,
+        0.07601918465227818,
+        0.07601918465227818,
+        0.18129496402877698,
+        0.07601918465227818,
+        0.07601918465227818,
+        0.18129496402877698,
+        0.07601918465227818,
+        0.07601918465227818
+      ],
+      "final": {
+        "budget": 6950.0,
+        "stats": [
+          100,
+          59,
+          59,
+          100,
+          59,
+          59,
+          100,
+          59,
+          59
+        ],
+        "cap_count": 3,
+        "paid_xp": 6894,
+        "progress_xp": 56.0,
+        "cap_overflow_xp": 0.0,
+        "shares": [
+          0.18129496402877698,
+          0.07601918465227818,
+          0.07601918465227818,
+          0.18129496402877698,
+          0.07601918465227818,
+          0.07601918465227818,
+          0.18129496402877698,
+          0.07601918465227818,
+          0.07601918465227818
+        ],
+        "field_geometric_means": [
+          70.345233,
+          70.345233,
+          70.345233
+        ],
+        "music_arithmetic_mean": 72.66666666666667
+      },
+      "year_ends": [
+        {
+          "year": 1,
+          "budget": 1390.0,
+          "stats": [
+            38,
+            23,
+            23,
+            38,
+            23,
+            23,
+            38,
+            23,
+            23
+          ],
+          "cap_count": 0,
+          "paid_xp": 1338,
+          "progress_xp": 52.0,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            27.190243,
+            27.190243,
+            27.190243
+          ],
+          "music_arithmetic_mean": 28.0
+        },
+        {
+          "year": 2,
+          "budget": 2780.0,
+          "stats": [
+            58,
+            34,
+            34,
+            58,
+            34,
+            34,
+            58,
+            34,
+            34
+          ],
+          "cap_count": 0,
+          "paid_xp": 2736,
+          "progress_xp": 44.0,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            40.625178,
+            40.625178,
+            40.625178
+          ],
+          "music_arithmetic_mean": 42.0
+        },
+        {
+          "year": 3,
+          "budget": 4170.0,
+          "stats": [
+            73,
+            43,
+            43,
+            73,
+            43,
+            43,
+            73,
+            43,
+            43
+          ],
+          "cap_count": 0,
+          "paid_xp": 4059,
+          "progress_xp": 111.0,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            51.296365,
+            51.296365,
+            51.296365
+          ],
+          "music_arithmetic_mean": 53.0
+        },
+        {
+          "year": 4,
+          "budget": 5560.0,
+          "stats": [
+            87,
+            52,
+            52,
+            87,
+            52,
+            52,
+            87,
+            52,
+            52
+          ],
+          "cap_count": 0,
+          "paid_xp": 5505,
+          "progress_xp": 55.0,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            61.731758,
+            61.731758,
+            61.731758
+          ],
+          "music_arithmetic_mean": 63.666666666666664
+        },
+        {
+          "year": 5,
+          "budget": 6950.0,
+          "stats": [
+            100,
+            59,
+            59,
+            100,
+            59,
+            59,
+            100,
+            59,
+            59
+          ],
+          "cap_count": 3,
+          "paid_xp": 6894,
+          "progress_xp": 56.0,
+          "cap_overflow_xp": 0.0,
+          "shares": [
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            70.345233,
+            70.345233,
+            70.345233
+          ],
+          "music_arithmetic_mean": 72.66666666666667
+        }
+      ],
+      "festivals_uniform_accrual": [
+        {
+          "festival": 1,
+          "elapsed_slots": 12,
+          "budget": 173.75,
+          "stats": [
+            14,
+            11,
+            11,
+            14,
+            11,
+            11,
+            14,
+            11,
+            11
+          ],
+          "cap_count": 0,
+          "paid_xp": 126,
+          "progress_xp": 47.75,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            11.920774,
+            11.920774,
+            11.920774
+          ],
+          "music_arithmetic_mean": 12.0
+        },
+        {
+          "festival": 2,
+          "elapsed_slots": 108,
+          "budget": 1563.75,
+          "stats": [
+            41,
+            25,
+            25,
+            41,
+            25,
+            25,
+            41,
+            25,
+            25
+          ],
+          "cap_count": 0,
+          "paid_xp": 1548,
+          "progress_xp": 15.75,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            29.481843,
+            29.481843,
+            29.481843
+          ],
+          "music_arithmetic_mean": 30.333333333333332
+        },
+        {
+          "festival": 3,
+          "elapsed_slots": 204,
+          "budget": 2953.75,
+          "stats": [
+            60,
+            35,
+            35,
+            60,
+            35,
+            35,
+            60,
+            35,
+            35
+          ],
+          "cap_count": 0,
+          "paid_xp": 2892,
+          "progress_xp": 61.75,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            41.888594,
+            41.888594,
+            41.888594
+          ],
+          "music_arithmetic_mean": 43.333333333333336
+        },
+        {
+          "festival": 4,
+          "elapsed_slots": 300,
+          "budget": 4343.75,
+          "stats": [
+            75,
+            45,
+            45,
+            75,
+            45,
+            45,
+            75,
+            45,
+            45
+          ],
+          "cap_count": 0,
+          "paid_xp": 4305,
+          "progress_xp": 38.75,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            53.3534,
+            53.3534,
+            53.3534
+          ],
+          "music_arithmetic_mean": 55.0
+        },
+        {
+          "festival": 5,
+          "elapsed_slots": 396,
+          "budget": 5733.75,
+          "stats": [
+            89,
+            53,
+            53,
+            89,
+            53,
+            53,
+            89,
+            53,
+            53
+          ],
+          "cap_count": 0,
+          "paid_xp": 5706,
+          "progress_xp": 27.75,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818,
+            0.18129496402877698,
+            0.07601918465227818,
+            0.07601918465227818
+          ],
+          "field_geometric_means": [
+            62.996136,
+            62.996136,
+            62.996136
+          ],
+          "music_arithmetic_mean": 65.0
+        }
+      ],
+      "event_timing_sensitivity": [
+        {
+          "festival": 1,
+          "scenarios": {
+            "current_year_events_after_festival": {
+              "budget": 143.75,
+              "stats": [
+                13,
+                11,
+                11,
+                13,
+                11,
+                11,
+                13,
+                11,
+                11
+              ],
+              "cap_count": 0,
+              "paid_xp": 105,
+              "progress_xp": 38.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                11.629907,
+                11.629907,
+                11.629907
+              ],
+              "music_arithmetic_mean": 11.666666666666666
+            },
+            "events_uniform_in_year": {
+              "budget": 173.75,
+              "stats": [
+                14,
+                11,
+                11,
+                14,
+                11,
+                11,
+                14,
+                11,
+                11
+              ],
+              "cap_count": 0,
+              "paid_xp": 126,
+              "progress_xp": 47.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                11.920774,
+                11.920774,
+                11.920774
+              ],
+              "music_arithmetic_mean": 12.0
+            },
+            "current_year_events_before_festival": {
+              "budget": 383.75,
+              "stats": [
+                19,
+                14,
+                14,
+                19,
+                14,
+                14,
+                19,
+                14,
+                14
+              ],
+              "cap_count": 0,
+              "paid_xp": 366,
+              "progress_xp": 17.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                15.500173,
+                15.500173,
+                15.500173
+              ],
+              "music_arithmetic_mean": 15.666666666666666
+            }
+          }
+        },
+        {
+          "festival": 2,
+          "scenarios": {
+            "current_year_events_after_festival": {
+              "budget": 1533.75,
+              "stats": [
+                40,
+                24,
+                24,
+                40,
+                24,
+                24,
+                40,
+                24,
+                24
+              ],
+              "cap_count": 0,
+              "paid_xp": 1458,
+              "progress_xp": 75.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                28.455146,
+                28.455146,
+                28.455146
+              ],
+              "music_arithmetic_mean": 29.333333333333332
+            },
+            "events_uniform_in_year": {
+              "budget": 1563.75,
+              "stats": [
+                41,
+                25,
+                25,
+                41,
+                25,
+                25,
+                41,
+                25,
+                25
+              ],
+              "cap_count": 0,
+              "paid_xp": 1548,
+              "progress_xp": 15.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                29.481843,
+                29.481843,
+                29.481843
+              ],
+              "music_arithmetic_mean": 30.333333333333332
+            },
+            "current_year_events_before_festival": {
+              "budget": 1773.75,
+              "stats": [
+                44,
+                26,
+                26,
+                44,
+                26,
+                26,
+                44,
+                26,
+                26
+              ],
+              "cap_count": 0,
+              "paid_xp": 1710,
+              "progress_xp": 63.74999999999999,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                30.983689,
+                30.983689,
+                30.983689
+              ],
+              "music_arithmetic_mean": 32.0
+            }
+          }
+        },
+        {
+          "festival": 3,
+          "scenarios": {
+            "current_year_events_after_festival": {
+              "budget": 2923.75,
+              "stats": [
+                59,
+                35,
+                35,
+                59,
+                35,
+                35,
+                59,
+                35,
+                35
+              ],
+              "cap_count": 0,
+              "paid_xp": 2847,
+              "progress_xp": 76.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                41.654574,
+                41.654574,
+                41.654574
+              ],
+              "music_arithmetic_mean": 43.0
+            },
+            "events_uniform_in_year": {
+              "budget": 2953.75,
+              "stats": [
+                60,
+                35,
+                35,
+                60,
+                35,
+                35,
+                60,
+                35,
+                35
+              ],
+              "cap_count": 0,
+              "paid_xp": 2892,
+              "progress_xp": 61.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                41.888594,
+                41.888594,
+                41.888594
+              ],
+              "music_arithmetic_mean": 43.333333333333336
+            },
+            "current_year_events_before_festival": {
+              "budget": 3163.75,
+              "stats": [
+                62,
+                37,
+                37,
+                62,
+                37,
+                37,
+                62,
+                37,
+                37
+              ],
+              "cap_count": 0,
+              "paid_xp": 3114,
+              "progress_xp": 49.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                43.947251,
+                43.947251,
+                43.947251
+              ],
+              "music_arithmetic_mean": 45.333333333333336
+            }
+          }
+        },
+        {
+          "festival": 4,
+          "scenarios": {
+            "current_year_events_after_festival": {
+              "budget": 4313.75,
+              "stats": [
+                75,
+                44,
+                44,
+                75,
+                44,
+                44,
+                75,
+                44,
+                44
+              ],
+              "cap_count": 0,
+              "paid_xp": 4233,
+              "progress_xp": 80.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                52.560022,
+                52.560022,
+                52.560022
+              ],
+              "music_arithmetic_mean": 54.333333333333336
+            },
+            "events_uniform_in_year": {
+              "budget": 4343.75,
+              "stats": [
+                75,
+                45,
+                45,
+                75,
+                45,
+                45,
+                75,
+                45,
+                45
+              ],
+              "cap_count": 0,
+              "paid_xp": 4305,
+              "progress_xp": 38.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                53.3534,
+                53.3534,
+                53.3534
+              ],
+              "music_arithmetic_mean": 55.0
+            },
+            "current_year_events_before_festival": {
+              "budget": 4553.75,
+              "stats": [
+                77,
+                46,
+                46,
+                77,
+                46,
+                46,
+                77,
+                46,
+                46
+              ],
+              "cap_count": 0,
+              "paid_xp": 4482,
+              "progress_xp": 71.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                54.617958,
+                54.617958,
+                54.617958
+              ],
+              "music_arithmetic_mean": 56.333333333333336
+            }
+          }
+        },
+        {
+          "festival": 5,
+          "scenarios": {
+            "current_year_events_after_festival": {
+              "budget": 5703.75,
+              "stats": [
+                89,
+                52,
+                52,
+                89,
+                52,
+                52,
+                89,
+                52,
+                52
+              ],
+              "cap_count": 0,
+              "paid_xp": 5622,
+              "progress_xp": 81.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                62.201219,
+                62.201219,
+                62.201219
+              ],
+              "music_arithmetic_mean": 64.33333333333333
+            },
+            "events_uniform_in_year": {
+              "budget": 5733.75,
+              "stats": [
+                89,
+                53,
+                53,
+                89,
+                53,
+                53,
+                89,
+                53,
+                53
+              ],
+              "cap_count": 0,
+              "paid_xp": 5706,
+              "progress_xp": 27.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                62.996136,
+                62.996136,
+                62.996136
+              ],
+              "music_arithmetic_mean": 65.0
+            },
+            "current_year_events_before_festival": {
+              "budget": 5943.75,
+              "stats": [
+                91,
+                54,
+                54,
+                91,
+                54,
+                54,
+                91,
+                54,
+                54
+              ],
+              "cap_count": 0,
+              "paid_xp": 5910,
+              "progress_xp": 33.75,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818,
+                0.18129496402877698,
+                0.07601918465227818,
+                0.07601918465227818
+              ],
+              "field_geometric_means": [
+                64.260333,
+                64.260333,
+                64.260333
+              ],
+              "music_arithmetic_mean": 66.33333333333333
+            }
+          }
+        }
+      ]
+    },
+    "tight": {
+      "target_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "shares": [
+        0.14893617021276595,
+        0.14893617021276595,
+        0.14893617021276595,
+        0.14893617021276595,
+        0.14893617021276595,
+        0.14893617021276595,
+        0.03546099290780142,
+        0.03546099290780142,
+        0.03546099290780142
+      ],
+      "final": {
+        "budget": 8460.0,
+        "stats": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          42,
+          42,
+          42
+        ],
+        "cap_count": 6,
+        "paid_xp": 8442,
+        "progress_xp": 18.0,
+        "cap_overflow_xp": 0.0,
+        "shares": [
+          0.14893617021276595,
+          0.14893617021276595,
+          0.14893617021276595,
+          0.14893617021276595,
+          0.14893617021276595,
+          0.14893617021276595,
+          0.03546099290780142,
+          0.03546099290780142,
+          0.03546099290780142
+        ],
+        "field_geometric_means": [
+          100.0,
+          100.0,
+          42.0
+        ],
+        "music_arithmetic_mean": 42.0
+      },
+      "year_ends": [
+        {
+          "year": 1,
+          "budget": 1692.0,
+          "stats": [
+            38,
+            38,
+            38,
+            38,
+            38,
+            38,
+            18,
+            18,
+            18
+          ],
+          "cap_count": 0,
+          "paid_xp": 1662,
+          "progress_xp": 30.0,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.03546099290780142,
+            0.03546099290780142,
+            0.03546099290780142
+          ],
+          "field_geometric_means": [
+            38.0,
+            38.0,
+            18.0
+          ],
+          "music_arithmetic_mean": 18.0
+        },
+        {
+          "year": 2,
+          "budget": 3384.0,
+          "stats": [
+            58,
+            58,
+            58,
+            58,
+            58,
+            58,
+            25,
+            25,
+            25
+          ],
+          "cap_count": 0,
+          "paid_xp": 3375,
+          "progress_xp": 9.0,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.03546099290780142,
+            0.03546099290780142,
+            0.03546099290780142
+          ],
+          "field_geometric_means": [
+            58.0,
+            58.0,
+            25.0
+          ],
+          "music_arithmetic_mean": 25.0
+        },
+        {
+          "year": 3,
+          "budget": 5076.0,
+          "stats": [
+            73,
+            73,
+            73,
+            73,
+            73,
+            73,
+            31,
+            31,
+            31
+          ],
+          "cap_count": 0,
+          "paid_xp": 4968,
+          "progress_xp": 108.0,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.03546099290780142,
+            0.03546099290780142,
+            0.03546099290780142
+          ],
+          "field_geometric_means": [
+            73.0,
+            73.0,
+            31.0
+          ],
+          "music_arithmetic_mean": 31.0
+        },
+        {
+          "year": 4,
+          "budget": 6768.0,
+          "stats": [
+            87,
+            87,
+            87,
+            87,
+            87,
+            87,
+            37,
+            37,
+            37
+          ],
+          "cap_count": 0,
+          "paid_xp": 6681,
+          "progress_xp": 87.0,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.03546099290780142,
+            0.03546099290780142,
+            0.03546099290780142
+          ],
+          "field_geometric_means": [
+            87.0,
+            87.0,
+            37.0
+          ],
+          "music_arithmetic_mean": 37.0
+        },
+        {
+          "year": 5,
+          "budget": 8460.0,
+          "stats": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            42,
+            42,
+            42
+          ],
+          "cap_count": 6,
+          "paid_xp": 8442,
+          "progress_xp": 18.0,
+          "cap_overflow_xp": 0.0,
+          "shares": [
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.03546099290780142,
+            0.03546099290780142,
+            0.03546099290780142
+          ],
+          "field_geometric_means": [
+            100.0,
+            100.0,
+            42.0
+          ],
+          "music_arithmetic_mean": 42.0
+        }
+      ],
+      "festivals_uniform_accrual": [
+        {
+          "festival": 1,
+          "elapsed_slots": 12,
+          "budget": 211.5,
+          "stats": [
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            11,
+            11,
+            11
+          ],
+          "cap_count": 0,
+          "paid_xp": 189,
+          "progress_xp": 22.5,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.03546099290780142,
+            0.03546099290780142,
+            0.03546099290780142
+          ],
+          "field_geometric_means": [
+            14.0,
+            14.0,
+            11.0
+          ],
+          "music_arithmetic_mean": 11.0
+        },
+        {
+          "festival": 2,
+          "elapsed_slots": 108,
+          "budget": 1903.5,
+          "stats": [
+            41,
+            41,
+            41,
+            41,
+            41,
+            41,
+            19,
+            19,
+            19
+          ],
+          "cap_count": 0,
+          "paid_xp": 1890,
+          "progress_xp": 13.5,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.03546099290780142,
+            0.03546099290780142,
+            0.03546099290780142
+          ],
+          "field_geometric_means": [
+            41.0,
+            41.0,
+            19.0
+          ],
+          "music_arithmetic_mean": 19.0
+        },
+        {
+          "festival": 3,
+          "elapsed_slots": 204,
+          "budget": 3595.5,
+          "stats": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            26,
+            26,
+            26
+          ],
+          "cap_count": 0,
+          "paid_xp": 3582,
+          "progress_xp": 13.5,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.03546099290780142,
+            0.03546099290780142,
+            0.03546099290780142
+          ],
+          "field_geometric_means": [
+            60.0,
+            60.0,
+            26.0
+          ],
+          "music_arithmetic_mean": 26.0
+        },
+        {
+          "festival": 4,
+          "elapsed_slots": 300,
+          "budget": 5287.5,
+          "stats": [
+            75,
+            75,
+            75,
+            75,
+            75,
+            75,
+            32,
+            32,
+            32
+          ],
+          "cap_count": 0,
+          "paid_xp": 5202,
+          "progress_xp": 85.5,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.03546099290780142,
+            0.03546099290780142,
+            0.03546099290780142
+          ],
+          "field_geometric_means": [
+            75.0,
+            75.0,
+            32.0
+          ],
+          "music_arithmetic_mean": 32.0
+        },
+        {
+          "festival": 5,
+          "elapsed_slots": 396,
+          "budget": 6979.5,
+          "stats": [
+            89,
+            89,
+            89,
+            89,
+            89,
+            89,
+            37,
+            37,
+            37
+          ],
+          "cap_count": 0,
+          "paid_xp": 6915,
+          "progress_xp": 64.5,
+          "cap_overflow_xp": 0,
+          "shares": [
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.14893617021276595,
+            0.03546099290780142,
+            0.03546099290780142,
+            0.03546099290780142
+          ],
+          "field_geometric_means": [
+            89.0,
+            89.0,
+            37.0
+          ],
+          "music_arithmetic_mean": 37.0
+        }
+      ],
+      "event_timing_sensitivity": [
+        {
+          "festival": 1,
+          "scenarios": {
+            "current_year_events_after_festival": {
+              "budget": 181.5,
+              "stats": [
+                13,
+                13,
+                13,
+                13,
+                13,
+                13,
+                10,
+                10,
+                10
+              ],
+              "cap_count": 0,
+              "paid_xp": 126,
+              "progress_xp": 55.5,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.03546099290780142,
+                0.03546099290780142,
+                0.03546099290780142
+              ],
+              "field_geometric_means": [
+                13.0,
+                13.0,
+                10.0
+              ],
+              "music_arithmetic_mean": 10.0
+            },
+            "events_uniform_in_year": {
+              "budget": 211.5,
+              "stats": [
+                14,
+                14,
+                14,
+                14,
+                14,
+                14,
+                11,
+                11,
+                11
+              ],
+              "cap_count": 0,
+              "paid_xp": 189,
+              "progress_xp": 22.5,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.03546099290780142,
+                0.03546099290780142,
+                0.03546099290780142
+              ],
+              "field_geometric_means": [
+                14.0,
+                14.0,
+                11.0
+              ],
+              "music_arithmetic_mean": 11.0
+            },
+            "current_year_events_before_festival": {
+              "budget": 421.5,
+              "stats": [
+                18,
+                18,
+                18,
+                18,
+                18,
+                18,
+                12,
+                12,
+                12
+              ],
+              "cap_count": 0,
+              "paid_xp": 390,
+              "progress_xp": 31.499999999999996,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.03546099290780142,
+                0.03546099290780142,
+                0.03546099290780142
+              ],
+              "field_geometric_means": [
+                18.0,
+                18.0,
+                12.0
+              ],
+              "music_arithmetic_mean": 12.0
+            }
+          }
+        },
+        {
+          "festival": 2,
+          "scenarios": {
+            "current_year_events_after_festival": {
+              "budget": 1873.5,
+              "stats": [
+                40,
+                40,
+                40,
+                40,
+                40,
+                40,
+                19,
+                19,
+                19
+              ],
+              "cap_count": 0,
+              "paid_xp": 1818,
+              "progress_xp": 55.5,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.03546099290780142,
+                0.03546099290780142,
+                0.03546099290780142
+              ],
+              "field_geometric_means": [
+                40.0,
+                40.0,
+                19.0
+              ],
+              "music_arithmetic_mean": 19.0
+            },
+            "events_uniform_in_year": {
+              "budget": 1903.5,
+              "stats": [
+                41,
+                41,
+                41,
+                41,
+                41,
+                41,
+                19,
+                19,
+                19
+              ],
+              "cap_count": 0,
+              "paid_xp": 1890,
+              "progress_xp": 13.5,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.03546099290780142,
+                0.03546099290780142,
+                0.03546099290780142
+              ],
+              "field_geometric_means": [
+                41.0,
+                41.0,
+                19.0
+              ],
+              "music_arithmetic_mean": 19.0
+            },
+            "current_year_events_before_festival": {
+              "budget": 2113.5,
+              "stats": [
+                43,
+                43,
+                43,
+                43,
+                43,
+                43,
+                20,
+                20,
+                20
+              ],
+              "cap_count": 0,
+              "paid_xp": 2058,
+              "progress_xp": 55.5,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.03546099290780142,
+                0.03546099290780142,
+                0.03546099290780142
+              ],
+              "field_geometric_means": [
+                43.0,
+                43.0,
+                20.0
+              ],
+              "music_arithmetic_mean": 20.0
+            }
+          }
+        },
+        {
+          "festival": 3,
+          "scenarios": {
+            "current_year_events_after_festival": {
+              "budget": 3565.5,
+              "stats": [
+                59,
+                59,
+                59,
+                59,
+                59,
+                59,
+                26,
+                26,
+                26
+              ],
+              "cap_count": 0,
+              "paid_xp": 3492,
+              "progress_xp": 73.5,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.03546099290780142,
+                0.03546099290780142,
+                0.03546099290780142
+              ],
+              "field_geometric_means": [
+                59.0,
+                59.0,
+                26.0
+              ],
+              "music_arithmetic_mean": 26.0
+            },
+            "events_uniform_in_year": {
+              "budget": 3595.5,
+              "stats": [
+                60,
+                60,
+                60,
+                60,
+                60,
+                60,
+                26,
+                26,
+                26
+              ],
+              "cap_count": 0,
+              "paid_xp": 3582,
+              "progress_xp": 13.5,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.03546099290780142,
+                0.03546099290780142,
+                0.03546099290780142
+              ],
+              "field_geometric_means": [
+                60.0,
+                60.0,
+                26.0
+              ],
+              "music_arithmetic_mean": 26.0
+            },
+            "current_year_events_before_festival": {
+              "budget": 3805.5,
+              "stats": [
+                62,
+                62,
+                62,
+                62,
+                62,
+                62,
+                26,
+                26,
+                26
+              ],
+              "cap_count": 0,
+              "paid_xp": 3762,
+              "progress_xp": 43.5,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.03546099290780142,
+                0.03546099290780142,
+                0.03546099290780142
+              ],
+              "field_geometric_means": [
+                62.0,
+                62.0,
+                26.0
+              ],
+              "music_arithmetic_mean": 26.0
+            }
+          }
+        },
+        {
+          "festival": 4,
+          "scenarios": {
+            "current_year_events_after_festival": {
+              "budget": 5257.5,
+              "stats": [
+                75,
+                75,
+                75,
+                75,
+                75,
+                75,
+                32,
+                32,
+                32
+              ],
+              "cap_count": 0,
+              "paid_xp": 5202,
+              "progress_xp": 55.5,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.03546099290780142,
+                0.03546099290780142,
+                0.03546099290780142
+              ],
+              "field_geometric_means": [
+                75.0,
+                75.0,
+                32.0
+              ],
+              "music_arithmetic_mean": 32.0
+            },
+            "events_uniform_in_year": {
+              "budget": 5287.5,
+              "stats": [
+                75,
+                75,
+                75,
+                75,
+                75,
+                75,
+                32,
+                32,
+                32
+              ],
+              "cap_count": 0,
+              "paid_xp": 5202,
+              "progress_xp": 85.5,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.03546099290780142,
+                0.03546099290780142,
+                0.03546099290780142
+              ],
+              "field_geometric_means": [
+                75.0,
+                75.0,
+                32.0
+              ],
+              "music_arithmetic_mean": 32.0
+            },
+            "current_year_events_before_festival": {
+              "budget": 5497.5,
+              "stats": [
+                77,
+                77,
+                77,
+                77,
+                77,
+                77,
+                33,
+                33,
+                33
+              ],
+              "cap_count": 0,
+              "paid_xp": 5442,
+              "progress_xp": 55.5,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.03546099290780142,
+                0.03546099290780142,
+                0.03546099290780142
+              ],
+              "field_geometric_means": [
+                77.0,
+                77.0,
+                33.0
+              ],
+              "music_arithmetic_mean": 33.0
+            }
+          }
+        },
+        {
+          "festival": 5,
+          "scenarios": {
+            "current_year_events_after_festival": {
+              "budget": 6949.5,
+              "stats": [
+                89,
+                89,
+                89,
+                89,
+                89,
+                89,
+                37,
+                37,
+                37
+              ],
+              "cap_count": 0,
+              "paid_xp": 6915,
+              "progress_xp": 34.5,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.03546099290780142,
+                0.03546099290780142,
+                0.03546099290780142
+              ],
+              "field_geometric_means": [
+                89.0,
+                89.0,
+                37.0
+              ],
+              "music_arithmetic_mean": 37.0
+            },
+            "events_uniform_in_year": {
+              "budget": 6979.5,
+              "stats": [
+                89,
+                89,
+                89,
+                89,
+                89,
+                89,
+                37,
+                37,
+                37
+              ],
+              "cap_count": 0,
+              "paid_xp": 6915,
+              "progress_xp": 64.5,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.03546099290780142,
+                0.03546099290780142,
+                0.03546099290780142
+              ],
+              "field_geometric_means": [
+                89.0,
+                89.0,
+                37.0
+              ],
+              "music_arithmetic_mean": 37.0
+            },
+            "current_year_events_before_festival": {
+              "budget": 7189.5,
+              "stats": [
+                90,
+                90,
+                90,
+                90,
+                90,
+                90,
+                38,
+                38,
+                38
+              ],
+              "cap_count": 0,
+              "paid_xp": 7068,
+              "progress_xp": 121.5,
+              "cap_overflow_xp": 0,
+              "shares": [
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.14893617021276595,
+                0.03546099290780142,
+                0.03546099290780142,
+                0.03546099290780142
+              ],
+              "field_geometric_means": [
+                90.0,
+                90.0,
+                38.0
+              ],
+              "music_arithmetic_mean": 38.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "concentration_requirements": {
+    "normal_3_caps": {
+      "target_cap_xp": 3780,
+      "share_of_all_xp": 0.543884892086331,
+      "target_event_xp_if_uniform_across_nine": 400.0,
+      "required_activity_target_share_if_events_uniform": 0.5878260869565217,
+      "required_activity_target_share_if_all_events_targeted": 0.44869565217391305
+    },
+    "tight_5_caps": {
+      "target_cap_xp": 6300,
+      "share_of_all_xp": 0.7446808510638298,
+      "target_event_xp_if_uniform_across_nine": 666.6666666666666,
+      "required_activity_target_share_if_events_uniform": 0.7759412304866851,
+      "required_activity_target_share_if_all_events_targeted": 0.7024793388429752
+    },
+    "tight_6_caps": {
+      "target_cap_xp": 7560,
+      "share_of_all_xp": 0.8936170212765957,
+      "target_event_xp_if_uniform_across_nine": 800.0,
+      "required_activity_target_share_if_events_uniform": 0.931129476584022,
+      "required_activity_target_share_if_all_events_targeted": 0.8760330578512396
+    }
+  },
+  "cap_overflow_sensitivity": {
+    "normal_75_percent_into_three_fixed_without_retarget": {
+      "budget": 6950.0,
+      "stats": [
+        100,
+        100,
+        100,
+        41,
+        41,
+        41,
+        41,
+        41,
+        41
+      ],
+      "cap_count": 3,
+      "paid_xp": 5472,
+      "progress_xp": 45.5,
+      "cap_overflow_xp": 1432.5,
+      "shares": [
+        0.25,
+        0.25,
+        0.25,
+        0.041666666666666664,
+        0.041666666666666664,
+        0.041666666666666664,
+        0.041666666666666664,
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "field_geometric_means": [
+        100.0,
+        41.0,
+        41.0
+      ],
+      "music_arithmetic_mean": 41.0
+    },
+    "tight_90_percent_into_six_fixed_without_retarget": {
+      "budget": 8460.0,
+      "stats": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        41,
+        41,
+        41
+      ],
+      "cap_count": 6,
+      "paid_xp": 8406,
+      "progress_xp": 0.0,
+      "cap_overflow_xp": 54.0,
+      "shares": [
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.03333333333333333,
+        0.03333333333333333,
+        0.03333333333333333
+      ],
+      "field_geometric_means": [
+        100.0,
+        100.0,
+        41.0
+      ],
+      "music_arithmetic_mean": 41.0
+    }
+  },
+  "equal_allocation_comparison": {
+    "normal": {
+      "budget": 6950.0,
+      "stats": [
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74
+      ],
+      "cap_count": 0,
+      "paid_xp": 6822,
+      "progress_xp": 128.0,
+      "cap_overflow_xp": 0,
+      "shares": [
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111
+      ],
+      "field_geometric_means": [
+        74.0,
+        74.0,
+        74.0
+      ],
+      "music_arithmetic_mean": 74.0
+    },
+    "tight": {
+      "budget": 8460.0,
+      "stats": [
+        84,
+        84,
+        84,
+        84,
+        84,
+        84,
+        84,
+        84,
+        84
+      ],
+      "cap_count": 0,
+      "paid_xp": 8442,
+      "progress_xp": 18.0,
+      "cap_overflow_xp": 0,
+      "shares": [
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111
+      ],
+      "field_geometric_means": [
+        84.0,
+        84.0,
+        84.0
+      ],
+      "music_arithmetic_mean": 84.0
+    }
+  },
+  "all_assertions": "passed: 455 inverse boundaries and just-below-boundary checks; monotone costs; 480-slot budgets; one-budget conservation; cap counts; no-overflow target profiles"
+}

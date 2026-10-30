@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_COACHMAN_MICRO_03",
+  "npcId": "NPC_COACHMAN",
+  "activityId": "ACT_VISIT_COACHMAN",
+  "openingNodeId": "N_COACHMAN_MICRO_03_BODY",
+  "requiredStage": 1,
+  "allowHigherStages": true,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_COACHMAN_FIRST_VISIT",
+  "situationTitle": "수레는 깨끗한데",
+  "situationText": "Stage 1 이상. 가이오가 수레 바깥의 흙을 닦고 정리를 마친 직후.\n수레는 멈춰 있으며, 위험한 수리나 운행 전 점검을 생략하는 상황이 아니다.\n뺨에 묻은 것은 흙이다. 상처·통증·의학적 문제를 새로 설정하지 않는다.",
+  "requiredVisitOrdinal": 2,
+  "nodes": [
+    {
+      "nodeId": "N_COACHMAN_MICRO_03_BODY",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 수레 옆에 천을 내려놓는다. 닦아낸 바퀴와 달리 뺨에는 흙이 조금 묻어 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“왔어? 바퀴는 다 닦았어.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“뺨에도 흙 묻었어요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“어디? 여기?”"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "당신이 가리킨 쪽을 가이오가 깨끗한 천으로 닦는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“네. 이제 괜찮아요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“수레 다 닦고 마부가 남았네.”"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 웃으며 천을 내려놓고 당신 옆에 앉는다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceFile": "Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+    "sourceSha256": "f6b2b3afb49a2ff9cae3d10dd2be4fe39e37b541eaf596d5d8db99624b564d7e",
+    "sourceLines": [
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132
+    ],
+    "scope": "Explicit situation only; Stage 1 or above; no invented day/weather/work/relationship/reward; no Core choices",
+    "newStableIds": 0
+  }
+}

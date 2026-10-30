@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "C01_A_SETUP_MANUSCRIPT_OVERLAY_REVIEW_V1",
+  "date": "2026-10-18",
+  "status": "SEPARATE_UNITY_REVIEW_CANDIDATE_NOT_CANON",
+  "purpose": "채택한 능력 직접 사용 흐름에서 기본 약속과 선택 가능한 숙련을 구분하기 위한 최소 A_SETUP 표시문구 삭제 후보 1건",
+  "source": {
+    "file": "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/C01_review_draft.json",
+    "sha256": "3027aabb5553a7b6219b74105df4d9ec68a0a763f88bbc3ba394b6dd99dfd09d",
+    "sourceBeat": "A_SETUP",
+    "sourcePath": "/responsibilities/0/setup/0"
+  },
+  "approvalInterpretation": {
+    "directUseDirectionAdopted": true,
+    "latestUserStatement": "좋아. 승인할게 진행해보자.",
+    "authorizedWork": [
+      "연결 대사의 약속 범위 정리 진행",
+      "분리된 Unity 검토본 구현 진행",
+      "채택 비교안의 직접 사용 입력과 선택 버튼 재사용"
+    ],
+    "latestApprovalIsWorkProceedAuthorization": true,
+    "exactNewTextIndividuallyApproved": false,
+    "newCanonicalDialogueAutomaticallyApproved": false,
+    "wholeUiGroupingAndOmissionApprovedByThisStatement": false,
+    "newRewardOrCostPolicyApprovedByThisStatement": false,
+    "interpretation": "이번 승인은 앞서 제안된 범위 정리와 분리 Unity 구현을 진행할 권한이다. 아래 exactNew 전문은 지금 작성한 최소 후보이므로 사용자가 이미 이 문장을 개별 확인했다고 기록하지 않는다."
+  },
+  "patches": [
+    {
+      "id": "WR_A_SCOPE_MINIMAL_DELETE_ONLY",
+      "sourceBeat": "A_SETUP",
+      "targetPath": "/responsibilities/0/setup/0/player_visible/text",
+      "exactOld": "여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자.",
+      "exactNew": "여기서 손은 닿아.",
+      "operation": "KEEP_EXACT_PREFIX_DELETE_SUFFIX",
+      "deletedSuffix": " 걸린 걸 빼고, 수문도 다시 움직이게 하자.",
+      "newDialogueCharactersAdded": 0,
+      "newWordOrConjugationAdded": false,
+      "speakerUnchanged": "디모데",
+      "modeUnchanged": "dialogue",
+      "readingUnitUnchanged": 1,
+      "presentationOnly": true,
+      "separateUnityReviewOverlayAllowed": true,
+      "canonicalSourceOverwriteAllowed": false,
+      "applyGuard": "대상 beat ID와 원문 전문이 exactOld와 모두 일치할 때만 분리 검토본의 복제 데이터에 적용한다. G1 원본 파일에는 적용하지 않는다.",
+      "rationale": "안전 위치에서 손이 닿는다는 기존 정보는 남기고, 굵은 가지 제거와 수문 복구까지 미리 한꺼번에 약속하는 둘째 문장만 삭제한다. 새 설명 대사를 추가하지 않는다."
+    }
+  ],
+  "howExistingTextSeparatesTheWork": {
+    "baselineGoal": {
+      "sourceChoiceId": "C01_REWORK_RESP",
+      "sourceOptionId": "A",
+      "exactExistingText": "막힌 물길을 뚫는다",
+      "meaning": "기본 책임은 이미 선택 화면에서 막힌 물길 회복으로 제시된다."
+    },
+    "baselineActions": [
+      {
+        "sourceBeat": "A_J02",
+        "exactExistingText": "나는 정해 둔 순서대로 막힌 곳을 열었다. 물이 제 물길로 돌아갔다."
+      },
+      {
+        "sourceBeat": "A_P02",
+        "exactExistingText": "한 곳을 풀자 물이 다른 틈을 밀었다. 나는 그 흐름을 보며 막힌 곳을 이어 열었다."
+      }
+    ],
+    "upperActionDisclosure": "기본 방법 수행 뒤의 기존 직접 사용 버튼이 큰 가지 제거 또는 가지 제거와 수문 움직임 맞춤을 제시한다. A_SETUP에서 이를 다시 선행 약속하지 않는다.",
+    "skipCompletion": "선택하지 않으면 A_BASE01/A_BASE02로 마무리한다. 기본 물길 회복을 실패로 바꾸지 않고 표시·후속 점검을 유지한다.",
+    "useCompletion": "재주16은 A_BASIC01/A_BASIC02, 재주28은 A_DEEP01/A_DEEP02 중 실제 완료한 결과 한 묶음만 재생한다.",
+    "abilityChoiceCount": "조건 충족 시 직접 사용 여부 1회. 재주28에서 BASIC과 DEEP을 연속 승인받지 않는다.",
+    "nameAndMemory": "KNOWN/ASK 이름 분기를 유지하며 후속 기억은 실제 완료 깊이와 행동에 맞춘다. 능력 선택만으로 추가 직업·성향 근거를 쓰지 않는다."
+  },
+  "approvedComparisonUiReuse": {
+    "source": "N:/개인/0게임개발/UDT3/output/core_event_rework/C01_Ability_20261018/build_ability_review.py",
+    "sha256": "c5f0e042ab697e89339c8b57544f5eaaaa50be266345baa3c706cba869b86e87",
+    "status": "채택한 비교안에서 실제 사용한 인터페이스 문구를 그대로 재사용한다. 새 NPC 대사 정본으로 승격하지 않는다.",
+    "exactLabels": {
+      "prompt": "여기서 어떻게 마무리할까?",
+      "A_BASIC_USE": "지렛대로 걸린 큰 가지를 빼낸다",
+      "A_DEEP_USE": "큰 가지를 빼고 수문 움직임까지 맞춘다",
+      "A_SKIP": "남은 가지에 표시를 남기고 마무리한다",
+      "B_BASIC_USE": "돌을 옮겨 길가 밑부분을 더 받친다",
+      "B_SKIP": "받침과 표시를 두고 마무리한다"
+    },
+    "labelModificationInThisOverlay": false
+  },
+  "unresolvedSourceNotesForWriterHandoff": [
+    {
+      "sourcePath": "/responsibilities/0/setup/0/author_direction",
+      "exactExistingInstruction": "수문 움직임 회복까지 같은 작업 범위임을 방법 선택 전에 실제 대사로 알린다.",
+      "issue": "삭제 후 표시문구와 기존 제작 지시의 약속 범위가 달라진다. 분리 검토본은 이 지시를 새 발화 추가나 자동 상위 수행의 근거로 사용하지 않는다.",
+      "requiredBeforeMainGameIntegration": "원고 담당이 기본 완료와 선택적 숙련에 맞게 제작 지시·scope 정합을 함께 확인해야 한다."
+    },
+    {
+      "sourcePath": "/responsibilities/0/scope",
+      "exactExistingScope": "안쪽 마른 발판에서 물목의 막힘을 풀고 같은 수문의 움직임을 회복한다. 물에 들어가기·수문 구조 개조·다른 구간 공사는 포함하지 않는다.",
+      "issue": "scope에도 같은 수문 움직임 회복이 남아 있다. 이번 표시문구 삭제를 전체 정본 scope 수정으로 간주하지 않는다.",
+      "requiredBeforeMainGameIntegration": "원고 담당이 책임의 전체 범위와 그 안의 기본 완료·선택적 수행 경계를 명시한다. 이 파일은 scope의 새 정본 문장을 쓰지 않는다."
+    }
+  ],
+  "minimalWriterHandoffRequest": {
+    "requestId": "WR_A_SCOPE",
+    "request": "A_SETUP의 exactNew 삭제 후보와 기존 책임 선택·방법 수행·능력 버튼을 함께 보고, 능력을 사용하지 않아도 기본 약속을 지킨 정상 완료가 되는지 확인한다. author_direction과 scope의 기존 수문 회복 약속도 같은 경계로 정리한다.",
+    "requestedOutput": [
+      "확정할 A_SETUP 표시 전문",
+      "동일 beat의 제작 지시와 scope 영향",
+      "사용·건너뛰기 각각의 완료 조건",
+      "실제 수행 깊이에 따른 후속 기억 영향"
+    ],
+    "noExtraExplanationDialogueByDefault": true,
+    "returnBeforeMainGameIntegration": true,
+    "separateReviewImplementationMayProceed": true,
+    "ownership": "최종 원고 정합은 원고 담당 대화로 환류한다. 분리 Unity 검토본의 overlay 적용이 본편 정본 적용을 뜻하지 않는다."
+  },
+  "limits": [
+    "A_SETUP 단독으로는 기본 목표를 다시 말하지 않는다. 이미 고른 책임 문구와 방법 수행이 목표를 전달한다는 전제의 최소 삭제안이다.",
+    "책임 선택 내용을 기억하기 어렵거나 이 짧은 응답이 부자연스럽다면 그 문제는 실제 검토에서 확인한다. 이번 파일은 대안을 늘리거나 새 연결 대사를 쓰지 않는다.",
+    "Pacing에서 숨긴 A_J01에도 수문을 보자는 원문이 남아 있다. 해당 문구를 다시 표시하는 다른 연출로 변경하면 약속 범위를 원고 담당이 함께 재확인해야 한다.",
+    "기존 G1·Pacing 원본의 제작 지시와 scope는 미수정이다. source와 overlay의 차이를 숨기지 않는다.",
+    "새 보상·비용·위험·시간·능력 문턱을 정하지 않는다. C/D의 추가 능력 행동을 만들지 않는다.",
+    "본편 적용·정본 자동 승격·전체 UI 생략에 대한 포괄 승인으로 확대하지 않는다."
+  ],
+  "preservation": {
+    "g1Changed": false,
+    "pacingChanged": false,
+    "canonicalDialoguePromoted": false,
+    "mainGameAppliedByThisTask": false,
+    "rewardChanged": false,
+    "newCOrDAbility": false,
+    "progressMarker": "최종 진척은 workflow_state.json 참조; 이 overlay는 진척을 별도로 가산하지 않음"
+  },
+  "validation": {
+    "patchCount": 1,
+    "oldMatchesG1": true,
+    "newIsExactOldPrefix": true,
+    "allKeptTextVerbatim": true,
+    "newDialogueCharactersAdded": 0,
+    "comparisonUiLabelsExactReuse": true,
+    "sourceShaRecorded": true
+  }
+}

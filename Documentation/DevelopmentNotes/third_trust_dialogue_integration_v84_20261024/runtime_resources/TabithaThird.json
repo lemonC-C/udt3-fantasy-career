@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_TABITHA_TRUST_03",
+  "npcId": "NPC_TAILOR",
+  "handoverSceneId": "DLG_TAILOR_TRUST_03_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "다비다",
+          "text": "수선 맡긴 옷에 덧댈 천을 따로 골라뒀어. 남기고 싶다는 부분이 있어서 색을 맞춰보려고."
+        },
+        {
+          "speaker": "다비다",
+          "text": "남쪽 성 광장에서 내 이름으로 예약한 수선용 천 두 장을 받아다줄래?"
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "남쪽 성 광장 · 예약 수선용 천 2장"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n예약 수선용 천 2장이 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n예약 수선용 천 2장"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "예약 수선용 천 두 장, 받아왔어요."
+        },
+        {
+          "speaker": "다비다",
+          "text": "고마워. 맡아둔 옷이랑 나란히 놓아볼게."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "다비다가 받은 천을 맡아둔 옷 옆에 펼치고, 남길 부분에 표시한 시침실을 살핀다."
+        },
+        {
+          "speaker": "다비다",
+          "text": "바꾸면 손은 덜 가는데, 이 부분은 남겨달랬거든. 돌아가도 그쪽으로 해보려고."
+        },
+        {
+          "speaker": "다비다",
+          "text": "네 것도 고칠 일이 생기면, 남기고 싶은 것부터 말해줘. 오래된 거라도."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "이미 약속한 만큼",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v83_OWNER_APPROVED_v84",
+    "approvedSourceSha256": "a896e65c84dd09dab421fdbf777bcf77a6ecb04726a21eab89dc352a03a4a86d",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\third_trust_dialogue_integration_v84_20261024\\approved_third13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

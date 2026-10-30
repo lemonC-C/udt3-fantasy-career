@@ -1,0 +1,55 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using UDT3.DebugTools;
+using UDT3.Runtime;
+namespace UDT3.UI {
+    public sealed class MemoryDeckView : MonoBehaviour {
+        private HalfMonthPlanPlayTest owner;private GameObject root;private RectTransform frame,left,right,storage;private ScrollRect scroll;
+        private Sprite panelSprite,dotSprite;private Texture2D panelTexture,dotTexture;private Font font;private string signature;private float scale;
+        private readonly List<GameObject> cells=new List<GameObject>();
+        public int StorageCellCount {get;private set;} public int SlotCount=>8;public ScrollRect StorageScroll=>scroll;
+        private RectTransform Rect(string name,Transform parent){var r=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();r.SetParent(parent,false);r.anchorMin=r.anchorMax=new Vector2(0,1);r.pivot=new Vector2(0,1);return r;}
+        private void Area(RectTransform r,float x,float y,float w,float h){r.anchoredPosition=new Vector2(x,-y);r.sizeDelta=new Vector2(w,h);}
+        private Image Box(RectTransform r,Color color){var i=r.gameObject.AddComponent<Image>();i.sprite=panelSprite;i.type=Image.Type.Sliced;i.color=color;return i;}
+        private Text Text(RectTransform parent,string value,int size,TextAnchor align=TextAnchor.MiddleCenter){var r=Rect("Text",parent);r.anchorMin=Vector2.zero;r.anchorMax=Vector2.one;r.offsetMin=new Vector2(5,4);r.offsetMax=new Vector2(-5,-4);var t=r.gameObject.AddComponent<Text>();t.font=font;t.fontSize=Mathf.Max(10,Mathf.RoundToInt(size*scale));t.alignment=align;t.color=new Color(.2f,.28f,.26f);t.text=value;t.raycastTarget=false;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Overflow;return t;}
+        public void Present(HalfMonthPlanPlayTest host,Rect rect,Font typeface,float uiScale){
+            owner=host;font=typeface;scale=uiScale;if(root==null)Build();root.SetActive(true);
+            Area(frame,rect.x,rect.y,rect.width,rect.height);float gap=18*scale,w=(rect.width-gap)*.46f;
+            Area(left,0,0,w,rect.height);Area(right,w+gap,0,rect.width-w-gap,rect.height);
+            string current=JsonUtility.ToJson(owner.LifeRunState.MemoryCards)+"|"+rect+"|"+owner.MemoryUnreadRevision;
+            if(current!=signature){signature=current;Rebuild(w,rect.width-w-gap,rect.height);}
+        }
+        private void Build(){
+            panelTexture=GameGuiTheme.CreateTexture(Color.white,true,14,64,64);panelSprite=Sprite.Create(panelTexture,new Rect(0,0,64,64),new Vector2(.5f,.5f),100,0,SpriteMeshType.FullRect,new Vector4(14,14,14,14));
+            dotTexture=GameGuiTheme.CreateTexture(Color.white,true,32,64,64);dotSprite=Sprite.Create(dotTexture,new Rect(0,0,64,64),new Vector2(.5f,.5f));
+            root=new GameObject("Memory Cards · Equipped and Storage",typeof(RectTransform),typeof(Canvas),typeof(GraphicRaycaster));var c=root.GetComponent<Canvas>();c.renderMode=RenderMode.ScreenSpaceOverlay;c.sortingOrder=50;
+            frame=Rect("Memory Frame",root.transform);left=Rect("Equipped Panel",frame);right=Rect("Storage Panel",frame);Box(left,new Color(.99f,.98f,.95f,.9f));Box(right,new Color(.99f,.98f,.95f,.9f));
+        }
+        private void ClearCells(){foreach(var cell in cells){cell.SetActive(false);Destroy(cell);}cells.Clear();}
+        private RectTransform Cell(string name,Transform parent,float x,float y,float w,float h){var r=Rect(name,parent);Area(r,x,y,w,h);cells.Add(r.gameObject);return r;}
+        private void Button(RectTransform r,Color color,Action click){var image=Box(r,color);var b=r.gameObject.AddComponent<Button>();b.targetGraphic=image;var colors=b.colors;colors.highlightedColor=new Color(.95f,1,.95f);colors.pressedColor=new Color(.82f,.9f,.82f);b.colors=colors;b.onClick.AddListener(()=>{if(owner!=null&&owner.isActiveAndEnabled&&owner.CurrentScreen==PlanScreen.MemoryCards&&!owner.IsScreenTransitioning)click();});r.gameObject.AddComponent<FlowButtonPressFeedback>();}
+        private string Title(string id)=>MemoryCardLibrary.Find(id)?.Title??"기억카드";
+        private string Values(CapturedMemory card)=>$"실행 {card.Imprint.Execution}\n통찰 {card.Imprint.Insight}\n연결 {card.Imprint.Connection}";
+        private void Rebuild(float lw,float rw,float h){
+            float oldScroll=scroll!=null?scroll.verticalNormalizedPosition:1;ClearCells();float edge=14*scale,gap=8*scale,title=44*scale;
+            Text(Cell("Equipment Heading",left,edge,4*scale,lw-2*edge,32*scale),"장착 카드  "+System.Linq.Enumerable.Count(owner.LifeRunState.MemoryCards.EquippedCardIds,x=>!string.IsNullOrEmpty(x))+" / 8",20);
+            Text(Cell("Storage Heading",right,edge,4*scale,rw-2*edge,32*scale),"카드 보관함",20);
+            var collection=owner.LifeRunState.MemoryCards;float sw=(lw-2*edge-3*gap)/4,sh=(h-title-edge-gap)/2;
+            for(int i=0;i<8;i++){string id=collection.EquippedCardIds[i];var r=Cell("Equipped Slot "+i,left,edge+i%4*(sw+gap),title+i/4*(sh+gap),sw,sh);bool filled=!string.IsNullOrEmpty(id);Button(r,filled?new Color(.84f,.88f,.96f,.96f):new Color(.88f,.89f,.89f,.8f),()=>{if(filled)owner.ToggleMemoryCard(id);});Text(r,filled?Title(id)+"\n\n"+Values(collection.Find(id)):"빈 슬롯",filled?15:14);}
+            var viewport=Cell("Storage Viewport",right,edge,title,rw-2*edge,h-title-edge);Box(viewport,new Color(1,1,1,.015f));viewport.gameObject.AddComponent<RectMask2D>();scroll=viewport.gameObject.AddComponent<ScrollRect>();scroll.horizontal=false;scroll.vertical=true;scroll.movementType=ScrollRect.MovementType.Clamped;scroll.scrollSensitivity=45*scale;scroll.viewport=viewport;
+            storage=Rect("Storage Content",viewport);storage.anchorMin=storage.anchorMax=new Vector2(0,1);scroll.content=storage;
+            int count=Mathf.Max(15,collection.Entries.Count),rows=(count+4)/5;float cw=(viewport.sizeDelta.x-4*gap)/5,ch=(viewport.sizeDelta.y-2*gap)/3;Area(storage,0,0,viewport.sizeDelta.x,rows*(ch+gap)-gap);StorageCellCount=count;
+            for(int i=0;i<count;i++){var r=Rect("Stored Card "+i,storage);Area(r,i%5*(cw+gap),i/5*(ch+gap),cw,ch);if(i>=collection.Entries.Count){Box(r,new Color(.9f,.9f,.9f,.45f));continue;}
+                var card=collection.Entries[i];string id=card.CardId;Button(r,new Color(.88f,.85f,.96f,.96f),()=>owner.ToggleMemoryCard(id));
+                Text(r,Title(id)+"\n"+(collection.IsEquipped(id)?"등록카드":"")+"\n"+$"{card.Imprint.Execution} / {card.Imprint.Insight} / {card.Imprint.Connection}",14);
+                if(owner.IsMemoryCardNewInView(id)){var dot=Rect("New Card Dot",r);Area(dot,cw-14*scale,5*scale,9*scale,9*scale);var image=dot.gameObject.AddComponent<Image>();image.sprite=dotSprite;image.color=new Color(.91f,.23f,.25f);image.raycastTarget=false;}
+            }
+            Canvas.ForceUpdateCanvases();scroll.verticalNormalizedPosition=oldScroll;
+        }
+        private void LateUpdate(){if(root!=null)root.SetActive(owner!=null&&owner.isActiveAndEnabled&&owner.CurrentScreen==PlanScreen.MemoryCards&&!owner.IsSaveBlocked&&!(owner.CoreHost?.IsCoreActive??false));}
+        private void OnDisable(){if(root!=null)root.SetActive(false);}
+        private void OnDestroy(){if(root!=null)Destroy(root);if(panelSprite!=null)Destroy(panelSprite);if(dotSprite!=null)Destroy(dotSprite);if(panelTexture!=null)Destroy(panelTexture);if(dotTexture!=null)Destroy(dotTexture);}
+    }
+}

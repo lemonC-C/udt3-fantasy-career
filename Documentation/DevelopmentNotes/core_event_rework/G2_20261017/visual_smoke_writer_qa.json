@@ -1,0 +1,697 @@
+{
+  "review_id": "G2-C01-WRITER-VISUAL-SMOKE-20261017",
+  "reviewed_at": "2026-10-17T22:32:52.076436+09:00",
+  "reviewer": "g1_c01_writer",
+  "verdict": "PASS_WITH_NONBLOCKING_POLISH_AND_USER_REVIEW_REQUIRED",
+  "source": {
+    "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\C01_review_draft.json",
+    "sha256": "3027aabb5553a7b6219b74105df4d9ec68a0a763f88bbc3ba394b6dd99dfd09d",
+    "expected_sha256": "3027aabb5553a7b6219b74105df4d9ec68a0a763f88bbc3ba394b6dd99dfd09d",
+    "approved_dialogue_changed": false
+  },
+  "capture_evidence": {
+    "folder": "D:\\CodexData\\temp\\UDT3-WF03-C01-20261017\\Project\\Tools\\CoreC01Rework_20261017\\play-audit\\20261017_132704_142_visual-smoke",
+    "audit_sha256": "dec9db93c09fcf408c8d3d50ba11cac170d9aef0c0104f7ae5dee1c4c4f40162",
+    "audit_status": "PASS",
+    "independently_viewed_png_count": 59,
+    "png_count": 59,
+    "manual_matrix": "4역할 × J/P × 방법/결과 × 3개 해상도 = 48장, 선택·이름·후속 방문·별도 결과 11장. 이 폴더의 59장 모두 직접 열어 보았다.",
+    "resolutions": [
+      [
+        800,
+        450
+      ],
+      [
+        960,
+        540
+      ],
+      [
+        1280,
+        720
+      ]
+    ],
+    "covered_routes": [
+      "C01_A_J_DEEP_ASK",
+      "C01_A_P_DEEP_ASK",
+      "C01_B_J_BASIC_ASK",
+      "C01_B_P_BASIC_ASK",
+      "C01_C_J_BASE_ASK",
+      "C01_C_P_BASE_ASK",
+      "C01_D_J_BASE_ASK",
+      "C01_D_P_BASE_ASK"
+    ],
+    "runtime_assertions": 191583,
+    "default_animation_seconds": 0.550000011920929,
+    "accelerated_animation": false,
+    "directly_performed_session_beats": false,
+    "player_fun_validated": false,
+    "scope_warning": "이 smoke는 8개 ASK 경로의 표시 검수다. 별도 28+2 GUI 전수 실행을 다시 수행한 기록으로 해석하지 않는다. 정지 PNG는 이동 애니메이션 전체의 자연스러움을 증명하지 않는다."
+  },
+  "blocking_findings": [],
+  "layout_checks": [
+    {
+      "id": "L01",
+      "result": "PASS",
+      "observation": "세 해상도의 풀 선은 밭 안에, 물결은 물 안에 놓였다. 다리는 인물 몸 아래에 붙었고 긴 선이 화면이나 대사 영역을 가로지르는 현상이 보이지 않았다."
+    },
+    {
+      "id": "L02",
+      "result": "PASS",
+      "observation": "역할 선택의 네 버튼과 방법 선택의 두 버튼에서 한국어 글자가 버튼 안에 들어갔다. 어두운 글자와 밝은 버튼 배경, 다음 버튼의 대비가 육안으로 식별된다. 접근성 수치 규격을 측정한 판정은 아니다."
+    },
+    {
+      "id": "L03",
+      "result": "PASS",
+      "observation": "대사 화자와 본문이 분리되어 보였다. 800 화면을 포함한 직접 확인 이미지에서 글자 잘림이나 버튼과 본문의 겹침은 보이지 않았다."
+    },
+    {
+      "id": "L04",
+      "result": "PASS",
+      "observation": "발화 중인 인물의 이름표만 나타났으며, 선택 화면에서는 플레이어 이름도 표시되었다. 상인/주민 위치에서 복수 이름표가 겹치는 현상은 이번 이미지에 보이지 않았다."
+    }
+  ],
+  "physical_and_narrative_checks": [
+    {
+      "role": "A",
+      "depth": "DEEP",
+      "result": "PASS",
+      "observation": "방법 장면에 남아 있던 가지가 결과에서 사라지고 수문이 작동한 상태로 바뀐다. 결과 문장의 가지 제거·기존 핀 조정과 충돌하지 않는다. 큰 수레의 출발을 플레이어 공적으로 추가하지 않는다."
+    },
+    {
+      "role": "B",
+      "depth": "BASIC",
+      "result": "PASS",
+      "observation": "흙 가장자리의 받침과 추가 돌 하나가 결과에 남는다. 돌 여러 개를 새로 옮긴 것처럼 그리지 않았으며, 물길의 가지는 여전히 남아 역할별 성과가 구분된다."
+    },
+    {
+      "role": "C",
+      "depth": "BASE",
+      "result": "PASS",
+      "observation": "씨앗을 실은 작은 손수레가 밭 쪽에 표시되고 큰 수레는 정차해 있다. 원고의 물자 전달을 큰 수레 출발로 바꾸지 않는다. C_J03/C_P03는 CARGO_SENT 이후이므로 해당 방법 캡처에서 작은 수레가 이미 이동한 상태도 계약과 맞는다."
+    },
+    {
+      "role": "D",
+      "depth": "BASE",
+      "result": "PASS_WITH_ANIMATION_LIMIT",
+      "observation": "대기 표지와 수레 대기 위치가 표시된다. P 방법/결과에는 새로 도착한 뒤 수레가 더 보이며, 추가 조정이 P의 실수 때문이라는 그림은 없다. 사람이 안쪽으로 지나가는 동작 전체는 정지 PNG만으로 검증할 수 없다."
+    },
+    {
+      "id": "METHOD_JP",
+      "result": "PASS_WITH_EXPRESSION_LIMIT",
+      "observation": "J는 연결된 여러 점, P는 반응 원형 신호로 구분되며 방법 대사도 서로 다르다. 선제 순서와 반응 조정의 구별은 존재하지만, 기호를 읽지 않고도 행동 과정이 충분히 체감되는지는 별도 플레이 평가가 필요하다."
+    },
+    {
+      "id": "NAME_CALLBACK",
+      "result": "PASS_IN_VIEWED_SCOPE",
+      "observation": "name-ask에는 실제 이름 질문이 나오며, A DEEP 후속 방문의 confirmed는 수문 손잡이의 실제 효과를, fallback은 물길에서 도왔다는 확인된 사실과 오늘 확인할 일을 말한다. 이번 정지 이미지 검수의 콜백 직접 표시 범위는 A DEEP 두 장이고, 나머지 여섯 콜백 변형의 실행은 smoke audit 증거로만 구별한다."
+    }
+  ],
+  "nonblocking_polish": [
+    {
+      "id": "P01",
+      "severity": "minor",
+      "files": [
+        "visual-outcome-C01_C_J_BASE_ASK-960x540.png",
+        "visual-outcome-C01_C_J_BASE_ASK-1280x720.png",
+        "visual-outcome-C01_C_P_BASE_ASK-960x540.png",
+        "visual-outcome-C01_C_P_BASE_ASK-1280x720.png",
+        "outcome-C-BASE.png"
+      ],
+      "observation": "C 결과 문장의 마지막 다.가 한 줄에 홀로 남는다. 800에서는 내려갔다.가 줄 사이에 나뉜다. 내용 누락·잘림은 없지만 문장 리듬과 완성도를 떨어뜨린다.",
+      "follow_up": "최종 UI에서 문장 단위 줄바꿈이나 본문 폭/글자 크기를 검토할 편집 항목이다. 이번 승인 원고와 UI는 수정하지 않았다."
+    }
+  ],
+  "novelist_view": {
+    "source_fidelity": "원고 SHA-256이 승인 원본과 같다. 대사를 다듬거나 새로운 성과·관계를 이번 QA에서 추가하지 않았다.",
+    "causal_continuity": "한 책임을 선택하고 실제로 수행한 뒤 그 책임의 결과를 보고, 가이오와 이름을 주고받고, 다음 생활에서 그 일을 다시 기억하는 연결이 유지된다. NPC의 감사가 선택하지 않은 다른 책임이나 확인하지 않은 지속 효과까지 플레이어 공적으로 확장되지 않는 것이 장점이다.",
+    "critical_remarks": [
+      {
+        "id": "N01",
+        "finding": "19/21개의 읽기 확인은 여전히 길게 느껴질 수 있다. 선택 두 번 사이와 이후에도 읽기 비중이 높아, 대사를 줄였다는 사실만으로 답답함이 해결됐다고 판단할 수 없다.",
+        "review_question": "첫 선택 전과 결과 후에 어디서 다음 버튼을 빨리 누르고 싶어지는지 실제 플레이 소감을 받아야 한다."
+      },
+      {
+        "id": "N02",
+        "finding": "임시 도형 인물은 위치와 작업의 구별에는 도움이 되지만 친구들의 개성과 가이오의 따뜻한 반응을 몸짓·표정으로 전달하지 못한다. 현재 감정의 무게는 대사에 많이 남아 있다.",
+        "review_question": "원고만의 호감과 관계 변화가 충분한지, 최종 인물 연출에서 보완할 것인지 구분해 검토해야 한다."
+      },
+      {
+        "id": "N03",
+        "finding": "J/P 차이는 대사와 연결점/원형 표시에 비해 실제 작업 과정의 차이가 약하게 보일 수 있다. 같은 결과에 이르는 과정이 재미있는 변주인지, 표현만 다른 선택인지 아직 판정할 수 없다.",
+        "review_question": "방법을 고르는 순간의 기대와 다음 실제 결과의 만족을 사용자가 느끼는지 확인해야 한다."
+      }
+    ]
+  },
+  "G2_review_boundary": {
+    "ready_to_review": [
+      "C01 책임 선택과 두 방법의 이해 난도",
+      "선택 후 실제 작업·물리 결과·NPC 반응의 인과",
+      "이름 교환과 다음 방문의 기억이 주는 관계 변화",
+      "19/21 읽기 단위와 두 선택의 실제 체감 흐름"
+    ],
+    "not_established": [
+      "재미·몰입·호감의 개선",
+      "최종 아트·애니메이션·음향의 완성도",
+      "본편 일정·성장·보상 체계에 대한 통합 승인",
+      "신회차 정상 성장에서 DEEP 28에 도달할 수 있다는 증명",
+      "전체 C01~C18 개편 완료"
+    ],
+    "approval_interpretation": "소스 일치와 GUI 정상 동작은 검토를 가능하게 하는 근거다. 독자의 즐거움이나 사용자 승인을 대신하지 않는다."
+  },
+  "changes_made": [
+    "이 QA JSON만 작성했다."
+  ],
+  "manually_viewed_images": [
+    {
+      "file": "life-confirmed.png",
+      "sha256": "79e29c3efef4fabd7b1b58111b09d4d0c56adc8867180f09aeaede28c109baa9",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_A_J_DEEP_ASK",
+      "beat": "CB_A_DEEP_01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "life-fallback.png",
+      "sha256": "7a8c666c738adf60b4c5e2f436aada5319b5784479f5ea890e9cecafcbe083c1",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_A_P_DEEP_ASK",
+      "beat": "CB_A_DEEP_F",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "method-choice.png",
+      "sha256": "7538ca4c7459894e5b4d62cdedabb0dac42086c030a36392d1449dc6fe001ca2",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_A_J_DEEP_ASK",
+      "beat": "",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "name-ask.png",
+      "sha256": "73e64b01bd7ba4698c4d44fb891062cc4e992de3fdaae10d138161831802ec39",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_A_J_DEEP_ASK",
+      "beat": "NAME_A01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "outcome-A-DEEP.png",
+      "sha256": "3792aba0576b05b7ec338bc640cc103ee04894e0ecbf72822c4c9296ee20e29e",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_A_J_DEEP_ASK",
+      "beat": "A_DEEP01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "outcome-B-BASIC.png",
+      "sha256": "a94eb203a7a892e104a27bc9d3a5afa89a0861af514704b0f2caaf8056225912",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_B_J_BASIC_ASK",
+      "beat": "B_BASIC01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "outcome-C-BASE.png",
+      "sha256": "35c17314cc4091120a17cb18e54719b27dd55fc536954bdc9c616dd5673d127b",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_C_J_BASE_ASK",
+      "beat": "C_BASE01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "outcome-D-BASE.png",
+      "sha256": "2265e05708d95b05f01b741c8575f0ff4cab4d2ba89ec3c1cb78b862fadd0dd8",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_D_J_BASE_ASK",
+      "beat": "D_BASE01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "role-choice-1280x720.png",
+      "sha256": "dfc14cc3fa4d071a0e551a6eb45a63dbc0bb255f2854547e80553fb5c6b7fec3",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_A_J_DEEP_ASK",
+      "beat": "",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "role-choice-800x450.png",
+      "sha256": "78b4aaad4f81e310978df8fa19ddc530957b06ed57336f3a4c569db1812cd1c6",
+      "width": 800,
+      "height": 450,
+      "route": "C01_A_J_DEEP_ASK",
+      "beat": "",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "role-choice-960x540.png",
+      "sha256": "5daf780b7faca5e3b5c35d100e45723ddaa823ff9d7769b4cd6b3e780738eaca",
+      "width": 960,
+      "height": 540,
+      "route": "C01_A_J_DEEP_ASK",
+      "beat": "",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_A_J_DEEP_ASK-1280x720.png",
+      "sha256": "8bd0d071ed8fbd55222d5e6b4a508e697fd325cd73cd3690f7c0860b9d2e06ba",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_A_J_DEEP_ASK",
+      "beat": "A_J03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_A_J_DEEP_ASK-800x450.png",
+      "sha256": "f2cde125950ef91c49b2063365c1b010b5c1a1c88b5ffbb2a4731402056f9b85",
+      "width": 800,
+      "height": 450,
+      "route": "C01_A_J_DEEP_ASK",
+      "beat": "A_J03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_A_J_DEEP_ASK-960x540.png",
+      "sha256": "288b19b150dde2f229f9cb517f20ae429bf394915ebe34066a8db8f5df2fefb1",
+      "width": 960,
+      "height": 540,
+      "route": "C01_A_J_DEEP_ASK",
+      "beat": "A_J03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_A_P_DEEP_ASK-1280x720.png",
+      "sha256": "03827fe7b861f5972f6d970edc264b1e8b58a2f477e05d2857317b784f40eb37",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_A_P_DEEP_ASK",
+      "beat": "A_P03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_A_P_DEEP_ASK-800x450.png",
+      "sha256": "9b46f81b9912536eb29a09114b765a984ad6174c5d7f5307b68dcc888af60a44",
+      "width": 800,
+      "height": 450,
+      "route": "C01_A_P_DEEP_ASK",
+      "beat": "A_P03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_A_P_DEEP_ASK-960x540.png",
+      "sha256": "8325f0e1b633e88cfb0c35b363894f3f0677873e1623c0086e8cc12f220d1e47",
+      "width": 960,
+      "height": 540,
+      "route": "C01_A_P_DEEP_ASK",
+      "beat": "A_P03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_B_J_BASIC_ASK-1280x720.png",
+      "sha256": "ae8c501f5cd2d5151281cc5e152da35e2adf7efd4fb9def53a4883e73e2b782e",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_B_J_BASIC_ASK",
+      "beat": "B_J03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_B_J_BASIC_ASK-800x450.png",
+      "sha256": "4d3ab9487cf6b613382b58d855cf255bb13abc73bdcc169fe06900b8aaa665bf",
+      "width": 800,
+      "height": 450,
+      "route": "C01_B_J_BASIC_ASK",
+      "beat": "B_J03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_B_J_BASIC_ASK-960x540.png",
+      "sha256": "20af7db350a98d919c09b3dddb031c624bfbfb20be42bc61988c6533c8fc02c4",
+      "width": 960,
+      "height": 540,
+      "route": "C01_B_J_BASIC_ASK",
+      "beat": "B_J03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_B_P_BASIC_ASK-1280x720.png",
+      "sha256": "4c249e299f341495ce158b2a0af9da61bc902aad85daef5d8046844eed9be172",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_B_P_BASIC_ASK",
+      "beat": "B_P03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_B_P_BASIC_ASK-800x450.png",
+      "sha256": "ffb02ec8bd5d076f63d6c9ba22118e3e138720d2f7f3082469851267f89b31c2",
+      "width": 800,
+      "height": 450,
+      "route": "C01_B_P_BASIC_ASK",
+      "beat": "B_P03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_B_P_BASIC_ASK-960x540.png",
+      "sha256": "506555ae657f4adf66f158200e6ba9545f1ee7f51ecaa05399aa04dfc595ba94",
+      "width": 960,
+      "height": 540,
+      "route": "C01_B_P_BASIC_ASK",
+      "beat": "B_P03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_C_J_BASE_ASK-1280x720.png",
+      "sha256": "4046ca0450932b62c9d1d8173688a891a5cb7717944a034e67de1e1bc43769b1",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_C_J_BASE_ASK",
+      "beat": "C_J03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_C_J_BASE_ASK-800x450.png",
+      "sha256": "2c2e8a3fb2d2e73a7b2b9531b0cdc84151e41ce2c497c66217596aea0017b07c",
+      "width": 800,
+      "height": 450,
+      "route": "C01_C_J_BASE_ASK",
+      "beat": "C_J03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_C_J_BASE_ASK-960x540.png",
+      "sha256": "684223628ecf603295d4e66b678bd86ce430f11b0c0a727ee4064de75fd4be6b",
+      "width": 960,
+      "height": 540,
+      "route": "C01_C_J_BASE_ASK",
+      "beat": "C_J03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_C_P_BASE_ASK-1280x720.png",
+      "sha256": "401f3a75203d2bc1b3aa4f667aa1236cc26f6526b26b157e654e2d2981e15691",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_C_P_BASE_ASK",
+      "beat": "C_P03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_C_P_BASE_ASK-800x450.png",
+      "sha256": "96e16e31ff846b29a5f5cd7b6b181b8174e72bfe43c2a4fc8fc25189910f5330",
+      "width": 800,
+      "height": 450,
+      "route": "C01_C_P_BASE_ASK",
+      "beat": "C_P03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_C_P_BASE_ASK-960x540.png",
+      "sha256": "d941a1e5fedeed13bedfcb8e08f1520560cab1b3471bb70af9836f1e4169c92b",
+      "width": 960,
+      "height": 540,
+      "route": "C01_C_P_BASE_ASK",
+      "beat": "C_P03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_D_J_BASE_ASK-1280x720.png",
+      "sha256": "a2fe6e17c8fcf0974fb9e48aa1fca23a17c8fef7a1eb4893834cbf93c44b06b3",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_D_J_BASE_ASK",
+      "beat": "D_J03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_D_J_BASE_ASK-800x450.png",
+      "sha256": "90d09a7d425b453209e93930c4cd28c484a3f37c14e817932c36e12aff6bca55",
+      "width": 800,
+      "height": 450,
+      "route": "C01_D_J_BASE_ASK",
+      "beat": "D_J03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_D_J_BASE_ASK-960x540.png",
+      "sha256": "0cbb69e17ba838d3f2ff34eab35ad3804281dd1c1696cb1e92b3b41416eb7406",
+      "width": 960,
+      "height": 540,
+      "route": "C01_D_J_BASE_ASK",
+      "beat": "D_J03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_D_P_BASE_ASK-1280x720.png",
+      "sha256": "7223170e2d65ee1f29eb55816b6d3586ffd94d1853bb58e90691721eb0fd8e73",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_D_P_BASE_ASK",
+      "beat": "D_P03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_D_P_BASE_ASK-800x450.png",
+      "sha256": "4811cc46b5a994ca03c73222fbfad1b2670b0445e435c67db5b96b0220b9ba0d",
+      "width": 800,
+      "height": 450,
+      "route": "C01_D_P_BASE_ASK",
+      "beat": "D_P03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-method-C01_D_P_BASE_ASK-960x540.png",
+      "sha256": "7646e33cb17057bbdb287519a8717f7ed38fb8025bed340c76839d76b2d86b23",
+      "width": 960,
+      "height": 540,
+      "route": "C01_D_P_BASE_ASK",
+      "beat": "D_P03",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_A_J_DEEP_ASK-1280x720.png",
+      "sha256": "b7d815bb52c9a0c52dc8353c46b63002248f3337d07c361d15970c8267aad257",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_A_J_DEEP_ASK",
+      "beat": "A_DEEP01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_A_J_DEEP_ASK-800x450.png",
+      "sha256": "e9926018129f89cb77226a41ae1716fa519dde65be9d7fa404e29b696d11ec88",
+      "width": 800,
+      "height": 450,
+      "route": "C01_A_J_DEEP_ASK",
+      "beat": "A_DEEP01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_A_J_DEEP_ASK-960x540.png",
+      "sha256": "990afefb42da08383ea2d8f7574eb5cfd1cc25c64c92ace6afa084eea911f8c5",
+      "width": 960,
+      "height": 540,
+      "route": "C01_A_J_DEEP_ASK",
+      "beat": "A_DEEP01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_A_P_DEEP_ASK-1280x720.png",
+      "sha256": "8ef15cc25e938634de41cf3d8aedd49a6883e93a23110f95088286a7b4a9c941",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_A_P_DEEP_ASK",
+      "beat": "A_DEEP01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_A_P_DEEP_ASK-800x450.png",
+      "sha256": "bfb16c7a83601f5121c2bc9d05d4a70fc4e9ef512f6635ae4fd483b506a9d324",
+      "width": 800,
+      "height": 450,
+      "route": "C01_A_P_DEEP_ASK",
+      "beat": "A_DEEP01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_A_P_DEEP_ASK-960x540.png",
+      "sha256": "93bd9bdf6a2e0da1159befb5f08c17b8d1e807fe38f18fbe9e6393081423def0",
+      "width": 960,
+      "height": 540,
+      "route": "C01_A_P_DEEP_ASK",
+      "beat": "A_DEEP01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_B_J_BASIC_ASK-1280x720.png",
+      "sha256": "27f0c7e3f96bcb881600ab687bb806caeeeccb62513cf3f096ab21addd2c20d0",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_B_J_BASIC_ASK",
+      "beat": "B_BASIC01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_B_J_BASIC_ASK-800x450.png",
+      "sha256": "b90de03104c13179f2181c59b13b501fb5bf62c2b1de51e63c37b87ed449cfaa",
+      "width": 800,
+      "height": 450,
+      "route": "C01_B_J_BASIC_ASK",
+      "beat": "B_BASIC01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_B_J_BASIC_ASK-960x540.png",
+      "sha256": "b6022b0ea46956b47ef51e0785b97e85fb233acf972926cae7cf5d7d4bfb9bab",
+      "width": 960,
+      "height": 540,
+      "route": "C01_B_J_BASIC_ASK",
+      "beat": "B_BASIC01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_B_P_BASIC_ASK-1280x720.png",
+      "sha256": "e5bd86e8a79dfc9e3a808e9093f6cf2f17ec32fd035bdccadfe197631c92bbcc",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_B_P_BASIC_ASK",
+      "beat": "B_BASIC01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_B_P_BASIC_ASK-800x450.png",
+      "sha256": "fcb5bf576b5a77fd90a76c11c5e1cca5f253dbfb414edbc82f78c822f84fb0b2",
+      "width": 800,
+      "height": 450,
+      "route": "C01_B_P_BASIC_ASK",
+      "beat": "B_BASIC01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_B_P_BASIC_ASK-960x540.png",
+      "sha256": "1b8c59a54fd99ccf464d903f17e2be53a96c14235b1ea3ead5b108efae9335fe",
+      "width": 960,
+      "height": 540,
+      "route": "C01_B_P_BASIC_ASK",
+      "beat": "B_BASIC01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_C_J_BASE_ASK-1280x720.png",
+      "sha256": "c59b1ed858534900fdea31fa6df653fa35557ce4a816c642208e5156931f9696",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_C_J_BASE_ASK",
+      "beat": "C_BASE01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_C_J_BASE_ASK-800x450.png",
+      "sha256": "3e828a673f398efcedfd84de30700c11cf096ece3df89bfc99b85c7d02347f4c",
+      "width": 800,
+      "height": 450,
+      "route": "C01_C_J_BASE_ASK",
+      "beat": "C_BASE01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_C_J_BASE_ASK-960x540.png",
+      "sha256": "f020b0bf9c00b9429092387eb68fd0a9df469086cacd73e7a6aa79c2d8fd73f3",
+      "width": 960,
+      "height": 540,
+      "route": "C01_C_J_BASE_ASK",
+      "beat": "C_BASE01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_C_P_BASE_ASK-1280x720.png",
+      "sha256": "f72dfdbebf08542676113ec54398a50238dd48b95403add2ac85da7f4188535f",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_C_P_BASE_ASK",
+      "beat": "C_BASE01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_C_P_BASE_ASK-800x450.png",
+      "sha256": "089247a58e6c43b4254edf0f1621bf3ecce6400c51a677609755ab0e098fa9c4",
+      "width": 800,
+      "height": 450,
+      "route": "C01_C_P_BASE_ASK",
+      "beat": "C_BASE01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_C_P_BASE_ASK-960x540.png",
+      "sha256": "3bfdb5bc783f673791757cdd386f379d55f806a7e183891f8b2bf19158ef4eb4",
+      "width": 960,
+      "height": 540,
+      "route": "C01_C_P_BASE_ASK",
+      "beat": "C_BASE01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_D_J_BASE_ASK-1280x720.png",
+      "sha256": "34379f7ca978318a82ce093833862cbb2fc669bfaa53ccbb28880dd1659a88f0",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_D_J_BASE_ASK",
+      "beat": "D_BASE01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_D_J_BASE_ASK-800x450.png",
+      "sha256": "942cfb9fbe7305a0e75662b9fc3751c49078da011beefd607f48892b895958fa",
+      "width": 800,
+      "height": 450,
+      "route": "C01_D_J_BASE_ASK",
+      "beat": "D_BASE01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_D_J_BASE_ASK-960x540.png",
+      "sha256": "8ff12682d262daf2c625f44d7b366e565802ed7aa1308ee013c98fe4b29eadcb",
+      "width": 960,
+      "height": 540,
+      "route": "C01_D_J_BASE_ASK",
+      "beat": "D_BASE01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_D_P_BASE_ASK-1280x720.png",
+      "sha256": "9580229993670501980414ba154f903364b3b731252aa5ad20b1353169026d60",
+      "width": 1280,
+      "height": 720,
+      "route": "C01_D_P_BASE_ASK",
+      "beat": "D_BASE01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_D_P_BASE_ASK-800x450.png",
+      "sha256": "0dbf78c3ee8515aa557f4e3f651aa2814cc35664148b0f03306eefaa0c57cfa4",
+      "width": 800,
+      "height": 450,
+      "route": "C01_D_P_BASE_ASK",
+      "beat": "D_BASE01",
+      "visual_review": "VIEWED"
+    },
+    {
+      "file": "visual-outcome-C01_D_P_BASE_ASK-960x540.png",
+      "sha256": "a484e1d9bc8612cabaaa2e9af97b9fa3c9001c9c5471d21e1f803c4047255581",
+      "width": 960,
+      "height": 540,
+      "route": "C01_D_P_BASE_ASK",
+      "beat": "D_BASE01",
+      "visual_review": "VIEWED"
+    }
+  ]
+}

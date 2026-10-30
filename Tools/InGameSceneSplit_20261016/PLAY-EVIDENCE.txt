@@ -1,0 +1,25 @@
+Actual additive scene Play audit; isolated saves backed up.
+fresh-direct-Play | Scenes=10 | NativeControls=886 | Camera/EventSystem/AudioListener=1 | LifeSession=1
+idempotent-Prepare | Scenes=10 | NativeControls=886 | Camera/EventSystem/AudioListener=1 | LifeSession=1
+VISIBLE | Life · Home | Assets/_UDT3/Scenes/InGame/10_Home.unity | Controls=34
+VISIBLE | Life · Stats | Assets/_UDT3/Scenes/InGame/10_Home.unity | Controls=61
+VISIBLE | Life · Home | Assets/_UDT3/Scenes/InGame/10_Home.unity | Controls=34
+VISIBLE | Life · Items | Assets/_UDT3/Scenes/InGame/10_Home.unity | Controls=17
+VISIBLE | Life · Relations | Assets/_UDT3/Scenes/InGame/10_Home.unity | Controls=172
+VISIBLE | Life · MemoryCards | Assets/_UDT3/Scenes/InGame/10_Home.unity | Controls=16
+VISIBLE | Life · Calendar | Assets/_UDT3/Scenes/InGame/10_Home.unity | Controls=69
+VISIBLE | Life · ActivityKinds | Assets/_UDT3/Scenes/InGame/10_Home.unity | Controls=54
+VISIBLE | Activity Cards · VISIT | Assets/_UDT3/Scenes/InGame/11_Visit.unity | Controls=51
+VISIBLE | Activity Cards · TRAIN_SELF | Assets/_UDT3/Scenes/InGame/10_Home.unity | Controls=148
+VISIBLE | Activity Cards · TRAIN_SELF | Assets/_UDT3/Scenes/InGame/10_Home.unity | Controls=144
+VISIBLE | Activity Cards · TRAIN_SELF | Assets/_UDT3/Scenes/InGame/10_Home.unity | Controls=144
+VISIBLE | Visit Dialogue | Assets/_UDT3/Scenes/InGame/11_Visit.unity | Controls=6
+actual-visit | Scenes=10 | NativeControls=1219 | Camera/EventSystem/AudioListener=1 | LifeSession=1
+CHECKPOINT | mid-visit | ReceiptCount=1 | SaveVersion=20 | Next step: actual Play stop/restart
+restored-actual-Play | Scenes=10 | NativeControls=882 | Camera/EventSystem/AudioListener=1 | LifeSession=1
+VISIBLE | Visit Dialogue | Assets/_UDT3/Scenes/InGame/11_Visit.unity | Controls=6
+VISIBLE | Life · Results | Assets/_UDT3/Scenes/InGame/12_Results.unity | Controls=55
+visit-to-result | Scenes=10 | NativeControls=901 | Camera/EventSystem/AudioListener=1 | LifeSession=1
+COMBAT DISPLAY | real snapshot builder | native dynamic controls routed to Combat scene | no life effects
+final | Scenes=10 | NativeControls=937 | Camera/EventSystem/AudioListener=1 | LifeSession=1
+Coverage: fresh/direct scene Play, nine additive views, native master dispatch, editable control preservation, one owner/input/camera, actual visit-plan execution, Play restart mid-visit, no duplicated XP/cost/familiarity, results and dynamic combat routing. Complete C01 and demo aftermath are covered by the separate full-route audit.

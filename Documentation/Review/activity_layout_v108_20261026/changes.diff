@@ -1,0 +1,161 @@
+--- v107/HalfMonthPlanPlayTest.ActivityDays.cs
++++ v108/HalfMonthPlanPlayTest.ActivityDays.cs
+@@ -86,24 +86,22 @@
+             return style;
+         }
+ 
+-        private static string ActivityDayVerb(string mode) => mode == "WORK" ? "일하기" : mode == "LEARN" ? "배우기" : "개인 수련";
+-
+         private void DrawActivityDayScreen(PlanActivityCard activity, PlanXpReceipt receipt)
+         {
+             EnsureActivityDayStyles();
+             var range = CurrentActivityDayRange;
+             var frame = ActivityDayPresentation.FrameAt(CurrentResultAnimationElapsed, ActivityDaySecondsPerDay, range.DayCount);
+-            // Keep only the day, activity, action image, description and XP panel.
+-            // The global menu is owned by its existing separate canvas.
++            // Retain the compact dimensions, with the common footer below both panels.
+             float width = Mathf.Min(700, viewWidth - 80), left = (viewWidth - width) * .5f;
+             const float panelHeight = 238, dayHeight = 32, gap = 8;
+-            float top = Mathf.Max(110, viewHeight - panelHeight - dayHeight - gap - 56);
++            float footerTop = GameFooterLayout.LogicalRect(viewWidth, viewHeight, 0, 1).y;
++            float top = Mathf.Max(110, footerTop - 12 - panelHeight - dayHeight - gap);
+             float leftWidth = (width - 10) * .55f;
+             var dayPanel = new Rect(left, top, width, dayHeight);
+             var story = new Rect(left, dayPanel.yMax + gap, leftWidth, panelHeight);
+             var growth = new Rect(story.xMax + 10, story.y, width - leftWidth - 10, panelHeight);
+             Box(dayPanel, glassCard, "ActivityDayDatePanel");
+-            string dayLabel = ActivityDayVerb(activity.ModeId.Value) + " " + frame.DayNumber + "일째";
++            string dayLabel = "활동 " + frame.DayNumber + "일차";
+             Label(new Rect(dayPanel.x + 10, dayPanel.y + 3, dayPanel.width - 20, dayHeight - 6), dayLabel,
+                 ActivityDayText(19, TextAnchor.MiddleCenter, true), "ActivityDayCounter");
+             string date = CurrentDate.Month + "월 " + range.CalendarDay(frame.DayNumber) + "일";
+@@ -112,25 +110,19 @@
+             var inner = Inset(story, 12);
+             Label(new Rect(inner.x, inner.y, inner.width, 25), activity.DisplayName,
+                 ActivityDayText(16, TextAnchor.MiddleCenter, true), "ActivityDayTitle");
+-            var actionImage = new Rect(inner.x, story.y + 41, inner.width, 118);
+-            bool enabled = GUI.enabled;
+-            GUI.enabled = enabled && CanUseActivityDayImage(frame.IsComplete);
+-            if (Button(actionImage, "", GUIStyle.none,
+-                frame.IsComplete ? "ActivityDayImageAdvance" : "ActivityDayImageComplete"))
+-                QueueActivityDayImageAction(frame.IsComplete);
+-            bool canUseImage = GUI.enabled;
+-            GUI.enabled = enabled;
+-            DrawActivityPerformer(actionImage, activity, frame);
+-            if (canUseImage)
+-                SceneUiDrawing.DrawTexture(new Rect(actionImage.xMax - 19, actionImage.yMax - 19, 17, 17),
+-                    DialogueVisuals.NextTexture, ScaleMode.ScaleToFit, "ActivityDayImageNext");
+             string narrative = frame.IsComplete ? ResultTextAt(resultActivitySlot, activity) : activity.Description;
+-            var narrativeRect = new Rect(inner.x, story.y + 166, inner.width, 60);
++            var narrativeRect = new Rect(inner.x, story.y + 43, inner.width, 60);
+             var narrativeStyle = ActivityDayText(12);
+             while (narrativeStyle.fontSize > 11 && narrativeStyle.CalcHeight(new GUIContent(narrative), narrativeRect.width) > narrativeRect.height)
+                 narrativeStyle.fontSize--;
+             Label(narrativeRect, narrative, narrativeStyle, "ActivityDayNarrative");
+-            DrawActivityDayGrowth(Inset(growth, 14), receipt, range, frame);
++            DrawActivityPerformer(new Rect(inner.x, story.y + 110, inner.width, 116), activity, frame);
++            var rewardInner = Inset(growth, 14);
++            const float rewardHeight = 52, rewardGap = 8;
++            var xpArea = new Rect(rewardInner.x, rewardInner.y, rewardInner.width, rewardInner.height - rewardHeight - rewardGap);
++            DrawActivityDayGrowth(xpArea, receipt, range, frame);
++            DrawActivityDayRewards(new Rect(rewardInner.x, xpArea.yMax + rewardGap, rewardInner.width, rewardHeight), activity, receipt);
++            DrawActivityDayActions(frame.IsComplete);
+ 
+             if (Event.current.type == EventType.Repaint)
+             {
+@@ -141,12 +133,11 @@
+             }
+         }
+ 
+-        private bool CanUseActivityDayImage(bool complete)
++        private bool CanContinueActivityDay(bool complete)
+         {
+             if (IsSaveBlocked || IsScreenTransitioning || IsDemoModalOpen || ShouldPresentTrustNotice || IsChiefGuideInputLocked)
+                 return false;
+-            if (!complete) return IsGrowthAnimationPlaying;
+-            // A click used to finish the animation cannot also advance the itinerary.
++            if (!complete) return false;
+             if (CurrentResultAnimationElapsed < CurrentResultAnimationDuration + .18) return false;
+             if (CanAdvanceActivity) return true;
+             var host = CoreHost;
+@@ -154,14 +145,40 @@
+                 host.CanAdvanceCalendar || host.PendingSchedule.Status == LifeCoreScheduleStatus.Due);
+         }
+ 
+-        private void QueueActivityDayImageAction(bool complete)
+-        {
+-            if (!CanUseActivityDayImage(complete)) return;
+-            if (!complete) { Queue(() => CompleteActivityDayPresentation()); return; }
++        private void DrawActivityDayActions(bool complete)
++        {
++            bool before = GUI.enabled;
++            GUI.enabled = before && CanContinueActivityDay(complete);
+             HalfMonthPlan expected = plan;
+-            if (CanAdvanceActivity)
+-            { int next = settlement.NextSlotIndex; QueueActivityResult(() => AdvanceActivity(expected, next)); }
+-            else QueueView(() => { if (IsCalendarComplete) CancelSchedule(); else ContinueAfterResults(expected); });
++            bool moreActivities = !settlement.IsComplete && !IsCalendarComplete;
++            int next = settlement.NextSlotIndex;
++            if (BottomButton(default, moreActivities ? "다음" : "계속하기", primaryButton))
++            {
++                if (moreActivities) QueueActivityResult(() => AdvanceActivity(expected, next));
++                else QueueView(() => { if (IsCalendarComplete) CancelSchedule(); else ContinueAfterResults(expected); });
++            }
++            GUI.enabled = before;
++        }
++
++        private void DrawActivityDayRewards(Rect area, PlanActivityCard activity, PlanXpReceipt receipt)
++        {
++            Box(new Rect(area.x, area.y - 4, area.width, 1), activityDayTrack, "ActivityDayRewardsDivider");
++            Label(new Rect(area.x, area.y, area.width, 18), "보상",
++                ActivityDayText(13, TextAnchor.MiddleLeft, true), "ActivityDayRewardsHeading");
++            var rewards = new List<string>();
++            int gold = receipt.HasResources ? receipt.ResourceChange.GoldDelta : 0;
++            if (gold > 0) rewards.Add("소지금 +" + gold + " G");
++            string occurrence = activity.ModeId.Value + ":" + HalfMonthOffset + ":" + receipt.SlotIndex + ":" + receipt.ActivityId;
++            var affinity = lifeRunState?.TrustQuests?.FindAffinityGain(activity.OwnerNpcId.Value, occurrence);
++            if (affinity != null && affinity.ActualDelta > 0) rewards.Add("친밀도 +" + affinity.ActualDelta);
++            Label(new Rect(area.x, area.y + 18, area.width, 18),
++                rewards.Count == 0 ? "추가 보상 없음" : string.Join(" · ", rewards),
++                ActivityDayText(11, TextAnchor.MiddleLeft, false, true), "ActivityDayRewardValues");
++            // A tuition payment is a cost, not a negative reward.
++            if (gold < 0)
++                Label(new Rect(area.x, area.y + 37, area.width, 14),
++                    (activity.ModeId.Value == "LEARN" ? "수업료 " : "비용 ") + gold + " G",
++                    ActivityDayText(10), "ActivityDayCost");
+         }
+ 
+         private void DrawActivityDayGrowth(Rect area, PlanXpReceipt receipt, ActivityDayRange range, ActivityDayFrame frame)
+@@ -174,7 +191,7 @@
+             Label(new Rect(area.x, area.y, area.width * .57f, 24), "획득 경험치", ActivityDayText(13, TextAnchor.MiddleLeft, true), "ActivityDayXpHeading");
+             Label(new Rect(area.x + area.width * .57f, area.y, area.width * .43f, 24), totalShown + " / " + receipt.TotalAwardedXp + " XP",
+                 ActivityDayText(15, TextAnchor.MiddleRight, true, true), "ActivityDayTotalXp");
+-            float rowHeight = Mathf.Min(55, (area.height - 34) / Mathf.Max(1, receipt.StatChanges.Count));
++            float rowHeight = Mathf.Min(42, (area.height - 28) / Mathf.Max(1, receipt.StatChanges.Count));
+             for (int i = 0; i < receipt.StatChanges.Count; i++)
+             {
+                 var change = receipt.StatChanges[i];
+@@ -186,18 +203,18 @@
+                 bool endpointMatches = hasActual && actualValue == change.AfterValue && actualXp == change.AfterXp;
+                 if (hasActual && !endpointMatches)
+                     shown = StatGrowthCalculator.EvaluateFromProgress(actualValue, actualXp, 0, player.GrowthProfile);
+-                float y = area.y + 34 + i * rowHeight;
++                float y = area.y + 28 + i * rowHeight;
+                 string value = !endpointMatches || change.BeforeValue == shown.Value ? shown.Value.ToString() : change.BeforeValue + " → " + shown.Value;
+-                Label(new Rect(area.x, y, area.width * .71f, 21), StatLabel(change.StatId) + "  " + value,
++                Label(new Rect(area.x, y, area.width * .71f, 18), StatLabel(change.StatId) + "  " + value,
+                     ActivityDayText(14, TextAnchor.MiddleLeft, true), "ActivityDayStatValue");
+-                Label(new Rect(area.x + area.width * .71f, y, area.width * .29f, 21), "+" + awarded + " XP",
++                Label(new Rect(area.x + area.width * .71f, y, area.width * .29f, 18), "+" + awarded + " XP",
+                     ActivityDayText(12, TextAnchor.MiddleRight, false, true), "ActivityDayStatXp");
+-                var bar = new Rect(area.x, y + 25, area.width, 6);
++                var bar = new Rect(area.x, y + 22, area.width, 5);
+                 Box(bar, activityDayTrack, "ActivityDayXpTrack");
+                 float fraction = shown.IsAtCap ? 1 : (float)shown.XpIntoCurrentValue / shown.XpToNextValue;
+                 if (fraction > 0) Box(new Rect(bar.x, bar.y, bar.width * fraction, bar.height), activityDayFill, "ActivityDayXpFill");
+                 string progress = shown.IsAtCap ? "MAX" : shown.XpIntoCurrentValue + " / " + shown.XpToNextValue;
+-                Label(new Rect(area.x, y + 34, area.width, 15), progress, ActivityDayText(10, TextAnchor.MiddleRight), "ActivityDayStatProgress");
++                Label(new Rect(area.x, y + 28, area.width, 12), progress, ActivityDayText(9, TextAnchor.MiddleRight), "ActivityDayStatProgress");
+                 if (Event.current.type == EventType.Repaint)
+                 {
+                     presentedActivityXp[change.StatId] = awarded;

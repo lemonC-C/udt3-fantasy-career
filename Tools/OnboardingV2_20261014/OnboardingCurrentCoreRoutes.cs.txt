@@ -1,0 +1,35 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEngine;
+using UDT3.Core;
+namespace UDT3.EditorTools {
+public static class OnboardingCurrentCoreRoutes {
+ const BindingFlags F=BindingFlags.NonPublic|BindingFlags.Static;
+ static object Call(Type type,string name,params object[] args)=>type.GetMethod(name,F).Invoke(null,args);
+ static object Report(Type type,string name)=>Activator.CreateInstance(type.GetNestedType(name,BindingFlags.NonPublic),true);
+ static object Field(object o,string name)=>o.GetType().GetField(name).GetValue(o);
+ static void Check(bool b,string s){if(!b)throw new Exception(s);}
+ public static void Execute(){
+  RoutineDialogueAudit.RequireIsolated();
+  string[] paths={"Assets/_UDT3/Data/CoreEvents/C01_Test.asset","Assets/_UDT3/Data/CoreEvents/C02_Test.asset",CoreEventCatalogBuilder.CatalogPath,"Assets/Scenes/Bootstrap.unity"};var bytes=Array.ConvertAll(paths,File.ReadAllBytes);
+  var c01=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<CoreEventDefinition>("Assets/_UDT3/Data/CoreEvents/C01_Phase7.asset"));
+  var c02=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<CoreEventDefinition>("Assets/_UDT3/Data/CoreEvents/C02_Phase7.asset"));
+  var capture1=(Application.LogCallback)Delegate.CreateDelegate(typeof(Application.LogCallback),typeof(C01Phase7Audit).GetMethod("Capture",F));var capture2=(Application.LogCallback)Delegate.CreateDelegate(typeof(Application.LogCallback),typeof(C02Phase7Audit).GetMethod("Capture",F));Application.logMessageReceived+=capture1;Application.logMessageReceived+=capture2;
+  try{
+   typeof(CoreProductionAuditEntry).GetMethod("BindLegacyControlCatalog",F).Invoke(null,null);
+   var t1=typeof(C01Phase7Audit);var r1=Report(t1,"CandidateReport");var catalog1=(CoreEventCatalog)Call(t1,"CandidateCatalog",c01,r1);Call(t1,"ProbeNameVariants",c01,r1);
+   var depths=(int[])t1.GetField("DepthCounts",F).GetValue(null);var rows1=new List<object>();
+   for(int b=0;b<depths.Length;b++)for(int d=0;d<depths[b];d++)for(int s=0;s<2;s++)rows1.Add(Call(t1,"AuditRoute",c01,catalog1,b,d,s,r1));
+   var results1=new HashSet<string>();foreach(var row in rows1)results1.Add((string)Field(row,"resultId"));Check(rows1.Count==14&&results1.Count==7,"C01 routes/results");
+   var t2=typeof(C02Phase7Audit);var r2=Report(t2,"Report");var catalog2=(CoreEventCatalog)Call(t2,"CandidateCatalog",c01,c02,r2);string completed=(string)Call(t2,"CompletePrevious",c01,catalog2);var rows2=new List<object>();
+   for(int b=0;b<4;b++)for(int d=0;d<(b==0?3:1);d++)for(int s=0;s<2;s++)rows2.Add(Call(t2,"AuditRoute",c01,c02,catalog2,completed,b,d,s,b==0?d==2?28:d==1?16:15:28,r2,"CANONICAL_ROUTE"));
+   var results2=new HashSet<string>();foreach(var row in rows2)results2.Add((string)Field(row,"resultId"));Check(rows2.Count==12&&results2.Count==6,"C02 routes/results");
+   Directory.CreateDirectory("Tools/OnboardingV2_20261014");File.WriteAllText("Tools/OnboardingV2_20261014/current-core-routes.txt","PASS | Actual C01_Phase7/C02_Phase7 assets | C01 14/7 | C02 12/6 | Disk restore and exactly-once route assertions | Legacy source registry chain excluded");
+   Debug.Log("CURRENT CORE ROUTES PASS | Actual C01 14/7 | Actual C02 12/6 | DiskRestore | ExactlyOnce | Save18");
+  }finally{Application.logMessageReceived-=capture1;Application.logMessageReceived-=capture2;for(int i=0;i<paths.Length;i++){File.WriteAllBytes(paths[i],bytes[i]);AssetDatabase.ImportAsset(paths[i],ImportAssetOptions.ForceUpdate);}UnityEngine.Object.DestroyImmediate(c01);UnityEngine.Object.DestroyImmediate(c02);}
+ }
+}}

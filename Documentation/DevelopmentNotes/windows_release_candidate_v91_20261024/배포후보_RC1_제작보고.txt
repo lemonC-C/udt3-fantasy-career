@@ -1,0 +1,28 @@
+﻿UDT3 Windows 배포 후보 RC1 제작 보고
+
+제작 완료
+실행: package/UDT3Demo_RC1.exe
+압축: UDT3_Demo_RC1_Windows64.zip (538,395,803bytes)
+버전: 0.1.0-demo.rc1 / Windows64
+압축SHA256: 76d722f2a0011f8367f80efc7e759280e83c4086048232eded12e840d55c05d0
+압축CRC 검사PASS. 실행파일만 떼어내지 말고 전체 폴더를 함께 사용한다.
+
+빌드
+Unity6000.6.0f1,원래Boot부터14씬,BuildOptions.None.플레이어빌드오류0/경고0,73.56초,약1GB.에디터 도구의 기존obsolete경고와 플레이어 실행 후 URP경고는 이 빌드 요약0경고와 구분한다.
+개발빌드/디버거/프로파일러 연결 끔. 임시 WindowsV89Probe 없음. 기존3종 C01Sequential/C01Rework/C01DirectPlayerSmoke는 소유 복제본에서만 UNITY_EDITOR로 감싸 플레이어 컴파일 제외. 런타임 DLL에서 세 클래스명과 임시 관측/빌드 도구명 부재를 확인.
+제작 프로젝트에는 이 제외 가드나 설정을 쓰지 않았다. 빌드 후 복제본3소스/ProjectSettings 원복,임시빌더cs/meta제거.제작/복제Scripts·Resources·Scenes2167파일차이0.사용자저장쓰기0.
+
+패키지
+실행파일/Data/UnityPlayer/MonoBleedingEdge/D3D12/스토리지DLL/UnityCrashHandler 등필수파일복사. Unity BackUpThisFolder_ButDontShipItWithYourGame 제외. README와파일별SHA256추가,총236파일.복사한런타임파일의원본빌드해시일치검사PASS. ZIP전체CRC검사PASS. 로컬파일만만들었으며 스토어나외부서비스게시없음.
+제품명UDT3_Demo_RC1/회사DefaultCompany. 기존UDT3개발저장과분리되는후보본전용저장. 새게임부터최종검수한다.검수게임을캐릭터생성확정전닫았으므로기존개발플레이를불러오거나덮어쓰지않음.
+
+실행 확인
+관측코드없는일반실행으로1280x720창모드타이틀표시/실제Windows커서·마우스이벤트를통한새게임→캐릭터생성진입확인.1920x1080전체화면타이틀확인.대표3PNG시각확인.초기숨김실행은포커스전진행이멈춰첫캡처가검정이었고,소유창포커스후부트전체대기/정상타이틀을추가확인.한글IME보조창을게임창으로잘못고른초기검사오류는소유PID+정확한창제목으로범위를좁혀수정.게임수정없음.
+두실행로그의표본예외줄0.각로그URP후처리셰이더미지원/제거경고22줄존재.타이틀/생성화면이상미발견이지전체전투·탐방효과정상보장은아님.게임창종료확인.
+
+최종 검수 한계
+이RC1전체동선을새로완주한것은아님.이전v88정상육성Editor두경로/v89~v90WindowsQA동선증거와이번RC1진입확인을분리한다.사람의직접입력/청음/프레임페이싱/전체동선다해상도확인필요.현행종료문구'아직배울게많네...'최신승인대조/타이틀비활성부가메뉴노출확인항목유지.공개배포최종확정아님.
+다음: 최종_직접플레이_체크리스트.txt에따라RC1새게임부터검수하고피드백반영.그후T4완료/출시판정.
+진행률:T1~T3승인3/4=75%,T4최종검수중.전체게임출시완성률아님.
+
+증거: build_report.json,build_cleanup_verification.json,package_manifest.json,archive_verification.json,final_verification.json,01~04PNG,player1280/1920로그.

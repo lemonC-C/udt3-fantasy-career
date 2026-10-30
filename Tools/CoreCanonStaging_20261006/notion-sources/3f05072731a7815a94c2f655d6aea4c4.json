@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "type": "page"
+  },
+  "title": "📐 11-4-0. Phase 8 Runtime Migration & QA Contract v0.1 REVIEW",
+  "url": "https://app.notion.com/p/3f05072731a7815a94c2f655d6aea4c4?pvs=204",
+  "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3f05072731a7815a94c2f655d6aea4c4 as of 2026-10-05T13:58:09.907Z:\n<page url=\"https://app.notion.com/p/3f05072731a7815a94c2f655d6aea4c4\" icon=\"📐\">\n<ancestor-path>\n<parent-page url=\"https://app.notion.com/p/3f05072731a78133a8cae94f1d5de59b\" title=\"11-4. CURRENT Phase 8 구현·검수 — Unity Save14 접수 · Canon 차이 · 2026-10-06\"/>\n<ancestor-2-page url=\"https://app.notion.com/p/3d65072731a78139983ce184efe937a6\" title=\"11. 콘텐츠 제작 규칙 · 데이터 구조 · 밸런스 기초\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/3d65072731a78183b0c1ec8d93b48f2a\" title=\"우당탕 원정대 : 내 판타지 직업은? — 게임 기획서·SSOT\"/>\n</ancestor-path>\n<properties>\n{\"title\":\"11-4-0. Phase 8 Runtime Migration & QA Contract v0.1 REVIEW\"}\n</properties>\n<iconMetadata>{\"type\":\"emoji\",\"emoji\":\"📐\"}</iconMetadata>\n<content>\n# Phase 8 Runtime Migration & QA Contract v0.1 REVIEW\n# 1. Canon Priority\nRuntime이 아래와 충돌하면 최신 Canon을 따른다:\n1. Phase 1\\~7 CURRENT LOCK.\n2. 11-3-1 Core20 Runtime Handoff.\n3. Stable ID Registry.\n4. 오래된 Runtime Sample / Historical implementation.\n# 2. ID Rule\n- 기존 Save에 기록된 ID 삭제/재사용 금지.\n- 새 Canon 의미는 새 Stable ID로 추가.\n- Deprecated ID는 Tombstone 또는 explicit Migration rule.\n- 의미가 다른 old ID를 새 Canon ID의 Alias로 조용히 재해석 금지.\n# 3. Save Migration Rule\nMigration은:\n- 원본 Save를 읽고.\n- 한 번만 정규화.\n- migration log를 남기고.\n- 동일 Migration 재실행 시 idempotent 해야 한다.\nMigration 전후:\n- Gold / Stat / Inventory / NPC relation / completed events를 임의 손실시키지 않는다.\n- Canon-invalid Job/Style evidence만 별도 규칙으로 정리한다.\n# 4. EventMemory\nRaw history 보존과 Current resolver 입력을 분리한다.\n- 과거 EventMemory 자체를 삭제할 필요는 없음.\n- 하지만 stale Job/Style observation을 현행 Ending/Style resolver 입력으로 자동 사용하지 않는다.\n- Legacy observation은 debug/history에서는 볼 수 있어야 한다.\n# 5. Schema\nC19/C20 owner-approved CoreNode.sceneLocationId?는 **CORE_CONTENT_SCHEMA_VERSION 2**를 요구한다.\nRegistry의 옛 CORE_CONTENT_SCHEMA_VERSION=1 표기는 stale이며 Phase 8에서 동기화해야 한다.\n# 6. SaveVersion\n실제 최신 Unity 정본은 **SaveVersion14**.\n옛 Registry 문서의 SaveVersion8은 historical implementation state.\nPhase 8의 Canon semantic migration을 실제 Save load에서 자동 수행하려면:\n**SaveVersion15 = CANDIDATE**.\n코드 구현·load/save 회귀가 통과한 뒤 확정한다.\n# 7. Registry Version\n현행 Registry Version5 이후:\n- JOB_ALCHEMIST.\n- C02 new B/C style IDs.\n- C20 alchemist payoff IDs / tombstones.\n- 필요 Calendar runtime IDs.\n가 추가되므로 **STABLE_ID_REGISTRY_VERSION 6 = CANDIDATE**.\n# 8. Validation\nImporter/Validator는 최소:\n- missing ID.\n- deprecated ID in current authoring.\n- invalid style axis/side.\n- old C02 B/C style IDs in current asset.\n- current asset JOB_INVENTOR.\n- C19/C20 ADD_JOB_SELECTION / ADD_STYLE_OBSERVATION.\n- C20 payoff set missing any current Job10.\n- Calendar gate leak.\n- save migration non-idempotence.\n를 ERROR로 잡는다.\n# 9. QA Layers\nA. Static Registry/Data validation.\nB. Save migration fixture.\nC. Core graph route tests.\nD. C19/C20 finale tests.\nE. Calendar seed tests.\nF. Life/NPC/Memory regression.\nG. UI 16:9 + small landscape.\nH. full save/reload deterministic.\n# 10. Completion\nPhase 8 LOCK은 문서가 아니라 **실제 current project에서 test results**가 있어야 한다.\nNotion 설계 PASS만으로 전체 프로젝트 완료라고 선언하지 않는다.\n</content>\n</page>",
+  "cover": null,
+  "icon": {
+    "type": "emoji",
+    "emoji": "📐"
+  },
+  "path": "우당탕 원정대 : 내 판타지 직업은? — 게임 기획서·SSOT / 11. 콘텐츠 제작 규칙 · 데이터 구조 · 밸런스 기초 / 11-4. CURRENT Phase 8 구현·검수 — Unity Save14 접수 · Canon 차이 · 2026-10-06",
+  "verification": {
+    "state": "unverified"
+  },
+  "page_last_edited_at": "2026-10-05T13:58:09.839Z"
+}

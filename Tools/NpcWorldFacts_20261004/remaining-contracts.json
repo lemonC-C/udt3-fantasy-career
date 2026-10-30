@@ -1,0 +1,13 @@
+{
+  "status": "CANON_AND_RUNTIME_GAPS_IDENTIFIED",
+  "implemented": ["calendar_from_existing_offset", "visit_activity_owner", "visit_attempt_ordinal", "completed_dialogue_count", "first_general_dialogue_history", "existing_relation_stage"],
+  "notImplemented": [
+    {"area":"NPC presence","canon":"Notion Location Bible section22 explicitly leaves all NPC daily schedules unlocked","required":"event-defined absence/return, encounter outcome persistence, repeat-count semantics"},
+    {"area":"weather","canon":"approved scripts require matching actual weather; searched/current sources provide no adopted executable weather producer","required":"current/prior weather source, temporal scope and saved authority"},
+    {"area":"work and space","canon":"approved scene circumstances exist; no current runtime producer","required":"distinguish scene staging from preconditions, connect actual work/seat/urgent-state producers"},
+    {"area":"unsuccessful visit","canon":"Owner authorized possibility; local absence design identifies unresolved cost/count/return/text","required":"specific event rules and saved visit outcome before enabling absence"}
+  ],
+  "saveVersion": 10,
+  "noInventedIdsDialogueWeatherOrRewards": true,
+  "nextUnit": "Author concrete NPC-presence/work-state producer contract from CURRENT event sources; do not activate unconfirmed absence or use test context as world evidence."
+}

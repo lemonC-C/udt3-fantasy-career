@@ -1,0 +1,38 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.State;
+using UDT3.Runtime;
+namespace UDT3.EditorTools
+{
+    public static class Full18PromotionAudit
+    {
+        public static void Execute()
+        {
+            if(!Application.isBatchMode||Application.companyName!="UDT3_C05_Audit")throw new Exception("Disposable audit required");
+            var full=AssetDatabase.LoadAssetAtPath<CoreEventCatalog>(W5W6Build.CatalogPath);
+            var live=AssetDatabase.LoadAssetAtPath<CoreEventCatalog>(CoreEventCatalogBuilder.CatalogPath);
+            EditorUtility.CopySerialized(full,live);live.name="CoreEventCatalog_Test";EditorUtility.SetDirty(live);AssetDatabase.SaveAssets();
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Bootstrap.unity",UnityEditor.SceneManagement.OpenSceneMode.Single);
+            CoreProductionImport.BuildLatestAssetsAndPlayScene();
+            CoreProductionImport.PromoteLatestCatalogAndSceneReferences();
+            if(live.CoreEvents.Count!=18||live.DefaultEventId.Value!="EV_CORE_C01"||live.CoreEvents.Select(x=>x.EventId.Value).Distinct().Count()!=18)throw new Exception("Early chapter rebuild dropped later chapters");
+            if(live.CoreEvents.Sum(x=>x.CompletionPayloads.Count)!=121||live.CoreEvents.Sum(x=>x.StatGates.Count(g=>g.Stage.Value=="BASIC"))!=37||live.CoreEvents.Sum(x=>x.StatGates.Count(g=>g.Stage.Value=="DEEP"))!=12)throw new Exception("Canon counts changed");
+            foreach(var definition in full.CoreEvents)
+            {
+                var state=RunState.CreateDebugInitialState(definition.EventId.Value,definition.OpeningNodeId.Value);
+                if(!RunStateJsonSerializer.TrySerialize(state,out string json)||!RunStateJsonSerializer.TryDeserialize(json,out var restored)||live.FindEvent(restored.CurrentEventId.Value)!=definition)throw new Exception("Live saved event resolution failed");
+            }
+            PresentationGroupingAudit.Execute();
+            if(RunState.CurrentSaveVersion!=16)throw new Exception("Save schema changed");
+            Directory.CreateDirectory("Tools/W5W6Production_20261007/evidence");
+            File.WriteAllText("Tools/W5W6Production_20261007/evidence/promotion-pass.json","{\"status\":\"PASS\",\"catalogEvents\":18,\"results\":121,\"basic\":37,\"deep\":12,\"saveVersion\":16,\"earlyRebuildPreservesLaterChapters\":true,\"savedEventResolution\":18}");
+            Debug.Log("[UDT3] FULL18 PROMOTION AUDIT PASS | Core18 Result121 Basic37 Deep12 | rebuilt early chapters preserve later catalog and presentation | saved event resolve18 | Save16");
+        }
+    }
+}
+#endif

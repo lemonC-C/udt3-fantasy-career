@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_IDRO_TRUST_03",
+  "npcId": "NPC_CHIEF",
+  "handoverSceneId": "DLG_CHIEF_TRUST_03_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "이드로",
+          "text": "게시판을 손볼 때마다 붙은 글을 전부 떼야 하더구나. 다음엔 필요한 부분만 빼낼 수 있게 고쳐보려고."
+        },
+        {
+          "speaker": "이드로",
+          "text": "남쪽 성 광장에서 내 이름으로 준비된 게시판용 연결쇠 네 개를 받아다주겠니?"
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "남쪽 성 광장 · 게시판용 연결쇠 4개"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n게시판용 연결쇠 4개가 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n게시판용 연결쇠 4개"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "게시판용 연결쇠 네 개, 받아왔어요."
+        },
+        {
+          "speaker": "이드로",
+          "text": "그래. 후람에게 보낼 것과 맞춰볼게."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "이드로가 받은 연결쇠 네 개를 확인하고, 게시판 그림 옆에 놓는다."
+        },
+        {
+          "speaker": "이드로",
+          "text": "붙이는 사람도, 고치는 사람도 편해야 오래 쓰겠지. 후람과도 그 얘기를 해보려고."
+        },
+        {
+          "speaker": "이드로",
+          "text": "쓰다가 걸리는 데가 보이면 말해주렴. 네가 보는 쪽도 같이 듣고 싶구나."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "다음 사람이 다시 쓰도록",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v83_OWNER_APPROVED_v84",
+    "approvedSourceSha256": "a896e65c84dd09dab421fdbf777bcf77a6ecb04726a21eab89dc352a03a4a86d",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\third_trust_dialogue_integration_v84_20261024\\approved_third13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

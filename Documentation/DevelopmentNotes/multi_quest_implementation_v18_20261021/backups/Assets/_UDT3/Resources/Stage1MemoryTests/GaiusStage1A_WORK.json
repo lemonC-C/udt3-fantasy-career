@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_COACHMAN_STAGE1_ROUTINE_A_WORK",
+  "npcId": "NPC_COACHMAN",
+  "activityId": "ACT_VISIT_COACHMAN",
+  "openingNodeId": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_OPEN",
+  "requiredStage": 1,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "requiredCompletedSceneId": "DLG_COACHMAN_FIRST_VISIT",
+  "situationTitle": "오늘은 끈을 바꾸는 날",
+  "situationText": "첫 일반 방문에서 “수레가 서 있을 때는 무슨 일을 하세요?”를 실제로 선택했다.\n오늘 가이오는 닳은 짐끈을 새것으로 바꾼다. 운행은 시작하지 않았다.\n줄을 교체하는 장면은 생활 대화의 배경이며 플레이어에게 수리 과업을 주는 장면이 아니다.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오 앞에 새 밧줄과 올이 헤진 낡은 줄이 따로 놓여 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“전에 수레 서 있을 때 뭘 하냐고 물었지?”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“오늘은 이 줄부터 바꾸는 중이야.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_CHOICE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_COACHMAN_STAGE1_ROUTINE_A_WORK_REASSURANCE",
+          "text": "“새 걸로 바꾸니 든든하겠어요.”",
+          "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_REPLY_01"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE1_ROUTINE_A_WORK_DISCARD_ROPE",
+          "text": "“낡은 줄은 이제 버려요?”",
+          "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_REPLY_02"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE1_ROUTINE_A_WORK_SELF_REPAIR",
+          "text": "“이런 건 직접 손보시는 거예요?”",
+          "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“새 걸로 바꾸니 든든하겠어요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“응. 잡아당길 때마다 헤진 데부터 보이더라고.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“이걸로 바꾸면 줄 걱정은 하나 덜지.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그래도 묶은 데는 보고 떠나야 하고.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“낡은 줄은 이제 버려요?”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“짐 묶는 데는 다시 안 써.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“잘라서 표시 묶는 데 쓸 만한 건 따로 골라두고.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“새 줄이랑 섞어두면 또 헷갈리니까.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“이런 건 직접 손보시는 거예요?”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“줄 바꾸고 느슨한 데 조이는 정도는 하지.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“쇠붙이나 축이 이상하면 후람한테 가져가.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“내가 붙잡고 떠든다고 쇠가 고쳐지진 않잖아.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 새 줄을 당겨보고 낡은 줄은 다른 바구니에 넣는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“됐어. 오늘은 서 있는 동안 하나 해뒀네.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "requiredPriorChoiceId": "CH_COACHMAN_FIRST_VISIT_WORK",
+  "requiredPriorOpeningMode": "BASE",
+  "authoringMetadata": {
+    "scope": "Explicit isolated Stage1 situation test only; not natural entry progression",
+    "sourceFile": "Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+    "sourceSha256": "391910f88ba6cd900846b623a9558033d0f33eab6dd5203f742b50fc890fab1a",
+    "sourceLines": [
+      179,
+      180,
+      181,
+      186,
+      187,
+      188,
+      193,
+      194,
+      195,
+      196,
+      201,
+      202,
+      203,
+      204,
+      209,
+      210,
+      211,
+      212,
+      217,
+      218
+    ],
+    "stableIds": "Existing OWNER_APPROVED ledger",
+    "soundCuePolicy": "Central text placeholder, no audio asset"
+  }
+}

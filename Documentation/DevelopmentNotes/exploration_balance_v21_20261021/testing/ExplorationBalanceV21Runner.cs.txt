@@ -1,0 +1,6 @@
+#if UNITY_EDITOR
+using System;using System.IO;using UnityEditor;using UnityEngine;
+namespace UDT3.EditorTools {public static class ExplorationBalanceV21Runner {
+public static void Execute(){bool okay=false;string message="";try{okay=ExplorationBalanceV21Audit.Run();}catch(Exception e){message=e.ToString();Debug.LogException(e);}finally{string root="N:/개인/0게임개발/UDT3/output/exploration_balance_v21_20261021/validation";Directory.CreateDirectory(root);File.WriteAllText(Path.Combine(root,"batch_runner_result.txt"),"passed="+okay+"\nutc="+DateTime.UtcNow.ToString("o")+"\npersistent="+Application.persistentDataPath+"\n"+message);EditorApplication.Exit(okay?0:1);}}
+}}
+#endif

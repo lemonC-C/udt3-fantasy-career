@@ -1,0 +1,1400 @@
+﻿{
+  "status": "REVIEW_NOT_APPLIED",
+  "title": "전해지지 못한 편지",
+  "core": "C08",
+  "period": "Y2 겨울",
+  "localIdsAreRuntimeStableIds": false,
+  "unityChanged": false,
+  "roleMap": {
+    "A": "전령",
+    "B": "장인",
+    "C": "음유시인",
+    "D": "예언자"
+  },
+  "methods": {
+    "axis": "EI",
+    "scope": "G1 개편 방향에 따른 신규 원고안. 현행 A/B/D T/F를 E/I로 이미 이관했다고 표시하지 않는다.",
+    "E": "진행 도중 바룩과 주고받으며 조정",
+    "I": "먼저 산물을 정리한 뒤 바룩과 확인",
+    "evidenceCount": 1,
+    "jobEvidenceCount": 1,
+    "commitment": "책임 선택만으로 확정하지 않고 그 몫의 첫 실제 수행을 확인. 방법도 실제 수행 뒤 1회만 기록. 후속 방문은 재지급하지 않음."
+  },
+  "ability": {
+    "artisan": [
+      30,
+      42
+    ],
+    "prophet": [
+      30
+    ],
+    "messenger": [],
+    "bard": [],
+    "entry": "모든 책임의 기본 성과·필수 편지 공개는 능력 조건 없음.",
+    "directUse": "요구치가 있어도 USE를 직접 고른 뒤 실제 결과 화면을 완독해야 성과로 기록. 잠금 항목도 요구치를 표시.",
+    "sequential": "재주42는 재주30의 실제 수행 후에만 제시. 재주42를 보유해도 30을 건너뛰면 심화 수행 없음.",
+    "skipping": "30을 쓰지 않으면 BASE, 30 후42를 쓰지 않으면 BASIC 보존. 지식30 미사용은 D 기본 비교 성과 보존.",
+    "reachability": "30/42는 기존 Y2 문턱을 보존한 검토값. 정상 육성 도달은 이번 원고 검사로 입증하지 않음."
+  },
+  "disclosure": {
+    "commonBeforeResponsibility": [
+      "letter_three_lines",
+      "village_on_envelope",
+      "envelope_apology_request",
+      "author_recipient_apology_target_unknown"
+    ],
+    "allowedScope": "허용된 기록 정리 작업대에서 바룩과 현장 열람·가창, A는 기존 승인 당일 도우미에게 사본을 인계. 다른 서가·마을 공개·원래 수신인 탐색/배달은 포함하지 않음.",
+    "assemblyRevision": "기존 책임 작업 뒤 공통 읽기를 책임 선택 앞 공통 읽기로 옮기는 신규 조립안. 승인된 편지·가사 내용은 유지.",
+    "privacy": "누가 사과했는지/누구에게 사과했는지/정확 절단시점/절단자/작가용 전문은 공개 원고에 넣지 않는다."
+  },
+  "screenPolicy": {
+    "narration": "현재 정지 배경과 중앙 나레이션만. 캐릭터 이미지·대사창·이전 대사를 함께 두지 않는다. 여러 줄은 같은 표시 단위에 허용한다.",
+    "dialogue": "한 화면에 한 사람의 한 대사. 같은 사람이 이어 말해도 다음 발화는 별도 표시 단위. NPC 이미지는 해당 NPC 대사 차례에만 표시.",
+    "background": "기록실 배경 유지. 이번에는 배경이미지/배치/연출시간/UI 코드를 제작하지 않음."
+  },
+  "props": {
+    "preserved": "구설정에서 확인된 편지·봉투·받침·기존 보존 틀·목록/표기 안내 소품의 근거를 재사용한다. 소품 근거의 승인과 현행 v1/v3/v4의 새 조립·대사·작업 연출 전문 승인은 다르다. 이 전문 전체는 REVIEW이다.",
+    "noNewClaims": "정확한 날짜·글쓴이·서명·수신자·사과 상대·잘린 말은 새로 만들지 않는다."
+  },
+  "reward": {
+    "currentPolicy": "NONE",
+    "newXp": 0,
+    "newGold": 0,
+    "newTrust": 0,
+    "autoCard": false,
+    "cardCandidateStatus": "CANDIDATE_NOT_AWARDED",
+    "proposal": "이번 검토본은 기존 숫자 지급0을 유지하며 실제 산물·NPC 한 줄 회수·능력 수행 기억을 보상 체감으로 사용. 정식판 전체 보상 정책의 영구 확정이 아님.",
+    "worldOutputs": "사본/받침/노래/비교표는 선택한 경우만 기록실에 남음. 플레이어 인벤토리 도구 지급이나 모든 역할 동시 완료로 세지 않음.",
+    "familiarity": "생활 대화 상호작용+1 기존 규칙은 별도 통합 대상. 여기서 방문·기본CB·신규한줄을 각각 별도 교류로 세어 중복 가산하지 않음."
+  },
+  "followup": {
+    "mode": "승인 CB4 두 문장 뒤 실제 결과에 맞는 신규1줄만 선택적으로 접합하는 REVIEW. 같은 방문에서 별도 보상/직업/성향/Trust 재지급 없음.",
+    "noVisit": "방문하지 않으면 후속 대사 미재생; 원래 사건의 실제 성과는 보존.",
+    "noOmniscience": "바룩 외 NPC는 실제 전달/열람/청취 없이 선택한 가사와 수행을 알지 못함. 로다는 이번 원고에서 신규 출석시키지 않음."
+  },
+  "canonicalQuotes": {
+    "letter": "길은 아직 끝나지 않았다.\n우리가 돌아섰다고 해서 길까지 돌아선 것은 아니다.\n그 사람은…",
+    "envelope": "…미안하다고 전해줘.",
+    "eDraft": "돌아선 발걸음 뒤에도\n길은 거기서 멎지 않았네",
+    "eFinal": "돌아선 발걸음 뒤에도\n길은 거기서 멎지 않았네\n이름 모를 종이 끝에\n전해 달란 말이 남았네",
+    "iFinal": "접힌 종이 한 장 위에\n멈춘 문장 끝이 남아\n돌아선 걸음 너머에도\n길과 전할 말은 남아",
+    "eFeedback": "길만 남은 건 아니지. 봉투에 전해 달라는 말도 있었어.",
+    "eResponse": "처음엔 길만 들렸는데, 마지막엔 전해 달라는 말까지 남았네.",
+    "iResponse": "원문을 채운 건 아니고, 남은 두 가지를 한 장면에 둔 거구나."
+  },
+  "nodes": {
+    "OPEN_FIND": {
+      "localId": "OPEN_FIND",
+      "kind": "narration",
+      "speaker": "",
+      "text": "겨울 기록실. 나는 바룩과 오래된 현장 야장을 다시 묶고 있었다. 접힌 야장 사이에서 봉투와 종이가 나왔다. 종이 아래쪽이 곧게 잘려 있어 손을 멈췄다.",
+      "sourceStatus": "NEW_REVIEW_V4",
+      "portrait": "",
+      "facts": [
+        "cut_edge_visible_without_actor_identification"
+      ]
+    },
+    "OPEN_SCOPE": {
+      "localId": "OPEN_SCOPE",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "잡아당기지 말고 받침에 올려줘. 여기서 같이 읽어보자.",
+      "sourceStatus": "NEW_REVIEW_V4",
+      "portrait": "NPC_SCRIBE",
+      "facts": []
+    },
+    "READ_LETTER": {
+      "localId": "READ_LETTER",
+      "kind": "narration",
+      "speaker": "",
+      "text": "봉투 앞에 남은 글자는 ‘마을’. 편지에는 세 줄이 읽혔다.\n\n길은 아직 끝나지 않았다.\n우리가 돌아섰다고 해서 길까지 돌아선 것은 아니다.\n그 사람은…",
+      "sourceStatus": "APPROVED_QUOTE_NEW_ASSEMBLY",
+      "portrait": "",
+      "facts": [
+        "letter_three_lines",
+        "village_on_envelope",
+        "missing_words_not_filled"
+      ]
+    },
+    "READ_ENVELOPE": {
+      "localId": "READ_ENVELOPE",
+      "kind": "narration",
+      "speaker": "",
+      "text": "봉투 안쪽에도 말이 남아 있었다.\n\n…미안하다고 전해줘.",
+      "sourceStatus": "APPROVED_QUOTE_NEW_ASSEMBLY",
+      "portrait": "",
+      "facts": [
+        "envelope_apology_request"
+      ]
+    },
+    "OPEN_UNKNOWN": {
+      "localId": "OPEN_UNKNOWN",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "누구에게 한 말인지는 남은 글로는 모르겠네. 남은 말과 발견한 자리는 함께 남겨두자.",
+      "sourceStatus": "NEW_REVIEW_V4",
+      "portrait": "NPC_SCRIBE",
+      "facts": [
+        "author_recipient_apology_target_unknown"
+      ]
+    },
+    "RESPONSIBILITY": {
+      "localId": "RESPONSIBILITY",
+      "kind": "choice",
+      "prompt": "이 말을 어떻게 남길까?",
+      "options": [
+        {
+          "key": "A",
+          "text": "남은 글과 출처를 사본으로 전한다"
+        },
+        {
+          "key": "B",
+          "text": "편지와 봉투의 받침을 맞춘다"
+        },
+        {
+          "key": "C",
+          "text": "읽은 느낌을 새 노래로 남긴다"
+        },
+        {
+          "key": "D",
+          "text": "확인한 말과 모르는 부분을 나눈다"
+        }
+      ]
+    },
+    "A_METHOD": {
+      "localId": "A_METHOD",
+      "kind": "choice",
+      "prompt": "사본을 어떻게 만들까?",
+      "options": [
+        {
+          "key": "E",
+          "text": "구절마다 바룩과 맞춰 적는다"
+        },
+        {
+          "key": "I",
+          "text": "사본을 쓴 뒤 바룩과 맞춰 본다"
+        }
+      ]
+    },
+    "A_SETUP": {
+      "localId": "A_SETUP",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "사본은 문밖 분류 자리에 두자. 원본은 여기 남기고.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "NPC_SCRIBE",
+      "facts": []
+    },
+    "A_E_1": {
+      "localId": "A_E_1",
+      "kind": "narration",
+      "speaker": "",
+      "text": "나는 잘린 자리를 비워 두고 봉투의 말과 발견 위치를 적었다. 바룩과 한 구절씩 맞춰 사본을 마쳤다.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "",
+      "facts": []
+    },
+    "A_E_2": {
+      "localId": "A_E_2",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "잘린 자리와 발견한 곳도 같이 남겨줘.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "NPC_SCRIBE",
+      "facts": []
+    },
+    "A_E_3": {
+      "localId": "A_E_3",
+      "kind": "narration",
+      "speaker": "",
+      "text": "나는 본문 한 구절을 적고 바룩에게 읽어 주었다.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "",
+      "facts": []
+    },
+    "A_I_1": {
+      "localId": "A_I_1",
+      "kind": "narration",
+      "speaker": "",
+      "text": "본문과 봉투의 말, 발견한 곳을 사본에 옮겼다. 잘린 자리는 비워 두었다.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "",
+      "facts": []
+    },
+    "A_I_2": {
+      "localId": "A_I_2",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "원본과 맞춰봤어. 봉투의 말도 빠짐없네.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "NPC_SCRIBE",
+      "facts": []
+    },
+    "A_HANDOFF_PLAYER": {
+      "localId": "A_HANDOFF_PLAYER",
+      "kind": "dialogue",
+      "speaker": "나",
+      "text": "야장 사이에서 나온 편지예요. 원본은 바룩 님 작업대에 있어요.",
+      "sourceStatus": "NEW_REVIEW",
+      "portrait": "",
+      "facts": []
+    },
+    "A_HANDOFF_HELPER": {
+      "localId": "A_HANDOFF_HELPER",
+      "kind": "dialogue",
+      "speaker": "정리 도우미",
+      "text": "찾기 목록에 묶어둘게요. 원본도 바로 찾겠네요.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "",
+      "facts": []
+    },
+    "A_RESULT": {
+      "localId": "A_RESULT",
+      "kind": "narration",
+      "speaker": "",
+      "text": "도우미가 사본을 찾기 목록에 묶었다. 돌아와 바룩에게 둔 곳을 알렸다.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "",
+      "facts": [
+        "copy_received_by_current_helper",
+        "source_linked",
+        "original_apology_not_delivered",
+        "handoff_reported_to_baruch"
+      ]
+    },
+    "B_METHOD": {
+      "localId": "B_METHOD",
+      "kind": "choice",
+      "prompt": "지지를 어떻게 맞출까?",
+      "options": [
+        {
+          "key": "E",
+          "text": "바룩이 받치는 동안 지지를 맞춘다"
+        },
+        {
+          "key": "I",
+          "text": "지지를 먼저 맞춰 바룩에게 보여준다"
+        }
+      ]
+    },
+    "B_SETUP": {
+      "localId": "B_SETUP",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "글을 가리지 않게 받침을 맞춰주겠어?",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "NPC_SCRIBE",
+      "facts": []
+    },
+    "B_E_1": {
+      "localId": "B_E_1",
+      "kind": "dialogue",
+      "speaker": "나",
+      "text": "이쪽을 받쳐 주세요. 놓이는 걸 보면서 맞출게요.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "",
+      "facts": []
+    },
+    "B_E_2": {
+      "localId": "B_E_2",
+      "kind": "narration",
+      "speaker": "",
+      "text": "바룩이 종이를 받쳤다. 나는 닿는 자리를 함께 확인하며 지지를 맞췄다.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "",
+      "facts": []
+    },
+    "B_I_1": {
+      "localId": "B_I_1",
+      "kind": "narration",
+      "speaker": "",
+      "text": "크기와 접힌 자리에 맞춰 지지를 먼저 놓았다. 완성한 받침을 바룩에게 내밀었다.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "",
+      "facts": []
+    },
+    "B_BASE_STATE": {
+      "localId": "B_BASE_STATE",
+      "kind": "narration",
+      "speaker": "",
+      "text": "바룩과 편지·봉투를 올렸다. 가장자리는 흔들리지 않았다. 약한 접힘만 손끝으로 받치면 글이 보였다.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "",
+      "facts": [
+        "basic_reading_and_protection_complete"
+      ]
+    },
+    "B_ABILITY_1": {
+      "localId": "B_ABILITY_1",
+      "kind": "choice",
+      "prompt": "접힘을 조금 더 받쳐둘까?",
+      "options": [
+        {
+          "key": "USE",
+          "text": "[재주30] 약한 접힘 뒤에 뒷받침을 덧댄다",
+          "stat": "재주",
+          "threshold": 30,
+          "showWhenLocked": true
+        },
+        {
+          "key": "SKIP",
+          "text": "기본 받침을 남기고 마무리한다"
+        }
+      ]
+    },
+    "B_RESULT_BASE": {
+      "localId": "B_RESULT_BASE",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "글을 가리지 않고 잘 맞췄네. 이 받침도 같이 둘게.",
+      "sourceStatus": "NEW_REVIEW",
+      "portrait": "NPC_SCRIBE",
+      "facts": [
+        "artisan_base_preserved"
+      ]
+    },
+    "B_USE_30": {
+      "localId": "B_USE_30",
+      "kind": "narration",
+      "speaker": "",
+      "text": "접힘 뒤에 작은 뒷받침을 넣었다. 손을 떼자 읽는 면이 그대로 펼쳐져 있었다.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "",
+      "facts": [
+        "craft30_actually_performed"
+      ]
+    },
+    "B_30_RESPONSE": {
+      "localId": "B_30_RESPONSE",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "손을 떼도 펼쳐져 있네.",
+      "sourceStatus": "NEW_REVIEW_V4",
+      "portrait": "NPC_SCRIBE",
+      "facts": []
+    },
+    "B_ABILITY_2": {
+      "localId": "B_ABILITY_2",
+      "kind": "choice",
+      "prompt": "기존 보존 틀에도 맞춰볼까?",
+      "options": [
+        {
+          "key": "USE",
+          "text": "[재주42] 기존 보존 틀을 맞춰 재열람을 시험한다",
+          "stat": "재주",
+          "threshold": 42,
+          "showWhenLocked": true
+        },
+        {
+          "key": "SKIP",
+          "text": "지금 만든 뒷받침을 남기고 마무리한다"
+        }
+      ]
+    },
+    "B_RESULT_BASIC": {
+      "localId": "B_RESULT_BASIC",
+      "kind": "narration",
+      "speaker": "",
+      "text": "바룩이 두 손을 비우고 편지를 읽었다. 뒷받침은 편지와 함께 보관했다.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "",
+      "facts": [
+        "artisan_basic_preserved"
+      ]
+    },
+    "B_USE_42": {
+      "localId": "B_USE_42",
+      "kind": "narration",
+      "speaker": "",
+      "text": "기존 틀을 뒷받침에 맞춰 조정했다. 편지를 접지 않고 넣었다 꺼내도 같은 면이 펼쳐졌다.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "",
+      "facts": [
+        "craft42_actually_performed_after_craft30"
+      ]
+    },
+    "B_RESULT_DEEP": {
+      "localId": "B_RESULT_DEEP",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "다시 접을 필요가 없네. 다음에 볼 때도 이대로 꺼내면 되겠다.",
+      "sourceStatus": "NEW_REVIEW",
+      "portrait": "NPC_SCRIBE",
+      "facts": [
+        "artisan_deep_preserved"
+      ]
+    },
+    "C_METHOD": {
+      "localId": "C_METHOD",
+      "kind": "choice",
+      "prompt": "노래를 어떻게 만들까?",
+      "options": [
+        {
+          "key": "E",
+          "text": "짧게 불러 보고 노래를 다듬는다"
+        },
+        {
+          "key": "I",
+          "text": "노래를 먼저 완성해 들려준다"
+        }
+      ]
+    },
+    "C_SETUP": {
+      "localId": "C_SETUP",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "좋아. 새 노래는 다른 종이에 써보자.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "NPC_SCRIBE",
+      "facts": []
+    },
+    "C_E_DRAFT": {
+      "localId": "C_E_DRAFT",
+      "kind": "dialogue",
+      "speaker": "나",
+      "text": "돌아선 발걸음 뒤에도\n길은 거기서 멎지 않았네",
+      "sourceStatus": "PHASE6_PATCH01_EXACT",
+      "portrait": "",
+      "facts": []
+    },
+    "C_E_FEEDBACK": {
+      "localId": "C_E_FEEDBACK",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "길만 남은 건 아니지. 봉투에 전해 달라는 말도 있었어.",
+      "sourceStatus": "PHASE6_PATCH01_EXACT",
+      "portrait": "NPC_SCRIBE",
+      "facts": []
+    },
+    "C_E_FINAL": {
+      "localId": "C_E_FINAL",
+      "kind": "dialogue",
+      "speaker": "나",
+      "text": "돌아선 발걸음 뒤에도\n길은 거기서 멎지 않았네\n이름 모를 종이 끝에\n전해 달란 말이 남았네",
+      "sourceStatus": "PHASE6_PATCH01_EXACT",
+      "portrait": "",
+      "facts": []
+    },
+    "C_E_RESPONSE": {
+      "localId": "C_E_RESPONSE",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "처음엔 길만 들렸는데, 마지막엔 전해 달라는 말까지 남았네.",
+      "sourceStatus": "PHASE6_PATCH01_EXACT",
+      "portrait": "NPC_SCRIBE",
+      "facts": []
+    },
+    "C_I_PREPARE": {
+      "localId": "C_I_PREPARE",
+      "kind": "narration",
+      "speaker": "",
+      "text": "나는 빈 종이에 네 줄을 고쳐 썼다. 짧은 노래를 다 만든 뒤 고개를 들었다.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "",
+      "facts": []
+    },
+    "C_I_FINAL": {
+      "localId": "C_I_FINAL",
+      "kind": "dialogue",
+      "speaker": "나",
+      "text": "접힌 종이 한 장 위에\n멈춘 문장 끝이 남아\n돌아선 걸음 너머에도\n길과 전할 말은 남아",
+      "sourceStatus": "PHASE6_PATCH01_EXACT",
+      "portrait": "",
+      "facts": []
+    },
+    "C_I_RESPONSE": {
+      "localId": "C_I_RESPONSE",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "원문을 채운 건 아니고, 남은 두 가지를 한 장면에 둔 거구나.",
+      "sourceStatus": "PHASE6_PATCH01_EXACT",
+      "portrait": "NPC_SCRIBE",
+      "facts": []
+    },
+    "C_RESULT": {
+      "localId": "C_RESULT",
+      "kind": "narration",
+      "speaker": "",
+      "text": "바룩이 방금 들은 박자를 손끝으로 짚었다. 나는 다른 종이에 ‘편지를 읽고 오늘 만든 노래’라고 적었다.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "",
+      "facts": [
+        "new_song_not_letter_restoration",
+        "song_stored_separately"
+      ]
+    },
+    "D_METHOD": {
+      "localId": "D_METHOD",
+      "kind": "choice",
+      "prompt": "남은 자료를 어떻게 나눠볼까?",
+      "options": [
+        {
+          "key": "E",
+          "text": "바룩과 한 항목씩 대조한다"
+        },
+        {
+          "key": "I",
+          "text": "자료를 나눈 뒤 함께 확인한다"
+        }
+      ]
+    },
+    "D_SETUP": {
+      "localId": "D_SETUP",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "이 야장과 함께 묶인 목록도 여기 있네. 자료를 받은 때는 확인해볼 수 있겠어.",
+      "sourceStatus": "NEW_REVIEW_V4",
+      "portrait": "NPC_SCRIBE",
+      "facts": []
+    },
+    "D_E_1": {
+      "localId": "D_E_1",
+      "kind": "dialogue",
+      "speaker": "나",
+      "text": "이건 편지를 쓴 기록인가요?",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "",
+      "facts": []
+    },
+    "D_E_2": {
+      "localId": "D_E_2",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "자료를 받은 목록이야. 쓴 날은 안 적혀 있고.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "NPC_SCRIBE",
+      "facts": []
+    },
+    "D_E_3": {
+      "localId": "D_E_3",
+      "kind": "narration",
+      "speaker": "",
+      "text": "나는 바룩과 항목을 맞춰 새 비교표의 ‘확인’ 칸에 수합 이력을 적었다. 작성·절단 시점은 ‘모름’으로 남겼다.",
+      "sourceStatus": "NEW_REVIEW_V4",
+      "portrait": "",
+      "facts": []
+    },
+    "D_I_1": {
+      "localId": "D_I_1",
+      "kind": "narration",
+      "speaker": "",
+      "text": "편지와 목록을 살펴 새 비교표를 만들었다. 받은 이력은 ‘확인’에, 작성·절단 시점은 ‘모름’에 적었다.",
+      "sourceStatus": "NEW_REVIEW_V4",
+      "portrait": "",
+      "facts": []
+    },
+    "D_I_2": {
+      "localId": "D_I_2",
+      "kind": "dialogue",
+      "speaker": "나",
+      "text": "이 목록으로 쓴 날까지 알 수는 없죠?",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "",
+      "facts": []
+    },
+    "D_I_3": {
+      "localId": "D_I_3",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "그래. 받은 이력만 확인됐네.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "NPC_SCRIBE",
+      "facts": []
+    },
+    "D_BASE_STATE": {
+      "localId": "D_BASE_STATE",
+      "kind": "narration",
+      "speaker": "",
+      "text": "같은 묶음에서 같은 항목이 적힌 목록 한 장을 더 꺼내 비교표 옆에 놓았다. 두 목록에는 서로 다른 작은 표기가 붙어 있었다.",
+      "sourceStatus": "NEW_REVIEW_V4",
+      "portrait": "",
+      "facts": [
+        "known_and_unknown_separated",
+        "two_lists_visible_without_interpretation"
+      ]
+    },
+    "D_ABILITY": {
+      "localId": "D_ABILITY",
+      "kind": "choice",
+      "prompt": "두 목록의 관계도 확인해볼까?",
+      "options": [
+        {
+          "key": "USE",
+          "text": "[지식30] 표기를 대조해 두 목록의 관계를 밝힌다",
+          "stat": "지식",
+          "threshold": 30,
+          "showWhenLocked": true
+        },
+        {
+          "key": "SKIP",
+          "text": "두 목록의 관계는 미확인으로 남긴다"
+        }
+      ]
+    },
+    "D_RESULT_BASE": {
+      "localId": "D_RESULT_BASE",
+      "kind": "narration",
+      "speaker": "",
+      "text": "수합 이력은 확인된 칸에 남고, 두 목록 사이는 ‘미확인’으로 비어 있었다.",
+      "sourceStatus": "NEW_REVIEW_V3",
+      "portrait": "",
+      "facts": [
+        "prophet_base_preserved",
+        "list_relation_unknown"
+      ]
+    },
+    "D_USE_30": {
+      "localId": "D_USE_30",
+      "kind": "narration",
+      "speaker": "",
+      "text": "기록실 표기 안내를 두 목록 옆에 놓고, 서로 다른 작은 표기를 하나씩 맞춰 읽었다. 뒤 목록의 표기는 앞 기록을 옮겼다는 뜻이었다. 새 비교표에 ‘앞 기록을 옮김’이라고 적고 두 목록을 선으로 이었다.",
+      "sourceStatus": "NEW_REVIEW_V4",
+      "portrait": "",
+      "facts": [
+        "knowledge30_actually_performed",
+        "later_list_is_transcription_not_independent_observation"
+      ]
+    },
+    "D_RESULT_BASIC": {
+      "localId": "D_RESULT_BASIC",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "뒤의 목록도 앞 기록을 옮긴 거였네. 따로 확인한 증거는 아니고.",
+      "sourceStatus": "NEW_REVIEW",
+      "portrait": "NPC_SCRIBE",
+      "facts": [
+        "prophet_basic_preserved"
+      ]
+    },
+    "CLOSE_BARUCH": {
+      "localId": "CLOSE_BARUCH",
+      "kind": "dialogue",
+      "speaker": "바룩",
+      "text": "봉투도 같이 두자. 그 말도 빼놓지 말고.",
+      "sourceStatus": "PREVIOUS_C08_REVIEW_WORDING_REUSED_EXACT_NOT_SEPARATELY_APPROVED",
+      "portrait": "NPC_SCRIBE",
+      "facts": []
+    },
+    "CLOSE_TABLE": {
+      "localId": "CLOSE_TABLE",
+      "kind": "narration",
+      "speaker": "",
+      "text": "봉투는 편지 곁에 펼쳐 두었다.",
+      "sourceStatus": "NEW_REVIEW",
+      "portrait": "",
+      "facts": []
+    },
+    "OPEN_READ_STATE": {
+      "localId": "OPEN_READ_STATE",
+      "kind": "narration",
+      "speaker": "",
+      "text": "바룩이 작업대 위로 받침종이를 밀어 넣었다. 나는 편지와 봉투를 그 위에 올리고, 들리는 종이를 손끝으로 받쳤다.",
+      "sourceStatus": "NEW_REVIEW_V4",
+      "portrait": "",
+      "facts": [
+        "basic_common_reading_supported",
+        "original_on_baruch_worktable",
+        "raised_paper_supported_by_hand"
+      ]
+    },
+    "A_HANDOFF_MOVE": {
+      "localId": "A_HANDOFF_MOVE",
+      "kind": "narration",
+      "speaker": "",
+      "text": "원본은 바룩의 작업대에 두고 문밖 분류 자리로 갔다. 정리 도우미에게 사본을 내밀었다.",
+      "sourceStatus": "NEW_REVIEW_V4",
+      "portrait": "",
+      "facts": [
+        "copy_offered_to_current_helper",
+        "original_retained_on_worktable"
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "A_E_BASE",
+      "branch": "A",
+      "method": "E",
+      "depth": "BASE",
+      "choices": {
+        "RESPONSIBILITY": "A",
+        "A_METHOD": "E"
+      },
+      "minimumStats": {},
+      "localScreenOrder": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "A_SETUP",
+        "A_METHOD",
+        "A_E_3",
+        "A_E_2",
+        "A_E_1",
+        "A_HANDOFF_MOVE",
+        "A_HANDOFF_PLAYER",
+        "A_HANDOFF_HELPER",
+        "A_RESULT",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "readingScreens": 16,
+      "decisionScreens": 2,
+      "wordCharacters": 662,
+      "confirmationBoundary": "이 경로의 마지막 화면을 본 뒤에만 사건 완료/실제 수행 기억. 편집 로컬 참조이며 런타임 등록 아님.",
+      "actualOutcome": "본문·봉투·발견 위치·원본 위치가 연결된 사본을 도우미가 수령하여 찾기 목록에 묶음. 주인공이 돌아와 바룩에게 위치를 보고함.",
+      "laterCallbackKey": "A_BASE",
+      "actorKnowledge": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "id": "A_I_BASE",
+      "branch": "A",
+      "method": "I",
+      "depth": "BASE",
+      "choices": {
+        "RESPONSIBILITY": "A",
+        "A_METHOD": "I"
+      },
+      "minimumStats": {},
+      "localScreenOrder": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "A_SETUP",
+        "A_METHOD",
+        "A_I_1",
+        "A_I_2",
+        "A_HANDOFF_MOVE",
+        "A_HANDOFF_PLAYER",
+        "A_HANDOFF_HELPER",
+        "A_RESULT",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "readingScreens": 15,
+      "decisionScreens": 2,
+      "wordCharacters": 621,
+      "confirmationBoundary": "이 경로의 마지막 화면을 본 뒤에만 사건 완료/실제 수행 기억. 편집 로컬 참조이며 런타임 등록 아님.",
+      "actualOutcome": "본문·봉투·발견 위치·원본 위치가 연결된 사본을 도우미가 수령하여 찾기 목록에 묶음. 주인공이 돌아와 바룩에게 위치를 보고함.",
+      "laterCallbackKey": "A_BASE",
+      "actorKnowledge": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "id": "B_E_BASE",
+      "branch": "B",
+      "method": "E",
+      "depth": "BASE",
+      "choices": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "E",
+        "B_ABILITY_1": "SKIP"
+      },
+      "minimumStats": {},
+      "localScreenOrder": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "B_SETUP",
+        "B_METHOD",
+        "B_E_1",
+        "B_E_2",
+        "B_BASE_STATE",
+        "B_ABILITY_1",
+        "B_RESULT_BASE",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "readingScreens": 13,
+      "decisionScreens": 3,
+      "wordCharacters": 551,
+      "confirmationBoundary": "이 경로의 마지막 화면을 본 뒤에만 사건 완료/실제 수행 기억. 편집 로컬 참조이며 런타임 등록 아님.",
+      "actualOutcome": "글을 가리지 않는 정상 받침. 약한 접힘만 받치면 읽고 보관할 수 있음. 재주30/42 성과 없음.",
+      "laterCallbackKey": "B_BASE",
+      "actorKnowledge": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "id": "B_E_BASIC",
+      "branch": "B",
+      "method": "E",
+      "depth": "BASIC",
+      "choices": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "E",
+        "B_ABILITY_1": "USE",
+        "B_ABILITY_2": "SKIP"
+      },
+      "minimumStats": {
+        "재주": 30
+      },
+      "localScreenOrder": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "B_SETUP",
+        "B_METHOD",
+        "B_E_1",
+        "B_E_2",
+        "B_BASE_STATE",
+        "B_ABILITY_1",
+        "B_USE_30",
+        "B_30_RESPONSE",
+        "B_ABILITY_2",
+        "B_RESULT_BASIC",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "readingScreens": 15,
+      "decisionScreens": 4,
+      "wordCharacters": 617,
+      "confirmationBoundary": "이 경로의 마지막 화면을 본 뒤에만 사건 완료/실제 수행 기억. 편집 로컬 참조이며 런타임 등록 아님.",
+      "actualOutcome": "기본 받침에 뒷받침을 실제 덧대어 손을 떼고 읽음. 재주42 성과 없음.",
+      "laterCallbackKey": "B_BASIC",
+      "actorKnowledge": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "id": "B_E_DEEP",
+      "branch": "B",
+      "method": "E",
+      "depth": "DEEP",
+      "choices": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "E",
+        "B_ABILITY_1": "USE",
+        "B_ABILITY_2": "USE"
+      },
+      "minimumStats": {
+        "재주": 42
+      },
+      "localScreenOrder": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "B_SETUP",
+        "B_METHOD",
+        "B_E_1",
+        "B_E_2",
+        "B_BASE_STATE",
+        "B_ABILITY_1",
+        "B_USE_30",
+        "B_30_RESPONSE",
+        "B_ABILITY_2",
+        "B_USE_42",
+        "B_RESULT_DEEP",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "readingScreens": 16,
+      "decisionScreens": 4,
+      "wordCharacters": 662,
+      "confirmationBoundary": "이 경로의 마지막 화면을 본 뒤에만 사건 완료/실제 수행 기억. 편집 로컬 참조이며 런타임 등록 아님.",
+      "actualOutcome": "재주30 뒷받침 뒤 기존 틀을 맞추고 넣었다 꺼내 재열람을 실제 시험함.",
+      "laterCallbackKey": "B_DEEP",
+      "actorKnowledge": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "id": "B_I_BASE",
+      "branch": "B",
+      "method": "I",
+      "depth": "BASE",
+      "choices": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "I",
+        "B_ABILITY_1": "SKIP"
+      },
+      "minimumStats": {},
+      "localScreenOrder": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "B_SETUP",
+        "B_METHOD",
+        "B_I_1",
+        "B_BASE_STATE",
+        "B_ABILITY_1",
+        "B_RESULT_BASE",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "readingScreens": 12,
+      "decisionScreens": 3,
+      "wordCharacters": 529,
+      "confirmationBoundary": "이 경로의 마지막 화면을 본 뒤에만 사건 완료/실제 수행 기억. 편집 로컬 참조이며 런타임 등록 아님.",
+      "actualOutcome": "글을 가리지 않는 정상 받침. 약한 접힘만 받치면 읽고 보관할 수 있음. 재주30/42 성과 없음.",
+      "laterCallbackKey": "B_BASE",
+      "actorKnowledge": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "id": "B_I_BASIC",
+      "branch": "B",
+      "method": "I",
+      "depth": "BASIC",
+      "choices": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "I",
+        "B_ABILITY_1": "USE",
+        "B_ABILITY_2": "SKIP"
+      },
+      "minimumStats": {
+        "재주": 30
+      },
+      "localScreenOrder": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "B_SETUP",
+        "B_METHOD",
+        "B_I_1",
+        "B_BASE_STATE",
+        "B_ABILITY_1",
+        "B_USE_30",
+        "B_30_RESPONSE",
+        "B_ABILITY_2",
+        "B_RESULT_BASIC",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "readingScreens": 14,
+      "decisionScreens": 4,
+      "wordCharacters": 595,
+      "confirmationBoundary": "이 경로의 마지막 화면을 본 뒤에만 사건 완료/실제 수행 기억. 편집 로컬 참조이며 런타임 등록 아님.",
+      "actualOutcome": "기본 받침에 뒷받침을 실제 덧대어 손을 떼고 읽음. 재주42 성과 없음.",
+      "laterCallbackKey": "B_BASIC",
+      "actorKnowledge": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "id": "B_I_DEEP",
+      "branch": "B",
+      "method": "I",
+      "depth": "DEEP",
+      "choices": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "I",
+        "B_ABILITY_1": "USE",
+        "B_ABILITY_2": "USE"
+      },
+      "minimumStats": {
+        "재주": 42
+      },
+      "localScreenOrder": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "B_SETUP",
+        "B_METHOD",
+        "B_I_1",
+        "B_BASE_STATE",
+        "B_ABILITY_1",
+        "B_USE_30",
+        "B_30_RESPONSE",
+        "B_ABILITY_2",
+        "B_USE_42",
+        "B_RESULT_DEEP",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "readingScreens": 15,
+      "decisionScreens": 4,
+      "wordCharacters": 640,
+      "confirmationBoundary": "이 경로의 마지막 화면을 본 뒤에만 사건 완료/실제 수행 기억. 편집 로컬 참조이며 런타임 등록 아님.",
+      "actualOutcome": "재주30 뒷받침 뒤 기존 틀을 맞추고 넣었다 꺼내 재열람을 실제 시험함.",
+      "laterCallbackKey": "B_DEEP",
+      "actorKnowledge": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "id": "C_E_BASE",
+      "branch": "C",
+      "method": "E",
+      "depth": "BASE",
+      "choices": {
+        "RESPONSIBILITY": "C",
+        "C_METHOD": "E"
+      },
+      "minimumStats": {},
+      "localScreenOrder": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "C_SETUP",
+        "C_METHOD",
+        "C_E_DRAFT",
+        "C_E_FEEDBACK",
+        "C_E_FINAL",
+        "C_E_RESPONSE",
+        "C_RESULT",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "readingScreens": 14,
+      "decisionScreens": 2,
+      "wordCharacters": 599,
+      "confirmationBoundary": "이 경로의 마지막 화면을 본 뒤에만 사건 완료/실제 수행 기억. 편집 로컬 참조이며 런타임 등록 아님.",
+      "actualOutcome": "실제 부른 해당 방법의 승인 가사를 다른 종이에 오늘 만든 노래로 남김. 과거 원문 복원 아님.",
+      "laterCallbackKey": "C_E_BASE",
+      "actorKnowledge": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "id": "C_I_BASE",
+      "branch": "C",
+      "method": "I",
+      "depth": "BASE",
+      "choices": {
+        "RESPONSIBILITY": "C",
+        "C_METHOD": "I"
+      },
+      "minimumStats": {},
+      "localScreenOrder": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "C_SETUP",
+        "C_METHOD",
+        "C_I_PREPARE",
+        "C_I_FINAL",
+        "C_I_RESPONSE",
+        "C_RESULT",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "readingScreens": 13,
+      "decisionScreens": 2,
+      "wordCharacters": 586,
+      "confirmationBoundary": "이 경로의 마지막 화면을 본 뒤에만 사건 완료/실제 수행 기억. 편집 로컬 참조이며 런타임 등록 아님.",
+      "actualOutcome": "실제 부른 해당 방법의 승인 가사를 다른 종이에 오늘 만든 노래로 남김. 과거 원문 복원 아님.",
+      "laterCallbackKey": "C_I_BASE",
+      "actorKnowledge": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "id": "D_E_BASE",
+      "branch": "D",
+      "method": "E",
+      "depth": "BASE",
+      "choices": {
+        "RESPONSIBILITY": "D",
+        "D_METHOD": "E",
+        "D_ABILITY": "SKIP"
+      },
+      "minimumStats": {},
+      "localScreenOrder": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "D_SETUP",
+        "D_METHOD",
+        "D_E_1",
+        "D_E_2",
+        "D_E_3",
+        "D_BASE_STATE",
+        "D_ABILITY",
+        "D_RESULT_BASE",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "readingScreens": 14,
+      "decisionScreens": 3,
+      "wordCharacters": 640,
+      "confirmationBoundary": "이 경로의 마지막 화면을 본 뒤에만 사건 완료/실제 수행 기억. 편집 로컬 참조이며 런타임 등록 아님.",
+      "actualOutcome": "수합 이력과 모르는 작성·절단 시점을 나눈 표. 두 목록 관계는 미확인으로 보존.",
+      "laterCallbackKey": "D_BASE",
+      "actorKnowledge": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "id": "D_E_BASIC",
+      "branch": "D",
+      "method": "E",
+      "depth": "BASIC",
+      "choices": {
+        "RESPONSIBILITY": "D",
+        "D_METHOD": "E",
+        "D_ABILITY": "USE"
+      },
+      "minimumStats": {
+        "지식": 30
+      },
+      "localScreenOrder": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "D_SETUP",
+        "D_METHOD",
+        "D_E_1",
+        "D_E_2",
+        "D_E_3",
+        "D_BASE_STATE",
+        "D_ABILITY",
+        "D_USE_30",
+        "D_RESULT_BASIC",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "readingScreens": 15,
+      "decisionScreens": 3,
+      "wordCharacters": 747,
+      "confirmationBoundary": "이 경로의 마지막 화면을 본 뒤에만 사건 완료/실제 수행 기억. 편집 로컬 참조이며 런타임 등록 아님.",
+      "actualOutcome": "기본 표에 두 목록이 한 기록 계통임을 실제 대조해 연결함. 작성·절단 시점은 여전히 모름.",
+      "laterCallbackKey": "D_BASIC",
+      "actorKnowledge": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "id": "D_I_BASE",
+      "branch": "D",
+      "method": "I",
+      "depth": "BASE",
+      "choices": {
+        "RESPONSIBILITY": "D",
+        "D_METHOD": "I",
+        "D_ABILITY": "SKIP"
+      },
+      "minimumStats": {},
+      "localScreenOrder": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "D_SETUP",
+        "D_METHOD",
+        "D_I_1",
+        "D_I_2",
+        "D_I_3",
+        "D_BASE_STATE",
+        "D_ABILITY",
+        "D_RESULT_BASE",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "readingScreens": 14,
+      "decisionScreens": 3,
+      "wordCharacters": 632,
+      "confirmationBoundary": "이 경로의 마지막 화면을 본 뒤에만 사건 완료/실제 수행 기억. 편집 로컬 참조이며 런타임 등록 아님.",
+      "actualOutcome": "수합 이력과 모르는 작성·절단 시점을 나눈 표. 두 목록 관계는 미확인으로 보존.",
+      "laterCallbackKey": "D_BASE",
+      "actorKnowledge": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "id": "D_I_BASIC",
+      "branch": "D",
+      "method": "I",
+      "depth": "BASIC",
+      "choices": {
+        "RESPONSIBILITY": "D",
+        "D_METHOD": "I",
+        "D_ABILITY": "USE"
+      },
+      "minimumStats": {
+        "지식": 30
+      },
+      "localScreenOrder": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "D_SETUP",
+        "D_METHOD",
+        "D_I_1",
+        "D_I_2",
+        "D_I_3",
+        "D_BASE_STATE",
+        "D_ABILITY",
+        "D_USE_30",
+        "D_RESULT_BASIC",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "readingScreens": 15,
+      "decisionScreens": 3,
+      "wordCharacters": 739,
+      "confirmationBoundary": "이 경로의 마지막 화면을 본 뒤에만 사건 완료/실제 수행 기억. 편집 로컬 참조이며 런타임 등록 아님.",
+      "actualOutcome": "기본 표에 두 목록이 한 기록 계통임을 실제 대조해 연결함. 작성·절단 시점은 여전히 모름.",
+      "laterCallbackKey": "D_BASIC",
+      "actorKnowledge": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    }
+  ],
+  "callbacks": [
+    {
+      "id": "APPROVED_CB4",
+      "status": "APPROVED_TEXT_CONNECTION_REVIEW",
+      "condition": "C08 완료·바룩 현장 참여·해당 편지 공개 범위. 기존 원문을 같은 방문에서 1회 재생; 상세 Core 연결은 검토 대상.",
+      "lines": [
+        "그 편지는 남은 부분 그대로 보관하고 있어.",
+        "잘린 말은 우리 짐작으로 채우지 않았고."
+      ]
+    },
+    {
+      "id": "A_BASE",
+      "status": "NEW_REVIEW",
+      "condition": "A 사본을 정리 도우미가 실제 수령함. 주인공이 돌아와 바룩에게 인계 위치를 알림. 바룩의 직접 목격으로 기록하지 않음.",
+      "lines": [
+        "사본을 찾기 목록에 같이 두었다고 했지. 이제 그 묶음을 찾으면 편지도 같이 보겠네."
+      ]
+    },
+    {
+      "id": "B_BASE",
+      "status": "NEW_REVIEW",
+      "condition": "B 기본 지지만 완료함. 재주30/42 미수행.",
+      "lines": [
+        "네가 맞춘 받침을 그대로 쓰고 있어. 접힌 데만 받쳐주면 글이 잘 보여."
+      ]
+    },
+    {
+      "id": "B_BASIC",
+      "status": "NEW_REVIEW",
+      "condition": "B 재주30 실제 완료, 재주42 미수행.",
+      "lines": [
+        "그 뒷받침 덕에 두 손을 비우고 읽고 있네."
+      ]
+    },
+    {
+      "id": "B_DEEP",
+      "status": "NEW_REVIEW",
+      "condition": "B 재주30→42 실제 완료, 보존 틀의 재열람 시험을 마침.",
+      "lines": [
+        "맞춰 둔 틀째 꺼내면 되더군. 다시 접지 않아도 읽을 수 있어."
+      ]
+    },
+    {
+      "id": "C_E_BASE",
+      "status": "NEW_REVIEW",
+      "condition": "C E 노래 실제 완성·바룩 현장 청취. I 가사는 인용하지 않음.",
+      "lines": [
+        "네가 처음 부른 두 줄 뒤에, 전해 달라는 말까지 남았지. 노래는 편지와 따로 두었어."
+      ]
+    },
+    {
+      "id": "C_I_BASE",
+      "status": "NEW_REVIEW",
+      "condition": "C I 노래 실제 완성·바룩 현장 청취. E 초안/가사는 기억하지 않음.",
+      "lines": [
+        "다 만들어서 들려준 그 노래, 편지와 다른 종이에 두었어."
+      ]
+    },
+    {
+      "id": "D_BASE",
+      "status": "NEW_REVIEW",
+      "condition": "D 기본 비교만 완료, 지식30 미수행.",
+      "lines": [
+        "확인한 수합 이력은 남기고, 두 목록의 관계는 보류해 두었지."
+      ]
+    },
+    {
+      "id": "D_BASIC",
+      "status": "NEW_REVIEW",
+      "condition": "D 지식30 실제 대조 및 기록계통 연결 완료.",
+      "lines": [
+        "두 목록이 따로 확인한 기록은 아니었지. 같은 내용을 두 번 세지 않게 표시해 두었어."
+      ]
+    }
+  ],
+  "schemaVersion": 3,
+  "manuscriptVersion": "C08_REPRESENTATIVE_v4_20261018",
+  "date": "2026-10-18",
+  "previousVersion": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Representative_Manuscripts_v3_20261018\\C08\\C08_review_draft_v3.json",
+  "editorialScope": {
+    "purpose": "표시 원고만으로 발견의 원인·공동 읽기·선택할 이유·실제 수행·결과·후속 인지가 이어지는지 다시 읽고, 실제 누락만 복원한다. 고정 분량 목표는 두지 않는다.",
+    "newRuntimeStableIds": [],
+    "unityChanged": false,
+    "localIdsAreRuntimeStableIds": false,
+    "lineApproval": "편지/봉투/Phase6 가사·바룩 반응/CB4는 출처가 확인된 기존 승인 표현. 공통 끝 바룩 대사는 이전 C08 검토문구를 보호하여 재사용한 것으로 별도 승인 원문이 아니다. 다른 수정 문장도 검토 후보이며 전체 원고의 사용자 최종 승인은 아니다.",
+    "cast": "최신 전문의 바룩·기존 정리 도우미를 유지. 로다를 필수 출석자로 추가하거나 선택 노래를 들었다고 기록하지 않는다.",
+    "noClaim": [
+      "정상 육성 도달",
+      "플레이 재미",
+      "심리 분류 타당성",
+      "Unity 적용",
+      "실제 플레이 검사",
+      "새 수치 보상 확정"
+    ]
+  },
+  "retiredEditorialNodes": [
+    {
+      "localId": "OPEN_QUESTION",
+      "reason": "다음 바룩 대사와 질문의 의미가 중복된다.",
+      "oldText": "이 말은 누구에게 전해 달라는 걸까요?"
+    },
+    {
+      "localId": "A_I_3",
+      "reason": "완성 후 바룩의 실제 대조 확인 발화로 통합한다.",
+      "oldText": "바룩이 완성된 사본을 원본과 대조했다. 봉투 안쪽의 말도 빠짐없이 남았다."
+    },
+    {
+      "localId": "B_I_2",
+      "reason": "받침을 내미는 실제 행동과 공통 올려보기로 연결한다.",
+      "oldText": "받침은 다 맞췄어요. 함께 올려봐 주시겠어요?"
+    }
+  ],
+  "evidencePresentationRequirements": {
+    "status": "원고 자료 요구. 그림/자료창 구현 완료 아님.",
+    "letterAndEnvelope": "공통 READ_LETTER/READ_ENVELOPE는 승인 글자 그대로. 봉투 앞 ‘마을’, 곧은 절단면까지만. 작가·수신자·사과 대상·절단 행위자·절단 원인·숨은 뒷문장 그림 금지.",
+    "basicSupport": "B 기본은 이미 글을 읽고 보관할 정상 받침. 재주30을 쓰지 않았다고 무너지거나 글이 사라지지 않는다.",
+    "comparison": {
+      "visibleInputs": "앞 목록과 뒤 목록의 서로 다른 표기, 그리고 그 표기를 풀이하는 기존 기록실 안내를 함께 확인할 수 있어야 한다.",
+      "performance": "지식30 직접 사용 시 앞/뒤 목록의 표기를 안내와 실제 대조하여 뒤 목록이 앞 기록을 옮긴 계통임을 확인한 뒤 새 비교표에 연결한다. 결과 대사만 갑자기 더 정확해지는 장면으로 대체하지 않는다.",
+      "exactSymbolWording": "앞/뒤 표기의 정확한 기호·안내 문면은 현재 입력 전문에 확정 현물이 없으므로 후속 자료 그림/표기 후보 미정이다. 이 원고는 새 기호나 날짜·서명을 확정하지 않는다.",
+      "commonTruth": "능력 미사용도 편지와 봉투의 공개 문구, 수합 이력/미확인 작성·절단 시점의 구분을 모두 얻는다. 계통 확인은 추가 정리 성과이며 필수 진실 독점이 아니다.",
+      "noInvention": "정확한 숫자·날짜·인명·이미 일어난 오집계를 새로 발명하지 않는다."
+    },
+    "textBoundary": "자료 보기 정책은 일반 나레이션과 구별해 추후 적용. 지금은 원고만 작성하며 실제 표시 기능을 주장하지 않는다."
+  },
+  "editorialAssessment": {
+    "novelist": "실제로 야장을 묶다가 발견한 인과, 공동 읽기 자세, 모르는 대상을 인정한 뒤 남길 것을 고르는 이유를 보강했다. 편지 끝을 채우는 질문복창이나 가사 선해설은 되살리지 않았다. C 노래·반응은 v3 그대로다.",
+    "gamePlanner": "네 책임과 여덟 E/I 수행, 세 직접 능력 선택 및 14경로 조건을 보존했다. A의 이동·실제 인계, B의 펼친 상태에서 틀로 이어지는 이유, D의 비교표 생성·두 번째 목록·표기 대조를 표시 원고에 연결했다.",
+    "remainingRisks": [
+      "A/B/D의 E/I 차이는 작업 중 교환과 완성 후 대조의 차이다. 실제 선택 이유·재미·심리 분류 타당성은 미검증이다.",
+      "목록의 정확 표기 기호와 안내 문면은 원자료 현물이 확정돼 있지 않다. 표시 원고에는 대조 행위와 해석 근거를 쓰되, 실제 자료 그림이 검증됐다고 주장하지 않는다.",
+      "재주30/42·지식30의 정상 육성 도달 및 실제 플레이는 미검증이다.",
+      "공통 끝 바룩 문구는 v3의 출처 상태를 그대로 보존한 이전 REVIEW 재사용이다. 신규 연결문과 전체 v4는 사용자 미승인 REVIEW이다.",
+      "작성자·사과 대상·절단 원인에 관한 작가용 설정 충돌은 그대로 보류한다. 공개 원고에서 어느 후보도 확정하지 않았다."
+    ]
+  }
+}

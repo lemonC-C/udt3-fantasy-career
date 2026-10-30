@@ -1,0 +1,71 @@
+{
+  "status": "EXACT_DIFFERENCES_RECORDED_ORIGINAL_ASSERTION_NOT_RELAXED",
+  "metadata": "N:\\개인\\0게임개발\\UDT3\\output\\exploration_balance_v21_20261021\\validation\\roundtrip_diagnostics\\ce5f9af4\\rt01.meta.json",
+  "metadata_sha256": "0f921689ff0731693bdbcd89c1462c091044f8d2f73975e0a628196a54f6f70b",
+  "before": {
+    "path": "N:\\개인\\0게임개발\\UDT3\\output\\exploration_balance_v21_20261021\\validation\\roundtrip_diagnostics\\ce5f9af4\\rt01.before.json",
+    "sha256": "05c5893f83761c6988dd32bd245438df5986221cd48416acf1e9e9848d74c9b8"
+  },
+  "after": {
+    "path": "N:\\개인\\0게임개발\\UDT3\\output\\exploration_balance_v21_20261021\\validation\\roundtrip_diagnostics\\ce5f9af4\\rt01.after.json",
+    "sha256": "a8901168d9cb9fd0bc8f8f0687c0c43320889378833e1b85ccdc6e66f65f5ebe"
+  },
+  "vector": {
+    "seed": 17,
+    "hours": 72,
+    "stat": 10,
+    "encounters": 1,
+    "moved": 10,
+    "camps": 0,
+    "collected": 0,
+    "battles": 1,
+    "escapes": 0,
+    "region": "W1",
+    "mode": "escape_first",
+    "outcome": "Retreat",
+    "campSafe": false,
+    "elapsed": 3.65
+  },
+  "observed_vector_count": 85,
+  "differences": [
+    {
+      "path": "$.explorationProgress.elapsedHours",
+      "kind": "value",
+      "before": {
+        "decimal": "3.6500000000000004",
+        "float64_bits": "400d333333333334"
+      },
+      "after": {
+        "decimal": "3.65",
+        "float64_bits": "400d333333333333"
+      },
+      "absolute_decimal_difference": "4E-16",
+      "float64_ulp_distance": 1
+    }
+  ],
+  "invariants": {
+    "rng": true,
+    "battle_definition": true,
+    "decisions": true,
+    "source_coordinates": true,
+    "exact_integer_counters": true,
+    "means_and_bases": true,
+    "profile": true,
+    "run_seed": true,
+    "life_and_receipts": true,
+    "player": true,
+    "trust_inventory": true,
+    "cards": true
+  },
+  "runtime_and_standalone_probe": {
+    "elapsedOriginalR": "3.6500000000000004",
+    "elapsedCopiedR": "3.65",
+    "elapsedOriginalBits": "400d333333333334",
+    "elapsedCopiedBits": "400d333333333333",
+    "doubleProbeJson": "{\"value\":3.6500000000000004}",
+    "doubleProbeCopiedJson": "{\"value\":3.65}",
+    "doubleProbeRestoredR": "3.65",
+    "doubleProbeRestoredBits": "400d333333333333"
+  },
+  "limitations": "This records one failed round trip; it does not prove resumed progression equivalence or all100 vectors. No production change, tolerance, original-save access or automatic PASS conversion."
+}

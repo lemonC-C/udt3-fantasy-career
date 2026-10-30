@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_COACHMAN_STAGE1_ROUTINE_B",
+  "npcId": "NPC_COACHMAN",
+  "activityId": "ACT_VISIT_COACHMAN",
+  "openingNodeId": "N_COACHMAN_STAGE1_ROUTINE_B_OPEN",
+  "requiredStage": 1,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "requiredCompletedSceneId": "DLG_COACHMAN_FIRST_VISIT",
+  "situationTitle": "네 쪽에서는 보였구나",
+  "situationText": "빈 수레가 고임목으로 고정된 채 서 있다. 말은 수레에 매여 있지 않다.\n바람에 덮개 끝이 흔들릴 때마다 금속 고리에 닿는 장면과 작은 소리를 함께 보여준다.\n실제 위험이나 고장은 없다. 가이오가 사소한 소리의 출처를 확인하는 생활 장면이다.\n정답을 맞히는 시험이 아니라 같은 물건을 서로 다른 자리에서 함께 보는 대화다.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_B_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 수레의 반대편에서 덮개를 정리하고 있다. 당신 쪽으로 늘어진 끝이 바람에 흔들린다."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "달그락."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“어, [플레이어 이름]. 잠깐만.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“또 어디서 소리가 나네. 네 쪽에서도 들려?”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_B_CHOICE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_B_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_COACHMAN_STAGE1_ROUTINE_B_LOOK_TOGETHER",
+          "text": "“네. 같이 찾아볼까요?”",
+          "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_B_REPLY_01"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE1_ROUTINE_B_COVER_RING",
+          "text": "“덮개가 저 고리를 건드리는 것 같아요.”",
+          "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_B_REPLY_02"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE1_ROUTINE_B_ATTENTIVE",
+          "text": "“수레가 서 있는데도 소리를 신경 쓰시네요.”",
+          "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_B_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_B_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“네. 같이 찾아볼까요?”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“좋아. 그 자리에서 들어봐.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“난 반대쪽을 볼게. 수레 밑으로 들어갈 일은 없고.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“어디 보자. 바람 불 때마다 나네.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_B_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“덮개가 저 고리를 건드리는 것 같아요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“어디? 아, 거기.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“내 쪽에서는 천에 가려서 안 보였네.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“잠깐만. 내가 이 끝을 잡아볼게.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_B_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“수레가 서 있는데도 소리를 신경 쓰시네요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“응. 길에서 처음 듣는 소리면 좀 곤란하거든.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그래서 서 있을 때 뭐가 달그락거리는지 알아두는 편이야.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“오늘은 안 움직여도 하나가 말이 많네.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_B_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 덮개 끝을 들어 고리에서 떼고 끈을 다시 정돈한다. 소리가 멎는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“됐어. 덮개가 고리를 치고 있었네.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "scope": "Explicit isolated Stage1 situation test only; not natural entry progression",
+    "sourceFile": "Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+    "sourceSha256": "391910f88ba6cd900846b623a9558033d0f33eab6dd5203f742b50fc890fab1a",
+    "sourceLines": [
+      296,
+      297,
+      298,
+      299,
+      304,
+      305,
+      306,
+      311,
+      312,
+      313,
+      314,
+      319,
+      320,
+      321,
+      322,
+      327,
+      328,
+      329,
+      330,
+      335,
+      336
+    ],
+    "stableIds": "Existing OWNER_APPROVED ledger",
+    "soundCuePolicy": "Central text placeholder, no audio asset"
+  }
+}

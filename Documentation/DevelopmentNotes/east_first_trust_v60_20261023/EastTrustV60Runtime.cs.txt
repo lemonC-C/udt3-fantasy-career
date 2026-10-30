@@ -1,0 +1,65 @@
+#if UNITY_EDITOR
+using System;using System.IO;using System.Reflection;using UnityEditor;using UnityEngine;using UDT3.Core;using UDT3.Runtime;using UDT3.State;using UDT3.ExplorationPreview;
+public static class EastTrustV60Runtime {
+const string O="N:/개인/0게임개발/UDT3/output/east_first_trust_v60_20261023/";const BindingFlags B=BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public;
+[Serializable]class Report{public bool pass;public int assertions,successes,failures,nextTurnAttempts,oldSaves;public string error,scope="EditMode actual encounter/turn-escape and serialization; no rendered UI";}
+static Report report=new Report();static void Check(bool ok,string text){report.assertions++;if(!ok)throw new Exception(text);}
+static RunState Copy(RunState run){Check(RunStateJsonSerializer.TrySerialize(run,out var json),"Serialize");Check(RunStateJsonSerializer.TryDeserialize(json,out var copy),"Deserialize");return copy;}
+public static void Execute(){try{Check(Application.productName=="EastTrustV60","Owned identity");var fixture=File.ReadAllText("N:/개인/0게임개발/UDT3/output/remaining_maps_v42_20261022/visual_evidence_20261022_051551/initial_fixture_save.json");
+for(int seed=1;seed<=40;seed++){Check(RunStateJsonSerializer.TryDeserialize(fixture,out var run),"Fixture");typeof(ExplorationProgressState).GetMethod("InitializeManual",B).Invoke(run.ExplorationProgress,new object[]{PreviewMapId.EastPasture,2,12});typeof(ExplorationProgressState).GetField("rngState",B).SetValue(run.ExplorationProgress,seed);Check(Math.Abs(run.ExplorationProgress.TilesPerDay-60)<1e-9&&Math.Abs(24/run.ExplorationProgress.TilesPerDay-.4)<1e-9,"Manual baseline2.5tiles/hour");
+for(int step=0;step<400&&!run.ExplorationProgress.EncounterPending;step++){var s=run.ExplorationProgress;if(s.IsFinished)break;if(s.CurrentMargin<1){Check(ExplorationSlotSession.Camp(run,out _),"Camp");continue;}var map=s.MapState;var dirs=new[]{Vector2Int.right,Vector2Int.up,Vector2Int.left,Vector2Int.down};bool moved=false;for(int j=0;j<4;j++){var d=dirs[(step+j)%4];if(!ExplorationPreviewMap.IsWalkable(map.Field,map.TileX+d.x,map.TileY+d.y,map.LayoutVersion))continue;Check(ManualExplorationSession.Move(run,d.x,d.y,out _),"Move");moved=true;break;}Check(moved,"Walkable neighbor");}
+Check(run.ExplorationProgress.EncounterPending,"Reach actual encounter");var original=JsonUtility.ToJson(run);var preview=Copy(run);Check(ExplorationSlotSession.BeginCombat(preview,out var shown,out var why),why);Check(shown!=null,"Preview battle");Check(JsonUtility.ToJson(run)==original,"Encounter visual preview does not mutate owner");Check(ExplorationSlotSession.BeginCombat(run,out var battle,out why),why);Check(run.ExplorationProgress.EnemyThreat==preview.ExplorationProgress.EnemyThreat&&battle.InitialVigor==shown.InitialVigor,"Preview and fight match");
+int beforeMargin=(int)(run.ExplorationProgress.CurrentMargin*10);int turn=battle.TurnIndex;
+Check(ExplorationSlotSession.TryEscapeCombat(run,turn,out bool escaped,out why),why);
+if(escaped){report.successes++;Check(run.ExplorationProgress.Phase==ExplorationPhase.Moving,"Success resumes field");Check((int)(run.ExplorationProgress.CurrentMargin*10)==beforeMargin,"Success preserves current margin");Check(run.ExplorationProgress.TryReplayCombat(out var saved)&&saved.Outcome==CombatOutcome.Retreat,"Successful escape replay");}
+else{report.failures++;Check(ExplorationSlotSession.RestoreCombat(run,out battle,out why),why);Check(battle.AwaitingAdvance&&battle.LastReceipt.EffectiveResponseValue==0,"Failed escape consumes action without defense");Check(battle.LastReceipt.ComposureLost==Math.Min(battle.InitialComposure,battle.LastReceipt.EnemyAxisValue),"Full enemy axis damage on failure");string before=JsonUtility.ToJson(run);Check(!ExplorationSlotSession.TryEscapeCombat(run,turn,out _,out _),"No repeated same-turn escape");Check(before==JsonUtility.ToJson(run),"Rejected double attempt has no RNG/time mutation");
+if(!battle.IsFinished){Check(ExplorationSlotSession.AdvanceCombatTurn(run,out why),why);Check(ExplorationSlotSession.TryEscapeCombat(run,turn+1,out _,out why),why);report.nextTurnAttempts++;}}
+var restored=Copy(run);Check(JsonUtility.ToJson(restored.ExplorationProgress)==JsonUtility.ToJson(run.ExplorationProgress),"Escape phase/margin/turn state restores exactly");}
+Check(report.successes>0&&report.failures>0,"Both probabilistic outcomes tested");foreach(var f in Directory.GetFiles("N:/개인/0게임개발/UDT3/output/quest_drops_v52_20261023/","seed_*_final.json")){Check(RunStateJsonSerializer.TryDeserialize(File.ReadAllText(f),out var old),"Old save remains valid");Copy(old);report.oldSaves++;}
+string[] regions={"E2","W1","S1","N1"};
+var fields=new[]{PreviewMapId.EastPasture,PreviewMapId.WestPasture,PreviewMapId.SouthPasture,PreviewMapId.EveningStarPath};
+for(int k=0;k<4;k++){
+ Check(RunStateJsonSerializer.TryDeserialize(fixture,out var entry),"Direction fixture");var state=entry.ExplorationProgress;
+ Check(ExplorationSlotSession.TryGetRegion(regions[k],out var region),"Registered direction");
+ typeof(TrustQuestState).GetMethod("SetExplorationTarget",B).Invoke(entry.TrustQuests,new object[]{state.HalfMonthOffset,state.SlotIndex,regions[k]});
+ foreach(string name in new[]{"regionId","resourceId","resourceName","unit"}){
+ object value=name=="regionId"?region.Id:name=="resourceId"?region.ResourceId:name=="resourceName"?region.ResourceName:region.Unit;
+ typeof(ExplorationProgressState).GetField(name,B).SetValue(state,value);}
+ var spawn=(Vector2Int)typeof(ManualExplorationSession).GetMethod("VillageEntryTile",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{fields[k]});
+ typeof(ExplorationProgressState).GetMethod("InitializeManual",B).Invoke(state,new object[]{fields[k],spawn.x,spawn.y});
+ Check(ExplorationProgressState.Validate(entry),"Direction state valid "+regions[k]);
+ var restored=Copy(entry);Check(restored.ExplorationProgress.MapState.Field==fields[k],"Direction restores "+regions[k]);
+}
+Check(Math.Abs(ExplorationMaterialDrops.Probability(10)-.4/(18.4/1.5))<1e-9,"Time based discovery baseline");
+Check(Math.Abs(ExplorationSlotSession.EncounterProbabilityForStep(.4)-.4/18.8)<1e-9,"Reduced per-step encounter probability");var labelObject=new GameObject("v58 label-only audit");labelObject.SetActive(false);
+try{var host=labelObject.AddComponent<UDT3.DebugTools.HalfMonthPlanPlayTest>();
+ var nameMethod=typeof(UDT3.DebugTools.HalfMonthPlanPlayTest).GetMethod("ExplorationRegionName",B);
+ string[] names={"동쪽","서쪽","남쪽","북쪽"};
+ for(int k=0;k<4;k++)Check((string)nameMethod.Invoke(host,new object[]{regions[k]})==names[k],"Calendar direction label "+regions[k]);
+}finally{UnityEngine.Object.DestroyImmediate(labelObject);}
+for(int i=10;i<=100;i+=10){double hours=24/(60+.9*(i-10));
+ Check(Math.Abs(ExplorationMaterialDrops.Probability(10,hours)/hours-1/ExplorationMaterialDrops.MeanMovingHoursBetweenDiscoveries)<1e-9,"Discovery rate independent of movement execution");}
+var catalog=UnityEditor.AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");
+string[] questIds={TrustQuestDefinitions.PhoebeFirstQuestId,TrustQuestDefinitions.BaruchFirstQuestId,TrustQuestDefinitions.JoannaFirstQuestId};
+foreach(var id in questIds){var q=TrustQuestDefinitions.Find(id);var owner=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00");
+var relation=owner.RelationStates.GetOrCreate(q.NpcId);Check(relation.TryAddFamiliarity(29,0),"Affinity fixture29");
+Check(TrustQuestService.SynchronizeArrivals(owner,"audit29",out _,out _),"Sync29");Check(!owner.TrustQuests.IsAvailable(id),"No early quest");
+Check(relation.TryAddFamiliarity(1,1),"Affinity30");Check(TrustQuestService.SynchronizeArrivals(owner,"audit30",out _,out _),"Sync30");Check(owner.TrustQuests.IsAvailable(id),"Issue at30 "+id);
+Check(TrustQuestDialogueDefinition.CreateSystem(q).FindNode("request_received")!=null,"Factual fallback");
+Check(TrustQuestService.TryAcquireMaterial(owner,q.ResourceId,q.Quantity-1,"stock-before","E2",out _,out _),"Preserved old source stock");
+var context=new TrustQuestHandoverContext(owner.RunId,q.NpcId,q.HandoverSceneId,"receiver",true,true);
+Check(!TrustQuestService.CanHandOver(owner,id,context,out _),"Reject insufficient");
+Check(TrustQuestService.TryMarkRead(owner,id,out _),"Read");
+Check(TrustQuestService.TryAcquireMaterial(owner,q.ResourceId,1,"last-item","E1",out _,out _),"One item");
+Check(TrustQuestService.CanHandOver(owner,id,context,out _),"Exact stock");
+Check(TrustQuestService.TryComplete(owner,id,context,owner.TrustQuests.InventoryRevision,out var receipt,out var why),why);
+Check(owner.TrustQuests.GetQuantity(q.ResourceId)==0&&owner.TrustQuests.GetTrustStars(q.NpcId)==1&&relation.Familiarity==32,"Exact debit/star/affinity");
+int revision=owner.TrustQuests.InventoryRevision;TrustQuestService.TryComplete(owner,id,context,revision,out _,out _);
+Check(revision==owner.TrustQuests.InventoryRevision&&relation.Familiarity==32,"No duplicate reward");Copy(owner);
+PlanActivityCard lesson=null;foreach(var a in catalog.Cards)if(a.ModeId.Value=="LEARN"&&a.OwnerNpcId.Value==q.NpcId)lesson=a;
+Check(lesson!=null&&ActivityAccessEvaluator.IsAvailable(lesson,owner.PlayerState,owner.MemoryState,owner.RelationStates,owner.RoutineDialogue,0,owner.TrustQuests),"Existing lesson unlock "+id);
+Check(ExplorationMaterialDrops.Find(q.ResourceId)!=null,"Discoverable resource");}
+Check(TrustQuestState.IsRegisteredExplorationRegion("E1")&&ExplorationSlotSession.TryGetRegion("E1",out _),"East target registration");
+report.pass=true;}catch(Exception e){report.error=e.ToString();}File.WriteAllText(O+"runtime_result.json",JsonUtility.ToJson(report,true));EditorApplication.Exit(report.pass?0:1);}
+}
+#endif

@@ -1,0 +1,861 @@
+{
+  "date": "2026-10-20",
+  "status": "v6 INITIAL PROPOSAL; user-confirmed paths/menu preserved; no runtime implementation",
+  "coefficients": {
+    "speed_tiles_per_day": "100+1.5*(E-10)",
+    "M": "floor((E+I+L)/3)",
+    "margin_units_per_tile": 0.1,
+    "camp_hours": 6,
+    "candidate_per_new_tile": 0.05,
+    "find_probability": "0.25+0.006*(I-10)",
+    "escape_probability": "0.20+0.006*(L-10)",
+    "escape_hours": 0.25,
+    "battle_hours": 1,
+    "new_encounter_min_hours": 1.25,
+    "max_encounters_per_outing": 1,
+    "tracked_resource_focus_weight": 0.8
+  },
+  "regions": [
+    {
+      "id": "E1",
+      "direction": "동쪽",
+      "theme": "초장",
+      "index": 1,
+      "through_length": 70,
+      "entry_distance": 0,
+      "next_boundary_distance": 70,
+      "target_local_unique_path_total_tiles": 1000,
+      "encounter_p_per100_new_tiles": 0.04,
+      "resources": [
+        {
+          "resource_id": "MODEL_RESOURCE_05",
+          "name": "들박하 잎",
+          "bundle": 6,
+          "unit": "장",
+          "ambient_weight": 1
+        },
+        {
+          "resource_id": "MODEL_RESOURCE_08",
+          "name": "온전한 떨어진 큰 깃털",
+          "bundle": 3,
+          "unit": "개",
+          "ambient_weight": 1
+        },
+        {
+          "resource_id": "MODEL_RESOURCE_10",
+          "name": "마른 짚풀 묶음",
+          "bundle": 3,
+          "unit": "묶음",
+          "ambient_weight": 1
+        }
+      ],
+      "parcels": [],
+      "safe_no_encounter_tile_offsets": [],
+      "chests": [
+        {
+          "id": "E1_CHEST_A",
+          "route": "main",
+          "offset": 40,
+          "gold": 4,
+          "target_route_global_distance": 40
+        },
+        {
+          "id": "E1_CHEST_B",
+          "route": "local",
+          "offset": 220,
+          "gold": 8,
+          "target_route_global_distance": 220
+        }
+      ],
+      "quest_keys": [
+        "뵈뵈_1",
+        "바룩_1",
+        "요안나_1"
+      ]
+    },
+    {
+      "id": "E2",
+      "direction": "동쪽",
+      "theme": "숲길",
+      "index": 2,
+      "through_length": 100,
+      "entry_distance": 70,
+      "next_boundary_distance": 170,
+      "target_local_unique_path_total_tiles": 1000,
+      "encounter_p_per100_new_tiles": 0.05,
+      "resources": [
+        {
+          "resource_id": "MODEL_RESOURCE_02",
+          "name": "송진 덩이",
+          "bundle": 2,
+          "unit": "개",
+          "ambient_weight": 1
+        },
+        {
+          "resource_id": "MODEL_RESOURCE_12",
+          "name": "물건 포장용 마른 덩굴줄기",
+          "bundle": 5,
+          "unit": "가닥",
+          "ambient_weight": 1
+        },
+        {
+          "resource_id": "MODEL_RESOURCE_14",
+          "name": "산딸기",
+          "bundle": 1,
+          "unit": "작은 바구니 분량",
+          "ambient_weight": 1
+        },
+        {
+          "resource_id": "MODEL_RESOURCE_17",
+          "name": "질긴 덩굴 껍질 섬유",
+          "bundle": 3,
+          "unit": "묶음",
+          "ambient_weight": 1
+        },
+        {
+          "resource_id": "MODEL_RESOURCE_21",
+          "name": "화살대 연습용 곧은 마른 가지",
+          "bundle": 6,
+          "unit": "개",
+          "ambient_weight": 1
+        },
+        {
+          "resource_id": "MODEL_RESOURCE_23",
+          "name": "마른 단단한 열매껍질",
+          "bundle": 8,
+          "unit": "개",
+          "ambient_weight": 1
+        }
+      ],
+      "parcels": [],
+      "safe_no_encounter_tile_offsets": [],
+      "chests": [
+        {
+          "id": "E2_CHEST_A",
+          "route": "main",
+          "offset": 60,
+          "gold": 6,
+          "target_route_global_distance": 130
+        },
+        {
+          "id": "E2_CHEST_B",
+          "route": "local",
+          "offset": 250,
+          "gold": 10,
+          "target_route_global_distance": 320
+        }
+      ],
+      "quest_keys": [
+        "이드로_2",
+        "루디아_1",
+        "마르다_1",
+        "후람_1",
+        "다비다_1",
+        "에단_1",
+        "로다_1"
+      ]
+    },
+    {
+      "id": "E3",
+      "direction": "동쪽",
+      "theme": "호수",
+      "index": 3,
+      "through_length": 130,
+      "entry_distance": 170,
+      "next_boundary_distance": 300,
+      "target_local_unique_path_total_tiles": 1000,
+      "encounter_p_per100_new_tiles": 0.06,
+      "resources": [
+        {
+          "resource_id": "MODEL_RESOURCE_06",
+          "name": "마른 왕골 줄기",
+          "bundle": 4,
+          "unit": "대",
+          "ambient_weight": 1
+        },
+        {
+          "resource_id": "MODEL_RESOURCE_07",
+          "name": "부들 꽃솜 묶음",
+          "bundle": 3,
+          "unit": "묶음",
+          "ambient_weight": 1
+        },
+        {
+          "resource_id": "MODEL_RESOURCE_11",
+          "name": "곧은 갈대",
+          "bundle": 2,
+          "unit": "대",
+          "ambient_weight": 1
+        }
+      ],
+      "parcels": [],
+      "safe_no_encounter_tile_offsets": [],
+      "chests": [
+        {
+          "id": "E3_CHEST_A",
+          "route": "main",
+          "offset": 80,
+          "gold": 8,
+          "target_route_global_distance": 250
+        },
+        {
+          "id": "E3_CHEST_B",
+          "route": "local",
+          "offset": 280,
+          "gold": 12,
+          "target_route_global_distance": 450
+        }
+      ],
+      "quest_keys": [
+        "뵈뵈_2",
+        "브나야_1",
+        "요안나_2"
+      ]
+    },
+    {
+      "id": "W1",
+      "direction": "서쪽",
+      "theme": "초장",
+      "index": 1,
+      "through_length": 80,
+      "entry_distance": 0,
+      "next_boundary_distance": 80,
+      "target_local_unique_path_total_tiles": 1000,
+      "encounter_p_per100_new_tiles": 0.04,
+      "resources": [
+        {
+          "resource_id": "MODEL_RESOURCE_03",
+          "name": "부드러운 마른풀 묶음",
+          "bundle": 3,
+          "unit": "묶음",
+          "ambient_weight": 1
+        }
+      ],
+      "parcels": [],
+      "safe_no_encounter_tile_offsets": [],
+      "chests": [
+        {
+          "id": "W1_CHEST_A",
+          "route": "main",
+          "offset": 50,
+          "gold": 4,
+          "target_route_global_distance": 50
+        },
+        {
+          "id": "W1_CHEST_B",
+          "route": "local",
+          "offset": 230,
+          "gold": 8,
+          "target_route_global_distance": 230
+        }
+      ],
+      "quest_keys": [
+        "가이오_1"
+      ]
+    },
+    {
+      "id": "W2",
+      "direction": "서쪽",
+      "theme": "숲길",
+      "index": 2,
+      "through_length": 110,
+      "entry_distance": 80,
+      "next_boundary_distance": 190,
+      "target_local_unique_path_total_tiles": 1000,
+      "encounter_p_per100_new_tiles": 0.06,
+      "resources": [
+        {
+          "resource_id": "MODEL_RESOURCE_19",
+          "name": "곧은 나뭇가지",
+          "bundle": 4,
+          "unit": "개",
+          "ambient_weight": 1
+        }
+      ],
+      "parcels": [],
+      "safe_no_encounter_tile_offsets": [],
+      "chests": [
+        {
+          "id": "W2_CHEST_A",
+          "route": "main",
+          "offset": 65,
+          "gold": 6,
+          "target_route_global_distance": 145
+        },
+        {
+          "id": "W2_CHEST_B",
+          "route": "local",
+          "offset": 260,
+          "gold": 10,
+          "target_route_global_distance": 340
+        }
+      ],
+      "quest_keys": [
+        "디도_1"
+      ]
+    },
+    {
+      "id": "W3",
+      "direction": "서쪽",
+      "theme": "성벽",
+      "index": 3,
+      "through_length": 130,
+      "entry_distance": 190,
+      "next_boundary_distance": 320,
+      "target_local_unique_path_total_tiles": 1000,
+      "encounter_p_per100_new_tiles": 0.1,
+      "resources": [],
+      "parcels": [
+        {
+          "quest_key": "브나야_2",
+          "item": "순찰등 차광판",
+          "quantity": 2,
+          "unit": "개",
+          "offset": 30,
+          "global_distance": 220,
+          "model_item_id": "MODEL_PREPARED_04"
+        },
+        {
+          "quest_key": "마르다_2",
+          "item": "마르다가 회수를 부탁받은 손님 짐",
+          "quantity": 1,
+          "unit": "봉인 꾸러미",
+          "offset": 70,
+          "global_distance": 260,
+          "model_item_id": "MODEL_PREPARED_09"
+        }
+      ],
+      "safe_no_encounter_tile_offsets": [
+        30,
+        70
+      ],
+      "chests": [
+        {
+          "id": "W3_CHEST_A",
+          "route": "main",
+          "offset": 80,
+          "gold": 8,
+          "target_route_global_distance": 270
+        },
+        {
+          "id": "W3_CHEST_B",
+          "route": "local",
+          "offset": 280,
+          "gold": 12,
+          "target_route_global_distance": 470
+        }
+      ],
+      "quest_keys": [
+        "브나야_2",
+        "마르다_2"
+      ]
+    },
+    {
+      "id": "W4",
+      "direction": "서쪽",
+      "theme": "성 광장",
+      "index": 4,
+      "through_length": 140,
+      "entry_distance": 320,
+      "next_boundary_distance": 460,
+      "target_local_unique_path_total_tiles": 1000,
+      "encounter_p_per100_new_tiles": 0.08,
+      "resources": [],
+      "parcels": [
+        {
+          "quest_key": "이드로_3",
+          "item": "게시판용 연결쇠",
+          "quantity": 4,
+          "unit": "개",
+          "offset": 20,
+          "global_distance": 340,
+          "model_item_id": "MODEL_PREPARED_01"
+        },
+        {
+          "quest_key": "뵈뵈_3",
+          "item": "교체용 약초 건조망",
+          "quantity": 2,
+          "unit": "장",
+          "offset": 35,
+          "global_distance": 355,
+          "model_item_id": "MODEL_PREPARED_03"
+        },
+        {
+          "quest_key": "바룩_2",
+          "item": "표기가 없는 제본용 종이",
+          "quantity": 12,
+          "unit": "장",
+          "offset": 45,
+          "global_distance": 365,
+          "model_item_id": "MODEL_PREPARED_06"
+        },
+        {
+          "quest_key": "요안나_3",
+          "item": "습기 차단용 천",
+          "quantity": 2,
+          "unit": "장",
+          "offset": 55,
+          "global_distance": 375,
+          "model_item_id": "MODEL_PREPARED_07"
+        },
+        {
+          "quest_key": "루디아_3",
+          "item": "생활용 그릇 견본",
+          "quantity": 3,
+          "unit": "개",
+          "offset": 65,
+          "global_distance": 385,
+          "model_item_id": "MODEL_PREPARED_08"
+        },
+        {
+          "quest_key": "마르다_3",
+          "item": "뚜껑이 있는 작은 식기",
+          "quantity": 3,
+          "unit": "세트",
+          "offset": 75,
+          "global_distance": 395,
+          "model_item_id": "MODEL_PREPARED_10"
+        },
+        {
+          "quest_key": "다비다_3",
+          "item": "예약 수선용 천",
+          "quantity": 2,
+          "unit": "장",
+          "offset": 85,
+          "global_distance": 405,
+          "model_item_id": "MODEL_PREPARED_11"
+        },
+        {
+          "quest_key": "디도_3",
+          "item": "완충용 가죽",
+          "quantity": 3,
+          "unit": "장",
+          "offset": 100,
+          "global_distance": 420,
+          "model_item_id": "MODEL_PREPARED_12"
+        },
+        {
+          "quest_key": "에단_3",
+          "item": "미리 주문한 여분 활줄",
+          "quantity": 2,
+          "unit": "개",
+          "offset": 115,
+          "global_distance": 435,
+          "model_item_id": "MODEL_PREPARED_13"
+        }
+      ],
+      "safe_no_encounter_tile_offsets": [
+        20,
+        35,
+        45,
+        55,
+        65,
+        75,
+        85,
+        100,
+        115
+      ],
+      "chests": [
+        {
+          "id": "W4_CHEST_A",
+          "route": "main",
+          "offset": 85,
+          "gold": 10,
+          "target_route_global_distance": 405
+        },
+        {
+          "id": "W4_CHEST_B",
+          "route": "local",
+          "offset": 290,
+          "gold": 14,
+          "target_route_global_distance": 610
+        }
+      ],
+      "quest_keys": [
+        "이드로_3",
+        "뵈뵈_3",
+        "바룩_2",
+        "요안나_3",
+        "루디아_3",
+        "마르다_3",
+        "다비다_3",
+        "디도_3",
+        "에단_3"
+      ]
+    },
+    {
+      "id": "S1",
+      "direction": "남쪽",
+      "theme": "초장",
+      "index": 1,
+      "through_length": 80,
+      "entry_distance": 0,
+      "next_boundary_distance": 80,
+      "target_local_unique_path_total_tiles": 1000,
+      "encounter_p_per100_new_tiles": 0.05,
+      "resources": [
+        {
+          "resource_id": "MODEL_RESOURCE_01",
+          "name": "질긴 풀줄기 묶음",
+          "bundle": 3,
+          "unit": "묶음",
+          "ambient_weight": 1
+        }
+      ],
+      "parcels": [],
+      "safe_no_encounter_tile_offsets": [],
+      "chests": [
+        {
+          "id": "S1_CHEST_A",
+          "route": "main",
+          "offset": 50,
+          "gold": 4,
+          "target_route_global_distance": 50
+        },
+        {
+          "id": "S1_CHEST_B",
+          "route": "local",
+          "offset": 230,
+          "gold": 8,
+          "target_route_global_distance": 230
+        }
+      ],
+      "quest_keys": [
+        "이드로_1"
+      ]
+    },
+    {
+      "id": "S2",
+      "direction": "남쪽",
+      "theme": "광야",
+      "index": 2,
+      "through_length": 150,
+      "entry_distance": 80,
+      "next_boundary_distance": 230,
+      "target_local_unique_path_total_tiles": 1000,
+      "encounter_p_per100_new_tiles": 0.08,
+      "resources": [
+        {
+          "resource_id": "MODEL_RESOURCE_04",
+          "name": "두꺼운 섬유줄기 묶음",
+          "bundle": 2,
+          "unit": "묶음",
+          "ambient_weight": 1
+        },
+        {
+          "resource_id": "MODEL_RESOURCE_15",
+          "name": "연마석 원석",
+          "bundle": 2,
+          "unit": "개",
+          "ambient_weight": 1
+        },
+        {
+          "resource_id": "MODEL_RESOURCE_20",
+          "name": "둥근 돌",
+          "bundle": 2,
+          "unit": "개",
+          "ambient_weight": 1
+        },
+        {
+          "resource_id": "MODEL_RESOURCE_22",
+          "name": "부싯돌 견본",
+          "bundle": 2,
+          "unit": "개",
+          "ambient_weight": 1
+        }
+      ],
+      "parcels": [],
+      "safe_no_encounter_tile_offsets": [],
+      "chests": [
+        {
+          "id": "S2_CHEST_A",
+          "route": "main",
+          "offset": 90,
+          "gold": 6,
+          "target_route_global_distance": 170
+        },
+        {
+          "id": "S2_CHEST_B",
+          "route": "local",
+          "offset": 300,
+          "gold": 10,
+          "target_route_global_distance": 380
+        }
+      ],
+      "quest_keys": [
+        "가이오_2",
+        "후람_2",
+        "디도_2",
+        "에단_2"
+      ]
+    },
+    {
+      "id": "S3",
+      "direction": "남쪽",
+      "theme": "갈라진 바다",
+      "index": 3,
+      "through_length": 170,
+      "entry_distance": 230,
+      "next_boundary_distance": 400,
+      "target_local_unique_path_total_tiles": 1000,
+      "encounter_p_per100_new_tiles": 0.1,
+      "resources": [
+        {
+          "resource_id": "MODEL_RESOURCE_13",
+          "name": "거래 견본용 굵은 소금 결정",
+          "bundle": 3,
+          "unit": "덩이",
+          "ambient_weight": 1
+        },
+        {
+          "resource_id": "MODEL_RESOURCE_16",
+          "name": "철모래 주머니",
+          "bundle": 1,
+          "unit": "주머니",
+          "ambient_weight": 1
+        },
+        {
+          "resource_id": "MODEL_RESOURCE_18",
+          "name": "온전한 빈 조개껍데기",
+          "bundle": 3,
+          "unit": "개",
+          "ambient_weight": 1
+        }
+      ],
+      "parcels": [],
+      "safe_no_encounter_tile_offsets": [],
+      "chests": [
+        {
+          "id": "S3_CHEST_A",
+          "route": "main",
+          "offset": 100,
+          "gold": 8,
+          "target_route_global_distance": 330
+        },
+        {
+          "id": "S3_CHEST_B",
+          "route": "local",
+          "offset": 320,
+          "gold": 12,
+          "target_route_global_distance": 550
+        }
+      ],
+      "quest_keys": [
+        "루디아_2",
+        "후람_3",
+        "다비다_2",
+        "로다_2"
+      ]
+    },
+    {
+      "id": "N1",
+      "direction": "북쪽",
+      "theme": "저녁별길",
+      "index": 1,
+      "through_length": 100,
+      "entry_distance": 0,
+      "next_boundary_distance": 100,
+      "target_local_unique_path_total_tiles": 1000,
+      "encounter_p_per100_new_tiles": 0.1,
+      "resources": [
+        {
+          "resource_id": "MODEL_RESOURCE_09",
+          "name": "얇고 투명한 운모 조각",
+          "bundle": 2,
+          "unit": "개",
+          "ambient_weight": 1
+        }
+      ],
+      "parcels": [],
+      "safe_no_encounter_tile_offsets": [],
+      "chests": [
+        {
+          "id": "N1_CHEST_A",
+          "route": "main",
+          "offset": 60,
+          "gold": 4,
+          "target_route_global_distance": 60
+        },
+        {
+          "id": "N1_CHEST_B",
+          "route": "local",
+          "offset": 250,
+          "gold": 8,
+          "target_route_global_distance": 250
+        }
+      ],
+      "quest_keys": [
+        "바룩_3"
+      ]
+    },
+    {
+      "id": "N2",
+      "direction": "북쪽",
+      "theme": "골고다",
+      "index": 2,
+      "through_length": 120,
+      "entry_distance": 100,
+      "next_boundary_distance": 220,
+      "target_local_unique_path_total_tiles": 1000,
+      "encounter_p_per100_new_tiles": 0.12,
+      "resources": [],
+      "parcels": [
+        {
+          "quest_key": "브나야_3",
+          "item": "길등 맞춤 받침쇠",
+          "quantity": 1,
+          "unit": "개",
+          "offset": 35,
+          "global_distance": 135,
+          "model_item_id": "MODEL_PREPARED_05"
+        }
+      ],
+      "safe_no_encounter_tile_offsets": [
+        35
+      ],
+      "chests": [
+        {
+          "id": "N2_CHEST_A",
+          "route": "main",
+          "offset": 70,
+          "gold": 6,
+          "target_route_global_distance": 170
+        },
+        {
+          "id": "N2_CHEST_B",
+          "route": "local",
+          "offset": 270,
+          "gold": 10,
+          "target_route_global_distance": 370
+        }
+      ],
+      "quest_keys": [
+        "브나야_3"
+      ]
+    },
+    {
+      "id": "N3",
+      "direction": "북쪽",
+      "theme": "죽음길",
+      "index": 3,
+      "through_length": 130,
+      "entry_distance": 220,
+      "next_boundary_distance": 350,
+      "target_local_unique_path_total_tiles": 1000,
+      "encounter_p_per100_new_tiles": 0.14,
+      "resources": [],
+      "parcels": [
+        {
+          "quest_key": "가이오_3",
+          "item": "맞춤 예비 결속띠",
+          "quantity": 1,
+          "unit": "꾸러미",
+          "offset": 45,
+          "global_distance": 265,
+          "model_item_id": "MODEL_PREPARED_02"
+        }
+      ],
+      "safe_no_encounter_tile_offsets": [
+        45
+      ],
+      "chests": [
+        {
+          "id": "N3_CHEST_A",
+          "route": "main",
+          "offset": 80,
+          "gold": 8,
+          "target_route_global_distance": 300
+        },
+        {
+          "id": "N3_CHEST_B",
+          "route": "local",
+          "offset": 280,
+          "gold": 12,
+          "target_route_global_distance": 500
+        }
+      ],
+      "quest_keys": [
+        "가이오_3"
+      ]
+    },
+    {
+      "id": "N4",
+      "direction": "북쪽",
+      "theme": "빛의 하늘길",
+      "index": 4,
+      "through_length": 150,
+      "entry_distance": 350,
+      "next_boundary_distance": 500,
+      "target_local_unique_path_total_tiles": 1000,
+      "encounter_p_per100_new_tiles": 0.1,
+      "resources": [],
+      "parcels": [
+        {
+          "quest_key": "로다_3",
+          "item": "로다에게 반환할 작은 금속 종",
+          "quantity": 3,
+          "unit": "개",
+          "offset": 45,
+          "global_distance": 395,
+          "model_item_id": "MODEL_PREPARED_14"
+        }
+      ],
+      "safe_no_encounter_tile_offsets": [
+        45
+      ],
+      "chests": [
+        {
+          "id": "N4_CHEST_A",
+          "route": "main",
+          "offset": 90,
+          "gold": 10,
+          "target_route_global_distance": 440
+        },
+        {
+          "id": "N4_CHEST_B",
+          "route": "local",
+          "offset": 300,
+          "gold": 14,
+          "target_route_global_distance": 650
+        }
+      ],
+      "quest_keys": [
+        "로다_3"
+      ]
+    }
+  ],
+  "route_policy": {
+    "selection": "Choose direction plus target region before departure; track up to3 quests in that direction. Default target is farthest tracked region. Without quests choose a target region for free exploration. Calculations add no year/stat unlock gate and assume the selected target is available; actual unlock presentation is not specified.",
+    "transit": "Cross each preceding region main road exactly its through_length tiles. Transit may gather/check real main nodes. On entering target, follow its fixed unique1000tile exploration path, whose first through_length tiles coincide with its main road, and whose remaining tiles branch within that region. Do not advance automatically to next theme when target is fixed.",
+    "identity": "Every tile has direction+region+main/local+offset identity. No same-outing rerolls on backtracking/camp/save-load. Region length in table means through-road length, not all explorable tiles.",
+    "local_end": "At local route end, no repeated loot or encounter rolls while stationary. This end is beyond maximum940tile movement under current caps; wait to automatic time end.",
+    "regeneration": "For calculation and initial v6 operation proposal, ordinary resources refresh once at a new exploration activity. This is not daily/camp refresh. Tagged parcels require active quest; acquired copies not duplicated while still owned; opened chests never refresh in five-year run.",
+    "loot_pool": "If this region has eligible common resources, q.05 generates ordinary candidate, insight finds it. With missing tracked eligible items,80percent weighted branch picks uniformly from DISTINCT still-needed resource IDs,20percent uses equal ambient resource weights. Recalculate missing status after every grant using aggregate requirements minus real current stock. Without missing tracked eligible IDs use100percent ambient. Other regions get ambient only. No resources in a pool means no general item grant.",
+    "parcel": "Reach recorded node with quest active and parcel not yet acquired => automatically grant exact existing required quantity; no q/p_find roll, no extra time, no spending.",
+    "encounter_order": "At prospective fresh tile boundary: ensure enough current margin for movement/camp first. If time>=1.25h and no prior encounter and tile is not a safe parcel node, draw fixed per-tile map hazard BEFORE moving into that tile. Persist its checked/result flag even if not yet entered, so a camp/save-load cannot reroll it. Show 싸운다/도망친다 on trigger. Resolve combat/escape; on return/faint do not enter prospective tile. Then if time/margin allow, pay tile movement time+0.1, enter tile, process ordinary loot/chest/parcel. If combat leaves margin0, camp before the next tile; field0 is not rounded into battle.",
+    "risk": "h=1-(1-p100)^(1/100) on fresh prospective tile transitions; no stat multiplier. Capped at1encounter. Camping/stationary time has no new rolls. Only the designated pickup-node tiles are excluded, including outdoor delivery boxes, not entire regions. More execution can increase total exposure through more distance.",
+    "chests": "Each actual chest1check/outing at reached node; same insight p. Opened flag+Gold saved atomically. Each chest once/five-year run. Secondary chest requires selecting that region for exploration; normal transit does not traverse its branch."
+  },
+  "preserved_quest_counts": {
+    "npc_count": 13,
+    "quest_count": 39,
+    "natural_quest_count": 25,
+    "prepared_quest_count": 14,
+    "shared_natural_resource_count": 23,
+    "branch_segments_used": 14,
+    "unique_theme_names": 11,
+    "by_direction": {
+      "남쪽": 9,
+      "동쪽": 13,
+      "서쪽": 13,
+      "북쪽": 4
+    },
+    "original_normal_search_units": 51,
+    "original_one_unit_quests": 27,
+    "original_two_unit_quests": 12,
+    "overview_crosschecked_rows": 39,
+    "common_resource_table_crosschecked_rows": 23
+  },
+  "combat_scenarios": "Actual victory/retreat/faint probabilities unspecified. Simulate either no encounter or explicit scripted outcome and margin-loss inputs; report as conditional sensitivity, not calibrated battle balance.",
+  "economy_chest_gold_cap": 240
+}

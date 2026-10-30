@@ -1,0 +1,75 @@
+﻿using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using System.Security.Cryptography;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
+using UnityEngine.Profiling;
+using UDT3.UI;
+using UDT3.DebugTools;
+namespace UDT3.OwnedAudit {
+public sealed class WindowsV89Probe:MonoBehaviour {
+ const string Flag="-udt3AuditV89";
+ string folder,stage="idle";Command pending;int frame;double at,next;Mouse mouse;Keyboard keyboard;Vector2 point;string shot;
+ readonly List<string> errors=new List<string>();readonly List<float> samples=new List<float>();
+ [Serializable]public sealed class Command{public string id,action,target,text,file,key;public float x,y,hold=.15f;}
+ [Serializable]public sealed class Item{public string text,name,path;public bool interactable;public float x,y,width,height,alpha;}
+ [Serializable]public sealed class Sound{public string name,clip;public bool playing,loop;public float volume,time;}
+ [Serializable]public sealed class Status{public string utc,scene,flow,host,stage,company,product,persistent,savePath,saveSha;public int pid,frame,width,height;public bool focused,blocked,transitioning,playing=true;public float fpsMean,fpsLow;public long allocatedBytes;public Item[] buttons;public string[] texts,errors;public Sound[] audio;}
+ [Serializable]public sealed class Result{public string id,action,state,message;public bool success;}
+ [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]static void Opt(){
+  var args=Environment.GetCommandLineArgs();int i=Array.IndexOf(args,Flag);if(Application.isEditor||i<0)return;
+  if(Application.companyName!="UDT3_AutomatedAudit"||Application.productName!="WindowsDemoV89QA"||i+1>=args.Length)throw new InvalidOperationException("Owned V89 identity required");
+  string p=Path.GetFullPath(args[i+1]).Replace((char)92,'/');if(!p.StartsWith("D:/Temp/UDT3WindowsV89/",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Owned evidence directory required");
+  var go=new GameObject("@Owned Windows V89 observation");DontDestroyOnLoad(go);var a=go.AddComponent<WindowsV89Probe>();a.folder=p;Directory.CreateDirectory(p);Application.runInBackground=true;Application.logMessageReceived+=a.Log;
+ }
+ void Log(string text,string trace,LogType type){if(type==LogType.Error||type==LogType.Exception||type==LogType.Assert){errors.Add(text);if(errors.Count>30)errors.RemoveAt(0);}}
+ void Atomic(string name,string value){string p=Path.Combine(folder,name),t=p+".stage";File.WriteAllText(t,value);if(File.Exists(p))File.Delete(p);File.Move(t,p);}
+ string Hier(Transform t)=>t.parent==null?t.gameObject.scene.name+":/"+t.name:Hier(t.parent)+"/"+t.name;
+ bool Visible(Component c){if(!c.gameObject.activeInHierarchy)return false;foreach(var g in c.GetComponentsInParent<CanvasGroup>())if(g.alpha<.01f)return false;return true;}
+ string TextOf(Button b)=>string.Join("\n",b.GetComponentsInChildren<Text>().Where(t=>t.gameObject.activeInHierarchy).Select(t=>t.text));
+ float Alpha(Component c){float a=1;foreach(var g in c.GetComponentsInParent<CanvasGroup>())a*=g.alpha;return a;}
+ Rect Area(RectTransform r){var v=new Vector3[4];r.GetWorldCorners(v);var canvas=r.GetComponentInParent<Canvas>();var cam=canvas!=null&&canvas.renderMode!=RenderMode.ScreenSpaceOverlay?canvas.worldCamera:null;var a=RectTransformUtility.WorldToScreenPoint(cam,v[0]);var b=RectTransformUtility.WorldToScreenPoint(cam,v[2]);return new Rect(a.x,Screen.height-b.y,b.x-a.x,b.y-a.y);}
+ void WriteStatus(){
+  var host=FindAnyObjectByType<LifeSceneView>()?.ActiveLife;var flow=FindAnyObjectByType<FlowSceneController>();
+  var s=new Status{utc=DateTime.UtcNow.ToString("o"),pid=System.Diagnostics.Process.GetCurrentProcess().Id,scene=SceneManager.GetActiveScene().path,flow=flow==null?"":flow.screen.ToString(),host=host==null?"":host.CurrentScreen.ToString(),stage=stage,company=Application.companyName,product=Application.productName,persistent=Application.persistentDataPath,savePath=FlowSceneController.SavePath,frame=Time.frameCount,width=Screen.width,height=Screen.height,focused=Application.isFocused,blocked=host!=null&&host.IsSaveBlocked,transitioning=host!=null&&host.IsScreenTransitioning,allocatedBytes=Profiler.GetTotalAllocatedMemoryLong(),errors=errors.ToArray()};
+  s.buttons=FindObjectsByType<Button>(FindObjectsSortMode.None).Where(Visible).Select(b=>{var r=Area(b.GetComponent<RectTransform>());return new Item{text=TextOf(b),name=b.name,path=Hier(b.transform),interactable=b.IsInteractable(),alpha=Alpha(b),x=r.x,y=r.y,width=r.width,height=r.height};}).ToArray();
+  s.texts=FindObjectsByType<Text>(FindObjectsSortMode.None).Where(Visible).Select(t=>t.text).Where(t=>!string.IsNullOrEmpty(t)).ToArray();
+  s.audio=FindObjectsByType<AudioSource>(FindObjectsSortMode.None).Select(a=>new Sound{name=a.name,clip=a.clip==null?"":a.clip.name,playing=a.isPlaying,loop=a.loop,volume=a.volume,time=a.clip==null?0:a.time}).ToArray();
+  if(samples.Count>0){var ordered=samples.OrderBy(x=>x).ToArray();s.fpsMean=1/(samples.Sum()/samples.Count);s.fpsLow=1/ordered[Math.Min(ordered.Length-1,(int)(ordered.Length*.99f))];}
+  if(s.savePath.Replace((char)92,'/').StartsWith(Application.persistentDataPath.Replace((char)92,'/')+"/")&&File.Exists(s.savePath)){try{using(var h=SHA256.Create())s.saveSha=BitConverter.ToString(h.ComputeHash(File.ReadAllBytes(s.savePath))).Replace("-","").ToLowerInvariant();}catch(IOException){}}
+  Atomic("status.json",JsonUtility.ToJson(s,true));
+ }
+ void Reply(bool success,string message){Atomic("result.json",JsonUtility.ToJson(new Result{id=pending.id,action=pending.action,state="completed",success=success,message=message},true));pending=null;stage="idle";WriteStatus();}
+ void MouseAt(bool down){if(mouse==null)mouse=InputSystem.AddDevice<Mouse>("OwnedV89Pointer");var state=new MouseState{position=point};InputSystem.QueueStateEvent(mouse,down?state.WithButton(MouseButton.Left):state);}
+ void Dispatch(){
+  frame=Time.frameCount;at=Time.realtimeSinceStartupAsDouble;
+  if(pending.action=="status"){Reply(true,"observed");return;}
+  if(pending.action=="type-name"){var f=FindAnyObjectByType<CharacterCreationView>()?.nameInput;if(f==null||!f.IsInteractable())throw new Exception("Name input unavailable");f.Select();f.ActivateInputField();f.text=pending.text??"";f.onValueChanged.Invoke(f.text);Reply(true,"UI name input");return;}
+  if(pending.action=="screenshot"){if(Path.GetFileName(pending.file)!=pending.file||!pending.file.EndsWith(".png"))throw new Exception("PNG basename required");shot=Path.Combine(folder,pending.file);if(File.Exists(shot))throw new Exception("Existing capture preserved");ScreenCapture.CaptureScreenshot(shot);stage="capture";return;}
+  if(pending.action=="quit"){Reply(true,"Owned QA process quit");Application.Quit();return;}
+  if(pending.action=="key"){if(keyboard==null)keyboard=InputSystem.AddDevice<Keyboard>("OwnedV89Keys");Key k=(Key)Enum.Parse(typeof(Key),pending.key);InputSystem.QueueStateEvent(keyboard,new KeyboardState(k));stage="key-down";return;}
+  if(pending.action=="click"){
+   var buttons=FindObjectsByType<Button>(FindObjectsSortMode.None).Where(b=>Visible(b)&&b.IsInteractable()&&(Hier(b.transform)==pending.target||b.name==pending.target||TextOf(b).Trim()==pending.target)).ToArray();if(buttons.Length!=1)throw new Exception("Expected one active target, got "+buttons.Length+": "+pending.target);
+   var r=Area(buttons[0].GetComponent<RectTransform>());point=new Vector2(r.center.x,Screen.height-r.center.y);var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=point},hits);if(hits.Count==0||ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject)!=buttons[0].gameObject)throw new Exception("Target is covered");MouseAt(false);stage="position";return;
+  }
+  if(pending.action=="mouse"){point=new Vector2(pending.x,Screen.height-pending.y);MouseAt(false);stage="position";return;}
+  throw new Exception("Unknown owned command");
+ }
+ void Update(){if(folder==null)return;try{
+  if(Time.unscaledDeltaTime>0&&samples.Count<12000)samples.Add(Time.unscaledDeltaTime);
+  if(Time.realtimeSinceStartupAsDouble>=next){WriteStatus();next=Time.realtimeSinceStartupAsDouble+.25;}
+  if(pending==null){string p=Path.Combine(folder,"command.json");if(File.Exists(p)){pending=JsonUtility.FromJson<Command>(File.ReadAllText(p));File.Delete(p);Dispatch();}return;}
+  if(Time.realtimeSinceStartupAsDouble-at>30)throw new Exception("Owned command timeout "+stage);
+  if(stage=="capture"&&Time.frameCount>frame+2&&File.Exists(shot)){Reply(true,"captured");return;}
+  if(stage=="position"&&Time.frameCount>frame+2){MouseAt(true);stage="down";frame=Time.frameCount;at=Time.realtimeSinceStartupAsDouble;return;}
+  if(stage=="down"&&Time.frameCount>frame+2&&Time.realtimeSinceStartupAsDouble-at>=Mathf.Clamp(pending.hold,.08f,5)){MouseAt(false);stage="up";frame=Time.frameCount;return;}
+  if(stage=="up"&&Time.frameCount>frame+3){Reply(true,"pointer sent");return;}
+  if(stage=="key-down"&&Time.realtimeSinceStartupAsDouble-at>=Mathf.Clamp(pending.hold,.1f,5)){InputSystem.QueueStateEvent(keyboard,new KeyboardState());Reply(true,"key released");return;}
+ }catch(Exception e){if(pending!=null)Reply(false,e.ToString());else{errors.Add(e.ToString());next=Time.realtimeSinceStartupAsDouble+1;}}}
+}}

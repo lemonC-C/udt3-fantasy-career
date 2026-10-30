@@ -1,0 +1,1510 @@
+{
+  "date": "2026-10-21",
+  "status": "REVIEW_READY_NO_UNITY_IMPLEMENTATION",
+  "identifier_note": "Profile keys here are document-local comparison labels, not registered Stable IDs.",
+  "authority": {
+    "requested": "Build an application baseline and compatibility specification",
+    "not_implied": [
+      "Final approval of all v9 candidate balance values",
+      "Unity rollout",
+      "Automatic old-save migration"
+    ]
+  },
+  "stat_names": {
+    "STA": "체력",
+    "AGI": "기민",
+    "DEX": "재주",
+    "KNOW": "지식",
+    "OBS": "관찰",
+    "PRED": "예측",
+    "EMP": "공감",
+    "LEAD": "통솔",
+    "CREA": "창의"
+  },
+  "profiles": {
+    "legacy_v14": {
+      "status": "OBSERVED_RUNTIME_BASELINE_NOT_A_SINGLE_HISTORICAL_CATALOG",
+      "curve": {
+        "base": 8,
+        "step": 2,
+        "start": 10,
+        "cap": 100,
+        "total_to_cap": 2700
+      },
+      "reward_rule": "New unconfirmed actions use observed v14 catalog. Existing frozen plans use exact saved rewards, including historical 20XP Gaius plans.",
+      "observed_overflow": "RequireDecision",
+      "overflow_limit": "Exact cap is valid. Any positive overflow rejects preflight; do not call this Discard.",
+      "recommended_compatibility": "Keep old curve/progress/receipts. Never silently convert to candidate.",
+      "future_overflow_recommendation": "On adopting this proposal, use Discard only for plans newly confirmed after activation. Keep every existing frozen plan/receipt overflow policy unchanged and whitelist that historical policy during migration. This recommendation is not yet implemented or approved."
+    },
+    "candidate_v16": {
+      "status": "RECOMMENDATION_FOR_NEW_RUNS_NOT_OWNER_FINALIZED_OR_REGISTERED",
+      "curve": {
+        "base": 6,
+        "step": 5,
+        "start": 10,
+        "cap": 100,
+        "total_to_cap": 1305
+      },
+      "base_reward_totals": {
+        "TRAIN_SELF": 16,
+        "WORK": 14,
+        "LEARN": 40
+      },
+      "lesson_gate": "Dido basic: zero stars and no prior visit. Other eleven basic lessons: actual first trust quest completion. No legacy Stage2 == two-star conversion.",
+      "planning_gate": "Access is validated at whole-plan confirmation; in-plan future star acquisition cannot unlock another slot in the same frozen plan.",
+      "overflow_recommendation": "Discard with explicit discarded-XP receipt; no transfer to another stat.",
+      "source_vector_map": "27 mapped existing activities use v9 task-aligned vectors. Two new trainings/four cooperative actions remain separate unregistered content recommendations.",
+      "resources": "Preserve 60G tuition, mode energy/fatigue, owner wages, wage year/efficiency rules. Do not silently change them with XP."
+    }
+  },
+  "activity_counts": {
+    "EXPLORE": 1,
+    "WORK": 8,
+    "TRAIN_SELF": 7,
+    "REST_HOME": 1,
+    "VISIT": 13,
+    "LEARN": 12
+  },
+  "activities": [
+    {
+      "activity_id": "ACT_EXPLORE_WEST_PASTURE",
+      "title": "서쪽 초장 탐방",
+      "mode": "EXPLORE",
+      "owner_npc_id": null,
+      "implemented_xp": {
+        "STA": 4,
+        "OBS": 12,
+        "PRED": 8
+      },
+      "implemented_total": 24,
+      "candidate_xp": null,
+      "candidate_status": "PRESERVE_CURRENT_NO_NEW_REWARD_ASSIGNED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 32,
+        "fatigue": 9
+      },
+      "current_gate": {
+        "requirementKind": 0
+      },
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 0,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_WORK_HERBALIST_DRY_HERBS",
+      "title": "약초 말리기",
+      "mode": "WORK",
+      "owner_npc_id": "NPC_HERBALIST",
+      "implemented_xp": {
+        "OBS": 10
+      },
+      "implemented_total": 10,
+      "candidate_xp": {
+        "OBS": 10,
+        "KNOW": 4
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": 12,
+        "is_wage": true,
+        "energy": 23,
+        "fatigue": 6
+      },
+      "current_gate": {
+        "requirementKind": 4,
+        "requiredEvidenceId": {
+          "value": "ACT_VISIT_HERBALIST"
+        },
+        "lockReason": "뵈뵈와 실제 만남 이후 다음 반달부터 가능",
+        "unlockHint": "뵈뵈와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+      },
+      "serialized_familiarity_gain": 2,
+      "effective_normal_familiarity_gain": 2,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_WORK_TAILOR_MENDING_ASSIST",
+      "title": "수선 보조",
+      "mode": "WORK",
+      "owner_npc_id": "NPC_TAILOR",
+      "implemented_xp": {
+        "DEX": 10
+      },
+      "implemented_total": 10,
+      "candidate_xp": {
+        "DEX": 10,
+        "OBS": 4
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": 12,
+        "is_wage": true,
+        "energy": 23,
+        "fatigue": 5
+      },
+      "current_gate": {
+        "requirementKind": 4,
+        "requiredEvidenceId": {
+          "value": "ACT_VISIT_TAILOR"
+        },
+        "lockReason": "다비다와 실제 만남 이후 다음 반달부터 가능",
+        "unlockHint": "다비다와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+      },
+      "serialized_familiarity_gain": 2,
+      "effective_normal_familiarity_gain": 2,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_WORK_STOREKEEPER_DELIVERY_SORT",
+      "title": "배송물자 분류",
+      "mode": "WORK",
+      "owner_npc_id": "NPC_STOREKEEPER",
+      "implemented_xp": {
+        "PRED": 10
+      },
+      "implemented_total": 10,
+      "candidate_xp": {
+        "PRED": 10,
+        "OBS": 4
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": 13,
+        "is_wage": true,
+        "energy": 23,
+        "fatigue": 7
+      },
+      "current_gate": {
+        "requirementKind": 4,
+        "requiredEvidenceId": {
+          "value": "ACT_VISIT_STOREKEEPER"
+        },
+        "lockReason": "요안나와 실제 만남 이후 다음 반달부터 가능",
+        "unlockHint": "요안나와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+      },
+      "serialized_familiarity_gain": 2,
+      "effective_normal_familiarity_gain": 2,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_WORK_MERCHANT_STALL_ASSIST",
+      "title": "가판 정리·판매 보조",
+      "mode": "WORK",
+      "owner_npc_id": "NPC_MERCHANT",
+      "implemented_xp": {
+        "PRED": 10
+      },
+      "implemented_total": 10,
+      "candidate_xp": {
+        "PRED": 10,
+        "EMP": 4
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": 13,
+        "is_wage": true,
+        "energy": 23,
+        "fatigue": 6
+      },
+      "current_gate": {
+        "requirementKind": 4,
+        "requiredEvidenceId": {
+          "value": "ACT_VISIT_MERCHANT"
+        },
+        "lockReason": "루디아와 실제 만남 이후 다음 반달부터 가능",
+        "unlockHint": "루디아와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+      },
+      "serialized_familiarity_gain": 2,
+      "effective_normal_familiarity_gain": 2,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_WORK_INNKEEPER_ROOM_TABLE_PREP",
+      "title": "객실·식탁 준비",
+      "mode": "WORK",
+      "owner_npc_id": "NPC_INNKEEPER",
+      "implemented_xp": {
+        "EMP": 10
+      },
+      "implemented_total": 10,
+      "candidate_xp": {
+        "EMP": 10,
+        "OBS": 4
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": 12,
+        "is_wage": true,
+        "energy": 23,
+        "fatigue": 6
+      },
+      "current_gate": {
+        "requirementKind": 4,
+        "requiredEvidenceId": {
+          "value": "ACT_VISIT_INNKEEPER"
+        },
+        "lockReason": "마르다와 실제 만남 이후 다음 반달부터 가능",
+        "unlockHint": "마르다와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+      },
+      "serialized_familiarity_gain": 2,
+      "effective_normal_familiarity_gain": 2,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_WORK_MUSICIAN_PERFORMANCE_PREP",
+      "title": "공연 준비 보조",
+      "mode": "WORK",
+      "owner_npc_id": "NPC_MUSICIAN",
+      "implemented_xp": {
+        "CREA": 10
+      },
+      "implemented_total": 10,
+      "candidate_xp": {
+        "CREA": 10,
+        "OBS": 4
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": 11,
+        "is_wage": true,
+        "energy": 23,
+        "fatigue": 4
+      },
+      "current_gate": {
+        "requirementKind": 4,
+        "requiredEvidenceId": {
+          "value": "ACT_VISIT_MUSICIAN"
+        },
+        "lockReason": "로다와 실제 만남 이후 다음 반달부터 가능",
+        "unlockHint": "로다와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+      },
+      "serialized_familiarity_gain": 2,
+      "effective_normal_familiarity_gain": 2,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_WORK_SCRIBE_DOCUMENT_COPY",
+      "title": "문서 분류·필사 보조",
+      "mode": "WORK",
+      "owner_npc_id": "NPC_SCRIBE",
+      "implemented_xp": {
+        "KNOW": 10
+      },
+      "implemented_total": 10,
+      "candidate_xp": {
+        "KNOW": 10,
+        "OBS": 4
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": 11,
+        "is_wage": true,
+        "energy": 23,
+        "fatigue": 4
+      },
+      "current_gate": {
+        "requirementKind": 4,
+        "requiredEvidenceId": {
+          "value": "ACT_VISIT_SCRIBE"
+        },
+        "lockReason": "바룩와 실제 만남 이후 다음 반달부터 가능",
+        "unlockHint": "바룩와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+      },
+      "serialized_familiarity_gain": 2,
+      "effective_normal_familiarity_gain": 2,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_WORK_BLACKSMITH_COLD_HORSESHOE_SORT",
+      "title": "말굽 고치기 보조",
+      "mode": "WORK",
+      "owner_npc_id": "NPC_BLACKSMITH",
+      "implemented_xp": {
+        "DEX": 10
+      },
+      "implemented_total": 10,
+      "candidate_xp": {
+        "DEX": 10,
+        "OBS": 4
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": 14,
+        "is_wage": true,
+        "energy": 23,
+        "fatigue": 8
+      },
+      "current_gate": {
+        "requirementKind": 4,
+        "requiredEvidenceId": {
+          "value": "ACT_VISIT_BLACKSMITH"
+        },
+        "lockReason": "후람과 실제 만남 이후 다음 반달부터 가능",
+        "unlockHint": "대장간을 방문해 후람과 첫 대화를 마치세요. 기본 보조 업무는 다음 반달 계획부터 선택할 수 있어요."
+      },
+      "serialized_familiarity_gain": 2,
+      "effective_normal_familiarity_gain": 2,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_TRAIN_SELF_STAMINA_BASIC",
+      "title": "맨몸 기초 단련",
+      "mode": "TRAIN_SELF",
+      "owner_npc_id": null,
+      "implemented_xp": {
+        "STA": 4,
+        "AGI": 2,
+        "PRED": 2
+      },
+      "implemented_total": 8,
+      "candidate_xp": {
+        "STA": 8,
+        "AGI": 4,
+        "PRED": 4
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 18,
+        "fatigue": 4
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 0,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_TRAIN_SELF_KNOWLEDGE_BASIC",
+      "title": "읽고 요약하기",
+      "mode": "TRAIN_SELF",
+      "owner_npc_id": null,
+      "implemented_xp": {
+        "KNOW": 4,
+        "OBS": 2,
+        "CREA": 2
+      },
+      "implemented_total": 8,
+      "candidate_xp": {
+        "KNOW": 8,
+        "OBS": 4,
+        "CREA": 4
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 18,
+        "fatigue": 4
+      },
+      "current_gate": {
+        "requirementKind": 1,
+        "requiredEvidenceId": {
+          "value": "BOOK_KNOWLEDGE_PRIMER"
+        },
+        "lockReason": "책 필요 · 《기초 학문 입문서》",
+        "unlockHint": "시장상인 방문 대화: 32G / 서기관 Stage 1 이상 방문 대화: 18G"
+      },
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 0,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_TRAIN_SELF_AGILITY_BASIC",
+      "title": "발놀림·균형 연습",
+      "mode": "TRAIN_SELF",
+      "owner_npc_id": null,
+      "implemented_xp": {
+        "AGI": 4,
+        "CREA": 2,
+        "STA": 2
+      },
+      "implemented_total": 8,
+      "candidate_xp": {
+        "STA": 4,
+        "AGI": 8,
+        "CREA": 4
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 18,
+        "fatigue": 4
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 0,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_TRAIN_SELF_CRAFT_BASIC",
+      "title": "매듭·손기술 연습",
+      "mode": "TRAIN_SELF",
+      "owner_npc_id": null,
+      "implemented_xp": {
+        "DEX": 4,
+        "OBS": 2,
+        "CREA": 2
+      },
+      "implemented_total": 8,
+      "candidate_xp": {
+        "DEX": 8,
+        "OBS": 4,
+        "CREA": 4
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 18,
+        "fatigue": 4
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 0,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_TRAIN_SELF_OBSERVATION_BASIC",
+      "title": "관찰기록법 따라하기",
+      "mode": "TRAIN_SELF",
+      "owner_npc_id": null,
+      "implemented_xp": {
+        "OBS": 4,
+        "EMP": 2,
+        "CREA": 2
+      },
+      "implemented_total": 8,
+      "candidate_xp": {
+        "OBS": 8,
+        "EMP": 4,
+        "CREA": 4
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 18,
+        "fatigue": 4
+      },
+      "current_gate": {
+        "requirementKind": 1,
+        "requiredEvidenceId": {
+          "value": "BOOK_OBSERVATION_METHOD"
+        },
+        "lockReason": "책 필요 · 《관찰 기록법》",
+        "unlockHint": "시장상인 방문 대화: 32G / 서기관 Stage 1 이상 방문 대화: 18G"
+      },
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 0,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_TRAIN_SELF_EMPATHY_BASIC",
+      "title": "대화 되짚어보기",
+      "mode": "TRAIN_SELF",
+      "owner_npc_id": null,
+      "implemented_xp": {
+        "EMP": 4,
+        "OBS": 2,
+        "KNOW": 2
+      },
+      "implemented_total": 8,
+      "candidate_xp": {
+        "KNOW": 4,
+        "OBS": 4,
+        "EMP": 8
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 18,
+        "fatigue": 4
+      },
+      "current_gate": {
+        "requirementKind": 2,
+        "requiredEvidenceId": {
+          "value": "TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED"
+        },
+        "lockReason": "대화 경험 필요",
+        "unlockHint": "온보딩 이후 일반 생활 대화 1회. 첫 촌장 필수 대화·Core 완료는 제외."
+      },
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 0,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_TRAIN_SELF_CREATIVITY_BASIC",
+      "title": "짧은 이야기·도안 만들기",
+      "mode": "TRAIN_SELF",
+      "owner_npc_id": null,
+      "implemented_xp": {
+        "CREA": 4,
+        "PRED": 2,
+        "KNOW": 2
+      },
+      "implemented_total": 8,
+      "candidate_xp": {
+        "KNOW": 4,
+        "PRED": 4,
+        "CREA": 8
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 18,
+        "fatigue": 4
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 0,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_REST_HOME",
+      "title": "집에서 푹 쉬기",
+      "mode": "REST_HOME",
+      "owner_npc_id": null,
+      "implemented_xp": {},
+      "implemented_total": 0,
+      "candidate_xp": null,
+      "candidate_status": "PRESERVE_CURRENT_NO_NEW_REWARD_ASSIGNED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 0,
+        "fatigue": -50
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 0,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_VISIT_CHIEF",
+      "title": "촌장",
+      "mode": "VISIT",
+      "owner_npc_id": "NPC_CHIEF",
+      "implemented_xp": {},
+      "implemented_total": 0,
+      "candidate_xp": null,
+      "candidate_status": "PRESERVE_CURRENT_NO_NEW_REWARD_ASSIGNED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 10,
+        "fatigue": 2
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Successful normal visit service reward; absence0 and onboarding/recovery1 are separate."
+    },
+    {
+      "activity_id": "ACT_VISIT_GUARD",
+      "title": "마을 경비",
+      "mode": "VISIT",
+      "owner_npc_id": "NPC_GUARD",
+      "implemented_xp": {},
+      "implemented_total": 0,
+      "candidate_xp": null,
+      "candidate_status": "PRESERVE_CURRENT_NO_NEW_REWARD_ASSIGNED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 10,
+        "fatigue": 2
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Successful normal visit service reward; absence0 and onboarding/recovery1 are separate."
+    },
+    {
+      "activity_id": "ACT_VISIT_SCRIBE",
+      "title": "서기관",
+      "mode": "VISIT",
+      "owner_npc_id": "NPC_SCRIBE",
+      "implemented_xp": {},
+      "implemented_total": 0,
+      "candidate_xp": null,
+      "candidate_status": "PRESERVE_CURRENT_NO_NEW_REWARD_ASSIGNED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 10,
+        "fatigue": 2
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Successful normal visit service reward; absence0 and onboarding/recovery1 are separate."
+    },
+    {
+      "activity_id": "ACT_VISIT_STOREKEEPER",
+      "title": "창고지기",
+      "mode": "VISIT",
+      "owner_npc_id": "NPC_STOREKEEPER",
+      "implemented_xp": {},
+      "implemented_total": 0,
+      "candidate_xp": null,
+      "candidate_status": "PRESERVE_CURRENT_NO_NEW_REWARD_ASSIGNED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 10,
+        "fatigue": 2
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Successful normal visit service reward; absence0 and onboarding/recovery1 are separate."
+    },
+    {
+      "activity_id": "ACT_VISIT_MERCHANT",
+      "title": "시장 상인",
+      "mode": "VISIT",
+      "owner_npc_id": "NPC_MERCHANT",
+      "implemented_xp": {},
+      "implemented_total": 0,
+      "candidate_xp": null,
+      "candidate_status": "PRESERVE_CURRENT_NO_NEW_REWARD_ASSIGNED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 10,
+        "fatigue": 2
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Successful normal visit service reward; absence0 and onboarding/recovery1 are separate."
+    },
+    {
+      "activity_id": "ACT_VISIT_HERBALIST",
+      "title": "약초사",
+      "mode": "VISIT",
+      "owner_npc_id": "NPC_HERBALIST",
+      "implemented_xp": {},
+      "implemented_total": 0,
+      "candidate_xp": null,
+      "candidate_status": "PRESERVE_CURRENT_NO_NEW_REWARD_ASSIGNED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 10,
+        "fatigue": 2
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Successful normal visit service reward; absence0 and onboarding/recovery1 are separate."
+    },
+    {
+      "activity_id": "ACT_VISIT_INNKEEPER",
+      "title": "여관주인",
+      "mode": "VISIT",
+      "owner_npc_id": "NPC_INNKEEPER",
+      "implemented_xp": {},
+      "implemented_total": 0,
+      "candidate_xp": null,
+      "candidate_status": "PRESERVE_CURRENT_NO_NEW_REWARD_ASSIGNED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 10,
+        "fatigue": 2
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Successful normal visit service reward; absence0 and onboarding/recovery1 are separate."
+    },
+    {
+      "activity_id": "ACT_VISIT_BLACKSMITH",
+      "title": "대장장이",
+      "mode": "VISIT",
+      "owner_npc_id": "NPC_BLACKSMITH",
+      "implemented_xp": {},
+      "implemented_total": 0,
+      "candidate_xp": null,
+      "candidate_status": "PRESERVE_CURRENT_NO_NEW_REWARD_ASSIGNED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 10,
+        "fatigue": 2
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Successful normal visit service reward; absence0 and onboarding/recovery1 are separate."
+    },
+    {
+      "activity_id": "ACT_VISIT_TAILOR",
+      "title": "재봉사",
+      "mode": "VISIT",
+      "owner_npc_id": "NPC_TAILOR",
+      "implemented_xp": {},
+      "implemented_total": 0,
+      "candidate_xp": null,
+      "candidate_status": "PRESERVE_CURRENT_NO_NEW_REWARD_ASSIGNED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 10,
+        "fatigue": 2
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Successful normal visit service reward; absence0 and onboarding/recovery1 are separate."
+    },
+    {
+      "activity_id": "ACT_VISIT_INSTRUCTOR",
+      "title": "교관",
+      "mode": "VISIT",
+      "owner_npc_id": "NPC_INSTRUCTOR",
+      "implemented_xp": {},
+      "implemented_total": 0,
+      "candidate_xp": null,
+      "candidate_status": "PRESERVE_CURRENT_NO_NEW_REWARD_ASSIGNED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 10,
+        "fatigue": 2
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Successful normal visit service reward; absence0 and onboarding/recovery1 are separate."
+    },
+    {
+      "activity_id": "ACT_VISIT_HUNTER",
+      "title": "사냥꾼",
+      "mode": "VISIT",
+      "owner_npc_id": "NPC_HUNTER",
+      "implemented_xp": {},
+      "implemented_total": 0,
+      "candidate_xp": null,
+      "candidate_status": "PRESERVE_CURRENT_NO_NEW_REWARD_ASSIGNED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 10,
+        "fatigue": 2
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Successful normal visit service reward; absence0 and onboarding/recovery1 are separate."
+    },
+    {
+      "activity_id": "ACT_VISIT_MUSICIAN",
+      "title": "악사",
+      "mode": "VISIT",
+      "owner_npc_id": "NPC_MUSICIAN",
+      "implemented_xp": {},
+      "implemented_total": 0,
+      "candidate_xp": null,
+      "candidate_status": "PRESERVE_CURRENT_NO_NEW_REWARD_ASSIGNED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 10,
+        "fatigue": 2
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Successful normal visit service reward; absence0 and onboarding/recovery1 are separate."
+    },
+    {
+      "activity_id": "ACT_VISIT_COACHMAN",
+      "title": "마부",
+      "mode": "VISIT",
+      "owner_npc_id": "NPC_COACHMAN",
+      "implemented_xp": {},
+      "implemented_total": 0,
+      "candidate_xp": null,
+      "candidate_status": "PRESERVE_CURRENT_NO_NEW_REWARD_ASSIGNED",
+      "resources_preserved": {
+        "gold_delta_base": 0,
+        "is_wage": false,
+        "energy": 10,
+        "fatigue": 2
+      },
+      "current_gate": {},
+      "serialized_familiarity_gain": 0,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Successful normal visit service reward; absence0 and onboarding/recovery1 are separate."
+    },
+    {
+      "activity_id": "ACT_LEARN_HERBALIST_IDENTIFY_HERBS",
+      "title": "약재 판별 배우기",
+      "mode": "LEARN",
+      "owner_npc_id": "NPC_HERBALIST",
+      "implemented_xp": {
+        "OBS": 20
+      },
+      "implemented_total": 20,
+      "candidate_xp": {
+        "OBS": 28,
+        "KNOW": 6,
+        "DEX": 6
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": -60,
+        "is_wage": false,
+        "energy": 24,
+        "fatigue": 6
+      },
+      "current_gate": {
+        "requirementKind": 3,
+        "requiredRelationStage": 2,
+        "lockReason": "믿고 맡기는 사이 이상 필요",
+        "unlockHint": "약초사와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+      },
+      "serialized_familiarity_gain": 4,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_LEARN_BLACKSMITH_FORGE_RING",
+      "title": "철제 고리 제작 배우기",
+      "mode": "LEARN",
+      "owner_npc_id": "NPC_BLACKSMITH",
+      "implemented_xp": {
+        "DEX": 20
+      },
+      "implemented_total": 20,
+      "candidate_xp": {
+        "DEX": 28,
+        "STA": 6,
+        "OBS": 6
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": -60,
+        "is_wage": false,
+        "energy": 24,
+        "fatigue": 6
+      },
+      "current_gate": {
+        "requirementKind": 3,
+        "requiredRelationStage": 2,
+        "lockReason": "믿고 맡기는 사이 이상 필요",
+        "unlockHint": "대장장이와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+      },
+      "serialized_familiarity_gain": 4,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_LEARN_TAILOR_MAKE_TRAVEL_BAG",
+      "title": "여행용 가방 제작 배우기",
+      "mode": "LEARN",
+      "owner_npc_id": "NPC_TAILOR",
+      "implemented_xp": {
+        "CREA": 20
+      },
+      "implemented_total": 20,
+      "candidate_xp": {
+        "CREA": 28,
+        "DEX": 6,
+        "EMP": 6
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": -60,
+        "is_wage": false,
+        "energy": 24,
+        "fatigue": 6
+      },
+      "current_gate": {
+        "requirementKind": 3,
+        "requiredRelationStage": 2,
+        "lockReason": "믿고 맡기는 사이 이상 필요",
+        "unlockHint": "재봉사와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+      },
+      "serialized_familiarity_gain": 4,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_LEARN_GUARD_PATROL_ROUTE",
+      "title": "경계·순찰 동선 배우기",
+      "mode": "LEARN",
+      "owner_npc_id": "NPC_GUARD",
+      "implemented_xp": {
+        "AGI": 20
+      },
+      "implemented_total": 20,
+      "candidate_xp": {
+        "AGI": 28,
+        "OBS": 6,
+        "PRED": 6
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": -60,
+        "is_wage": false,
+        "energy": 24,
+        "fatigue": 6
+      },
+      "current_gate": {
+        "requirementKind": 3,
+        "requiredRelationStage": 2,
+        "lockReason": "믿고 맡기는 사이 이상 필요",
+        "unlockHint": "마을경비와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+      },
+      "serialized_familiarity_gain": 4,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_LEARN_STOREKEEPER_LOGISTICS",
+      "title": "물류·장부 흐름 배우기",
+      "mode": "LEARN",
+      "owner_npc_id": "NPC_STOREKEEPER",
+      "implemented_xp": {
+        "PRED": 20
+      },
+      "implemented_total": 20,
+      "candidate_xp": {
+        "PRED": 28,
+        "KNOW": 6,
+        "OBS": 6
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": -60,
+        "is_wage": false,
+        "energy": 24,
+        "fatigue": 6
+      },
+      "current_gate": {
+        "requirementKind": 3,
+        "requiredRelationStage": 2,
+        "lockReason": "믿고 맡기는 사이 이상 필요",
+        "unlockHint": "창고지기와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+      },
+      "serialized_familiarity_gain": 4,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_LEARN_COACHMAN_CART_ROUTE",
+      "title": "수레·길 판단 배우기",
+      "mode": "LEARN",
+      "owner_npc_id": "NPC_COACHMAN",
+      "implemented_xp": {
+        "AGI": 28,
+        "OBS": 6,
+        "PRED": 6
+      },
+      "implemented_total": 40,
+      "candidate_xp": {
+        "AGI": 28,
+        "OBS": 6,
+        "PRED": 6
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": -60,
+        "is_wage": false,
+        "energy": 24,
+        "fatigue": 6
+      },
+      "current_gate": {
+        "requirementKind": 5,
+        "requiredRelationStage": 0,
+        "requiredTrustStars": 1,
+        "lockReason": "가이오 신뢰 ★1 필요",
+        "unlockHint": "가이오의 첫 신뢰 의뢰 ‘말이 쉴 자리’를 마치면 배울 수 있어요."
+      },
+      "serialized_familiarity_gain": 4,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_LEARN_MERCHANT_TRADE_JUDGMENT",
+      "title": "가격·교역 판단 배우기",
+      "mode": "LEARN",
+      "owner_npc_id": "NPC_MERCHANT",
+      "implemented_xp": {
+        "PRED": 20
+      },
+      "implemented_total": 20,
+      "candidate_xp": {
+        "PRED": 28,
+        "KNOW": 6,
+        "EMP": 6
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": -60,
+        "is_wage": false,
+        "energy": 24,
+        "fatigue": 6
+      },
+      "current_gate": {
+        "requirementKind": 3,
+        "requiredRelationStage": 2,
+        "lockReason": "믿고 맡기는 사이 이상 필요",
+        "unlockHint": "시장상인과 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+      },
+      "serialized_familiarity_gain": 4,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_LEARN_INSTRUCTOR_STAMINA_BASIC",
+      "title": "기초 체력훈련 배우기",
+      "mode": "LEARN",
+      "owner_npc_id": "NPC_INSTRUCTOR",
+      "implemented_xp": {
+        "STA": 20
+      },
+      "implemented_total": 20,
+      "candidate_xp": {
+        "STA": 28,
+        "AGI": 6,
+        "OBS": 6
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": -60,
+        "is_wage": false,
+        "energy": 24,
+        "fatigue": 6
+      },
+      "current_gate": {
+        "requirementKind": 0,
+        "requiredRelationStage": 0,
+        "lockReason": "",
+        "unlockHint": ""
+      },
+      "serialized_familiarity_gain": 4,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_LEARN_HUNTER_READ_TRACKS",
+      "title": "흔적 읽기 배우기",
+      "mode": "LEARN",
+      "owner_npc_id": "NPC_HUNTER",
+      "implemented_xp": {
+        "OBS": 20
+      },
+      "implemented_total": 20,
+      "candidate_xp": {
+        "OBS": 28,
+        "PRED": 6,
+        "KNOW": 6
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": -60,
+        "is_wage": false,
+        "energy": 24,
+        "fatigue": 6
+      },
+      "current_gate": {
+        "requirementKind": 3,
+        "requiredRelationStage": 2,
+        "lockReason": "믿고 맡기는 사이 이상 필요",
+        "unlockHint": "사냥꾼과 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+      },
+      "serialized_familiarity_gain": 4,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_LEARN_INNKEEPER_GUEST_OPERATIONS",
+      "title": "손님 응대·운영 배우기",
+      "mode": "LEARN",
+      "owner_npc_id": "NPC_INNKEEPER",
+      "implemented_xp": {
+        "EMP": 20
+      },
+      "implemented_total": 20,
+      "candidate_xp": {
+        "EMP": 28,
+        "OBS": 6,
+        "PRED": 6
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": -60,
+        "is_wage": false,
+        "energy": 24,
+        "fatigue": 6
+      },
+      "current_gate": {
+        "requirementKind": 3,
+        "requiredRelationStage": 2,
+        "lockReason": "믿고 맡기는 사이 이상 필요",
+        "unlockHint": "여관주인과 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+      },
+      "serialized_familiarity_gain": 4,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_LEARN_MUSICIAN_COMPOSE_PERFORMANCE",
+      "title": "연주·이야기 구성 배우기",
+      "mode": "LEARN",
+      "owner_npc_id": "NPC_MUSICIAN",
+      "implemented_xp": {
+        "CREA": 20
+      },
+      "implemented_total": 20,
+      "candidate_xp": {
+        "CREA": 28,
+        "EMP": 6,
+        "OBS": 6
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": -60,
+        "is_wage": false,
+        "energy": 24,
+        "fatigue": 6
+      },
+      "current_gate": {
+        "requirementKind": 3,
+        "requiredRelationStage": 2,
+        "lockReason": "믿고 맡기는 사이 이상 필요",
+        "unlockHint": "악사와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+      },
+      "serialized_familiarity_gain": 4,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    },
+    {
+      "activity_id": "ACT_LEARN_SCRIBE_COMPARE_RECORDS",
+      "title": "기록 대조 배우기",
+      "mode": "LEARN",
+      "owner_npc_id": "NPC_SCRIBE",
+      "implemented_xp": {
+        "KNOW": 20
+      },
+      "implemented_total": 20,
+      "candidate_xp": {
+        "KNOW": 28,
+        "OBS": 6,
+        "PRED": 6
+      },
+      "candidate_status": "RECOMMENDED_NOT_APPLIED",
+      "resources_preserved": {
+        "gold_delta_base": -60,
+        "is_wage": false,
+        "energy": 24,
+        "fatigue": 6
+      },
+      "current_gate": {
+        "requirementKind": 3,
+        "requiredRelationStage": 2,
+        "lockReason": "믿고 맡기는 사이 이상 필요",
+        "unlockHint": "서기관과 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+      },
+      "serialized_familiarity_gain": 4,
+      "effective_normal_familiarity_gain": 4,
+      "familiarity_scope": "Card field used by the normal completed activity; not a synthetic event grant."
+    }
+  ],
+  "unregistered_training_recommendations": [
+    {
+      "name": "신규_반복작업",
+      "mode": "train",
+      "owner": null,
+      "owner_npc_id": null,
+      "activity_id": null,
+      "title": "반복작업",
+      "main_stat": "STA",
+      "xp": [
+        8,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "STA": 8,
+        "AGI": 4,
+        "DEX": 4
+      },
+      "rationales": {
+        "scene": "반복 운반·정리 작업에서 버티는 체력,몸을 옮기는 기민,물건을 맞춰 다루는 재주를 함께 사용한다."
+      },
+      "status": "previously proposed training addition; not an actual card/StableID; year2release is a separate campaign assumption"
+    },
+    {
+      "name": "신규_현장가설",
+      "mode": "train",
+      "owner": null,
+      "owner_npc_id": null,
+      "activity_id": null,
+      "title": "현장가설",
+      "main_stat": "PRED",
+      "xp": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        8,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "KNOW": 4,
+        "OBS": 4,
+        "PRED": 8
+      },
+      "rationales": {
+        "scene": "관측한 사실과 지식으로 다음 변화·위치를 가정하고 확인한다. 통찰3능력의 현장 실습이다."
+      },
+      "status": "previously proposed training addition; not an actual card/StableID; year2release is a separate campaign assumption"
+    }
+  ],
+  "optional_cooperative_recommendations": [
+    {
+      "name": "마르다_공동준비",
+      "mode": "work",
+      "owner": "마르다",
+      "owner_npc_id": "NPC_INNKEEPER",
+      "activity_id": null,
+      "draft_activity_id": "ACT_WORK_INNKEEPER_COORDINATE_SHARED_PREP",
+      "title": "공동 식탁·객실 준비",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        10,
+        0
+      ],
+      "reward_parts": {
+        "LEAD": 10,
+        "EMP": 4
+      },
+      "required_scene": "플레이어가 실제 동료들과 식탁·객실 준비를 함께 하며 맡을 일과 준비 순서를 조율한다.",
+      "rationale": "기본 객실·식탁 준비의 공감 주축은 유지하고, 실제 참여자의 역할을 나누는 별도 변형에서만 통솔을 부여한다.",
+      "status": "Separate proposed unregistered action; excluded from base29 and base numerical diagnostics",
+      "configuration_tags_proposed": [
+        "V9_PROPOSED_COOPERATIVE",
+        "REQUIRES_TRUST_STAR_2",
+        "REQUIRES_REAL_SHARED_SCENE"
+      ],
+      "minimum_trust_stars_proposal": 2,
+      "first_successful_owner_visit_required_for_work_proposal": true,
+      "earliest_after_visit": "following half-month, matching basic work rule",
+      "needs_real_other_participants": true,
+      "cast_authored": false,
+      "gold_income_base": 12,
+      "gold_cost": 0,
+      "fatigue_delta": 6,
+      "energy_cost": 23,
+      "proposed_affinity_gain": 2,
+      "resource_policy": "Same base wage, fee, energy and fatigue as the related existing basic action; no extra XP multiplier",
+      "historical_related_basic_card_affinity_gain_at_v9": 1,
+      "current_related_basic_card_affinity_gain_at_v14": 2
+    },
+    {
+      "name": "로다_합동리허설",
+      "mode": "work",
+      "owner": "로다",
+      "owner_npc_id": "NPC_MUSICIAN",
+      "activity_id": null,
+      "draft_activity_id": "ACT_WORK_MUSICIAN_GROUP_REHEARSAL",
+      "title": "합동 리허설 준비",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        4
+      ],
+      "reward_parts": {
+        "LEAD": 10,
+        "CREA": 4
+      },
+      "required_scene": "플레이어가 실제 연주·노래 참여자들의 들어오는 순서와 신호를 맞춰 리허설을 진행한다.",
+      "rationale": "악기·의자·악보 정리만으로 통솔을 주지 않는다. 함께 하는 사람의 시작·교대·마무리를 조율하는 별도 일이다.",
+      "status": "Separate proposed unregistered action; excluded from base29 and base numerical diagnostics",
+      "configuration_tags_proposed": [
+        "V9_PROPOSED_COOPERATIVE",
+        "REQUIRES_TRUST_STAR_2",
+        "REQUIRES_REAL_SHARED_SCENE"
+      ],
+      "minimum_trust_stars_proposal": 2,
+      "first_successful_owner_visit_required_for_work_proposal": true,
+      "earliest_after_visit": "following half-month, matching basic work rule",
+      "needs_real_other_participants": true,
+      "cast_authored": false,
+      "gold_income_base": 11,
+      "gold_cost": 0,
+      "fatigue_delta": 4,
+      "energy_cost": 23,
+      "proposed_affinity_gain": 2,
+      "resource_policy": "Same base wage, fee, energy and fatigue as the related existing basic action; no extra XP multiplier",
+      "historical_related_basic_card_affinity_gain_at_v9": 1,
+      "current_related_basic_card_affinity_gain_at_v14": 2
+    },
+    {
+      "name": "마르다_준비역할배우기",
+      "mode": "learn",
+      "owner": "마르다",
+      "owner_npc_id": "NPC_INNKEEPER",
+      "activity_id": null,
+      "draft_activity_id": "ACT_LEARN_INNKEEPER_PREP_ROLE_ASSIGNMENT",
+      "title": "공동 준비의 역할 나누기 배우기",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        6,
+        28,
+        0
+      ],
+      "reward_parts": {
+        "LEAD": 28,
+        "EMP": 6,
+        "OBS": 6
+      },
+      "required_scene": "공동 준비에 참여한 사람들의 상태와 공간 동선을 보고 일을 나눈 뒤 함께 점검한다.",
+      "rationale": "역할·순서 조율이 통솔, 참여자의 상태 파악이 공감, 공간과 준비 상태 확인이 관찰이다.",
+      "status": "Separate proposed unregistered action; excluded from base29 and base numerical diagnostics",
+      "configuration_tags_proposed": [
+        "V9_PROPOSED_COOPERATIVE",
+        "REQUIRES_TRUST_STAR_2",
+        "REQUIRES_REAL_SHARED_SCENE"
+      ],
+      "minimum_trust_stars_proposal": 2,
+      "first_successful_owner_visit_required_for_work_proposal": false,
+      "earliest_after_visit": null,
+      "needs_real_other_participants": true,
+      "cast_authored": false,
+      "gold_income_base": 0,
+      "gold_cost": 60,
+      "fatigue_delta": 6,
+      "energy_cost": 24,
+      "proposed_affinity_gain": 4,
+      "resource_policy": "Same base wage, fee, energy and fatigue as the related existing basic action; no extra XP multiplier",
+      "historical_related_basic_card_affinity_gain_at_v9": 1,
+      "current_related_basic_card_affinity_gain_at_v14": 4
+    },
+    {
+      "name": "로다_공동후렴배우기",
+      "mode": "learn",
+      "owner": "로다",
+      "owner_npc_id": "NPC_MUSICIAN",
+      "activity_id": null,
+      "draft_activity_id": "ACT_LEARN_MUSICIAN_GROUP_CHORUS",
+      "title": "함께 부르는 후렴 맞추기 배우기",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        28,
+        6
+      ],
+      "reward_parts": {
+        "LEAD": 28,
+        "EMP": 6,
+        "CREA": 6
+      },
+      "required_scene": "실제 참여자와 함께 후렴의 들어오는 순서·호흡·신호를 정하고 시연해 본다.",
+      "rationale": "집단의 시작과 신호 조율이 통솔, 참여자의 호흡·감정 읽기가 공감, 후렴 변주의 구성이 창의다.",
+      "status": "Separate proposed unregistered action; excluded from base29 and base numerical diagnostics",
+      "configuration_tags_proposed": [
+        "V9_PROPOSED_COOPERATIVE",
+        "REQUIRES_TRUST_STAR_2",
+        "REQUIRES_REAL_SHARED_SCENE"
+      ],
+      "minimum_trust_stars_proposal": 2,
+      "first_successful_owner_visit_required_for_work_proposal": false,
+      "earliest_after_visit": null,
+      "needs_real_other_participants": true,
+      "cast_authored": false,
+      "gold_income_base": 0,
+      "gold_cost": 60,
+      "fatigue_delta": 6,
+      "energy_cost": 24,
+      "proposed_affinity_gain": 4,
+      "resource_policy": "Same base wage, fee, energy and fatigue as the related existing basic action; no extra XP multiplier",
+      "historical_related_basic_card_affinity_gain_at_v9": 1,
+      "current_related_basic_card_affinity_gain_at_v14": 4
+    }
+  ],
+  "adoption_boundaries": [
+    "When eventually implemented, choose a profile at new-run creation and freeze it; never from the global current catalog during load.",
+    "A validated existing save with no profile uses explicit legacy rules. Unknown/future profiles are refused without overwrite.",
+    "A future save schema must include curve/reward/overflow versions and reference them in pending plans/receipts. Do not insert extra fields into strict Save21 today.",
+    "Progression capabilities may expand without converting legacy dialogue Stage2 into new trust stars. Preserve independently verified previously acquired lesson access.",
+    "Pending Gaius quests, shared inventory, NPC100 claims, last dialogue and guide receipts must survive eventual envelope migration.",
+    "Separate the numerical progression profile from DemoC01 versus full-campaign-development content scope; preserve the approved demo endpoint.",
+    "Do not release the faster profile in the demo until first-guide, C01 combat and equipped/unequipped first-card cases are recalculated and played."
+  ],
+  "guides": {
+    "first_half": "Home guide -> schedule -> first selected visit/train route -> opposite second route; first two selected slots locked, remaining two free.",
+    "second_half": "At offset>=1 in an editable plan and only after an actual work option is available: work first, learn second. If the needed prior visit was absent/unsuccessful and no work is available, defer the guide; do not fabricate access. Dido remains relation-independent. Grant60G once upon entering the actual learning-detail menu, before confirmation.",
+    "grant_ack_completion_are_separate": true,
+    "legacy_dido_xp": 20,
+    "candidate_dido_xp": 40,
+    "tuition": 60,
+    "profile_switch_on_resume": false,
+    "new_run_initial_gold": 0,
+    "initial_stats": "Nine stats each10 with0progress; no synthetic event XP or initial model grants."
+  },
+  "model_only_not_credited": [
+    "930 event XP",
+    "270 conditional XP",
+    "Synthetic scene affinity",
+    "Unimplemented one-time chests",
+    "Unregistered friend-rest reward vectors",
+    "Two proposed new trainings and four cooperative activities before actual registration"
+  ],
+  "rollout_acceptance": [
+    "Legacy Gaius20XP frozen plan restores unchanged while new legacy selection resolves observed40XP.",
+    "Validate three resume combinations separately: historical legacy frozen RequireDecision; legacy new confirmation Discard after adoption; candidate new confirmation Discard. The host must pass the saved plan policy, not a global hardcoded value.",
+    "Legacy value30/progress17 and historic receipts restore byte-for-byte logically; candidate does not reinterpret them.",
+    "Both first-guide route orders and second-half work/learn/Dido remain completable after save/resume.",
+    "A60G grant never repeats on closing/reentering the menu, plan cancel, save failure or process restart.",
+    "Earlier work earnings can finance later tuition; later earnings cannot finance earlier tuition; confirmation never overdraws energy.",
+    "A new first-star grant only affects the next editable plan, not the rest of a frozen one.",
+    "Candidate cap crossing continues without redirecting overflow. The recommended legacy compatibility also uses Discard for new confirmations only; existing frozen policy remains unchanged.",
+    "Keep current first-card and first-battle outcome rules; redo representative C01 paths under the chosen new profile.",
+    "Unknown profile, unsupported save schema and corrupt receipts do not trigger reset or overwrite.",
+    "Real first-year study records actual first-guide expenses/grants/gates and0 synthetic rewards before five-year conclusions."
+  ]
+}

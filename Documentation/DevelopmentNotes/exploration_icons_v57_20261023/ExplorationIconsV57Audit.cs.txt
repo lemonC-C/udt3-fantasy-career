@@ -1,0 +1,5 @@
+#if UNITY_EDITOR
+using System;using System.IO;using System.Reflection;using UnityEngine;using UnityEditor;using UDT3.DebugTools;
+public static class ExplorationIconsV57Audit {
+public static void Execute(){int exit=0;try{if(Application.productName!="ExplorationIconsV57")throw new Exception("Wrong clone");var m=typeof(HalfMonthPlanPlayTest).GetMethod("CreateExplorationDirectionIcon",BindingFlags.Static|BindingFlags.NonPublic);for(int i=0;i<4;i++){var t=(Texture2D)m.Invoke(null,new object[]{i});File.WriteAllBytes("N:/개인/0게임개발/UDT3/output/exploration_icons_v57_20261023/icon_"+i+".png",t.EncodeToPNG());UnityEngine.Object.DestroyImmediate(t);}File.WriteAllText("N:/개인/0게임개발/UDT3/output/exploration_icons_v57_20261023/result.txt","PASS: Unity compilation and four actual icon exports");}catch(Exception e){Debug.LogException(e);exit=1;}EditorApplication.Exit(exit);}}
+#endif

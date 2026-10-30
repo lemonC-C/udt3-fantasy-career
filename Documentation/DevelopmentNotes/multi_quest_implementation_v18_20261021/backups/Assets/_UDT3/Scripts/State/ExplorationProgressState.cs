@@ -1,0 +1,160 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+
+namespace UDT3.State
+{
+    public enum ExplorationPhase { None, Moving, Encounter, Combat, Finished, Settled }
+
+    /// <summary>One frozen W1 activity. Resource grants and life settlement belong to the shared run owner.</summary>
+    [Serializable]
+    public sealed class ExplorationProgressState
+    {
+        [SerializeField] internal int schemaVersion, halfMonthOffset, slotIndex, totalHours, movedTiles;
+        [SerializeField] internal int maximumMargin, marginTenths, collectedGrassTotal, campCount, rngState, encounters;
+        [SerializeField] internal string runId, lastEventText, definitionJson;
+        [SerializeField] internal double elapsedHours, execution, insight, connection;
+        [SerializeField] internal CombatVector combatBases;
+        [SerializeField] internal ExplorationPhase phase;
+        [SerializeField] internal CombatOutcome lastOutcome;
+        [SerializeField] internal List<SavedCombatDecision> combatDecisions = new List<SavedCombatDecision>();
+        [SerializeField] internal bool combatAwaitingAdvance;
+        public bool HasPayload => schemaVersion != 0 || !string.IsNullOrEmpty(runId) || movedTiles != 0 ||
+            elapsedHours != 0 || !string.IsNullOrEmpty(definitionJson) || (combatDecisions?.Count ?? 0) != 0 || phase != ExplorationPhase.None;
+        public bool IsActive => phase == ExplorationPhase.Moving || phase == ExplorationPhase.Encounter || phase == ExplorationPhase.Combat;
+        public bool IsFinished => phase == ExplorationPhase.Finished || phase == ExplorationPhase.Settled;
+        public bool IsSettled => phase == ExplorationPhase.Settled;
+        public bool EncounterPending => phase == ExplorationPhase.Encounter;
+        public bool InCombat => phase == ExplorationPhase.Combat;
+        public ExplorationPhase Phase => phase;
+        public double ElapsedHours => elapsedHours;
+        public int TotalHours => totalHours;
+        public int MovedTiles => movedTiles;
+        public int MaximumMargin => maximumMargin;
+        public double CurrentMargin => marginTenths / 10.0;
+        public int CollectedGrassTotal => collectedGrassTotal;
+        public int CampCount => campCount;
+        public int HalfMonthOffset => halfMonthOffset;
+        public int SlotIndex => slotIndex;
+        public int EncounterCount => encounters;
+        public string LastEventText => lastEventText ?? "";
+        public CombatOutcome LastOutcome => lastOutcome;
+        public int AwardedXp => totalHours <= 0 ? 0 : Math.Min(24, (int)Math.Floor(24 * elapsedHours / totalHours + 1e-9));
+        public double TilesPerDay => 100 + 1.5 * (execution - 10);
+        public double DiscoveryProbability => .25 + .006 * (insight - 10);
+        public double EscapeProbability => .20 + .006 * (connection - 10);
+        public int EnemyThreat => string.IsNullOrEmpty(definitionJson) ? 4 : CombatEncounterDefinition.FromJson(definitionJson).EnemyThreatTotal;
+
+        internal void Begin(string owner, int half, int slot, int hours, int seed, double e, double i, double c,
+            int maximum, CombatVector bases)
+        {
+            schemaVersion = 1; runId = owner; halfMonthOffset = half; slotIndex = slot; totalHours = hours;
+            execution = e; insight = i; connection = c; maximumMargin = maximum; marginTenths = maximum * 10;
+            combatBases = bases; rngState = seed == 0 ? 161803398 : seed;
+            elapsedHours = 0; movedTiles = collectedGrassTotal = campCount = encounters = 0;
+            phase = ExplorationPhase.Moving; lastOutcome = CombatOutcome.Pending; lastEventText = "서쪽 초장 탐방을 시작했습니다.";
+            definitionJson = ""; combatDecisions = new List<SavedCombatDecision>(); combatAwaitingAdvance = false;
+        }
+
+        internal double Draw()
+        {
+            uint bits = unchecked((uint)rngState);
+            bits ^= bits << 13; bits ^= bits >> 17; bits ^= bits << 5;
+            rngState = unchecked((int)bits);
+            return bits / 4294967296.0;
+        }
+        internal void Spend(double hours) { elapsedHours = Math.Min(totalHours, elapsedHours + hours); }
+        internal void Finish(string text) { phase = ExplorationPhase.Finished; lastEventText = text; }
+
+        public bool TryReplayCombat(out MemoryCombatSession session)
+        {
+            session = null;
+            if (string.IsNullOrEmpty(definitionJson) || combatDecisions == null || combatDecisions.Count > 7) return false;
+            try
+            {
+                if (!MemoryCombatSession.TryCreate(CombatEncounterDefinition.FromJson(definitionJson), out var created, out _) ||
+                    !created.UsesAxisSelection) return false;
+                for (int n = 0; n < combatDecisions.Count; n++)
+                {
+                    var command = combatDecisions[n];
+                    if (command == null || (n > 0 && !created.TryAdvanceTurn(out _)) ||
+                        !created.TryDecide(n, (CombatAxis)command.axis, command.cardIndex, out _, out _)) return false;
+                }
+                if (created.AwaitingAdvance && !combatAwaitingAdvance && !created.TryAdvanceTurn(out _)) return false;
+                if (created.AwaitingAdvance != combatAwaitingAdvance) return false;
+                session = created; return true;
+            }
+            catch (ArgumentException) { return false; }
+            catch (OverflowException) { return false; }
+        }
+
+        internal void CaptureCombat(MemoryCombatSession session)
+        {
+            var commands = new List<SavedCombatDecision>();
+            foreach (var receipt in session.Receipts) commands.Add(new SavedCombatDecision((int)receipt.PlayerAxis, receipt.CardIndex));
+            combatDecisions = commands; combatAwaitingAdvance = session.AwaitingAdvance;
+        }
+
+        public static bool Validate(RunState run)
+        {
+            var s = run?.ExplorationProgress;
+            if (s == null) return false;
+            if (!s.HasPayload)
+                return s.schemaVersion == 0 && s.phase == ExplorationPhase.None && s.totalHours == 0 && s.maximumMargin == 0 &&
+                    s.marginTenths == 0 && s.collectedGrassTotal == 0 && s.campCount == 0 && s.encounters == 0 && s.rngState == 0 &&
+                    s.execution == 0 && s.insight == 0 && s.connection == 0 && s.halfMonthOffset == 0 && s.slotIndex == 0 &&
+                    s.combatBases.Execution == 0 && s.combatBases.Insight == 0 && s.combatBases.Connection == 0 &&
+                    s.lastOutcome == CombatOutcome.Pending && string.IsNullOrEmpty(s.lastEventText) &&
+                    !s.combatAwaitingAdvance && s.combatDecisions != null && s.combatDecisions.Count == 0;
+            if (s.schemaVersion != 1 || s.runId != run.RunId || s.halfMonthOffset < 0 || s.slotIndex < 0 || s.slotIndex > 3 ||
+                (s.totalHours != 72 && s.totalHours != 96) || !Enum.IsDefined(typeof(ExplorationPhase), s.phase) ||
+                s.phase == ExplorationPhase.None || !Finite(s.elapsedHours) || s.elapsedHours < 0 || s.elapsedHours > s.totalHours ||
+                !StatMean(s.execution) || !StatMean(s.insight) || !StatMean(s.connection) || s.maximumMargin !=
+                (int)Math.Floor((s.execution + s.insight + s.connection) / 3 + 1e-9) || s.maximumMargin < 10 || s.maximumMargin > 100 ||
+                s.marginTenths < 0 || s.marginTenths > 10 * s.maximumMargin || s.movedTiles < 0 || s.movedTiles > 10000 ||
+                s.collectedGrassTotal < 0 || s.collectedGrassTotal % 3 != 0 || s.collectedGrassTotal > s.movedTiles * 3 ||
+                s.campCount < 0 || s.campCount > 16 || s.encounters < 0 || s.encounters > 1 || s.rngState == 0 ||
+                s.combatDecisions == null || s.combatDecisions.Count > 7 || !s.combatBases.IsNonNegative ||
+                s.combatBases.Execution > 10 || s.combatBases.Insight > 10 || s.combatBases.Connection > 10 ||
+                !Enum.IsDefined(typeof(CombatOutcome), s.lastOutcome) ||
+                (s.IsSettled ? run.HalfMonthIndex < s.halfMonthOffset : run.HalfMonthIndex != s.halfMonthOffset)) return false;
+            if (s.EncounterPending && (s.encounters != 1 || !string.IsNullOrEmpty(s.definitionJson) || s.marginTenths < 1)) return false;
+            if (!s.IsSettled)
+            {
+                var life = run.LifeProgress;
+                if (run.LifeCoreVisitActive || life == null || !life.IsConfirmed || life.HalfMonthOffset != s.halfMonthOffset ||
+                    life.ActivityIds == null || life.ActivityIds.Count != 4 || life.ActivityIds[s.slotIndex] != ExplorationSlotSession.ActivityId)
+                    return false;
+                int cursor = life.Settlement?.NextSlotIndex ?? 0;
+                if (s.IsActive ? cursor != s.slotIndex : cursor < s.slotIndex || cursor > s.slotIndex + 1) return false;
+            }
+            else if (run.HalfMonthIndex == s.halfMonthOffset)
+            {
+                var life = run.LifeProgress;
+                if (life == null || !life.IsConfirmed || life.Settlement == null || life.ActivityIds == null ||
+                    life.ActivityIds.Count != 4 || life.ActivityIds[s.slotIndex] != ExplorationSlotSession.ActivityId ||
+                    life.Settlement.NextSlotIndex <= s.slotIndex || life.Settlement.Receipts == null ||
+                    life.Settlement.Receipts.Count <= s.slotIndex || life.Settlement.Receipts[s.slotIndex]?.ActivityId != ExplorationSlotSession.ActivityId)
+                    return false;
+            }
+            if (s.InCombat && (!s.TryReplayCombat(out _) || s.encounters != 1)) return false;
+            if (string.IsNullOrEmpty(s.definitionJson))
+            {
+                if (s.combatDecisions.Count != 0 || s.combatAwaitingAdvance) return false;
+                // A half-up entry of zero resolves directly to Faint, without a seven-turn definition.
+                if (s.lastOutcome != CombatOutcome.Pending && !(s.IsFinished && s.lastOutcome == CombatOutcome.Faint &&
+                    s.encounters == 1 && s.marginTenths == 0 && s.elapsedHours >= 1)) return false;
+            }
+            else
+            {
+                if (s.encounters != 1 || !s.TryReplayCombat(out var replay) ||
+                    (!s.InCombat && (!replay.IsFinished || s.lastOutcome != replay.Outcome))) return false;
+            }
+            return true;
+        }
+        private static bool Finite(double value) => !double.IsNaN(value) && !double.IsInfinity(value);
+        private static bool StatMean(double value) => Finite(value) && value >= 10 && value <= 100;
+    }
+}

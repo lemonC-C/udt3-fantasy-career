@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_RHODA_TRUST_01",
+  "npcId": "NPC_MUSICIAN",
+  "handoverSceneId": "DLG_MUSICIAN_TRUST_01_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "로다가 빈 통을 손바닥 위에서 가볍게 굴린다."
+        },
+        {
+          "speaker": "로다",
+          "text": "여기에 마른 열매껍질을 넣어보려고. 흔들면 어떤 소리가 날까 해서."
+        },
+        {
+          "speaker": "로다",
+          "text": "동쪽 숲길에서 단단한 껍질 여덟 개만 구해다줄래? 속이 비고 마른 것으로."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "동쪽 숲길 · 마른 단단한 열매껍질 8개"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n마른 단단한 열매껍질 8개가 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n마른 단단한 열매껍질 8개"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "열매껍질 여덟 개 모았어요."
+        },
+        {
+          "speaker": "로다",
+          "text": "좋아. 그럼 들어보자."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "로다가 받은 껍질을 작은 통에 넣고 천천히 두 번 흔든다. 마른 소리가 짧게 이어진다."
+        },
+        {
+          "speaker": "나",
+          "text": "생각보다 또렷하네요."
+        },
+        {
+          "speaker": "로다",
+          "text": "응. 조금 빠르게 흔들면 어떨지도 들어봐야겠어. 고마워."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "로다의 기본수업을 새 계획에 넣을 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "흔들어볼 작은 소리",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v77",
+    "approvedSourceSha256": "88718c347e9c2420bdcfb0348b1ba2aee538829185441b451376ef9bb4c6ab90",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\first_trust_dialogue_integration_v78_20261024\\approved_first12.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

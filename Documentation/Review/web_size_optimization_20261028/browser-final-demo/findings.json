@@ -1,0 +1,44 @@
+{
+  "status": "REPRESENTATIVE_RUNTIME_PASS",
+  "candidate": "C",
+  "buildRoot": "D:/CodexData/temp/UDT3-Sites-Web-20261019/WebBuildV122CompactC_20261029",
+  "manifestBytes": 174276509,
+  "oldPublishedBuildBytes": 539730724,
+  "firstLoadEncodedNetworkBytesIncludingHost": 174324319,
+  "wholeSessionEncodedNetworkBytesIncludingReload": 348648638,
+  "wholeSessionBuildEncodedBytesIncludingReload": 348554534,
+  "networkNote": "Whole-session totals include the deliberate browser reload and a second Unity load. Do not report the whole-session total as initial download size. Local-host timing is not an internet loading benchmark.",
+  "browser": "Isolated headless Microsoft Edge, 1280x720, software WebGL",
+  "normalInput": "Real browser pointer/key events held 200..400ms. Native visible name input used. No game APIs, runtime object access, save injection or PlayerPrefs injection.",
+  "ownerProfileUsed": false,
+  "gameProjectModifiedByVerifier": false,
+  "qaBrowserAndOwnedServerClosed": true,
+  "checks": [
+    {"name": "Title and logo render", "passed": true, "screenshots": ["01-title.png", "02-character.png"], "actualScreen": "Both images show title; initial title click occurred before its transition accepted input. A later normal click opened creation."},
+    {"name": "Korean name accepted and displayed", "passed": true, "screenshots": ["03-korean-confirmed.png"], "limit": "Korean string entered through the real visible native input. OS IME composition keystrokes were not automated."},
+    {"name": "Complete 37-page prologue reached home", "passed": true, "screenshots": ["04-prologue-first.png", "05-prologue-mid.png", "06-prologue-late.png", "07-prologue-or-home.png", "08-home.png"]},
+    {"name": "Restored key background quality", "passed": true, "evidence": "C title and winter prologue backgrounds visually retain A detail; B blockiness is absent in those restored backgrounds. Other reduced backgrounds remain visibly softer, as intended by C policy."},
+    {"name": "Onboarding world map and confirmation", "passed": true, "screenshots": ["09-onboarding-map-confirm.png"]},
+    {"name": "Chief onboarding choices completed", "passed": true, "screenshots": ["14-chief-choice.png", "16-chief-second-choice.png", "17-home-guide.png"]},
+    {"name": "Normal calendar registration and execution", "passed": true, "screenshots": ["18-calendar.png", "24-filled-calendar.png"], "plan": ["Huram visit", "Basic physical training", "Rest at home", "Rest at home"]},
+    {"name": "NPC portrait, role text and place background", "passed": true, "screenshots": ["26-huram-portrait.png"], "sampledNpc": "Huram"},
+    {"name": "First real activity result illustration and affinity", "passed": true, "screenshots": ["28-visit-result-or-choice.png"], "actualScreen": "Huram visit completed, anonymous visit illustration, affinity 0 to 4, Next button"},
+    {"name": "Browser reload and normal Continue restore", "passed": true, "screenshots": ["29-reloaded-title.png", "31-continue-slots.png", "32-restored-state.png"], "evidence": "After reload, clicked title Continue, selected the visible auto-save for the QA character, and returned to the same completed Huram visit result with affinity 0 to 4. 30-continue-slots.png still shows title and is not save-list evidence."},
+    {"name": "Default statistics OFF and no telemetry attempts", "passed": true, "evidence": {"initialConsent": false, "initialAllowed": false, "finalConsent": false, "finalAllowed": false, "telemetryAttempts": 0}},
+    {"name": "No runtime error or failed HTTP request", "passed": true, "evidence": {"consoleErrors": 0, "pageErrors": 0, "failedOrHttp400Requests": 0}}
+  ],
+  "warnings": [
+    "URP FSR upscaling shader unsupported/stripped warning in the software WebGL environment; title, map, dialogue and result render normally. Same warning observed in A and B browser runs.",
+    "GPU stall due to ReadPixels performance warnings during screenshot/render inspection."
+  ],
+  "limits": [
+    "C01, combat, retreat/faint summer recovery and ending were not played in this final runtime pass. Parent separately owns static preservation and byte-identical code checks.",
+    "Only one completed activity result (visit) was played. Work, learning, friend-rest and later training result variations were not visually played in this bounded pass.",
+    "Audio clip references/resources are covered by the separate static media audit; audible BGM output equivalence was not measured here.",
+    "This is a fresh QA save, not compatibility proof for every prior player save.",
+    "UI Skip opened its confirmation and advanced, but stopped at an intermediate narration. Normal held clicks completed the sequence. No skip code was changed."
+  ],
+  "receipt": "browser-verification.json",
+  "screenshotCount": 32,
+  "recordedCommandCount": 91
+}

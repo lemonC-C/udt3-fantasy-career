@@ -1,0 +1,8 @@
+## 2026-10-07 최신 완료 · C03 Checked Pack / 별도 Unity 플레이 준비
+Owner가73개 연결 ID와 장소 LOC_PLAZA_CHOIR_PRACTICE를 채택했다. 기존 승인 원문을 공통실행기 데이터로 연결:35노드·4책임·8방법·2Basic Gate·6결과·12경로. 로다NPC_MUSICIAN, 합본26~30페이지 도입7줄/공개/마무리 및 CURRENT 책임/Style/Method 원문을 사용. PDF 연속줄 연결 누락을 검사했다. 책임 에이투지체14·버튼35·간격6, NPC대사하단/나레이션중앙·기존글자표시/홀드입력 유지.
+정적 검수12경로 PASS, 잘못된링크/장소/능력치/추가Job/미승인Memory/책임누락/Reveal변조 7개 오류주입 모두차단. 격리Unity6000.6.0f1 실제 Runtime10535검사·Node 디스크복원902회·확인시점 caller-owned 저장262회 PASS. 기본/추가 능력 결과, Gate15/16/28 경계, 높은 능력에서 추가행동 보류, Job/Style선택1회·재적용불변, 공통Reveal1회, C01/C02합계48탐색조합(각24) 회귀 확인.
+별도 실제 GameView911×512 Play5회 최종PASS: C03 첫경로완료→C03다른책임→방법확정후중단→직전검수재개완료→C01/C02각이벤트정체성/완료. 실제Repaint 모든 선택지/문구 경계·높이 확인. 테스트도구 SessionState 키충돌과 회귀 임시호스트 잔류를 발견·분리해 최종재검증했고 이전로그도 보존. 최종 근거는 play-final.log와 play-cycle-pass.txt; 초기play.log/play-fixed.log는 최종완료증거가 아니다.
+Production에는 Editor C03CandidateRehearsalMenu.cs/.meta만 추가했다. Tools의 sealed JSON을 in-memory 소유 세션으로 읽는다. LiveCatalog/C01/C02본문데이터·생활Save·SaveVersion16 변경없음. 검수 저장은 Technical/CheckedCoreRehearsal/c03_default.json이며 새검수시기존기록을previous로보존. NPC Callback RHODA-CB4의 신규본편연결·Calendar출현은 아직미반영, C04순차연결후같이검수한다. 자동Reward/Trust/Gold/카드 및 후보MemoryTag 신규지급없음. C03의공통StoryReveal은 실제완료이력에기록된다.
+Owner 테스트 메뉴: UDT3 → Play Tests → C03 정본 → 4책임 새 검수 / 직전 검수 이어하기. 검수기본능력42라두Basic기준16을선택가능하다. 책임1/2의추가행동수행·보류와책임3/4정상종료, 중간Stop후이어하기, 빠진절미복원·길한글자공통확인을대표플레이하면된다. 최종계속을누르면검수완료화면, 검수종료는Play종료다. 생활로돌아오는본편연결완료를뜻하지않는다.
+W5/W5.5→W6준비·전체5/13=38.46%·C056/7=85.71% 유지. C03별도pack검증은완료, 본편시간순연결은대기. 다음최소단위는C04정본/ID/공통원고준비. 증거 Tools/C03BindingReview_20261007/static-validation.json, evidence/runtime-report.json, play-cycle-pass.txt, full-pack-manifest.json, adoption73.json, location-adoption.json. 아래이전원고전문과준비기록을보존한다.
+

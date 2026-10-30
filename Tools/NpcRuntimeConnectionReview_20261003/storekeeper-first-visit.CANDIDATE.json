@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_STOREKEEPER_FIRST_VISIT",
+  "npcId": "NPC_STOREKEEPER",
+  "activityId": "ACT_VISIT_STOREKEEPER",
+  "openingNodeId": "N_STOREKEEPER_FIRST_VISIT_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": true,
+  "completionGlobalTagId": "TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED",
+  "nodes": [
+    {
+      "nodeId": "N_STOREKEEPER_FIRST_VISIT_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "창고 문 앞에서 당신이 인사한다. 요안나는 받던 상자의 수를 확인하고 고개를 든다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "안녕하세요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "어서 와. 이 선 밖은 오가는 길이니까 안쪽 표지 옆에 서면 돼."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "찾는 물건이 있어?"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_FIRST_VISIT_CHOICE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_FIRST_VISIT_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_STOREKEEPER_FIRST_VISIT_ASK_SUPPLIES",
+          "text": "물건이 필요한데, 여기서 여쭤보면 되나요?",
+          "nextNodeId": "N_STOREKEEPER_FIRST_VISIT_REPLY_01"
+        },
+        {
+          "choiceId": "CH_STOREKEEPER_FIRST_VISIT_LOOK_AROUND",
+          "text": "안에 있는 걸 조금 구경해도 되나요?",
+          "nextNodeId": "N_STOREKEEPER_FIRST_VISIT_REPLY_02"
+        },
+        {
+          "choiceId": "CH_STOREKEEPER_FIRST_VISIT_LABELS",
+          "text": "상자마다 붙은 표시는 무슨 뜻이에요?",
+          "nextNodeId": "N_STOREKEEPER_FIRST_VISIT_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_STOREKEEPER_FIRST_VISIT_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "물건이 필요한데, 여기서 여쭤보면 되나요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "응. 어떤 물건을 언제 쓰는지 말해주면 돼."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "지금 내줄 수 있는 몫이 있는지부터 볼게."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_FIRST_VISIT_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "안에 있는 걸 조금 구경해도 되나요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "표시된 선까지는 괜찮아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "묶음은 그대로 두고 궁금한 건 물어봐."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_FIRST_VISIT_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "상자마다 붙은 표시는 무슨 뜻이에요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "어디 둘 건지, 누구에게 나갈 건지 적어둔 거야."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "내가 잠깐 없어도 찾을 수 있어야 하니까."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_FIRST_VISIT_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "요안나가 입고 중인 상자를 한쪽에 두고, 열람 가능한 표지가 보이도록 돌린다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "title": "창고 문 앞에서",
+    "stableIdApprovalStatus": "CANDIDATE_ONLY_NOT_OWNER_ADOPTED_NOT_REGISTERED",
+    "contentApprovalStatus": "OWNER_APPROVED_CONTENT_LOCK_20260930",
+    "sourceLabel": "JOANNA-F",
+    "sourceIndexSha256": "0b7d7e930a20b79b4e33bbdbf5dbdb455c8fb925a1fb094cf29f9a14408d8021",
+    "sourceApprovalPages": [
+      602
+    ],
+    "productionEnabled": false,
+    "requiresIndependentPromotionAfterOwnerIdAdoption": true,
+    "presentationLocalSpeakerKeys": [],
+    "localSpeakerKeyContract": "LOCAL:resident is a scene-local display role, never an NPC registry, relation, memory or Save identity.",
+    "requiredContext": "Actual first general conversation after onboarding, Stage 0, NPC present/not urgent, authored setting true. No inferred past history.",
+    "saveVersionChange": false
+  }
+}

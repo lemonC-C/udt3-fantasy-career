@@ -1,0 +1,309 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UDT3.Core;
+using UDT3.DebugTools;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+
+namespace UDT3.EditorTools
+{
+    // Disposable-project-only evidence. Does not add gameplay or edit production scenes.
+    [InitializeOnLoad]
+    public static partial class DialogueChoicePopupPlayAudit
+    {
+        const string Key="UDT3.DialogueChoicePopupPlay.";
+        const string Folder="Tools/DialogueChoicePopup_20261013/evidence";
+        const string InstanceName="Choice popup · isolated native UI";
+        static HalfMonthPlanPlayTest life;
+        static double next;
+        static int Phase { get=>SessionState.GetInt(Key+"Phase",0); set=>SessionState.SetInt(Key+"Phase",value); }
+        static bool Active=>SessionState.GetBool(Key+"Active",false);
+        static string Saved(string name)=>SessionState.GetString(Key+name,"");
+        static DialogueChoicePopupPlayAudit() { if(Active) Attach(); }
+        public static void Execute()
+        {
+            RoutineDialogueAudit.RequireIsolated();
+            Check(!EditorApplication.isPlayingOrWillChangePlaymode && !Active,"Audit must start outside Play.");
+            Check(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null,"Actual graphics required.");
+            Check(RunState.CurrentSaveVersion==17,"This presentation change must preserve Save17.");
+            Directory.CreateDirectory(Folder);
+            Save("SourceSceneHash",Hash(FlowSceneController.ScenePath(GameFlowScreen.Life)));
+            Save("DefaultSaveHash",RoutineDialogueAudit.Fingerprint(RunStateFileStore.GetDebugSavePath()));
+            Save("FlowSaveHash",RoutineDialogueAudit.Fingerprint(FlowSceneController.SavePath));
+            Save("OwnerSaveHash",RoutineDialogueAudit.Fingerprint(Path.Combine(Application.persistentDataPath,
+                RunStateFileStore.DebugFolderName,"life_phase7_full18_owner.json")));
+            Save("CatalogHash",Hash("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset"));
+            Save("ChiefSourceHash",Hash("Assets/_UDT3/Resources/FlowOnboarding/ChiefOnboarding.json"));
+            Save("HelperHash",Hash("Assets/_UDT3/Scripts/UI/ChoicePopupPresentation.cs"));
+            Save("StartScene",AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+            SessionState.SetBool(Key+"PlayOptions",EditorSettings.enterPlayModeOptionsEnabled);
+            EditorSettings.enterPlayModeOptionsEnabled=false;
+            var scene=EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life),OpenSceneMode.Single);
+            var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();
+            Check(flow!=null && flow.lifeTemplate!=null && flow.lifeTemplate.sceneUi!=null,"Native life template required.");
+            Save("MediaPath",AssetDatabase.GetAssetPath(flow.npcMedia));Save("MediaHash",Hash(Saved("MediaPath")));
+
+            flow.enabled=false;
+            foreach(var view in flow.GetComponentsInChildren<LifeSceneView>(true))view.enabled=false;
+            var presentation=flow.GetComponentInChildren<FlowScenePresentation>(true);
+            Check(presentation!=null && presentation.backgroundImage!=null,"Authored scene presentation required.");
+            presentation.backgroundImage.transform.parent.gameObject.SetActive(false);
+            if(flow.backgroundView!=null)flow.backgroundView.gameObject.SetActive(false);
+            var clone=UnityEngine.Object.Instantiate(flow.lifeTemplate,flow.lifeTemplate.transform.parent);
+            clone.name=InstanceName;
+            Check(!clone.gameObject.activeInHierarchy,"Clone must be inactive before configuration.");
+            var settings=new SerializedObject(clone);
+            settings.FindProperty("lifeSaveFileName").stringValue="choice_popup_"+Guid.NewGuid().ToString("N")+".json";
+            settings.FindProperty("persistLifeProgress").boolValue=true;
+            settings.FindProperty("dialogueCharactersPerSecond").floatValue=100000;
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            clone.ConfigureFlowOnboarding();
+            Check(clone.ConfigureInitialIdentity("초상화 검수",3,5),"Audit identity failed.");
+            clone.gameObject.SetActive(true);
+            var detachedOwner=new SerializedObject(flow);
+            detachedOwner.FindProperty("activeLife").objectReferenceValue=clone;
+            detachedOwner.ApplyModifiedPropertiesWithoutUndo();
+            string path="Assets/_UDT3/Scenes/ChiefPortraitAudit_"+Guid.NewGuid().ToString("N")+".unity";
+            Check(EditorSceneManager.SaveScene(scene,path),"Detached scene save failed.");
+            EditorSceneManager.playModeStartScene=null;
+            SessionState.SetBool(Key+"Active",true);
+            SessionState.SetInt(Key+"Checks",0);
+            SessionState.SetFloat(Key+"Deadline",(float)EditorApplication.timeSinceStartup+300);
+            Phase=10;Attach();ShowGameView(911,512);EditorApplication.EnterPlaymode();
+        }
+        static void Save(string name,string value)=>SessionState.SetString(Key+name,value);
+        static void Attach() { EditorApplication.update-=Tick;EditorApplication.update+=Tick; }
+        static void Check(bool okay,string reason)
+        {
+            SessionState.SetInt(Key+"Checks",SessionState.GetInt(Key+"Checks",0)+1);
+            if(!okay)throw new InvalidOperationException(reason);
+        }
+        static SceneUiControl[] Nodes()=>life.sceneUi.GetComponentsInChildren<SceneUiControl>(false);
+        static void Click(string caption)
+        {
+            var control=Nodes().FirstOrDefault(x=>x.button!=null && x.button.IsInteractable() &&
+                x.GetComponentsInChildren<UnityEngine.UI.Text>().Any(t=>t.text==caption));
+            Check(control!=null,"Actual native button missing: "+caption);
+            var pointer=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left};
+            ExecuteEvents.Execute(control.gameObject,pointer,ExecuteEvents.pointerDownHandler);
+            ExecuteEvents.Execute(control.gameObject,pointer,ExecuteEvents.pointerUpHandler);
+            control.button.onClick.Invoke();
+        }
+        static string ResourceState()=>JsonUtility.ToJson(life.Player)+"|"+life.HalfMonthOffset+"|"+life.Plan.IsConfirmed;
+        static Rect ScreenRect(RectTransform rect)
+        {
+            var corners=new Vector3[4];rect.GetWorldCorners(corners);
+            var lo=RectTransformUtility.WorldToScreenPoint(null,corners[0]);
+            var hi=RectTransformUtility.WorldToScreenPoint(null,corners[2]);
+            return Rect.MinMaxRect(lo.x,lo.y,hi.x,hi.y);
+        }
+        [Serializable] class ChiefSource { public ChiefNode[] nodes; }
+        [Serializable] class ChiefNode { public string id,next; public string[] lines,options,targets; }
+        static ChiefSource chief;
+        static bool partialChiefDone,partialRoutineDone,resumeDone;
+        static int npcIndex,chiefChoices,routinePopups,nativeLines;
+        static string lastChiefText,lastRoutineText,baselineResources,pendingChoice,nextReplyNode,capturePending;
+        static int captureResume;
+        static readonly string[] Roles={"CHIEF","GUARD","SCRIBE","STOREKEEPER","MERCHANT","HERBALIST","INNKEEPER","BLACKSMITH","TAILOR","INSTRUCTOR","HUNTER","MUSICIAN","COACHMAN"};
+        static readonly System.Collections.Generic.HashSet<string> captures=new System.Collections.Generic.HashSet<string>();
+        static object Get(string n)=>typeof(HalfMonthPlanPlayTest).GetField(n,BindingFlags.Instance|BindingFlags.NonPublic).GetValue(life);
+        static void Set(string n,object v)=>typeof(HalfMonthPlanPlayTest).GetField(n,BindingFlags.Instance|BindingFlags.NonPublic).SetValue(life,v);
+        static object Invoke(string n,params object[] a)=>typeof(HalfMonthPlanPlayTest).GetMethod(n,BindingFlags.Instance|BindingFlags.NonPublic).Invoke(life,a);
+        static void CompleteText(){Invoke("SyncVisitTextReveal");Set("revealCount",(float)((int[])Get("revealElements")).Length);}
+        static void Ready(int phase,float wait=.04f){Phase=phase;SessionState.SetInt(Key+"Draw",life.DrawCount);next=EditorApplication.timeSinceStartup+wait;}
+        static bool Capture(string n){ScreenCapture.CaptureScreenshot(Folder+"/"+n+".png");return true;}
+        static bool CaptureOnce(string n,int resume)
+        {if(!captures.Add(n))return false;capturePending=n;captureResume=resume;Capture(n+"-911x512");Ready(80,.2f);return true;}
+        static void Pointer(bool pressed,bool released)=>Invoke("ProcessDialoguePointer",pressed,released,false,0,new Vector2(Screen.width*.5f,Screen.height*.25f),false);
+        static SceneUiControl[] PopupOptions()=>Nodes().Where(x=>x.button!=null && x.key.Contains("ChoicePopupOption")).ToArray();
+        static void ValidateLifePopup(string expected,int count)
+        {
+            Check(life.IsChoicePopupOpen && life.IsChoicePopupReady && life.RetainedChoiceText==expected,"Life popup did not retain exact approved last source line.");
+            Check(life.ChoicePopupTextsFit,"Life popup fit diagnostic failed.");
+            Rect p=life.PresentedChoicePopupRect,r=life.PresentedChoiceRetainedPanelRect;
+            Check(p.width>0 && r.width>0 && !p.Overlaps(r) && p.x>=0 && p.y>=0 && p.xMax<=(float)Get("viewWidth")+1 && p.yMax<=(float)Get("viewHeight")+1,"Life popup overlaps retained dialogue or viewport.");
+            var options=PopupOptions();File.AppendAllText(Folder+"/option-font-measurements.csv", string.Join("\n",options.Select(o=>life.CurrentPresentationNpcId+","+Screen.width+","+Screen.height+","+o.generatedFontSize+","+(float)Get("viewScale")+","+life.sceneUi.canvas.scaleFactor+","+AssetDatabase.GetAssetPath(o.label.font)))+"\n");Check(options.Length==count && options.All(x=>x.button.IsInteractable()),"Life popup option count/ready state wrong.");
+            foreach(var option in options)
+            {
+                Check(option.label.font==life.Typography.ChoiceFont && option.generatedFontSize==Mathf.RoundToInt(14*(float)Get("viewScale")/life.sceneUi.canvas.scaleFactor),"Option font/logical14 mismatch | font="+AssetDatabase.GetAssetPath(option.label.font)+" | expectedFont="+AssetDatabase.GetAssetPath(life.Typography.ChoiceFont)+" | actualSize="+option.generatedFontSize+" | viewScale="+(float)Get("viewScale")+" | canvasScale="+life.sceneUi.canvas.scaleFactor);
+                Check(option.label.preferredHeight<=option.label.rectTransform.rect.height+2,"Life option text clipped: "+option.label.text);
+                Rect bounds=ScreenRect(option.GetComponent<RectTransform>());Check(bounds.xMin>=-1 && bounds.xMax<=Screen.width+1 && bounds.yMin>=-1 && bounds.yMax<=Screen.height+1,"Life native option outside screen.");
+            }
+            Check(Nodes().Any(x=>x.label!=null && x.key.Contains("ChoiceRetainedText") && x.label.text==expected),"Retained exact source text not rendered natively.");
+            Check(!Nodes().Any(x=>x.key.Contains("/DrawChiefPortrait/") || x.image!=null && x.image.sprite==FlowNpcActor.Find(life.CurrentPresentationNpcId)?.portrait),"NPC portrait remained during choice popup.");
+            Check(!Nodes().Any(x=>x.button!=null && x.label!=null && (x.label.text=="닫기" || x.label.text=="취소")),"Choice popup unexpectedly has close/cancel.");
+            string cursor=life.ChiefOnboardingNodeId+"|"+life.RoutineDialogue?.Progress.NodeId;
+            Pointer(true,false);Pointer(false,true);
+            Check(life.IsChoicePopupOpen && cursor==life.ChiefOnboardingNodeId+"|"+life.RoutineDialogue?.Progress.NodeId,"Outside-popup touch closed/skipped/changed choice.");
+            Check(Mathf.Abs(life.PresentedDialogueDimAlpha-.70f)<.001f,"Choice popup changed background dim.");
+            var dim=Nodes().FirstOrDefault(x=>x.image!=null && x.image.sprite?.texture==Texture2D.whiteTexture && x.image.color.r==0 && Mathf.Abs(x.image.color.a-.70f)<.001f);Check(dim!=null,"Native dim image alpha was not .70.");
+        }
+        static string RoutineLastApproved()
+        {
+            var session=life.RoutineDialogue;var predecessor=session.Definition.Nodes.Single(x=>x.NextNodeId==session.Progress.NodeId);
+            var lines=predecessor.NodeId==session.Definition.OpeningNodeId && session.Progress.UsesConditionalOpening?predecessor.ConditionalOpening.Lines:predecessor.Lines;
+            return DialogueTextTokenResolver.Resolve(lines[lines.Count-1].Text,life.LifeRunState);
+        }
+        static void PrepareVisit()
+        {
+            Set("requireChiefOnboarding",false);life.ResetPlan();Check(life.OpenSchedule(),"Open isolated schedule failed.");
+            for(int i=0;i<4;i++)Check(life.SelectSlot(i) && life.SelectMode(i==0?"VISIT":"REST_HOME") && life.ChooseActivity(i==0?"ACT_VISIT_"+Roles[npcIndex]:"ACT_REST_HOME"),"Prepare actual approved visit failed.");
+            Check(life.ExecuteSelectedPlan(),"Visit receipt failed.");Set("visitEntryStart",Time.realtimeSinceStartupAsDouble-1);Set("growthAnimationStart",Time.realtimeSinceStartupAsDouble-2);
+            baselineResources=ResourceState()+"|"+JsonUtility.ToJson(life.LifeRunState.RelationStates);CompleteText();Ready(30,.1f);
+        }
+        static void RestoreChoiceFromDisk()
+        {
+            Check(RunStateFileStore.TryLoad(life.LifeSavePath,out var stored,out _),"Read own pending choice checkpoint failed.");
+            Save("ResumeRunState",JsonUtility.ToJson(stored));Save("ResumeResource",baselineResources);Save("ResumeFileHash",Hash(life.LifeSavePath));
+            string filename=(string)Get("lifeSaveFileName");var flow=life.GetComponentInParent<FlowSceneController>();var parent=life.transform.parent;
+            life.gameObject.SetActive(false);UnityEngine.Object.DestroyImmediate(life.gameObject);
+            var fresh=UnityEngine.Object.Instantiate(flow.lifeTemplate,parent);fresh.name=InstanceName;Check(!fresh.gameObject.activeInHierarchy,"Restore template was active.");
+            var props=new SerializedObject(fresh);props.FindProperty("lifeSaveFileName").stringValue=filename;props.FindProperty("persistLifeProgress").boolValue=true;props.FindProperty("requireChiefOnboarding").boolValue=false;props.FindProperty("dialogueCharactersPerSecond").floatValue=1;props.ApplyModifiedPropertiesWithoutUndo();
+            fresh.enabled=true;Check(fresh.ConfigureInitialIdentity("초상화 검수",3,5),"Restore identity fixture failed.");
+            var owner=new SerializedObject(flow);owner.FindProperty("activeLife").objectReferenceValue=fresh;owner.ApplyModifiedPropertiesWithoutUndo();
+            life=fresh;fresh.gameObject.SetActive(true);Set("visitEntryStart",Time.realtimeSinceStartupAsDouble-1);Set("growthAnimationStart",Time.realtimeSinceStartupAsDouble-2);Ready(32,.4f);
+        }
+        static void Tick()
+        {
+            try
+            {
+                if(!Active)return;EditorApplication.QueuePlayerLoopUpdate();SceneUiRenderer.CaptureHierarchy=false;
+                if(Phase==99 && !EditorApplication.isPlayingOrWillChangePlaymode){Finish();return;}
+                if(!EditorApplication.isPlaying)return;
+                Check(EditorApplication.timeSinceStartup<SessionState.GetFloat(Key+"Deadline",0),"Choice popup audit timeout at phase "+Phase);
+                if(life==null)
+                {
+                    life=UnityEngine.Object.FindObjectsByType<HalfMonthPlanPlayTest>(FindObjectsInactive.Exclude).FirstOrDefault(x=>x.name==InstanceName);
+                    if(life==null || life.Plan==null || life.DrawCount==0)return;
+                    chief=JsonUtility.FromJson<ChiefSource>(Resources.Load<TextAsset>("FlowOnboarding/ChiefOnboarding").text);npcIndex=chiefChoices=routinePopups=nativeLines=0;captures.Clear();ShowGameView(911,512);Ready(10,.2f);
+                }
+                if(Phase>=170 && Phase<=171){TickPurePopupFive();return;}
+                if(Phase>=100 && Phase<199){TickCore();return;}
+                var flow=life.GetComponentInParent<FlowSceneController>();flow.GetComponentInChildren<FlowScenePresentation>(true).Present(flow,FlowSession.Get());
+                Check(!life.IsSaveBlocked,"Choice popup checkpoint blocked: "+life.Feedback);if(life.DrawCount<SessionState.GetInt(Key+"Draw",0)+2 || EditorApplication.timeSinceStartup<next)return;
+                switch(Phase)
+                {
+                    case 10:
+                        Check(life.OpenChiefOnboardingVisitPicker() && life.StartChiefOnboarding(),"Chief popup start failed.");Set("chiefEntryStart",Time.realtimeSinceStartupAsDouble-1);CompleteText();Ready(20);break;
+                    case 20:
+                        if(life.IsChiefOnboardingChoosing)
+                        {Check(life.IsChoicePopupOpen && life.RetainedChoiceText==lastChiefText,"Chief empty-choice predecessor source was not retained.");Set("lifeChoiceOpenedAt",Time.realtimeSinceStartupAsDouble);Check(!life.IsChoicePopupReady && !life.ChooseChiefOnboarding(0),"Chief popup entrance accepted choice.");Ready(25,.35f);break;}
+                        if(!partialChiefDone && life.IsChiefNpcSpeaking)
+                        {partialChiefDone=true;Set("dialogueCharactersPerSecond",1f);Set("revealCount",0f);Ready(22,.08f);break;}
+                        Check(!life.IsChoicePopupOpen,"Chief popup autoopened during a line.");CompleteText();lastChiefText=(string)Invoke("FullVisitText");nativeLines++;
+                        Check(life.AdvanceChiefOnboarding(),"Chief exact source advance failed.");if(!life.IsChiefOnboardingPending){Ready(27,1.0f);break;}CompleteText();Ready(20);break;
+                    case 22:
+                        Check(!life.IsVisitTextComplete && !life.IsChoicePopupOpen && !life.AdvanceChiefOnboarding() && !life.ChooseChiefOnboarding(0),"Chief partial body accepted advance/choice.");CompleteText();Ready(23,.08f);break;
+                    case 23:
+                        Check(life.IsVisitTextComplete && !life.IsChoicePopupOpen,"Completing chief typing autoopened popup.");Set("dialogueCharactersPerSecond",100000f);Ready(20);break;
+                    case 25:
+                        ValidateLifePopup(lastChiefText,3);
+                        if(chiefChoices==0 && CaptureOnce("chief-three-options-retained",25))break;
+                        var node=chief.nodes.Single(x=>x.id==life.ChiefOnboardingNodeId);Set("dialogueCharactersPerSecond",1f);Pointer(true,false);Click(node.options[0]);chiefChoices++;Ready(26,.08f);break;
+                    case 26:
+                        Check(!life.IsChoicePopupOpen && !life.IsChiefOnboardingChoosing && !life.ChooseChiefOnboarding(0),"Chief option applied twice or popup stayed open.");
+                        string chiefCursor=life.ChiefOnboardingNodeId+":"+(int)Get("chiefLine");Pointer(false,true);
+                        Check(chiefCursor==life.ChiefOnboardingNodeId+":"+(int)Get("chiefLine") && !life.IsVisitTextComplete,"Choice release skipped/revealed chief reply.");
+                        Set("dialogueCharactersPerSecond",100000f);CompleteText();Ready(20);break;
+                    case 27:
+                        Check(chiefChoices==2 && !life.IsChiefOnboardingPending && life.CurrentScreen==PlanScreen.Home,"Chief two approved selections/completion did not remain valid.");PrepareVisit();break;
+                    case 30:
+                        var session=life.RoutineDialogue;Check(session!=null && session.Definition.NpcId=="NPC_"+Roles[npcIndex],"Wrong NPC source session.");
+                        if(session.CurrentNode.Kind=="Choice")
+                        {lastRoutineText=RoutineLastApproved();Check(life.IsChoicePopupOpen && life.RetainedChoiceText==lastRoutineText,"Routine choice lost unique predecessor original.");Set("lifeChoiceOpenedAt",Time.realtimeSinceStartupAsDouble);Check(!life.IsChoicePopupReady && !life.ChooseRoutineDialogueOption(session.Choices[0].ChoiceId),"Routine entrance choice accepted.");Ready(31,.35f);break;}
+                        if(npcIndex==2 && !partialRoutineDone)
+                        {partialRoutineDone=true;Set("dialogueCharactersPerSecond",1f);Set("revealCount",0f);Ready(35,.08f);break;}
+                        CompleteText();Check(!life.IsChoicePopupOpen,"Routine body autoopened popup before confirmation.");lastRoutineText=DialogueTextTokenResolver.Resolve(session.CurrentLine.Text,life.LifeRunState);nativeLines++;
+                        Check(life.AdvanceRoutineDialogue(),"Routine source line advance failed.");CompleteText();Ready(30);break;
+                    case 35:
+                        Check(!life.IsVisitTextComplete && !life.IsChoicePopupOpen && !life.AdvanceRoutineDialogue(),"Partial routine body was skipped.");CompleteText();Ready(36,.08f);break;
+                    case 36:
+                        Check(life.IsVisitTextComplete && !life.IsChoicePopupOpen,"Completing routine typing autoopened popup.");Set("dialogueCharactersPerSecond",100000f);Ready(30);break;
+                    case 31:
+                        ValidateLifePopup(lastRoutineText,3);Check(baselineResources==ResourceState()+"|"+JsonUtility.ToJson(life.LifeRunState.RelationStates),"Opening popup changed receipt resources/relations.");
+                        if(npcIndex==2 && CaptureOnce("scribe-three-options-retained",31))break;
+                        if(npcIndex==12 && CaptureOnce("gaio-narration-retained",31))break;
+                        if(npcIndex==2 && !resumeDone){resumeDone=true;RestoreChoiceFromDisk();break;}
+                        routinePopups++;if(npcIndex==2){pendingChoice=life.RoutineDialogue.Choices[0].ChoiceId;nextReplyNode=life.RoutineDialogue.Choices[0].NextNodeId;Set("dialogueCharactersPerSecond",1f);Pointer(true,false);Click(life.RoutineDialogue.Choices[0].Text);Ready(33,.08f);break;}
+                        npcIndex++;if(npcIndex<13)PrepareVisit();else PrepareCore();break;
+                    case 32:
+                        Check(life.RoutineDialogue?.CurrentNode.Kind=="Choice" && life.IsChoicePopupReady,"Fresh instance failed disk pending choice restore.");
+                        Check(JsonUtility.ToJson(life.LifeRunState)==Saved("ResumeRunState") && Hash(life.LifeSavePath)==Saved("ResumeFileHash"),"Disk restore replayed/modified canonical save state.");
+                        Check(ResourceState()+"|"+JsonUtility.ToJson(life.LifeRunState.RelationStates)==Saved("ResumeResource"),"Disk restore changed resources/relations.");
+                        Check(life.RetainedChoiceText==lastRoutineText,"Disk resume lost predecessor line without cache.");ValidateLifePopup(lastRoutineText,3);Ready(31);break;
+                    case 33:
+                        Check(!life.IsChoicePopupOpen && life.RoutineDialogue.Progress.NodeId==nextReplyNode && life.RoutineDialogue.Progress.LineIndex==0 && !life.ChooseRoutineDialogueOption(pendingChoice),"Routine choice applied twice or failed first reply cursor.");
+                        Pointer(false,true);Check(life.RoutineDialogue.Progress.NodeId==nextReplyNode && life.RoutineDialogue.Progress.LineIndex==0 && !life.IsVisitTextComplete,"Option release skipped routine reply.");Set("dialogueCharactersPerSecond",100000f);CompleteText();Ready(34);break;
+                    case 34:
+                        CompleteText();Check(baselineResources==ResourceState()+"|"+JsonUtility.ToJson(life.LifeRunState.RelationStates),"Dialogue selection/reply changed settled resources/relations.");
+                        if(life.RoutineDialogue.CanComplete)
+                        {Check(life.AdvanceRoutineDialogue() && life.LifeRunState.RoutineDialogue.Completed.Count==1,"Resumed dialogue completion not exactly once.");Check(!life.AdvanceRoutineDialogue(),"Resumed conversation completed twice.");npcIndex++;PrepareVisit();break;}
+                        Check(life.AdvanceRoutineDialogue(),"Resumed reply source advance failed.");CompleteText();Ready(34);break;
+                    case 80:
+                        if(!CapturedAtSize(capturePending+"-911x512",911,512))return;ShowGameView(800,450);Ready(81,.2f);break;
+                    case 81:
+                        ValidateLifePopup(captureResume==25?lastChiefText:lastRoutineText,3);Capture(capturePending+"-800x450");Ready(82,.2f);break;
+                    case 82:
+                        if(!CapturedAtSize(capturePending+"-800x450",800,450))return;ShowGameView(911,512);Ready(captureResume,.2f);break;
+                }
+            }
+            catch(Exception e){SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;Debug.LogError("[UDT3] CHOICE POPUP PLAY AUDIT FAIL | Phase:"+Phase+" | NPC:"+npcIndex+" | "+e);RestoreEditor();EditorApplication.Exit(1);}
+        }
+        [Serializable] class StagingSource { public StagingOption responsibilityOption; public StagingText[] presentationTexts; }
+        [Serializable] class StagingOption { public StagingId choiceId; }
+        [Serializable] class StagingId { public string value; }
+        [Serializable] class StagingText { public StagingId sourceId; public string text; }
+        static GenericChoicePopupFixture pureFive;
+        static void PreparePurePopupFive()
+        {
+            foreach(var view in UnityEngine.Object.FindObjectsByType<CorePresentationView>(FindObjectsInactive.Include))view.gameObject.SetActive(false);
+            var def=AssetDatabase.LoadAssetAtPath<CoreEventDefinition>("Assets/_UDT3/Data/CoreEvents/C05_Phase7.asset");
+            var node=def.Nodes.Single(x=>x.NodeType.Value==CoreNodeTypeIds.ResponsibilityChoice);
+            var texts=def.FindResponsibilityChoiceSet(node.ChoiceSetId.Value).Options.Select(x=>PresentationTextResolver.Resolve(def,x.ChoiceId.Value)).ToList();
+            Check(texts.Count==4,"Production C05 four approved choices changed.");
+            var staging=JsonUtility.FromJson<StagingSource>(File.ReadAllText("Tools/C05ResonanceStaging_20261007/c05-guardian-fragment.json"));
+            texts.Add(staging.presentationTexts.Single(x=>x.sourceId.value==staging.responsibilityOption.choiceId.value).text);
+            var go=new GameObject("Pure five-option layout; staging text only");pureFive=go.AddComponent<GenericChoicePopupFixture>();pureFive.fonts=life.Typography;pureFive.options=texts.ToArray();pureFive.retained=CoreC05RetainedText;pureFive.spoken=CoreC05RetainedSpoken;pureFive.title=def.DisplayName;
+            var flow=life.GetComponentInParent<FlowSceneController>();var p=flow.GetComponentInChildren<FlowScenePresentation>(true);pureFive.background=p.seasons?.ForMonth(life.CurrentDate.Month)??p.background;
+            ShowGameView(800,450);Phase=170;next=EditorApplication.timeSinceStartup+.3f;
+        }
+        static void TickPurePopupFive()
+        {
+            if(pureFive==null || pureFive.DrawCount<2 || EditorApplication.timeSinceStartup<next)return;
+            if(Phase==170)
+            {
+                Check(Screen.width==800 && Screen.height==450 && pureFive.TextsFit && !pureFive.Popup.Overlaps(pureFive.Retained),"Five-row common popup layout clipped/overlapped.");
+                var controls=SceneUiRenderer.Find("Core").GetComponentsInChildren<SceneUiControl>(false);
+                var options=controls.Where(x=>x.button!=null && x.key.Contains("ChoicePopupOption")).ToArray();Check(options.Length==5,"Pure five-row helper did not show five labels.");
+                foreach(var option in options){Check(option.label.preferredHeight<=option.label.rectTransform.rect.height+2,"Pure five-row text clipped.");Rect bounds=ScreenRect(option.GetComponent<RectTransform>());Check(bounds.xMin>=-1 && bounds.xMax<=Screen.width+1 && bounds.yMin>=-1 && bounds.yMax<=Screen.height+1,"Pure five-row option outside screen.");}
+                Check(controls.Any(x=>x.label!=null && x.label.text==CoreC05RetainedText),"Pure five-row display lost approved retained text.");
+                CoreResponsibility5Seen=true;Capture("layout-five-staging-text-800x450");Phase=171;next=EditorApplication.timeSinceStartup+.2f;return;
+            }
+            if(!CapturedAtSize("layout-five-staging-text-800x450",800,450))return;Phase=99;EditorApplication.ExitPlaymode();
+        }
+        static void Finish()
+        {
+            Check(routinePopups==13 && chiefChoices==2 && resumeDone,"Chief/13 NPC/resume popup scope incomplete.");
+            Check(Hash("Assets/_UDT3/Scripts/UI/ChoicePopupPresentation.cs")==Saved("HelperHash") && Hash(FlowSceneController.ScenePath(GameFlowScreen.Life))==Saved("SourceSceneHash") && Hash(Saved("MediaPath"))==Saved("MediaHash") && Hash("Assets/_UDT3/Resources/FlowOnboarding/ChiefOnboarding.json")==Saved("ChiefSourceHash") && Hash("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset")==Saved("CatalogHash"),"Popup audit changed source/approved content.");
+            Check(RoutineDialogueAudit.Fingerprint(RunStateFileStore.GetDebugSavePath())==Saved("DefaultSaveHash") && RoutineDialogueAudit.Fingerprint(FlowSceneController.SavePath)==Saved("FlowSaveHash") && RoutineDialogueAudit.Fingerprint(Path.Combine(Application.persistentDataPath,RunStateFileStore.DebugFolderName,"life_phase7_full18_owner.json"))==Saved("OwnerSaveHash"),"Popup audit touched protected saves.");
+            int checks=SessionState.GetInt(Key+"Checks",0);File.WriteAllText(Folder+"/choice-popup-play-report.json","{\"status\":\"PASS\",\"checks\":"+checks+",\"chiefChoices\":2,\"npcPopupSources\":13,\"routinePendingChoiceDiskResume\":true,\"sourceRetained\":true,\"typewriterCompletionRequiresConfirmation\":true,\"outsideTouchCannotDismiss\":true,\"choiceOnceReplyReleaseNoSkip\":true,\"sourceAndSavesUnchanged\":true,\"saveVersion\":17,\"renderProfiles\":[\"911x512\",\"800x450\"]}");
+            RestoreEditor();SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;Debug.Log("[UDT3] CHOICE POPUP PLAY AUDIT PASS | NPC13/Chief2/DiskResume | Checks:"+checks);EditorApplication.Exit(0);
+        }
+        static void RestoreEditor()
+        {typeof(TrainingMultiStatPlayAudit).GetMethod("RestoreEditor",BindingFlags.Static|BindingFlags.NonPublic)?.Invoke(null,null);EditorSettings.enterPlayModeOptionsEnabled=SessionState.GetBool(Key+"PlayOptions",false);EditorSceneManager.playModeStartScene=string.IsNullOrEmpty(Saved("StartScene"))?null:AssetDatabase.LoadAssetAtPath<SceneAsset>(Saved("StartScene"));}
+        static string Hash(string path){using(var sha=SHA256.Create())return File.Exists(path)?Convert.ToBase64String(sha.ComputeHash(File.ReadAllBytes(path))):"ABSENT";}
+        static bool CapturedAtSize(string name,int width,int height)
+        {string path=Folder+"/"+name+".png";if(!File.Exists(path))return false;byte[] png=File.ReadAllBytes(path);if(png.Length<24)return false;int w=png[16]<<24|png[17]<<16|png[18]<<8|png[19],h=png[20]<<24|png[21]<<16|png[22]<<8|png[23];Check(w==width && h==height,"PNG profile differs.");return true;}
+        static void ShowGameView(int width,int height)=>typeof(TrainingMultiStatPlayAudit).GetMethod("ShowGameView",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{width,height});
+    }
+}
+#endif

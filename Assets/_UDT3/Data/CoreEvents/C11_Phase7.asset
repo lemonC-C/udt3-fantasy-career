@@ -1,0 +1,1858 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bebda6e1b3c83b45aaf83e28278aaf8, type: 3}
+  m_Name: C11_Phase7
+  m_EditorClassIdentifier: Assembly-CSharp::UDT3.Core.CoreEventDefinition
+  eventId:
+    value: EV_CORE_C11
+  coreOrder: 11
+  displayName: "\uD55C \uC0AC\uB78C \uBAAB\uC758 \uC2DD\uB7C9"
+  contentSchemaVersion: 2
+  contentVersion: 1
+  locationId:
+    value: LOC_CORE_C11_PRIMARY
+  openingNodeId:
+    value: N_C11_OPEN
+  nodes:
+  - nodeId:
+      value: N_C11_OPEN
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_RESP
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_RESP
+    nodeType:
+      value: RESPONSIBILITY_CHOICE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: SET_C11_RESP
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_COMMON_RESULT
+    nodeType:
+      value: RECONVERGE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_REVEAL
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_REVEAL
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_COMPLETE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_COMPLETE
+    nodeType:
+      value: COMPLETE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_TRADER_ENTER
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C11_TRADER_ADD_JOB
+    nextNodeId:
+      value: N_C11_TRADER_ANCHOR
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_TRADER_ANCHOR
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_TRADER_STYLE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_TRADER_STYLE
+    nodeType:
+      value: STYLE_CHOICE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: SET_C11_TRADER_STYLE_SN
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: TOOL_OR_APPROACH
+  - nodeId:
+      value: N_C11_TRADER_EXECUTE_S
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C11_TRADER_STYLE_S
+    nextNodeId:
+      value: N_C11_TRADER_BASIC_GATE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_TRADER_EXECUTE_N
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C11_TRADER_STYLE_N
+    nextNodeId:
+      value: N_C11_TRADER_BASIC_GATE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_TRADER_RESULT_BASE
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_COMMON_RESULT
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_TRADER_RESULT_BASIC
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_COMMON_RESULT
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_TRADER_BASIC_GATE
+    nodeType:
+      value: STAT_GATE_BASIC
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes:
+    - value: GATE_C11_TRADER_BASIC
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_TRADER_BASIC_ACTION
+    nodeType:
+      value: STAT_ACTION_BASIC
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_TRADER_RESULT_BASIC
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_PROPHET_ENTER
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C11_PROPHET_ADD_JOB
+    nextNodeId:
+      value: N_C11_PROPHET_ANCHOR
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_PROPHET_ANCHOR
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_PROPHET_STYLE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_PROPHET_STYLE
+    nodeType:
+      value: STYLE_CHOICE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: SET_C11_PROPHET_STYLE_JP
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: TOOL_OR_APPROACH
+  - nodeId:
+      value: N_C11_PROPHET_EXECUTE_J
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C11_PROPHET_STYLE_J
+    nextNodeId:
+      value: N_C11_PROPHET_BASIC_GATE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_PROPHET_EXECUTE_P
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C11_PROPHET_STYLE_P
+    nextNodeId:
+      value: N_C11_PROPHET_BASIC_GATE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_PROPHET_RESULT_BASE
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_COMMON_RESULT
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_PROPHET_RESULT_BASIC
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_COMMON_RESULT
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_PROPHET_RESULT_DEEP
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_COMMON_RESULT
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_PROPHET_BASIC_GATE
+    nodeType:
+      value: STAT_GATE_BASIC
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes:
+    - value: GATE_C11_PROPHET_BASIC
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_PROPHET_BASIC_ACTION
+    nodeType:
+      value: STAT_ACTION_BASIC
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_PROPHET_DEEP_GATE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_PROPHET_DEEP_GATE
+    nodeType:
+      value: STAT_GATE_DEEP
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes:
+    - value: GATE_C11_PROPHET_DEEP
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_PROPHET_DEEP_ACTION
+    nodeType:
+      value: STAT_ACTION_DEEP
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_PROPHET_RESULT_DEEP
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_MESSENGER_ENTER
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C11_MESSENGER_ADD_JOB
+    nextNodeId:
+      value: N_C11_MESSENGER_ANCHOR
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_MESSENGER_ANCHOR
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_MESSENGER_STYLE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_MESSENGER_STYLE
+    nodeType:
+      value: STYLE_CHOICE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: SET_C11_MESSENGER_STYLE_EI
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: TOOL_OR_APPROACH
+  - nodeId:
+      value: N_C11_MESSENGER_EXECUTE_E
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C11_MESSENGER_STYLE_E
+    nextNodeId:
+      value: N_C11_MESSENGER_RESULT_BASE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_MESSENGER_EXECUTE_I
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C11_MESSENGER_STYLE_I
+    nextNodeId:
+      value: N_C11_MESSENGER_RESULT_BASE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_MESSENGER_RESULT_BASE
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_COMMON_RESULT
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_LEADER_ENTER
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C11_LEADER_ADD_JOB
+    nextNodeId:
+      value: N_C11_LEADER_ANCHOR
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_LEADER_ANCHOR
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_LEADER_STYLE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_LEADER_STYLE
+    nodeType:
+      value: STYLE_CHOICE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: SET_C11_LEADER_STYLE_TF
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: TOOL_OR_APPROACH
+  - nodeId:
+      value: N_C11_LEADER_EXECUTE_T
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C11_LEADER_STYLE_T
+    nextNodeId:
+      value: N_C11_LEADER_BASIC_GATE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_LEADER_EXECUTE_F
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C11_LEADER_STYLE_F
+    nextNodeId:
+      value: N_C11_LEADER_BASIC_GATE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_LEADER_RESULT_BASE
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_COMMON_RESULT
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_LEADER_RESULT_BASIC
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_COMMON_RESULT
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_LEADER_BASIC_GATE
+    nodeType:
+      value: STAT_GATE_BASIC
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes:
+    - value: GATE_C11_LEADER_BASIC
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C11_LEADER_BASIC_ACTION
+    nodeType:
+      value: STAT_ACTION_BASIC
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C11_LEADER_RESULT_BASIC
+    presentationMode: ACTION_CARD
+  responsibilityChoiceSets:
+  - choiceSetId:
+      value: SET_C11_RESP
+    options:
+    - choiceId:
+        value: CHO_C11_RESP_TRADER
+      branchId: TRADER
+      displayTextKey:
+        value: 
+      jobId:
+        value: JOB_TRADER
+      nextNodeId:
+        value: N_C11_TRADER_ENTER
+    - choiceId:
+        value: CHO_C11_RESP_PROPHET
+      branchId: PROPHET
+      displayTextKey:
+        value: 
+      jobId:
+        value: JOB_PROPHET
+      nextNodeId:
+        value: N_C11_PROPHET_ENTER
+    - choiceId:
+        value: CHO_C11_RESP_MESSENGER
+      branchId: MESSENGER
+      displayTextKey:
+        value: 
+      jobId:
+        value: JOB_MESSENGER
+      nextNodeId:
+        value: N_C11_MESSENGER_ENTER
+    - choiceId:
+        value: CHO_C11_RESP_LEADER
+      branchId: LEADER
+      displayTextKey:
+        value: 
+      jobId:
+        value: JOB_LEADER
+      nextNodeId:
+        value: N_C11_LEADER_ENTER
+  styleChoiceSets:
+  - choiceSetId:
+      value: SET_C11_TRADER_STYLE_SN
+    branchId: TRADER
+    axis:
+      value: AXIS_SN
+    fitness: 3
+    optionLeft:
+      choiceId:
+        value: CHO_C11_TRADER_STYLE_S
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_S
+      nextNodeId:
+        value: N_C11_TRADER_EXECUTE_S
+    optionRight:
+      choiceId:
+        value: CHO_C11_TRADER_STYLE_N
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_N
+      nextNodeId:
+        value: N_C11_TRADER_EXECUTE_N
+  - choiceSetId:
+      value: SET_C11_PROPHET_STYLE_JP
+    branchId: PROPHET
+    axis:
+      value: AXIS_JP
+    fitness: 3
+    optionLeft:
+      choiceId:
+        value: CHO_C11_PROPHET_STYLE_J
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_J
+      nextNodeId:
+        value: N_C11_PROPHET_EXECUTE_J
+    optionRight:
+      choiceId:
+        value: CHO_C11_PROPHET_STYLE_P
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_P
+      nextNodeId:
+        value: N_C11_PROPHET_EXECUTE_P
+  - choiceSetId:
+      value: SET_C11_MESSENGER_STYLE_EI
+    branchId: MESSENGER
+    axis:
+      value: AXIS_EI
+    fitness: 3
+    optionLeft:
+      choiceId:
+        value: CHO_C11_MESSENGER_STYLE_E
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_E
+      nextNodeId:
+        value: N_C11_MESSENGER_EXECUTE_E
+    optionRight:
+      choiceId:
+        value: CHO_C11_MESSENGER_STYLE_I
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_I
+      nextNodeId:
+        value: N_C11_MESSENGER_EXECUTE_I
+  - choiceSetId:
+      value: SET_C11_LEADER_STYLE_TF
+    branchId: LEADER
+    axis:
+      value: AXIS_TF
+    fitness: 3
+    optionLeft:
+      choiceId:
+        value: CHO_C11_LEADER_STYLE_T
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_T
+      nextNodeId:
+        value: N_C11_LEADER_EXECUTE_T
+    optionRight:
+      choiceId:
+        value: CHO_C11_LEADER_STYLE_F
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_F
+      nextNodeId:
+        value: N_C11_LEADER_EXECUTE_F
+  statGates:
+  - gateId:
+      value: GATE_C11_TRADER_BASIC
+    stage:
+      value: BASIC
+    statId:
+      value: STAT_INTUITION
+    requiredValue: 40
+    displayWhenLocked: 1
+    publicRequirementTextKey:
+      value: 
+    enabledNextNodeId:
+      value: N_C11_TRADER_BASIC_ACTION
+    lockedNextNodeId:
+      value: N_C11_TRADER_RESULT_BASE
+  - gateId:
+      value: GATE_C11_PROPHET_BASIC
+    stage:
+      value: BASIC
+    statId:
+      value: STAT_KNOWLEDGE
+    requiredValue: 40
+    displayWhenLocked: 1
+    publicRequirementTextKey:
+      value: 
+    enabledNextNodeId:
+      value: N_C11_PROPHET_BASIC_ACTION
+    lockedNextNodeId:
+      value: N_C11_PROPHET_RESULT_BASE
+  - gateId:
+      value: GATE_C11_PROPHET_DEEP
+    stage:
+      value: DEEP
+    statId:
+      value: STAT_KNOWLEDGE
+    requiredValue: 54
+    displayWhenLocked: 1
+    publicRequirementTextKey:
+      value: 
+    enabledNextNodeId:
+      value: N_C11_PROPHET_DEEP_ACTION
+    lockedNextNodeId:
+      value: N_C11_PROPHET_RESULT_BASIC
+  - gateId:
+      value: GATE_C11_LEADER_BASIC
+    stage:
+      value: BASIC
+    statId:
+      value: STAT_LEADERSHIP
+    requiredValue: 40
+    displayWhenLocked: 1
+    publicRequirementTextKey:
+      value: 
+    enabledNextNodeId:
+      value: N_C11_LEADER_BASIC_ACTION
+    lockedNextNodeId:
+      value: N_C11_LEADER_RESULT_BASE
+  resultOperations:
+  - operationId:
+      value: OP_C11_TRADER_ADD_JOB
+    type:
+      value: ADD_JOB_SELECTION
+    key:
+      value: JOB_TRADER
+    value: 
+    sourceEventId:
+      value: EV_CORE_C11
+    sourceChoiceId:
+      value: CHO_C11_RESP_TRADER
+  - operationId:
+      value: OP_C11_TRADER_STYLE_S
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_SN
+    value: STYLE_S
+    sourceEventId:
+      value: EV_CORE_C11
+    sourceChoiceId:
+      value: CHO_C11_TRADER_STYLE_S
+  - operationId:
+      value: OP_C11_TRADER_STYLE_N
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_SN
+    value: STYLE_N
+    sourceEventId:
+      value: EV_CORE_C11
+    sourceChoiceId:
+      value: CHO_C11_TRADER_STYLE_N
+  - operationId:
+      value: OP_C11_PROPHET_ADD_JOB
+    type:
+      value: ADD_JOB_SELECTION
+    key:
+      value: JOB_PROPHET
+    value: 
+    sourceEventId:
+      value: EV_CORE_C11
+    sourceChoiceId:
+      value: CHO_C11_RESP_PROPHET
+  - operationId:
+      value: OP_C11_PROPHET_STYLE_J
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_JP
+    value: STYLE_J
+    sourceEventId:
+      value: EV_CORE_C11
+    sourceChoiceId:
+      value: CHO_C11_PROPHET_STYLE_J
+  - operationId:
+      value: OP_C11_PROPHET_STYLE_P
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_JP
+    value: STYLE_P
+    sourceEventId:
+      value: EV_CORE_C11
+    sourceChoiceId:
+      value: CHO_C11_PROPHET_STYLE_P
+  - operationId:
+      value: OP_C11_MESSENGER_ADD_JOB
+    type:
+      value: ADD_JOB_SELECTION
+    key:
+      value: JOB_MESSENGER
+    value: 
+    sourceEventId:
+      value: EV_CORE_C11
+    sourceChoiceId:
+      value: CHO_C11_RESP_MESSENGER
+  - operationId:
+      value: OP_C11_MESSENGER_STYLE_E
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_EI
+    value: STYLE_E
+    sourceEventId:
+      value: EV_CORE_C11
+    sourceChoiceId:
+      value: CHO_C11_MESSENGER_STYLE_E
+  - operationId:
+      value: OP_C11_MESSENGER_STYLE_I
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_EI
+    value: STYLE_I
+    sourceEventId:
+      value: EV_CORE_C11
+    sourceChoiceId:
+      value: CHO_C11_MESSENGER_STYLE_I
+  - operationId:
+      value: OP_C11_LEADER_ADD_JOB
+    type:
+      value: ADD_JOB_SELECTION
+    key:
+      value: JOB_LEADER
+    value: 
+    sourceEventId:
+      value: EV_CORE_C11
+    sourceChoiceId:
+      value: CHO_C11_RESP_LEADER
+  - operationId:
+      value: OP_C11_LEADER_STYLE_T
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_TF
+    value: STYLE_T
+    sourceEventId:
+      value: EV_CORE_C11
+    sourceChoiceId:
+      value: CHO_C11_LEADER_STYLE_T
+  - operationId:
+      value: OP_C11_LEADER_STYLE_F
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_TF
+    value: STYLE_F
+    sourceEventId:
+      value: EV_CORE_C11
+    sourceChoiceId:
+      value: CHO_C11_LEADER_STYLE_F
+  dialoguePresentationBlocks:
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_OPEN
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: NPC_STOREKEEPER
+        speakerLabel: "\uC694\uC548\uB098"
+        displayRole: NPC_DIALOGUE
+        text: "\uC774\uCABD\uC774 \uB2F9\uC2DC \uCD9C\uACE0 \uAE30\uB85D\uC774\uACE0, \uBC14\uB8E9\uC774 \uAC00\uC838\uC628 \uAC8C \uADC0\uD658 \uBA85\uB2E8\uC774\uC57C."
+      - speakerId:
+          value: NPC_SCRIBE
+        speakerLabel: "\uBC14\uB8E9"
+        displayRole: NPC_DIALOGUE
+        text: "\uC22B\uC790\uB9CC \uBCF4\uBA74 \uB9DE\uC544\uC57C \uD558\uB294\uB370 \uD55C \uBAAB\uC774 \uB0A8\uB294\uB2E4."
+      - speakerId:
+          value: PLAYER
+        speakerLabel: "\uB098"
+        displayRole: PLAYER_DIALOGUE
+        text: "\uC8FD\uC740 \uC0AC\uB78C \uBAAB\uC73C\uB85C \uBE7C\uBA74 \uC548 \uB9DE\uB098\uC694?"
+      - speakerId:
+          value: NPC_SCRIBE
+        speakerLabel: "\uBC14\uB8E9"
+        displayRole: NPC_DIALOGUE
+        text: "\uADF8\uAC8C \uC774\uC0C1\uD55C \uC810\uC774\uC57C. \uC774\uB984\uC774 \uBE60\uC9C4 \uC2DC\uC810\uC774 \uADF8\uBCF4\uB2E4 \uC55E\uC778 \uAC83 \uAC19\uC544."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC138 \uC790\uB8CC\uB97C \uC11E\uC73C\uBA74 \uC5B4\uB5A4 \uC22B\uC790\uAC00 \uC5B4\uB514\uC11C \uC654\uB294\uC9C0 \uC783\uAC8C \uB41C\uB2E4. \uC218\uB7C9 \uD750\uB984, \uB0A0\uC9DC \uBAA8\uC21C, \uC778\uACC4 \uACE0\uB9AC, \uAC80\uC99D \uC5ED\uD560\uC758 \uB124 \uCC45\uC784\uC774 \uC5F4\uB9B0\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_REVEAL
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD55C \uC0AC\uB78C \uBAAB\uC774 \uC124\uBA85\uB418\uC9C0 \uC54A\uB294\uB2E4."
+      - speakerId:
+          value: NPC_SCRIBE
+        speakerLabel: "\uBC14\uB8E9"
+        displayRole: NPC_DIALOGUE
+        text: "\uC8FD\uC5B4\uC11C \uC774\uB984\uC774 \uBE60\uC9C4 \uAC70\uB77C\uBA74 \uC21C\uC11C\uAC00 \uC774\uB7EC\uBA74 \uC548 \uB3FC."
+      - speakerId:
+          value: NPC_SCRIBE
+        speakerLabel: "\uBC14\uB8E9"
+        displayRole: NPC_DIALOGUE
+        text: "\uAE30\uB85D\uC5D0\uC11C \uC774\uB984\uC774 \uBA3C\uC800 \uC0AC\uB77C\uC9C4 \uAC83 \uAC19\uC544."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB204\uAC00 \uADF8 \uC774\uB984\uC778\uC9C0, \uB204\uAC00 \uC9C0\uC6E0\uB294\uC9C0\uB294 \uD655\uC815\uD558\uC9C0 \uC54A\uB294\uB2E4."
+      - speakerId:
+          value: NPC_STOREKEEPER
+        speakerLabel: "\uC694\uC548\uB098"
+        displayRole: NPC_DIALOGUE
+        text: "\uD55C \uC0AC\uB78C \uBAAB\uC744 \uB2E4\uB978 \uB370 \uC5B5\uC9C0\uB85C \uB123\uC9C4 \uB9D0\uC790. \uBE48\uCE78\uC778 \uCC44\uB85C \uB0A8\uACA8."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB300\uC870\uD45C\uC5D0\uB294 \uD55C \uC904\uC774 \uBE44\uC5B4 \uC788\uACE0 \uADF8 \uBE48\uCE78\uC774 \uC774\uC804\uBCF4\uB2E4 \uB354 \uBB34\uAC81\uAC8C \uBCF4\uC778\uB2E4."
+    allowNarrationGrouping: 0
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_TRADER_ANCHOR
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uCC3D\uACE0\xB7\uBC30\uBD84\xB7\uADC0\uD658 \uAE30\uB85D\uC774 \uAC19\uC740 \uAE30\uAC04\xB7\uB2E8\uC704\uB85C \uB9DE\uCDB0\uC9D0."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_TRADER_EXECUTE_S
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD50C\uB808\uC774\uC5B4\uAC00 \uC138 \uAE30\uB85D\uC758 \uC218\uB7C9 \uB2E8\uC704\uB97C \uAC19\uC740 \uD615\uC2DD\uC73C\uB85C \uC62E\uACA8 \uC801\uB294\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uCC3D\uACE0 \uCD9C\uACE0\uB7C9 \uD655\uC778 \u2192 \uBC30\uBD84\uB7C9 \uD655\uC778 \u2192 \uADC0\uD658 \uC794\uB7C9 \uD655\uC778 \u2192 \uC22B\uC790\uAC00 \uB9DE\uC9C0 \uC54A\uB294 \uC9C0\uC810 \uD45C\uC2DC."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uAE30\uB85D \uB2F4\uB2F9\uC790\uAC00 \u201C\uC5EC\uAE30\uAE4C\uC9C0\uB294 \uC218\uB7C9\uC774 \uB9DE\uACE0, \uC774 \uB2E4\uC74C\uBD80\uD130 \uD55C \uBAAB\uC774 \uBE44\uB124.\u201D\uB77C\uACE0 \uCC28\uC774\uB9CC \uD655\uC778\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC218\uB7C9 \uD750\uB984\uC774 \uB04A\uAE34 \uAD6C\uAC04\uC774 \uBA85\uD655\uD574\uC9C4\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD55C \uC904\uC529 \uB9DE\uCDB0\uC9C4 \uC218\uB7C9\uD45C."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_TRADER_EXECUTE_N
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD50C\uB808\uC774\uC5B4\uAC00 \uAC19\uC740 \uD55C \uBB36\uC74C\uC758 \uC774\uB3D9\uC744 \uCD9C\uACE0\uBD80\uD130 \uADC0\uD658\uAE4C\uC9C0 \uC120\uC73C\uB85C \uC787\uB294\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC5EC\uB7EC \uBB36\uC74C \uD750\uB984 \uC5F0\uACB0 \u2192 \uD55C \uC0AC\uB78C \uBAAB\uC774 \uBE60\uC9C0\uB294 \uBC18\uBCF5 \uC9C0\uC810 \uD655\uC778 \u2192 \uC608\uC678 \uAE30\uB85D \uBD84\uB9AC \u2192 \uD655\uC778 \uAD6C\uAC04 \uD45C\uC2DC."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uAE30\uB85D \uB2F4\uB2F9\uC790\uAC00 \u201C\uC774 \uB2E8\uACC4\uC5D0\uC11C\uB9CC \uBC18\uBCF5\uD574\uC11C \uD55C \uBAAB\uC774 \uBE44\uB124.\u201D\uB77C\uACE0 \uD328\uD134 \uBC94\uC704\uB9CC \uB418\uC9DA\uB294\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC218\uB7C9 \uD750\uB984\uC774 \uB04A\uAE34 \uAD6C\uAC04\uC774 \uBA85\uD655\uD574\uC9C4\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_TRADER_BASIC_ACTION
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC804\uCCB4 \uC790\uB8CC\uB97C \uB2E4\uC2DC \uC138\uC9C0 \uC54A\uACE0 \uBE44\uAD50\uC5D0 \uAC00\uC7A5 \uC801\uD569\uD55C \uC815\uC0C1 \uBB36\uC74C \uD558\uB098\uB97C \uACE8\uB77C \uAC19\uC740 \uAD6C\uAC04\uC758 \uD750\uB984\uC744 \uB300\uC870\uD55C\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_PROPHET_ANCHOR
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC138 \uAE30\uB85D \uB0A0\uC9DC\uAC00 \uD558\uB098\uC758 \uC2DC\uAC04\uC120\uC5D0 \uB193\uC5EC \uC5B4\uAE0B\uB0A8\uC774 \uBCF4\uC784."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_PROPHET_EXECUTE_J
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD50C\uB808\uC774\uC5B4\uAC00 \uCD9C\uACE0\u2192\uBC30\uBD84\u2192\uADC0\uD658 \uB0A0\uC9DC\uB97C \uC21C\uC11C\uB300\uB85C \uAC80\uC99D\uD560 \uCCB4\uD06C\uB77C\uC778\uC744 \uB9CC\uB4E0\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uCCAB \uB0A0\uC9DC \uAC80\uC99D \u2192 \uB2E4\uC74C \uB0A0\uC9DC \uAC80\uC99D \u2192 \uC5B4\uAE0B\uB0A8 \uD45C\uC2DC \u2192 \uB9C8\uC9C0\uB9C9 \uB0A0\uC9DC \uD655\uC778 \u2192 \uC2DC\uC810 \uBC94\uC704 \uCD95\uC18C."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uAE30\uB85D \uB2F4\uB2F9\uC790\uAC00 \u201C\uC774 \uC21C\uC11C\uB300\uB85C \uBCF4\uBA74 \uC5B4\uAE0B\uB0A8\uC774 \uCC98\uC74C \uC0DD\uAE34 \uAC74 \uC5EC\uAE30\uB124.\u201D\uB77C\uACE0 \uBC94\uC704\uB9CC \uD655\uC778\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uAE30\uB85D \uBAA8\uC21C\uC774 \uC0DD\uAE34 \uC2DC\uC810 \uBC94\uC704\uAC00 \uC881\uC544\uC9C4\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uACE0\uC815\uB41C \uAC80\uC99D \uC21C\uC11C\uC640 \uCCAB \uC5B4\uAE0B\uB0A8 \uD45C\uC2DC."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_PROPHET_EXECUTE_P
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD50C\uB808\uC774\uC5B4\uAC00 \uC2DC\uAC04\uC120\uC5D0\uC11C \uAC00\uC7A5 \uD070 \uB0A0\uC9DC \uCC28\uC774\uB97C \uBA3C\uC800 \uC9D1\uC5B4 \uB4E0\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD070 \uC5B4\uAE0B\uB0A8 \uD655\uC778 \u2192 \uC5F0\uACB0 \uAE30\uB85D \uC7AC\uAC80\uD1A0 \u2192 \uC0C8 \uBAA8\uC21C\uC774 \uB098\uC628 \uC9C0\uC810\uC73C\uB85C \uC774\uB3D9 \u2192 \uD544\uC694\uD55C \uB0A0\uC9DC\uB9CC \uCD94\uAC00 \uAC80\uC99D."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uAE30\uB85D \uB2F4\uB2F9\uC790\uAC00 \u201C\uC774\uAC78 \uBA3C\uC800 \uBCF4\uB2C8\uAE4C \uC55E\uCABD \uAE30\uB85D\uB3C4 \uB2E4\uC2DC \uD655\uC778\uD574\uC57C\uACA0\uB124.\u201D\uB77C\uACE0 \uB2E4\uC74C \uBC94\uC704\uB9CC \uD655\uC778\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uAE30\uB85D \uBAA8\uC21C\uC774 \uC0DD\uAE34 \uC2DC\uC810 \uBC94\uC704\uAC00 \uC881\uC544\uC9C4\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_PROPHET_BASIC_ACTION
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC54C\uB824\uC9C4 \uC7A5\uBD80 \uAD00\uC2B5\uC744 \uC801\uC6A9\uD574 \uADF8 \uD45C\uAE30\uAC00 0\uAC1C\uAC00 \uC544\uB2C8\uB77C \uC774\uC804 \uC904\uC758 \uC218\uB7C9\uC744 \uC774\uC5B4 \uC801\uC740 \uB73B\uC778\uC9C0 \uC5EC\uBD80\uB97C \uD655\uC778\uD55C\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_PROPHET_DEEP_ACTION
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC7A5\uBD80\uC758 \uB9C8\uAC10\xB7\uC774\uC6D4 \uADDC\uCE59\uC744 \uB9DE\uCDB0, \uB0A8\uC740 \uBAA8\uC21C\uC774 \uC774\uC804 \uAE30\uB85D \uAD6C\uAC04\uC778\uC9C0 \uB2E4\uC74C \uAD6C\uAC04\uC778\uC9C0 \uAD6C\uBD84\uD55C\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_MESSENGER_ANCHOR
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC791\uC131\uC790\xB7\uC778\uACC4\uCC98\xB7\uC218\uC2E0\uC790\uAC00 \uBCF4\uC774\uACE0 \uB04A\uAE34 \uACE0\uB9AC\uB97C \uCC3E\uC744 \uC900\uBE44\uAC00 \uB428."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_MESSENGER_EXECUTE_E
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD50C\uB808\uC774\uC5B4\uAC00 \uCC3D\uACE0 \uAE30\uB85D \uB2F4\uB2F9\uC790\uC5D0\uAC8C \uCCAB \uC778\uACC4 \uC2DC\uC810\uC744 \uBB3B\uACE0 \uACE7\uBC14\uB85C \uB2E4\uC74C \uAE30\uB85D \uC7A5\uC18C\uB85C \uC774\uB3D9\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uCC3D\uACE0 \uD655\uC778 \u2192 \uC57C\uC601\uC9C0 \uAE30\uB85D \uD655\uC778 \u2192 \uADC0\uD658 \uAE30\uB85D \uB2F4\uB2F9\uC790 \uD655\uC778 \u2192 \uC138 \uB2F5\uC744 \uD55C \uACE0\uB9AC\uB85C \uC5F0\uACB0."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB9C8\uC9C0\uB9C9 \uB2F4\uB2F9\uC790\uAC00 \u201C\uADF8\uB7FC \uC55E \uAE30\uB85D\uC774 \uC5EC\uAE30\uAE4C\uC9C0 \uC774\uC5B4\uC9C4 \uAC70\uAD70\uC694.\u201D\uB77C\uACE0 \uCD9C\uCC98 \uC5F0\uACB0\uC744 \uB418\uC9DA\uB294\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD55C \uC0AC\uB78C \uBAAB\uC758 \uAE30\uB85D \uC804\uB2EC \uACE0\uB9AC\uAC00 \uCD9C\uCC98\uC640 \uD568\uAED8 \uC774\uC5B4\uC9C4\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC5EC\uB7EC \uC811\uC810\uC774 \uD55C \uC904\uB85C \uC5F0\uACB0\uB41C \uC778\uACC4 \uC9C0\uB3C4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_MESSENGER_EXECUTE_I
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD50C\uB808\uC774\uC5B4\uAC00 \uD55C \uCD9C\uACE0 \uAE30\uB85D\uC758 \uC791\uC131\uC790\u2192\uC778\uACC4\uCC98\u2192\uC218\uC2E0\uC790 \uCE78\uC744 \uCC98\uC74C\uBD80\uD130 \uB530\uB77C\uAC04\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uBB38\uC11C\uB9CC\uC73C\uB85C \uC774\uC5B4\uC9C0\uB294 \uBD80\uBD84 \uCD94\uC801 \u2192 \uB04A\uAE34 \uD55C \uC9C0\uC810 \uD45C\uC2DC \u2192 \uADF8 \uC9C0\uC810\uC758 \uB2F4\uB2F9\uC790\uB9CC \uCC3E\uC544 \uD655\uC778 \u2192 \uC804\uCCB4 \uACE0\uB9AC \uC644\uC131."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB2F4\uB2F9\uC790\uAC00 \u201C\uC5EC\uAE30\uC11C \uB2E4\uC74C \uAE30\uB85D\uC73C\uB85C \uB118\uAE34 \uAC8C \uB9DE\uC544\uC694.\u201D\uB77C\uACE0 \uD55C \uACF5\uBC31\uB9CC \uCC44\uC6B4\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD55C \uC0AC\uB78C \uBAAB\uC758 \uAE30\uB85D \uC804\uB2EC \uACE0\uB9AC\uAC00 \uCD9C\uCC98\uC640 \uD568\uAED8 \uC774\uC5B4\uC9C4\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_LEADER_ANCHOR
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC790\uB8CC\uB97C \uB098\uB208 \uC9C1\uD6C4 \uC911\uBCF5\xB7\uACF5\uBC31 \uAC00\uB2A5\uC131\uC774 \uB4DC\uB7EC\uB0A8."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_LEADER_EXECUTE_T
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD50C\uB808\uC774\uC5B4\uAC00 \uCC3D\uACE0 \uC218\uB7C9 / \uB0A0\uC9DC / \uC778\uACC4\uCD9C\uCC98\uB85C \uC790\uB8CC\uB97C \uC138 \uBB36\uC74C\uC73C\uB85C \uBD84\uB9AC\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uAC01 \uB2F4\uB2F9\uC790\uC5D0\uAC8C \uAC80\uC99D \uAE30\uB2A5 \uD560\uB2F9 \u2192 \uACB9\uCE58\uB294 \uD56D\uBAA9 \uD558\uB098 \uC81C\uAC70 \u2192 \uBE48 \uBC94\uC704 \uBCF4\uCDA9 \u2192 \uACB0\uACFC \uC778\uACC4\uC120 \uC9C0\uC815."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB2F4\uB2F9\uC790\uAC00 \u201C\uB098\uB294 \uC218\uB7C9\uB9CC \uBCF4\uACE0, \uB0A0\uC9DC\uB294 \uC800\uCABD\uC73C\uB85C \uB118\uAE30\uBA74 \uB418\uACA0\uB124.\u201D\uB77C\uACE0 \uBC94\uC704\uB97C \uD655\uC778\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uAC80\uC99D \uC791\uC5C5\uC5D0 \uC911\uBCF5\xB7\uACF5\uBC31\uC774 \uC5C6\uC774 \uB05D\uAE4C\uC9C0 \uC774\uC5B4\uC9C4\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uAE30\uB2A5\uBCC4 \uB2F4\uB2F9\uD45C."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_LEADER_EXECUTE_F
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD50C\uB808\uC774\uC5B4\uAC00 \uAC01 \uB2F4\uB2F9\uC790\uAC00 \uC9C0\uAE08\uAE4C\uC9C0 \uBCF8 \uAE30\uB85D \uAD6C\uAC04\uC744 \uBA3C\uC800 \uD655\uC778\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC774\uC5B4\uC11C \uBCFC \uC218 \uC788\uB294 \uC790\uB8CC\uB97C \uAC19\uC740 \uC0AC\uB78C\uC5D0\uAC8C \uBC30\uCE58 \u2192 \uB2E4\uC74C \uC778\uACC4 \uB300\uC0C1 \uC9C0\uC815 \u2192 \uB0A8\uB294 \uACF5\uBC31\uB9CC \uB2E4\uB978 \uB2F4\uB2F9\uC790\uC5D0\uAC8C \uBC30\uC815."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB2F4\uB2F9\uC790\uAC00 \u201C\uB0B4\uAC00 \uBCF4\uB358 \uAE30\uB85D\uC774\uB2C8\uAE4C \uC5EC\uAE30\uAE4C\uC9C0 \uC774\uC5B4\uC11C \uBCFC\uAC8C.\u201D\uB77C\uACE0 \uD750\uB984\uC744 \uD655\uC778\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uAC80\uC99D \uC791\uC5C5\uC5D0 \uC911\uBCF5\xB7\uACF5\uBC31\uC774 \uC5C6\uC774 \uB05D\uAE4C\uC9C0 \uC774\uC5B4\uC9C4\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C11_LEADER_BASIC_ACTION
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB05D\uB09C \uD300\uC744 \uB2E4\uC2DC \uC720\uC9C0\uC2DC\uD0A4\uC9C0 \uC54A\uACE0, \uBBF8\uD655\uC778 \uD56D\uBAA9\uBCC4 \uB2E4\uC74C \uB2F4\uB2F9\uC790\xB7\uBC1B\uC744 \uC790\uB8CC\xB7\uC7AC\uAC1C \uC9C0\uC810\uB9CC \uD55C \uC904 \uC778\uACC4\uD45C\uB85C \uBB36\uB294\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  presentationTexts:
+  - sourceId:
+      value: CHO_C11_RESP_TRADER
+    text: "\uAC19\uC740 \uAE30\uAC04, \uB2E8\uC704\uC758 \uC2DD\uB7C9 \uAE30\uB85D\uC744 \uB9DE\uCDB0, \uD55C \uC0AC\uB78C \uBAAB\uC774 \uC5B4\uB514\uC5D0\uC11C \uB04A\uACBC\uB294\uC9C0 \uC218\uB7C9 \uD750\uB984\uC744 \uB2E4\uC2DC \uD655\uC778\uD574\uC57C \uD55C\uB2E4."
+  - sourceId:
+      value: CHO_C11_TRADER_STYLE_S
+    text: "\uC7A5\uBD80\uC758 \uC2E4\uC81C \uC218\uB7C9, \uB2E8\uC704\uB97C \uD558\uB098\uC529 \uB9DE\uCDB0, \uB04A\uAE34 \uC9C0\uC810\uC744 \uCC3E\uB294\uB2E4."
+  - sourceId:
+      value: CHO_C11_TRADER_STYLE_N
+    text: "\uCD9C\uACE0 -> \uBC30\uBD84 -> \uADC0\uD658\uC758 \uD750\uB984\uC744 \uC5F0\uACB0\uD574, \uD55C \uC0AC\uB78C \uBAAB\uC774 \uC0AC\uB77C\uC9C0\uB294 \uD328\uD134\uC744 \uCC3E\uB294\uB2E4."
+  - sourceId:
+      value: N_C11_TRADER_RESULT_BASE
+    text: "\uC9C0\uAE08 \uC0C1\uD0DC\uB85C \uC791\uC5C5\uC744 \uB9C8\uBB34\uB9AC\uD55C\uB2E4."
+  - sourceId:
+      value: GATE_C11_TRADER_BASIC
+    text: "\uC9C1\uAC1040 \xB7 \uC804\uCCB4 \uC790\uB8CC\uB97C \uB2E4\uC2DC \uC138\uC9C0 \uC54A\uACE0 \uBE44\uAD50\uC5D0 \uAC00\uC7A5 \uC801\uD569\uD55C \uC815\uC0C1 \uBB36\uC74C \uD558\uB098\uB97C \uACE8\uB77C \uAC19\uC740 \uAD6C\uAC04\uC758 \uD750\uB984\uC744 \uB300\uC870\uD55C\uB2E4."
+  - sourceId:
+      value: CHO_C11_RESP_PROPHET
+    text: "\uCD9C\uACE0, \uBC30\uBD84, \uADC0\uD658 \uB0A0\uC9DC\uC640 \uD45C\uAE30 \uCC28\uC774\uB97C \uBE44\uAD50\uD574, \uAE30\uB85D\uC758 \uBAA8\uC21C\uC774 \uC0DD\uAE34 \uC2DC\uC810\uACFC \uBBF8\uD655\uC778 \uAD6C\uAC04\uC744 \uC881\uD600\uC57C \uD55C\uB2E4."
+  - sourceId:
+      value: CHO_C11_PROPHET_STYLE_J
+    text: "\uD655\uC778\uD560 \uB0A0\uC9DC\uC640 \uAE30\uB85D \uC21C\uC11C\uB97C \uBA3C\uC800 \uC815\uD574, \uCC28\uB840\uB300\uB85C \uB300\uC870\uD55C\uB2E4."
+  - sourceId:
+      value: CHO_C11_PROPHET_STYLE_P
+    text: "\uAC00\uC7A5 \uD070 \uC5B4\uAE0B\uB0A8\uBD80\uD130 \uD655\uC778\uD558\uACE0, \uC0C8 \uBAA8\uC21C\uC774 \uB098\uC624\uBA74 \uB2E4\uC74C \uC21C\uC11C\uB97C \uBC14\uAFBC\uB2E4."
+  - sourceId:
+      value: N_C11_PROPHET_RESULT_BASE
+    text: "\uC9C0\uAE08 \uC0C1\uD0DC\uB85C \uC791\uC5C5\uC744 \uB9C8\uBB34\uB9AC\uD55C\uB2E4."
+  - sourceId:
+      value: GATE_C11_PROPHET_BASIC
+    text: "\uC9C0\uC2DD40 \xB7 \uC54C\uB824\uC9C4 \uC7A5\uBD80 \uAD00\uC2B5\uC744 \uC801\uC6A9\uD574 \uADF8 \uD45C\uAE30\uAC00 0\uAC1C\uAC00 \uC544\uB2C8\uB77C \uC774\uC804 \uC904\uC758 \uC218\uB7C9\uC744 \uC774\uC5B4 \uC801\uC740 \uB73B\uC778\uC9C0 \uC5EC\uBD80\uB97C \uD655\uC778\uD55C\uB2E4."
+  - sourceId:
+      value: N_C11_PROPHET_RESULT_BASIC
+    text: "\uC9C0\uAE08 \uB9CC\uB4E0 \uC0C1\uD0DC\uB85C \uB9C8\uBB34\uB9AC\uD55C\uB2E4."
+  - sourceId:
+      value: GATE_C11_PROPHET_DEEP
+    text: "\uC9C0\uC2DD54 \xB7 \uC7A5\uBD80\uC758 \uB9C8\uAC10\xB7\uC774\uC6D4 \uADDC\uCE59\uC744 \uB9DE\uCDB0, \uB0A8\uC740 \uBAA8\uC21C\uC774 \uC774\uC804 \uAE30\uB85D \uAD6C\uAC04\uC778\uC9C0 \uB2E4\uC74C \uAD6C\uAC04\uC778\uC9C0 \uAD6C\uBD84\uD55C\uB2E4."
+  - sourceId:
+      value: CHO_C11_RESP_MESSENGER
+    text: "\uCC3D\uACE0, \uC57C\uC601\uC9C0, \uADC0\uD658 \uAE30\uB85D \uC0AC\uC774 \uB04A\uAE34 \uC804\uB2EC \uACE0\uB9AC\uB97C \uCC3E\uC544, \uD55C \uC0AC\uB78C \uBAAB\uC758 \uAE30\uB85D\uC744 \uCD9C\uCC98\uC640 \uD568\uAED8 \uC774\uC5B4\uC57C \uD55C\uB2E4."
+  - sourceId:
+      value: CHO_C11_MESSENGER_STYLE_E
+    text: "\uAE30\uB85D\uC744 \uAC00\uC9C4 \uC0AC\uB78C\uACFC \uC7A5\uC18C\uB97C \uC624\uAC00\uBA70 \uBC14\uB85C \uD655\uC778\uD574, \uC804\uB2EC \uACE0\uB9AC\uB97C \uC787\uB294\uB2E4."
+  - sourceId:
+      value: CHO_C11_MESSENGER_STYLE_I
+    text: "\uD55C \uAE30\uB85D \uACE0\uB9AC\uB97C \uCC98\uC74C\uBD80\uD130 \uB05D\uAE4C\uC9C0 \uCD94\uC801\uD55C \uB4A4, \uB04A\uAE34 \uC9C0\uC810\uB9CC \uD544\uC694\uD55C \uC0AC\uB78C\uC5D0\uAC8C \uD655\uC778\uD55C\uB2E4."
+  - sourceId:
+      value: CHO_C11_RESP_LEADER
+    text: "\uC790\uB8CC\uBCC4 \uD655\uC778 \uBC94\uC704\uC640 \uC778\uACC4\uB97C \uB098\uB220, \uAC19\uC740 \uB300\uBAA9\uC744 \uBC18\uBCF5\uD558\uAC70\uB098 \uBE60\uB728\uB9AC\uC9C0 \uC54A\uACE0 \uAC80\uC99D\uC744 \uB05D\uB0B4\uC57C \uD55C\uB2E4."
+  - sourceId:
+      value: CHO_C11_LEADER_STYLE_T
+    text: "\uC790\uB8CC \uC885\uB958\uC640 \uAC80\uC99D \uAE30\uB2A5\uC744 \uAE30\uC900\uC73C\uB85C \uD655\uC778 \uBC94\uC704\uB97C \uB098\uB220, \uC911\uBCF5\uACFC \uBE48\uCE78\uC774 \uC5C6\uAC8C \uBC30\uCE58\uD55C\uB2E4."
+  - sourceId:
+      value: CHO_C11_LEADER_STYLE_F
+    text: "\uAC19\uC740 \uAC80\uC99D \uBC94\uC704\uB97C \uC9C0\uD0A4\uB418, \uAC01 \uC0AC\uB78C\uC774 \uC774\uBBF8 \uC774\uC5B4\uC11C \uCD94\uC801\uD55C \uAE30\uB85D\uACFC \uB2E4\uC74C\uC5D0 \uB118\uAE38 \uC0AC\uB78C\uC744 \uAE30\uC900\uC73C\uB85C \uBC94\uC704\uB97C \uB098\uB208\uB2E4."
+  - sourceId:
+      value: N_C11_LEADER_RESULT_BASE
+    text: "\uC9C0\uAE08 \uC0C1\uD0DC\uB85C \uC791\uC5C5\uC744 \uB9C8\uBB34\uB9AC\uD55C\uB2E4."
+  - sourceId:
+      value: GATE_C11_LEADER_BASIC
+    text: "\uD1B5\uC19440 \xB7 \uB05D\uB09C \uD300\uC744 \uB2E4\uC2DC \uC720\uC9C0\uC2DC\uD0A4\uC9C0 \uC54A\uACE0, \uBBF8\uD655\uC778 \uD56D\uBAA9\uBCC4 \uB2E4\uC74C \uB2F4\uB2F9\uC790\xB7\uBC1B\uC744 \uC790\uB8CC\xB7\uC7AC\uAC1C \uC9C0\uC810\uB9CC \uD55C \uC904 \uC778\uACC4\uD45C\uB85C \uBB36\uB294\uB2E4."
+  completionPayloads:
+  - sourceResultNodeId:
+      value: N_C11_TRADER_RESULT_BASE
+    resultStateId:
+      value: RES_C11_TRADER_BASE
+    statVariantId:
+      value: 
+    notableMemoryTagIds: []
+    storyRevealIds:
+    - value: REVEAL_C11_RECORD_ORDER_ANOMALY
+    npcMemoryOperationId:
+      value: 
+    npcMemoryNpcId:
+      value: 
+    npcMemoryTagId:
+      value: 
+  - sourceResultNodeId:
+      value: N_C11_TRADER_RESULT_BASIC
+    resultStateId:
+      value: RES_C11_TRADER_BASIC
+    statVariantId:
+      value: RES_C11_TRADER_BASIC
+    notableMemoryTagIds: []
+    storyRevealIds:
+    - value: REVEAL_C11_RECORD_ORDER_ANOMALY
+    npcMemoryOperationId:
+      value: 
+    npcMemoryNpcId:
+      value: 
+    npcMemoryTagId:
+      value: 
+  - sourceResultNodeId:
+      value: N_C11_PROPHET_RESULT_BASE
+    resultStateId:
+      value: RES_C11_PROPHET_BASE
+    statVariantId:
+      value: 
+    notableMemoryTagIds: []
+    storyRevealIds:
+    - value: REVEAL_C11_RECORD_ORDER_ANOMALY
+    npcMemoryOperationId:
+      value: 
+    npcMemoryNpcId:
+      value: 
+    npcMemoryTagId:
+      value: 
+  - sourceResultNodeId:
+      value: N_C11_PROPHET_RESULT_BASIC
+    resultStateId:
+      value: RES_C11_PROPHET_BASIC
+    statVariantId:
+      value: RES_C11_PROPHET_BASIC
+    notableMemoryTagIds: []
+    storyRevealIds:
+    - value: REVEAL_C11_RECORD_ORDER_ANOMALY
+    npcMemoryOperationId:
+      value: 
+    npcMemoryNpcId:
+      value: 
+    npcMemoryTagId:
+      value: 
+  - sourceResultNodeId:
+      value: N_C11_PROPHET_RESULT_DEEP
+    resultStateId:
+      value: RES_C11_PROPHET_DEEP
+    statVariantId:
+      value: RES_C11_PROPHET_DEEP
+    notableMemoryTagIds: []
+    storyRevealIds:
+    - value: REVEAL_C11_RECORD_ORDER_ANOMALY
+    npcMemoryOperationId:
+      value: 
+    npcMemoryNpcId:
+      value: 
+    npcMemoryTagId:
+      value: 
+  - sourceResultNodeId:
+      value: N_C11_MESSENGER_RESULT_BASE
+    resultStateId:
+      value: RES_C11_MESSENGER_BASE
+    statVariantId:
+      value: 
+    notableMemoryTagIds: []
+    storyRevealIds:
+    - value: REVEAL_C11_RECORD_ORDER_ANOMALY
+    npcMemoryOperationId:
+      value: 
+    npcMemoryNpcId:
+      value: 
+    npcMemoryTagId:
+      value: 
+  - sourceResultNodeId:
+      value: N_C11_LEADER_RESULT_BASE
+    resultStateId:
+      value: RES_C11_LEADER_BASE
+    statVariantId:
+      value: 
+    notableMemoryTagIds: []
+    storyRevealIds:
+    - value: REVEAL_C11_RECORD_ORDER_ANOMALY
+    npcMemoryOperationId:
+      value: 
+    npcMemoryNpcId:
+      value: 
+    npcMemoryTagId:
+      value: 
+  - sourceResultNodeId:
+      value: N_C11_LEADER_RESULT_BASIC
+    resultStateId:
+      value: RES_C11_LEADER_BASIC
+    statVariantId:
+      value: RES_C11_LEADER_BASIC
+    notableMemoryTagIds: []
+    storyRevealIds:
+    - value: REVEAL_C11_RECORD_ORDER_ANOMALY
+    npcMemoryOperationId:
+      value: 
+    npcMemoryNpcId:
+      value: 
+    npcMemoryTagId:
+      value: 

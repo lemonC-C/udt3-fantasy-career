@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_TABITHA_TRUST_01",
+  "npcId": "NPC_TAILOR",
+  "handoverSceneId": "DLG_TAILOR_TRUST_01_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "다비다",
+          "text": "자루를 들 때 끈이 손에 파고드네. 조금 넓게 꼬아보려고."
+        },
+        {
+          "speaker": "다비다",
+          "text": "동쪽 숲길에서 질긴 덩굴 껍질 섬유 세 묶음만 가져다줄래?"
+        },
+        {
+          "speaker": "다비다",
+          "text": "내 연습 자루에 먼저 달아볼 거야. 들어봐야 손에 맞는지 알지."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "동쪽 숲길 · 질긴 덩굴 껍질 섬유 3묶음"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n질긴 덩굴 껍질 섬유 3묶음이 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n질긴 덩굴 껍질 섬유 3묶음"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "섬유 세 묶음이에요."
+        },
+        {
+          "speaker": "다비다",
+          "text": "저 자루 옆에 놓아줘. 하던 매듭만 풀고."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "다비다가 받은 섬유 몇 가닥을 꼬아 연습 자루의 끈과 나란히 댄다."
+        },
+        {
+          "speaker": "다비다",
+          "text": "이 굵기로 한번 꼬아봐야겠어. 손에 덜 파고들게."
+        },
+        {
+          "speaker": "다비다",
+          "text": "고마워. 이걸로 새 끈부터 만들어볼게."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "다비다의 기본수업을 새 계획에 넣을 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "먼저 시험할 한 묶음",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v77",
+    "approvedSourceSha256": "88718c347e9c2420bdcfb0348b1ba2aee538829185441b451376ef9bb4c6ab90",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\first_trust_dialogue_integration_v78_20261024\\approved_first12.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

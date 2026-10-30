@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_INSTRUCTOR_MICRO_05",
+  "npcId": "NPC_INSTRUCTOR",
+  "activityId": "ACT_VISIT_INSTRUCTOR",
+  "openingNodeId": "N_INSTRUCTOR_MICRO_05_BODY",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_INSTRUCTOR_FIRST_VISIT",
+  "situationTitle": "바람이 먼저 지나가고",
+  "situationText": "사용 조건\n같은 반달 두 번째 실제 방문. Stage 0 이상. 같은 날 두 번째라고 가정하지 않는다.\n훈련장 바깥에서 당신이 멈춘다. 사람 없는 마당을 바람이 가로지른다.\n지금은 조용하네요.\n연습이 없는 시간이거든.\n디도가 도구 보관대의 문을 닫는다.\n평소엔 발소리에 묻히는데, 오늘은 나뭇잎 소리도 들리네.",
+  "requiredVisitOrdinal": 2,
+  "nodes": [
+    {
+      "nodeId": "N_INSTRUCTOR_MICRO_05_BODY",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "훈련장 바깥에서 당신이 멈춘다. 사람 없는 마당을 바람이 가로지른다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "지금은 조용하네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "연습이 없는 시간이거든."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "디도가 도구 보관대의 문을 닫는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "평소엔 발소리에 묻히는데, 오늘은 나뭇잎 소리도 들리네."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "TITUS-M05",
+    "sourceTextSha256": "d851e6505774d9787c1aedb920b24c41c4f82a637ead1dcb8369973e2a22c327",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "date": "2026-10-18",
+  "status": "proposal_not_event_approval_or_implementation",
+  "sourceFamily": "14-13 REVIEW candidate library and14-14-H approved integration rules",
+  "existingCountContract": {
+    "core": 20,
+    "seasonal": 20,
+    "birthday": 5,
+    "festival": 5,
+    "returns": [
+      6,
+      8
+    ],
+    "regularCombat": [
+      6,
+      10
+    ],
+    "totalScheduledEventUnits": [
+      62,
+      68
+    ],
+    "scope": "existing5yearcalendarplanningreference;festivalmodulesmayhavemultiplescenes;C01demobattleexceptionnotcountedasregularY3+combat",
+    "candidateBankCounts": {
+      "birthday": 40,
+      "seasonal": 100,
+      "return": 48,
+      "festival": 50,
+      "total": 238
+    },
+    "candidateCountIsRunCount": false,
+    "activitySlots": 480
+  },
+  "proposedRoles": [
+    {
+      "kind": "Core",
+      "purpose": "공동체를 바꾸는 사건, 맡은 역할, 메인 스토리의 진전",
+      "rewrite": "사건→책임→방법→조건부 능력 직접사용→보이는 결과·생활 반환",
+      "clues": "필수 진실은 기본 경로 공통; 능력/관계가 진실의 유일 관문이 되지 않음",
+      "scope": "분류장면은 G1에 따라 관계/해석/성찰 비점수 장면과 구분"
+    },
+    {
+      "kind": "Seasonal",
+      "purpose": "계절에 따라 달라진 생활과 공간·사람",
+      "rewrite": "같은 장소의 다른 상태, 작은 도움이나 함께한 일, 다음 생활에 보이는 변화",
+      "clues": "Core필수공개 대체/선행금지",
+      "choice": "선택0~1회 중심의새권고;4단계분류강제금지"
+    },
+    {
+      "kind": "Birthday",
+      "purpose": "나를 평가하는 대신 누군가가 나를 기억하고 있음을 돌려줌",
+      "rewrite": "실제친분/취향/공동기억1~2개. 관계가낮으면작은쪽지/혼자보내기대안",
+      "clues": "생일날짜가C19/C20전후로다르므로Progress조건필수",
+      "choice": "새직업시험·능력시험·일괄큰보상금지라는기존후보방향보존"
+    },
+    {
+      "kind": "Festival",
+      "purpose": "같은축제에서매년달라진참여와성장체감",
+      "rewrite": "Y1구경/작은참가→Y2작은자리맡음→Y3외부교류→Y4다른기억공존→Y5위기전평화",
+      "clues": "Y4C13이전안전풀/이후확장풀;Y5C17보다먼저를선호",
+      "choice": "선택모듈2~3개부터검토하자는새축소시범제안;기존3~5모듈후보를확정교체하지않음"
+    },
+    {
+      "kind": "Return",
+      "purpose": "마을밖세계를살아온사람과돌아올판단을보여줌",
+      "rewrite": "귀환자가가지고온구체물건·변화한길·한가지대가·돌아온이유",
+      "clues": "필수진실은Core에남김;6~8회선택배치와생일/축제회피",
+      "choice": "설명장문대신짧은교류와생활후속. 원정실패=무능/도덕결함판정금지"
+    },
+    {
+      "kind": "Combat",
+      "purpose": "능력과살아온기억을실제로사용하는별도판단",
+      "rewrite": "상대행동해석→맞는대응축→기억한턴강화→명확한피드백",
+      "clues": "기본전투규칙은현재실구현/사용자지시우선. 오래된자유축REVIEW나111카드표기를되살리지않음",
+      "choice": "전투승패·카드소모를성향/직업점수로자동이중채점하지않음"
+    }
+  ],
+  "densityRisks": [
+    "62~68eventunitsplus480activityresultsandNPCdialoguescanoverloadreading",
+    "Randomplacementchangesorderbutnotnecessarilyexperience",
+    "Amandatoryfullsceneeveryeventerodesplayerexpectation",
+    "Lateyearbirthdayorreturnmustnotreferenceunrevealedcoretruth",
+    "SameNPCmustnotteleportbetweenconcurrentactivitieswithoutappropriatecallback"
+  ],
+  "recommendedPilot": "onecompleteyearrhythmsheetwithshortseasonal,birthday,festivalreturnandbattleboundaries,notall238fullyauthoredatonce",
+  "limits": "No new exact calendar dates, event Stable IDs, dialogue, rewards or card counts adopted."
+}

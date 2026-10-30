@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_MUSICIAN_MICRO_01",
+  "npcId": "NPC_MUSICIAN",
+  "activityId": "ACT_VISIT_MUSICIAN",
+  "openingNodeId": "N_MUSICIAN_MICRO_01_BODY",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_MUSICIAN_FIRST_VISIT",
+  "situationTitle": "연습 끝의 빈 박자",
+  "situationText": "사용 조건\n같은 반달 두 번째 실제 방문. Stage 0 이상. 같은 날 두 번째라고 가정하지 않는다. 실제로 해당 가락을 들은 평상시. 박수·동석·개인적 감상을\n요구하지 않는다.\n로다가 짧은 연습을 끝내고 현 위에 손을 얹는다.\n지금은 여기까지야.\n끝에서 소리가 오래 남네요.\n응. 바로 다음 걸 치면 못 듣는 데가 있어.\n로다가 마지막 울림이 잦아들 때까지 기다린다.",
+  "requiredVisitOrdinal": 2,
+  "nodes": [
+    {
+      "nodeId": "N_MUSICIAN_MICRO_01_BODY",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "로다가 짧은 연습을 끝내고 현 위에 손을 얹는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "지금은 여기까지야."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "끝에서 소리가 오래 남네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "응. 바로 다음 걸 치면 못 듣는 데가 있어."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "로다가 마지막 울림이 잦아들 때까지 기다린다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "RHODA-M01",
+    "sourceTextSha256": "1216d8fbb38334798ad3a9a6041b1df93262541ef6f93db215d02eb478870509",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

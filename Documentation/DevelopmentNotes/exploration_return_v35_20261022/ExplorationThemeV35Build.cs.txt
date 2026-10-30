@@ -1,0 +1,84 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.U2D.Sprites;
+using UnityEngine;
+using UDT3.ExplorationPreview;
+namespace UDT3.EditorTools
+{
+    public static class ExplorationThemeV35Build
+    {
+        const string Root="Assets/_UDT3/Art/Exploration/ForestEasy_v01/";
+        const string Themes="Assets/_UDT3/Resources/Exploration/";
+        const string Output="N:/개인/0게임개발/UDT3/output/exploration_return_v35_20261022/";
+        [Serializable] sealed class Cut { public string name;public int x,y,width,height;public float pivotX,pivotY; }
+        [Serializable] sealed class Manifest { public Cut[] props; }
+        [Serializable] sealed class Receipt { public string status,error;public string[] createdThemes;public int forestSprites; }
+        static void Check(bool ok,string reason){if(!ok)throw new InvalidOperationException(reason);}
+        static Dictionary<string,Sprite> ImportAtlas(Cut[] cuts)
+        {
+            string path=Root+"props.png";
+            AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);
+            var importer=AssetImporter.GetAtPath(path) as TextureImporter;Check(importer!=null,"Forest texture importer missing.");
+            importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Multiple;importer.spritePixelsPerUnit=300;
+            var settings=new TextureImporterSettings();importer.ReadTextureSettings(settings);settings.spriteMeshType=SpriteMeshType.FullRect;importer.SetTextureSettings(settings);
+            importer.npotScale=TextureImporterNPOTScale.None;importer.maxTextureSize=2048;importer.mipmapEnabled=false;
+            importer.isReadable=false;importer.filterMode=FilterMode.Bilinear;importer.wrapMode=TextureWrapMode.Clamp;
+            importer.alphaIsTransparency=true;importer.textureCompression=TextureImporterCompression.Uncompressed;importer.SaveAndReimport();
+            var factories=new SpriteDataProviderFactories();factories.Init();
+            var provider=factories.GetSpriteEditorDataProviderFromObject(importer);provider.InitSpriteEditorDataProvider();
+            var old=provider.GetSpriteRects().ToDictionary(x=>x.name,x=>x.spriteID);
+            var rects=cuts.Select(x=>new SpriteRect{name=x.name,rect=new Rect(x.x,x.y,x.width,x.height),alignment=SpriteAlignment.Custom,
+                pivot=new Vector2(x.pivotX,x.pivotY),spriteID=old.TryGetValue(x.name,out var id)?id:GUID.Generate()}).ToArray();
+            provider.SetSpriteRects(rects);provider.GetDataProvider<ISpriteNameFileIdDataProvider>()?.SetNameFileIdPairs(rects.Select(x=>new SpriteNameFileIdPair(x.name,x.spriteID)));
+            provider.Apply();importer.SaveAndReimport();
+            return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToDictionary(x=>x.name);
+        }
+        public static void Execute()
+        {
+            var result=new Receipt();
+            try
+            {
+                Check(Path.GetFullPath(Path.GetDirectoryName(Application.dataPath)).Replace('\\','/')=="D:/Temp/UDT3TrustQuestAudit_20261020"&&
+                    Application.companyName=="UDT3_AutomatedAudit"&&Application.productName=="ReturnV3520261022"&&Application.isBatchMode&&!Application.isPlaying,"Exact owned QA clone required.");
+                var cuts=JsonUtility.FromJson<Manifest>(File.ReadAllText(Output+"forest_atlas_manifest.json"));
+                var props=ImportAtlas(cuts.props);Check(props.Count==4,"Four forest sprites required.");
+                var basis=AssetDatabase.LoadAssetAtPath<ExplorationPreviewTheme>(Themes+"EastPastureTheme.asset");
+                Check(basis!=null&&basis.useArtwork&&basis.playerFrames.Length==12,"Original pasture theme must remain valid.");
+                PreviewMapId[] ids={PreviewMapId.WestPasture,PreviewMapId.SouthPasture,PreviewMapId.SouthwestPassage,
+                    PreviewMapId.EastForestEasy,PreviewMapId.SoutheastForestEasy,PreviewMapId.SoutheastInnerForestEasy};
+                var created=new List<string>();
+                foreach(var id in ids)
+                {
+                    string name=id+"Theme",path=Themes+name+".asset";
+                    Check(!File.Exists(path),"Refusing to overwrite existing theme: "+path);
+                    var theme=UnityEngine.Object.Instantiate(basis);theme.name=name;theme.artworkMap=id;
+                    bool forest=id==PreviewMapId.EastForestEasy||id==PreviewMapId.SoutheastForestEasy||id==PreviewMapId.SoutheastInnerForestEasy;
+                    if(forest)
+                    {
+                        theme.groundTint=id==PreviewMapId.EastForestEasy?new Color(.79f,.91f,.79f):
+                            id==PreviewMapId.SoutheastForestEasy?new Color(.84f,.93f,.80f):new Color(.75f,.87f,.78f);
+                        theme.blockedTint=new Color(.52f,.66f,.50f);
+                        theme.tree=props["ForestTree"];theme.shrub=props["ForestFern"];theme.rock=props["ForestLog"];theme.flowers=props["ForestMushrooms"];
+                        theme.treeScale=1.08f;theme.shrubScale=.88f;theme.rockScale=.68f;theme.flowerScale=.37f;
+                    }
+                    else
+                    {
+                        theme.groundTint=id==PreviewMapId.WestPasture?new Color(.94f,.97f,.86f):id==PreviewMapId.SouthPasture?new Color(1,.97f,.87f):new Color(.91f,.95f,.86f);
+                        theme.blockedTint=new Color(.64f,.75f,.57f);
+                    }
+                    AssetDatabase.CreateAsset(theme,path);EditorUtility.SetDirty(theme);created.Add(path);
+                }
+                AssetDatabase.SaveAssets();AssetDatabase.Refresh();result.createdThemes=created.ToArray();result.forestSprites=props.Count;result.status="PASS";
+            }
+            catch(Exception error){result.status="FAIL";result.error=error.ToString();Debug.LogException(error);}
+            File.WriteAllText(Output+"theme_build_result.json",JsonUtility.ToJson(result,true));
+            if(result.status=="PASS"&&Environment.GetCommandLineArgs().Contains("-udt3ReturnAudit")){ExplorationReturnV35Audit.Execute();return;}
+            EditorApplication.Exit(result.status=="PASS"?0:1);
+        }
+    }
+}
+#endif

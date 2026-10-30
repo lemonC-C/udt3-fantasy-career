@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_INSTRUCTOR_STAGE0_ROUTINE_D",
+  "npcId": "NPC_INSTRUCTOR",
+  "activityId": "ACT_VISIT_INSTRUCTOR",
+  "openingNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_D_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_INSTRUCTOR_FIRST_VISIT",
+  "situationTitle": "가벼운 도구",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n가벼운 연습용 물건이 놓여 있다.\n처음엔 이걸 써.\n처음 연습할 때 부담을 줄이게 만든 거야.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_D_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가벼운 연습용 물건이 놓여 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "처음엔 이걸 써."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "처음 연습할 때 부담을 줄이게 만든 거야."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_D_CHOICE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_D_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_INSTRUCTOR_STAGE0_ROUTINE_D_OPTION_01",
+          "text": "실패해도 다시 해볼 수 있겠네요.",
+          "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_D_REPLY_01"
+        },
+        {
+          "choiceId": "CH_INSTRUCTOR_STAGE0_ROUTINE_D_OPTION_02",
+          "text": "가벼워도 실제에 도움이 되나요?",
+          "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_D_REPLY_02"
+        },
+        {
+          "choiceId": "CH_INSTRUCTOR_STAGE0_ROUTINE_D_OPTION_03",
+          "text": "생각보다 준비할 게 많네요.",
+          "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_D_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_D_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "실패해도 다시 해볼 수 있겠네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "그래. 그래서 여기서 하는 거지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "겁먹은 사람을 시험하려는 게 아니고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_D_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "가벼워도 실제에 도움이 되나요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "어떤 기본을 연습하는지에 달렸어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "무게가 필요한 때에는 단계를 따로 두고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_D_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "생각보다 준비할 게 많네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "사람에게 한 번 더 하라고 말하기 전에도 할 일이 있지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "환경부터 확인해야 하니까."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_D_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "디도가 연습 도구의 상태를 확인한다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "TITUS-S0D",
+    "sourceTextSha256": "76bc278334c995e443de8605fd891af0b95ec94d82490af2ececd5d76866ab58",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

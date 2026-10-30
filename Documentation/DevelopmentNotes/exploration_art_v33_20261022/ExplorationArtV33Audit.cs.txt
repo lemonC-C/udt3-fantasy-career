@@ -1,0 +1,731 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.Rendering;
+using UnityEngine.Tilemaps;
+using UnityEngine.UI;
+using UDT3.Core;
+using UDT3.DebugTools;
+using UDT3.ExplorationPreview;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+
+namespace UDT3.EditorTools
+{
+    /// <summary>
+    /// Graphics-enabled owned-clone batch Play-mode audit. Invoke Execute without -quit or -nographics.
+    /// The pre-Play fixture is declared in fixture_receipt.json. Play uses real Input System Mouse
+    /// events and the actual production host/UI; there is no live gameplay state, clock or RNG injection.
+    /// Separate, explicitly labelled detached visual fixtures inspect fallback art, sorting and caches.
+    /// Simulated pointer input is deliberately not described as physical-device testing.
+    /// </summary>
+    [InitializeOnLoad]
+    public static class ExplorationArtV33Audit
+    {
+        const string Clone = "D:/Temp/UDT3TrustQuestAudit_20261020";
+        const string Company = "UDT3_AutomatedAudit";
+        const string Product = "ExplorationArtV3320261022";
+        const string Output = "N:/개인/0게임개발/UDT3/output/exploration_art_v33_20261022";
+        const string InGame = "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity";
+        const string Prefix = "UDT3.ExplorationArtV33.";
+        const int Width = 1600, Height = 900;
+        const BindingFlags Instance = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        static Report report;
+        static EditorWindow gameView;
+        static Mouse pointerMouse;
+        static string stage, pendingCapture, clickAfter, stableState;
+        static Vector2 pointerAt;
+        static int stageFrame, beforeSteps;
+        static double stageSince, started;
+        static bool finishing;
+        static bool Active => SessionState.GetBool(Prefix + "Active", false);
+        static string Folder => SessionState.GetString(Prefix + "Folder", "");
+        static double Elapsed => EditorApplication.timeSinceStartup - stageSince;
+        static bool Frames(int count = 3) => Time.frameCount >= stageFrame + count;
+
+        [Serializable] sealed class Capture { public string path, role; public int width, height, distinctSampleColors; }
+        [Serializable] sealed class ImportedTexture
+        {
+            public string path, role;
+            public int width, height, transparentPixels, opaquePixels, spriteCount;
+        }
+        [Serializable] sealed class PathPixel
+        {
+            public string role;
+            public float worldX, worldY;
+            public int pixelX, pixelY, red, green, blue;
+        }
+        [Serializable] sealed class Report
+        {
+            public string status = "RUNNING", error, folder, savePath, fixtureScope;
+            public string inputMethod = "InputSystem.QueueStateEvent on a synthetic Mouse; native InputSystemUIInputModule/EventSystem dispatch";
+            public bool unityExecuted = true, userSaveAccess = false, physicalDeviceInputTested = false;
+            public bool renderTextureVerified, actualHostRenderVerified, nativeJoystickMoveVerified, joystickReleaseVerified;
+            public bool worldMapPauseVerified, modalResumeVerified, applicationFocused;
+            public bool importedAlphaVerified, artworkScopeVerified, directionalFramesVerified, feetSortingVerified, cacheReuseVerified, shaderVerified;
+            public bool pathSeamsVerified;
+            public int pathSeamPairs, pathSeamPixels, pathSeamGreenControls;
+            public int generatedBeforeReload, generatedAfterReload, repeatedLoads, feetFrontOrder, feetBehindOrder, bushOrder;
+            public int assertions, previewMaps, previewDirectedGates, fixtureSeed, joystickSteps, hostDrawCount;
+            public int width = Width, height = Height;
+            public List<Capture> captures = new List<Capture>();
+            public List<ImportedTexture> importedTextures = new List<ImportedTexture>();
+            public List<PathPixel> pathPixels = new List<PathPixel>();
+            public List<string> errors = new List<string>();
+        }
+        [Serializable] sealed class Receipt
+        {
+            public string scope, company, product, savePath, createdUtc, entryScene;
+            public int seed, tileX, tileY, movedTiles, collectedQuantity;
+            public string field, firstInput, seedSelection;
+        }
+
+        static ExplorationArtV33Audit() { if (Active) { LoadReport(); Attach(); } }
+        static void Check(bool condition, string message)
+        { report.assertions++; if (!condition) throw new InvalidOperationException(message); }
+        static void Field(object owner, string name, object value) =>
+            (owner.GetType().GetField(name, Instance) ?? throw new MissingFieldException(name)).SetValue(owner, value);
+        static object Get(object owner, string name) =>
+            (owner.GetType().GetField(name, Instance) ?? throw new MissingFieldException(name)).GetValue(owner);
+        static object Invoke(object owner, string name, params object[] args) =>
+            (owner.GetType().GetMethod(name, Instance) ?? throw new MissingMethodException(name)).Invoke(owner, args);
+        static bool ArtActive(ExplorationTilemapPreview view) =>
+            (bool)typeof(ExplorationTilemapPreview).GetProperty("ArtworkActive", Instance).GetValue(view);
+        static string Normal(string path) => Path.GetFullPath(path).Replace('\\', '/').TrimEnd('/');
+        static void RequireClone()
+        {
+            if (!Normal(Path.GetDirectoryName(Application.dataPath)).Equals(Clone, StringComparison.OrdinalIgnoreCase) ||
+                Application.companyName != Company || Application.productName != Product ||
+                !Normal(Application.persistentDataPath).EndsWith("/" + Company + "/" + Product, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("This audit requires its exact owned clone/company/product; no save access is permitted elsewhere.");
+        }
+        static void Attach()
+        {
+            EditorApplication.update -= Tick; EditorApplication.update += Tick;
+            EditorApplication.playModeStateChanged -= OnPlay; EditorApplication.playModeStateChanged += OnPlay;
+            Application.logMessageReceived -= OnLog; Application.logMessageReceived += OnLog;
+        }
+        static void SaveReport()
+        {
+            if (report == null) return;
+            string json = JsonUtility.ToJson(report, true);
+            SessionState.SetString(Prefix + "Report", json);
+            if (!string.IsNullOrEmpty(Folder)) File.WriteAllText(Path.Combine(Folder, "visual_result.json"), json);
+            File.WriteAllText(Path.Combine(Output, "visual_runner_result.json"), json);
+        }
+        static void LoadReport()
+        { report = JsonUtility.FromJson<Report>(SessionState.GetString(Prefix + "Report", "{}")); }
+        static void Stage(string value)
+        {
+            stage = value; stageFrame = Time.frameCount; stageSince = EditorApplication.timeSinceStartup;
+            SessionState.SetString(Prefix + "Stage", value); SaveReport();
+        }
+
+        public static void Execute()
+        {
+            Directory.CreateDirectory(Output);
+            report = new Report();
+            try
+            {
+                RequireClone();
+                Check(Application.isBatchMode && !EditorApplication.isPlayingOrWillChangePlaymode && !Active,
+                    "A fresh batch Editor in edit mode is required.");
+                Check(SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null, "Graphics are required. Omit -nographics.");
+                string folder = Path.Combine(Output, "visual_evidence_" + DateTime.UtcNow.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture));
+                Check(!Directory.Exists(folder), "Preserve existing evidence."); Directory.CreateDirectory(folder);
+                SessionState.SetString(Prefix + "Folder", folder); report.folder = folder;
+                SessionState.SetString(Prefix + "PreviousStart", AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+                SessionState.SetBool(Prefix + "PreviousPlayOptions", EditorSettings.enterPlayModeOptionsEnabled);
+                InspectArtworkAssets();
+                DetachedPreviewRegression();
+                DetachedArtworkRegression();
+                PrepareInitialFixture();
+                EditorSettings.enterPlayModeOptionsEnabled = false;
+                SessionState.SetBool(Prefix + "Active", true); SaveReport(); Attach(); ShowGameView();
+                EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(InGame);
+                Check(EditorSceneManager.playModeStartScene != null, "Actual InGame entry scene missing.");
+                Stage("entering-play");
+                EditorApplication.delayCall += () => { if (Active) EditorApplication.EnterPlaymode(); };
+            }
+            catch (Exception error) { Finish(error); }
+        }
+
+        static void DetachedPreviewRegression()
+        {
+            var owner = new GameObject("@owned/v33-detached-regression"); owner.SetActive(false);
+            try
+            {
+                var view = owner.AddComponent<ExplorationTilemapPreview>(); view.InitializePreview();
+                var load = typeof(ExplorationTilemapPreview).GetMethod("LoadMap", Instance);
+                Check(load != null && view.Initialized, "Detached preview initialization.");
+                foreach (PreviewMapId id in Enum.GetValues(typeof(PreviewMapId)))
+                {
+                    report.previewMaps++;
+                    load.Invoke(view, new object[] { id, new Vector2(20.5f, 12.5f) });
+                    Check(ArtActive(view) == (id == PreviewMapId.EastPasture), "Automatic artwork scope must be EastPasture only: " + id);
+                    var seen = new HashSet<Vector2Int> { new Vector2Int(20, 12) };
+                    var queue = new Queue<Vector2Int>(); queue.Enqueue(new Vector2Int(20, 12));
+                    while (queue.Count > 0)
+                    {
+                        var at = queue.Dequeue();
+                        foreach (var delta in new[] { Vector2Int.up, Vector2Int.right, Vector2Int.down, Vector2Int.left })
+                        { var next = at + delta; if (!seen.Contains(next) && ExplorationPreviewMap.IsWalkable(id, next.x, next.y)) { seen.Add(next); queue.Enqueue(next); } }
+                    }
+                    for (int y = 0; y < ExplorationPreviewMap.Height; y++)
+                        for (int x = 0; x < ExplorationPreviewMap.Width; x++)
+                            if (ExplorationPreviewMap.IsWalkable(id, x, y))
+                                Check(seen.Contains(new Vector2Int(x, y)), "Detached walkable cell disconnected: " + id);
+                    foreach (PreviewExit exit in Enum.GetValues(typeof(PreviewExit)))
+                    {
+                        if (!ExplorationPreviewMap.TryExit(id, exit, out var target)) continue;
+                        report.previewDirectedGates++;
+                        Check(ExplorationPreviewMap.TryExit(target, ExplorationTilemapPreview.Opposite(exit), out var back) && back == id,
+                            "Detached gate must be reciprocal.");
+                        var spawn = ExplorationPreviewMap.SpawnForEntry(id, exit); load.Invoke(view, new object[] { id, spawn });
+                        Check(view.CanOccupy(spawn), "Detached gate spawn must be free.");
+                        var motion = exit == PreviewExit.North ? Vector2.up : exit == PreviewExit.South ? Vector2.down : exit == PreviewExit.East ? Vector2.right : Vector2.left;
+                        for (int i = 0; i < 60 && view.CurrentMap == id; i++) view.MoveForReview(motion, .1f);
+                        Check(view.CurrentMap == target && view.CanOccupy(view.Position), "Detached gate traversal failed: " + id + " / " + exit);
+                    }
+                }
+                Check(report.previewMaps == 27 && report.previewDirectedGates == 76, "Detached regression must visit all 27 fields and 76 directed gates.");
+                report.artworkScopeVerified = true;
+            }
+            finally { UnityEngine.Object.DestroyImmediate(owner); }
+        }
+
+        static Texture2D ReadImportedTexture(Texture texture)
+        {
+            var previous = RenderTexture.active;
+            var target = RenderTexture.GetTemporary(texture.width, texture.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            var copy = new Texture2D(texture.width, texture.height, TextureFormat.RGBA32, false, true);
+            try
+            {
+                Graphics.Blit(texture, target); RenderTexture.active = target;
+                copy.ReadPixels(new Rect(0, 0, texture.width, texture.height), 0, 0); copy.Apply(); return copy;
+            }
+            catch { UnityEngine.Object.DestroyImmediate(copy); throw; }
+            finally { RenderTexture.active = previous; RenderTexture.ReleaseTemporary(target); }
+        }
+        static void InspectTexture(Sprite sprite, string role, int width, int height, bool transparency, int minimumSprites)
+        {
+            Check(sprite != null && sprite.texture != null, "Imported " + role + " sprite and texture must exist.");
+            string path = AssetDatabase.GetAssetPath(sprite.texture);
+            Check(!string.IsNullOrEmpty(path) && File.Exists(Path.Combine(Path.GetDirectoryName(Application.dataPath), path)), "Imported " + role + " must refer to a saved source asset.");
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            Check(importer != null && importer.textureType == TextureImporterType.Sprite, "Actual Sprite import required: " + path);
+            Check(sprite.texture.width == width && sprite.texture.height == height, "Imported texture dimensions: " + role);
+            var record = new ImportedTexture { path = path, role = role, width = width, height = height };
+            foreach (var item in AssetDatabase.LoadAllAssetsAtPath(path)) if (item is Sprite) record.spriteCount++;
+            Check(record.spriteCount >= minimumSprites, "Imported sub-sprite count: " + role);
+            var pixels = ReadImportedTexture(sprite.texture);
+            try
+            {
+                foreach (var pixel in pixels.GetPixels32())
+                { if (pixel.a <= 4) record.transparentPixels++; if (pixel.a >= 251) record.opaquePixels++; }
+                Check(record.opaquePixels > 1024, "Imported art must contain visible opaque pixels: " + role);
+                if (transparency)
+                    Check(record.transparentPixels >= width * height / 10 && importer.DoesSourceTextureHaveAlpha(), "Cutout sheet must retain real transparent alpha: " + role);
+                else Check(record.opaquePixels >= width * height * .999, "Ground texture must be opaque: " + role);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(pixels); }
+            report.importedTextures.Add(record);
+        }
+        static void InspectArtworkAssets()
+        {
+            var theme = Resources.Load<ExplorationPreviewTheme>("Exploration/EastPastureTheme");
+            Check(theme != null && theme.useArtwork && theme.artworkMap == PreviewMapId.EastPasture,
+                "Resources theme must explicitly enable only the EastPasture artwork scope.");
+            Check(AssetDatabase.GetAssetPath(theme).Replace('\\', '/').EndsWith("/Resources/Exploration/EastPastureTheme.asset", StringComparison.Ordinal), "Theme must be a real Resources asset.");
+            Check(theme.ground != null && theme.path != null && theme.blockedGround != null && theme.shrub != null &&
+                theme.tree != null && theme.rock != null && theme.flowers != null, "All ground and prop artwork bindings are required.");
+            Check(theme.playerScale > 0 && theme.treeScale > 0 && theme.shrubScale > 0 && theme.rockScale > 0 && theme.flowerScale > 0,
+                "Artwork scales must be positive.");
+            InspectTexture(theme.ground, "Opaque grass", 1254, 1254, false, 1);
+            InspectTexture(theme.path, "Opaque soil", 1254, 1254, false, 1);
+            InspectTexture(theme.shrub, "Transparent four-prop sheet with custom crops", 1254, 1254, true, 4);
+            Check(theme.playerFrames != null && theme.playerFrames.Length == 12, "Exactly twelve directional animation frames required.");
+            InspectTexture(theme.playerFrames[0], "Transparent traveler sheet", 1448, 1086, true, 12);
+            var unique = new HashSet<Sprite>(); Texture playerSheet = theme.playerFrames[0].texture;
+            var playerPixels = ReadImportedTexture(playerSheet);
+            try
+            {
+                for (int row = 0; row < 3; row++) for (int direction = 0; direction < 4; direction++)
+                {
+                    var sprite = theme.playerFrames[row * 4 + direction];
+                    Check(sprite != null && sprite.texture == playerSheet && unique.Add(sprite), "Every frame must be a unique imported sprite on the shared sheet.");
+                    Check(sprite.rect == new Rect(direction * 362, (2 - row) * 362, 362, 362), "Frames must be row-major south/west/east/north, top idle row first.");
+                    Check(sprite.pivot.y / sprite.rect.height <= .25f, "Traveler frame must use a foot pivot.");
+                    int opaque = 0, clear = 0;
+                    var bounds = sprite.rect;
+                    for (int y = (int)bounds.yMin; y < bounds.yMax; y += 4) for (int x = (int)bounds.xMin; x < bounds.xMax; x += 4)
+                    { var color = playerPixels.GetPixel(x, y); if (color.a > .98f) opaque++; if (color.a < .02f) clear++; }
+                    Check(opaque > 16 && clear > 256, "Each traveler frame must contain a visible cutout and transparent surround.");
+                }
+            }
+            finally { UnityEngine.Object.DestroyImmediate(playerPixels); }
+            foreach (var prop in new[] { theme.tree, theme.shrub, theme.rock, theme.flowers })
+                Check(prop.pivot.y / prop.rect.height <= .25f, "Prop must use a ground-level pivot: " + prop.name);
+            Check(theme.pathBlendMaterial != null && theme.pathBlendMaterial.shader != null && theme.pathBlendMaterial.shader.isSupported,
+                "Actual path material shader must be supported by the active graphics device.");
+            foreach (var message in ShaderUtil.GetShaderMessages(theme.pathBlendMaterial.shader))
+                Check(message.severity.ToString() != "Error", "Path blend shader compiler error: " + message.message);
+            report.importedAlphaVerified = report.directionalFramesVerified = report.shaderVerified = true;
+        }
+        static void CaptureCamera(Camera camera, RenderTexture texture, string filename, string role)
+        {
+            Check(camera != null && texture != null && texture.IsCreated(), "Fixture camera and RenderTexture must exist.");
+            camera.Render(); var previous = RenderTexture.active;
+            var pixels = new Texture2D(texture.width, texture.height, TextureFormat.RGBA32, false);
+            try
+            {
+                RenderTexture.active = texture; pixels.ReadPixels(new Rect(0, 0, texture.width, texture.height), 0, 0); pixels.Apply();
+                var capture = new Capture { path = Path.Combine(Folder, filename), role = role, width = pixels.width, height = pixels.height };
+                capture.distinctSampleColors = VerifyImage(pixels); CheckNoMagenta(pixels, role);
+                File.WriteAllBytes(capture.path, pixels.EncodeToPNG()); report.captures.Add(capture);
+            }
+            finally { RenderTexture.active = previous; UnityEngine.Object.DestroyImmediate(pixels); }
+        }
+        static void CheckNoMagenta(Texture2D pixels, string role)
+        {
+            int magenta = 0;
+            foreach (var pixel in pixels.GetPixels32()) if (pixel.r >= 245 && pixel.b >= 245 && pixel.g <= 12) magenta++;
+            Check(magenta < pixels.width * pixels.height / 1000, "Capture must not show an unsupported-shader magenta region: " + role);
+        }
+        static Color PathPixelAt(Camera camera, Texture2D pixels, Vector2 world, string role)
+        {
+            Vector3 screen = camera.WorldToScreenPoint(new Vector3(world.x, world.y, 0));
+            int px = Mathf.RoundToInt(screen.x), py = Mathf.RoundToInt(screen.y);
+            Check(screen.z > 0 && px >= 1 && py >= 1 && px < pixels.width - 1 && py < pixels.height - 1,
+                "Path pixel probe must project inside the actual camera target.");
+            Color mean = Color.clear;
+            for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) mean += pixels.GetPixel(px + dx, py + dy);
+            mean /= 9;
+            if (report.pathPixels.Count < 40)
+                report.pathPixels.Add(new PathPixel { role = role, worldX = world.x, worldY = world.y, pixelX = px, pixelY = py,
+                    red = Mathf.RoundToInt(mean.r * 255), green = Mathf.RoundToInt(mean.g * 255), blue = Mathf.RoundToInt(mean.b * 255) });
+            return mean;
+        }
+        static void CheckRenderedPathSeams(ExplorationTilemapPreview view, Camera camera)
+        {
+            // Isolate the actual terrain draw for this pixel test. Imported props/player are restored
+            // before every normal evidence capture. This fixture does not exercise movement or physics.
+            var sprites = view.GetComponentsInChildren<SpriteRenderer>(true);
+            var enabled = new bool[sprites.Length];
+            for (int i = 0; i < sprites.Length; i++) { enabled[i] = sprites[i].enabled; sprites[i].enabled = false; }
+            var previous = RenderTexture.active;
+            var pixels = new Texture2D(Width, Height, TextureFormat.RGBA32, false);
+            try
+            {
+                camera.Render(); RenderTexture.active = view.EmbeddedTexture;
+                pixels.ReadPixels(new Rect(0, 0, Width, Height), 0, 0); pixels.Apply();
+                for (int y = 1; y < ExplorationPreviewMap.Height - 2; y++) for (int x = 2; x < ExplorationPreviewMap.Width - 3; x++)
+                {
+                    // Both top-edge cells must have east/west continuations. A bad mask decoder
+                    // creates green vertical teeth between these cells despite their shared road.
+                    bool eligible = true;
+                    for (int dx = -1; dx <= 2; dx++)
+                        if (!ExplorationPreviewMap.IsPath(PreviewMapId.EastPasture, x + dx, y) ||
+                            !ExplorationPreviewMap.IsWalkable(PreviewMapId.EastPasture, x + dx, y)) eligible = false;
+                    if (!eligible || ExplorationPreviewMap.IsPath(PreviewMapId.EastPasture, x, y + 1) ||
+                        ExplorationPreviewMap.IsPath(PreviewMapId.EastPasture, x + 1, y + 1)) continue;
+                    var first = camera.WorldToScreenPoint(new Vector3(x + .5f, y + .55f, 0));
+                    var last = camera.WorldToScreenPoint(new Vector3(x + 1.5f, y + 1.3f, 0));
+                    if (first.z <= 0 || first.x < 3 || first.y < 3 || last.x >= Width - 3 || last.y >= Height - 3) continue;
+                    var probes = new[] { new Vector2(x + 1 - .025f, y + .55f), new Vector2(x + 1 + .025f, y + .55f),
+                        new Vector2(x + .5f, y + .8f), new Vector2(x + 1.5f, y + .8f) };
+                    for (int p = 0; p < probes.Length; p++)
+                    {
+                        string role = p < 2 ? "Shared vertical edge, side " + p : "Exposed top-row dirt center, side " + (p - 2);
+                        var color = PathPixelAt(camera, pixels, probes[p], role);
+                        Check(color.r > color.g + .015f, "Contiguous path rendered grass at " + probes[p] + " (" + role + "); RGB=" + color);
+                        report.pathSeamPixels++;
+                    }
+                    var control = PathPixelAt(camera, pixels, new Vector2(x + .5f, y + 1.3f), "Outside exposed top edge, grass control");
+                    if (control.g > control.r) report.pathSeamGreenControls++;
+                    report.pathSeamPairs++;
+                }
+                Check(report.pathSeamPairs >= 3 && report.pathSeamGreenControls > 0,
+                    "Actual path seam fixture must include at least three visible contiguous pairs and a green terrain control.");
+                var capture = new Capture { path = Path.Combine(Folder, "05_declared_path_seam_terrain_probe.png"),
+                    role = "Detached actual terrain-camera pixel probe; prop/player sprites hidden temporarily; no movement or physics claim",
+                    width = Width, height = Height, distinctSampleColors = VerifyImage(pixels) };
+                File.WriteAllBytes(capture.path, pixels.EncodeToPNG()); report.captures.Add(capture);
+                report.pathSeamsVerified = true;
+            }
+            finally
+            {
+                for (int i = 0; i < sprites.Length; i++) sprites[i].enabled = enabled[i];
+                RenderTexture.active = previous; UnityEngine.Object.DestroyImmediate(pixels);
+            }
+        }
+        static void DetachedArtworkRegression()
+        {
+            var owner = new GameObject("@owned/v33-detached-visual-fixtures"); owner.SetActive(false);
+            try
+            {
+                var view = owner.AddComponent<ExplorationTilemapPreview>(); view.InitializeEmbedded(null);
+                owner.SetActive(true); // Camera.Render needs active child SpriteRenderer/TilemapRenderer objects.
+                var camera = view.GetComponentInChildren<Camera>(true);
+                var theme = Resources.Load<ExplorationPreviewTheme>("Exploration/EastPastureTheme");
+                var player = (SpriteRenderer)Get(view, "playerArtwork");
+                Check(ArtActive(view) && Get(view, "activeTheme") == theme && player.enabled, "Detached EastPasture must use the actual Resources artwork theme and traveler.");
+                Tilemap dirt = null;
+                foreach (var map in view.GetComponentsInChildren<Tilemap>(true)) if (map.name.StartsWith("Path ·", StringComparison.Ordinal)) dirt = map;
+                Check(dirt != null && dirt.GetComponent<TilemapRenderer>().sharedMaterial == theme.pathBlendMaterial,
+                    "Actual EastPasture path Tilemap must use the imported blend material.");
+                int pathCells = 0, exposedEdges = 0;
+                for (int y = 0; y < ExplorationPreviewMap.Height; y++) for (int x = 0; x < ExplorationPreviewMap.Width; x++)
+                {
+                    var cell = new Vector3Int(x, y, 0); bool path = ExplorationPreviewMap.IsPath(PreviewMapId.EastPasture, x, y) && ExplorationPreviewMap.IsWalkable(PreviewMapId.EastPasture, x, y);
+                    Check(dirt.HasTile(cell) == path, "Blended path coverage must equal approved map paths.");
+                    if (!path) continue;
+                    int mask = (ExplorationPreviewMap.IsPath(PreviewMapId.EastPasture, x, y + 1) ? 1 : 0) |
+                        (ExplorationPreviewMap.IsPath(PreviewMapId.EastPasture, x + 1, y) ? 2 : 0) |
+                        (ExplorationPreviewMap.IsPath(PreviewMapId.EastPasture, x, y - 1) ? 4 : 0) |
+                        (ExplorationPreviewMap.IsPath(PreviewMapId.EastPasture, x - 1, y) ? 8 : 0);
+                    Check(Mathf.Abs(dirt.GetTile<Tile>(cell).color.a * 17 - 1 - mask) < .01f, "Path tile alpha must encode its four approved neighbour edges without RGB colour-space conversion.");
+                    pathCells++; if (mask != 15) exposedEdges++;
+                }
+                Check(pathCells > 0 && exposedEdges > 0, "Path fixture must exercise exposed blended edges.");
+                CheckRenderedPathSeams(view, camera);
+                CaptureCamera(camera, view.EmbeddedTexture, "01_declared_east_art_camera.png", "Detached visual fixture: real EastPasture renderer and camera, no gameplay traversal");
+                for (int direction = 0; direction < 4; direction++) for (int row = 0; row < 3; row++)
+                {
+                    var delta = direction == 0 ? Vector2.down : direction == 1 ? Vector2.left : direction == 2 ? Vector2.right : Vector2.up;
+                    Invoke(view, "FaceCommittedMovement", delta);
+                    Field(view, "visualStepActive", row > 0);
+                    Field(view, "visualStepStarted", Time.unscaledTime - (row == 2 ? .10f : 0));
+                    Invoke(view, "SyncVisuals", true);
+                    Check((int)Get(view, "playerDirection") == direction && player.sprite == theme.playerFrames[row * 4 + direction], "Actual renderer must select every idle/walk frame for the matching direction.");
+                }
+                Field(view, "visualStepActive", false);
+                SpriteRenderer bush = null;
+                foreach (var renderer in view.GetComponentsInChildren<SpriteRenderer>(true))
+                    if (renderer.name == "수풀 · 통과 불가" && renderer.transform.position.x > 3 && renderer.transform.position.x < 37 && renderer.transform.position.y > 3 && renderer.transform.position.y < 21)
+                    { bush = renderer; break; }
+                Check(bush != null, "Foot sorting fixture requires an actual interior bush.");
+                int bx = Mathf.FloorToInt(bush.transform.position.x), by = Mathf.FloorToInt(bush.transform.position.y);
+                report.bushOrder = bush.sortingOrder;
+                view.SetEmbeddedPose(PreviewMapId.EastPasture, bx, by - 1); Invoke(view, "SyncVisuals", true);
+                report.feetFrontOrder = player.sortingOrder;
+                Check(player.sortingOrder > bush.sortingOrder, "Traveler feet below a bush must draw in front.");
+                camera.orthographicSize = 3; camera.transform.position = new Vector3(bush.transform.position.x, bush.transform.position.y + 1, -10);
+                CaptureCamera(camera, view.EmbeddedTexture, "02_declared_feet_front.png", "Detached sorting fixture: traveler feet below bush; visual pose only, no legal-movement assertion");
+                view.SetEmbeddedPose(PreviewMapId.EastPasture, bx, by + 1); Invoke(view, "SyncVisuals", true);
+                report.feetBehindOrder = player.sortingOrder;
+                Check(player.sortingOrder < bush.sortingOrder, "Traveler feet above a bush must draw behind.");
+                camera.transform.position = new Vector3(bush.transform.position.x, bush.transform.position.y + 1, -10);
+                CaptureCamera(camera, view.EmbeddedTexture, "03_declared_feet_behind.png", "Detached sorting fixture: traveler feet above bush; visual pose only, no legal-movement assertion");
+                report.feetSortingVerified = true;
+                view.SetEmbeddedPose(PreviewMapId.Village, 20, 12); camera.orthographicSize = 8.5f; Invoke(view, "SyncVisuals", true);
+                Check(!ArtActive(view) && Get(view, "activeTheme") == null && !player.enabled, "Adjoining Village must preserve the fallback player and map palette.");
+                Check(((SpriteRenderer)Get(view, "playerBody")).enabled && ((SpriteRenderer)Get(view, "playerHead")).enabled, "Fallback traveler primitives must remain visible.");
+                CaptureCamera(camera, view.EmbeddedTexture, "04_declared_village_fallback_camera.png", "Detached visual fixture: adjoining Village fallback renderer and camera; no gameplay traversal");
+                var generated = (List<UnityEngine.Object>)Get(view, "generated"); var cachedObjects = new HashSet<UnityEngine.Object>(generated);
+                report.generatedBeforeReload = generated.Count;
+                for (int i = 0; i < 64; i++)
+                {
+                    view.SetEmbeddedPose(i % 2 == 0 ? PreviewMapId.EastPasture : PreviewMapId.Village, 20, 12);
+                    Check(generated.Count == report.generatedBeforeReload, "Warm repeated map loads must reuse generated texture, sprite and Tile caches.");
+                    foreach (var item in generated) Check(cachedObjects.Contains(item), "Reload must preserve generated cache object identity.");
+                    report.repeatedLoads++;
+                }
+                report.generatedAfterReload = generated.Count; report.cacheReuseVerified = true;
+            }
+            finally { UnityEngine.Object.DestroyImmediate(owner); }
+        }
+
+        static RunState Fresh(ActivityPlanCatalog cards, LifeCalendarDefinition dates, LifeResourceDefinition costs, LifeCorePlayTest core, int seed)
+        {
+            var run = RunState.CreateDebugInitialState("EV_CORE_C01", "N_C01_OPEN_00");
+            Check(run.TryInitializeProgressionProfile(ProgressionProfiles.Current), "Current fixture profile.");
+            Field(run, "runId", "OWNED_V33_ART_" + seed.ToString(CultureInfo.InvariantCulture)); Field(run, "runSeed", seed);
+            Check(run.TryRegisterFreshCoreContent(core.Definition, out var contentReason), "Register actual clean Core opening: " + contentReason);
+            // Seeded calendar capture accepts a genuinely fresh run with LifeProgress == null.
+            // Capture once before declaring/confirming the life plan or beginning its outing.
+            core.PrepareCalendar(run, dates.CreateCalendar(), true);
+            var life = new HalfMonthXpProgression(dates.CreateCalendar(), run.PlayerState, cards.IsKnownActivity,
+                id => ProgressionActivityRules.ResolveGrowth(cards.FindCard(id), run.PlayerState.GrowthProfile),
+                StatXpOverflowPolicy.Discard, costs.CreatePolicy(), id => costs.Resolve(cards, id));
+            for (int slot = 0; slot < 4; slot++)
+                Check(life.Plan.TrySetSlot(slot, slot == 0 ? ExplorationSlotSession.ActivityId : "ACT_REST_HOME", out _), "Declared initial plan.");
+            run.SetLifeProgress(life.CaptureState(), 0, false);
+            Check(TrustQuestService.TrySetExplorationTarget(run, 0, "E2", out _), "Declared eastern target.");
+            Check(life.TryConfirmPlan(out _), "Confirm initial plan."); run.SetLifeProgress(life.CaptureState(), 0, false);
+            Check(ManualExplorationSession.Begin(run, 0, 72, out _), "Start declared manual outing.");
+            return run;
+        }
+        static void PrepareInitialFixture()
+        {
+            RequireClone(); Check(!Application.isPlaying, "Fixture changes are pre-Play only.");
+            var cards = AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");
+            var dates = AssetDatabase.LoadAssetAtPath<LifeCalendarDefinition>("Assets/_UDT3/Data/System/LifeCalendar.asset");
+            var costs = AssetDatabase.LoadAssetAtPath<LifeResourceDefinition>("Assets/_UDT3/Data/System/LifeResources_Prototype.asset");
+            Check(cards != null && dates != null && costs != null, "Actual fixture assets.");
+            EditorSceneManager.OpenScene(InGame);
+            var core = UnityEngine.Object.FindAnyObjectByType<LifeCorePlayTest>(FindObjectsInactive.Include);
+            Check(core != null, "Actual core template.");
+            string save = FlowSceneController.SavePath;
+            Check(Normal(save).StartsWith(Normal(Application.persistentDataPath) + "/", StringComparison.OrdinalIgnoreCase), "Owned save namespace.");
+            foreach (string suffix in new[] { "", ".bak", ".tmp" })
+                Check(!File.Exists(save + suffix) && !Directory.Exists(save + suffix), "Preserve existing owned visual save: " + save + suffix);
+            RunState initial = null;
+            for (int seed = 1; seed <= 100 && initial == null; seed++)
+            {
+                var candidate = Fresh(cards, dates, costs, core, seed);
+                Check(RunStateJsonSerializer.TrySerialize(candidate, out var json), "Serialize pre-Play seed probe.");
+                Check(RunStateJsonSerializer.TryDeserialize(json, out var probe), "Deserialize pre-Play seed probe copy.");
+                bool safe = true;
+                for (int step = 0; step < 8; step++)
+                    if (!ManualExplorationSession.Move(probe, 1, 0, out _) || probe.ExplorationProgress.Phase != ExplorationPhase.Moving ||
+                        probe.ExplorationProgress.MovedTiles != step + 1) { safe = false; break; }
+                if (safe) { initial = candidate; report.fixtureSeed = seed; }
+            }
+            Check(initial != null, "Find a declared seed with eight initial unobstructed rightward steps, without encounter.");
+            var tags = new[] { "FLAG_PROLOGUE_COMPLETE", HalfMonthPlanPlayTest.ChiefOnboardingRequiredTag,
+                HalfMonthPlanPlayTest.ChiefOnboardingCompleteTag, HalfMonthPlanPlayTest.ChiefOnboardingFamiliarityTag,
+                HalfMonthPlanPlayTest.ChiefOnboardingV2CompleteTag, HalfMonthPlanPlayTest.ChiefVisitGuideAcknowledgedTag,
+                HalfMonthPlanPlayTest.ChiefFirstGuideAcknowledgedTag, HalfMonthPlanPlayTest.ChiefFirstGuideCompleteTag,
+                HalfMonthPlanPlayTest.ChiefSecondGuideAcknowledgedTag, HalfMonthPlanPlayTest.ChiefSecondGuideCompleteTag,
+                HalfMonthPlanPlayTest.ChiefFreeGuideAcknowledgedTag, HalfMonthPlanPlayTest.MemoryGuideCompleteTag,
+                HalfMonthPlanPlayTest.WorkGuideAcknowledgedTag, HalfMonthPlanPlayTest.WorkGuideCompletedTag,
+                HalfMonthPlanPlayTest.LearnGuideAcknowledgedTag, HalfMonthPlanPlayTest.LearnGuideCompletedTag,
+                HalfMonthPlanPlayTest.EconomyFreeAcknowledgedTag, HalfMonthPlanPlayTest.LessonGrantAcknowledgedTag };
+            foreach (var tag in tags) initial.MemoryState.SetGlobalTag(new StableId(tag), true, out _);
+            core.PrepareCalendar(initial, dates.CreateCalendar(), false);
+            Check(core.TryPrepareSavedState(initial, out var reason), "Actual core fixture validation: " + reason);
+            Check(ExplorationProgressState.Validate(initial), "Declared manual state validation.");
+            Check(RunStateFileStore.TrySave(initial, save, out _), "Write isolated initial checkpoint.");
+            File.Copy(save, Path.Combine(Folder, "initial_fixture_save.json"), false);
+            report.savePath = save;
+            report.fixtureScope = "Declared pre-Play Current profile, complete-guide tags, confirmed EXPLORE/rest/rest/rest plan, E2 manual outing at its normal 20,12 start. No live host, movement, time, RNG, reward or map-state injection.";
+            File.WriteAllText(Path.Combine(Folder, "fixture_receipt.json"), JsonUtility.ToJson(new Receipt {
+                scope = report.fixtureScope, company = Company, product = Product, savePath = save,
+                createdUtc = DateTime.UtcNow.ToString("o"), entryScene = InGame, seed = report.fixtureSeed,
+                field = initial.ExplorationProgress.MapState.Field.ToString(), tileX = 20, tileY = 12,
+                firstInput = "Synthetic native Mouse drag right on the actual joystick",
+                seedSelection = "First initial seed from 1..100 whose disposable in-memory copy safely walks right eight times. Candidate state itself stays at zero steps." }, true));
+        }
+
+        static void OnPlay(PlayModeStateChange change)
+        {
+            if (!Active) return;
+            if (change == PlayModeStateChange.EnteredPlayMode)
+            { LoadReport(); Application.runInBackground = true; started = EditorApplication.timeSinceStartup; ShowGameView(); Stage("wait-host"); }
+            else if (change == PlayModeStateChange.EnteredEditMode && SessionState.GetBool(Prefix + "Finishing", false)) ExitEditor();
+        }
+        static HalfMonthPlanPlayTest Host()
+        {
+            var life = UnityEngine.Object.FindAnyObjectByType<LifeSceneView>();
+            return life != null ? life.ActiveLife : null;
+        }
+        static ManualExplorationMapView View(HalfMonthPlanPlayTest host) => Get(host, "manualExplorationView") as ManualExplorationMapView;
+        static string Snapshot(HalfMonthPlanPlayTest host) => JsonUtility.ToJson(host.LifeRunState.ExplorationProgress);
+        static bool MapOpen(HalfMonthPlanPlayTest host) => (bool)Get(host, "manualWorldMapOpen");
+        static ExplorationPreviewJoystick Joystick(HalfMonthPlanPlayTest host) => View(host).GetComponentInChildren<ExplorationPreviewJoystick>(true);
+        static Vector2 JoystickPoint(HalfMonthPlanPlayTest host)
+        {
+            Canvas.ForceUpdateCanvases(); var joystick = Joystick(host);
+            var canvas = joystick.GetComponentInParent<Canvas>(true);
+            return RectTransformUtility.WorldToScreenPoint(null, joystick.transform.position) + Vector2.right * (55 * canvas.scaleFactor);
+        }
+        static void MouseAt(Vector2 position, bool down)
+        {
+            if (pointerMouse == null) pointerMouse = InputSystem.AddDevice<Mouse>("ExplorationArtV33SyntheticPointer");
+            pointerAt = position;
+            var state = new MouseState { position = position };
+            InputSystem.QueueStateEvent(pointerMouse, down ? state.WithButton(MouseButton.Left) : state);
+        }
+        static void BeginClick(Button button, string after)
+        {
+            Check(button != null && button.gameObject.activeInHierarchy && button.IsInteractable(), "Actual visible button must be interactable.");
+            Canvas.ForceUpdateCanvases(); var rect = button.GetComponent<RectTransform>();
+            var position = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center));
+            var data = new PointerEventData(EventSystem.current) { position = position };
+            var hits = new List<RaycastResult>(); EventSystem.current.RaycastAll(data, hits);
+            Check(hits.Count > 0 && ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) == button.gameObject,
+                "Actual button must be the native pointer raycast target: " + button.name);
+            clickAfter = after; MouseAt(position, false); Stage("click-position");
+        }
+        static Button TextButton(string exact)
+        {
+            foreach (var text in UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None))
+                if (text.text == exact && text.gameObject.activeInHierarchy)
+                { var button = text.GetComponentInParent<Button>(); if (button != null && button.IsInteractable()) return button; }
+            return null;
+        }
+        static void CaptureHost(string name, string role, string next)
+        {
+            Check(Screen.width == Width && Screen.height == Height, "Actual rendered viewport must be 1600x900.");
+            pendingCapture = Path.Combine(Folder, name); ScreenCapture.CaptureScreenshot(pendingCapture);
+            clickAfter = next; report.captures.Add(new Capture { path = pendingCapture, role = role }); Stage("wait-capture");
+        }
+        static int VerifyImage(Texture2D texture)
+        {
+            Check(texture.width == Width && texture.height == Height, "Capture dimensions must match the actual target.");
+            var colors = new HashSet<Color32>();
+            for (int y = 0; y < Height; y += 17) for (int x = 0; x < Width; x += 17) colors.Add(texture.GetPixel(x, y));
+            Check(colors.Count >= 8, "Capture must contain meaningful map/UI pixels, rather than a blank render.");
+            CheckNoMagenta(texture, "Rendered map/UI evidence"); return colors.Count;
+        }
+        static void CaptureMap(HalfMonthPlanPlayTest host)
+        {
+            var view = View(host); var texture = view.MapTexture as RenderTexture;
+            Check(texture != null && texture.IsCreated(), "Actual embedded RenderTexture must exist.");
+            var camera = view.GetComponentInChildren<Camera>(); Check(camera != null && camera.targetTexture == texture, "Actual map camera target.");
+            camera.Render(); var old = RenderTexture.active; var pixels = new Texture2D(Width, Height, TextureFormat.RGB24, false);
+            try
+            {
+                RenderTexture.active = texture; pixels.ReadPixels(new Rect(0, 0, Width, Height), 0, 0); pixels.Apply();
+                var capture = new Capture { path = Path.Combine(Folder, "01_actual_map_rendertexture.png"), role = "Actual embedded map camera RenderTexture", width = Width, height = Height };
+                capture.distinctSampleColors = VerifyImage(pixels); File.WriteAllBytes(capture.path, pixels.EncodeToPNG()); report.captures.Add(capture);
+            }
+            finally { RenderTexture.active = old; UnityEngine.Object.DestroyImmediate(pixels); }
+            bool displayed = false;
+            foreach (var raw in UnityEngine.Object.FindObjectsByType<RawImage>(FindObjectsSortMode.None))
+                if (raw.gameObject.activeInHierarchy && raw.texture == texture) { displayed = true; Check(!raw.raycastTarget, "Map output must not intercept native input."); }
+            Check(displayed, "The actual SceneUiRenderer must display this RenderTexture through RawImage."); report.renderTextureVerified = true;
+        }
+        static void Tick()
+        {
+            if (!Active || finishing) return;
+            try
+            {
+                RequireClone();
+                if (stage == "entering-play" || !EditorApplication.isPlaying) return;
+                Check(EditorApplication.timeSinceStartup - started < 180, "Visual audit exceeded its total timeout.");
+                if (report.errors.Count > 0) throw new InvalidOperationException("Runtime errors were logged: " + string.Join(" | ", report.errors));
+                EditorApplication.QueuePlayerLoopUpdate(); gameView?.Repaint();
+                Check(Elapsed < 35, "Stage timed out: " + stage);
+                var host = Host();
+                if (stage == "wait-host")
+                {
+                    if (host == null || View(host) == null || host.DrawCount < 4 || Screen.width != Width || Screen.height != Height || !Application.isFocused || !host.CanMoveManualExploration) return;
+                    Check(host.sceneUi != null && host.IsManualExplorationMapVisible && !host.IsSaveBlocked, "Actual production exploration host must be visible and healthy.");
+                    Check(host.LifeRunState.ExplorationProgress.MovedTiles == 0, "Idle loaded host must not auto-walk.");
+                    var actualRenderer = View(host).GetComponent<ExplorationTilemapPreview>();
+                    Check(actualRenderer != null && actualRenderer.CurrentMap == PreviewMapId.EastPasture && ArtActive(actualRenderer),
+                        "Actual loaded E2 host must display EastPasture artwork through its production embedded renderer.");
+                    Check(((SpriteRenderer)Get(actualRenderer, "playerArtwork")).enabled, "Actual E2 host must display the imported traveler sprite.");
+                    report.applicationFocused = Application.isFocused; report.hostDrawCount = host.DrawCount;
+                    CaptureMap(host); CaptureHost("02_actual_host_1600x900.png", "Actual production host and joystick, before input", "start-joystick"); return;
+                }
+                Check(host != null && View(host) != null && !host.IsSaveBlocked, "Actual host/map must remain active.");
+                if (stage == "wait-capture")
+                {
+                    if (!Frames() || !File.Exists(pendingCapture)) return;
+                    var bytes = File.ReadAllBytes(pendingCapture);
+                    if (bytes.Length < 32 || bytes[bytes.Length - 8] != 73 || bytes[bytes.Length - 7] != 69 || bytes[bytes.Length - 6] != 78 || bytes[bytes.Length - 5] != 68) return;
+                    var pixels = new Texture2D(2, 2);
+                    try { Check(ImageConversion.LoadImage(pixels, bytes), "Actual screenshot must decode."); var capture = report.captures[report.captures.Count - 1]; capture.distinctSampleColors = VerifyImage(pixels); capture.width = pixels.width; capture.height = pixels.height; }
+                    finally { UnityEngine.Object.DestroyImmediate(pixels); }
+                    report.actualHostRenderVerified = true; Stage(clickAfter); return;
+                }
+                if (stage == "start-joystick")
+                { beforeSteps = host.LifeRunState.ExplorationProgress.MovedTiles; MouseAt(JoystickPoint(host), false); Stage("joystick-position"); return; }
+                if (stage == "joystick-position" && Frames()) { MouseAt(pointerAt, true); Stage("joystick-down"); return; }
+                if (stage == "joystick-down")
+                {
+                    if (!Frames(2) || host.LifeRunState.ExplorationProgress.MovedTiles <= beforeSteps) return;
+                    Check(Joystick(host).Direction.x > .5f, "Native Mouse events must drive actual joystick Direction.");
+                    Check(host.LifeRunState.ExplorationProgress.Phase == ExplorationPhase.Moving, "Declared safe drag must stay in movement.");
+                    var actualRenderer = View(host).GetComponent<ExplorationTilemapPreview>();
+                    var mapState = host.LifeRunState.ExplorationProgress.MapState;
+                    Check(actualRenderer.Position == new Vector2(mapState.TileX + .5f, mapState.TileY + .5f),
+                        "Visual interpolation must leave committed renderer/map coordinates equal to actual gameplay state.");
+                    Check((int)Get(actualRenderer, "playerDirection") == 2, "Actual rightward pointer movement must face the imported traveler east.");
+                    report.nativeJoystickMoveVerified = true; report.joystickSteps = host.LifeRunState.ExplorationProgress.MovedTiles - beforeSteps;
+                    MouseAt(pointerAt, false); Stage("joystick-release"); return;
+                }
+                if (stage == "joystick-release" && Frames())
+                { Check(Joystick(host).Direction == Vector2.zero && Joystick(host).handle.anchoredPosition == Vector2.zero, "Native release must reset both direction and handle."); stableState = Snapshot(host); Stage("release-idle"); return; }
+                if (stage == "release-idle" && Frames() && Elapsed >= .65)
+                {
+                    Check(Snapshot(host) == stableState, "Joystick release must stop movement, costs, RNG and rewards.");
+                    var actualRenderer = View(host).GetComponent<ExplorationTilemapPreview>();
+                    var theme = Resources.Load<ExplorationPreviewTheme>("Exploration/EastPastureTheme");
+                    Check(!(bool)Get(actualRenderer, "visualStepActive") && ((SpriteRenderer)Get(actualRenderer, "playerArtwork")).sprite == theme.playerFrames[2],
+                        "Released traveler must finish the visual step and return to its east-facing idle frame.");
+                    report.joystickReleaseVerified = true; BeginClick(TextButton("전체 지도 · M"), "wait-map"); return;
+                }
+                if (stage == "click-position" && Frames()) { MouseAt(pointerAt, true); Stage("click-down"); return; }
+                if (stage == "click-down" && Frames()) { MouseAt(pointerAt, false); Stage(clickAfter); return; }
+                if (stage == "wait-map")
+                {
+                    if (!Frames() || !MapOpen(host)) return;
+                    Check(!host.CanMoveManualExploration && Joystick(host).Direction == Vector2.zero && !Joystick(host).gameObject.activeInHierarchy, "World map must disable native movement and clear its joystick.");
+                    stableState = Snapshot(host); MouseAt(JoystickPoint(host), true); Stage("map-pause"); return;
+                }
+                if (stage == "map-pause" && Frames() && Elapsed >= .65)
+                {
+                    Check(Snapshot(host) == stableState, "World-map modal must pause exploration even while a pointer is pressed at the joystick location.");
+                    report.worldMapPauseVerified = true; MouseAt(pointerAt, false);
+                    CaptureHost("03_actual_world_map_modal_1600x900.png", "Actual world-map modal; exploration accounting frozen during pointer input", "close-map"); return;
+                }
+                if (stage == "close-map") { BeginClick(TextButton("닫기 · M"), "wait-resume"); return; }
+                if (stage == "wait-resume")
+                {
+                    if (!Frames() || MapOpen(host) || !host.CanMoveManualExploration) return;
+                    Check(Joystick(host).Direction == Vector2.zero && Snapshot(host) == stableState, "Closing modals must restore input without leaked movement.");
+                    Check(RunStateFileStore.TryLoad(host.LifeSavePath, out var loaded, out _) &&
+                        JsonUtility.ToJson(loaded.ExplorationProgress) == Snapshot(host), "Actual pointer movement checkpoint must equal the isolated disk save.");
+                    report.modalResumeVerified = true; Finish(null);
+                }
+            }
+            catch (Exception error) { Finish(error); }
+        }
+        static void OnLog(string message, string stack, LogType kind)
+        {
+            if (Active && report != null && (kind == LogType.Error || kind == LogType.Exception || kind == LogType.Assert))
+            { if (report.errors.Count < 20) report.errors.Add(message); }
+        }
+        static void Finish(Exception error)
+        {
+            finishing = true;
+            report.status = error == null ? "PASS" : "FAIL"; report.error = error?.ToString(); SaveReport();
+            if (pointerMouse != null) { InputSystem.RemoveDevice(pointerMouse); pointerMouse = null; }
+            SessionState.SetBool(Prefix + "Finishing", true);
+            if (EditorApplication.isPlayingOrWillChangePlaymode) EditorApplication.ExitPlaymode(); else ExitEditor();
+        }
+        static void ExitEditor()
+        {
+            LoadReport();
+            string previous = SessionState.GetString(Prefix + "PreviousStart", "");
+            EditorSceneManager.playModeStartScene = string.IsNullOrEmpty(previous) ? null : AssetDatabase.LoadAssetAtPath<SceneAsset>(previous);
+            EditorSettings.enterPlayModeOptionsEnabled = SessionState.GetBool(Prefix + "PreviousPlayOptions", false);
+            SessionState.SetBool(Prefix + "Active", false); SessionState.SetBool(Prefix + "Finishing", false);
+            EditorApplication.Exit(report != null && report.status == "PASS" ? 0 : 1);
+        }
+        static void ShowGameView()
+        {
+            var assembly = typeof(Editor).Assembly; var sizesType = assembly.GetType("UnityEditor.GameViewSizes");
+            Check(sizesType != null, "GameView sizes API must exist.");
+            object sizes = typeof(ScriptableSingleton<>).MakeGenericType(sizesType).GetProperty("instance").GetValue(null);
+            object group = sizesType.GetMethod("GetGroup").Invoke(sizes, new object[] { 0 });
+            int count = (int)group.GetType().GetMethod("GetTotalCount").Invoke(group, null), selected = -1;
+            for (int i = 0; i < count; i++)
+            { object size = group.GetType().GetMethod("GetGameViewSize").Invoke(group, new object[] { i }); if ((int)size.GetType().GetProperty("width").GetValue(size) == Width && (int)size.GetType().GetProperty("height").GetValue(size) == Height) { selected = i; break; } }
+            if (selected < 0)
+            {
+                object size = Activator.CreateInstance(assembly.GetType("UnityEditor.GameViewSize"), new object[] {
+                    Enum.ToObject(assembly.GetType("UnityEditor.GameViewSizeType"), 1), Width, Height, "Exploration artwork audit 1600x900" });
+                group.GetType().GetMethod("AddCustomSize").Invoke(group, new[] { size }); selected = count;
+            }
+            gameView = EditorWindow.GetWindow(assembly.GetType("UnityEditor.GameView"));
+            gameView.GetType().GetProperty("selectedSizeIndex", Instance).SetValue(gameView, selected);
+            gameView.position = new Rect(50, 30, Width + 24, Height + 64); gameView.Show(); gameView.Focus(); gameView.Repaint();
+        }
+    }
+}
+#endif

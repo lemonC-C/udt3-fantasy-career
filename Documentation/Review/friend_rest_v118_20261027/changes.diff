@@ -1,0 +1,382 @@
+--- before/Assets/_UDT3/Data/System/ActivityPlanCatalog.asset
++++ after/Assets/_UDT3/Data/System/ActivityPlanCatalog.asset
+@@ -1540,3 +1540,120 @@
+       - key: result
+         texts:
+         - "친구와 함께 느긋하게 시간을 보내며 쉬었다."
++  - activityId:
++      value: ACT_REST_FRIEND_URIYA
++    modeId:
++      value: REST_FRIEND
++    primaryStatId:
++      value: STAT_LEADERSHIP
++    displayName: "우리야"
++    primaryStatLabel: "리더십"
++    primaryXp: 8
++    secondaryXpRewards:
++    - statId:
++        value: STAT_STAMINA
++      statLabel: "체력"
++      xp: 4
++    familiarityGain: 0
++    ownerNpcId:
++      value:
++    effectiveVisitsPerHalfMonth: 0
++    description: "우리야와 산책하며 잠시 쉰다."
++    executionDescription: "우리야와 나란히 걸으며 서로 편한 속도에 걸음을 맞춘다."
++    executionVariants: []
++    requirementKind: 0
++    requiredEvidenceId:
++      value:
++    requiredRelationStage: 0
++    requiredTrustStars: 0
++    lockReason:
++    unlockHint:
++    resultDefinition:
++      rule: 4
++      selectionKey: friendRest:uriya
++      occurrenceUpperBounds: []
++      promotionStatThreshold: 0
++      fatigueThresholds: []
++      repeatText:
++      bands:
++      - key: result
++        texts:
++        - "우리야와 천천히 산책하며 서로의 걸음에 속도를 맞췄다. 길을 돌아오는 동안 몸과 마음의 긴장을 풀었다."
++  - activityId:
++      value: ACT_REST_FRIEND_DEBORAH
++    modeId:
++      value: REST_FRIEND
++    primaryStatId:
++      value: STAT_LEADERSHIP
++    displayName: "드보라"
++    primaryStatLabel: "리더십"
++    primaryXp: 8
++    secondaryXpRewards:
++    - statId:
++        value: STAT_EMPATHY
++      statLabel: "공감"
++      xp: 4
++    familiarityGain: 0
++    ownerNpcId:
++      value:
++    effectiveVisitsPerHalfMonth: 0
++    description: "드보라와 소풍을 가서 느긋하게 쉰다."
++    executionDescription: "드보라와 돗자리를 펴고 간식을 나누며 느긋하게 쉰다."
++    executionVariants: []
++    requirementKind: 0
++    requiredEvidenceId:
++      value:
++    requiredRelationStage: 0
++    requiredTrustStars: 0
++    lockReason:
++    unlockHint:
++    resultDefinition:
++      rule: 4
++      selectionKey: friendRest:deborah
++      occurrenceUpperBounds: []
++      promotionStatThreshold: 0
++      fatigueThresholds: []
++      repeatText:
++      bands:
++      - key: result
++        texts:
++        - "드보라와 돗자리를 펴고 간식을 나눠 먹었다. 서로 편한 자리를 살피며 느긋하게 쉬었다."
++  - activityId:
++      value: ACT_REST_FRIEND_TIMOTHY
++    modeId:
++      value: REST_FRIEND
++    primaryStatId:
++      value: STAT_LEADERSHIP
++    displayName: "디모데"
++    primaryStatLabel: "리더십"
++    primaryXp: 8
++    secondaryXpRewards:
++    - statId:
++        value: STAT_INTUITION
++      statLabel: "예측"
++      xp: 4
++    familiarityGain: 0
++    ownerNpcId:
++      value:
++    effectiveVisitsPerHalfMonth: 0
++    description: "디모데와 차를 마시며 이야기를 나눈다."
++    executionDescription: "디모데와 차를 나눠 마시며 번갈아 이야기를 듣고 잠시 쉰다."
++    executionVariants: []
++    requirementKind: 0
++    requiredEvidenceId:
++      value:
++    requiredRelationStage: 0
++    requiredTrustStars: 0
++    lockReason:
++    unlockHint:
++    resultDefinition:
++      rule: 4
++      selectionKey: friendRest:timothy
++      occurrenceUpperBounds: []
++      promotionStatThreshold: 0
++      fatigueThresholds: []
++      repeatText:
++      bands:
++      - key: result
++        texts:
++        - "디모데와 차를 나눠 마시며 서로의 이야기를 들었다. 서두르지 않고 대화를 이어 가며 한숨 돌렸다."
+--- before/Assets/_UDT3/Data/System/LifeResources_Prototype.asset
++++ after/Assets/_UDT3/Data/System/LifeResources_Prototype.asset
+@@ -460,3 +460,27 @@
+       value:
+     overrideGold: 0
+     goldDelta: 0
++  - activityId:
++      value: ACT_REST_FRIEND_URIYA
++    ownerNpcId:
++      value:
++    efficiencyStatId:
++      value:
++    overrideGold: 0
++    goldDelta: 0
++  - activityId:
++      value: ACT_REST_FRIEND_DEBORAH
++    ownerNpcId:
++      value:
++    efficiencyStatId:
++      value:
++    overrideGold: 0
++    goldDelta: 0
++  - activityId:
++      value: ACT_REST_FRIEND_TIMOTHY
++    ownerNpcId:
++      value:
++    efficiencyStatId:
++      value:
++    overrideGold: 0
++    goldDelta: 0
+--- before/Assets/_UDT3/Resources/ActivityPresentationMedia.asset
++++ after/Assets/_UDT3/Resources/ActivityPresentationMedia.asset
+@@ -21,10 +21,10 @@
+       winter: {fileID: 21300000, guid: 89a69133458613e4eb0ad992c3176c04, type: 3}
+   - modeId: REST_FRIEND_WALK
+     seasons:
+-      spring: {fileID: 21300000, guid: 0abfec51468448245924a4a7cedfb262, type: 3}
+-      summer: {fileID: 21300000, guid: 84c5cfeeeb0fa614b8d4d1ca12a56440, type: 3}
+-      autumn: {fileID: 21300000, guid: fa1fed861d1efe946972b8bbce475786, type: 3}
+-      winter: {fileID: 21300000, guid: 0a866ba53a44afd48a21be228e11ea12, type: 3}
++      spring: {fileID: 21300000, guid: d498fa5865157ad42bb93c94485daf28, type: 3}
++      summer: {fileID: 21300000, guid: ecaea0577227ce34ebcd77680d3ba51b, type: 3}
++      autumn: {fileID: 21300000, guid: d31c7b1e707d7f945a7d948063636030, type: 3}
++      winter: {fileID: 21300000, guid: b52277247ab8a8f4eba7c0a8961c76bc, type: 3}
+   - modeId: REST_FRIEND_TEA
+     seasons:
+       spring: {fileID: 21300000, guid: f905156569b95c148826cf38b99950d0, type: 3}
+@@ -33,8 +33,9 @@
+       winter: {fileID: 21300000, guid: 6fe3764bf6d4be84ebd991d8e28cd688, type: 3}
+   - modeId: REST_FRIEND_PICNIC
+     seasons:
+-      spring: {fileID: 21300000, guid: 0abfec51468448245924a4a7cedfb262, type: 3}
+-      summer: {fileID: 21300000, guid: 84c5cfeeeb0fa614b8d4d1ca12a56440, type: 3}
+-      autumn: {fileID: 21300000, guid: fa1fed861d1efe946972b8bbce475786, type: 3}
+-      winter: {fileID: 21300000, guid: 0a866ba53a44afd48a21be228e11ea12, type: 3}
++      spring: {fileID: 21300000, guid: 84b98c71204bd8d4f991cdb1e9bec66b, type: 3}
++      summer: {fileID: 21300000, guid: b65ea5e0d95cac042b6bbe33f2099092, type: 3}
++      autumn: {fileID: 21300000, guid: 370034bbd7e3c5e42958b81194f6825f, type: 3}
++      winter: {fileID: 21300000, guid: 7289e87220e27394c9cd5ccfc7c291a4, type: 3}
+ 
++
+--- before/Assets/_UDT3/Scripts/Runtime/FriendRestPresentation.cs
++++ after/Assets/_UDT3/Scripts/Runtime/FriendRestPresentation.cs
+@@ -27,12 +27,17 @@
+         }
+     }
+ 
+-    /// <summary>Reproduces the approved prototype's seed/half-month/slot friend assignment without consuming randomness.</summary>
++    /// <summary>Direct friend choices, with the seeded assignment retained for existing saved activities.</summary>
+     public static class FriendRestPresentation
+     {
+         public const string ActivityId = "ACT_REST_FRIEND";
+         public const string PrimaryStatId = "STAT_LEADERSHIP";
+         public const int PrimaryXp = 5;
++        public const string UriyaActivityId = "ACT_REST_FRIEND_URIYA";
++        public const string DeborahActivityId = "ACT_REST_FRIEND_DEBORAH";
++        public const string TimothyActivityId = "ACT_REST_FRIEND_TIMOTHY";
++        public const int ChoicePrimaryXp = 8;
++        public const int ChoiceSecondaryXp = 4;
+ 
+         // The prototype's ordered pool is Uriya, Deborah, Timothy. Do not reorder it.
+         private static readonly FriendRestScene[] Scenes =
+@@ -51,6 +56,34 @@
+                 "디모데와 차를 나눠 마시며 서로의 이야기를 들었다. 서두르지 않고 대화를 이어 가며 한숨 돌렸다.")
+         };
+ 
++        public static bool IsDirectActivity(string activityId) => activityId == UriyaActivityId ||
++            activityId == DeborahActivityId || activityId == TimothyActivityId;
++
++        public static bool IsFriendActivity(string activityId) => activityId == ActivityId || IsDirectActivity(activityId);
++
++        public static string SecondaryStatIdFor(string activityId)
++        {
++            switch (activityId)
++            {
++                case UriyaActivityId: return "STAT_STAMINA";
++                case DeborahActivityId: return "STAT_EMPATHY";
++                case TimothyActivityId: return "STAT_INTUITION";
++                default: return null;
++            }
++        }
++
++        public static FriendRestScene Resolve(string activityId, int runSeed, int halfMonthOffset, int slotIndex)
++        {
++            switch (activityId)
++            {
++                case UriyaActivityId: return Scenes[0];
++                case DeborahActivityId: return Scenes[1];
++                case TimothyActivityId: return Scenes[2];
++                case ActivityId: return Resolve(runSeed, halfMonthOffset, slotIndex);
++                default: throw new ArgumentException("Unknown friend activity.", nameof(activityId));
++            }
++        }
++
+         public static FriendRestScene Resolve(int runSeed, int halfMonthOffset, int slotIndex)
+         {
+             if (halfMonthOffset < 0) throw new ArgumentOutOfRangeException(nameof(halfMonthOffset));
+--- before/Assets/_UDT3/Scripts/Runtime/ProgressionActivityRules.cs
++++ after/Assets/_UDT3/Scripts/Runtime/ProgressionActivityRules.cs
+@@ -36,6 +36,22 @@
+             if (profile == null || !ProgressionProfiles.TryGet(profile.Id, profile.DefinitionHash, out var registered))
+                 throw new InvalidOperationException("등록된 회차 성장 규칙이 필요합니다.");
+             EnsureDefinitions();
++            if (FriendRestPresentation.IsDirectActivity(card.ActivityId.Value))
++            {
++                string secondary = FriendRestPresentation.SecondaryStatIdFor(card.ActivityId.Value);
++                if (card.ModeId.Value != "REST_FRIEND" ||
++                    card.PrimaryStatId.Value != FriendRestPresentation.PrimaryStatId ||
++                    card.PrimaryXp != FriendRestPresentation.ChoicePrimaryXp || card.SecondaryXpRewards.Count != 1 ||
++                    card.SecondaryXpRewards[0].StatId.Value != secondary ||
++                    card.SecondaryXpRewards[0].Xp != FriendRestPresentation.ChoiceSecondaryXp)
++                    throw new InvalidOperationException("친구별 휴식 경험치 정의가 일치하지 않습니다.");
++                var choiceInput = new ActivityGrowthInput(card.ActivityId.Value, new List<ActivityStatXpGrant> {
++                    new ActivityStatXpGrant(FriendRestPresentation.PrimaryStatId, FriendRestPresentation.ChoicePrimaryXp),
++                    new ActivityStatXpGrant(secondary, FriendRestPresentation.ChoiceSecondaryXp)
++                });
++                choiceInput.Validate();
++                return choiceInput;
++            }
+             // Additive activity: retain the immutable 42-entry curriculum and its
+             // profile hashes so existing runs keep their frozen XP contracts.
+             if (card.ActivityId.Value == FriendRestPresentation.ActivityId)
+--- before/Assets/_UDT3/Scripts/UI/ActivityIllustrationMedia.cs
++++ after/Assets/_UDT3/Scripts/UI/ActivityIllustrationMedia.cs
+@@ -15,14 +15,16 @@
+         public static string ResourcePathFor(string activityId)
+         {
+             if (string.IsNullOrWhiteSpace(activityId)) return null;
+-            string key = activityId.StartsWith("ACT_VISIT_", StringComparison.Ordinal) ? "ART_VISIT_CONVERSATION" : activityId;
++            string key = activityId.StartsWith("ACT_VISIT_", StringComparison.Ordinal) ? "ART_VISIT_CONVERSATION" :
++                FriendRestPresentation.IsDirectActivity(activityId)
++                    ? FriendRestPresentation.Resolve(activityId, 0, 0, 0).IllustrationKey : activityId;
+             return ResourcesFolder + key;
+         }
+ 
+         public static string ResourcePathFor(string activityId, int runSeed, int halfMonthOffset, int slotIndex)
+         {
+-            return ResourcePathFor(activityId == FriendRestPresentation.ActivityId
+-                ? FriendRestPresentation.Resolve(runSeed, halfMonthOffset, slotIndex).IllustrationKey : activityId);
++            return ResourcePathFor(FriendRestPresentation.IsFriendActivity(activityId)
++                ? FriendRestPresentation.Resolve(activityId, runSeed, halfMonthOffset, slotIndex).IllustrationKey : activityId);
+         }
+ 
+         public Texture2D ForActivity(string activityId)
+--- before/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ActivityDays.cs
++++ after/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ActivityDays.cs
+@@ -36,13 +36,15 @@
+ 
+         public FriendRestScene CurrentFriendRestScene => currentScreen == PlanScreen.Results && settlement != null &&
+             resultActivitySlot >= 0 && resultActivitySlot < settlement.Receipts.Count &&
+-            settlement.Receipts[resultActivitySlot].ActivityId == FriendRestPresentation.ActivityId
+-                ? FriendRestPresentation.Resolve(lifeRunState == null ? 0 : lifeRunState.RunSeed, HalfMonthOffset, resultActivitySlot)
++            FriendRestPresentation.IsFriendActivity(settlement.Receipts[resultActivitySlot].ActivityId)
++                ? FriendRestPresentation.Resolve(settlement.Receipts[resultActivitySlot].ActivityId,
++                    lifeRunState == null ? 0 : lifeRunState.RunSeed, HalfMonthOffset, resultActivitySlot)
+                 : null;
+ 
+         private string PresentationModeForActivity(PlanActivityCard activity, int slotIndex) =>
+             activity?.ModeId.Value == "REST_FRIEND"
+-                ? FriendRestPresentation.Resolve(lifeRunState == null ? 0 : lifeRunState.RunSeed, HalfMonthOffset, slotIndex).BackgroundModeId
++                ? FriendRestPresentation.Resolve(activity.ActivityId.Value,
++                    lifeRunState == null ? 0 : lifeRunState.RunSeed, HalfMonthOffset, slotIndex).BackgroundModeId
+                 : activity?.ModeId.Value ?? "";
+ 
+         private ActivityDayRange CurrentActivityDayRange => ActivityDayPresentation.GetRange(
+--- before/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs
++++ after/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs
+@@ -247,6 +247,8 @@
+                     selectedSlot != ChiefGuideSlotIndex || selectedModeId != ChiefActiveGuideModeId))) return false;
+             if (!CanEdit()) return false;
+             PlanActivityCard activity = catalog.FindCard(activityId);
++            // Retain the v117 activity for frozen saves; new plans choose a named friend.
++            if (activityId == FriendRestPresentation.ActivityId) return false;
+             if(activity?.ModeId.Value=="EXPLORE" && !DemoExperiencePolicy.ExplorationAvailable)return false;
+             if (activity == null || !string.Equals(activity.ModeId.Value, selectedModeId, StringComparison.Ordinal))
+                 return false;
+@@ -276,7 +278,7 @@
+             get {
+                 if(IsChiefScheduleGuideBlocking || !CanEdit() || progression==null || progression.PreviousPlanActivityIds.Count!=plan.SlotCount)return false;
+                 for(int i=0;i<plan.SlotCount;i++)if(IsChiefGuidedSlotLocked(i))return false;
+-                foreach(string id in progression.PreviousPlanActivityIds)if(string.IsNullOrEmpty(id) || (!DemoExperiencePolicy.ExplorationAvailable && catalog.FindCard(id)?.ModeId.Value=="EXPLORE"))return false;
++                foreach(string id in progression.PreviousPlanActivityIds)if(string.IsNullOrEmpty(id) || id==FriendRestPresentation.ActivityId || (!DemoExperiencePolicy.ExplorationAvailable && catalog.FindCard(id)?.ModeId.Value=="EXPLORE"))return false;
+                 return true;
+             }
+         }
+@@ -1433,6 +1435,7 @@
+ 
+         private bool IsListedActivity(PlanActivityCard activity) =>
+             activity.ModeId.Value == selectedModeId &&
++            activity.ActivityId.Value != FriendRestPresentation.ActivityId &&
+             (!IsChiefOnboardingPending || activity.OwnerNpcId.Value == "NPC_CHIEF") &&
+             ((selectedModeId != "LEARN" && selectedModeId != "WORK") || IsActivityAvailable(activity.ActivityId.Value));
+ 
+--- before/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.Notifications.cs
++++ after/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.Notifications.cs
+@@ -3,6 +3,7 @@
+ using UnityEngine;
+ using UDT3.Core;
+ using UDT3.UI;
++using UDT3.Runtime;
+ namespace UDT3.DebugTools
+ {
+     public sealed partial class HalfMonthPlanPlayTest
+@@ -17,7 +18,7 @@
+         {
+             if(IsChiefOnboardingPending)return modeId=="VISIT" ? 1 : 0;
+             int count=0;if(catalog!=null)foreach(var activity in catalog.Cards)
+-                if(activity.ModeId.Value==modeId && IsActivityAvailable(activity.ActivityId.Value))count++;
++                if(activity.ModeId.Value==modeId && activity.ActivityId.Value!=FriendRestPresentation.ActivityId && IsActivityAvailable(activity.ActivityId.Value))count++;
+             return count;
+         }
+         public bool HasUnreadActivityMenu(string modeId)
+@@ -25,7 +26,7 @@
+             if(modeId=="REST_HOME") return false;
+             if(IsChiefOnboardingPending)return modeId=="VISIT" && !MenuEntrySeen(ChiefVisitMenuSeenTag);
+             if(catalog!=null)foreach(var activity in catalog.Cards)
+-                if(activity.ModeId.Value==modeId && IsActivityAvailable(activity.ActivityId.Value) && !MenuEntrySeen(SeenActivityPrefix+activity.ActivityId.Value))return true;
++                if(activity.ModeId.Value==modeId && activity.ActivityId.Value!=FriendRestPresentation.ActivityId && IsActivityAvailable(activity.ActivityId.Value) && !MenuEntrySeen(SeenActivityPrefix+activity.ActivityId.Value))return true;
+             return false;
+         }
+         private bool AcknowledgeActivityMenu(string modeId)
+@@ -37,7 +38,7 @@
+                 if(modeId=="VISIT" && !MenuEntrySeen(ChiefVisitMenuSeenTag))added.Add(ChiefVisitMenuSeenTag);
+             }
+             else if(catalog!=null)foreach(var activity in catalog.Cards)
+-                if(activity.ModeId.Value==modeId && IsActivityAvailable(activity.ActivityId.Value) &&
++                if(activity.ModeId.Value==modeId && activity.ActivityId.Value!=FriendRestPresentation.ActivityId && IsActivityAvailable(activity.ActivityId.Value) &&
+                     (modeId!="VISIT" || IsAllowedFirstGuideVisit(activity.ActivityId.Value)))
+                 { string key=SeenActivityPrefix+activity.ActivityId.Value;if(!MenuEntrySeen(key)){ added.Add(key); openedMenuNewEntries.Add(activity.ActivityId.Value); } }
+             if(added.Count==0)return true;
+@@ -89,7 +90,7 @@
+                 SceneUiDrawing.DrawTexture(badge,activityNoticeCircle,ScaleMode.StretchToFill,"ActivityUnreadCircle_"+modeId);
+                 SceneUiDrawing.DrawTexture(badge,activityNoticeExclamation,ScaleMode.StretchToFill,"ActivityUnreadExclamation_"+modeId);
+             }
+-            else
++            else if (modeId != "REST_FRIEND")
+             {
+                 SceneUiDrawing.DrawTexture(badge,countBadgeTexture);
+                 Label(badge,count.ToString(),new GUIStyle(centeredSmall){fontStyle=FontStyle.Normal});

@@ -1,0 +1,407 @@
+{
+  "audit_id": "onboarding_quest_guide_v10_20261020",
+  "date": "2026-10-20",
+  "project_root": "D:/unity/project/UDT3/UDT3",
+  "planning_root": "N:/개인/0게임개발/UDT3",
+  "verification": {
+    "method": "현 코드/에셋 정적 읽기와 기존 기획·역사적 QA 대조",
+    "unity_run": false,
+    "tests_run": false,
+    "production_files_modified": false,
+    "user_save_read_or_written": false,
+    "notion_read_or_written": false,
+    "git_mutations": false,
+    "new_runtime_pass_claimed": false,
+    "scope": "GameFlow 온보딩·첫 두 반달 가이드·접근판정·알림·생일 입력과 코어 배치. 첫해 전체 동적 실행이나 의뢰 구현 감사 PASS가 아님."
+  },
+  "reused_context": [
+    "PROJECT_CONTEXT.md",
+    "output/lesson_curriculum_v9_20261020/unity_architecture_audit.json",
+    "output/lesson_curriculum_v9_20261020/unity_architecture_notes.md"
+  ],
+  "current_implementation": {
+    "entry": {
+      "flow": "캐릭터 이름/생일 확정 -> 프롤로그 마지막 페이지 -> LifeSceneView -> ConfigureFlowOnboarding -> 생활 활성화 -> 첫 기억 획득 안내 -> 촌장 필수 방문",
+      "starting_gold": 0,
+      "onboarding_is_unscheduled": true,
+      "onboarding_activity_slots_consumed": 0,
+      "evidence": [
+        "Assets/_UDT3/Scripts/UI/CharacterCreationView.cs:44",
+        "Assets/_UDT3/Scripts/UI/PrologueScreenView.cs:396",
+        "Assets/_UDT3/Scripts/UI/LifeSceneView.cs:19",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ChiefOnboarding.cs:93",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs:384"
+      ]
+    },
+    "chief_completion": {
+      "trigger": "마지막 실제 대화/연출을 끝내고 두 선택이 모두 있어야 완료",
+      "effect": "NPC_CHIEF 친밀도+1, 일반 일정 상호작용 인덱스 미소비; 완료/선택/V2/편성가이드/경제가이드 eligibility 태그를 같은 생활 저장에 기록",
+      "familiarity_receipt": "TAG_FLOW_CHIEF_ONBOARDING_FAMILIARITY_RECORDED",
+      "completion_receipt": "TAG_FLOW_CHIEF_ONBOARDING_COMPLETED",
+      "save_checkpoint": "CHIEF_ONBOARDING_COMPLETED",
+      "legacy_resume": "촌장 완료 태그는 있고 친밀 영수증이 없는 기존 저장은 정상 로드에서+1과 영수증을 한 번 기록",
+      "popup_gap": "현재 +1은 상태와 로그에는 반영되지만 '이드로와 친밀도가 올랐습니다.' 장면 직후 팝업 경로는 확인 안 됨. 즉시 첫 편성 가이드로 넘어감.",
+      "does_not_grant": [
+        "정상 일반방문 완료 증거",
+        "WORK 해금용 이전반달 방문",
+        "Trust",
+        "Stage",
+        "직업 선택 증거",
+        "신뢰 의뢰"
+      ],
+      "evidence": [
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ChiefOnboarding.cs:133",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ChiefOnboarding.cs:166",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ChiefOnboarding.cs:179",
+        "Assets/_UDT3/Scripts/State/NPCRelationState.cs:53"
+      ]
+    },
+    "first_half_month_guide": {
+      "first_two_slots": "온보딩 두 번째 선택 첫 항목이면 VISIT -> TRAIN_SELF, 나머지 항목이면 TRAIN_SELF -> VISIT",
+      "slot_indexes": [
+        0,
+        1
+      ],
+      "remaining_slots": "나머지 두 칸 자유 편성",
+      "visit_restriction": "첫 안내 VISIT는 일 제공 NPC 8명 중 하나. 전체 방문13명 중 자유 선택과 다름.",
+      "placement_is_not_execution": true,
+      "receipts": [
+        "TAG_UI_CHIEF_SCHEDULE_GUIDE_V3_STARTED",
+        "TAG_UI_CHIEF_FIRST_GUIDE_ACKNOWLEDGED",
+        "TAG_UI_CHIEF_FIRST_GUIDE_COMPLETED",
+        "TAG_UI_CHIEF_SECOND_GUIDE_ACKNOWLEDGED",
+        "TAG_UI_CHIEF_SECOND_GUIDE_COMPLETED",
+        "TAG_UI_CHIEF_FREE_SLOTS_ACKNOWLEDGED"
+      ],
+      "completion_trigger": "실제 TrySetSlot 성공 후 안내 완료 태그와 draft를 한 번 저장",
+      "existing_locks": "현재 안내 중 다른 메뉴/뒤로/계획취소를 막고, 첫 반달 이미 안내로 넣은0/1칸은 다시 바꾸거나 비우지 못하게 함. 이는 현 구현 설명이며 새 의뢰에도 같은 잠금을 추가하라는 권고가 아님.",
+      "evidence": [
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ChiefGuide.cs:31",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ChiefGuide.cs:47",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ChiefGuide.cs:94",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ChiefGuide.cs:118",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.EconomyGuide.cs:70",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs:239"
+      ]
+    },
+    "visit_work_learn_unlock": {
+      "actual_visit": "편성/장소 클릭이 아니라 정상 대화 종료와 completion 기록이 실제 방문 증거",
+      "work_rule": "해당 NPC의 정상 방문 완료 HalfMonthOffset이 현재보다 작아야 함. 같은 반달 앞칸 방문으로 뒷칸 일을 미리 편성할 수 없음.",
+      "absence": "부재/예약/온보딩은 증거가 아님. 첫 일반 방문에서 실제 만남이 없으면 경제 가이드를 정상 만남으로 일이 열릴 때까지 미룸.",
+      "economy_guide": "첫 반달 자유편성 안내까지 끝나고 HalfMonthOffset>=1, 실제 열린 WORK 존재 시 일0칸 -> 배우기1칸 안내 -> 나머지2칸 자유",
+      "job_distinction": "이 안내의 WORK는 품삯 일하기. 직업 확정/JobEvidence 획득과 동일하지 않으며 신뢰 의뢰로 자동 이어지지도 않음.",
+      "current_learn_gate": "디도 기초체력만 관계조건 없음. 나머지11수업은 Stage2+유효 Trust 조건이며 신규 별1/별2 수업 체계 아님.",
+      "evidence": [
+        "Assets/_UDT3/Scripts/Runtime/RoutineDialogueSession.cs:137",
+        "Assets/_UDT3/Scripts/Runtime/ActivityAccessEvaluator.cs:14",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.EconomyGuide.cs:41",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.EconomyGuide.cs:50",
+        "Assets/_UDT3/Scripts/Runtime/HalfMonthXpProgression.cs:97",
+        "Assets/_UDT3/Scripts/Runtime/ResultOperationResolver.cs:81"
+      ]
+    },
+    "learning_trial_60g": {
+      "amount": 60,
+      "resource": "Assets/_UDT3/Resources/FlowOnboarding/SecondHalfGuide.json",
+      "eligible_from_half_month_offset": 1,
+      "trigger": "IsLearnGuidePending 상태에서 LEARN 상세 메뉴를 실제 열고 activityPopupOpen=true가 된 때. 수업 편성/실행/최초게임시작 지급이 아님.",
+      "grant_receipt": "TAG_UI_LEARNING_TRIAL_60G_GRANTED",
+      "notice_ack_receipt": "TAG_UI_LEARNING_TRIAL_NOTICE_ACKNOWLEDGED",
+      "save_checkpoint": "LEARNING_TRIAL_GOLD_GRANTED",
+      "idempotence": "OneTimeGoldGrant가 기존 영수증이면 추가 입금 없이 true. 돈과 영수증을 한 상태에 커밋 후 생활 저장. 저장 실패는 life save-block 경계로 보호.",
+      "resume": "지원금 영수증은 있지만 공지 ack가 없으면 지원금 공지를 다시 표시. 가이드 재시작/메뉴 재입장으로 재지급하지 않음.",
+      "evidence": [
+        "Assets/_UDT3/Resources/FlowOnboarding/SecondHalfGuide.json:2",
+        "Assets/_UDT3/Resources/FlowOnboarding/SecondHalfGuide.json:8",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs:567",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.EconomyGuide.cs:82",
+        "Assets/_UDT3/Scripts/Runtime/OneTimeGoldGrant.cs:8",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ChiefGuide.cs:101"
+      ]
+    },
+    "save_resume_and_notifications": {
+      "chief_mid_dialogue": "chiefNodeId/line/choice는 private 비직렬화 커서이고 진행 중 저장 호출 없음. 종료 전 재진입은 OPEN부터 다시 시작하며 완료 전+1은 없음.",
+      "guide_progress": "태그와 편성 draft는 저장. 로드 시 RestoreChiefFirstGuidePresentation이 미완료 단계와 대응 화면/칸을 재구성. 기존 완료 가이드를 다시 잠그지 않는 호환 분기 있음.",
+      "popup_ack": "안내 클릭 또는 표시 시작5초 경과 시 ack를 저장. ack는 가이드 읽음 표시이지 수행 완료/보상 영수증이 아님.",
+      "new_activity_badges": "접근 가능한 신규 카드에 !/점 표시. 메뉴 진입 시 현재 열린 카드들을 읽음 태그에 저장하며 활동/관계/자원/날짜 효과는 없음.",
+      "plan_cancel": "현재 일반 CancelSchedule은 draft를 지우지 않고 Home으로 이동. 첫 가이드 잠금 중에는 거부. 일반 상세 닫기는 편성/완료를 만들지 않음.",
+      "evidence": [
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ChiefOnboarding.cs:15",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ChiefOnboarding.cs:110",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ChiefGuide.cs:133",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ChiefGuide.cs:160",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.Notifications.cs:16",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.Notifications.cs:31",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs:599",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs:128"
+      ]
+    },
+    "repeat_visit_followup": {
+      "actual_catalog_value": 2,
+      "actual_catalog_scope": "현재 방문13종 모두 effectiveVisitsPerHalfMonth=2. 값1이라는 추가 질의의 전제는 현 에셋과 다름.",
+      "meaning_of_field": "ActivityResultResolver.Resolve의 Visit 결과 문구에서 visitsThisHalfMonth가2를 넘으면 Bands[2] 문구를 선택. 이 숫자가 친밀도 지급의 반달 상한으로 집행되지는 않음.",
+      "actual_duplicate_guard": "RoutineDialogueState.HasCompletedOwner는 offset+slot+activity 단위 중복 완료를 막음. NPCRelationState.TryRecordInteraction은 offset*슬롯수+slot 인덱스 중복만 막으므로 별개 슬롯의 실제 상호작용을 반달1~2회로 제한하지 않음.",
+      "work_and_learn": "FamiliarityGain>0인 일/수업은 각 실제 슬롯 ApplySlotXp에서+1. 같은 NPC의 서로 다른 슬롯이면 각각 증가 가능. 에셋의 친밀도4를 넣는 것만으로4가 적용되는 구조는 아님.",
+      "visit_commit_paths": "방문 친밀도는 RoutineDialogueSession.TryComplete 또는 실제 반복 인사 후 FinishVisitPresentation에서 기록. 편성/시도/결과 문구만으로 지급하지 않음.",
+      "revisit_content_gap": "ObserveResults는 연결된 실제 대화가 없으면 IsRoutineDialogueUnavailable로 두고 완료를 만들지 않음. VisitGreeting 대체는 해당 반달 DialogueVisitOrdinal>=3이고 NPC별 리소스가 있어야 함.",
+      "gaius_current_content": "운영 RoutineDialogues에서 NPC_COACHMAN은 GaiusFirstVisit.json 한 건만 확인. 이 첫 방문 원고는 비반복이며 완료 후 재사용 불가. VisitGreetings의12NPC 인사 목록에는 Gaius/NPC_COACHMAN이 없음. 주씬의 상황/자동 테스트 플래그도 모두0으로 테스트 원고를 운영 재방문으로 사용할 수 없음.",
+      "impact_on_v10_math": "첫해 가이오8방문을 모두 친밀 증가로 세는 새 수치안을 현재 Unity 경로의 실행 가능성으로 증명할 수 없음. 반달당1회라6회라는 제한 때문이 아니라, 첫 정상방문 이후 실제 대화/인사 완료 연결이 빠져 있기 때문. 모든 정상방문에+4를 주는 모형은 새 개편의 명시적 실행/정산 전제이며 현 구현과 구분.",
+      "recommended_implementation_boundary": "재방문 콘텐츠 또는 명시적 정상 상호작용 완료 경로를 연결하고 실제 commit 사유와 증가량을 함께 저장한 뒤 팝업 표시. 카드 편성/메뉴 열람만으로 보상하거나 없는 만남을 만들어 계산을 맞추지 않음.",
+      "evidence": [
+        "Assets/_UDT3/Data/System/ActivityPlanCatalog.asset:586",
+        "Assets/_UDT3/Data/System/ActivityPlanCatalog.asset:934",
+        "Assets/_UDT3/Scripts/Runtime/ActivityResultResolver.cs:31",
+        "Assets/_UDT3/Scripts/State/RoutineDialogueState.cs:46",
+        "Assets/_UDT3/Scripts/State/NPCRelationState.cs:58",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs:511",
+        "Assets/_UDT3/Scripts/Runtime/RoutineDialogueSession.cs:62",
+        "Assets/_UDT3/Scripts/Runtime/RoutineDialogueSession.cs:157",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs:1071",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs:1849",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.VisitGreeting.cs:17",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.VisitGreeting.cs:36",
+        "Assets/_UDT3/Resources/RoutineDialogues/GaiusFirstVisit.json:4",
+        "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity:6968"
+      ],
+      "resource_inventory": {
+        "routine_gaius_files": [
+          "Assets/_UDT3/Resources/RoutineDialogues/GaiusFirstVisit.json"
+        ],
+        "greeting_files": [
+          "BARUCH-CTX3.json",
+          "BEN-CTX3.json",
+          "ETHAN-CTX3.json",
+          "HURAM-CTX3.json",
+          "IDRO-CTX3.json",
+          "JOANNA-CTX3.json",
+          "LYDIA-CTX3.json",
+          "MARTHA-CTX3.json",
+          "PHOEBE-CTX3.json",
+          "RHODA-CTX3.json",
+          "TABITHA-CTX3.json",
+          "TITUS-CTX3.json"
+        ],
+        "gaius_greeting_found": false
+      }
+    },
+    "quest_boundary": {
+      "implemented": false,
+      "observed": "ActivityPlanCatalog에 REQUEST_WORK 표시 Mode는 있으나 실행 카드0. 신뢰 의뢰 수신/추적/편성/인계/별 지급/최초 가이드의 정상 연결 경로 없음.",
+      "presentation_scene_is_not_implementation": "16_Quests 표시 씬의 존재와 REQUEST_WORK Mode를 실제 의뢰 구현으로 보지 않음.",
+      "evidence": [
+        "Assets/_UDT3/Data/System/ActivityPlanCatalog.asset:38",
+        "Assets/_UDT3/Scripts/UI/InGameScreenScene.cs:26",
+        "PROJECT_CONTEXT.md:44"
+      ]
+    }
+  },
+  "authority_and_model_conflict": {
+    "user_confirmed_as_recorded": [
+      "친밀도30/60/90, 이전 의뢰 완료 후 다음 단계 노출",
+      "의뢰 메뉴에서 확인하고 활동계획에 편성하여 실제 수행",
+      "실제 완수 때 신뢰 별; 도착/열람/편성은 완료 아님",
+      "최초 신뢰 의뢰 가이드 필요",
+      "온보딩/각 콘텐츠 종료 직후 친밀 팝업을 다음 계획/안내보다 먼저 표시"
+    ],
+    "not_confirmed_by_original_record": [
+      "의뢰는 반드시 독립4일1칸",
+      "literal slot1=의뢰라는 특정 인덱스 고정",
+      "모든 인계 추가칸0",
+      "신뢰 의뢰 수행을 탐방칸으로 치환한 방식"
+    ],
+    "independent_placement_evidence": "초기 가이드 초안은 의뢰 카드 -> 빈 계획칸, 꽉차면 사용자 교체칸 선택 -> 수행 -> 인계/보고다. 각 의뢰의 실제 칸수/비용은 미정으로 남겼다.",
+    "v8_model_assumption": "구 의뢰칸 -> 탐방칸 치환, 귀환 인계 추가칸0/별도XP0은 통합 계산 가정이며 사용자 최종채택/Unity완료가 아니라고 문서가 명시.",
+    "tracked_limit": "최대3은 현재 열린 의뢰 목표3개. 일반재료3종/총습득아이템3종/준비품3개 상한 아님.",
+    "v10_recommendation": "의뢰 메뉴의 계획에 넣기 -> 해당 목표가 추적되는 탐방1칸의 기간/지역과 빈칸 또는 사용자 교체칸 선택 -> 전체 계획 검토/확정. 탐방 외 독립 의뢰4일을 추가로 청구하지 않는 중복 시간/XP 방지 운영안. 과거 사용자 확정으로 소급하지 않음.",
+    "handover_boundary": "귀환 후 마을 안전 경계에서 인계하고 추가칸0/별도XP0은 운영 가정. 필요한 물품 수량·실제 차감·중복 인계 방지는 별도 실제 영수증이 필요.",
+    "evidence": [
+      "output/trust_quests_20261020/trust_rules.json:10",
+      "output/trust_quests_20261020/trust_rules.json:16",
+      "output/trust_quests_20261020/trust_rules.json:36",
+      "output/trust_quests_20261020/build_trust_record.py:47",
+      "output/trust_quests_20261020/build_trust_record.py:55",
+      "output/life_integration_v8_20261020/life_affinity_economy_notes.md:9",
+      "output/exploration_v6_20261020/quests_catalog.json:13",
+      "output/trust_fetch_quests_20261020/build_fetch_design.py:90"
+    ]
+  },
+  "recommended_quest_guide_contract": {
+    "status": "v10 운영 권고. 구현 및 최종 ID/스키마 승인 아님.",
+    "first_trigger": "실제 상호작용 commit -> 해당 NPC 친밀 변화 팝업 -> 현 친밀도>=30 및 첫 단계 미완료 판정 -> 실제 의뢰 도착 저장. 촌장+1만으로 첫 의뢰를 생성하지 않음.",
+    "safe_presentation": "진행 중 대화/코어/확정 계획을 끊지 않고 다음 편집 가능한 계획 진입에서 안내. 완료된 가이드를 NPC마다 강제로 반복하지 않음.",
+    "states": [
+      {
+        "state": "arrival_pending",
+        "shown": "실제 의뢰인과 도착 안내",
+        "durable_fact": "questId/단계/발생 사유",
+        "not_effect": "아직 별/XP/편성 없음"
+      },
+      {
+        "state": "quest_menu",
+        "shown": "의뢰 메뉴와 실제 카드 강조",
+        "durable_fact": "최초 전체 가이드 대상 questId/확인 단계",
+        "not_effect": "열람은 수행 아님"
+      },
+      {
+        "state": "quest_detail",
+        "shown": "요구품·보유/부족량·획득 지역·기간·완료/인계 조건·신뢰 별",
+        "durable_fact": "선택한 목표",
+        "not_effect": "재료/거리/승률 보장 안 함"
+      },
+      {
+        "state": "draft_assignment",
+        "shown": "목표가 추적된 탐방의 빈칸 선택 또는 본인이 교체칸 선택",
+        "durable_fact": "사용자가 선택한 draft 슬롯/지역/기간/추적 questIds",
+        "not_effect": "자동추가·자동교체·자동출발·전체계획 자동확정 없음"
+      },
+      {
+        "state": "review_plan",
+        "shown": "네 칸 전체의 순서·비용·기간과 의뢰 추적 표시",
+        "durable_fact": "정상 확정 API가 만든 동결 계획",
+        "not_effect": "확정은 의뢰 완수가 아님"
+      },
+      {
+        "state": "performed_return_pending",
+        "shown": "실제 탐방 결과와 부족분/인계 가능 여부",
+        "durable_fact": "획득품/시간/전투결과/슬롯 영수증",
+        "not_effect": "미달성 시 별 지급 없음, 재고 유지"
+      },
+      {
+        "state": "handed_over",
+        "shown": "실제 물품 제출·필요 보고 후 첫 신뢰 별과 해금",
+        "durable_fact": "재고 차감+의뢰 완료+별/친밀 효과를 한 번 커밋",
+        "not_effect": "가이드 replay/메뉴 재입장으로 중복 지급 없음"
+      }
+    ],
+    "cancel": "안내 닫기/뒤로는 허용. draft 편성 전 취소면 계획 불변; 편성 후 화면을 닫아도 사용자 draft를 임의 삭제하지 않음. 추적 해제/편성 제거는 명시적 사용자 동작. 도착 의뢰·보유품·완료기록은 유지.",
+    "restart": "의뢰 도움말에서 다시 시작 가능. 아직 유효한 단계와 현재 카드/계획을 읽어 안내만 복구. 보상/친밀/60G/별을 재실행하지 않음.",
+    "resume": "세계 사실과 안내 읽음 상태를 분리. 앱 종료 후 현재 questId/완료/보유품/draft를 재검증해 미완료 지점으로 돌아가며 사라진 UI 포인터 좌표를 저장하지 않음.",
+    "next_half_unlock": "같은 반달 앞 수행으로 뒤 잠긴 수업을 예약하지 않음. 현 PlanXpProgression은 확정 전에 네 칸 접근을 모두 검사. 신뢰 별 수업 개편이 구현되더라도 완료가 저장된 다음 편성에 해금을 반영하는 권고.",
+    "once_receipts": {
+      "names_are_examples_not_adopted_ids": true,
+      "separate_facts": [
+        "장면별 실제 친밀 commit 사유",
+        "해당 친밀 팝업 확인",
+        "NPC/단계별 의뢰 도착",
+        "전역 최초 가이드 대상과 진행 단계",
+        "첫 전체 가이드 완료/도움말 재생",
+        "슬롯 실행 영수증",
+        "의뢰 인계/별 완료 영수증"
+      ],
+      "atomicity": "친밀 actualDelta와 완료 사유를 먼저 함께 커밋하고 그 결과로 팝업. 팝업 닫기/자동닫기는 효과 재지급 API를 호출하지 않음.",
+      "multiple_arrivals": "동시 도착 의뢰를 모두 보존하고 가이드는 실제 대표1건만 안내. 같은재료 공통재고는 요구량/배정/반납량을 별도 표시."
+    },
+    "no_extra_locking": "새 stat 하한/의뢰 전용 강제1번칸/가이드 완료 전 다른 NPC 봉쇄/필수3개 추적/의뢰 도착 즉시 출발 등의 추가 규칙을 만들지 않음. 기존 정상 접근·자원·확정 계획 잠금만 따름."
+  },
+  "birthday": {
+    "current_input": {
+      "fixed_common_year": true,
+      "february_days": 28,
+      "default_session_month_day": "01-01",
+      "new_character_normalization": "RefreshDays는 월의 실제 일수로 day 목록을 재생성하고 기존 선택을 말일로 clamp. 1월31일에서2월로 바꾸면2월28일. 확인 직전 wheel.CommitSelection 후 IsValidBirthday 재검사.",
+      "invalid_dates": "2월29~31일과4월31일은 유효 생일이 아님. 새 UI는 해당 일수를 제공하지 않고 직접 잘못된 입력은 거부. 저장된 잘못된 생일을 임의 clamp하여 덮어쓰는 migration은 없음.",
+      "saved_form": "PlayerState.Birthday의 MM-DD, CalendarPlacements의 birthdaySnapshot과 일치해야 함.",
+      "evidence": [
+        "Assets/_UDT3/Scripts/Runtime/LifeCalendar.cs:12",
+        "Assets/_UDT3/Scripts/Runtime/LifeCalendar.cs:76",
+        "Assets/_UDT3/Scripts/UI/FlowSession.cs:7",
+        "Assets/_UDT3/Scripts/UI/CharacterCreationView.cs:36",
+        "Assets/_UDT3/Scripts/UI/CharacterCreationView.cs:44",
+        "Assets/_UDT3/Scripts/UI/FlowBirthdayWheel.cs:39",
+        "Assets/_UDT3/Scripts/State/PlayerState.cs:109",
+        "Assets/_UDT3/Scripts/State/CalendarPlacementState.cs:37"
+      ]
+    },
+    "current_runtime_limit": "현재 구현된 생일 참조는 프로필 저장/검증과 SeededCoreCalendarResolver의 생일 해당 반달 후보 가중-60. 생일 FullScene 발생기, 생일 완료 영수증, 온보딩 충돌 대기열은 확인되지 않음. 고정 예약은 생일을 보고 이동하지 않고 가중-60은 충돌 금지 규칙도 아님.",
+    "current_evidence": [
+      "Assets/_UDT3/Scripts/Runtime/SeededCoreCalendarResolver.cs:20",
+      "Assets/_UDT3/Scripts/Runtime/SeededCoreCalendarResolver.cs:23",
+      "Assets/_UDT3/Scripts/Runtime/SeededCoreCalendarResolver.cs:86",
+      "Assets/_UDT3/Scripts/Runtime/SeededCoreCalendarResolver.cs:106"
+    ],
+    "calendar_year_vs_life_year": "LifeCalendar.Year는3월~익년2월 생활연차, CalendarYear는1월에 바뀜. Y1은1225년3월~1226년2월이므로1~2월 생일은 Y1 후반이지 시작 때 이미 지나간 날짜가 아님.",
+    "v10_proposed_occurrence_contract": "유효 MM-DD를 생활연차별로 한 번 투영, 발생ID는 run+생활연차+실제 생일 날짜. FullScene는 추가 활동칸0이며 생일을 의뢰/탐방 슬롯으로 넣지 않음.",
+    "initial_offset_zero": "3월1~15일생은 첫 반달에 생일을 놓치지 않도록 due 예약. 권고 초기 흐름은 필수 온보딩 종료 -> 이드로 친밀 실제 commit/팝업 -> due 생일 FullScene -> 생일 동석 친밀 팝업 -> 첫 편성 안내. 날짜별 기존 정본 연출 우선순위가 있으면 그 규칙을 따르며 추가 하드 잠금은 만들지 않음.",
+    "past_due_resume": "완료 영수증이 없고 현 연차 생일이 이미 지난 기존 저장은 완료를 꾸미지 않음. migration에서 catchup-pending으로 기록해 다음 안전 경계에 실제 장면을 수행하는 운영안을 권고. 원래 생일 날짜와 실제 연출 시점을 보존하고 올해 두 번 지급하지 않음.",
+    "end_of_year": "2월28일은 Y1 마지막 반달(offset23). 다음연차 이동/마지막활동 완료 전에 slot-free due 확인이 필요. 현 코드에는 이 생일 경계가 없음.",
+    "merge": "대축제와 생일을 병합할 경우 같은 실제 장면/동석자 친밀을 두 번 커밋하지 않음. 생일 발생과 축제 발생 완료는 각 기록하되 실제 보상 사유를 공유하는 계약 필요.",
+    "evidence": [
+      "Assets/_UDT3/Scripts/Runtime/LifeCalendar.cs:55",
+      "Assets/_UDT3/Scripts/Runtime/LifeCalendar.cs:96",
+      "Assets/_UDT3/Data/System/LifeCalendar.asset:15",
+      "output/life_integration_v8_20261020/life_affinity_economy_notes.md:57",
+      "output/life_integration_v8_20261020/life_affinity_economy_audit.json:2095"
+    ]
+  },
+  "historical_qa_not_rerun": [
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Tools/SecondHalfGuide_20261015/evidence/EconomyGuideNative_20261015/validation.txt",
+      "reported": "8 providers actual visits -> next-half work -> guided lesson with60G; native mouse/touch; resume work/grant/receipt; duplicate blocked; checks30570",
+      "limit": "2026-10-15 당시 격리 QA의 저장된 결과. 이번 재실행 아님."
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Tools/RelationsFourColumnsChiefAffinity_20261015/IMPLEMENTATION-REPORT.txt",
+      "reported": "온보딩 종료+1/중복0/기존완료저장1회보정/일정 인덱스 미소비, 정상방문/일/수업+1",
+      "limit": "문서의 과거 Owner-save 조회 서술을 이번 사용자 저장 조회로 착각하지 않음. 이번 감사는 사용자 저장을 읽지 않음."
+    }
+  ],
+  "source_sha256": {
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Data/System/ActivityPlanCatalog.asset": "3f73d2c8d1c62f3a8d765465c650c79e6195ec830af7a245f4541b8c87f30c3d",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Data/System/LifeCalendar.asset": "7a5276c692ecdacfaa46baaac1b5ca4e84d5f2559680dcae22cf669f07a33aaa",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/FlowOnboarding/SecondHalfGuide.json": "436e04f2dbfff6b7d2101dc024d5fb34b932d3dc3d9feebe76e1f31f15e36edb",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/RoutineDialogues/GaiusFirstVisit.json": "4365b9926a5b3ee1434f9b06d619cd22b1eb7bed398455f1206daf26f5cf9d52",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/VisitGreetings/BARUCH-CTX3.json": "2e1c50def18c4ac0f51ebb302381e998504c727ffc9e924ed534bb871e993499",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/VisitGreetings/BEN-CTX3.json": "df1dd0cead0157096f85809e65bb73ff7b59747f4dad124209bb3296f22022bb",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/VisitGreetings/ETHAN-CTX3.json": "69ee8a15888dc1902035397fff7ab56c8c71c0baa3137055cba1e97eec9f531f",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/VisitGreetings/HURAM-CTX3.json": "f5540a7c000bf4b0785013073c7c2694429205bed45a4de3f3580fba02b8673c",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/VisitGreetings/IDRO-CTX3.json": "eabf25874fca8fc9eb5fcceb86c349c6fd9db6a313d6d433abc6870df3c6e141",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/VisitGreetings/JOANNA-CTX3.json": "fd2bef60a7e329e26eeed6f9078c8e3ad658442cdff8bbfaa0eceb4d83cfe1db",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/VisitGreetings/LYDIA-CTX3.json": "d94390b0bda83bb8d5fdd82f5a4fde4a8f9bcc4f7fed7f64ee2f5278e5967dad",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/VisitGreetings/MARTHA-CTX3.json": "d7f4e888fa07613e88a97d3f850445728f36230da7daaa9f1f65a373299f5a17",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/VisitGreetings/PHOEBE-CTX3.json": "221d60d17fde3bd9043a45bb2c4dc19cb2e38f8317d1b9eb832ab7d349d98213",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/VisitGreetings/RHODA-CTX3.json": "5c8848ceca3fdbc22da2bb8ad3a4d85118214cb883a5536267da1bf1c9ce016a",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/VisitGreetings/TABITHA-CTX3.json": "2e70bb33713be1402a29f51cbd347f9bfb7e75f0a6f759339c493edf4870e6f0",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/VisitGreetings/TITUS-CTX3.json": "fab50e4f2ae0b7c168cc8d89c0d445bacbdc257442c49457c53ed8a597c29493",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scenes/GameFlow/04_InGame.unity": "566383c75350b2cd5cb276ebc248f178fdf83864c6c72a614c3affd7633b52c4",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ChiefGuide.cs": "7962106ef14b340459fd572947ebf7f7db72df7dec66ed5f7b472852b101fc9e",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ChiefOnboarding.cs": "b7613cf80a797b2ab1d2145304c581eaa9ccd62acb69befc1464c4ba3ee16f8c",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.EconomyGuide.cs": "02e164a285de51d9be784d5f000c86d371e3771433bce02715b051be11d59c6c",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.Notifications.cs": "5706df8cb56e5fbe9d296d0087d3a59e10ec28697701cbba7ed26f3b6049fad0",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.VisitGreeting.cs": "dc166e8d52cc67187ce11b38998cd4875e9ee56ae558d898313e39c79abbed83",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs": "71069d7c8b1877a82cc88ab9e9daccf9590bb7cdaec74e23983803c50c125e2e",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/ActivityAccessEvaluator.cs": "217a7a3fdf2d2fb329a8ac08eb9096c8ee862d94e5107deef7f83d4343914713",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/ActivityResultResolver.cs": "ab4feb9e65fec017c864982f7d387032d7b408938ce1865fe2acc67148ddbca7",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/HalfMonthXpProgression.cs": "2393dea26eccbea0ed6059e4855d4e5fdaa796403a7f7624d4d57f0ba4e3efc9",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/LifeCalendar.cs": "dee8e4000022833bd0ba19f0495f24d87b0e6479ccea6667d832eafb87f1010a",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/OneTimeGoldGrant.cs": "619cbcf45f429a509c8cef2072759accf12fe71001d53bb1a9b3e34e32eede4c",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/ResultOperationResolver.cs": "20148ce1ac186b35b4f6096749716bd3caa672fc2c3f913ff9d8dc75c5b98d44",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/RoutineDialogueSession.cs": "99e02057f8d81b9fbd933936461ecb398ee7da35926b0a4f7938e76dc8fca7c5",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/SeededCoreCalendarResolver.cs": "01fd3409061ac6ba79bae70dfd2402e2c099f50e55b3ea5d927d39cbd9753659",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/State/CalendarPlacementState.cs": "32a6d607b8ecff0253df664998ea3a5837522cd76fb5813b3e0909189c10d6ea",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/State/NPCRelationState.cs": "0012baedf60633951b3901309ffbf2b69ffeaee28f7f11442bef12ae492b0459",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/State/PlayerState.cs": "f774419b5937242e9c20d24b33b228eb4875c3a678a9350fe43f9c511643cf1b",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/State/RoutineDialogueState.cs": "f3f562a41d1996a18b3ba2392f97b17ebdfe3bd63fa63d5bfb661cfff8b78b8d",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/CharacterCreationView.cs": "5f52554f016cdc50bfee76565dbaada423afdbb3a97289be4910baae60d88c41",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/FlowBirthdayWheel.cs": "b19bb98defa0d849ab04aabec64ae3ea8afe612ba35b68276876da6782135419",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/FlowSession.cs": "a28d0b75bdd2db71b6a352a6446dfef58c5bbf4904fdae1ccdd6b718ed7768bc",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/InGameScreenScene.cs": "94f7909b7aa119a5b7ed51c7a5a05bce97e826d14018e8fede9748244e56c611",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/LifeSceneView.cs": "3135ea561e7f5b8e427d032899438b5c5b4b97bcebfc91f47cf4d98135fc7d9c",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/PrologueScreenView.cs": "9c186322bfd3bb5123b5f92d26e72f13f0f3cb62a1195e812162ae3192a37d09",
+    "N:/개인/0게임개발/UDT3/PROJECT_CONTEXT.md": "0775c110a21f560a054ca5c70721887f4d71a10449d28b955eec1c648fb72bcb",
+    "N:/개인/0게임개발/UDT3/output/exploration_v6_20261020/quests_catalog.json": "c162d8e7bb2db85c8873c050740f14fc55ede2ccac3b485ad3bb853efe2c99aa",
+    "N:/개인/0게임개발/UDT3/output/life_integration_v8_20261020/life_affinity_economy_audit.json": "ae84b2e39e4d0b17ca4687119f2c86cdfd90c40258d25dcffe20fc9a9aa13b17",
+    "N:/개인/0게임개발/UDT3/output/life_integration_v8_20261020/life_affinity_economy_notes.md": "5066ab2467bcd0242d817ecfb01f18b8db0562aa7a1f231d789ec7e7feb21611",
+    "N:/개인/0게임개발/UDT3/output/trust_fetch_quests_20261020/build_fetch_design.py": "422f67d776ee1cfc0bbc1a10c6904311646331c59b0953b36350e414d5fc42d8",
+    "N:/개인/0게임개발/UDT3/output/trust_quests_20261020/build_trust_record.py": "3f5f3a6c5cb7e5bb0fa1540114190a637a6b885d8c566096359b80082f861d6d",
+    "N:/개인/0게임개발/UDT3/output/trust_quests_20261020/trust_rules.json": "c78d6848bc3c64ae4217b6b0e88b0486530aa3c1ded12dfe7aba04eb79afd1b4"
+  },
+  "validation": {
+    "json_parsed": true,
+    "all_evidence_paths_and_line_bounds_valid": true,
+    "evidence_references_checked": 77,
+    "hashed_source_files": 48,
+    "v9_sources_compared": 49,
+    "v9_source_hash_changes": [],
+    "no_fresh_runtime_execution": true
+  }
+}

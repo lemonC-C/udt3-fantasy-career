@@ -1,0 +1,2645 @@
+{
+  "audit_id": "AGENT_ACTIVITY_BASELINE_V16_20261021",
+  "status": "READ_ONLY_AUTHORING_BASELINE_NOT_UNITY_APPLIED",
+  "owner_request_scope": "사용자는 v15 권고1번 성장·보상·해금 적용 기준표 제작을 승인. 이 감사 자체는 새 전역 수치/해금/신규ID 확정이나 Unity 적용 승인이 아니다.",
+  "source_paths": {
+    "catalog": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Data/System/ActivityPlanCatalog.asset",
+    "resources": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Data/System/LifeResources_Prototype.asset",
+    "catalog_contract": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Core/ActivityPlanCatalog.cs",
+    "resource_resolver": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Core/LifeResourceDefinition.cs",
+    "resource_rules": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/ActivityResourceRules.cs",
+    "access_evaluator": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/ActivityAccessEvaluator.cs",
+    "host": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs",
+    "growth": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/StatGrowthCalculator.cs",
+    "stat_state": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/State/StatStateEntry.cs",
+    "settlement": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/PlanXpSettlement.cs",
+    "v9": "N:/개인/0게임개발/UDT3/output/lesson_curriculum_v9_20261020/curriculum_proposal.json",
+    "v9_notes": "N:/개인/0게임개발/UDT3/output/lesson_curriculum_v9_20261020/curriculum_notes.md",
+    "v8_friend": "N:/개인/0게임개발/UDT3/output/life_integration_v8_20261020/solve_life_curriculum_results.json",
+    "v10_policy": "N:/개인/0게임개발/UDT3/output/first_year_plan_v10_20261020/year_plan_calculate.py"
+  },
+  "source_sha256": {
+    "catalog": "a387a26dac0858594aecdc376a77f12f3f82284955a307e027bfaa9e3d6c71c6",
+    "resources": "d5b77b192a0bafc439b3d0eb44c355d354671deaa1de0a137e0c8402417af3fd",
+    "catalog_contract": "b64decf056c819de69db90f240c5656c0391a3f3169aa1d5e502b4d1a6f6e503",
+    "resource_resolver": "6ce7e3caea85f48e3fd56e2c48e12e7073296cb3f17592814e802383c2986dda",
+    "resource_rules": "7f9009cb070b2f720822966b2553eea70b85c98ae71352fdb861ac23475d552e",
+    "access_evaluator": "d22ef6512164912889fe6df8ff2a3259dd8a97bc892480bd82afe6dfc3c49212",
+    "host": "9691bcbf3ff37ed9d1bf95dbb354c58bb8eac702c3c9e92310e08b5fcac6f2f1",
+    "growth": "50b8202d7827ff67ff99cf3c07f6c92370a6fe3675d6ec389bfda4a1f718d197",
+    "stat_state": "dfb9c5ac39b86552fa7921fde1686f91fd7d64466a40545145224f03a3515765",
+    "settlement": "f99cd3c0d344ebfaea3fc496a84250a110343dc6bab368147824813ee68e9e0d",
+    "v9": "61f6a2aa021585d07e924e15baefeb51baca75476ed9829a8e059f957ba04193",
+    "v9_notes": "037c398400e942431447f0b9cc31883a76c60abb2e63bec988f9b515687f6ecf",
+    "v8_friend": "69060447f8b47d245ebcf3342cf11d603f2d36d605ad953756fdf642c04e1dd5",
+    "v10_policy": "909da9a427dc15134e20fb9540b633a3fe22adfc68129f5e1820ae848ec5b879"
+  },
+  "actual_catalog_mode_counts": {
+    "EXPLORE": 1,
+    "WORK": 8,
+    "TRAIN_SELF": 7,
+    "REST_HOME": 1,
+    "VISIT": 13,
+    "LEARN": 12
+  },
+  "mapped_activity_count": 27,
+  "stat_labels": {
+    "STAT_STAMINA": "체력",
+    "STAT_AGILITY": "기민",
+    "STAT_CRAFT": "재주",
+    "STAT_KNOWLEDGE": "지식",
+    "STAT_OBSERVATION": "관찰",
+    "STAT_INTUITION": "예측",
+    "STAT_EMPATHY": "공감",
+    "STAT_LEADERSHIP": "통솔",
+    "STAT_CREATIVITY": "창의"
+  },
+  "stat_id_map": {
+    "STAT_STAMINA": "STA",
+    "STAT_AGILITY": "AGI",
+    "STAT_CRAFT": "DEX",
+    "STAT_KNOWLEDGE": "KNOW",
+    "STAT_OBSERVATION": "OBS",
+    "STAT_INTUITION": "PRED",
+    "STAT_EMPATHY": "EMP",
+    "STAT_LEADERSHIP": "LEAD",
+    "STAT_CREATIVITY": "CREA"
+  },
+  "actual_growth_rule": {
+    "next_xp": "8+floor((S-10)/2)",
+    "xp_10_to_100": 2700
+  },
+  "v9_growth_proposal": {
+    "next_xp": "6+floor((S-10)/5)",
+    "xp_10_to_100": 1305,
+    "status": "PROPOSAL_NOT_GLOBALLY_IMPLEMENTED"
+  },
+  "reward_interpretation": {
+    "TRAIN_SELF": "현재4+2+2=8 → 제안8+4+4=16. 50/25/25 비율 유지·총량2배. 기존8에 새16을 더하는 보너스가 아니다.",
+    "WORK": "현재 주10만=10 → 제안 주10+보조4=14. 주능력량 유지·총량1.4배. 기존10에 새14를 중복 지급하지 않는다.",
+    "LEARN": "현재 주20만=20 → 제안 주28+보조6+보조6=40. 총량2배·주능력량1.4배·70/15/15 비율. 가이오는 현재 이미40이므로 추가+40이 아니다."
+  },
+  "resource_policy": {
+    "mode_rules": [
+      {
+        "modeId": {
+          "value": "TRAIN_SELF"
+        },
+        "goldDelta": 0,
+        "energyCost": 18,
+        "fatigueDelta": 4,
+        "wageFromOwner": 0,
+        "requiresExplicitGold": 0
+      },
+      {
+        "modeId": {
+          "value": "WORK"
+        },
+        "goldDelta": 0,
+        "energyCost": 23,
+        "fatigueDelta": 0,
+        "wageFromOwner": 1,
+        "requiresExplicitGold": 0
+      },
+      {
+        "modeId": {
+          "value": "LEARN"
+        },
+        "goldDelta": -60,
+        "energyCost": 24,
+        "fatigueDelta": 6,
+        "wageFromOwner": 0,
+        "requiresExplicitGold": 0
+      },
+      {
+        "modeId": {
+          "value": "VISIT"
+        },
+        "goldDelta": 0,
+        "energyCost": 10,
+        "fatigueDelta": 2,
+        "wageFromOwner": 0,
+        "requiresExplicitGold": 0
+      },
+      {
+        "modeId": {
+          "value": "REST_HOME"
+        },
+        "goldDelta": 0,
+        "energyCost": 0,
+        "fatigueDelta": -50,
+        "wageFromOwner": 0,
+        "requiresExplicitGold": 0
+      },
+      {
+        "modeId": {
+          "value": "REST_FRIEND"
+        },
+        "goldDelta": -5,
+        "energyCost": 8,
+        "fatigueDelta": -20,
+        "wageFromOwner": 0,
+        "requiresExplicitGold": 0
+      },
+      {
+        "modeId": {
+          "value": "EXPLORE"
+        },
+        "goldDelta": 0,
+        "energyCost": 32,
+        "fatigueDelta": 9,
+        "wageFromOwner": 0,
+        "requiresExplicitGold": 0
+      },
+      {
+        "modeId": {
+          "value": "REQUEST_WORK"
+        },
+        "goldDelta": 0,
+        "energyCost": 24,
+        "fatigueDelta": 6,
+        "wageFromOwner": 0,
+        "requiresExplicitGold": 1
+      }
+    ],
+    "npc_wages": [
+      {
+        "npcId": {
+          "value": "NPC_HERBALIST"
+        },
+        "baseWage": 12,
+        "fatigueDelta": 6
+      },
+      {
+        "npcId": {
+          "value": "NPC_BLACKSMITH"
+        },
+        "baseWage": 14,
+        "fatigueDelta": 8
+      },
+      {
+        "npcId": {
+          "value": "NPC_TAILOR"
+        },
+        "baseWage": 12,
+        "fatigueDelta": 5
+      },
+      {
+        "npcId": {
+          "value": "NPC_STOREKEEPER"
+        },
+        "baseWage": 13,
+        "fatigueDelta": 7
+      },
+      {
+        "npcId": {
+          "value": "NPC_MERCHANT"
+        },
+        "baseWage": 13,
+        "fatigueDelta": 6
+      },
+      {
+        "npcId": {
+          "value": "NPC_INNKEEPER"
+        },
+        "baseWage": 12,
+        "fatigueDelta": 6
+      },
+      {
+        "npcId": {
+          "value": "NPC_MUSICIAN"
+        },
+        "baseWage": 11,
+        "fatigueDelta": 4
+      },
+      {
+        "npcId": {
+          "value": "NPC_SCRIBE"
+        },
+        "baseWage": 11,
+        "fatigueDelta": 4
+      }
+    ],
+    "wage_year_percents": [
+      100,
+      108,
+      116,
+      124,
+      132
+    ],
+    "efficiency_stat_thresholds": [
+      20,
+      40,
+      60,
+      80
+    ],
+    "efficiency_bonus_per_tier_percent": 5,
+    "wage_formula": "positive_half_up(baseWage * yearPercent * efficiencyPercent / 10000), round once using (numerator+5000)//10000; use pre-activity-XP stat, including preceding frozen-slot projections",
+    "fatigue_thresholds": [
+      30,
+      60,
+      80
+    ],
+    "energy_budgets": {
+      "fatigue_0_to_29": 100,
+      "fatigue_30_to_59": 90,
+      "fatigue_60_to_79": 80,
+      "fatigue_80_to_100": 70
+    },
+    "mid_half_rest_refills_energy": false
+  },
+  "activities": [
+    {
+      "activity_id": "ACT_WORK_HERBALIST_DRY_HERBS",
+      "mode_id": "WORK",
+      "title": "약초 말리기",
+      "npc_id": "NPC_HERBALIST",
+      "npc_name": "뵈뵈",
+      "catalog_index": 1,
+      "catalog_line": 71,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_OBSERVATION": 10
+        },
+        "xp_vector": {
+          "OBS": 10
+        },
+        "total_xp": 10,
+        "familiarity_gain": 2,
+        "resources": {
+          "gold_kind": "owner_wage",
+          "base_gold_delta": 12,
+          "energy_cost": 23,
+          "fatigue_delta": 6,
+          "efficiency_stat_id": "STAT_OBSERVATION",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 4,
+          "kind_name": "PriorSuccessfulVisit",
+          "required_evidence_id": "ACT_VISIT_HERBALIST",
+          "required_relation_stage": 0,
+          "required_trust_stars": 0,
+          "meaning": "이전 반달의 해당 NPC 일반 대화 완료 영수증 필요; 온보딩·부재·예약·동일 반달 방문은 대체 불가",
+          "lock_reason": "뵈뵈와 실제 만남 이후 다음 반달부터 가능",
+          "unlock_hint": "뵈뵈와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "뵈뵈_일하기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_OBSERVATION": 10,
+          "STAT_KNOWLEDGE": 4
+        },
+        "xp_vector": {
+          "OBS": 10,
+          "KNOW": 4
+        },
+        "total_xp": 14,
+        "gate": {
+          "status": "KEEP_CURRENT_ACCESS_CONTRACT",
+          "kind": "PriorSuccessfulVisit",
+          "required_evidence_id": "ACT_VISIT_HERBALIST",
+          "earliest": "following_half_month",
+          "trust_star_requirement_added": false
+        },
+        "gate_display": "기존 이전 반달 일반방문 조건 유지; 새 별 조건 없음",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "OBS": "잎·줄기와 건조 상태를 구분하는 관찰이 주행동이다.",
+          "KNOW": "약초의 보관·건조 기준을 익히는 지식을 보조로 둔다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 4,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": true,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_WORK_TAILOR_MENDING_ASSIST",
+      "mode_id": "WORK",
+      "title": "수선 보조",
+      "npc_id": "NPC_TAILOR",
+      "npc_name": "다비다",
+      "catalog_index": 2,
+      "catalog_line": 96,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_CRAFT": 10
+        },
+        "xp_vector": {
+          "DEX": 10
+        },
+        "total_xp": 10,
+        "familiarity_gain": 2,
+        "resources": {
+          "gold_kind": "owner_wage",
+          "base_gold_delta": 12,
+          "energy_cost": 23,
+          "fatigue_delta": 5,
+          "efficiency_stat_id": "STAT_CRAFT",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 4,
+          "kind_name": "PriorSuccessfulVisit",
+          "required_evidence_id": "ACT_VISIT_TAILOR",
+          "required_relation_stage": 0,
+          "required_trust_stars": 0,
+          "meaning": "이전 반달의 해당 NPC 일반 대화 완료 영수증 필요; 온보딩·부재·예약·동일 반달 방문은 대체 불가",
+          "lock_reason": "다비다와 실제 만남 이후 다음 반달부터 가능",
+          "unlock_hint": "다비다와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "다비다_일하기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_CRAFT": 10,
+          "STAT_OBSERVATION": 4
+        },
+        "xp_vector": {
+          "DEX": 10,
+          "OBS": 4
+        },
+        "total_xp": 14,
+        "gate": {
+          "status": "KEEP_CURRENT_ACCESS_CONTRACT",
+          "kind": "PriorSuccessfulVisit",
+          "required_evidence_id": "ACT_VISIT_TAILOR",
+          "earliest": "following_half_month",
+          "trust_star_requirement_added": false
+        },
+        "gate_display": "기존 이전 반달 일반방문 조건 유지; 새 별 조건 없음",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "DEX": "찢어진 방향에 맞춰 실밥을 풀고 꿰매는 손기술을 평가한다.",
+          "OBS": "찢어진 위치·실밥 장력을 살피는 관찰을 보조로 둔다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 4,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": true,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_WORK_STOREKEEPER_DELIVERY_SORT",
+      "mode_id": "WORK",
+      "title": "배송물자 분류",
+      "npc_id": "NPC_STOREKEEPER",
+      "npc_name": "요안나",
+      "catalog_index": 3,
+      "catalog_line": 122,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_INTUITION": 10
+        },
+        "xp_vector": {
+          "PRED": 10
+        },
+        "total_xp": 10,
+        "familiarity_gain": 2,
+        "resources": {
+          "gold_kind": "owner_wage",
+          "base_gold_delta": 13,
+          "energy_cost": 23,
+          "fatigue_delta": 7,
+          "efficiency_stat_id": "STAT_INTUITION",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 4,
+          "kind_name": "PriorSuccessfulVisit",
+          "required_evidence_id": "ACT_VISIT_STOREKEEPER",
+          "required_relation_stage": 0,
+          "required_trust_stars": 0,
+          "meaning": "이전 반달의 해당 NPC 일반 대화 완료 영수증 필요; 온보딩·부재·예약·동일 반달 방문은 대체 불가",
+          "lock_reason": "요안나와 실제 만남 이후 다음 반달부터 가능",
+          "unlock_hint": "요안나와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "요안나_일하기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_INTUITION": 10,
+          "STAT_OBSERVATION": 4
+        },
+        "xp_vector": {
+          "PRED": 10,
+          "OBS": 4
+        },
+        "total_xp": 14,
+        "gate": {
+          "status": "KEEP_CURRENT_ACCESS_CONTRACT",
+          "kind": "PriorSuccessfulVisit",
+          "required_evidence_id": "ACT_VISIT_STOREKEEPER",
+          "earliest": "following_half_month",
+          "trust_star_requirement_added": false
+        },
+        "gate_display": "기존 이전 반달 일반방문 조건 유지; 새 별 조건 없음",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "PRED": "목적지와 출고시기에 따라 먼저 나갈 물자를 배치한다.",
+          "OBS": "표식·수량·통로 상태를 확인하는 관찰을 보조로 둔다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 4,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": true,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_WORK_MERCHANT_STALL_ASSIST",
+      "mode_id": "WORK",
+      "title": "가판 정리·판매 보조",
+      "npc_id": "NPC_MERCHANT",
+      "npc_name": "루디아",
+      "catalog_index": 4,
+      "catalog_line": 148,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_INTUITION": 10
+        },
+        "xp_vector": {
+          "PRED": 10
+        },
+        "total_xp": 10,
+        "familiarity_gain": 2,
+        "resources": {
+          "gold_kind": "owner_wage",
+          "base_gold_delta": 13,
+          "energy_cost": 23,
+          "fatigue_delta": 6,
+          "efficiency_stat_id": "STAT_INTUITION",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 4,
+          "kind_name": "PriorSuccessfulVisit",
+          "required_evidence_id": "ACT_VISIT_MERCHANT",
+          "required_relation_stage": 0,
+          "required_trust_stars": 0,
+          "meaning": "이전 반달의 해당 NPC 일반 대화 완료 영수증 필요; 온보딩·부재·예약·동일 반달 방문은 대체 불가",
+          "lock_reason": "루디아와 실제 만남 이후 다음 반달부터 가능",
+          "unlock_hint": "루디아와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "루디아_일하기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_INTUITION": 10,
+          "STAT_EMPATHY": 4
+        },
+        "xp_vector": {
+          "PRED": 10,
+          "EMP": 4
+        },
+        "total_xp": 14,
+        "gate": {
+          "status": "KEEP_CURRENT_ACCESS_CONTRACT",
+          "kind": "PriorSuccessfulVisit",
+          "required_evidence_id": "ACT_VISIT_MERCHANT",
+          "earliest": "following_half_month",
+          "trust_star_requirement_added": false
+        },
+        "gate_display": "기존 이전 반달 일반방문 조건 유지; 새 별 조건 없음",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "PRED": "손님 흐름과 쓰임을 예상해 가판과 물건 순서를 정한다.",
+          "EMP": "질문·필요를 파악하는 공감을 보조로 둔다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 4,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": true,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_WORK_INNKEEPER_ROOM_TABLE_PREP",
+      "mode_id": "WORK",
+      "title": "객실·식탁 준비",
+      "npc_id": "NPC_INNKEEPER",
+      "npc_name": "마르다",
+      "catalog_index": 5,
+      "catalog_line": 174,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_EMPATHY": 10
+        },
+        "xp_vector": {
+          "EMP": 10
+        },
+        "total_xp": 10,
+        "familiarity_gain": 2,
+        "resources": {
+          "gold_kind": "owner_wage",
+          "base_gold_delta": 12,
+          "energy_cost": 23,
+          "fatigue_delta": 6,
+          "efficiency_stat_id": "STAT_EMPATHY",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 4,
+          "kind_name": "PriorSuccessfulVisit",
+          "required_evidence_id": "ACT_VISIT_INNKEEPER",
+          "required_relation_stage": 0,
+          "required_trust_stars": 0,
+          "meaning": "이전 반달의 해당 NPC 일반 대화 완료 영수증 필요; 온보딩·부재·예약·동일 반달 방문은 대체 불가",
+          "lock_reason": "마르다와 실제 만남 이후 다음 반달부터 가능",
+          "unlock_hint": "마르다와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "마르다_일하기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_EMPATHY": 10,
+          "STAT_OBSERVATION": 4
+        },
+        "xp_vector": {
+          "EMP": 10,
+          "OBS": 4
+        },
+        "total_xp": 14,
+        "gate": {
+          "status": "KEEP_CURRENT_ACCESS_CONTRACT",
+          "kind": "PriorSuccessfulVisit",
+          "required_evidence_id": "ACT_VISIT_INNKEEPER",
+          "earliest": "following_half_month",
+          "trust_star_requirement_added": false
+        },
+        "gate_display": "기존 이전 반달 일반방문 조건 유지; 새 별 조건 없음",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "EMP": "늦게 온 손님이 바로 쉬도록 필요를 먼저 준비한다.",
+          "OBS": "방과 짐자리·동선 상태를 살피는 관찰을 보조로 둔다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 4,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": true,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_WORK_MUSICIAN_PERFORMANCE_PREP",
+      "mode_id": "WORK",
+      "title": "공연 준비 보조",
+      "npc_id": "NPC_MUSICIAN",
+      "npc_name": "로다",
+      "catalog_index": 6,
+      "catalog_line": 200,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_CREATIVITY": 10
+        },
+        "xp_vector": {
+          "CREA": 10
+        },
+        "total_xp": 10,
+        "familiarity_gain": 2,
+        "resources": {
+          "gold_kind": "owner_wage",
+          "base_gold_delta": 11,
+          "energy_cost": 23,
+          "fatigue_delta": 4,
+          "efficiency_stat_id": "STAT_CREATIVITY",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 4,
+          "kind_name": "PriorSuccessfulVisit",
+          "required_evidence_id": "ACT_VISIT_MUSICIAN",
+          "required_relation_stage": 0,
+          "required_trust_stars": 0,
+          "meaning": "이전 반달의 해당 NPC 일반 대화 완료 영수증 필요; 온보딩·부재·예약·동일 반달 방문은 대체 불가",
+          "lock_reason": "로다와 실제 만남 이후 다음 반달부터 가능",
+          "unlock_hint": "로다와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "로다_일하기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_CREATIVITY": 10,
+          "STAT_OBSERVATION": 4
+        },
+        "xp_vector": {
+          "CREA": 10,
+          "OBS": 4
+        },
+        "total_xp": 14,
+        "gate": {
+          "status": "KEEP_CURRENT_ACCESS_CONTRACT",
+          "kind": "PriorSuccessfulVisit",
+          "required_evidence_id": "ACT_VISIT_MUSICIAN",
+          "earliest": "following_half_month",
+          "trust_star_requirement_added": false
+        },
+        "gate_display": "기존 이전 반달 일반방문 조건 유지; 새 별 조건 없음",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "CREA": "악보·악기·의자 배치를 공연 흐름에 맞게 구성한다.",
+          "OBS": "앞줄 시야와 악보 순서를 확인하는 관찰을 보조로 둔다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 4,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": true,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_WORK_SCRIBE_DOCUMENT_COPY",
+      "mode_id": "WORK",
+      "title": "문서 분류·필사 보조",
+      "npc_id": "NPC_SCRIBE",
+      "npc_name": "바룩",
+      "catalog_index": 7,
+      "catalog_line": 226,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_KNOWLEDGE": 10
+        },
+        "xp_vector": {
+          "KNOW": 10
+        },
+        "total_xp": 10,
+        "familiarity_gain": 2,
+        "resources": {
+          "gold_kind": "owner_wage",
+          "base_gold_delta": 11,
+          "energy_cost": 23,
+          "fatigue_delta": 4,
+          "efficiency_stat_id": "STAT_KNOWLEDGE",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 4,
+          "kind_name": "PriorSuccessfulVisit",
+          "required_evidence_id": "ACT_VISIT_SCRIBE",
+          "required_relation_stage": 0,
+          "required_trust_stars": 0,
+          "meaning": "이전 반달의 해당 NPC 일반 대화 완료 영수증 필요; 온보딩·부재·예약·동일 반달 방문은 대체 불가",
+          "lock_reason": "바룩와 실제 만남 이후 다음 반달부터 가능",
+          "unlock_hint": "바룩와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "바룩_일하기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_KNOWLEDGE": 10,
+          "STAT_OBSERVATION": 4
+        },
+        "xp_vector": {
+          "KNOW": 10,
+          "OBS": 4
+        },
+        "total_xp": 14,
+        "gate": {
+          "status": "KEEP_CURRENT_ACCESS_CONTRACT",
+          "kind": "PriorSuccessfulVisit",
+          "required_evidence_id": "ACT_VISIT_SCRIBE",
+          "earliest": "following_half_month",
+          "trust_star_requirement_added": false
+        },
+        "gate_display": "기존 이전 반달 일반방문 조건 유지; 새 별 조건 없음",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "KNOW": "문서를 날짜·내용에 따라 분류하고 정확히 필사한다.",
+          "OBS": "흐린 부분과 서로 다른 기록을 찾는 관찰을 보조로 둔다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 4,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": true,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_WORK_BLACKSMITH_COLD_HORSESHOE_SORT",
+      "mode_id": "WORK",
+      "title": "말굽 고치기 보조",
+      "npc_id": "NPC_BLACKSMITH",
+      "npc_name": "후람",
+      "catalog_index": 8,
+      "catalog_line": 252,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_CRAFT": 10
+        },
+        "xp_vector": {
+          "DEX": 10
+        },
+        "total_xp": 10,
+        "familiarity_gain": 2,
+        "resources": {
+          "gold_kind": "owner_wage",
+          "base_gold_delta": 14,
+          "energy_cost": 23,
+          "fatigue_delta": 8,
+          "efficiency_stat_id": "STAT_CRAFT",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 4,
+          "kind_name": "PriorSuccessfulVisit",
+          "required_evidence_id": "ACT_VISIT_BLACKSMITH",
+          "required_relation_stage": 0,
+          "required_trust_stars": 0,
+          "meaning": "이전 반달의 해당 NPC 일반 대화 완료 영수증 필요; 온보딩·부재·예약·동일 반달 방문은 대체 불가",
+          "lock_reason": "후람과 실제 만남 이후 다음 반달부터 가능",
+          "unlock_hint": "대장간을 방문해 후람과 첫 대화를 마치세요. 기본 보조 업무는 다음 반달 계획부터 선택할 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "후람_일하기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_CRAFT": 10,
+          "STAT_OBSERVATION": 4
+        },
+        "xp_vector": {
+          "DEX": 10,
+          "OBS": 4
+        },
+        "total_xp": 14,
+        "gate": {
+          "status": "KEEP_CURRENT_ACCESS_CONTRACT",
+          "kind": "PriorSuccessfulVisit",
+          "required_evidence_id": "ACT_VISIT_BLACKSMITH",
+          "earliest": "following_half_month",
+          "trust_star_requirement_added": false
+        },
+        "gate_display": "기존 이전 반달 일반방문 조건 유지; 새 별 조건 없음",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "DEX": "차가운 말굽을 다루고 분류하는 세밀한 손작업이다.",
+          "OBS": "마모 위치를 살피는 관찰을 보조로 둔다. 뜨거운 단조나 최종장착을 플레이어가 했다고 바꾸지 않는다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 4,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": true,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_TRAIN_SELF_STAMINA_BASIC",
+      "mode_id": "TRAIN_SELF",
+      "title": "맨몸 기초 단련",
+      "npc_id": null,
+      "npc_name": null,
+      "catalog_index": 9,
+      "catalog_line": 277,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_STAMINA": 4,
+          "STAT_AGILITY": 2,
+          "STAT_INTUITION": 2
+        },
+        "xp_vector": {
+          "STA": 4,
+          "AGI": 2,
+          "PRED": 2
+        },
+        "total_xp": 8,
+        "familiarity_gain": 0,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": 0,
+          "energy_cost": 18,
+          "fatigue_delta": 4,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 0,
+          "kind_name": "None",
+          "required_evidence_id": "",
+          "required_relation_stage": 0,
+          "required_trust_stars": 0,
+          "meaning": "추가 접근조건 없음",
+          "lock_reason": "",
+          "unlock_hint": ""
+        }
+      },
+      "v9_proposal": {
+        "name": "기존_기초체력",
+        "source_status_text": "existing7training combinations at previously proposed16XP,not applied",
+        "xp_parts_stat_ids": {
+          "STAT_STAMINA": 8,
+          "STAT_AGILITY": 4,
+          "STAT_INTUITION": 4
+        },
+        "xp_vector": {
+          "STA": 8,
+          "AGI": 4,
+          "PRED": 4
+        },
+        "total_xp": 16,
+        "gate": {
+          "status": "KEEP_CURRENT_ACCESS_CONTRACT",
+          "kind": "None",
+          "required_evidence_id": ""
+        },
+        "gate_display": "기존 책·대화 경험 조건 유지",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "policy": "Keep current main4+secondary2+2 identities; apply already proposed8+4+4. Existing secondary semantics are retained,not silently rewritten."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 8,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": true,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_TRAIN_SELF_KNOWLEDGE_BASIC",
+      "mode_id": "TRAIN_SELF",
+      "title": "읽고 요약하기",
+      "npc_id": null,
+      "npc_name": null,
+      "catalog_index": 10,
+      "catalog_line": 318,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_KNOWLEDGE": 4,
+          "STAT_OBSERVATION": 2,
+          "STAT_CREATIVITY": 2
+        },
+        "xp_vector": {
+          "KNOW": 4,
+          "OBS": 2,
+          "CREA": 2
+        },
+        "total_xp": 8,
+        "familiarity_gain": 0,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": 0,
+          "energy_cost": 18,
+          "fatigue_delta": 4,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 1,
+          "kind_name": "InventoryItem",
+          "required_evidence_id": "BOOK_KNOWLEDGE_PRIMER",
+          "required_relation_stage": 0,
+          "required_trust_stars": 0,
+          "meaning": "해당 고유 아이템 보유",
+          "lock_reason": "책 필요 · 《기초 학문 입문서》",
+          "unlock_hint": "시장상인 방문 대화: 32G / 서기관 Stage 1 이상 방문 대화: 18G"
+        }
+      },
+      "v9_proposal": {
+        "name": "기존_서책읽기",
+        "source_status_text": "existing7training combinations at previously proposed16XP,not applied",
+        "xp_parts_stat_ids": {
+          "STAT_KNOWLEDGE": 8,
+          "STAT_OBSERVATION": 4,
+          "STAT_CREATIVITY": 4
+        },
+        "xp_vector": {
+          "KNOW": 8,
+          "OBS": 4,
+          "CREA": 4
+        },
+        "total_xp": 16,
+        "gate": {
+          "status": "KEEP_CURRENT_ACCESS_CONTRACT",
+          "kind": "InventoryItem",
+          "required_evidence_id": "BOOK_KNOWLEDGE_PRIMER"
+        },
+        "gate_display": "기존 책·대화 경험 조건 유지",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "policy": "Keep current main4+secondary2+2 identities; apply already proposed8+4+4. Existing secondary semantics are retained,not silently rewritten."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 8,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": true,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_TRAIN_SELF_AGILITY_BASIC",
+      "mode_id": "TRAIN_SELF",
+      "title": "발놀림·균형 연습",
+      "npc_id": null,
+      "npc_name": null,
+      "catalog_index": 11,
+      "catalog_line": 364,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_AGILITY": 4,
+          "STAT_CREATIVITY": 2,
+          "STAT_STAMINA": 2
+        },
+        "xp_vector": {
+          "AGI": 4,
+          "CREA": 2,
+          "STA": 2
+        },
+        "total_xp": 8,
+        "familiarity_gain": 0,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": 0,
+          "energy_cost": 18,
+          "fatigue_delta": 4,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 0,
+          "kind_name": "None",
+          "required_evidence_id": "",
+          "required_relation_stage": 0,
+          "required_trust_stars": 0,
+          "meaning": "추가 접근조건 없음",
+          "lock_reason": "",
+          "unlock_hint": ""
+        }
+      },
+      "v9_proposal": {
+        "name": "기존_민첩몸풀기",
+        "source_status_text": "existing7training combinations at previously proposed16XP,not applied",
+        "xp_parts_stat_ids": {
+          "STAT_STAMINA": 4,
+          "STAT_AGILITY": 8,
+          "STAT_CREATIVITY": 4
+        },
+        "xp_vector": {
+          "STA": 4,
+          "AGI": 8,
+          "CREA": 4
+        },
+        "total_xp": 16,
+        "gate": {
+          "status": "KEEP_CURRENT_ACCESS_CONTRACT",
+          "kind": "None",
+          "required_evidence_id": ""
+        },
+        "gate_display": "기존 책·대화 경험 조건 유지",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "policy": "Keep current main4+secondary2+2 identities; apply already proposed8+4+4. Existing secondary semantics are retained,not silently rewritten."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 8,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": true,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_TRAIN_SELF_CRAFT_BASIC",
+      "mode_id": "TRAIN_SELF",
+      "title": "매듭·손기술 연습",
+      "npc_id": null,
+      "npc_name": null,
+      "catalog_index": 12,
+      "catalog_line": 405,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_CRAFT": 4,
+          "STAT_OBSERVATION": 2,
+          "STAT_CREATIVITY": 2
+        },
+        "xp_vector": {
+          "DEX": 4,
+          "OBS": 2,
+          "CREA": 2
+        },
+        "total_xp": 8,
+        "familiarity_gain": 0,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": 0,
+          "energy_cost": 18,
+          "fatigue_delta": 4,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 0,
+          "kind_name": "None",
+          "required_evidence_id": "",
+          "required_relation_stage": 0,
+          "required_trust_stars": 0,
+          "meaning": "추가 접근조건 없음",
+          "lock_reason": "",
+          "unlock_hint": ""
+        }
+      },
+      "v9_proposal": {
+        "name": "기존_손끝훈련",
+        "source_status_text": "existing7training combinations at previously proposed16XP,not applied",
+        "xp_parts_stat_ids": {
+          "STAT_CRAFT": 8,
+          "STAT_OBSERVATION": 4,
+          "STAT_CREATIVITY": 4
+        },
+        "xp_vector": {
+          "DEX": 8,
+          "OBS": 4,
+          "CREA": 4
+        },
+        "total_xp": 16,
+        "gate": {
+          "status": "KEEP_CURRENT_ACCESS_CONTRACT",
+          "kind": "None",
+          "required_evidence_id": ""
+        },
+        "gate_display": "기존 책·대화 경험 조건 유지",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "policy": "Keep current main4+secondary2+2 identities; apply already proposed8+4+4. Existing secondary semantics are retained,not silently rewritten."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 8,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": true,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_TRAIN_SELF_OBSERVATION_BASIC",
+      "mode_id": "TRAIN_SELF",
+      "title": "관찰기록법 따라하기",
+      "npc_id": null,
+      "npc_name": null,
+      "catalog_index": 13,
+      "catalog_line": 446,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_OBSERVATION": 4,
+          "STAT_EMPATHY": 2,
+          "STAT_CREATIVITY": 2
+        },
+        "xp_vector": {
+          "OBS": 4,
+          "EMP": 2,
+          "CREA": 2
+        },
+        "total_xp": 8,
+        "familiarity_gain": 0,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": 0,
+          "energy_cost": 18,
+          "fatigue_delta": 4,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 1,
+          "kind_name": "InventoryItem",
+          "required_evidence_id": "BOOK_OBSERVATION_METHOD",
+          "required_relation_stage": 0,
+          "required_trust_stars": 0,
+          "meaning": "해당 고유 아이템 보유",
+          "lock_reason": "책 필요 · 《관찰 기록법》",
+          "unlock_hint": "시장상인 방문 대화: 32G / 서기관 Stage 1 이상 방문 대화: 18G"
+        }
+      },
+      "v9_proposal": {
+        "name": "기존_둘러보기",
+        "source_status_text": "existing7training combinations at previously proposed16XP,not applied",
+        "xp_parts_stat_ids": {
+          "STAT_OBSERVATION": 8,
+          "STAT_EMPATHY": 4,
+          "STAT_CREATIVITY": 4
+        },
+        "xp_vector": {
+          "OBS": 8,
+          "EMP": 4,
+          "CREA": 4
+        },
+        "total_xp": 16,
+        "gate": {
+          "status": "KEEP_CURRENT_ACCESS_CONTRACT",
+          "kind": "InventoryItem",
+          "required_evidence_id": "BOOK_OBSERVATION_METHOD"
+        },
+        "gate_display": "기존 책·대화 경험 조건 유지",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "policy": "Keep current main4+secondary2+2 identities; apply already proposed8+4+4. Existing secondary semantics are retained,not silently rewritten."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 8,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": true,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_TRAIN_SELF_EMPATHY_BASIC",
+      "mode_id": "TRAIN_SELF",
+      "title": "대화 되짚어보기",
+      "npc_id": null,
+      "npc_name": null,
+      "catalog_index": 14,
+      "catalog_line": 492,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_EMPATHY": 4,
+          "STAT_OBSERVATION": 2,
+          "STAT_KNOWLEDGE": 2
+        },
+        "xp_vector": {
+          "EMP": 4,
+          "OBS": 2,
+          "KNOW": 2
+        },
+        "total_xp": 8,
+        "familiarity_gain": 0,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": 0,
+          "energy_cost": 18,
+          "fatigue_delta": 4,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 2,
+          "kind_name": "GlobalTag",
+          "required_evidence_id": "TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED",
+          "required_relation_stage": 0,
+          "required_trust_stars": 0,
+          "meaning": "해당 GlobalTag 보유",
+          "lock_reason": "대화 경험 필요",
+          "unlock_hint": "온보딩 이후 일반 생활 대화 1회. 첫 촌장 필수 대화·Core 완료는 제외."
+        }
+      },
+      "v9_proposal": {
+        "name": "기존_대화되짚기",
+        "source_status_text": "existing7training combinations at previously proposed16XP,not applied",
+        "xp_parts_stat_ids": {
+          "STAT_KNOWLEDGE": 4,
+          "STAT_OBSERVATION": 4,
+          "STAT_EMPATHY": 8
+        },
+        "xp_vector": {
+          "KNOW": 4,
+          "OBS": 4,
+          "EMP": 8
+        },
+        "total_xp": 16,
+        "gate": {
+          "status": "KEEP_CURRENT_ACCESS_CONTRACT",
+          "kind": "GlobalTag",
+          "required_evidence_id": "TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED"
+        },
+        "gate_display": "기존 책·대화 경험 조건 유지",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "policy": "Keep current main4+secondary2+2 identities; apply already proposed8+4+4. Existing secondary semantics are retained,not silently rewritten."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 8,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": true,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_TRAIN_SELF_CREATIVITY_BASIC",
+      "mode_id": "TRAIN_SELF",
+      "title": "짧은 이야기·도안 만들기",
+      "npc_id": null,
+      "npc_name": null,
+      "catalog_index": 15,
+      "catalog_line": 538,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_CREATIVITY": 4,
+          "STAT_INTUITION": 2,
+          "STAT_KNOWLEDGE": 2
+        },
+        "xp_vector": {
+          "CREA": 4,
+          "PRED": 2,
+          "KNOW": 2
+        },
+        "total_xp": 8,
+        "familiarity_gain": 0,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": 0,
+          "energy_cost": 18,
+          "fatigue_delta": 4,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 0,
+          "kind_name": "None",
+          "required_evidence_id": "",
+          "required_relation_stage": 0,
+          "required_trust_stars": 0,
+          "meaning": "추가 접근조건 없음",
+          "lock_reason": "",
+          "unlock_hint": ""
+        }
+      },
+      "v9_proposal": {
+        "name": "기존_아이디어스케치",
+        "source_status_text": "existing7training combinations at previously proposed16XP,not applied",
+        "xp_parts_stat_ids": {
+          "STAT_KNOWLEDGE": 4,
+          "STAT_INTUITION": 4,
+          "STAT_CREATIVITY": 8
+        },
+        "xp_vector": {
+          "KNOW": 4,
+          "PRED": 4,
+          "CREA": 8
+        },
+        "total_xp": 16,
+        "gate": {
+          "status": "KEEP_CURRENT_ACCESS_CONTRACT",
+          "kind": "None",
+          "required_evidence_id": ""
+        },
+        "gate_display": "기존 책·대화 경험 조건 유지",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "policy": "Keep current main4+secondary2+2 identities; apply already proposed8+4+4. Existing secondary semantics are retained,not silently rewritten."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 8,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": true,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_LEARN_HERBALIST_IDENTIFY_HERBS",
+      "mode_id": "LEARN",
+      "title": "약재 판별 배우기",
+      "npc_id": "NPC_HERBALIST",
+      "npc_name": "뵈뵈",
+      "catalog_index": 30,
+      "catalog_line": 982,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_OBSERVATION": 20
+        },
+        "xp_vector": {
+          "OBS": 20
+        },
+        "total_xp": 20,
+        "familiarity_gain": 4,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": -60,
+          "energy_cost": 24,
+          "fatigue_delta": 6,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 3,
+          "kind_name": "RelationStage",
+          "required_evidence_id": "",
+          "required_relation_stage": 2,
+          "required_trust_stars": 0,
+          "meaning": "서사 Stage 이상이며 Stage2 이상은 비어 있지 않고 유효한 TrustEvidence 필요",
+          "lock_reason": "믿고 맡기는 사이 이상 필요",
+          "unlock_hint": "약초사와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "뵈뵈_배우기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_OBSERVATION": 28,
+          "STAT_KNOWLEDGE": 6,
+          "STAT_CRAFT": 6
+        },
+        "xp_vector": {
+          "OBS": 28,
+          "KNOW": 6,
+          "DEX": 6
+        },
+        "total_xp": 40,
+        "gate": {
+          "status": "V9_RECOMMENDATION_NOT_GLOBAL_OWNER_LOCK",
+          "kind": "TrustQuestStars",
+          "required_trust_stars": 1,
+          "additional_prior_visit_requirement": false,
+          "same_half_future_star_can_unlock_confirmed_later_lesson": false
+        },
+        "gate_display": "실제 첫 신뢰의뢰 인계 후 ★1; 별도 일반방문 조건 추가 안 함",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "OBS": "색·향·건조상태를 비교하는 판별 관찰을 주28로 유지한다.",
+          "KNOW": "약재의 보관·사용 분류 기준을 이해한다.",
+          "DEX": "비슷한 약재를 손상 없이 나누고 다루는 작은 판별 과제를 보조로 둔다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 20,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": false,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_LEARN_BLACKSMITH_FORGE_RING",
+      "mode_id": "LEARN",
+      "title": "철제 고리 제작 배우기",
+      "npc_id": "NPC_BLACKSMITH",
+      "npc_name": "후람",
+      "catalog_index": 31,
+      "catalog_line": 1011,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_CRAFT": 20
+        },
+        "xp_vector": {
+          "DEX": 20
+        },
+        "total_xp": 20,
+        "familiarity_gain": 4,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": -60,
+          "energy_cost": 24,
+          "fatigue_delta": 6,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 3,
+          "kind_name": "RelationStage",
+          "required_evidence_id": "",
+          "required_relation_stage": 2,
+          "required_trust_stars": 0,
+          "meaning": "서사 Stage 이상이며 Stage2 이상은 비어 있지 않고 유효한 TrustEvidence 필요",
+          "lock_reason": "믿고 맡기는 사이 이상 필요",
+          "unlock_hint": "대장장이와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "후람_배우기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_CRAFT": 28,
+          "STAT_STAMINA": 6,
+          "STAT_OBSERVATION": 6
+        },
+        "xp_vector": {
+          "DEX": 28,
+          "STA": 6,
+          "OBS": 6
+        },
+        "total_xp": 40,
+        "gate": {
+          "status": "V9_RECOMMENDATION_NOT_GLOBAL_OWNER_LOCK",
+          "kind": "TrustQuestStars",
+          "required_trust_stars": 1,
+          "additional_prior_visit_requirement": false,
+          "same_half_future_star_can_unlock_confirmed_later_lesson": false
+        },
+        "gate_display": "실제 첫 신뢰의뢰 인계 후 ★1; 별도 일반방문 조건 추가 안 함",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "DEX": "달군 금속의 각도와 모양을 맞추는 제작 손기술이 주행동이다.",
+          "STA": "자세와 반복 두드림을 유지하는 체력을 보조로 둔다.",
+          "OBS": "달군 정도와 틀어진 부분을 확인하는 관찰을 보조로 둔다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 20,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": false,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_LEARN_TAILOR_MAKE_TRAVEL_BAG",
+      "mode_id": "LEARN",
+      "title": "여행용 가방 제작 배우기",
+      "npc_id": "NPC_TAILOR",
+      "npc_name": "다비다",
+      "catalog_index": 32,
+      "catalog_line": 1040,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_CREATIVITY": 20
+        },
+        "xp_vector": {
+          "CREA": 20
+        },
+        "total_xp": 20,
+        "familiarity_gain": 4,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": -60,
+          "energy_cost": 24,
+          "fatigue_delta": 6,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 3,
+          "kind_name": "RelationStage",
+          "required_evidence_id": "",
+          "required_relation_stage": 2,
+          "required_trust_stars": 0,
+          "meaning": "서사 Stage 이상이며 Stage2 이상은 비어 있지 않고 유효한 TrustEvidence 필요",
+          "lock_reason": "믿고 맡기는 사이 이상 필요",
+          "unlock_hint": "재봉사와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "다비다_배우기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_CREATIVITY": 28,
+          "STAT_CRAFT": 6,
+          "STAT_EMPATHY": 6
+        },
+        "xp_vector": {
+          "CREA": 28,
+          "DEX": 6,
+          "EMP": 6
+        },
+        "total_xp": 40,
+        "gate": {
+          "status": "V9_RECOMMENDATION_NOT_GLOBAL_OWNER_LOCK",
+          "kind": "TrustQuestStars",
+          "required_trust_stars": 1,
+          "additional_prior_visit_requirement": false,
+          "same_half_future_star_can_unlock_confirmed_later_lesson": false
+        },
+        "gate_display": "실제 첫 신뢰의뢰 인계 후 ★1; 별도 일반방문 조건 추가 안 함",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "CREA": "사용자의 짐·움직임에 맞는 가방 구조와 보강 위치를 설계한다.",
+          "DEX": "재단·바느질·보강의 손작업을 보조로 둔다.",
+          "EMP": "쓰는 사람의 필요를 파악하는 공감을 보조로 둔다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 20,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": false,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_LEARN_GUARD_PATROL_ROUTE",
+      "mode_id": "LEARN",
+      "title": "경계·순찰 동선 배우기",
+      "npc_id": "NPC_GUARD",
+      "npc_name": "브나야",
+      "catalog_index": 33,
+      "catalog_line": 1069,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_AGILITY": 20
+        },
+        "xp_vector": {
+          "AGI": 20
+        },
+        "total_xp": 20,
+        "familiarity_gain": 4,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": -60,
+          "energy_cost": 24,
+          "fatigue_delta": 6,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 3,
+          "kind_name": "RelationStage",
+          "required_evidence_id": "",
+          "required_relation_stage": 2,
+          "required_trust_stars": 0,
+          "meaning": "서사 Stage 이상이며 Stage2 이상은 비어 있지 않고 유효한 TrustEvidence 필요",
+          "lock_reason": "믿고 맡기는 사이 이상 필요",
+          "unlock_hint": "마을경비와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "브나야_배우기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_AGILITY": 28,
+          "STAT_OBSERVATION": 6,
+          "STAT_INTUITION": 6
+        },
+        "xp_vector": {
+          "AGI": 28,
+          "OBS": 6,
+          "PRED": 6
+        },
+        "total_xp": 40,
+        "gate": {
+          "status": "V9_RECOMMENDATION_NOT_GLOBAL_OWNER_LOCK",
+          "kind": "TrustQuestStars",
+          "required_trust_stars": 1,
+          "additional_prior_visit_requirement": false,
+          "same_half_future_star_can_unlock_confirmed_later_lesson": false
+        },
+        "gate_display": "실제 첫 신뢰의뢰 인계 후 ★1; 별도 일반방문 조건 추가 안 함",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "AGI": "현행 기민 주축을 유지한다. 경계동선을 실제로 걸으며 반응·위치 전환을 연습하는 과제로 구체화해야 한다.",
+          "OBS": "사각지대와 표식·위험을 살피는 관찰이다.",
+          "PRED": "되돌아오는 시간과 다음 표식 연결을 예상한다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 20,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": false,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_LEARN_STOREKEEPER_LOGISTICS",
+      "mode_id": "LEARN",
+      "title": "물류·장부 흐름 배우기",
+      "npc_id": "NPC_STOREKEEPER",
+      "npc_name": "요안나",
+      "catalog_index": 34,
+      "catalog_line": 1098,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_INTUITION": 20
+        },
+        "xp_vector": {
+          "PRED": 20
+        },
+        "total_xp": 20,
+        "familiarity_gain": 4,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": -60,
+          "energy_cost": 24,
+          "fatigue_delta": 6,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 3,
+          "kind_name": "RelationStage",
+          "required_evidence_id": "",
+          "required_relation_stage": 2,
+          "required_trust_stars": 0,
+          "meaning": "서사 Stage 이상이며 Stage2 이상은 비어 있지 않고 유효한 TrustEvidence 필요",
+          "lock_reason": "믿고 맡기는 사이 이상 필요",
+          "unlock_hint": "창고지기와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "요안나_배우기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_INTUITION": 28,
+          "STAT_KNOWLEDGE": 6,
+          "STAT_OBSERVATION": 6
+        },
+        "xp_vector": {
+          "PRED": 28,
+          "KNOW": 6,
+          "OBS": 6
+        },
+        "total_xp": 40,
+        "gate": {
+          "status": "V9_RECOMMENDATION_NOT_GLOBAL_OWNER_LOCK",
+          "kind": "TrustQuestStars",
+          "required_trust_stars": 1,
+          "additional_prior_visit_requirement": false,
+          "same_half_future_star_can_unlock_confirmed_later_lesson": false
+        },
+        "gate_display": "실제 첫 신뢰의뢰 인계 후 ★1; 별도 일반방문 조건 추가 안 함",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "PRED": "출고시각·목적지·보관조건을 읽어 다음 배치를 예상한다.",
+          "KNOW": "장부·물류 규칙과 보관 조건을 이해한다.",
+          "OBS": "물자와 수량표·현장 상태를 대조한다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 20,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": false,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_LEARN_COACHMAN_CART_ROUTE",
+      "mode_id": "LEARN",
+      "title": "수레·길 판단 배우기",
+      "npc_id": "NPC_COACHMAN",
+      "npc_name": "가이오",
+      "catalog_index": 35,
+      "catalog_line": 1127,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_AGILITY": 28,
+          "STAT_OBSERVATION": 6,
+          "STAT_INTUITION": 6
+        },
+        "xp_vector": {
+          "AGI": 28,
+          "OBS": 6,
+          "PRED": 6
+        },
+        "total_xp": 40,
+        "familiarity_gain": 4,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": -60,
+          "energy_cost": 24,
+          "fatigue_delta": 6,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 5,
+          "kind_name": "TrustQuestStars",
+          "required_evidence_id": "",
+          "required_relation_stage": 0,
+          "required_trust_stars": 1,
+          "meaning": "실제 신뢰 의뢰 완료 원장의 NPC별 별 수로 검사; 구 Stage/증거 수와 분리",
+          "lock_reason": "가이오 신뢰 ★1 필요",
+          "unlock_hint": "가이오의 첫 신뢰 의뢰 ‘말이 쉴 자리’를 마치면 배울 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "가이오_배우기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_AGILITY": 28,
+          "STAT_OBSERVATION": 6,
+          "STAT_INTUITION": 6
+        },
+        "xp_vector": {
+          "AGI": 28,
+          "OBS": 6,
+          "PRED": 6
+        },
+        "total_xp": 40,
+        "gate": {
+          "status": "V9_RECOMMENDATION_NOT_GLOBAL_OWNER_LOCK",
+          "kind": "TrustQuestStars",
+          "required_trust_stars": 1,
+          "additional_prior_visit_requirement": false,
+          "same_half_future_star_can_unlock_confirmed_later_lesson": false
+        },
+        "gate_display": "실제 첫 신뢰의뢰 인계 후 ★1; 별도 일반방문 조건 추가 안 함",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "AGI": "현행 기민 주축을 유지한다. 길을 읽는 설명만으로 끝내지 않고 속도·진로 조절을 실제 연습하는 장면이 필요하다.",
+          "OBS": "바퀴·말의 반응·노면 상태를 확인한다.",
+          "PRED": "짐과 길 상태에 따른 흔들림·안전한 경로를 예상한다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 0,
+        "xp_vector_matches": true,
+        "recommended_gate_matches_current": true,
+        "already_implemented_v9_scope": true,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_LEARN_MERCHANT_TRADE_JUDGMENT",
+      "mode_id": "LEARN",
+      "title": "가격·교역 판단 배우기",
+      "npc_id": "NPC_MERCHANT",
+      "npc_name": "루디아",
+      "catalog_index": 36,
+      "catalog_line": 1166,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_INTUITION": 20
+        },
+        "xp_vector": {
+          "PRED": 20
+        },
+        "total_xp": 20,
+        "familiarity_gain": 4,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": -60,
+          "energy_cost": 24,
+          "fatigue_delta": 6,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 3,
+          "kind_name": "RelationStage",
+          "required_evidence_id": "",
+          "required_relation_stage": 2,
+          "required_trust_stars": 0,
+          "meaning": "서사 Stage 이상이며 Stage2 이상은 비어 있지 않고 유효한 TrustEvidence 필요",
+          "lock_reason": "믿고 맡기는 사이 이상 필요",
+          "unlock_hint": "시장상인과 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "루디아_배우기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_INTUITION": 28,
+          "STAT_KNOWLEDGE": 6,
+          "STAT_EMPATHY": 6
+        },
+        "xp_vector": {
+          "PRED": 28,
+          "KNOW": 6,
+          "EMP": 6
+        },
+        "total_xp": 40,
+        "gate": {
+          "status": "V9_RECOMMENDATION_NOT_GLOBAL_OWNER_LOCK",
+          "kind": "TrustQuestStars",
+          "required_trust_stars": 1,
+          "additional_prior_visit_requirement": false,
+          "same_half_future_star_can_unlock_confirmed_later_lesson": false
+        },
+        "gate_display": "실제 첫 신뢰의뢰 인계 후 ★1; 별도 일반방문 조건 추가 안 함",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "PRED": "가격·필요·대체품을 연결해 거래 상황을 판단한다.",
+          "KNOW": "가격표·원가·대체품의 정보를 이해한다.",
+          "EMP": "누가 왜 찾는지를 듣고 필요를 파악한다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 20,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": false,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_LEARN_INSTRUCTOR_STAMINA_BASIC",
+      "mode_id": "LEARN",
+      "title": "기초 체력훈련 배우기",
+      "npc_id": "NPC_INSTRUCTOR",
+      "npc_name": "디도",
+      "catalog_index": 37,
+      "catalog_line": 1195,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_STAMINA": 20
+        },
+        "xp_vector": {
+          "STA": 20
+        },
+        "total_xp": 20,
+        "familiarity_gain": 4,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": -60,
+          "energy_cost": 24,
+          "fatigue_delta": 6,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 0,
+          "kind_name": "None",
+          "required_evidence_id": "",
+          "required_relation_stage": 0,
+          "required_trust_stars": 0,
+          "meaning": "추가 접근조건 없음",
+          "lock_reason": "",
+          "unlock_hint": ""
+        }
+      },
+      "v9_proposal": {
+        "name": "디도_배우기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_STAMINA": 28,
+          "STAT_AGILITY": 6,
+          "STAT_OBSERVATION": 6
+        },
+        "xp_vector": {
+          "STA": 28,
+          "AGI": 6,
+          "OBS": 6
+        },
+        "total_xp": 40,
+        "gate": {
+          "status": "V9_RECOMMENDATION_NOT_GLOBAL_OWNER_LOCK",
+          "kind": "None",
+          "required_trust_stars": 0,
+          "additional_prior_visit_requirement": false,
+          "same_half_future_star_can_unlock_confirmed_later_lesson": false
+        },
+        "gate_display": "디도: 관계·방문 무관 유지",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "STA": "기초 체력훈련의 자세·호흡·반복 유지가 주28이다.",
+          "AGI": "균형과 동작 연결을 보조로 둔다.",
+          "OBS": "자세가 무너지기 전 징후를 확인하는 관찰을 보조로 둔다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 20,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": true,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_LEARN_HUNTER_READ_TRACKS",
+      "mode_id": "LEARN",
+      "title": "흔적 읽기 배우기",
+      "npc_id": "NPC_HUNTER",
+      "npc_name": "에단",
+      "catalog_index": 38,
+      "catalog_line": 1224,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_OBSERVATION": 20
+        },
+        "xp_vector": {
+          "OBS": 20
+        },
+        "total_xp": 20,
+        "familiarity_gain": 4,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": -60,
+          "energy_cost": 24,
+          "fatigue_delta": 6,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 3,
+          "kind_name": "RelationStage",
+          "required_evidence_id": "",
+          "required_relation_stage": 2,
+          "required_trust_stars": 0,
+          "meaning": "서사 Stage 이상이며 Stage2 이상은 비어 있지 않고 유효한 TrustEvidence 필요",
+          "lock_reason": "믿고 맡기는 사이 이상 필요",
+          "unlock_hint": "사냥꾼과 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "에단_배우기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_OBSERVATION": 28,
+          "STAT_INTUITION": 6,
+          "STAT_KNOWLEDGE": 6
+        },
+        "xp_vector": {
+          "OBS": 28,
+          "PRED": 6,
+          "KNOW": 6
+        },
+        "total_xp": 40,
+        "gate": {
+          "status": "V9_RECOMMENDATION_NOT_GLOBAL_OWNER_LOCK",
+          "kind": "TrustQuestStars",
+          "required_trust_stars": 1,
+          "additional_prior_visit_requirement": false,
+          "same_half_future_star_can_unlock_confirmed_later_lesson": false
+        },
+        "gate_display": "실제 첫 신뢰의뢰 인계 후 ★1; 별도 일반방문 조건 추가 안 함",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "OBS": "발자국·가지·바람 흔적을 함께 읽고 모순을 제외한다.",
+          "PRED": "흔적 방향·간격으로 다음 이동을 예상한다.",
+          "KNOW": "흔적의 종류와 생성 조건에 대한 지식을 보조로 둔다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 20,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": false,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_LEARN_INNKEEPER_GUEST_OPERATIONS",
+      "mode_id": "LEARN",
+      "title": "손님 응대·운영 배우기",
+      "npc_id": "NPC_INNKEEPER",
+      "npc_name": "마르다",
+      "catalog_index": 39,
+      "catalog_line": 1253,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_EMPATHY": 20
+        },
+        "xp_vector": {
+          "EMP": 20
+        },
+        "total_xp": 20,
+        "familiarity_gain": 4,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": -60,
+          "energy_cost": 24,
+          "fatigue_delta": 6,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 3,
+          "kind_name": "RelationStage",
+          "required_evidence_id": "",
+          "required_relation_stage": 2,
+          "required_trust_stars": 0,
+          "meaning": "서사 Stage 이상이며 Stage2 이상은 비어 있지 않고 유효한 TrustEvidence 필요",
+          "lock_reason": "믿고 맡기는 사이 이상 필요",
+          "unlock_hint": "여관주인과 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "마르다_배우기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_EMPATHY": 28,
+          "STAT_OBSERVATION": 6,
+          "STAT_INTUITION": 6
+        },
+        "xp_vector": {
+          "EMP": 28,
+          "OBS": 6,
+          "PRED": 6
+        },
+        "total_xp": 40,
+        "gate": {
+          "status": "V9_RECOMMENDATION_NOT_GLOBAL_OWNER_LOCK",
+          "kind": "TrustQuestStars",
+          "required_trust_stars": 1,
+          "additional_prior_visit_requirement": false,
+          "same_half_future_star_can_unlock_confirmed_later_lesson": false
+        },
+        "gate_display": "실제 첫 신뢰의뢰 인계 후 ★1; 별도 일반방문 조건 추가 안 함",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "EMP": "말보다 손님의 상태와 필요에 맞춰 응대하는 공감을 주로 둔다.",
+          "OBS": "공간·짐자리·사람 상태를 확인한다.",
+          "PRED": "사람이 몰릴 시각과 다음 준비를 예상하는 보조 과제를 둔다. 역할배치 없는 기본수업을 통솔훈련으로 간주하지 않는다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 20,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": false,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_LEARN_MUSICIAN_COMPOSE_PERFORMANCE",
+      "mode_id": "LEARN",
+      "title": "연주·이야기 구성 배우기",
+      "npc_id": "NPC_MUSICIAN",
+      "npc_name": "로다",
+      "catalog_index": 40,
+      "catalog_line": 1282,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_CREATIVITY": 20
+        },
+        "xp_vector": {
+          "CREA": 20
+        },
+        "total_xp": 20,
+        "familiarity_gain": 4,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": -60,
+          "energy_cost": 24,
+          "fatigue_delta": 6,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 3,
+          "kind_name": "RelationStage",
+          "required_evidence_id": "",
+          "required_relation_stage": 2,
+          "required_trust_stars": 0,
+          "meaning": "서사 Stage 이상이며 Stage2 이상은 비어 있지 않고 유효한 TrustEvidence 필요",
+          "lock_reason": "믿고 맡기는 사이 이상 필요",
+          "unlock_hint": "악사와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "로다_배우기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_CREATIVITY": 28,
+          "STAT_EMPATHY": 6,
+          "STAT_OBSERVATION": 6
+        },
+        "xp_vector": {
+          "CREA": 28,
+          "EMP": 6,
+          "OBS": 6
+        },
+        "total_xp": 40,
+        "gate": {
+          "status": "V9_RECOMMENDATION_NOT_GLOBAL_OWNER_LOCK",
+          "kind": "TrustQuestStars",
+          "required_trust_stars": 1,
+          "additional_prior_visit_requirement": false,
+          "same_half_future_star_can_unlock_confirmed_later_lesson": false
+        },
+        "gate_display": "실제 첫 신뢰의뢰 인계 후 ★1; 별도 일반방문 조건 추가 안 함",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "CREA": "감정·이야기·곡 사이 흐름을 음악으로 구성한다.",
+          "EMP": "곡의 감정과 사람들의 반응을 이해한다.",
+          "OBS": "악기교체·쉬는 구간·관객 흐름을 살피는 보조 과제를 둔다. 합주 지휘를 실제로 맡는 수업은 별도다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 20,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": false,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    },
+    {
+      "activity_id": "ACT_LEARN_SCRIBE_COMPARE_RECORDS",
+      "mode_id": "LEARN",
+      "title": "기록 대조 배우기",
+      "npc_id": "NPC_SCRIBE",
+      "npc_name": "바룩",
+      "catalog_index": 41,
+      "catalog_line": 1311,
+      "current": {
+        "xp_parts_stat_ids": {
+          "STAT_KNOWLEDGE": 20
+        },
+        "xp_vector": {
+          "KNOW": 20
+        },
+        "total_xp": 20,
+        "familiarity_gain": 4,
+        "resources": {
+          "gold_kind": "fixed_delta",
+          "base_gold_delta": -60,
+          "energy_cost": 24,
+          "fatigue_delta": 6,
+          "efficiency_stat_id": "",
+          "override_gold": false,
+          "resource_binding_exists": true
+        },
+        "gate": {
+          "kind": 3,
+          "kind_name": "RelationStage",
+          "required_evidence_id": "",
+          "required_relation_stage": 2,
+          "required_trust_stars": 0,
+          "meaning": "서사 Stage 이상이며 Stage2 이상은 비어 있지 않고 유효한 TrustEvidence 필요",
+          "lock_reason": "믿고 맡기는 사이 이상 필요",
+          "unlock_hint": "서기관과 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+        }
+      },
+      "v9_proposal": {
+        "name": "바룩_배우기",
+        "source_status_text": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented",
+        "xp_parts_stat_ids": {
+          "STAT_KNOWLEDGE": 28,
+          "STAT_OBSERVATION": 6,
+          "STAT_INTUITION": 6
+        },
+        "xp_vector": {
+          "KNOW": 28,
+          "OBS": 6,
+          "PRED": 6
+        },
+        "total_xp": 40,
+        "gate": {
+          "status": "V9_RECOMMENDATION_NOT_GLOBAL_OWNER_LOCK",
+          "kind": "TrustQuestStars",
+          "required_trust_stars": 1,
+          "additional_prior_visit_requirement": false,
+          "same_half_future_star_can_unlock_confirmed_later_lesson": false
+        },
+        "gate_display": "실제 첫 신뢰의뢰 인계 후 ★1; 별도 일반방문 조건 추가 안 함",
+        "resource_change": "None: preserve the related current resource rules, wage-year/efficiency policy, and frozen confirmed-plan costs",
+        "rationales": {
+          "KNOW": "시기·출처·작성자·원문을 대조하는 지식을 주로 둔다.",
+          "OBS": "서로 다른 기록과 불확실한 부분을 찾는다.",
+          "PRED": "출처와 시기 관계를 통해 누락 원인·순서를 추론하는 확장 과제를 보조로 명시해야 한다."
+        },
+        "actual_performance_required": true
+      },
+      "comparison": {
+        "xp_total_delta": 20,
+        "xp_vector_matches": false,
+        "recommended_gate_matches_current": false,
+        "already_implemented_v9_scope": false,
+        "registration_change_needed": false
+      }
+    }
+  ],
+  "unregistered_v9_training_proposals": [
+    {
+      "name": "신규_반복작업",
+      "mode": "train",
+      "owner": null,
+      "owner_npc_id": null,
+      "activity_id": null,
+      "title": "반복작업",
+      "main_stat": "STA",
+      "xp": [
+        8,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "STA": 8,
+        "AGI": 4,
+        "DEX": 4
+      },
+      "rationales": {
+        "scene": "반복 운반·정리 작업에서 버티는 체력,몸을 옮기는 기민,물건을 맞춰 다루는 재주를 함께 사용한다."
+      },
+      "status": "previously proposed training addition; not an actual card/StableID; year2release is a separate campaign assumption"
+    },
+    {
+      "name": "신규_현장가설",
+      "mode": "train",
+      "owner": null,
+      "owner_npc_id": null,
+      "activity_id": null,
+      "title": "현장가설",
+      "main_stat": "PRED",
+      "xp": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        8,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "KNOW": 4,
+        "OBS": 4,
+        "PRED": 8
+      },
+      "rationales": {
+        "scene": "관측한 사실과 지식으로 다음 변화·위치를 가정하고 확인한다. 통찰3능력의 현장 실습이다."
+      },
+      "status": "previously proposed training addition; not an actual card/StableID; year2release is a separate campaign assumption"
+    }
+  ],
+  "unregistered_optional_cooperative_proposals": [
+    {
+      "name": "마르다_공동준비",
+      "mode": "work",
+      "owner": "마르다",
+      "owner_npc_id": "NPC_INNKEEPER",
+      "activity_id": null,
+      "draft_activity_id": "ACT_WORK_INNKEEPER_COORDINATE_SHARED_PREP",
+      "title": "공동 식탁·객실 준비",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        10,
+        0
+      ],
+      "reward_parts": {
+        "LEAD": 10,
+        "EMP": 4
+      },
+      "required_scene": "플레이어가 실제 동료들과 식탁·객실 준비를 함께 하며 맡을 일과 준비 순서를 조율한다.",
+      "rationale": "기본 객실·식탁 준비의 공감 주축은 유지하고, 실제 참여자의 역할을 나누는 별도 변형에서만 통솔을 부여한다.",
+      "status": "Separate proposed unregistered action; excluded from base29 and base numerical diagnostics",
+      "configuration_tags_proposed": [
+        "V9_PROPOSED_COOPERATIVE",
+        "REQUIRES_TRUST_STAR_2",
+        "REQUIRES_REAL_SHARED_SCENE"
+      ],
+      "minimum_trust_stars_proposal": 2,
+      "first_successful_owner_visit_required_for_work_proposal": true,
+      "earliest_after_visit": "following half-month, matching basic work rule",
+      "needs_real_other_participants": true,
+      "cast_authored": false,
+      "gold_income_base": 12,
+      "gold_cost": 0,
+      "fatigue_delta": 6,
+      "energy_cost": 23,
+      "proposed_affinity_gain": 2,
+      "current_related_basic_card_affinity_gain": 1,
+      "resource_policy": "Same base wage, fee, energy and fatigue as the related existing basic action; no extra XP multiplier"
+    },
+    {
+      "name": "로다_합동리허설",
+      "mode": "work",
+      "owner": "로다",
+      "owner_npc_id": "NPC_MUSICIAN",
+      "activity_id": null,
+      "draft_activity_id": "ACT_WORK_MUSICIAN_GROUP_REHEARSAL",
+      "title": "합동 리허설 준비",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        4
+      ],
+      "reward_parts": {
+        "LEAD": 10,
+        "CREA": 4
+      },
+      "required_scene": "플레이어가 실제 연주·노래 참여자들의 들어오는 순서와 신호를 맞춰 리허설을 진행한다.",
+      "rationale": "악기·의자·악보 정리만으로 통솔을 주지 않는다. 함께 하는 사람의 시작·교대·마무리를 조율하는 별도 일이다.",
+      "status": "Separate proposed unregistered action; excluded from base29 and base numerical diagnostics",
+      "configuration_tags_proposed": [
+        "V9_PROPOSED_COOPERATIVE",
+        "REQUIRES_TRUST_STAR_2",
+        "REQUIRES_REAL_SHARED_SCENE"
+      ],
+      "minimum_trust_stars_proposal": 2,
+      "first_successful_owner_visit_required_for_work_proposal": true,
+      "earliest_after_visit": "following half-month, matching basic work rule",
+      "needs_real_other_participants": true,
+      "cast_authored": false,
+      "gold_income_base": 11,
+      "gold_cost": 0,
+      "fatigue_delta": 4,
+      "energy_cost": 23,
+      "proposed_affinity_gain": 2,
+      "current_related_basic_card_affinity_gain": 1,
+      "resource_policy": "Same base wage, fee, energy and fatigue as the related existing basic action; no extra XP multiplier"
+    },
+    {
+      "name": "마르다_준비역할배우기",
+      "mode": "learn",
+      "owner": "마르다",
+      "owner_npc_id": "NPC_INNKEEPER",
+      "activity_id": null,
+      "draft_activity_id": "ACT_LEARN_INNKEEPER_PREP_ROLE_ASSIGNMENT",
+      "title": "공동 준비의 역할 나누기 배우기",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        6,
+        28,
+        0
+      ],
+      "reward_parts": {
+        "LEAD": 28,
+        "EMP": 6,
+        "OBS": 6
+      },
+      "required_scene": "공동 준비에 참여한 사람들의 상태와 공간 동선을 보고 일을 나눈 뒤 함께 점검한다.",
+      "rationale": "역할·순서 조율이 통솔, 참여자의 상태 파악이 공감, 공간과 준비 상태 확인이 관찰이다.",
+      "status": "Separate proposed unregistered action; excluded from base29 and base numerical diagnostics",
+      "configuration_tags_proposed": [
+        "V9_PROPOSED_COOPERATIVE",
+        "REQUIRES_TRUST_STAR_2",
+        "REQUIRES_REAL_SHARED_SCENE"
+      ],
+      "minimum_trust_stars_proposal": 2,
+      "first_successful_owner_visit_required_for_work_proposal": false,
+      "earliest_after_visit": null,
+      "needs_real_other_participants": true,
+      "cast_authored": false,
+      "gold_income_base": 0,
+      "gold_cost": 60,
+      "fatigue_delta": 6,
+      "energy_cost": 24,
+      "proposed_affinity_gain": 4,
+      "current_related_basic_card_affinity_gain": 1,
+      "resource_policy": "Same base wage, fee, energy and fatigue as the related existing basic action; no extra XP multiplier"
+    },
+    {
+      "name": "로다_공동후렴배우기",
+      "mode": "learn",
+      "owner": "로다",
+      "owner_npc_id": "NPC_MUSICIAN",
+      "activity_id": null,
+      "draft_activity_id": "ACT_LEARN_MUSICIAN_GROUP_CHORUS",
+      "title": "함께 부르는 후렴 맞추기 배우기",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        28,
+        6
+      ],
+      "reward_parts": {
+        "LEAD": 28,
+        "EMP": 6,
+        "CREA": 6
+      },
+      "required_scene": "실제 참여자와 함께 후렴의 들어오는 순서·호흡·신호를 정하고 시연해 본다.",
+      "rationale": "집단의 시작과 신호 조율이 통솔, 참여자의 호흡·감정 읽기가 공감, 후렴 변주의 구성이 창의다.",
+      "status": "Separate proposed unregistered action; excluded from base29 and base numerical diagnostics",
+      "configuration_tags_proposed": [
+        "V9_PROPOSED_COOPERATIVE",
+        "REQUIRES_TRUST_STAR_2",
+        "REQUIRES_REAL_SHARED_SCENE"
+      ],
+      "minimum_trust_stars_proposal": 2,
+      "first_successful_owner_visit_required_for_work_proposal": false,
+      "earliest_after_visit": null,
+      "needs_real_other_participants": true,
+      "cast_authored": false,
+      "gold_income_base": 0,
+      "gold_cost": 60,
+      "fatigue_delta": 6,
+      "energy_cost": 24,
+      "proposed_affinity_gain": 4,
+      "current_related_basic_card_affinity_gain": 1,
+      "resource_policy": "Same base wage, fee, energy and fatigue as the related existing basic action; no extra XP multiplier"
+    }
+  ],
+  "v9_gate_policy_original": {
+    "runtime_current": "Dido NPC_INSTRUCTOR basic lesson RequirementNone; other 11 require old RelationStage>=2 with valid Trust evidence. This is not proof of equivalence to two new trust stars. Actual work requires a successful visit in an earlier half-month.",
+    "recommended_v9_foundation_one_star": {
+      "status": "Initial operational proposal, not implemented or user-finalized",
+      "default_other_11_minimum_stars": 1,
+      "first_trust_fetch_actual_hand_in_required": true,
+      "Dido_basic_minimum_stars": 0,
+      "Dido_basic_relation_independent": true,
+      "Dido_prior_visit_requirement_added": false,
+      "lesson_xp": 40,
+      "lesson_gold": 60,
+      "basic_work_rule": "Keep actual prior successful visit; available from next half-month, without an added trust-star gate"
+    },
+    "comparison_two_star_bridge": {
+      "status": "Research comparator only; do not copy old Stage2 into two stars as fact",
+      "default_other_11_minimum_stars": 2,
+      "Dido_basic_minimum_stars": 0,
+      "lesson_xp": 40,
+      "lesson_gold": 60
+    },
+    "second_star": "Applied lesson/content variants retain 40 XP. Four optional cooperative actions are recommended at two stars; basic action primary axes remain unchanged.",
+    "third_star": "Closing manuscript, role payoff or mastery content; no automatic XP multiplier, free tuition or thirteenth unconditional Idro lesson."
+  },
+  "leadership_scope": {
+    "base29_entries": 0,
+    "optional_cooperative_status": "4 separate proposals, all unregistered, actual group participants/scenes required, not included in base29 diagnostics",
+    "friend_model_options": [
+      {
+        "name": "친구_지형산책",
+        "mode": "friend",
+        "owner": null,
+        "xp": [
+          4,
+          0,
+          0,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "친구_이야기구성",
+        "mode": "friend",
+        "owner": null,
+        "xp": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          4
+        ]
+      },
+      {
+        "name": "친구_약속정리",
+        "mode": "friend",
+        "owner": null,
+        "xp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          4,
+          0
+        ]
+      }
+    ],
+    "friend_actual_catalog_cards": 0,
+    "warning": "Friend Promise Arrangement gives LEAD4 in the model. It is not an actual registered card here. v10 chiefly books Story Composition (LEAD0), and event XP/cast are separate model controls. Do not claim no leadership before two stars."
+  },
+  "conflicts": [
+    {
+      "id": "MIXED_GLOBAL_BASELINE",
+      "priority": "P0",
+      "finding": "현재 수련8·일10·대부분 수업20, 가이오만40/★1. v9 전역40/14/16/1305 계산안과 현재 생산 수치가 혼재한다.",
+      "action": "이 기준표를 제작용 입력으로 사용하되 전역 채택 및 적용 시점을 별도로 확정한다."
+    },
+    {
+      "id": "GROWTH_AND_FROZEN_SAVE",
+      "priority": "P0",
+      "finding": "성장곡선은 실제2700, 제안1305. 현재(value,잔여XP)와 확정 계획/보상 영수증을 새 공식에 그대로 검증하면 복원 실패 가능.",
+      "action": "신규회차·기존 회차·이미 확정된 계획의 성장규칙 버전/변환 계약을 구현 전에 정한다."
+    },
+    {
+      "id": "LEGACY_GATE_REMAINING10",
+      "priority": "P0",
+      "finding": "가이오를 제외한 잠금 수업10개는 아직 Stage2+TrustEvidence. 새 별을 Stage 숫자로 복사하면 서사·수업 게이트가 충돌한다.",
+      "action": "새 NPC별 첫 의뢰 실제 완료→★1 수업 평가로 명시 연결. 디도 예외와 구 확정 수업 영수증 보존."
+    },
+    {
+      "id": "SAME_HALF_GATING",
+      "priority": "P0",
+      "finding": "계획은 네 칸을 확정 시점에 검사한다. 앞 탐방에서 얻을 미래★1로 뒤 수업을 예약할 수 없다.",
+      "action": "새 해금은 다음 편집 가능한 계획에서 표시. 이미 확정된 계획은 비용/XP/영수증을 일괄 교체하지 않는다."
+    },
+    {
+      "id": "SEMANTIC_SECONDARY_XP",
+      "priority": "P1",
+      "finding": "보조XP는 자동 보너스가 아니라 실제 수행 근거가 있는 고정 배분. 가이오/브나야는 이동·위치조절, 바룩 예측6은 출처/시기/순서 추론 과제를 원고에 포함할 때의 제안.",
+      "action": "원고·수행 기록과 배분을 대조하고 실제로 하지 않은 행동 XP를 지급하지 않는다."
+    },
+    {
+      "id": "LEADERSHIP_SCOPE",
+      "priority": "P1",
+      "finding": "기본29(현27+미등록수련2)에 통솔XP가 없다. 그러나 친구_약속정리 모형에 통솔4가 있고 Core/계절의 실제 참여 행동도 별도 출처다.",
+      "action": "통솔은★2 이후에만 오른다고 단정하지 않는다. 친구·사건·협동 경로를 각각 실제 콘텐츠와 매핑한다."
+    },
+    {
+      "id": "WORK8_NOT32",
+      "priority": "P1",
+      "finding": "현 카탈로그 WORK는8개 ID다. NPC당4개씩 총32개 독립 활동이 실제 등록됐다는 증거가 이 카탈로그에는 없다.",
+      "action": "기존8개 전체를 이번 표에 포함. 별도32업무 제작을 완료했다고 추정하거나 신규ID를 생성하지 않는다."
+    },
+    {
+      "id": "MODEL_ECONOMY_NOT_CURRENT",
+      "priority": "P1",
+      "finding": "v9/v10 모델은 임금 효율 보너스 제외·책50G 혼합 예약비·일회 상자 수입·현재 강제 경제가이드/60G 제외 조건을 사용했다.",
+      "action": "실제 자원식·가이드·현재 품목 가격·구현된 수입만 넣은 대조표로 재검산한다."
+    },
+    {
+      "id": "HISTORIC_V9_CURRENT_LABELS",
+      "priority": "P1",
+      "finding": "v9 JSON의 current_runtime affinity1/가이오20·구Stage/Save20 설명은 당시 조사 상태다. 현재 친밀 일2·배움4·가이오40/★1·Save21과 구분해야 한다.",
+      "action": "v9 원문은 보존하고 현재 칼럼은 현 에셋/코드에서 별도 추출한다."
+    }
+  ],
+  "validation": {
+    "yaml_structurally_parsed": true,
+    "resource_bindings_for_all27": true,
+    "one_to_one_v9_mapping27": true,
+    "counts_asserted": true,
+    "proposal_totals_asserted": true,
+    "game_files_unchanged": true,
+    "unity_executed": false,
+    "user_save_access": false,
+    "editor_control_used": false,
+    "notion_written": false
+  }
+}

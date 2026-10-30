@@ -1,0 +1,304 @@
+UDT3 v18 — 등록 의뢰 조건 및 화면 문구 전문
+문서 추출본: 실제 등록 정의와 CreateSystem 문자열을 펼쳤으며, Unity 시험이나 게임 진행은 추가 실행하지 않았습니다.
+원본 프로젝트 소스·사용자 저장은 변경하지 않았습니다. 이 작업의 신규 산출물은 이 TXT와 registered_contracts.json 두 파일입니다.
+
+범위: 기획39개 중 대표5개 등록(기존 가이오1 보존 + 신규4개). 나머지34개는 구현하지 않았습니다.
+신규 영구 ID는 사용자가 위임한 신규 ID 권한과 승인된 C 대표 범위에 따라 채택했습니다. MODEL_* 계산 ID를 생산 ID로 복사한 것이 아닙니다.
+신규4건의 NPC 대사는 창작하지 않았습니다. 모든 생성 본문은 화자 「연출」인 시스템 안내입니다.
+완료 친밀은 공통 +2 요청이며 상한100까지 실제 증가분만 반영합니다. 별 단계에 따른 +3/+4 증폭은 없습니다.
+현재 가이오·후람 기본수업만 연결되어 있으며, 중급·고급 수업과 이드로 수업은 등록하지 않았습니다.
+아래9노드는 조건별 생성 가능한 본문 전체이며, 한 플레이에서9개 화면이 모두 순차 출력된다는 뜻이 아닙니다.
+최신 공통 템플릿의 한글 종성 기준 조사 처리를 반영했습니다. 실제 생성값은 「2개가/2개를」「4개가/4개를」「4묶음이/4묶음을」입니다.
+
+보존 원고: D:\unity\project\UDT3\UDT3\Assets\_UDT3\Resources\TrustQuests\GaiusFirstTrust.json
+Resources 키: TrustQuests/GaiusFirstTrust
+SHA256: 45081fa4635467aba78eee4896ea095f669eade71e6c7aa05343c94af0c0ed89
+source_before.json의 기준 SHA256과 일치: true
+가이오1 대사 전문은 이 문서에 복제하지 않고 위 원문 경로와 보존 해시를 참조합니다.
+
+================================================================
+가이오 / 1단계 / 「말이 쉴 자리」
+의뢰 ID: QUEST_GAIUS_TRUST_01
+NPC ID: NPC_COACHMAN
+정의 버전: 1 / 정의 해시: bb0c6e467ff569c918353bfc6c5c23de45d053f74cafa95ed51ba8133dc2882b
+도착 조건: 친밀도 30 이상
+선행 완료: 없음
+요구품: 부드러운 마른풀 3묶음 / RESOURCE_SOFT_DRY_GRASS
+목표 지역: 서쪽 초장 / W1
+인계 장면 ID: DLG_COACHMAN_TRUST_01_HANDOVER
+완료: 실제 물품 차감 및 해당 단계 신뢰 별 / 친밀 +2 요청(상한100)
+정의의 요청 문구: 부드러운 마른풀 3묶음
+기존 기본수업: 수레·길 판단 배우기 / ACT_LEARN_COACHMAN_CART_ROUTE
+중급·고급 수업: 등록 없음
+본문: 기존 Resource JSON을 그대로 사용. 위 원문 경로·SHA256 참조.
+
+================================================================
+가이오 / 2단계 / 「묶는 줄도 닳으니까」
+의뢰 ID: QUEST_GAIUS_TRUST_02
+NPC ID: NPC_COACHMAN
+정의 버전: 1 / 정의 해시: 9730d9a0af01c8972147f7df078dc77ebfc83abd67fea9bc3ee1f41963b4921d
+도착 조건: 친밀도 60 이상
+선행 완료: QUEST_GAIUS_TRUST_01
+요구품: 두꺼운 섬유줄기 4묶음 / RESOURCE_THICK_FIBER_STALKS
+목표 지역: 남쪽 광야 / S2
+인계 장면 ID: DLG_COACHMAN_TRUST_02_HANDOVER
+완료: 실제 물품 차감 및 해당 단계 신뢰 별 / 친밀 +2 요청(상한100)
+정의의 요청 문구: 두꺼운 섬유줄기 4묶음
+기존 기본수업: 없음
+중급·고급 수업: 등록 없음
+원고 방식: 승인 전문 미존재 → CreateSystem의 사실 안내. CompletionText = null.
+
+[request_received]
+화자: 연출
+내용:
+가이오의 의뢰 「묶는 줄도 닳으니까」
+남쪽 광야에서 두꺼운 섬유줄기 4묶음 확보
+
+[request_reminder]
+화자: 연출
+내용:
+남쪽 광야 · 두꺼운 섬유줄기 4묶음
+
+[insufficient]
+화자: 연출
+내용:
+인계할 물품이 부족합니다.
+두꺼운 섬유줄기 4묶음이 필요합니다.
+
+[stock_ready]
+화자: 연출
+내용:
+필요한 물품을 보유하고 있습니다.
+두꺼운 섬유줄기 4묶음
+
+[before_handoff]
+화자: 연출
+내용:
+가이오에게 두꺼운 섬유줄기 4묶음을 인계합니다.
+인계한 물품은 보관 수량에서 차감됩니다.
+
+[completed]
+화자: 연출
+내용:
+의뢰 「묶는 줄도 닳으니까」를 완료했습니다.
+
+[revisit]
+화자: 연출
+내용:
+완료한 의뢰입니다.
+
+[lesson_intro]
+화자: 연출
+내용:
+얻은 신뢰는 관계도에서 확인할 수 있습니다.
+
+[leave_without_change]
+화자: 연출
+내용:
+물품을 인계하지 않았습니다.
+
+================================================================
+후람 / 1단계 / 「손잡이를 다시 잡으려면」
+의뢰 ID: QUEST_HURAM_TRUST_01
+NPC ID: NPC_BLACKSMITH
+정의 버전: 1 / 정의 해시: 66f9a5c4649355bae640f9547fad5bded46f5e5b6d12f2e7d3f6f4d3f4578903
+도착 조건: 친밀도 30 이상
+선행 완료: 없음
+요구품: 송진 덩이 2개 / RESOURCE_RESIN_LUMPS
+목표 지역: 동쪽 숲길 / E2
+인계 장면 ID: DLG_BLACKSMITH_TRUST_01_HANDOVER
+완료: 실제 물품 차감 및 해당 단계 신뢰 별 / 친밀 +2 요청(상한100)
+정의의 요청 문구: 송진 덩이 2개
+기존 기본수업: 철제 고리 제작 배우기 / ACT_LEARN_BLACKSMITH_FORGE_RING
+중급·고급 수업: 등록 없음
+원고 방식: 승인 전문 미존재 → CreateSystem의 사실 안내. CompletionText = null.
+
+[request_received]
+화자: 연출
+내용:
+후람의 의뢰 「손잡이를 다시 잡으려면」
+동쪽 숲길에서 송진 덩이 2개 확보
+
+[request_reminder]
+화자: 연출
+내용:
+동쪽 숲길 · 송진 덩이 2개
+
+[insufficient]
+화자: 연출
+내용:
+인계할 물품이 부족합니다.
+송진 덩이 2개가 필요합니다.
+
+[stock_ready]
+화자: 연출
+내용:
+필요한 물품을 보유하고 있습니다.
+송진 덩이 2개
+
+[before_handoff]
+화자: 연출
+내용:
+후람에게 송진 덩이 2개를 인계합니다.
+인계한 물품은 보관 수량에서 차감됩니다.
+
+[completed]
+화자: 연출
+내용:
+의뢰 「손잡이를 다시 잡으려면」를 완료했습니다.
+
+[revisit]
+화자: 연출
+내용:
+완료한 의뢰입니다.
+
+[lesson_intro]
+화자: 연출
+내용:
+후람의 기본수업을 새 계획에 넣을 수 있습니다.
+
+[leave_without_change]
+화자: 연출
+내용:
+물품을 인계하지 않았습니다.
+
+================================================================
+이드로 / 1단계 / 「표지가 바람에 풀리지 않게」
+의뢰 ID: QUEST_IDRO_TRUST_01
+NPC ID: NPC_CHIEF
+정의 버전: 1 / 정의 해시: c7543956c9d2d84ebcb16bd09442a41c3cc714ef911b4faf459080a151d884dd
+도착 조건: 친밀도 30 이상
+선행 완료: 없음
+요구품: 질긴 풀줄기 3묶음 / RESOURCE_TOUGH_GRASS_STALKS
+목표 지역: 남쪽 초장 / S1
+인계 장면 ID: DLG_CHIEF_TRUST_01_HANDOVER
+완료: 실제 물품 차감 및 해당 단계 신뢰 별 / 친밀 +2 요청(상한100)
+정의의 요청 문구: 질긴 풀줄기 3묶음
+기존 기본수업: 없음
+중급·고급 수업: 등록 없음
+원고 방식: 승인 전문 미존재 → CreateSystem의 사실 안내. CompletionText = null.
+
+[request_received]
+화자: 연출
+내용:
+이드로의 의뢰 「표지가 바람에 풀리지 않게」
+남쪽 초장에서 질긴 풀줄기 3묶음 확보
+
+[request_reminder]
+화자: 연출
+내용:
+남쪽 초장 · 질긴 풀줄기 3묶음
+
+[insufficient]
+화자: 연출
+내용:
+인계할 물품이 부족합니다.
+질긴 풀줄기 3묶음이 필요합니다.
+
+[stock_ready]
+화자: 연출
+내용:
+필요한 물품을 보유하고 있습니다.
+질긴 풀줄기 3묶음
+
+[before_handoff]
+화자: 연출
+내용:
+이드로에게 질긴 풀줄기 3묶음을 인계합니다.
+인계한 물품은 보관 수량에서 차감됩니다.
+
+[completed]
+화자: 연출
+내용:
+의뢰 「표지가 바람에 풀리지 않게」를 완료했습니다.
+
+[revisit]
+화자: 연출
+내용:
+완료한 의뢰입니다.
+
+[lesson_intro]
+화자: 연출
+내용:
+얻은 신뢰는 관계도에서 확인할 수 있습니다.
+
+[leave_without_change]
+화자: 연출
+내용:
+물품을 인계하지 않았습니다.
+
+================================================================
+이드로 / 2단계 / 「비 맞는 게시판」
+의뢰 ID: QUEST_IDRO_TRUST_02
+NPC ID: NPC_CHIEF
+정의 버전: 1 / 정의 해시: cf9db4756ae503a0854bdcbe3e2bf59dc453434852f9875ed577f6c4e5b1966e
+도착 조건: 친밀도 60 이상
+선행 완료: QUEST_IDRO_TRUST_01
+요구품: 송진 덩이 4개 / RESOURCE_RESIN_LUMPS
+목표 지역: 동쪽 숲길 / E2
+인계 장면 ID: DLG_CHIEF_TRUST_02_HANDOVER
+완료: 실제 물품 차감 및 해당 단계 신뢰 별 / 친밀 +2 요청(상한100)
+정의의 요청 문구: 송진 덩이 4개
+기존 기본수업: 없음
+중급·고급 수업: 등록 없음
+원고 방식: 승인 전문 미존재 → CreateSystem의 사실 안내. CompletionText = null.
+
+[request_received]
+화자: 연출
+내용:
+이드로의 의뢰 「비 맞는 게시판」
+동쪽 숲길에서 송진 덩이 4개 확보
+
+[request_reminder]
+화자: 연출
+내용:
+동쪽 숲길 · 송진 덩이 4개
+
+[insufficient]
+화자: 연출
+내용:
+인계할 물품이 부족합니다.
+송진 덩이 4개가 필요합니다.
+
+[stock_ready]
+화자: 연출
+내용:
+필요한 물품을 보유하고 있습니다.
+송진 덩이 4개
+
+[before_handoff]
+화자: 연출
+내용:
+이드로에게 송진 덩이 4개를 인계합니다.
+인계한 물품은 보관 수량에서 차감됩니다.
+
+[completed]
+화자: 연출
+내용:
+의뢰 「비 맞는 게시판」를 완료했습니다.
+
+[revisit]
+화자: 연출
+내용:
+완료한 의뢰입니다.
+
+[lesson_intro]
+화자: 연출
+내용:
+얻은 신뢰는 관계도에서 확인할 수 있습니다.
+
+[leave_without_change]
+화자: 연출
+내용:
+물품을 인계하지 않았습니다.
+
+================================================================
+추출 근거 파일 및 SHA256
+D:\unity\project\UDT3\UDT3\Assets\_UDT3\Scripts\Core\TrustQuestDefinition.cs
+a147f86fd7633345b930af8d27ae9ab90a4c98a3b51140613e9e12435de440c7
+D:\unity\project\UDT3\UDT3\Assets\_UDT3\Scripts\Core\TrustQuestDialogueDefinition.cs
+31a8d32ceeb4fc56afd692afd46b47213ec740c3fefbb5d61481efcd3217148c
+D:\unity\project\UDT3\UDT3\Assets\_UDT3\Resources\TrustQuests\GaiusFirstTrust.json
+45081fa4635467aba78eee4896ea095f669eade71e6c7aa05343c94af0c0ed89
+D:\unity\project\UDT3\UDT3\Assets\_UDT3\Data\System\ActivityPlanCatalog.asset
+a387a26dac0858594aecdc376a77f12f3f82284955a307e027bfaa9e3d6c71c6

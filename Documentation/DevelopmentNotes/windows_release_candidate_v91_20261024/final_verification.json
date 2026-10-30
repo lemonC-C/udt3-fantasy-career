@@ -1,0 +1,90 @@
+{
+  "build": {
+    "status": "Succeeded",
+    "error": "",
+    "output": "D:/Temp/UDT3WindowsRC1_v91/UDT3Demo_RC1.exe",
+    "company": "DefaultCompany",
+    "product": "UDT3_Demo_RC1",
+    "version": "0.1.0-demo.rc1",
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 1004534570,
+    "seconds": 73.56463029999999,
+    "scenes": [
+      "Assets/_UDT3/Scenes/GameFlow/00_Boot.unity",
+      "Assets/_UDT3/Scenes/GameFlow/01_Title.unity",
+      "Assets/_UDT3/Scenes/GameFlow/02_CharacterCreation.unity",
+      "Assets/_UDT3/Scenes/GameFlow/03_Prologue.unity",
+      "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity",
+      "Assets/_UDT3/Scenes/InGame/10_Home.unity",
+      "Assets/_UDT3/Scenes/InGame/11_Visit.unity",
+      "Assets/_UDT3/Scenes/InGame/12_Results.unity",
+      "Assets/_UDT3/Scenes/InGame/13_CoreEvents.unity",
+      "Assets/_UDT3/Scenes/InGame/14_Combat.unity",
+      "Assets/_UDT3/Scenes/InGame/15_Exploration.unity",
+      "Assets/_UDT3/Scenes/InGame/16_Quests.unity",
+      "Assets/_UDT3/Scenes/InGame/17_SeasonEvents.unity",
+      "Assets/_UDT3/Scenes/InGame/18_ReturnEvents.unity"
+    ],
+    "options": "None",
+    "development": false,
+    "debugging": false,
+    "profiler": false,
+    "scope": "Local Windows release candidate, no temporary runtime probe, three smoke entrypoints Editor-only in owned clone. Human final QA pending."
+  },
+  "checks": {
+    "copiedRuntimeFilesMatchBuild": true,
+    "required:UDT3Demo_RC1.exe": true,
+    "required:UnityPlayer.dll": true,
+    "required:MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll": true,
+    "required:UDT3Demo_RC1_Data/globalgamemanagers": true,
+    "required:UDT3Demo_RC1_Data/Managed/Assembly-CSharp.dll": true
+  },
+  "archive": {
+    "zip": "N:\\개인\\0게임개발\\UDT3\\output\\windows_release_candidate_v91_20261024\\UDT3_Demo_RC1_Windows64.zip",
+    "bytes": 538395803,
+    "sha256": "76d722f2a0011f8367f80efc7e759280e83c4086048232eded12e840d55c05d0",
+    "crcTest": "PASS"
+  },
+  "cleanup": {
+    "absentFromPlayerAssembly": {
+      "WindowsV89Probe": true,
+      "WindowsV91Build": true,
+      "C01SequentialPlayerSmoke": true,
+      "C01ReworkPlayerSmoke": true,
+      "C01DirectPlayerSmoke": true
+    },
+    "cloneSettingsRestored": true,
+    "cloneSourcesRestored": true
+  },
+  "productionCloneComparison": {
+    "count": 2167,
+    "different": []
+  },
+  "runtimeLogSamples": {
+    "1280": {
+      "exceptionLines": [],
+      "urpShaderWarningLines": 22
+    },
+    "1920": {
+      "exceptionLines": [],
+      "urpShaderWarningLines": 22
+    }
+  },
+  "nativeInput": "Real Windows cursor/mouse events on owned foreground game window, NewGame -> CharacterCreation; no runtime probe. Not human physical device QA.",
+  "displayChecks": [
+    "1280x720 window Title and CharacterCreation",
+    "1920x1080 fullscreen Title"
+  ],
+  "limitations": [
+    "Not a fresh full-route play of this exact RC1; preceding full routes in v88 Editor and v89/v90 QA build remain separately scoped",
+    "URP post-processing runtime warnings remain",
+    "Human input/audio listening/frame pacing final QA remains",
+    "Ending wording approval reconciliation remains",
+    "Inactive title auxiliary menus remain as existing design"
+  ],
+  "gameSourceEdits": 0,
+  "userSaveWrites": 0,
+  "packageFileCountIncludingChecksum": 236,
+  "workflow": "T1-T3 approved75%;T4 final QA in progress; no whole-game completion percent"
+}

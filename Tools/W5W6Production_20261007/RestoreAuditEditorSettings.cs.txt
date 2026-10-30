@@ -1,0 +1,28 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEngine;
+namespace UDT3.EditorTools
+{
+    public static class RestoreAuditEditorSettings
+    {
+        public static void Execute()
+        {
+            if(!Application.isBatchMode||PlayerSettings.companyName!="UDT3_C05_Audit")throw new Exception("Disposable audit required");
+            bool original=bool.Parse(File.ReadAllText("Tools/C04BindingReview_20261007/evidence/search-setting-before.txt"));
+            foreach(var assembly in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                var type=assembly.GetType("UnityEditor.Search.SearchSettings");if(type==null)continue;
+                var flags=BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic;
+                var property=type.GetProperty("indexOnEditorStartup",flags);if(property==null)continue;
+                property.SetValue(null,original);type.GetMethod("Save",flags,null,Type.EmptyTypes,null)?.Invoke(null,null);
+                if((bool)property.GetValue(null)!=original)throw new Exception("Editor setting restore failed");
+                Debug.Log("[UDT3] AUDIT EDITOR SEARCH SETTING RESTORED | "+original);return;
+            }
+            throw new Exception("Search setting restore API unavailable");
+        }
+    }
+}
+#endif

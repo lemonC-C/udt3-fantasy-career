@@ -1,0 +1,686 @@
+{
+  "audit_id": "unity_architecture_v9_20261020",
+  "date": "2026-10-20",
+  "language": "ko",
+  "project_root": "D:/unity/project/UDT3/UDT3",
+  "planning_root": "N:/개인/0게임개발/UDT3",
+  "scope": "현재 GameFlow 주 경로, 생활/코어/대화/저장/전투/저작 도구의 코드와 직렬화 연결. 모든 분기의 새 실행 검증은 아님.",
+  "verification": {
+    "mode": "read_only_source_and_serialized_assets",
+    "unity_started": false,
+    "tests_executed": false,
+    "production_files_modified": false,
+    "player_save_read_or_written": false,
+    "git_mutating_commands_executed": false,
+    "warning": "현재 소스 연결을 확인한 감사이며 이전 PASS를 이번 실행 결과로 승격하지 않음."
+  },
+  "environment": {
+    "unity_version": "6000.6.0f1",
+    "unity_revision": "f7f8ed4d1e24",
+    "notable_packages": {
+      "universal_render_pipeline": "17.6.0",
+      "input_system": "1.20.0",
+      "ugui": "2.6.0",
+      "test_framework": "1.8.0",
+      "timeline": "6.6.0"
+    },
+    "project_agents_md_found": false,
+    "top_level_readme_found": false,
+    "instructions": "사용자 제공 AGENTS 지침 적용: 앞으로를 고려하고, 있는 그대로 말하며, 섣부른 추측 금지."
+  },
+  "build": {
+    "settings": "ProjectSettings/EditorBuildSettings.asset:8",
+    "enabled_scene_count": 14,
+    "first_scene": "Assets/_UDT3/Scenes/GameFlow/00_Boot.unity",
+    "main_scenes": [
+      "00_Boot",
+      "01_Title",
+      "02_CharacterCreation",
+      "03_Prologue",
+      "04_InGame"
+    ],
+    "presentation_scenes": [
+      "10_Home",
+      "11_Visit",
+      "12_Results",
+      "13_CoreEvents",
+      "14_Combat",
+      "15_Exploration",
+      "16_Quests",
+      "17_SeasonEvents",
+      "18_ReturnEvents"
+    ],
+    "bootstrap": "Assets/Scenes/Bootstrap.unity는 현 BuildSettings 목록에 없음. enabled:0 항목으로 등록된 것도 아님.",
+    "editor_play_caveat": "CurrentScenePlayPolicy는 현재 GameFlow 씬에서 직접 Play하도록 처리할 수 있으므로 Editor Play와 빌드 최초 진입을 구분해야 함.",
+    "flow": "00_Boot -> 01_Title -> 02_CharacterCreation -> 03_Prologue -> 04_InGame; 메인 씬 Single 전환, 04_InGame이 9개 표시 씬 Additive 등록.",
+    "evidence": [
+      "Assets/_UDT3/Scripts/UI/FlowSceneController.cs:13",
+      "Assets/_UDT3/Scripts/UI/FlowSceneController.cs:122",
+      "Assets/_UDT3/Scripts/UI/FlowSceneController.cs:187",
+      "Assets/_UDT3/Scripts/UI/FlowSceneController.cs:222",
+      "Assets/_UDT3/Scripts/UI/InGameSceneHost.cs:17",
+      "Assets/_UDT3/Scripts/UI/InGameScreenScene.cs:26",
+      "Assets/_UDT3/Scripts/Editor/CurrentScenePlayPolicy.cs"
+    ]
+  },
+  "main_scene_serialized_bindings": {
+    "scene": "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity",
+    "catalog": "Assets/_UDT3/Data/System/ActivityPlanCatalog.asset",
+    "calendar": "Assets/_UDT3/Data/System/LifeCalendar.asset",
+    "resources": "Assets/_UDT3/Data/System/LifeResources_Prototype.asset",
+    "persist_life_progress": true,
+    "save_filename": "game_flow_prototype_slot0.json",
+    "starting_gold": 0,
+    "starting_gold_source_default": 60,
+    "core_catalog": "Assets/_UDT3/Data/CoreEvents/CoreEventCatalog_Full18.asset",
+    "core_schedule": "Assets/_UDT3/Data/System/LifeCoreSchedule_Full18.asset",
+    "evidence": [
+      "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity:6979",
+      "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity:6981",
+      "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity:6983",
+      "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity:6987",
+      "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity:7007",
+      "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs:21"
+    ]
+  },
+  "code_census": {
+    "csharp_total_under_UDT3": 393,
+    "by_script_directory": {
+      "Core": 32,
+      "Debug": 42,
+      "Editor": 177,
+      "Rework": 10,
+      "Runtime": 48,
+      "State": 25,
+      "UI": 59
+    },
+    "editor_filenames_containing_Audit": 96,
+    "asmdef_under_UDT3": 0,
+    "files_with_Test_or_UnityTest_attributes_under_UDT3": 0,
+    "HalfMonthPlanPlayTest_partial_files": 25,
+    "HalfMonthPlanPlayTest_total_lines": 5802,
+    "MemoryCombatPlayTest_partial_files": 8,
+    "note": "Debug/PlayTest 명명만 보고 버려도 되는 샘플로 판단하면 안 됨. 현 씬이 실제 생활/전투 호스트로 연결함. Test Framework 설치와 게임 테스트 존재는 별개."
+  },
+  "systems": [
+    {
+      "id": "session_and_new_game",
+      "owner": "FlowSession은 프로필/BGM/화면 이동 정보; 실제 생활 RunState 소유자는 아님.",
+      "entries": [
+        {
+          "path": "Assets/_UDT3/Scripts/UI/FlowSession.cs",
+          "line": 55,
+          "method": "Get",
+          "role": "DontDestroyOnLoad 세션 생성/재사용"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/UI/CharacterCreationView.cs",
+          "line": 44,
+          "method": "ConfirmCharacter",
+          "role": "검증 후 프로필 전달/프롤로그 이동"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/UI/PrologueScreenView.cs",
+          "line": 396,
+          "method": "BeginLife",
+          "role": "마지막 원고 읽기 완료 후 completionMemory/startFresh 전달"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/UI/TitleScreenView.cs",
+          "line": 31,
+          "method": "ContinueLife",
+          "role": "자동 저장 존재 확인 후 기존 생활 진입"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/UI/LifeSceneView.cs",
+          "line": 19,
+          "method": "OpenLife",
+          "role": "초기 신원/저장 보관/생활 호스트 생성/DemoCombatFlow 연결"
+        }
+      ],
+      "caveat": "새 게임 실행은 기존 자동 저장을 timestamp.previous로 옮길 수 있음. 이번 감사에서는 호출하지 않음."
+    },
+    {
+      "id": "life_plan_and_settlement",
+      "owner": "Debug/HalfMonthPlanPlayTest가 공유 PlayerState, HalfMonthXpProgression, 저장, 코어/결과 화면을 묶는 현재 주 호스트.",
+      "flow": "ChooseActivity -> HalfMonthPlan.TrySetSlot -> ConfirmPlan -> HalfMonthXpProgression.TryConfirmPlan -> PlanXpSettlement.TryCreate -> TryApplySlot -> 결과 확인 -> 다음 반월 또는 코어",
+      "entries": [
+        {
+          "path": "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs",
+          "line": 128,
+          "method": "InitializeSafely",
+          "role": "기존 저장 검증/복원; 실패 시 저장 차단"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs",
+          "line": 177,
+          "method": "SaveLifeProgress",
+          "role": "공유 상태/계획 검증 후 저장"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs",
+          "line": 239,
+          "method": "ChooseActivity",
+          "role": "편집 가능한 계획 슬롯 선택"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs",
+          "line": 296,
+          "method": "ConfirmPlan",
+          "role": "계획 확정과 실행 시작"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs",
+          "line": 488,
+          "method": "ApplySlotXp",
+          "role": "활동별 성장/관계/결과 저장 연결"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs",
+          "line": 615,
+          "method": "ExecuteSelectedPlan",
+          "role": "확정 후 첫 슬롯 실행"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/HalfMonthXpProgression.cs",
+          "line": 97,
+          "method": "TryConfirmPlan",
+          "role": "확정 입력 동결"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/HalfMonthXpProgression.cs",
+          "line": 154,
+          "method": "TryApplySlot",
+          "role": "현재 계획/슬롯 순서 검증"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/PlanXpSettlement.cs",
+          "line": 84,
+          "method": "TryCreate",
+          "role": "XP/자원/친숙도 입력과 영수증을 확정 시점에 동결"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/PlanXpSettlement.cs",
+          "line": 170,
+          "method": "TryApplySlot",
+          "role": "슬롯 단위 원자적 적용"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/PlanXpSettlement.cs",
+          "line": 273,
+          "method": "TryRestore",
+          "role": "동결 XP/비용/영수증 복원 검증"
+        }
+      ],
+      "calendar": {
+        "start_month": 3,
+        "start_calendar_year": 1225,
+        "years": 5,
+        "activities_per_half_month": 4,
+        "half_months": 120,
+        "activity_opportunities": 480
+      },
+      "future_change_constraint": "수업 개편은 UI뿐 아니라 카드 입력/접근 조건/확정 정산/저장 복원을 함께 바꿔야 함. 이미 확정·지급된 XP를 새 공식으로 재지급하면 안 됨."
+    },
+    {
+      "id": "activity_catalog_and_gates",
+      "entries": [
+        {
+          "path": "Assets/_UDT3/Scripts/Core/ActivityPlanCatalog.cs",
+          "line": 74,
+          "method": "PlanActivityCard.CreateGrowthInput",
+          "role": "저작된 primary/secondary XP 벡터 사용"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/ActivityAccessEvaluator.cs",
+          "line": 9,
+          "method": "IsAvailable",
+          "role": "선행 방문/관계 Stage/Trust/보유품/태그 조건 평가"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/ActivityAccessEvaluator.cs",
+          "line": 39,
+          "method": "HasValidTrustEvidence",
+          "role": "Stage2 이상에 요구되는 실제 신뢰 증거 확인"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/StatGrowthCalculator.cs",
+          "line": 16,
+          "method": "NextXp",
+          "role": "현재 8+(value-10)/2; 시작10~최대100에 총2700XP"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/State/NPCRelationState.cs",
+          "line": 183,
+          "method": "SetStageForDebug",
+          "role": "현재 확인된 Stage 쓰기 경로; 정상 생활의 자동 승급 공급은 확인 안 됨"
+        }
+      ],
+      "catalog_count": {
+        "total": 41,
+        "work": 8,
+        "self_training": 7,
+        "home_rest": 1,
+        "visit": 13,
+        "learn": 12,
+        "explore": 0,
+        "request_work": 0,
+        "friend_rest": 0
+      },
+      "current_learn": {
+        "card_count": 12,
+        "primary_xp": 20,
+        "gold_cost": 60,
+        "energy_cost": 24,
+        "fatigue_delta": 6,
+        "ungated_count": 1,
+        "ungated_npc": "NPC_INSTRUCTOR",
+        "ungated_stat": "STAT_STAMINA",
+        "other_11_require": "RelationStage>=2 and valid Trust evidence"
+      },
+      "missing_model": "현재 1성/2성 강좌 단계, 수강 횟수 선수 조건, 친밀도100 자동 카드 획득 경로 없음. 통솔 XP를 주는 현재 일/수련/수업 카드도 없음."
+    },
+    {
+      "id": "core_events",
+      "owner": "LifeCorePlayTest가 생활과 동일한 RunState를 CoreEventRunner에 주입하고 저장 콜백을 소유.",
+      "entries": [
+        {
+          "path": "Assets/_UDT3/Scripts/Debug/LifeCorePlayTest.cs",
+          "line": 39,
+          "method": "PendingSchedule",
+          "role": "현 반월의 예정 코어 평가"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Debug/LifeCorePlayTest.cs",
+          "line": 179,
+          "method": "CreateVisit",
+          "role": "비활성 후보 생성 후 공유 상태/소유 저장 연결"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Debug/LifeCorePlayTest.cs",
+          "line": 263,
+          "method": "TryReturn",
+          "role": "실제 사건 완료/기억 확정 검증 후 생활 복귀"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Debug/LifeCorePlayTest.cs",
+          "line": 313,
+          "method": "WriteOwnedCheckpoint",
+          "role": "동일 RunState 참조인지 확인하고 생활 저장 사용"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/LifeCoreVisit.cs",
+          "line": 27,
+          "method": "CanReturn",
+          "role": "계획/날짜/플레이어 동일성 및 COMPLETE+기억 확인"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/C01ContentVersionResolver.cs",
+          "line": 11,
+          "method": "ForNewEntry",
+          "role": "C01 신규 진입은 sequential v3"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/C01ContentVersionResolver.cs",
+          "line": 17,
+          "method": "ForSavedState",
+          "role": "기존 저장은 노드/영수증에 맞춰 버전 유지"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/CoreEventRunner.cs",
+          "line": 95,
+          "method": "TryInitializeOwnedSession",
+          "role": "생활 소유 RunState/저장 콜백으로 사건 시작"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/CoreEventRunner.cs",
+          "line": 51,
+          "method": "ConfirmCurrentNodePerformance",
+          "role": "실제 표시 완료 뒤 수행 영수증 확정"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/C01SequentialContent.cs",
+          "line": 208,
+          "method": "TryValidate performance evidence",
+          "role": "현재 AXIS_JP와 method 마지막 J/P 계약 확인"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/ResultOperationResolver.cs",
+          "line": 81,
+          "method": "supported operation dispatch",
+          "role": "직업/성향/기억/개인기억 네 구현 분기"
+        }
+      ],
+      "generic_effects": "ResultOperationResolver 구현은 AddJobSelection/AddStyleObservation/SetMemoryTag/SetNpcMemoryTag 네 종류. Trust/보상 상수 선언을 실제 보상 지급으로 볼 수 없음.",
+      "canonical_drift": "현재 C01 sequential v3 수행 검증은 AXIS_JP와 METHOD_J/P 중심. 최신 FirstCanon의 분기별 JP/SN/JP/TF 계약과 같지 않음. Full18 연결도 최신 FirstCanon 전체 반영을 뜻하지 않음."
+    },
+    {
+      "id": "routine_dialogue_and_presentation",
+      "entries": [
+        {
+          "path": "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.RoutineDialogue.cs",
+          "line": 45,
+          "method": "LoadRoutineDefinitions",
+          "role": "운영 RoutineDialogues와 명시적 테스트 폴더 분리"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/RoutineDialogueSession.cs",
+          "line": 137,
+          "method": "TryComplete",
+          "role": "종료 선택/출처 검증 후 1회 상호작용+친숙도+완료 태그만 반영"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/RoutineDialogueAutoSelector.cs",
+          "line": 11,
+          "method": "TrySelect",
+          "role": "확정 문맥, 미열람/오래된 기록/stableID 순으로 선택"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/UI/DialogueSequenceManuscript.cs",
+          "line": 14,
+          "method": "Find",
+          "role": "키/원문 일치 시에만 표시 원고 교체; 상태/선택 효과는 기존 소유자 유지"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/UI/SceneUiRenderer.cs",
+          "line": 66,
+          "method": "RegisterPresentation",
+          "role": "별도 표시 씬 Canvas 등록, 상태를 복제하지 않음"
+        }
+      ],
+      "guard": "일상 대화 완료는 Trust/Stage/직업/성향 승급을 자동 지급하지 않음. DialogueGraphPlayback은 원고 리허설용."
+    },
+    {
+      "id": "save_and_migration",
+      "schema_version": 20,
+      "save_folder": "Application.persistentDataPath/UDT3_DebugSave",
+      "auto_filename": "game_flow_prototype_slot0.json",
+      "manual_slot_count": 5,
+      "entries": [
+        {
+          "path": "Assets/_UDT3/Scripts/State/RunState.cs",
+          "line": 11,
+          "method": "CurrentSaveVersion",
+          "role": "현재20; 플레이어/생활/코어/기억/관계/대화/카드/전투 상태"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/State/RunState.cs",
+          "line": 185,
+          "method": "TryUpgradeLegacyVersion",
+          "role": "구버전 envelope 검증 후 업그레이드; 없던 과거 증거를 생성하지 않음"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/RunStateJsonSerializer.cs",
+          "line": 53,
+          "method": "TryDeserialize",
+          "role": "v18 기억/v20 전투 raw envelope 엄격 검증"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs",
+          "line": 37,
+          "method": "TrySave",
+          "role": "검증, tmp 작성, 기존 포맷 보존 후 File.Replace"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs",
+          "line": 153,
+          "method": "TryLoad",
+          "role": "역직렬화/버전 업그레이드/오류 반환"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs",
+          "line": 285,
+          "method": "PreservePreviousSaveFormat",
+          "role": "버전 상승 전 원본을 LegacySnapshots에 해시 이름으로 보존"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/UI/FlowSaveSlots.cs",
+          "line": 21,
+          "method": "Restore",
+          "role": "수동 슬롯을 자동 슬롯으로 복원; 읽기 전용 아님"
+        }
+      ],
+      "caveats": [
+        "성공 저장 후 .bak 삭제: 영구 순환 백업과 다름.",
+        "새 게임은 기존 자동 슬롯/tmp/bak를 .previous로 이동할 수 있음.",
+        "전투 결정 replay는 현 규칙을 다시 적용하며 별도 전투 규칙 버전 마이그레이션은 확인 안 됨."
+      ]
+    },
+    {
+      "id": "combat_and_memory",
+      "entries": [
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/MemoryCombatSession.cs",
+          "line": 1,
+          "method": "MemoryCombatSession",
+          "role": "3축 동일축 대응, 카드 선택, 최대7턴과 5종 결과 판정의 순수 상태 계산"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/CombatStatConverter.cs",
+          "line": 20,
+          "method": "TryCapture",
+          "role": "원9스탯의 각3개 합을 round-half-up 1~10 전투축으로 변환; 최대여유는 9스탯 평균 내림"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/CombatRunSnapshotBuilder.cs",
+          "line": 39,
+          "method": "TryCapture",
+          "role": "등록 기억 imprint/스탯/적 blueprint를 동결"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Runtime/RunMemoryCollection.cs",
+          "line": 45,
+          "method": "TryToggle",
+          "role": "등록 슬롯0~8; 보유와 등록 분리"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/UI/DemoCombatFlow.cs",
+          "line": 46,
+          "method": "Initialize",
+          "role": "C01 완료/생활 복귀 뒤 첫 전투 연결"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/UI/DemoCombatFlow.cs",
+          "line": 126,
+          "method": "CreateBattle",
+          "role": "AutoEndDemoAfterSeven=true인 데모 전투 생성"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/UI/DemoCombatFlow.cs",
+          "line": 144,
+          "method": "FinishBattle",
+          "role": "7턴 완료 시 데모 종료 화면, 이외 결과별 aftermath"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.Combat.cs",
+          "line": 8,
+          "method": "AdvanceAfterCombat",
+          "role": "전투 뒤 계획 중단/다음 반월/저장 연결"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/Core/OrdinaryCombatBlueprint.cs",
+          "line": 44,
+          "method": "Resolve",
+          "role": "P0=composure와 V0=composure+bonus 동시 생성"
+        },
+        {
+          "path": "Assets/_UDT3/Scripts/State/RunCombatState.cs",
+          "line": 53,
+          "method": "TryReplay",
+          "role": "동결 입력과 저장 결정을 현 전투 규칙으로 재생"
+        }
+      ],
+      "actual_scope": "LifeSceneView가 DemoCombatFlow를 항상 붙이는 C01 데모 주 경로. Full18 데이터 등록을 5년 플레이 완료로 해석할 수 없음.",
+      "axes_formula": "floor((three_raw_stats_sum+15)/30)",
+      "maximum_composure_formula": "floor(sum(nine_raw_stats)/9)",
+      "current_blueprint_contract": "OrdinaryCombatBlueprint.Resolve(composure,k)는 P0=composure, V0=composure+k. 탐방 기획 P0=현재R 반올림, V0=M+k는 두 입력을 분리하는 어댑터가 필요.",
+      "production_memory_resource": "Resources/MemoryCards/ReturnDay.json의 귀환의 날 222. NPC13명 친밀도100 5점 카드 자동 지급은 기획안.",
+      "v8_boundary": "v6~v8 탐방/생활 Python 재생은 수치 제안 검산. 11테마 탐방 적/현재 여유 연결/39의뢰/친구휴식 카드가 이 주 경로에 구현됐다는 증거가 아님."
+    }
+  ],
+  "authoring_and_audits": {
+    "entries": [
+      {
+        "path": "Assets/_UDT3/Scripts/Editor/DialogueBookEditor.cs",
+        "line": 10,
+        "method": "menu",
+        "role": "UDT3/대화 원고/C01 개편 원고 전체 편집"
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Editor/DialogueManuscriptEditor.cs",
+        "line": 86,
+        "method": "menu",
+        "role": "UDT3/대화 원고/Inspector에서 편집"
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Editor/DialogueManuscriptEditor.cs",
+        "line": 122,
+        "method": "save checks",
+        "role": "디스크 baseline/필드 충돌 검사 후 원본 JSON/TextAsset/SO 저장과 백업"
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Editor/UdtTestWorkbench.cs",
+        "line": 69,
+        "method": "menu",
+        "role": "테스트 작업실; 현 구조 검사와 저장된 역사적 PASS를 구분"
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Editor/CoreProductionImport.cs",
+        "line": 39,
+        "method": "BuildLatestAssetsAndPlayScene",
+        "role": "후보 Phase7 에셋과 검토 씬 재생성"
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Editor/CoreProductionImport.cs",
+        "line": 63,
+        "method": "PromoteLatestCatalogAndSceneReferences",
+        "role": "Catalog/Bootstrap/Life 실제 참조 변경: 읽기용 메뉴가 아님"
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Editor/StableIdRegistryAudit.cs",
+        "line": 35,
+        "method": "expected counts",
+        "role": "Core2/semantic8/Save17 등의 오래된 고정 기대값 존재"
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Editor/ActivityPlanCatalogAudit.cs",
+        "line": 21,
+        "method": "Execute",
+        "role": "메뉴/배치 예외 기반 검사; 별도 audit 저장 경로"
+      }
+    ],
+    "regeneration_warning": "CoreProductionImport는 CopySerialized 재생성 시 일부 표시 설정만 보존. 최신 원고 수작업을 모두 보존한다고 단정하면 안 됨. 반면 C01SequentialContentBuilder의 ImportMissingAssetOnly는 기존 편집 에셋을 거부하므로 일괄 덮어쓰기로 묶어 말하면 부정확함.",
+    "test_structure": "주 검증은 Editor 메뉴/배치/Tools 보고서. Test Framework 패키지는 있지만 _UDT3 내 NUnit/UnityTest attribute 및 asmdef는 없음.",
+    "execution_status": "이번 감사는 메뉴/배치 실행하지 않음. 기존 PASS 보고서는 해당 당시 코드/조건의 증거로만 취급."
+  },
+  "handoff_reconciliation": [
+    {
+      "path": "Tools/SYSTEM-FIRST-HANDOFF.md",
+      "assessment": "누적 연대기. Save11/이전3~10, 21카드 등 역사적 수치가 섞여 있어 최신 코드20/카드41과 대조 필요."
+    },
+    {
+      "path": "Tools/LIFE-CORE-01-HANDOFF.md",
+      "assessment": "9/19 C01/Save3 문서. 생활 소유권 원칙은 참고하되 당시 기능 범위를 현재로 옮기지 않음."
+    },
+    {
+      "path": "Tools/W5W6Production_20261007/C18/CURRENT-RUNTIME-HANDOFF.md",
+      "assessment": "Save16 시점 C18 실행/디스크 영수증. 이번 새 실행 증거 아님."
+    },
+    {
+      "path": "Tools/WorkflowPlanning_20261006/notion-after/handoff.json",
+      "assessment": "Save14/C01+C02 중심 과거 기록. 현재 Full18/Save20 연결을 덮지 않음."
+    },
+    {
+      "path": "N:/개인/0게임개발/UDT3/output/life_integration_v8_20261020/통합_검산_요약_20261020.txt",
+      "assessment": "문서 자체가 기획·계산 초안, 생산 Unity 변경 없음이라고 밝힘. 1305XP/수련16/일14/수업40/친구8/탐방24/39의뢰를 현 구현으로 표기하지 않음."
+    }
+  ],
+  "git": {
+    "head": "64fe24b",
+    "head_date": "2026-09-14T22:28:04+09:00",
+    "head_subject": "초기 체크인",
+    "observed_existing_dirty": [
+      "Assets/Welcome/2d-template.png",
+      "ProjectSettings/EditorBuildSettings.asset",
+      "ProjectSettings/EditorSettings.asset",
+      "ProjectSettings/Packages/com.unity.learn.iet-framework/Settings.json",
+      "ProjectSettings/ProjectSettings.asset"
+    ],
+    "observed_untracked_includes": [
+      "Assets/_UDT3/",
+      "Tools/",
+      "Assets/Scenes/Bootstrap.unity",
+      "Assets/SceneSwitcherPro/",
+      "Assets/_Recovery/",
+      "Assets/Settings/Build Profiles/"
+    ],
+    "preservation": "읽기 전용 status/log만 실행. 기존 dirty/untracked 수정·복구·stage·commit 안 함.",
+    "risk": "게임 본체와 Tools가 untracked이고 HEAD는 초기 체크인 1건이므로 현 제작물을 Git 이력만으로 복구할 수 없음."
+  },
+  "next_implementation_boundaries": [
+    "v9 수업 선수 조건/반복 횟수를 PlanActivityCard+ActivityAccessEvaluator+저장된 수강 증거 계약으로 설계하고 확정 PlanXpSettlement 영수증을 보존할 것.",
+    "성장 곡선 변경은 현재값·누적XP·진행XP의 이전 의미를 구분하고 기존 저장에 대한 명시적 migration을 설계할 것.",
+    "Stage/Trust/친숙도와 신규 수업 별 등급의 관계를 정의해야 하며 Debug SetStage를 정상 해금 경로로 오인하지 말 것.",
+    "NPC100 기억 카드는 idempotent한 정식 보유 지급과 saved imprint, 8장 등록을 각각 처리할 것.",
+    "탐방 전투는 현재 여유 P0와 최대 M 기반 적기세 V0를 분리하고 DemoCombatFlow 종료 경로를 우회하는 명시적 생활 어댑터가 필요.",
+    "최신 FirstCanon 반영은 문구 교체 외 책임/성향/수행 receipt 및 저장 버전 호환성까지 검토할 것."
+  ],
+  "source_sha256": {
+    "Assets/_UDT3/Data/System/ActivityPlanCatalog.asset": "3f73d2c8d1c62f3a8d765465c650c79e6195ec830af7a245f4541b8c87f30c3d",
+    "Assets/_UDT3/Data/System/LifeCalendar.asset": "7a5276c692ecdacfaa46baaac1b5ca4e84d5f2559680dcae22cf669f07a33aaa",
+    "Assets/_UDT3/Data/System/LifeResources_Prototype.asset": "09f86ad0f68f89904ec21162d911291d408e1f0de6422c76394c4d802fd394a5",
+    "Assets/_UDT3/Resources/MemoryCards/ReturnDay.json": "3d8eb6cf61556607990b95196f779d394203fb023173a8c6c97ce3a4218bed21",
+    "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity": "566383c75350b2cd5cb276ebc248f178fdf83864c6c72a614c3affd7633b52c4",
+    "Assets/_UDT3/Scripts/Core/ActivityPlanCatalog.cs": "7c74f0e1c5063fba0fc62ccb49d675fce059f037183594033d7b973c375b4997",
+    "Assets/_UDT3/Scripts/Core/OrdinaryCombatBlueprint.cs": "f43d779a92e0deeda54cfa2eb2413cd28b5cceac36e7d84322d889251b05d84a",
+    "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.Combat.cs": "fb6db9a4ea48bbb97101fe802afa005cce37d9dd2e8bcefaad3bec779407ded0",
+    "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.RoutineDialogue.cs": "611cee23435f9555007e7ea5de768b2c12d876a4966eff47495600e13feb03a8",
+    "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs": "71069d7c8b1877a82cc88ab9e9daccf9590bb7cdaec74e23983803c50c125e2e",
+    "Assets/_UDT3/Scripts/Debug/LifeCorePlayTest.cs": "e1fbb93092ca8fa680457115b136cb50b15a0bd6315972c071acb538558b356b",
+    "Assets/_UDT3/Scripts/Editor/ActivityPlanCatalogAudit.cs": "5a9404fddcb050d6ca10383da6a960a2da5f4455ae86597f4962a750e52cd4b9",
+    "Assets/_UDT3/Scripts/Editor/CoreProductionImport.cs": "7f84b8c431a25490c3214369f409d63f1b809b8c09d44ea5bb8f446bbabd4df3",
+    "Assets/_UDT3/Scripts/Editor/DialogueBookEditor.cs": "59374ced73694adfa084fe025faf3ec15d6ee8a4ec8a27b792421e88729ad4da",
+    "Assets/_UDT3/Scripts/Editor/DialogueManuscriptEditor.cs": "327d9bd6706404cad7abdae93289f7954990547711246c6293bedcb4fedfb17e",
+    "Assets/_UDT3/Scripts/Editor/StableIdRegistryAudit.cs": "d3f22ca2f64860ab401fea355f6eec749ca2635d20834c9c7dac644ceab8e1a5",
+    "Assets/_UDT3/Scripts/Editor/UdtTestWorkbench.cs": "3eb6203a3412b5400753f4b607edaffc373c2bf3e759b4fbfcc7bff7e1936158",
+    "Assets/_UDT3/Scripts/Runtime/ActivityAccessEvaluator.cs": "217a7a3fdf2d2fb329a8ac08eb9096c8ee862d94e5107deef7f83d4343914713",
+    "Assets/_UDT3/Scripts/Runtime/C01ContentVersionResolver.cs": "6ea7b1d819ffc598c06b988ecbc36bdd569952d2783e199ffe98ac761f732845",
+    "Assets/_UDT3/Scripts/Runtime/C01SequentialContent.cs": "8b5abe11c85ba2ca3d0139241d27d6451c6cd2cb7aa0a722764e397bbd6cf15e",
+    "Assets/_UDT3/Scripts/Runtime/CombatRunSnapshotBuilder.cs": "7b166941215ce884f448e1bdb5294b13bef7d1fd47dd8338479083218c3915e8",
+    "Assets/_UDT3/Scripts/Runtime/CombatStatConverter.cs": "056d3397fc851d665aca1f71f9eef906353368da47c87d20914e6eec13c5ef30",
+    "Assets/_UDT3/Scripts/Runtime/CoreEventRunner.cs": "f901822e1aa45a1ca9a2a259311317cfcb9730c38e68e3a5efbca4db2a232b7d",
+    "Assets/_UDT3/Scripts/Runtime/HalfMonthXpProgression.cs": "2393dea26eccbea0ed6059e4855d4e5fdaa796403a7f7624d4d57f0ba4e3efc9",
+    "Assets/_UDT3/Scripts/Runtime/LifeCoreVisit.cs": "edd0e8d0c39f527a984c2bbf3f2410983a22a3f910e80262ff58d599748ea914",
+    "Assets/_UDT3/Scripts/Runtime/MemoryCombatSession.cs": "48d978ab54e0d2806d7ed1623bfd410868c70fc6b407ed4f8fa0728d480c7df7",
+    "Assets/_UDT3/Scripts/Runtime/PlanXpSettlement.cs": "e344de9904a51d2fa55cc34a58c65e07789fc902d994afbeba2cb70a27f637bb",
+    "Assets/_UDT3/Scripts/Runtime/ResultOperationResolver.cs": "20148ce1ac186b35b4f6096749716bd3caa672fc2c3f913ff9d8dc75c5b98d44",
+    "Assets/_UDT3/Scripts/Runtime/RoutineDialogueAutoSelector.cs": "6fd54417a17014e68c0a86e8a709e48fb7592dde4874330257afbdfa56d521a3",
+    "Assets/_UDT3/Scripts/Runtime/RoutineDialogueSession.cs": "99e02057f8d81b9fbd933936461ecb398ee7da35926b0a4f7938e76dc8fca7c5",
+    "Assets/_UDT3/Scripts/Runtime/RunMemoryCollection.cs": "c4823e10185ea75f6c3bb24a682ee3c52e1967d5036b432dd8b5fafc11839418",
+    "Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs": "07534ed6066e074b2de1fcdf45f422e86839f2d7f4dd72c8409859ddd33d7bcf",
+    "Assets/_UDT3/Scripts/Runtime/RunStateJsonSerializer.cs": "5fb55ab44d36fab2aef069b557a0335d090730bb74ae84fb49cdb0d081e2b469",
+    "Assets/_UDT3/Scripts/Runtime/StatGrowthCalculator.cs": "50b8202d7827ff67ff99cf3c07f6c92370a6fe3675d6ec389bfda4a1f718d197",
+    "Assets/_UDT3/Scripts/State/NPCRelationState.cs": "0012baedf60633951b3901309ffbf2b69ffeaee28f7f11442bef12ae492b0459",
+    "Assets/_UDT3/Scripts/State/RunCombatState.cs": "c6ccfaa5d2d3ea6b463508ed5c306d17217723ae3dd2e2ddccbb4987380aa45d",
+    "Assets/_UDT3/Scripts/State/RunState.cs": "c579ad9d21a5632db1e99ac38e1ebd2b2079635cff7978aa343f0546a67e8ea3",
+    "Assets/_UDT3/Scripts/UI/CharacterCreationView.cs": "5f52554f016cdc50bfee76565dbaada423afdbb3a97289be4910baae60d88c41",
+    "Assets/_UDT3/Scripts/UI/DemoCombatFlow.cs": "cd6153af31c0e55431189bb73e106d33b1ec6a596c466e051fd93b63365696a2",
+    "Assets/_UDT3/Scripts/UI/DialogueSequenceManuscript.cs": "f8b3454aecbd17f0ba8fe61e20000d500e5fcfa2fcd052513887fafef05af66b",
+    "Assets/_UDT3/Scripts/UI/FlowSaveSlots.cs": "2bca3d1579caa8d5dfdd859f57ce8f77d319354bf2b501f63d653c1626b4d957",
+    "Assets/_UDT3/Scripts/UI/FlowSession.cs": "a28d0b75bdd2db71b6a352a6446dfef58c5bbf4904fdae1ccdd6b718ed7768bc",
+    "Assets/_UDT3/Scripts/UI/LifeSceneView.cs": "3135ea561e7f5b8e427d032899438b5c5b4b97bcebfc91f47cf4d98135fc7d9c",
+    "Assets/_UDT3/Scripts/UI/PrologueScreenView.cs": "9c186322bfd3bb5123b5f92d26e72f13f0f3cb62a1195e812162ae3192a37d09",
+    "Assets/_UDT3/Scripts/UI/SceneUiRenderer.cs": "b3d53cfba40c2c0ad52eb931b698d22f7afd9eec2b28492dabe3424f8b0caa67",
+    "Assets/_UDT3/Scripts/UI/TitleScreenView.cs": "0e9998d0430e184b811af70de537e75e190078f10e7e1233ba4fafcfe1bcb5e0",
+    "Packages/manifest.json": "c1ae6493dfe81a8ae41cc625d10062898dd37b6e8c32d863801d9f76bed95709",
+    "ProjectSettings/EditorBuildSettings.asset": "5e7a05ebb76826018d45a3d66e8ad08ed844f1365d5d6fa7b301ce4d5aae7e73",
+    "ProjectSettings/ProjectVersion.txt": "39584c3e6c1e571d53a79ef2dd6ea91c0568ac086792cc435e86401a0ba824ed"
+  },
+  "artifact_validation": {
+    "json_parsed": true,
+    "entry_paths_exist": true,
+    "entry_line_bounds_valid": true,
+    "hashed_source_count": 49,
+    "note": "Source identity hashes captured after read-only audit; no Unity execution."
+  }
+}

@@ -1,0 +1,1238 @@
+﻿{
+  "schemaVersion": 1,
+  "baselineVersion": 2,
+  "date": "2026-10-18",
+  "project": "UDT3 코어이벤트 개편",
+  "directionApproval": {
+    "approved": true,
+    "date": "2026-10-18",
+    "source": "좋아. 제시한 수정 방향과 개편안을 승인할게. 어떻게 진행할지 워크플로우를 만들어줘. 그리고 작업에 따라 어떤 워크플로우의 몇 퍼센트가 진행됐는지 대화 답변마다 표시해주고. 먼저 제작해주고, 내가 검토해서 승인하는 방향으로 진행하면 어때? 더 좋은 진행방법이 있다면 추천해줘. 진행해보자.",
+    "scope": "두 관점 비평의 수정 방향과 제작→내부 검수→사용자 검토/승인 방식. 새 원고·화면·Unity 제작물의 승인은 각각 별도."
+  },
+  "planPreparation": {
+    "state": "complete",
+    "includedInProductionProgress": false,
+    "evidence": [
+      "6 workflows / 30 deliverables / 100 total weight verified",
+      "Notion content read back: all 30 task IDs present",
+      "Arithmetic check baseline=0, fixture-only production23/approval15/WF02=40 passed"
+    ]
+  },
+  "sourceSpec": {
+    "notionPageId": "3fc50727-31a7-8104-9125-e7dd1e6cbd53",
+    "url": "https://app.notion.com/p/3fc5072731a781049125e7dd1e6cbd53",
+    "local": "N:/개인/0게임개발/UDT3/tmp/core_flow_review_20261017/redesign_integrated_direction.json"
+  },
+  "progressContract": {
+    "appliesTo": "이 코어 개편 작업에 관한 모든 대화 답변·중간 진행 보고",
+    "readStateBeforeReply": true,
+    "displayTemplate": "진척: {activeWorkflow} {workflowProductionPercent}% · 전체 제작 {overallProductionPercent}% · 제작물 승인 {overallApprovalPercent}% | {status}",
+    "weightMeaning": "산출물 진척 배점; 작업시간·날짜 예측이 아님",
+    "productionRules": {
+      "not_started": 0,
+      "in_progress": 0,
+      "draft_complete": 0.5,
+      "internally_verified": 1,
+      "awaiting_user_review": 1,
+      "approved": 1
+    },
+    "fractionRules": "실제 검토 가능한 산출물과 증거가 있을 때만 초안0.5·검수1.0을 부여. 중간 유효 부분은 사전 정의한 하위 체크리스트 비율로 기록.",
+    "productionFormula": "Σ(하위 산출물 weight × productionFraction); 하위 분해가 없는 항목은 globalWeight × productionFraction. 총분모100.",
+    "workflowFormula": "100 × Σ(stage task globalWeight × productionFraction) / stage weight",
+    "approvalFormula": "Σ(하위 산출물 weight × approvalFraction); 하위 분해가 없는 항목은 globalWeight × userApproved(0/1). 총분모100.",
+    "displayPrecision": "전체 및 단계 퍼센트는 소수1자리까지, 정수이면 소수 생략",
+    "reworkRule": "중요 수정으로 수용 조건이 깨지면 해당 달성분과 승인만 되돌리고 변경 이유 기록. 유효성을 유지하는 오탈자는 불필요하게 취소하지 않음.",
+    "baselineChangeRule": "병합·신규 범위가 생기면 항목 매핑과 배점/분모 변경 전후 기록. 원고와 구현을 같은 완료로 중복 집계하지 않음.",
+    "completionRule": "제작100%만으로 전체완료 선언하지 않음. 필요한 사용자 승인·실제 적용·검증까지 완료해야 개편완료.",
+    "excluded": "이전 분석·개편 방향 승인·이번 계획 작성은 개편 제작 배점에 포함하지 않음.",
+    "historicalEvidenceRule": "유지 배점은 해당 원본 버전 증거의 재사용 가치다. v2 Unity 실행·정상 육성·재미 검증 완료를 뜻하지 않는다.",
+    "approvalBoundary": "방향 승인과 제작물 승인을 분리한다. 원고·화면 검토→사용자 승인→분리 Unity 구현→실제 검사→사용자 플레이 검토. routine 검수마다 재승인을 요구하지 않는다."
+  },
+  "workflows": [
+    {
+      "id": "WF01",
+      "title": "전체 사건·인과·판정 설계",
+      "weight": 15,
+      "category": "design",
+      "tasks": [
+        {
+          "id": "WF01-01",
+          "title": "사건 구성과 시간 배치",
+          "globalWeight": 3,
+          "deliverable": "현재 C01~C18 유지·병합·이동 대응표와 C19~C20 영향표",
+          "acceptance": "사건마다 서사 변화·플레이 행동·후속 반환·기존 번호 대응이 명확",
+          "state": "approved",
+          "productionFraction": 1,
+          "userApproved": true,
+          "version": 1,
+          "evidence": [
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/game_blueprint.json",
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/story_cast_blueprint.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_review_document.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_static_review.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_pdf_review.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\pdf\\UDT3_G1_전체설계_C01_검토본_v1_20261017.pdf",
+            "https://app.notion.com/p/3fc5072731a78106aba2d2d370b3d321?pvs=204"
+          ],
+          "approvalEvidence": {
+            "date": "2026-10-17",
+            "source": "사용자: 좋아 검토했어. 승인할게 다음으로 진행하자",
+            "scope": "G1 전체 설계와 C01 완성 원고 v1; 실제 플레이본 G2는 제작 후 별도 검토",
+            "pdfSha256": "67a223626cf26f461354fe16d83646a412a5bed712b8f4eec451a69ac6f3effd"
+          }
+        },
+        {
+          "id": "WF01-02",
+          "title": "인물과 관계 인지",
+          "globalWeight": 3,
+          "deliverable": "13 NPC·세 친구의 욕구·관여·정보 인지·주인공 내면 근거표",
+          "acceptance": "실제 아는 정보와 원하는 일이 다르며 하지 않은 동기를 강제하지 않음",
+          "state": "approved",
+          "productionFraction": 1,
+          "userApproved": true,
+          "version": 1,
+          "evidence": [
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/game_blueprint.json",
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/story_cast_blueprint.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_review_document.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_static_review.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_pdf_review.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\pdf\\UDT3_G1_전체설계_C01_검토본_v1_20261017.pdf",
+            "https://app.notion.com/p/3fc5072731a78106aba2d2d370b3d321?pvs=204"
+          ],
+          "approvalEvidence": {
+            "date": "2026-10-17",
+            "source": "사용자: 좋아 검토했어. 승인할게 다음으로 진행하자",
+            "scope": "G1 전체 설계와 C01 완성 원고 v1; 실제 플레이본 G2는 제작 후 별도 검토",
+            "pdfSha256": "67a223626cf26f461354fe16d83646a412a5bed712b8f4eec451a69ac6f3effd"
+          }
+        },
+        {
+          "id": "WF01-03",
+          "title": "단서와 사건 인과",
+          "globalWeight": 3,
+          "deliverable": "삭제·도난·목격·기록·공개 순서와 새 정본 후보 자료",
+          "acceptance": "모순과 DATA_PENDING이 구별되며 제안 날짜·사실을 기존 사실로 표시하지 않음",
+          "state": "approved",
+          "productionFraction": 1,
+          "userApproved": true,
+          "version": 1,
+          "evidence": [
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/game_blueprint.json",
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/story_cast_blueprint.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_review_document.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_static_review.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_pdf_review.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\pdf\\UDT3_G1_전체설계_C01_검토본_v1_20261017.pdf",
+            "https://app.notion.com/p/3fc5072731a78106aba2d2d370b3d321?pvs=204",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\story_causality_candidate_v1.json"
+          ],
+          "approvalEvidence": {
+            "date": "2026-10-17",
+            "source": "사용자: 좋아 검토했어. 승인할게 다음으로 진행하자",
+            "scope": "G1 전체 설계와 C01 완성 원고 v1; 실제 플레이본 G2는 제작 후 별도 검토",
+            "pdfSha256": "67a223626cf26f461354fe16d83646a412a5bed712b8f4eec451a69ac6f3effd"
+          }
+        },
+        {
+          "id": "WF01-04",
+          "title": "행동 기록과 판정",
+          "globalWeight": 3,
+          "deliverable": "책임 기회·성향 관찰·자료 부족·능력 수행·기억 계약",
+          "acceptance": "강제 행동·클릭 수를 증거로 부풀리지 않고 축 결손과 선택 노출을 검산할 수 있음",
+          "state": "approved",
+          "productionFraction": 1,
+          "userApproved": true,
+          "version": 1,
+          "evidence": [
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/game_blueprint.json",
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/story_cast_blueprint.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_review_document.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_static_review.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_pdf_review.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\pdf\\UDT3_G1_전체설계_C01_검토본_v1_20261017.pdf",
+            "https://app.notion.com/p/3fc5072731a78106aba2d2d370b3d321?pvs=204"
+          ],
+          "approvalEvidence": {
+            "date": "2026-10-17",
+            "source": "사용자: 좋아 검토했어. 승인할게 다음으로 진행하자",
+            "scope": "G1 전체 설계와 C01 완성 원고 v1; 실제 플레이본 G2는 제작 후 별도 검토",
+            "pdfSha256": "67a223626cf26f461354fe16d83646a412a5bed712b8f4eec451a69ac6f3effd"
+          }
+        },
+        {
+          "id": "WF01-05",
+          "title": "반환과 보상 정책",
+          "globalWeight": 3,
+          "deliverable": "즉시 변화·후속 생활·XP·급여·도구·카드·관계의 목적 및 검토안",
+          "acceptance": "고능력·성향에 필수 진실과 지급을 몰지 않고 미정 수급을 명시",
+          "state": "approved",
+          "productionFraction": 1,
+          "userApproved": true,
+          "version": 1,
+          "evidence": [
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/game_blueprint.json",
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/story_cast_blueprint.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_review_document.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_static_review.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_pdf_review.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\pdf\\UDT3_G1_전체설계_C01_검토본_v1_20261017.pdf",
+            "https://app.notion.com/p/3fc5072731a78106aba2d2d370b3d321?pvs=204"
+          ],
+          "approvalEvidence": {
+            "date": "2026-10-17",
+            "source": "사용자: 좋아 검토했어. 승인할게 다음으로 진행하자",
+            "scope": "G1 전체 설계와 C01 완성 원고 v1; 실제 플레이본 G2는 제작 후 별도 검토",
+            "pdfSha256": "67a223626cf26f461354fe16d83646a412a5bed712b8f4eec451a69ac6f3effd"
+          }
+        }
+      ],
+      "productionPercent": 100.0,
+      "responsibility": "현재 원고 담당 대화: 스토리·서술·대사·선택 문구"
+    },
+    {
+      "id": "WF02",
+      "title": "대표 사건 원고·화면 검토",
+      "weight": 20,
+      "category": "manuscript",
+      "tasks": [
+        {
+          "id": "WF02-01",
+          "title": "C01 원문 기준과 화면·입력 개편 검토",
+          "globalWeight": 8,
+          "deliverable": "상황·화면·연출·대사·책임·방법·숙련·모든 분기·결과·다음 생활 반응",
+          "acceptance": "선택 전 이해·작업 범위·숙련 주도권·이름 반응과 실제 기록이 일치",
+          "state": "approved",
+          "productionFraction": 1.0,
+          "userApproved": true,
+          "version": 2,
+          "evidence": [
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/C01_review_draft.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_review_document.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_static_review.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_pdf_review.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\pdf\\UDT3_G1_전체설계_C01_검토본_v1_20261017.pdf",
+            "https://app.notion.com/p/3fc5072731a78106aba2d2d370b3d321?pvs=204",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\C01_writer_cross_review.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\C01_game_cross_review.json",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\C01_pdf_visual_review.json"
+          ],
+          "approvalEvidence": {
+            "date": "2026-10-17",
+            "source": "사용자: 좋아 검토했어. 승인할게 다음으로 진행하자",
+            "scope": "G1 전체 설계와 C01 완성 원고 v1; 실제 플레이본 G2는 제작 후 별도 검토",
+            "pdfSha256": "67a223626cf26f461354fe16d83646a412a5bed712b8f4eec451a69ac6f3effd"
+          },
+          "subdeliverables": [
+            {
+              "id": "WF02-01a",
+              "title": "G1 원문·전체 분기 계약 보존",
+              "weight": 6,
+              "productionFraction": 1,
+              "approvalFraction": 1,
+              "state": "approved_retained_v1",
+              "scopeVersion": "G1-C01-v1.0",
+              "evidence": [
+                "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/C01_review_draft.json",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_review_document.json",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_static_review.json",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\G1_pdf_review.json",
+                "N:\\개인\\0게임개발\\UDT3\\output\\pdf\\UDT3_G1_전체설계_C01_검토본_v1_20261017.pdf",
+                "https://app.notion.com/p/3fc5072731a78106aba2d2d370b3d321?pvs=204",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\C01_writer_cross_review.json",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\C01_game_cross_review.json",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\C01_pdf_visual_review.json"
+              ]
+            },
+            {
+              "id": "WF02-01b",
+              "title": "화면 묶음·중복 생략 후보·검토 체험",
+              "weight": 2,
+              "productionFraction": 1,
+              "approvalFraction": 1,
+              "state": "approved",
+              "evidence": [
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_Pacing_20261018\\presentation_candidate.json",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_Pacing_20261018\\index.html",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_Pacing_20261018\\presentation_verification.json",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_Pacing_20261018\\browser_verification.json",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_Ability_20261018\\index.html",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_Ability_20261018\\comparison_contract.json",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_Ability_20261018\\completion_receipt.json"
+              ],
+              "acceptance": [
+                "G1 원문/화자 추적",
+                "책임1·방법1",
+                "실제 수행·이름·후속 조건 보존",
+                "28경로와12~14화면 확인",
+                "브라우저 실제 입력·16:9 표시 검수"
+              ],
+              "limits": "Unity 구현이나 최종 대사 개작의 완료가 아니다. 원문 선택·묶음·생략 후보의 검토본이다.",
+              "approvalEvidence": {
+                "date": "2026-10-18",
+                "quote": "좋아. 승인할게 진행해보자.",
+                "scope": "직접사용 화면/입력 검토안 및 대사 연결 정리·분리 Unity 구현 진행",
+                "htmlSha256": "87fae6a7dbb8469538771cbae4e52f0b16450fdc94c2cef6d52120571acbfc96"
+              }
+            }
+          ],
+          "approvalFraction": 1.0
+        },
+        {
+          "id": "WF02-02",
+          "title": "C08 읽기·창작 검토본",
+          "globalWeight": 3,
+          "deliverable": "편지 읽기와 E/I 창작 과정의 전체 분기 원고",
+          "acceptance": "승인 가사 접합과 원문/창작 구분, 두 과정의 경험 차이가 선명",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF02-03",
+          "title": "C11 증거 조사 검토본",
+          "globalWeight": 3,
+          "deliverable": "실제 비교 자료·발견 순서·대안 해석·분기 원고",
+          "acceptance": "미정 자료를 확정 후보로 검토하며 플레이어가 자료에서 모순을 발견",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF02-04",
+          "title": "C14 자료 비교 검토본",
+          "globalWeight": 3,
+          "deliverable": "최소 검증판·상태·발견·방법·후속 반응의 원고",
+          "acceptance": "도입 결론 선공개를 줄이고 조작 정답과 성향 관찰을 구별",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF02-05",
+          "title": "C18 사회 갈등 검토본",
+          "globalWeight": 3,
+          "deliverable": "보호의 실제 성과·남은 두려움·누적 선택별 내면 원고",
+          "acceptance": "능력 가치와 기본 성공을 인정하며 실제 선택을 부정하는 내면을 강제하지 않음",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        }
+      ],
+      "productionPercent": 40.0,
+      "responsibility": "현재 원고 담당 대화: 스토리·서술·대사·선택 문구"
+    },
+    {
+      "id": "WF03",
+      "title": "대표 사건 플레이 구현",
+      "weight": 20,
+      "category": "prototype",
+      "tasks": [
+        {
+          "id": "WF03-01",
+          "title": "C01 실행 가능한 검토본",
+          "globalWeight": 8,
+          "deliverable": "분리 작업본의 실제 표시·선택·숙련·기억·다음 생활·저장 연결",
+          "acceptance": "모든 경로에서 승인 원고가 표시되고 미수행/중복 증거와 기억 혼선 없음",
+          "state": "awaiting_user_review",
+          "productionFraction": 1.0,
+          "userApproved": false,
+          "version": 2,
+          "evidence": [
+            "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scenes/C01ReworkG2Review.unity",
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/session-audit.json",
+            "D:/CodexData/temp/UDT3-WF03-C01-20261017/Project/Tools/CoreC01Rework_20261017/play-audit/20261017_131333_055/role-choice-800x450.png",
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/review_package.json",
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/gui-audit/play-audit.json",
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/visual-smoke/play-audit.json",
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/visual_smoke_writer_qa.json",
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/g2_game_critique.json",
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/Windows/build-receipt.json",
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/player-smoke/player-smoke.json",
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/package-receipt.json",
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/production_preservation_check.json",
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/final_source_manifest.json",
+            "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/UDT3_C01_G2_Windows.zip",
+            "https://app.notion.com/p/3fc5072731a7817294b8d9c7e7a387e2?pvs=204",
+            "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_DirectUnity_20261018\\review_package.json",
+            "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scenes\\C01DirectAbilityReview.unity"
+          ],
+          "approvalEvidence": null,
+          "subdeliverables": [
+            {
+              "id": "WF03-01a",
+              "title": "기존 G2 세션·저장 기반 보존",
+              "weight": 4,
+              "productionFraction": 1,
+              "approvalFraction": 0,
+              "state": "verified_retained_v1",
+              "scopeVersion": "C01_REWORK_G1_v1",
+              "evidence": [
+                "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scenes/C01ReworkG2Review.unity",
+                "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/session-audit.json",
+                "D:/CodexData/temp/UDT3-WF03-C01-20261017/Project/Tools/CoreC01Rework_20261017/play-audit/20261017_131333_055/role-choice-800x450.png",
+                "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/review_package.json",
+                "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/gui-audit/play-audit.json",
+                "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/visual-smoke/play-audit.json",
+                "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/visual_smoke_writer_qa.json",
+                "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/g2_game_critique.json",
+                "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/Windows/build-receipt.json",
+                "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/player-smoke/player-smoke.json",
+                "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/package-receipt.json",
+                "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/production_preservation_check.json",
+                "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/final_source_manifest.json",
+                "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/UDT3_C01_G2_Windows.zip",
+                "https://app.notion.com/p/3fc5072731a7817294b8d9c7e7a387e2?pvs=204"
+              ],
+              "limits": "구 G2 버전 증거를 보존한다. 새 직접 사용 표시·입력 검증은 WF03-01c의 별도 증거를 참조한다."
+            },
+            {
+              "id": "WF03-01b",
+              "title": "새 Unity 표시·입력·전환·데모 연결",
+              "weight": 2,
+              "productionFraction": 1,
+              "approvalFraction": 0,
+              "state": "internally_verified",
+              "evidence": [
+                "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scenes\\C01DirectAbilityReview.unity",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_DirectUnity_20261018\\final_source_manifest.json",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_DirectUnity_20261018\\manuscript_overlay_review.json"
+              ],
+              "scopeClarification": "이 항목은 독립 실행 가능한 C01 검토 데모의 표시·입력·전환 연결이다. 본편 생활·달력·전투 연결은 WF05에 남는다."
+            },
+            {
+              "id": "WF03-01c",
+              "title": "새 Unity 전 경로·저장·입력 회귀 검사",
+              "weight": 1,
+              "productionFraction": 1,
+              "approvalFraction": 0,
+              "state": "internally_verified",
+              "evidence": [
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_DirectUnity_20261018\\evidence\\session-receipt.json",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_DirectUnity_20261018\\evidence\\gui-receipt.json",
+                null,
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_DirectUnity_20261018\\production_preservation_check.json"
+              ],
+              "limits": "얼굴 가림을 고친 View에서 기능40경로·3해상도·저장 재개·입력 경계를 재검사. 마지막 다음 라벨 흰색 대비 수정 후 최종 Windows USE/SKIP 실행과 캡처로 재확인. 정상 육성·재미·본편 통합 검증은 아님."
+            },
+            {
+              "id": "WF03-01d",
+              "title": "Windows 대표 플레이 묶음·사용자 검토",
+              "weight": 1,
+              "productionFraction": 1,
+              "approvalFraction": 0,
+              "state": "awaiting_user_review",
+              "evidence": [
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_DirectUnity_20261018\\review_package.json",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_DirectUnity_20261018\\Windows\\UDT3_C01_DirectAbility.exe",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_DirectUnity_20261018\\UDT3_C01_DirectAbility_Windows_20261018.zip",
+                "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_DirectUnity_20261018\\evidence\\player-receipt.json"
+              ]
+            }
+          ],
+          "approvalFraction": 0.0,
+          "implementationRevision": "C01_DIRECT_ABILITY_V1"
+        },
+        {
+          "id": "WF03-02",
+          "title": "C08 실행 가능한 검토본",
+          "globalWeight": 3,
+          "deliverable": "편지 읽기·승인 가사·바룩 반응·후속 질문 연결",
+          "acceptance": "실제 실행으로 두 과정의 차이·원문 구분·기억 정확성 확인",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF03-03",
+          "title": "C11 실행 가능한 검토본",
+          "globalWeight": 3,
+          "deliverable": "자료를 읽고 비교해 발견하는 조사 경로",
+          "acceptance": "NPC 설명 선행 없이 자료로 납득할 수 있으며 각 경로 검증",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF03-04",
+          "title": "C14 실행 가능한 검토본",
+          "globalWeight": 3,
+          "deliverable": "최소 비교 보드와 실제 발견·기록·반환",
+          "acceptance": "정답 클릭을 성향으로 오인하지 않고 조작·저장과 자료 일치",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF03-05",
+          "title": "C18 실행 가능한 검토본",
+          "globalWeight": 3,
+          "deliverable": "사회 압력·인물 반응·실제 선택 기반 내면과 이후 진행",
+          "acceptance": "고능력과 저능력을 인간 가치로 나누지 않고 누적 선택·기억과 일치",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        }
+      ],
+      "productionPercent": 40.0,
+      "responsibility": "사용자가 지정한 다른 Unity 구현 담당 대화"
+    },
+    {
+      "id": "WF04",
+      "title": "나머지 사건 전체 원고",
+      "weight": 20,
+      "category": "manuscript",
+      "tasks": [
+        {
+          "id": "WF04-01",
+          "title": "Y1 생활·첫 책임 구간",
+          "globalWeight": 4,
+          "deliverable": "대표 사건을 제외한 초반 구간의 전체 분기·후속 생활",
+          "acceptance": "초반 따뜻함·욕구·책임 연결과 승인 대표본의 연속성이 명확",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF04-02",
+          "title": "Y2 탐색·기억 구간",
+          "globalWeight": 4,
+          "deliverable": "대표 사건을 제외한 탐색·생활 기능 회복 구간의 전체 원고",
+          "acceptance": "단서가 생활 행동에서 발견되고 현재 사실/새 제안 구분",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF04-03",
+          "title": "Y3 조사·의심 구간",
+          "globalWeight": 4,
+          "deliverable": "병합 조사 에피소드와 신뢰·해석 충돌의 연결 원고",
+          "acceptance": "잘못된 가설이 인물별 근거를 가지며 숫자 맞추기 사건 반복 없음",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF04-04",
+          "title": "Y4 전환·현재 방해 구간",
+          "globalWeight": 4,
+          "deliverable": "전승·반증·목격·증언 구간과 생활 반환 원고",
+          "acceptance": "조사 반응의 인과와 침묵의 사정·구체 피해 연결이 성립",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF04-05",
+          "title": "Y5 책임 압력·결말 연결",
+          "globalWeight": 4,
+          "deliverable": "사회 압력 및 C19~C20 영향·최종 회수 원고",
+          "acceptance": "능력 가치·실제 선택·받은 도움과 열린 길이 연결되고 새 진단을 임의 추가하지 않음",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        }
+      ],
+      "productionPercent": 0.0,
+      "responsibility": "현재 원고 담당 대화: 스토리·서술·대사·선택 문구"
+    },
+    {
+      "id": "WF05",
+      "title": "전체 게임 적용·통합",
+      "weight": 15,
+      "category": "integration",
+      "tasks": [
+        {
+          "id": "WF05-01",
+          "title": "전체 사건과 실제 표시 적용",
+          "globalWeight": 3,
+          "deliverable": "승인 구간의 새 데이터·리소스·화면과 원고 대응표",
+          "acceptance": "현재 표시 우선 경로에 일치하며 구/신 문안 혼합 없음",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF05-02",
+          "title": "최종 직업·성향 판정",
+          "globalWeight": 3,
+          "deliverable": "새 기회표·관찰 상태·최종 결과·근거 장면 회수",
+          "acceptance": "노출 변화·희소축·박빙·무관찰을 처리하며 결과 근거가 실제 선택과 일치",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF05-03",
+          "title": "능력·보상 수급 통합",
+          "globalWeight": 3,
+          "deliverable": "숙련 실행·XP/Gold/도구/카드/관계 정책 및 수급 검산",
+          "acceptance": "선택 범위·실제 수행·지급 목적·중복 방지·경제 영향 확인",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF05-04",
+          "title": "NPC 인지·생활 반환",
+          "globalWeight": 3,
+          "deliverable": "인물별 실제 아는 정보·branch memory·후속 방문 연결",
+          "acceptance": "미선택 일/미발견 정보의 회상 없음, 저장만 한 반환을 완료로 세지 않음",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF05-05",
+          "title": "저장·재개·버전 대응",
+          "globalWeight": 3,
+          "deliverable": "신구 사건/증거 버전·재진입·세이브 호환 및 최종 흐름 연결",
+          "acceptance": "구축을 새 의미로 재해석하지 않고 중복 관찰/지급과 경로 손실 방지",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        }
+      ],
+      "productionPercent": 0.0,
+      "responsibility": "사용자가 지정한 다른 Unity 구현 담당 대화"
+    },
+    {
+      "id": "WF06",
+      "title": "전체 검증·최종 검토",
+      "weight": 10,
+      "category": "verification",
+      "tasks": [
+        {
+          "id": "WF06-01",
+          "title": "인과·원고 전 경로 감사",
+          "globalWeight": 2,
+          "deliverable": "전체 분기·단서·인물 정보·원문/창작·내면 최종 대조",
+          "acceptance": "필수 인과와 미해결 사실을 숨기지 않고 기존/새 문안 근거 보존",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF06-02",
+          "title": "실제 실행과 기록 검증",
+          "globalWeight": 2,
+          "deliverable": "선택·표시·능력·지급·기억·다음 생활·저장 재개 실행 기록",
+          "acceptance": "필수 경로 오류와 미수행/중복/오회상 결함 해결",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF06-03",
+          "title": "진단과 경제 경계 검산",
+          "globalWeight": 2,
+          "deliverable": "직업 집중/분산·희소축·무관찰·박빙·저/고능력·수급 시나리오",
+          "acceptance": "평균 경로만으로 모든 결과의 공정성/자료 충분성을 주장하지 않음",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF06-04",
+          "title": "사용자 플레이와 반복 수정",
+          "globalWeight": 2,
+          "deliverable": "이해·선택 이유·두 방법 차이·성과 기억·C18 해석의 실제 검토 기록",
+          "acceptance": "자동 검사와 사용자 재미 검토를 구별하고 중요한 피드백을 반영",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        },
+        {
+          "id": "WF06-05",
+          "title": "최종 전달·적용 검토 묶음",
+          "globalWeight": 2,
+          "deliverable": "완성 원고 PDF·변경표·실행 결과·제한·최종 승인 뒤 적용 확인",
+          "acceptance": "산출물 승인과 적용/검증을 구별하고 실제 완료 근거를 함께 제공",
+          "state": "not_started",
+          "productionFraction": 0,
+          "userApproved": false,
+          "version": 0,
+          "evidence": [],
+          "approvalEvidence": null
+        }
+      ],
+      "productionPercent": 0.0,
+      "responsibility": "원고 검수·최종 문서: 현재 대화 / 실제 실행·경제·저장·통합 검증: 구현 담당 대화"
+    }
+  ],
+  "executionOrder": [
+    "WF02-01b: G1 원문 기반 C01 화면/입력 후보 제작→내부 검수→P1 사용자 검토",
+    "P1 승인 범위부터 WF03-01b~d: 분리 Unity 구현→실제 검사→P2 사용자 플레이",
+    "C01의 즉시 성과와 전투/데모 끝까지 확인한 뒤 C08·C11·C14·C18 대표 형식 제작/검토",
+    "WF04: Y1~Y5 원고를 구간별 제작→검수→사용자 승인",
+    "WF05: 승인 원고·구간부터 본편 적용, 실제 능력·보상·NPC 인지·생활 반환·버전 이관",
+    "WF06: 전 경로·경제·진단·저장·전체 실행 검수와 최종 사용자 플레이"
+  ],
+  "reviewGates": [
+    {
+      "id": "P1",
+      "title": "C01 원문 기준·화면/입력 검토",
+      "state": "approved",
+      "scope": [
+        "WF02-01b"
+      ],
+      "decisionOwner": "user",
+      "userFeedback": {
+        "date": "2026-10-18",
+        "quote": "검토 결과 나쁘진 않아. 그런데 책임선택과 방법선택은 있는데, 능력 선택은 구지 필요가 없을까? 보상이 아직 정확하게 설계되진 않았지만, 기존 대화나 노션 기록을 보면 코어이벤트 보상에 대한 고민을 했던적이 있어.",
+        "interpretation": "화면 시안에 대한 1차 긍정 및 능력 직접 선택/보상 재검토 요청. 시안 최종 승인·자동 숙련 변경·보상 수치 확정으로 해석하지 않는다.",
+        "finalApprovalAdded": false,
+        "proposal": "자동 숙련과 해금된 숙련 행동1회 직접 실행 비교. Basic/Deep 연속 확인을 기본형으로 복원하지 않음. 기본 완료·추가 기여 범위와 실제 수행 기록은 원고/상태 계약 검토 후 정리.",
+        "rewardEvidence": [
+          "https://app.notion.com/p/3d65072731a781e69581ce354e7bae2b",
+          "https://app.notion.com/p/3f85072731a78112a184c2795356de54",
+          "https://app.notion.com/p/3f05072731a78140a630e0bd6d230b77"
+        ],
+        "sourceAndPrototypeChanged": false,
+        "progressAdded": 0
+      },
+      "latestReviewArtifact": "D:\\CodexData\\visualizations\\2026\\09\\18\\01a0b446-4b27-7e91-b0ea-5b10e3bba56a\\C01_Ability_20261018\\index.html",
+      "latestReviewUrl": "https://app.notion.com/p/3fc5072731a781449f37eb62dd2e1721",
+      "inputModeDecision": {
+        "mode": "DIRECT",
+        "userQuote": "직접 사용하는 편이 더 뿌듯해. 이래야 능력치를 올려야할 동기부여도 되고.",
+        "evidence": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_Ability_20261018\\owner_adoption_20261018.json",
+        "date": "2026-10-18"
+      },
+      "approvalEvidence": {
+        "date": "2026-10-18",
+        "quote": "좋아. 승인할게 진행해보자.",
+        "scope": "화면·직접사용 입력 검토안, 연결 정리와 Unity 구현 진행. 새 원고 후보 전문·새 보상수치는 별도 구분."
+      }
+    },
+    {
+      "id": "P2",
+      "title": "C01 분리 Unity 플레이 검토",
+      "state": "awaiting_user_review",
+      "scope": [
+        "WF03-01b",
+        "WF03-01c",
+        "WF03-01d"
+      ],
+      "decisionOwner": "user",
+      "artifactVersion": 1,
+      "artifactExecutable": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_DirectUnity_20261018\\Windows\\UDT3_C01_DirectAbility.exe",
+      "artifactZip": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_DirectUnity_20261018\\UDT3_C01_DirectAbility_Windows_20261018.zip",
+      "artifactScene": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scenes\\C01DirectAbilityReview.unity",
+      "notionUrl": "https://app.notion.com/p/3fd5072731a781c98ae0c4a6ab5a6925",
+      "approvalEvidence": null
+    },
+    {
+      "id": "P3",
+      "title": "C08·C11·C14·C18 서로 다른 경험 형식",
+      "state": "pending",
+      "scope": [
+        "WF02-02",
+        "WF02-03",
+        "WF02-04",
+        "WF02-05",
+        "WF03-02",
+        "WF03-03",
+        "WF03-04",
+        "WF03-05"
+      ],
+      "decisionOwner": "user"
+    },
+    {
+      "id": "P4",
+      "title": "구간별 전체 원고·통합·최종 플레이",
+      "state": "pending",
+      "scope": [
+        "WF04",
+        "WF05",
+        "WF06"
+      ],
+      "decisionOwner": "user"
+    }
+  ],
+  "reviewProcess": {
+    "loop": "원고+간단한 화면/입력 체험 동시 제작→두 관점 내부 검수→사용자 검토/승인→분리 Unity 적용·실제 검사→사용자 플레이",
+    "package": [
+      "변경 이유와 비교",
+      "상황·화면·연출·대사·선택·모든 분기·결과·후속 생활",
+      "작가 검수: 인과·인물·단서·내면",
+      "기획 검수: 이해·선택 이유·성과·반환·입력 부담",
+      "실제 검증 범위·미정사항",
+      "사용자 확인 항목 3개 이내"
+    ],
+    "approvalRequiredBy": "이번 사용자 요청의 먼저 제작·검토·승인 방식; 추가 권한/자동 심사 규칙 아님",
+    "alreadyAuthorized": "방향 승인 재확인 없이 검토본 제작·내부 검수·분리 작업본 준비를 진행",
+    "pendingReviewAutonomy": [
+      "독립 자료 조사",
+      "다음 원고의 준비",
+      "기존 승인 기반 회귀 검사",
+      "분리 대안 비교"
+    ],
+    "approvalBoundary": "새 제작본의 검토 승인 전 기본 본편/데모를 교체하지 않는다. 구현 의미가 바뀌는 대사는 원고 담당에게 환류한다.",
+    "conversationSplit": "현재 대화: 원고 설계·문구 검수·사용자 원고 검토 / 다른 대화: Unity 구현·실행 검토. 원고 제작을 이 대화의 추가 플레이 검사에 종속시키지 않음."
+  },
+  "current": {
+    "activeWorkflow": "WF03",
+    "activeTask": "WF03-01",
+    "status": "C01 직접 사용 Unity 분리 검토본 제작·내부 검사·Windows 실행·패키지 완료; P2 사용자 플레이 검토 대기",
+    "overallProductionPercent": 31.0,
+    "overallApprovalPercent": 23.0,
+    "workflowProductionPercent": 40.0,
+    "workflowProductionPercents": {
+      "WF01": 100.0,
+      "WF02": 40.0,
+      "WF03": 40.0,
+      "WF04": 0.0,
+      "WF05": 0.0,
+      "WF06": 0.0
+    },
+    "nextDeliverable": "P2 C01 직접 사용 플레이 검토·피드백 반영; 다음은 정상 육성 도달/보상 계약 정리와 대표 사건 진행",
+    "notionReviewUrl": "https://app.notion.com/p/3fd5072731a781c98ae0c4a6ab5a6925",
+    "evidenceScope": "직접 사용 기능40경로·실제 Unity GUI3해상도·최종 표시 대표경로·Windows USE/SKIP 실행 및 저장 재개 확인. 정상 육성·본편 생활/전투 통합·사용자 재미 평가는 미완료."
+  },
+  "changeLog": [
+    {
+      "date": "2026-10-17",
+      "event": "개편 방향 사용자 승인 기록 및 워크플로우 실행 기준선 v1 정의",
+      "productionPercent": 0,
+      "approvalPercent": 0
+    },
+    {
+      "date": "2026-10-17",
+      "event": "워크플로우 게시·재조회·계산 검증 완료. 준비는 제작 배점 제외.",
+      "productionPercent": 0,
+      "approvalPercent": 0
+    },
+    {
+      "date": "2026-10-17",
+      "event": "사용자 '진행하자'에 따라 G1 제작 착수. 초안 작성·검수 전 배점0 유지.",
+      "productionPercent": 0,
+      "approvalPercent": 0
+    },
+    {
+      "date": "2026-10-17",
+      "event": "WF01 다섯 항목 및 C01 초안 실제작성, 각 배점50%반영. 교차검수와자료후보미완.",
+      "productionPercent": 11.5,
+      "approvalPercent": 0
+    },
+    {
+      "date": "2026-10-17",
+      "event": "G1 제작·교차 검수·PDF 화면 검수·노션 게시 완료. 사용자 승인 미수신.",
+      "productionPercent": 23,
+      "approvalPercent": 0,
+      "sourceGameChanges": 0,
+      "pdfPages": 48,
+      "notionUrl": "https://app.notion.com/p/3fc5072731a78106aba2d2d370b3d321?pvs=204"
+    },
+    {
+      "date": "2026-10-17",
+      "event": "사용자 G1 전체 설계·C01 원고 승인. WF03-01 실제 플레이본 착수.",
+      "productionPercent": 23,
+      "approvalPercent": 23,
+      "approvalEvidence": {
+        "date": "2026-10-17",
+        "source": "사용자: 좋아 검토했어. 승인할게 다음으로 진행하자",
+        "scope": "G1 전체 설계와 C01 완성 원고 v1; 실제 플레이본 G2는 제작 후 별도 검토",
+        "pdfSha256": "67a223626cf26f461354fe16d83646a412a5bed712b8f4eec451a69ac6f3effd"
+      }
+    },
+    {
+      "date": "2026-10-17",
+      "event": "C01 검토 씬과 실제 실행 캡처 확보, 순수 28경로/저장 검수 통과. WF03-01 초안50%만 집계; 실제 GUI 전체 및 시각 검수 진행.",
+      "productionPercent": 27,
+      "approvalPercent": 23
+    },
+    {
+      "date": "2026-10-17",
+      "event": "C01 승인28경로+수행제한2 실제 GUI, 수정후8경로3해상도와59장 시각 검수, Windows 대표1경로·저장·후속 실제 실행, 배포 CRC 및 노션 재조회 완료. G2 사용자 승인 미수신.",
+      "productionPercent": 31,
+      "approvalPercent": 23,
+      "artifactZipSha256": "5ed566c7d3241682dd502e0c9193923f72e9e6885962f660bd78e8941eb96b0d",
+      "notionUrl": "https://app.notion.com/p/3fc5072731a7817294b8d9c7e7a387e2?pvs=204"
+    },
+    {
+      "date": "2026-10-17",
+      "event": "사용자 C01 1차 긍정 의견 및 대화별 담당 분리 기록. 현재 대화는 원고·문구 설계, Unity 구현·검증은 다른 대화. C01 노션 업데이트와 복사용 인계문 작성. 신규 제작·승인 배점 추가 없음.",
+      "productionPercent": 31,
+      "approvalPercent": 23,
+      "handoff": "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/C01_story_to_unity_handoff_20261017.json",
+      "notionUrl": "https://app.notion.com/p/3fc5072731a7817294b8d9c7e7a387e2"
+    },
+    {
+      "date": "2026-10-18",
+      "event": "사용자 두 관점 수정 방향 승인·100점 기준선v2로 재작업분 분리",
+      "previousProductionPercent": 31,
+      "previousApprovalPercent": 23,
+      "revisedStartProductionPercent": 25,
+      "revisedStartApprovalPercent": 21,
+      "productionPercent": 27.0,
+      "approvalPercent": 21.0,
+      "newUserOutputApprovalAdded": false,
+      "unitySourceChanges": 0,
+      "localReview": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_Pacing_20261018\\index.html",
+      "notionUrl": "https://app.notion.com/p/3fc5072731a781d3ae96d33eaafd49cc"
+    },
+    {
+      "date": "2026-10-18",
+      "event": "P1 1차 긍정 의견·능력 직접 사용 및 과거 코어 보상 논의 재검토",
+      "productionPercent": 27,
+      "approvalPercent": 21,
+      "userOutputApprovalAdded": false,
+      "sourceChanges": 0
+    },
+    {
+      "date": "2026-10-18",
+      "event": "능력 직접 사용 비교안 제작 및 내부 계약 검토 완료. MYBOX I/O 중단 후 접근 회복을 확인해 로컬 격리 실행 검수 재개.",
+      "productionPercent": 27,
+      "approvalPercent": 21,
+      "progressAdded": 0,
+      "userOutputApprovalAdded": false,
+      "unitySourceChanges": 0
+    },
+    {
+      "date": "2026-10-18",
+      "event": "MYBOX 회복 뒤 D격리 실제 브라우저145회·native2회·캡처6장 검수 완료. 분기 정책 누락과 도식 겹침 수정. P1 사용자 체감 검토 대기.",
+      "productionPercent": 27,
+      "approvalPercent": 21,
+      "progressAdded": 0,
+      "userOutputApprovalAdded": false,
+      "htmlSha256": "87fae6a7dbb8469538771cbae4e52f0b16450fdc94c2cef6d52120571acbfc96",
+      "unitySourceChanges": 0
+    },
+    {
+      "date": "2026-10-18",
+      "event": "사용자 직접 사용의 성취감·육성 동기 피드백에 따라 DIRECT 입력 방식 채택. 원고 약속 범위와 Unity 연결 준비를 다음 작업으로 기록.",
+      "productionPercent": 27,
+      "approvalPercent": 21,
+      "progressAdded": 0,
+      "allArtifactApprovalAdded": false,
+      "unitySourceChanges": 0
+    },
+    {
+      "date": "2026-10-18",
+      "event": "사용자 P1 명시승인·직접 사용 Unity 분리 검토본 구현 착수. 화면/입력2점 승인 추가, 새 구현 제작점수는 검수 전0.",
+      "productionPercent": 27,
+      "approvalPercent": 23,
+      "newProductionPoints": 0,
+      "newApprovalPoints": 2
+    },
+    {
+      "date": "2026-10-18",
+      "event": "C01_DIRECT_UNITY_DELIVERY",
+      "previousCurrent": {
+        "activeWorkflow": "WF03",
+        "activeTask": "WF03-01b",
+        "status": "직접 사용 Unity 분리 검토본 구현 중",
+        "overallProductionPercent": 27.0,
+        "overallApprovalPercent": 23,
+        "workflowProductionPercent": 20,
+        "workflowProductionPercents": {
+          "WF01": 100.0,
+          "WF02": 40.0,
+          "WF03": 20.0,
+          "WF04": 0.0,
+          "WF05": 0.0,
+          "WF06": 0.0
+        },
+        "nextDeliverable": "직접 사용 Unity 실제 표시·수행·저장 연결과 40경로/부분실행/GUI 검수·플레이본",
+        "notionReviewUrl": "https://app.notion.com/p/3fc5072731a781449f37eb62dd2e1721",
+        "evidenceScope": "HTML145실행·실제클릭2회·캡처6장 검수. Unity·정상 육성·본편 후속 통합·재미 검증 미완료."
+      },
+      "productionPercent": 31.0,
+      "approvalPercent": 23.0,
+      "workflow": "WF03",
+      "workflowPercent": 40.0,
+      "addedProduction": 4.0,
+      "addedApproval": 0,
+      "reason": "새 분리 Unity 표시·입력·전환2점, 회귀검증1점, Windows 검토 묶음1점 검수 완료. P2 사용자 승인은 아직 없음. 본편 통합은 WF05.",
+      "evidence": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_DirectUnity_20261018\\review_package.json"
+    }
+  ],
+  "coordinationRevision": 2,
+  "conversationOwnership": {
+    "effectiveDate": "2026-10-18",
+    "storyConversation": "스토리·나레이션·대사·선택/분기 문구의 설계와 수정",
+    "unityConversation": "이 대화: 화면/입력·기록·저장·능력/보상·Unity·실행 검증·워크플로우 총괄",
+    "sharedRule": "기준 버전과 source hash로 인계. 화면 후보의 원문 묶음/생략은 새 승인 대사로 자동 승격하지 않는다.",
+    "progressRule": "이 공유 workflow_state.json의 v2 하위 배점을 사용. 같은 산출물을 원고/구현에서 중복 가산하지 않는다."
+  },
+  "coordinationHistory": [
+    {
+      "date": "2026-10-17",
+      "event": "원고와 Unity 구현의 대화별 담당 분리",
+      "previousCurrent": {
+        "activeWorkflow": "WF03",
+        "activeTask": "WF03-01",
+        "status": "G2 C01 플레이본 제작·내부 검수·Windows 실행·배포 묶음 완료; 사용자 플레이 검토 대기",
+        "overallProductionPercent": 31,
+        "overallApprovalPercent": 23,
+        "workflowProductionPercent": 40,
+        "nextDeliverable": "G2 C01 사용자 플레이 검토·피드백 반영; 승인 후 대표 C08·C11·C14·C18 제작",
+        "workflowProductionPercents": {
+          "WF01": 100.0,
+          "WF02": 40.0,
+          "WF03": 40.0,
+          "WF04": 0.0,
+          "WF05": 0.0,
+          "WF06": 0.0
+        },
+        "notionReviewUrl": "https://app.notion.com/p/3fc5072731a7817294b8d9c7e7a387e2?pvs=204"
+      },
+      "previousExecutionOrder": [
+        "WF01 전체 설계 + WF02-01 C01 원고",
+        "G1 전체 설계·C01 원고 검토",
+        "WF03-01 C01 실제 플레이",
+        "G2 C01 플레이 검토",
+        "WF02-02~05 및 WF03-02~05 대표 네 사건의 원고·플레이; 원고를 먼저 검토하며 결론 종속 적용은 승인 뒤",
+        "G3 서로 다른 대표 사건형 검토",
+        "WF04 나머지 원고를 서사 구간별로 검토·수정·승인",
+        "WF05 승인된 구간부터 분리 작업본에 적용·통합",
+        "WF06 전체 검증·완성 원고 PDF·최종 검토",
+        "G4 최종 전체 검토 승인과 적용 확인"
+      ],
+      "previousPendingReviewAutonomy": [
+        "자료 대조",
+        "독립적인 다음 원고 준비",
+        "승인된 부분 테스트",
+        "분리 작업본의 재사용 기능 실험",
+        "대안 비교본"
+      ]
+    }
+  ],
+  "baselineRevision": {
+    "previousVersion": 1,
+    "previousProduction": 31,
+    "previousApproval": 23,
+    "startProduction": 25,
+    "startApproval": 21,
+    "denominatorBefore": 100,
+    "denominatorAfter": 100,
+    "taskCountBefore": 30,
+    "taskCountAfter": 30,
+    "reason": "C01 새 화면/입력 요구의 재작업을 분리하며 원문·분기와 세션·저장 기반은 유지한다. 시간이나 비용의 백분율이 아니다.",
+    "preservedLedger": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_Pacing_20261018\\workflow_state_v1_preserved.json",
+    "preservedLedgerSha256": "9829804db23408f58ba87b26cdc6af59e8f719cfca2b5debb561f6fb2c1eb47a",
+    "mapping": [
+      {
+        "task": "WF02-01",
+        "oldWeight": 8,
+        "retained": 6,
+        "reopened": 2,
+        "retainedScope": "승인 G1 원문·분기·능력/이름/후속 계약v1",
+        "reopenedScope": "화면 묶음·중복 확인 생략 후보·입력 검토 패키지"
+      },
+      {
+        "task": "WF03-01",
+        "oldWeight": 8,
+        "retained": 4,
+        "reopened": 4,
+        "retainedScope": "기존 G2 세션·저장 기반과 해당 버전 검사 증거",
+        "reopenedScope": "새 Unity 표시·입력·전환·데모 실행과 회귀 검증"
+      }
+    ]
+  },
+  "priorReviewGates": [
+    {
+      "id": "G1",
+      "title": "전체 설계 + C01 전체 원고",
+      "state": "approved",
+      "scope": [
+        "WF01",
+        "WF02-01"
+      ],
+      "decisionOwner": "user",
+      "artifactVersion": 1,
+      "artifactPdf": "N:\\개인\\0게임개발\\UDT3\\output\\pdf\\UDT3_G1_전체설계_C01_검토본_v1_20261017.pdf",
+      "notionUrl": "https://app.notion.com/p/3fc5072731a78106aba2d2d370b3d321?pvs=204",
+      "approvalEvidence": {
+        "date": "2026-10-17",
+        "source": "사용자: 좋아 검토했어. 승인할게 다음으로 진행하자",
+        "scope": "G1 전체 설계와 C01 완성 원고 v1; 실제 플레이본 G2는 제작 후 별도 검토",
+        "pdfSha256": "67a223626cf26f461354fe16d83646a412a5bed712b8f4eec451a69ac6f3effd"
+      }
+    },
+    {
+      "id": "G2",
+      "title": "C01 실행 가능한 플레이본",
+      "state": "awaiting_user_review",
+      "scope": [
+        "WF03-01"
+      ],
+      "decisionOwner": "user",
+      "artifactVersion": 1,
+      "notionUrl": "https://app.notion.com/p/3fc5072731a7817294b8d9c7e7a387e2?pvs=204",
+      "artifactExecutable": "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/Windows/UDT3_C01_G2.exe",
+      "artifactZip": "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/UDT3_C01_G2_Windows.zip",
+      "approvalEvidence": null,
+      "userFeedback": {
+        "date": "2026-10-17",
+        "quote": "좋아. 일단 괜찮은 것 같아.",
+        "interpretation": "C01 시범 구성에 대한 1차 긍정 의견",
+        "finalApprovalAdded": false
+      },
+      "implementationReviewResponsibility": "다른 Unity 구현 담당 대화",
+      "reviewStatusDetail": "사용자 1차 긍정 의견을 기록하고 구현 담당 대화로 인계. 최종 승인 점수는 추가하지 않음."
+    },
+    {
+      "id": "G3",
+      "title": "C08·C11·C14·C18 대표 형식",
+      "state": "pending",
+      "scope": [
+        "WF02-02",
+        "WF02-03",
+        "WF02-04",
+        "WF02-05",
+        "WF03-02",
+        "WF03-03",
+        "WF03-04",
+        "WF03-05"
+      ],
+      "decisionOwner": "user"
+    },
+    {
+      "id": "G4",
+      "title": "전체 원고·통합 플레이·최종 검증",
+      "state": "pending",
+      "scope": [
+        "WF04",
+        "WF05",
+        "WF06"
+      ],
+      "decisionOwner": "user",
+      "intermediate": "WF04는 서사 구간별 제작본을 먼저 검토·승인하며 G4는 전체 최종 회수 확인"
+    }
+  ],
+  "ownerFeedback": [
+    {
+      "date": "2026-10-18",
+      "quote": "검토 결과 나쁘진 않아. 그런데 책임선택과 방법선택은 있는데, 능력 선택은 구지 필요가 없을까? 보상이 아직 정확하게 설계되진 않았지만, 기존 대화나 노션 기록을 보면 코어이벤트 보상에 대한 고민을 했던적이 있어.",
+      "interpretation": "화면 시안에 대한 1차 긍정 및 능력 직접 선택/보상 재검토 요청. 시안 최종 승인·자동 숙련 변경·보상 수치 확정으로 해석하지 않는다.",
+      "finalApprovalAdded": false,
+      "proposal": "자동 숙련과 해금된 숙련 행동1회 직접 실행 비교. Basic/Deep 연속 확인을 기본형으로 복원하지 않음. 기본 완료·추가 기여 범위와 실제 수행 기록은 원고/상태 계약 검토 후 정리.",
+      "rewardEvidence": [
+        "https://app.notion.com/p/3d65072731a781e69581ce354e7bae2b",
+        "https://app.notion.com/p/3f85072731a78112a184c2795356de54",
+        "https://app.notion.com/p/3f05072731a78140a630e0bd6d230b77"
+      ],
+      "sourceAndPrototypeChanged": false,
+      "progressAdded": 0
+    }
+  ],
+  "ownerDecisions": [
+    {
+      "schemaVersion": "C01_DIRECT_ABILITY_OWNER_ADOPTION_V1",
+      "date": "2026-10-18",
+      "status": "OWNER_ADOPTED_INPUT_MODE",
+      "userQuote": "직접 사용하는 편이 더 뿌듯해. 이래야 능력치를 올려야할 동기부여도 되고.",
+      "acceptedMode": "DIRECT",
+      "acceptedScope": "C01에서 조건을 충족한 능력을 플레이어가 직접 선택해 사용하는 방식. 성취감과 육성 동기에 대한 사용자 실제 체험 의견.",
+      "reviewedHtmlSha256": "87fae6a7dbb8469538771cbae4e52f0b16450fdc94c2cef6d52120571acbfc96",
+      "behaviorContract": [
+        "책임을 고르고 방법을 수행한 뒤, 가능한 숙련 행동을 직접 고른다. 현재 비교안의 추가 능력 선택은 최대1회다.",
+        "선택은 사용 의도이며 실제 수행 결과와 구분한다. 능력 보유나 클릭만으로 상위 수행을 완료했다고 기록하지 않는다.",
+        "사용하지 않은 경우 기본 기여와 이름 인지는 유지하고 실제 기본 행동만 후속 기억에 남긴다.",
+        "육성한 능력과 결과물의 변화가 이어져 보이도록 표시한다."
+      ],
+      "notDecidedByThisFeedback": [
+        "새 XP/Gold/Trust/카드 지급 및 수치",
+        "A_SETUP의 기본 약속과 선택 숙련 범위의 실제 교체 문구",
+        "C/D 신규 능력 분기",
+        "모든 원고 묶음/생략/인터페이스 문구의 일괄 승인"
+      ],
+      "minimumWriterRequest": {
+        "id": "WR_A_SCOPE",
+        "sourceBeats": [
+          "A_SETUP",
+          "A_BASE01",
+          "A_BASE02",
+          "A_BASIC01",
+          "A_DEEP01"
+        ],
+        "request": "능력을 사용하지 않아도 기본 약속을 지킨 정상 완료가 되도록 처음 약속과 선택 가능한 숙련의 경계를 맞춘다. 반복 설명은 늘리지 않는다.",
+        "deliverable": [
+          "변경 beat의 교체 전후 전문",
+          "사용·건너뛰기 조건",
+          "실제 수행 깊이와 후속 기억에 대한 영향"
+        ]
+      },
+      "nextUnityContract": "별도 Unity 직접 사용판: Method→조건부 AbilityChoice→실제 수행→실제 결과. 능력 상한/사용 의도/실제 완료·기억/저장을 분리한다.",
+      "progress": {
+        "WF02": 40,
+        "production": 27,
+        "approval": 21,
+        "addedProduction": 0,
+        "addedApproval": 0,
+        "reason": "입력 방식 채택을 기록하되 전체 화면·원고 산출물 승인을 부풀리지 않는다. 별도 추가 승인 질문을 요구하지 않는다."
+      },
+      "canonicalSourceChanged": false,
+      "unityChanged": false
+    }
+  ]
+}

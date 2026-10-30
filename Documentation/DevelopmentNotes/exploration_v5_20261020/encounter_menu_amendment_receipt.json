@@ -1,0 +1,85 @@
+{
+  "date": "2026-10-20",
+  "type": "planning amendment",
+  "supersedes": "pre-departure confront/escape-priority selection in notion_update_receipt.json; previous receipt preserved as history",
+  "user_decision": "When an opponent is encountered, show two menus: 싸운다 / 도망친다. The player chooses at that encounter.",
+  "page_url": "https://app.notion.com/p/3ff5072731a78198ac9ed76ef9a72595",
+  "changes": [
+    {
+      "old_str": "세 분야의 탐방 역할과 전투손실 이월은 사용자 기준이다.",
+      "new_str": "세 분야의 탐방 역할과 전투손실 이월,상대 조우시 ‘싸운다 / 도망친다’ 두 메뉴를 표시하는 방식은 사용자 기준이다."
+    },
+    {
+      "old_str": "발견 후보 밀도·도주 방침과15분 비용·시간종료 경계",
+      "new_str": "발견 후보 밀도·도주15분 비용·시간종료 경계"
+    },
+    {
+      "old_str": "13절에 출발시 ‘맞서기/도주 우선’ 방침,조우당1회·15분 도주,성공시 탐방계속·실패시 전투로 이어지는 초기안을 제안했다.",
+      "new_str": "13절에는 사용자 최신 결정에 따라 상대 조우시 ‘싸운다 / 도망친다’ 두 메뉴를 표시한다. 조우당1회·15분 도주,성공시 탐방계속·실패시 전투로 이어지는 수치·처리는 기존 초기안으로 유지한다."
+    },
+    {
+      "old_str": "### 13-1. 출발 방침과1회 판정",
+      "new_str": "### 13-1. 조우 선택메뉴와1회 판정"
+    },
+    {
+      "old_str": "탐방 출발 전에 ‘맞서기 / 도주 우선’을 선택하는 방침을 제안한다. 조우마다 컨트롤이나 도주버튼 반복을 요구하지 않고,기존 전투메뉴에 새 항목을 추가하지 않는다.",
+      "new_str": "**사용자 최신 결정:** 상대를 조우하면 화면에 ‘싸운다 / 도망친다’ 두 메뉴를 띄우고 플레이어가 선택한다. 출발 전에 대응 방침을 고르는 기존 제안은 이 결정으로 대체한다. 두 메뉴는 전투 진입 전 조우 메뉴이며 기존 전투 내부 메뉴와 구분한다. 아래 도주확률·시도횟수·시간비용·성공/실패 처리는 기존 초기 제안값이다."
+    },
+    {
+      "old_str": "- 맞서기: 기존 전투로 진입하고1시간을 소비한다.",
+      "new_str": "- 싸운다: 해당 메뉴를 선택하면 기존 전투로 진입하고1시간을 소비한다."
+    },
+    {
+      "old_str": "- 도주 우선: 몬스터와 조우하면 연결r로 딱1회 판정한다. 시도 자체에15분을 소비한다.",
+      "new_str": "- 도망친다: 해당 메뉴를 선택하면 연결r로 딱1회 도주판정을 한다. 시도 자체에15분을 소비한다."
+    },
+    {
+      "old_str": " A[\"몬스터 조우\"] --> B{\"출발 방침\"}",
+      "new_str": " A[\"몬스터 조우\"] --> B{\"조우 선택메뉴\"}"
+    },
+    {
+      "old_str": " B -->|\"맞서기\"| F[\"전투 1시간\"]",
+      "new_str": " B -->|\"싸운다\"| F[\"전투 1시간\"]"
+    },
+    {
+      "old_str": " B -->|\"도주 우선\"| C[\"15분 소비 · 연결로 1회 판정\"]",
+      "new_str": " B -->|\"도망친다\"| C[\"15분 소비 · 연결로 1회 판정\"]"
+    },
+    {
+      "old_str": "도주우선 조우의 기대시간은",
+      "new_str": "조우시 ‘도망친다’를 선택했을 때의 기대시간은"
+    },
+    {
+      "old_str": "도주 우선 조우의 기대 소요시간",
+      "new_str": "‘도망친다’ 선택시 기대 소요시간"
+    },
+    {
+      "old_str": "‘맞서기/도주우선’의 전체보상이",
+      "new_str": "‘싸운다/도망친다’의 전체보상이"
+    },
+    {
+      "old_str": "두 방침 모두 남은시간이1시간15분 이상일 때만 새 조우를 시작한다.",
+      "new_str": "남은시간이1시간15분 이상일 때만 새 조우와 ‘싸운다 / 도망친다’ 선택메뉴를 시작한다."
+    },
+    {
+      "old_str": "실제비용은 맞서기1시간/성공15분/실패1시간15분만 차감한다.",
+      "new_str": "실제비용은 ‘싸운다’1시간/도주성공15분/도주실패1시간15분만 차감한다."
+    }
+  ],
+  "verification": {
+    "twoButtons": true,
+    "obsoletePolicyAbsent": true,
+    "diagramUpdated": true,
+    "conditionalExpectation": true,
+    "unchangedNumericAndOtherSections": true,
+    "titlePreserved": true
+  },
+  "unchanged_initial_proposals": [
+    "15-minute escape attempt",
+    "connection-based success probability",
+    "continue exploring on success; normal battle on failure",
+    "battle1h and common1.25h new-encounter boundary",
+    "one escape attempt per encounter"
+  ],
+  "implementation": "Notion planning only; no Unity changes"
+}

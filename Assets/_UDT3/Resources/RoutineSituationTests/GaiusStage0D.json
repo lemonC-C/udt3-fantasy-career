@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_COACHMAN_STAGE0_ROUTINE_D",
+  "npcId": "NPC_COACHMAN",
+  "activityId": "ACT_VISIT_COACHMAN",
+  "openingNodeId": "N_COACHMAN_STAGE0_ROUTINE_D_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "requiredCompletedSceneId": "DLG_COACHMAN_FIRST_VISIT",
+  "situationTitle": "마부도 쉬는 시간",
+  "situationText": "운행과 기본 정리를 마친 뒤의 짧은 휴식. 수레는 고임목으로 고정되어 있다.\n깊은 개인사나 특별한 고민이 없는 평범한 날의 재방문이다.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_D_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 수레장 그늘에 앉아 있다. 당신을 보자 옆의 빈자리를 가리킨다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“이번엔 앉아 있는 걸 들켰네.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“말이 쉬니까 나도 좀 쉬려고.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_D_CHOICE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_D_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_COACHMAN_STAGE0_ROUTINE_D_REST_TOGETHER",
+          "text": "“그럼 저도 잠깐 쉬다 갈게요.”",
+          "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_01"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE0_ROUTINE_D_WATCHING_CART",
+          "text": "“쉬는 동안에도 수레 쪽을 보시네요.”",
+          "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_02"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE0_ROUTINE_D_ROAD_MEAL",
+          "text": "“길에서 밥 먹을 땐 어디 앉아요?”",
+          "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“그럼 저도 잠깐 쉬다 갈게요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“좋지. 저쪽에 앉아.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“거기가 그늘이 더 깊어.”"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 자기 발치의 작은 짐을 옆으로 옮겨 자리를 넓힌다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“여긴 자리값 안 받아.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“쉬는 동안에도 수레 쪽을 보시네요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그러게. 그냥 눈이 가.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“길에서는 저쪽에서 소리 나면 바로 봐야 하거든.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“쉬는 중인데 눈만 아직 일하나 보네.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“길에서 밥 먹을 땐 어디 앉아요?”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“말 쉬고 수레 세워둘 자리부터 찾지.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그러고 나면 내 자리는 돌 위든 풀 위든 있더라고.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“빵에 흙만 안 묻으면 제법 괜찮은 식탁이야.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_D_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "마구간 쪽에서 들려오는 작은 소리를 들으며 잠깐 함께 앉아 있는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“오늘은 여기서 쉬는 것도 괜찮네.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "context": "Owner-approved explicit situation test only",
+    "sourceSha256": "160dbed286d2c6b4c6f24bdcdd3ed8b01ff6f8c86326bc1c6ffc607bc62f047a",
+    "newStableIds": 0,
+    "sceneSelection": "Manual; no automatic order or probability",
+    "rewardPolicy": "No new relation/Trust/Job/Style/economic effects; ordinary activity settlement only",
+    "visitPolicy": "Routine only on first visit of the half-month; second-visit Micro remains separate"
+  }
+}

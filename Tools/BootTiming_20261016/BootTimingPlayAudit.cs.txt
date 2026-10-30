@@ -1,0 +1,72 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UDT3.UI;
+namespace UDT3.EditorTools {
+    [InitializeOnLoad]public static class BootTimingPlayAudit {
+        const string K="UDT3.BootTiming.";
+        const string Folder="D:/unity/project/UDT3/UDT3/Tools/BootTiming_20261016";
+        static string error="";
+        static BootTimingPlayAudit(){if(SessionState.GetBool(K+"active",false))Attach();}
+        static void Attach(){EditorApplication.update-=Tick;EditorApplication.update+=Tick;Canvas.willRenderCanvases-=Render;Canvas.willRenderCanvases+=Render;Application.logMessageReceived-=Log;Application.logMessageReceived+=Log;}
+        static void Check(bool ok,string message){if(!ok)throw new Exception(message);SessionState.SetInt(K+"checks",SessionState.GetInt(K+"checks",0)+1);}
+        public static void Execute(){
+            if(Application.companyName!="UDT3_PrologueAudit")throw new Exception("Isolation");
+            var game=EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView"));game.position=new Rect(40,40,1100,700);game.Show();game.Focus();
+            SessionState.SetBool(K+"active",true);SessionState.SetFloat(K+"start",(float)EditorApplication.timeSinceStartup);SessionState.SetInt(K+"stage",0);Attach();
+            EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Boot));EditorSceneManager.playModeStartScene=AssetDatabase.LoadAssetAtPath<SceneAsset>(FlowSceneController.ScenePath(GameFlowScreen.Boot));EditorApplication.EnterPlaymode();
+        }
+        static void Log(string message,string trace,LogType type){if(type==LogType.Error||type==LogType.Exception)error=message;}
+        static void Render(){
+            if(!SessionState.GetBool(K+"active",false)||!EditorApplication.isPlaying)return;
+            var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();if(flow==null||!flow.IsReady||flow.screen!=GameFlowScreen.Title)return;
+            if(!SessionState.GetBool(K+"titleRendered",false)){
+                SessionState.SetBool(K+"titleRendered",true);
+            }
+        }
+        static void Capture(string name){if(SessionState.GetBool(K+name,false))return;SessionState.SetBool(K+name,true);ScreenCapture.CaptureScreenshot(Folder+"/"+name+".png");}
+        static void Tick(){
+            if(!SessionState.GetBool(K+"active",false))return;
+            try{
+                Check(error=="",error);Check(EditorApplication.timeSinceStartup-SessionState.GetFloat(K+"start",0)<100,"Timeout");
+                int stage=SessionState.GetInt(K+"stage",0);
+                if(stage==9&&!EditorApplication.isPlayingOrWillChangePlaymode){SessionState.SetBool(K+"active",false);EditorApplication.Exit(0);return;}
+                if(!EditorApplication.isPlaying)return;Application.runInBackground=true;EditorApplication.QueuePlayerLoopUpdate();
+                var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();if(flow==null||!flow.IsReady)return;
+                var plan=flow.TransitionPlan;Check(plan!=null&&plan.ValidationError()==null,"Invalid plan");
+                if(flow.screen==GameFlowScreen.Boot){
+                    int step=plan.CurrentStep;float alpha=SceneFlowCurtain.Get().Alpha;var logo=flow.GetComponentInChildren<BootLogoView>(true).logo;
+                    if(step>=0&&step<6){
+                        if(!SessionState.GetBool(K+"step"+step,false)){SessionState.SetBool(K+"step"+step,true);SessionState.SetFloat(K+"at"+step,(float)EditorApplication.timeSinceStartup);}
+                        if(step==0){Check(alpha>.999f&&logo.alpha<.001f,"Missing initial black");if(EditorApplication.timeSinceStartup-SessionState.GetFloat(K+"at0",0)>.15f)Capture("01-start-black");}
+                        if(step==1){Check(logo.alpha<.001f,"Early logo");if(alpha>.3f&&alpha<.7f)Capture("02-white-reveal");}
+                        if(step==2){Check(alpha<.001f,"Background not white");if(logo.alpha>.02f&&logo.alpha<.98f)SessionState.SetBool(K+"logoFade",true);}
+                        if(step==3){Check(alpha<.001f&&logo.alpha>.999f,"Logo hold");Capture("03-logo");}
+                        if(step==4&&alpha>.02f&&alpha<.98f)SessionState.SetBool(K+"screenFade",true);
+                        if(step==5){Check(alpha>.999f,"Final black missing");Capture("04-end-black");}
+                    }
+                    return;
+                }
+                if(stage==0&&flow.screen==GameFlowScreen.Title&&!flow.IsUiTransitioning){
+                    if(flow.GetComponentInChildren<TitleScreenView>(true).IsMenuTransitioning)return;
+                    Check(SessionState.GetFloat(K+"titleFirstAlpha",0)>.999f,"Title did not begin black: "+SessionState.GetFloat(K+"titleFirstAlpha",0));
+                    for(int i=0;i<6;i++)Check(SessionState.GetBool(K+"step"+i,false),"Missing step "+i);
+                    float[] expected={1,2,1,2,2};
+                    for(int i=0;i<5;i++)Check(Mathf.Abs((SessionState.GetFloat(K+"at"+(i+1),0)-SessionState.GetFloat(K+"at"+i,0))-expected[i])<.4f,"Timing drift step "+i);
+                    Check(EditorApplication.timeSinceStartup-SessionState.GetFloat(K+"at5",0)>=1,"End black not held");
+                    Check(SessionState.GetBool(K+"logoFade",false)&&SessionState.GetBool(K+"screenFade",false),"Fades skipped");
+                    SessionState.SetInt(K+"stage",1);flow.NewGame();return;
+                }
+                if(stage==1&&flow.screen==GameFlowScreen.CharacterCreation&&!flow.IsUiTransitioning){Check(flow.SeamlessEntry&&SceneFlowCurtain.Get().Alpha<.001f,"Character seamless regression");SessionState.SetInt(K+"stage",2);flow.ShowTitle();return;}
+                if(stage==2&&flow.screen==GameFlowScreen.Title&&!flow.IsUiTransitioning){
+                    Check(flow.SeamlessEntry&&SceneFlowCurtain.Get().Alpha<.001f,"Title seamless return regression");
+                    File.WriteAllText(Folder+"/RESULT.txt","PASS | Six steps 1/2/1/2/2/1 | Title first rendered frame black | Seamless return preserved | Checks:"+SessionState.GetInt(K+"checks",0));
+                    SessionState.SetInt(K+"stage",9);EditorApplication.ExitPlaymode();
+                }
+            }catch(Exception ex){SessionState.SetBool(K+"active",false);File.WriteAllText(Folder+"/RESULT.txt","FAIL | "+ex);Debug.LogException(ex);EditorApplication.Exit(1);}
+        }
+    }
+}

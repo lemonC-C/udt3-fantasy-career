@@ -1,0 +1,217 @@
+{
+  "status": "PASS_NETWORK_FIXTURE_NOT_GAME_QA",
+  "checks": {
+    "offPreservesGzipResponse": true,
+    "normalLifeIsNotTelemetry": true,
+    "persistentFailureCoversRetry": true,
+    "otherMediaStillDownloads": true,
+    "telemetryStaysBlockedIndependently": true,
+    "offAllowsActualNetworkRetry": true,
+    "failOnceThenAutomaticRetryWorks": true,
+    "lifeRequestActuallyHeld": true,
+    "prologueProgressesWhileLifeHeld": true,
+    "releasePreservesSuccessfulGzipHeadersAndBytes": true,
+    "holdToFailImmediatelyFailsExistingRequest": true,
+    "holdToFailStillBlocksLaterRetry": true,
+    "holdToFailRecoversWhenOff": true,
+    "faultContextNeverBecomesBaseline": true,
+    "allFixtureTrafficLeavesUserUnactivated": true
+  },
+  "events": [
+    {
+      "kind": "life-continued",
+      "navigation": 0,
+      "epochMs": 1793211243613.1414,
+      "url": "http://127.0.0.1:9171/unity/media/aaaaaaaaaaaaaaaaaaaaaaaa/life.bundle.gz?case=off"
+    },
+    {
+      "kind": "life-rule-changed",
+      "navigation": 0,
+      "epochMs": 1793211243618.62,
+      "mode": "fail"
+    },
+    {
+      "kind": "life-failed-http503",
+      "navigation": 0,
+      "epochMs": 1793211243624.6074,
+      "url": "http://127.0.0.1:9171/unity/media/aaaaaaaaaaaaaaaaaaaaaaaa/life.bundle.gz?case=fail0",
+      "mode": "fail"
+    },
+    {
+      "kind": "life-failed-http503",
+      "navigation": 0,
+      "epochMs": 1793211243629.748,
+      "url": "http://127.0.0.1:9171/unity/media/aaaaaaaaaaaaaaaaaaaaaaaa/life.bundle.gz?case=fail1",
+      "mode": "fail"
+    },
+    {
+      "kind": "life-rule-changed",
+      "navigation": 0,
+      "epochMs": 1793211243644.8364,
+      "mode": "off"
+    },
+    {
+      "kind": "life-continued",
+      "navigation": 0,
+      "epochMs": 1793211243649.5476,
+      "url": "http://127.0.0.1:9171/unity/media/aaaaaaaaaaaaaaaaaaaaaaaa/life.bundle.gz?case=retry"
+    },
+    {
+      "kind": "life-rule-changed",
+      "navigation": 0,
+      "epochMs": 1793211243654.2935,
+      "mode": "fail-once"
+    },
+    {
+      "kind": "life-failed-http503",
+      "navigation": 0,
+      "epochMs": 1793211243658.7563,
+      "url": "http://127.0.0.1:9171/unity/media/aaaaaaaaaaaaaaaaaaaaaaaa/life.bundle.gz?case=once1",
+      "mode": "fail-once"
+    },
+    {
+      "kind": "life-continued",
+      "navigation": 0,
+      "epochMs": 1793211243664.871,
+      "url": "http://127.0.0.1:9171/unity/media/aaaaaaaaaaaaaaaaaaaaaaaa/life.bundle.gz?case=once2"
+    },
+    {
+      "kind": "life-rule-changed",
+      "navigation": 0,
+      "epochMs": 1793211243670.3098,
+      "mode": "hold"
+    },
+    {
+      "kind": "life-held",
+      "navigation": 0,
+      "epochMs": 1793211243674.13,
+      "requestId": "interception-job-11.0",
+      "url": "http://127.0.0.1:9171/unity/media/aaaaaaaaaaaaaaaaaaaaaaaa/life.bundle.gz?case=hold"
+    },
+    {
+      "kind": "life-rule-changed",
+      "navigation": 0,
+      "epochMs": 1793211243709.6953,
+      "mode": "off"
+    },
+    {
+      "kind": "life-released",
+      "navigation": 0,
+      "epochMs": 1793211243711.3777,
+      "requestId": "interception-job-11.0",
+      "url": "http://127.0.0.1:9171/unity/media/aaaaaaaaaaaaaaaaaaaaaaaa/life.bundle.gz?case=hold"
+    },
+    {
+      "kind": "life-rule-changed",
+      "navigation": 0,
+      "epochMs": 1793211243745.683,
+      "mode": "hold"
+    },
+    {
+      "kind": "life-held",
+      "navigation": 0,
+      "epochMs": 1793211243749.052,
+      "requestId": "interception-job-13.0",
+      "url": "http://127.0.0.1:9171/unity/media/aaaaaaaaaaaaaaaaaaaaaaaa/life.bundle.gz?case=hold-to-fail"
+    },
+    {
+      "kind": "life-rule-changed",
+      "navigation": 0,
+      "epochMs": 1793211243772.6025,
+      "mode": "fail"
+    },
+    {
+      "kind": "life-failed-http503",
+      "navigation": 0,
+      "epochMs": 1793211243774.3591,
+      "url": "http://127.0.0.1:9171/unity/media/aaaaaaaaaaaaaaaaaaaaaaaa/life.bundle.gz?case=hold-to-fail",
+      "mode": "fail"
+    },
+    {
+      "kind": "life-failed-http503",
+      "navigation": 0,
+      "epochMs": 1793211243783.0852,
+      "url": "http://127.0.0.1:9171/unity/media/aaaaaaaaaaaaaaaaaaaaaaaa/life.bundle.gz?case=hold-to-fail-retry",
+      "mode": "fail"
+    },
+    {
+      "kind": "life-rule-changed",
+      "navigation": 0,
+      "epochMs": 1793211243783.8838,
+      "mode": "off"
+    },
+    {
+      "kind": "life-continued",
+      "navigation": 0,
+      "epochMs": 1793211243787.975,
+      "url": "http://127.0.0.1:9171/unity/media/aaaaaaaaaaaaaaaaaaaaaaaa/life.bundle.gz?case=hold-to-fail-recovered"
+    }
+  ],
+  "telemetryAttempts": [
+    {
+      "navigation": 0,
+      "url": "http://127.0.0.1:9171/api/telemetry/events",
+      "method": "GET"
+    }
+  ],
+  "servedRequests": [
+    {
+      "method": "GET",
+      "path": "index.html",
+      "expectedWireBytes": 49,
+      "writtenWireBytes": 49,
+      "gzipEncoded": false
+    },
+    {
+      "method": "GET",
+      "path": "unity/media/aaaaaaaaaaaaaaaaaaaaaaaa/life.bundle.gz",
+      "expectedWireBytes": 84,
+      "writtenWireBytes": 84,
+      "gzipEncoded": true
+    },
+    {
+      "method": "GET",
+      "path": "unity/media/bbbbbbbbbbbbbbbbbbbbbbbb/prologue.bundle.gz",
+      "expectedWireBytes": 84,
+      "writtenWireBytes": 84,
+      "gzipEncoded": true
+    },
+    {
+      "method": "GET",
+      "path": "unity/media/aaaaaaaaaaaaaaaaaaaaaaaa/life.bundle.gz",
+      "expectedWireBytes": 84,
+      "writtenWireBytes": 84,
+      "gzipEncoded": true
+    },
+    {
+      "method": "GET",
+      "path": "unity/media/aaaaaaaaaaaaaaaaaaaaaaaa/life.bundle.gz",
+      "expectedWireBytes": 84,
+      "writtenWireBytes": 84,
+      "gzipEncoded": true
+    },
+    {
+      "method": "GET",
+      "path": "unity/media/bbbbbbbbbbbbbbbbbbbbbbbb/prologue.bundle.gz",
+      "expectedWireBytes": 84,
+      "writtenWireBytes": 84,
+      "gzipEncoded": true
+    },
+    {
+      "method": "GET",
+      "path": "unity/media/aaaaaaaaaaaaaaaaaaaaaaaa/life.bundle.gz",
+      "expectedWireBytes": 84,
+      "writtenWireBytes": 84,
+      "gzipEncoded": true
+    },
+    {
+      "method": "GET",
+      "path": "unity/media/aaaaaaaaaaaaaaaaaaaaaaaa/life.bundle.gz",
+      "expectedWireBytes": 84,
+      "writtenWireBytes": 84,
+      "gzipEncoded": true
+    }
+  ],
+  "realGameExecuted": false,
+  "httpCacheForcedDisabled": false
+}

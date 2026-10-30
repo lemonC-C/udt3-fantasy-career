@@ -1,0 +1,623 @@
+{
+  "status": "EDITORIAL_COMPARISON_NOT_PLAYTEST",
+  "beforeVersion": "C01_SEQUENTIAL_MANUSCRIPT_V2_REVIEW",
+  "afterVersion": "C01_REPRESENTATIVE_MANUSCRIPT_V3_20261018",
+  "scope": "본문과 표시 단위 개정. 책임4·방법8·능력3단계·이름2상태·후속14변형 유지.",
+  "changes": [
+    {
+      "area": "도입",
+      "before": "비 그친 길 묘사와 돌 틈에 가지가 걸린 사건을 나누고 가이오 요청을 두 발화로 제시.",
+      "after": "첫 나레이션에서 물이 넘치고 수레가 멈춘 현재 상태를 한 번에 보인다. 기존 친구 농담을 남기고 가이오 요청을 한 발화로 묶음.",
+      "tradeoff": "사건 발생을 기다리는 순서에서 이미 벌어진 상태를 보는 순서로 바뀐다. 새 사건·원인 추가 없음."
+    },
+    {
+      "area": "A 기본 물길",
+      "before": "여기서 손은 닿아 뒤 기본 수행을 요약.",
+      "after": "잔가지부터라는 범위를 발화에 드러내고 실제 흐름 변화를 보여 준다.",
+      "preserved": "굵은 가지 제거·핀 정렬은 아직 약속·완료하지 않음."
+    },
+    {
+      "area": "A 순차 능력",
+      "before": "두 능력 선택 질문이 동일하고 1차 성과/기존 걸림 문장 표시 방식이 혼재.",
+      "after": "큰 가지도 빼낼까? → 실제 제거와 걸림 확인 → 수문도 마저 손볼까? 직접 선택.",
+      "preserved": "[재주16]/[재주28] 버튼 원문·요구치·잠금노출·SKIP/실제 수행 조건 유지."
+    },
+    {
+      "area": "B 기본/추가",
+      "before": "방법과 기본 결과에서 표시·통행이 반복.",
+      "after": "방법은 설치, 기본 결과는 흙이 머무는 상태로 나눔.",
+      "preserved": "[체력16] 1회·같은 밑부분 추가 받침. 없는 2차 능력 신설 안 함."
+    },
+    {
+      "area": "C 주행동",
+      "before": "J 선택 계획을 말하고 수행한 뒤 결과를 별도 나레이션으로 반복.",
+      "after": "J의 계획 낭독을 빼고 고른 차례의 인계와 작은 손수레 출발을 한 나레이션에 연결. P는 수령자의 응답을 실제로 받고 다음 짐을 조정.",
+      "preserved": "두 방법 같은 물자·필요 충족·미확인 최종 도착은 확정하지 않음."
+    },
+    {
+      "area": "D 전달",
+      "before": "같은 대기 안내가 긴 문장으로 거듭 반복.",
+      "after": "실제 수신 대화는 남기되 짧게 쓰고 결과는 뒤 수레 정차로 확인.",
+      "preserved": "J는 미리 정한 안내·자리, P는 새 도착을 보고 자리 조정. 재개 시각 미확정은 두 방법 모두 알림."
+    },
+    {
+      "area": "마무리",
+      "before": "각 역할 결과 뒤 공통 물소리·수레 상태를 되짚고 친구의 동의 한마디를 더함.",
+      "after": "역할 결과에서 바로 이름 인지로 넘어가고 친구 퇴장 한 발화 뒤 이름의 여운을 남긴다. 마지막 나레이션의 같은 화면에 가이오가 수레 곁에 남는 사실을 붙여, 다른 일을 선택했을 때 현장 전체를 버리고 떠난다는 인상을 막는다.",
+      "removedSourceBeatIds": [
+        "H01의 전체 물소리 감소 재설명",
+        "END02"
+      ],
+      "preserved": "이름 아는 상태는 재소개 없음. 모르는 상태는 플레이어가 직접 이름을 말함. 현장 담당자가 남고 전체 물길 복구·NPC 추가 작업 완료는 선언하지 않음."
+    },
+    {
+      "area": "후속 생활",
+      "before": "실제 완료 깊이7종 × 확인/미확인14변형.",
+      "after": "본문 그대로 보존. 새 원고의 성과 경계에 맞는 분기만 연결.",
+      "preserved": "현장 목격과 후속 확인을 구별하고 실제 수신되지 않은 성과를 단정하지 않음."
+    }
+  ],
+  "metricContract": {
+    "characterCount": "표시 본문 Python len 기준 유니코드 코드포인트. 화자 라벨·버튼·작성 메모·문서 장식 제외. 원문 자체 공백·문장부호 포함. 이름은 양쪽 모두 [PLAYER_NAME] 토큰 그대로.",
+    "pageCount": "구본도 동일 규칙으로 재계산: 대사는 발화별 한 페이지, 구본 같은 묶음의 연속 나레이션은 한 페이지. 구본 문서의12~14묶음 숫자와 새 실제 표시 단위를 직접 비교하지 않음.",
+    "choiceCount": "책임1 + 방법1 + 해당 능력 단계(0~2), 양쪽 동일. 본문 표시 수와 선택 입력 수를 구별.",
+    "notClaimed": "실제 클릭 수·플레이 시간·애니메이션·정상 육성·분류 타당성·재미 검증 아님. 목표 감축률을 먼저 정하지 않음."
+  },
+  "sameConditionComparisons": [
+    {
+      "route": "A_BASE_J_KNOWN",
+      "oldSourceRoute": "SEQ2_A10_BASE_J_KNOWN",
+      "sameConditions": {
+        "role": "A",
+        "method": "J",
+        "nameBefore": "KNOWN",
+        "completedDepth": "BASE"
+      },
+      "oldDocumentGroupsNotComparableToPages": 12,
+      "oldNormalizedDisplayPages": 17,
+      "newAtomicDisplayPages": 13,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 460,
+      "newVisibleTextCodePoints": 423,
+      "visibleTextDelta": -37,
+      "choiceCountUnchanged": 3,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "A_BASE_J_ASK",
+      "oldSourceRoute": "SEQ2_A10_BASE_J_ASK",
+      "sameConditions": {
+        "role": "A",
+        "method": "J",
+        "nameBefore": "ASK",
+        "completedDepth": "BASE"
+      },
+      "oldDocumentGroupsNotComparableToPages": 13,
+      "oldNormalizedDisplayPages": 19,
+      "newAtomicDisplayPages": 15,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 495,
+      "newVisibleTextCodePoints": 452,
+      "visibleTextDelta": -43,
+      "choiceCountUnchanged": 3,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "A_BASE_P_KNOWN",
+      "oldSourceRoute": "SEQ2_A10_BASE_P_KNOWN",
+      "sameConditions": {
+        "role": "A",
+        "method": "P",
+        "nameBefore": "KNOWN",
+        "completedDepth": "BASE"
+      },
+      "oldDocumentGroupsNotComparableToPages": 12,
+      "oldNormalizedDisplayPages": 17,
+      "newAtomicDisplayPages": 13,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 469,
+      "newVisibleTextCodePoints": 437,
+      "visibleTextDelta": -32,
+      "choiceCountUnchanged": 3,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "A_BASE_P_ASK",
+      "oldSourceRoute": "SEQ2_A10_BASE_P_ASK",
+      "sameConditions": {
+        "role": "A",
+        "method": "P",
+        "nameBefore": "ASK",
+        "completedDepth": "BASE"
+      },
+      "oldDocumentGroupsNotComparableToPages": 13,
+      "oldNormalizedDisplayPages": 19,
+      "newAtomicDisplayPages": 15,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 504,
+      "newVisibleTextCodePoints": 466,
+      "visibleTextDelta": -38,
+      "choiceCountUnchanged": 3,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "A_BASIC_J_KNOWN",
+      "oldSourceRoute": "SEQ2_A16_BASIC_J_KNOWN",
+      "sameConditions": {
+        "role": "A",
+        "method": "J",
+        "nameBefore": "KNOWN",
+        "completedDepth": "BASIC"
+      },
+      "oldDocumentGroupsNotComparableToPages": 13,
+      "oldNormalizedDisplayPages": 17,
+      "newAtomicDisplayPages": 13,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 506,
+      "newVisibleTextCodePoints": 436,
+      "visibleTextDelta": -70,
+      "choiceCountUnchanged": 4,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "A_BASIC_J_ASK",
+      "oldSourceRoute": "SEQ2_A16_BASIC_J_ASK",
+      "sameConditions": {
+        "role": "A",
+        "method": "J",
+        "nameBefore": "ASK",
+        "completedDepth": "BASIC"
+      },
+      "oldDocumentGroupsNotComparableToPages": 14,
+      "oldNormalizedDisplayPages": 19,
+      "newAtomicDisplayPages": 15,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 541,
+      "newVisibleTextCodePoints": 465,
+      "visibleTextDelta": -76,
+      "choiceCountUnchanged": 4,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "A_BASIC_P_KNOWN",
+      "oldSourceRoute": "SEQ2_A16_BASIC_P_KNOWN",
+      "sameConditions": {
+        "role": "A",
+        "method": "P",
+        "nameBefore": "KNOWN",
+        "completedDepth": "BASIC"
+      },
+      "oldDocumentGroupsNotComparableToPages": 13,
+      "oldNormalizedDisplayPages": 17,
+      "newAtomicDisplayPages": 13,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 515,
+      "newVisibleTextCodePoints": 450,
+      "visibleTextDelta": -65,
+      "choiceCountUnchanged": 4,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "A_BASIC_P_ASK",
+      "oldSourceRoute": "SEQ2_A16_BASIC_P_ASK",
+      "sameConditions": {
+        "role": "A",
+        "method": "P",
+        "nameBefore": "ASK",
+        "completedDepth": "BASIC"
+      },
+      "oldDocumentGroupsNotComparableToPages": 14,
+      "oldNormalizedDisplayPages": 19,
+      "newAtomicDisplayPages": 15,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 550,
+      "newVisibleTextCodePoints": 479,
+      "visibleTextDelta": -71,
+      "choiceCountUnchanged": 4,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "A_DEEP_J_KNOWN",
+      "oldSourceRoute": "SEQ2_A28_DEEP_J_KNOWN",
+      "sameConditions": {
+        "role": "A",
+        "method": "J",
+        "nameBefore": "KNOWN",
+        "completedDepth": "DEEP"
+      },
+      "oldDocumentGroupsNotComparableToPages": 13,
+      "oldNormalizedDisplayPages": 18,
+      "newAtomicDisplayPages": 14,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 566,
+      "newVisibleTextCodePoints": 504,
+      "visibleTextDelta": -62,
+      "choiceCountUnchanged": 4,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "A_DEEP_J_ASK",
+      "oldSourceRoute": "SEQ2_A28_DEEP_J_ASK",
+      "sameConditions": {
+        "role": "A",
+        "method": "J",
+        "nameBefore": "ASK",
+        "completedDepth": "DEEP"
+      },
+      "oldDocumentGroupsNotComparableToPages": 14,
+      "oldNormalizedDisplayPages": 20,
+      "newAtomicDisplayPages": 16,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 601,
+      "newVisibleTextCodePoints": 533,
+      "visibleTextDelta": -68,
+      "choiceCountUnchanged": 4,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "A_DEEP_P_KNOWN",
+      "oldSourceRoute": "SEQ2_A28_DEEP_P_KNOWN",
+      "sameConditions": {
+        "role": "A",
+        "method": "P",
+        "nameBefore": "KNOWN",
+        "completedDepth": "DEEP"
+      },
+      "oldDocumentGroupsNotComparableToPages": 13,
+      "oldNormalizedDisplayPages": 18,
+      "newAtomicDisplayPages": 14,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 575,
+      "newVisibleTextCodePoints": 518,
+      "visibleTextDelta": -57,
+      "choiceCountUnchanged": 4,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "A_DEEP_P_ASK",
+      "oldSourceRoute": "SEQ2_A28_DEEP_P_ASK",
+      "sameConditions": {
+        "role": "A",
+        "method": "P",
+        "nameBefore": "ASK",
+        "completedDepth": "DEEP"
+      },
+      "oldDocumentGroupsNotComparableToPages": 14,
+      "oldNormalizedDisplayPages": 20,
+      "newAtomicDisplayPages": 16,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 610,
+      "newVisibleTextCodePoints": 547,
+      "visibleTextDelta": -63,
+      "choiceCountUnchanged": 4,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "B_BASE_J_KNOWN",
+      "oldSourceRoute": "SEQ2_B10_BASE_J_KNOWN",
+      "sameConditions": {
+        "role": "B",
+        "method": "J",
+        "nameBefore": "KNOWN",
+        "completedDepth": "BASE"
+      },
+      "oldDocumentGroupsNotComparableToPages": 12,
+      "oldNormalizedDisplayPages": 17,
+      "newAtomicDisplayPages": 13,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 511,
+      "newVisibleTextCodePoints": 417,
+      "visibleTextDelta": -94,
+      "choiceCountUnchanged": 3,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "B_BASE_J_ASK",
+      "oldSourceRoute": "SEQ2_B10_BASE_J_ASK",
+      "sameConditions": {
+        "role": "B",
+        "method": "J",
+        "nameBefore": "ASK",
+        "completedDepth": "BASE"
+      },
+      "oldDocumentGroupsNotComparableToPages": 13,
+      "oldNormalizedDisplayPages": 19,
+      "newAtomicDisplayPages": 15,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 546,
+      "newVisibleTextCodePoints": 446,
+      "visibleTextDelta": -100,
+      "choiceCountUnchanged": 3,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "B_BASE_P_KNOWN",
+      "oldSourceRoute": "SEQ2_B10_BASE_P_KNOWN",
+      "sameConditions": {
+        "role": "B",
+        "method": "P",
+        "nameBefore": "KNOWN",
+        "completedDepth": "BASE"
+      },
+      "oldDocumentGroupsNotComparableToPages": 12,
+      "oldNormalizedDisplayPages": 17,
+      "newAtomicDisplayPages": 13,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 512,
+      "newVisibleTextCodePoints": 423,
+      "visibleTextDelta": -89,
+      "choiceCountUnchanged": 3,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "B_BASE_P_ASK",
+      "oldSourceRoute": "SEQ2_B10_BASE_P_ASK",
+      "sameConditions": {
+        "role": "B",
+        "method": "P",
+        "nameBefore": "ASK",
+        "completedDepth": "BASE"
+      },
+      "oldDocumentGroupsNotComparableToPages": 13,
+      "oldNormalizedDisplayPages": 19,
+      "newAtomicDisplayPages": 15,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 547,
+      "newVisibleTextCodePoints": 452,
+      "visibleTextDelta": -95,
+      "choiceCountUnchanged": 3,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "B_BASIC_J_KNOWN",
+      "oldSourceRoute": "SEQ2_B16PLUS_BASIC_J_KNOWN",
+      "sameConditions": {
+        "role": "B",
+        "method": "J",
+        "nameBefore": "KNOWN",
+        "completedDepth": "BASIC"
+      },
+      "oldDocumentGroupsNotComparableToPages": 12,
+      "oldNormalizedDisplayPages": 17,
+      "newAtomicDisplayPages": 13,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 522,
+      "newVisibleTextCodePoints": 436,
+      "visibleTextDelta": -86,
+      "choiceCountUnchanged": 3,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "B_BASIC_J_ASK",
+      "oldSourceRoute": "SEQ2_B16PLUS_BASIC_J_ASK",
+      "sameConditions": {
+        "role": "B",
+        "method": "J",
+        "nameBefore": "ASK",
+        "completedDepth": "BASIC"
+      },
+      "oldDocumentGroupsNotComparableToPages": 13,
+      "oldNormalizedDisplayPages": 19,
+      "newAtomicDisplayPages": 15,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 557,
+      "newVisibleTextCodePoints": 465,
+      "visibleTextDelta": -92,
+      "choiceCountUnchanged": 3,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "B_BASIC_P_KNOWN",
+      "oldSourceRoute": "SEQ2_B16PLUS_BASIC_P_KNOWN",
+      "sameConditions": {
+        "role": "B",
+        "method": "P",
+        "nameBefore": "KNOWN",
+        "completedDepth": "BASIC"
+      },
+      "oldDocumentGroupsNotComparableToPages": 12,
+      "oldNormalizedDisplayPages": 17,
+      "newAtomicDisplayPages": 13,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 523,
+      "newVisibleTextCodePoints": 442,
+      "visibleTextDelta": -81,
+      "choiceCountUnchanged": 3,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "B_BASIC_P_ASK",
+      "oldSourceRoute": "SEQ2_B16PLUS_BASIC_P_ASK",
+      "sameConditions": {
+        "role": "B",
+        "method": "P",
+        "nameBefore": "ASK",
+        "completedDepth": "BASIC"
+      },
+      "oldDocumentGroupsNotComparableToPages": 13,
+      "oldNormalizedDisplayPages": 19,
+      "newAtomicDisplayPages": 15,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 558,
+      "newVisibleTextCodePoints": 471,
+      "visibleTextDelta": -87,
+      "choiceCountUnchanged": 3,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "C_BASE_J_KNOWN",
+      "oldSourceRoute": "SEQ2_C_BASE_J_KNOWN",
+      "sameConditions": {
+        "role": "C",
+        "method": "J",
+        "nameBefore": "KNOWN",
+        "completedDepth": "BASE"
+      },
+      "oldDocumentGroupsNotComparableToPages": 12,
+      "oldNormalizedDisplayPages": 18,
+      "newAtomicDisplayPages": 12,
+      "displayPageDelta": -6,
+      "oldVisibleTextCodePoints": 562,
+      "newVisibleTextCodePoints": 407,
+      "visibleTextDelta": -155,
+      "choiceCountUnchanged": 2,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "C_BASE_J_ASK",
+      "oldSourceRoute": "SEQ2_C_BASE_J_ASK",
+      "sameConditions": {
+        "role": "C",
+        "method": "J",
+        "nameBefore": "ASK",
+        "completedDepth": "BASE"
+      },
+      "oldDocumentGroupsNotComparableToPages": 13,
+      "oldNormalizedDisplayPages": 20,
+      "newAtomicDisplayPages": 14,
+      "displayPageDelta": -6,
+      "oldVisibleTextCodePoints": 597,
+      "newVisibleTextCodePoints": 436,
+      "visibleTextDelta": -161,
+      "choiceCountUnchanged": 2,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "C_BASE_P_KNOWN",
+      "oldSourceRoute": "SEQ2_C_BASE_P_KNOWN",
+      "sameConditions": {
+        "role": "C",
+        "method": "P",
+        "nameBefore": "KNOWN",
+        "completedDepth": "BASE"
+      },
+      "oldDocumentGroupsNotComparableToPages": 13,
+      "oldNormalizedDisplayPages": 19,
+      "newAtomicDisplayPages": 14,
+      "displayPageDelta": -5,
+      "oldVisibleTextCodePoints": 595,
+      "newVisibleTextCodePoints": 454,
+      "visibleTextDelta": -141,
+      "choiceCountUnchanged": 2,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "C_BASE_P_ASK",
+      "oldSourceRoute": "SEQ2_C_BASE_P_ASK",
+      "sameConditions": {
+        "role": "C",
+        "method": "P",
+        "nameBefore": "ASK",
+        "completedDepth": "BASE"
+      },
+      "oldDocumentGroupsNotComparableToPages": 14,
+      "oldNormalizedDisplayPages": 21,
+      "newAtomicDisplayPages": 16,
+      "displayPageDelta": -5,
+      "oldVisibleTextCodePoints": 630,
+      "newVisibleTextCodePoints": 483,
+      "visibleTextDelta": -147,
+      "choiceCountUnchanged": 2,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "D_BASE_J_KNOWN",
+      "oldSourceRoute": "SEQ2_D_BASE_J_KNOWN",
+      "sameConditions": {
+        "role": "D",
+        "method": "J",
+        "nameBefore": "KNOWN",
+        "completedDepth": "BASE"
+      },
+      "oldDocumentGroupsNotComparableToPages": 12,
+      "oldNormalizedDisplayPages": 18,
+      "newAtomicDisplayPages": 14,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 585,
+      "newVisibleTextCodePoints": 493,
+      "visibleTextDelta": -92,
+      "choiceCountUnchanged": 2,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "D_BASE_J_ASK",
+      "oldSourceRoute": "SEQ2_D_BASE_J_ASK",
+      "sameConditions": {
+        "role": "D",
+        "method": "J",
+        "nameBefore": "ASK",
+        "completedDepth": "BASE"
+      },
+      "oldDocumentGroupsNotComparableToPages": 13,
+      "oldNormalizedDisplayPages": 20,
+      "newAtomicDisplayPages": 16,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 620,
+      "newVisibleTextCodePoints": 522,
+      "visibleTextDelta": -98,
+      "choiceCountUnchanged": 2,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "D_BASE_P_KNOWN",
+      "oldSourceRoute": "SEQ2_D_BASE_P_KNOWN",
+      "sameConditions": {
+        "role": "D",
+        "method": "P",
+        "nameBefore": "KNOWN",
+        "completedDepth": "BASE"
+      },
+      "oldDocumentGroupsNotComparableToPages": 13,
+      "oldNormalizedDisplayPages": 19,
+      "newAtomicDisplayPages": 15,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 615,
+      "newVisibleTextCodePoints": 518,
+      "visibleTextDelta": -97,
+      "choiceCountUnchanged": 2,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    },
+    {
+      "route": "D_BASE_P_ASK",
+      "oldSourceRoute": "SEQ2_D_BASE_P_ASK",
+      "sameConditions": {
+        "role": "D",
+        "method": "P",
+        "nameBefore": "ASK",
+        "completedDepth": "BASE"
+      },
+      "oldDocumentGroupsNotComparableToPages": 14,
+      "oldNormalizedDisplayPages": 21,
+      "newAtomicDisplayPages": 17,
+      "displayPageDelta": -4,
+      "oldVisibleTextCodePoints": 650,
+      "newVisibleTextCodePoints": 547,
+      "visibleTextDelta": -103,
+      "choiceCountUnchanged": 2,
+      "interpretation": "구본과 신본 모두 한 화자 한 대사 규칙으로 센 정적 표시 단위다. 실제 클릭·재생 시간·유니티 플레이 검증은 아니다."
+    }
+  ],
+  "retainedExactResponsibilityLabels": true,
+  "retainedExactMethodLabels": true,
+  "retainedExactAbilityOptionTexts": true,
+  "callbackTextsReusedVerbatim": true,
+  "summaryMetrics": {
+    "oldNormalizedPageRange": [
+      17,
+      21
+    ],
+    "newPageRange": [
+      12,
+      17
+    ],
+    "oldVisibleTextRange": [
+      460,
+      650
+    ],
+    "newVisibleTextRange": [
+      407,
+      547
+    ],
+    "noFixedReductionTarget": true
+  }
+}

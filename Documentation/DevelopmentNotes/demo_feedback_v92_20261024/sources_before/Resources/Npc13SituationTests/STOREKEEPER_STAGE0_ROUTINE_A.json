@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_STOREKEEPER_STAGE0_ROUTINE_A",
+  "npcId": "NPC_STOREKEEPER",
+  "activityId": "ACT_VISIT_STOREKEEPER",
+  "openingNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_A_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_STOREKEEPER_FIRST_VISIT",
+  "situationTitle": "비어 있는 선반",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n선반 한 칸에 물건 대신 표가 놓여 있다.\n저긴 비워둔 자리야.\n내일 들어올 걸 놓아야 하거든.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_A_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "선반 한 칸에 물건 대신 표가 놓여 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "저긴 비워둔 자리야."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "내일 들어올 걸 놓아야 하거든."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_A_CHOICE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_A_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_STOREKEEPER_STAGE0_ROUTINE_A_OPTION_01",
+          "text": "빈칸에도 할 일이 있네요.",
+          "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_A_REPLY_01"
+        },
+        {
+          "choiceId": "CH_STOREKEEPER_STAGE0_ROUTINE_A_OPTION_02",
+          "text": "들어오는 시간도 적혀 있어요?",
+          "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_A_REPLY_02"
+        },
+        {
+          "choiceId": "CH_STOREKEEPER_STAGE0_ROUTINE_A_OPTION_03",
+          "text": "정리된 걸 보니 마음이 시원해요.",
+          "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_A_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_A_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "빈칸에도 할 일이 있네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "응. 아무 데나 채우면 내일 다시 빼야 해."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "비어 있다고 남는 자리는 아니지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_A_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "들어오는 시간도 적혀 있어요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "예정은 적혀 있어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "확정인지 아직 기다리는 건지도 따로 표시하고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_A_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "정리된 걸 보니 마음이 시원해요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "그렇지?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "나는 저렇게 제자리 있는 날이 좋더라."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_A_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "요안나는 빈 선반 앞을 막지 않도록 상자를 옮긴다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "JOANNA-S0A",
+    "sourceTextSha256": "e06f187f6e709759ac30fee85bddeaa926b1ace3502e49cd7c137fc0870e1041",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

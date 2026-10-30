@@ -1,0 +1,540 @@
+﻿{
+  "status": "REVIEW_NOT_APPLIED",
+  "baseline": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C08_Manuscript_v1_20261018\\C08_review_draft.json",
+  "changeGroups": [
+    {
+      "change": "공통 질문 복창 제거",
+      "effect": "누구에게 한 말인지 모른다는 바룩 한 대사로 남김. 편지/봉투는 전 경로 공통 읽기 그대로."
+    },
+    {
+      "change": "A 방법의 실제 교환 순서 구체화",
+      "effect": "E는 첫 구절을 읽고 바룩 의견을 받은 뒤 사본 완성. I는 사본을 다 쓴 뒤 바룩이 실제 대조. 도우미 수령/목록 편입/바룩에게 위치 보고 유지."
+    },
+    {
+      "change": "B 준비 요청의 중복 제거",
+      "effect": "I는 완성 받침을 내밀고 같이 올려봄. 30/42 순차 사용과 기본 읽기/보관 성과 보존. BASIC에서는 실제 두 손으로 읽는 반응."
+    },
+    {
+      "change": "C I 가사 선해설 제거",
+      "effect": "미리 준비한 가사를 나레이션이 요약하지 않음. E2행→피드백→4행/I4행→응답 승인 인용 그대로. 음악을 듣는 작은 박자 반응만 신규 후보."
+    },
+    {
+      "change": "D 반복 요약을 현물 상태로 전환",
+      "effect": "공통 기본 결과 뒤 다른 표기가 보이고 사용/미사용을 고름. 미사용은 관계 보류, 지식30은 전사 계통 확인·선으로 연결."
+    }
+  ],
+  "nodeChanges": [
+    {
+      "id": "OPEN_FIND",
+      "oldText": "겨울 기록실. 접힌 야장 사이에서 봉투와 종이가 나왔다. 종이 아래쪽은 찢어지지 않고 곧게 잘려 있었다.",
+      "newText": "겨울 기록실. 접힌 야장 사이에서 봉투와 종이가 나왔다. 종이 아래쪽이 곧게 잘려 있었다.",
+      "oldKind": "narration",
+      "newKind": "narration"
+    },
+    {
+      "id": "OPEN_SCOPE",
+      "oldText": "잡아당기지 말고 받침에 올려줘. 여기서 둘이 읽어보자.",
+      "newText": "받침에 올려줘. 여기서 같이 읽어보자.",
+      "oldKind": "dialogue",
+      "newKind": "dialogue"
+    },
+    {
+      "id": "OPEN_UNKNOWN",
+      "oldText": "남은 글로는 모르겠네.",
+      "newText": "누구에게 한 말인지는 남은 글로는 모르겠네.",
+      "oldKind": "dialogue",
+      "newKind": "dialogue"
+    },
+    {
+      "id": "A_SETUP",
+      "oldText": "사본은 문밖 분류 자리에 전해줘. 원본은 여기 둘 테니.",
+      "newText": "사본은 문밖 분류 자리에 두자. 원본은 여기 남기고.",
+      "oldKind": "dialogue",
+      "newKind": "dialogue"
+    },
+    {
+      "id": "A_E_1",
+      "oldText": "본문은 여기까지, 봉투의 말은 따로 적을게요.",
+      "newText": "나는 잘린 자리를 비워 두고 봉투의 말과 발견 위치를 적었다. 바룩과 한 구절씩 맞춰 사본을 마쳤다.",
+      "oldKind": "dialogue",
+      "newKind": "narration"
+    },
+    {
+      "id": "A_E_2",
+      "oldText": "잘린 자리도 그대로 남겨줘.",
+      "newText": "잘린 자리와 발견한 곳도 같이 남겨줘.",
+      "oldKind": "dialogue",
+      "newKind": "dialogue"
+    },
+    {
+      "id": "A_E_3",
+      "oldText": "나는 한 구절씩 읽어 주며 사본을 썼다. 바룩은 옆에서 원문과 발견 위치를 대조했다.",
+      "newText": "나는 본문 한 구절을 적고 바룩에게 읽어 주었다.",
+      "oldKind": "narration",
+      "newKind": "narration"
+    },
+    {
+      "id": "A_I_1",
+      "oldText": "나는 읽힌 글과 발견한 곳을 나누어 적고, 잘린 자리도 표시했다.",
+      "newText": "본문과 봉투의 말, 발견한 곳을 사본에 옮겼다. 잘린 자리는 비워 두었다.",
+      "oldKind": "narration",
+      "newKind": "narration"
+    },
+    {
+      "id": "A_I_2",
+      "oldText": "옮긴 글하고 발견한 곳을 같이 적었어요. 원본과 맞춰봐 주세요.",
+      "newText": "원본과 맞춰봤어. 봉투의 말도 빠짐없네.",
+      "oldKind": "dialogue",
+      "newKind": "dialogue"
+    },
+    {
+      "id": "A_HANDOFF_HELPER",
+      "oldText": "이 묶음을 찾는 사람이 편지도 볼 수 있겠네요. 사본은 여기에 같이 둘게요.",
+      "newText": "찾기 목록에 묶어둘게요. 원본도 바로 찾겠네요.",
+      "oldKind": "dialogue",
+      "newKind": "dialogue"
+    },
+    {
+      "id": "A_RESULT",
+      "oldText": "사본이 찾기 목록에 묶였다. 원문과 봉투의 말, 발견한 곳을 함께 찾아볼 수 있게 됐다.\n돌아와 바룩에게 사본을 어디에 두었는지 알렸다.",
+      "newText": "도우미가 사본을 찾기 목록에 묶었다. 돌아와 바룩에게 둔 곳을 알렸다.",
+      "oldKind": "narration",
+      "newKind": "narration"
+    },
+    {
+      "id": "B_SETUP",
+      "oldText": "이 받침들, 글을 가리지 않게 맞춰주겠어?",
+      "newText": "글을 가리지 않게 받침을 맞춰주겠어?",
+      "oldKind": "dialogue",
+      "newKind": "dialogue"
+    },
+    {
+      "id": "B_E_1",
+      "oldText": "이쪽을 잠깐 받쳐 주시겠어요? 놓이는 걸 보면서 맞출게요.",
+      "newText": "이쪽을 받쳐 주세요. 놓이는 걸 보면서 맞출게요.",
+      "oldKind": "dialogue",
+      "newKind": "dialogue"
+    },
+    {
+      "id": "B_E_2",
+      "oldText": "바룩이 종이를 받치는 동안 나는 가장자리에 지지를 맞췄다. 손을 옮길 때마다 닿는 곳을 함께 확인했다.",
+      "newText": "바룩이 종이를 받쳤다. 나는 닿는 자리를 함께 확인하며 지지를 맞췄다.",
+      "oldKind": "narration",
+      "newKind": "narration"
+    },
+    {
+      "id": "B_I_1",
+      "oldText": "나는 편지와 봉투의 크기, 약한 접힘을 살펴 지지를 먼저 맞췄다.",
+      "newText": "크기와 접힌 자리에 맞춰 지지를 먼저 놓았다. 완성한 받침을 바룩에게 내밀었다.",
+      "oldKind": "narration",
+      "newKind": "narration"
+    },
+    {
+      "id": "B_BASE_STATE",
+      "oldText": "편지와 봉투가 새로 맞춘 받침 위에 놓였다. 가장자리는 안정됐고, 약한 접힘만 손끝으로 받치면 글을 읽을 수 있었다.",
+      "newText": "바룩과 편지·봉투를 올렸다. 가장자리는 흔들리지 않았다. 약한 접힘만 손끝으로 받치면 글이 보였다.",
+      "oldKind": "narration",
+      "newKind": "narration"
+    },
+    {
+      "id": "B_USE_30",
+      "oldText": "약한 접힘 뒤에 작은 뒷받침을 덧댔다. 손을 떼도 읽는 면이 펼쳐진 채로 남았다.",
+      "newText": "접힘 뒤에 작은 뒷받침을 넣었다. 손을 떼자 읽는 면이 그대로 펼쳐져 있었다.",
+      "oldKind": "narration",
+      "newKind": "narration"
+    },
+    {
+      "id": "B_30_RESPONSE",
+      "oldText": "이제 손을 떼도 되겠네. 곁에 있는 보존 틀에도 맞춰볼 수 있겠어.",
+      "newText": "손을 떼도 되네. 보존 틀에도 맞춰볼까?",
+      "oldKind": "dialogue",
+      "newKind": "dialogue"
+    },
+    {
+      "id": "B_RESULT_BASIC",
+      "oldText": "뒷받침과 편지를 함께 보관 자리에 놓았다. 읽는 동안 종이를 손으로 붙들 필요가 없어졌다.",
+      "newText": "바룩이 두 손을 비우고 편지를 읽었다. 뒷받침은 편지와 함께 보관했다.",
+      "oldKind": "narration",
+      "newKind": "narration"
+    },
+    {
+      "id": "B_USE_42",
+      "oldText": "뒷받침 위치에 맞춰 기존 보존 틀을 조정했다. 편지를 접지 않은 채 넣었다 꺼내니, 같은 읽는 면이 다시 펼쳐졌다.",
+      "newText": "기존 틀을 뒷받침에 맞춰 조정했다. 편지를 접지 않고 넣었다 꺼내도 같은 면이 펼쳐졌다.",
+      "oldKind": "narration",
+      "newKind": "narration"
+    },
+    {
+      "id": "C_SETUP",
+      "oldText": "새로 만든 노래는 다른 종이에 남기자.",
+      "newText": "좋아. 새 노래는 다른 종이에 써보자.",
+      "oldKind": "dialogue",
+      "newKind": "dialogue"
+    },
+    {
+      "id": "C_I_PREPARE",
+      "oldText": "나는 접힌 종이와 멈춘 문장, 그 너머의 길을 새 종이에 먼저 엮었다. 짧은 노래 한 편을 마친 뒤 바룩을 바라보았다.",
+      "newText": "나는 빈 종이에 네 줄을 고쳐 썼다. 짧은 노래를 다 만든 뒤 고개를 들었다.",
+      "oldKind": "narration",
+      "newKind": "narration"
+    },
+    {
+      "id": "C_RESULT",
+      "oldText": "노래 위에 ‘편지를 읽고 오늘 만든 노래’라고 적었다. 새 노래는 원문과 다른 종이에 남았다.",
+      "newText": "바룩이 방금 들은 박자를 손끝으로 짚었다. 나는 다른 종이에 ‘편지를 읽고 오늘 만든 노래’라고 적었다.",
+      "oldKind": "narration",
+      "newKind": "narration"
+    },
+    {
+      "id": "D_SETUP",
+      "oldText": "함께 들어온 목록도 여기 있네. 편지를 쓴 때와 자료를 받은 때는 나눠 봐야겠어.",
+      "newText": "함께 들어온 목록이네. 자료를 받은 때는 확인해볼 수 있겠어.",
+      "oldKind": "dialogue",
+      "newKind": "dialogue"
+    },
+    {
+      "id": "D_E_1",
+      "oldText": "이건 편지를 쓴 기록인가요, 자료를 받은 기록인가요?",
+      "newText": "이건 편지를 쓴 기록인가요?",
+      "oldKind": "dialogue",
+      "newKind": "dialogue"
+    },
+    {
+      "id": "D_E_2",
+      "oldText": "자료를 받은 목록이네. 글쓴 날짜는 없고.",
+      "newText": "자료를 받은 목록이야. 쓴 날은 안 적혀 있고.",
+      "oldKind": "dialogue",
+      "newKind": "dialogue"
+    },
+    {
+      "id": "D_E_3",
+      "oldText": "나는 바룩과 한 항목씩 맞춰 보며 ‘확인한 것’과 ‘아직 모르는 것’을 나눴다.",
+      "newText": "나는 바룩과 항목을 맞춰 수합 이력만 ‘확인’에 적었다. 작성·절단 시점은 ‘모름’으로 남겼다.",
+      "oldKind": "narration",
+      "newKind": "narration"
+    },
+    {
+      "id": "D_I_1",
+      "oldText": "나는 편지의 글, 잘린 자리, 자료가 들어온 기록을 먼저 나눠 놓았다.",
+      "newText": "편지와 목록을 살펴, 받은 이력은 ‘확인’에, 작성·절단 시점은 ‘모름’에 적었다.",
+      "oldKind": "narration",
+      "newKind": "narration"
+    },
+    {
+      "id": "D_I_2",
+      "oldText": "자료를 받은 이력만 확인됐어요. 쓴 날과 잘린 날은 모르는 칸에 뒀고요.",
+      "newText": "이 목록으로 쓴 날까지 알 수는 없죠?",
+      "oldKind": "dialogue",
+      "newKind": "dialogue"
+    },
+    {
+      "id": "D_I_3",
+      "oldText": "그래. 이 목록으로 그날까지 정할 수는 없지.",
+      "newText": "그래. 받은 이력만 확인됐네.",
+      "oldKind": "dialogue",
+      "newKind": "dialogue"
+    },
+    {
+      "id": "D_BASE_STATE",
+      "oldText": "새 비교표에 확인된 수합 이력과 알 수 없는 작성·절단 시점을 나눠 적었다.\n같은 항목이 적힌 목록이 한 장 더 있었다. 앞 목록과 다른 작은 표기가 붙어 있었다.",
+      "newText": "비교표 옆에 같은 항목이 적힌 목록을 더 놓았다. 두 목록에는 서로 다른 작은 표기가 붙어 있었다.",
+      "oldKind": "narration",
+      "newKind": "narration"
+    },
+    {
+      "id": "D_RESULT_BASE",
+      "oldText": "새 비교표에 두 목록의 관계를 ‘미확인’으로 남겼다. 이미 확인한 수합 이력은 따로 적어 두었다.",
+      "newText": "수합 이력은 확인된 칸에 남고, 두 목록 사이는 ‘미확인’으로 비어 있었다.",
+      "oldKind": "narration",
+      "newKind": "narration"
+    },
+    {
+      "id": "D_USE_30",
+      "oldText": "기록실의 표기 안내와 두 목록을 나란히 놓았다. 뒤 목록의 표기는 앞 기록을 옮겨 적었다는 뜻이었다.\n나는 새 비교표에서 두 기록을 하나의 계통으로 연결했다.",
+      "newText": "두 목록을 표기 안내와 맞췄다. 뒤 목록은 앞 기록을 옮긴 것이었다. 비교표에 두 목록을 선으로 이었다.",
+      "oldKind": "narration",
+      "newKind": "narration"
+    }
+  ],
+  "retiredNodes": [
+    {
+      "localId": "OPEN_QUESTION",
+      "reason": "다음 바룩 대사와 질문의 의미가 중복된다.",
+      "oldText": "이 말은 누구에게 전해 달라는 걸까요?"
+    },
+    {
+      "localId": "A_I_3",
+      "reason": "완성 후 바룩의 실제 대조 확인 발화로 통합한다.",
+      "oldText": "바룩이 완성된 사본을 원본과 대조했다. 봉투 안쪽의 말도 빠짐없이 남았다."
+    },
+    {
+      "localId": "B_I_2",
+      "reason": "받침을 내미는 실제 행동과 공통 올려보기로 연결한다.",
+      "oldText": "받침은 다 맞췄어요. 함께 올려봐 주시겠어요?"
+    }
+  ],
+  "sourceStatusCorrections": [
+    {
+      "node": "CLOSE_BARUCH",
+      "previousLabel": "APPROVED_C08_CLOSING_EXACT",
+      "correctedLabel": "PREVIOUS_C08_REVIEW_WORDING_REUSED_EXACT_NOT_SEPARATELY_APPROVED",
+      "reason": "출처가 확인된 별도 승인 대사가 아닌 이전 C08 REVIEW의 재사용 문구. 본문은 동일하게 보호."
+    }
+  ],
+  "choiceChanges": [
+    {
+      "node": "D_ABILITY",
+      "option": "SKIP",
+      "oldText": "확인한 것과 모르는 것을 나누어 남긴다",
+      "newText": "두 목록의 관계는 미확인으로 남긴다"
+    }
+  ],
+  "preserved": [
+    "14정상경로",
+    "본문·봉투 exact",
+    "Phase6 E/I 가사·피드백·응답 exact",
+    "공통 끝 바룩 이전 REVIEW 문구 exact 재사용(별도 승인 아님)",
+    "승인 CB4 exact 및 인지 조건",
+    "4책임과 EI 차이",
+    "B 재주30→42 / D 지식30",
+    "모든 미사용 기본 성과",
+    "수치 지급0/카드 자동지급 없음/원래 원고 상태 REVIEW",
+    "기존 TF 이력의 EI 자동 변환 없음"
+  ],
+  "metricsDefinition": "공통 도입부터 공통 마무리까지 각 정상 경로의 표시 노드 본문 글자 수(공백·줄바꿈 포함)와 읽기 화면 수. 선택 화면의 전체 옵션 문구·화자명·편집 주석·후속 방문은 제외한다. 선택 화면 수는 별도 고정 확인. 동일 경로 조건 비교이며 목표치/실제 플레이 시간 아님.",
+  "routeMetrics": [
+    {
+      "routeId": "A_E_BASE",
+      "condition": {
+        "RESPONSIBILITY": "A",
+        "A_METHOD": "E"
+      },
+      "minimumStats": {},
+      "beforeReadingScreens": 15,
+      "afterReadingScreens": 14,
+      "decisionScreensUnchanged": true,
+      "beforeBodyCharacters": 548,
+      "afterBodyCharacters": 484,
+      "bodyReductionPercent": 11.68
+    },
+    {
+      "routeId": "A_I_BASE",
+      "condition": {
+        "RESPONSIBILITY": "A",
+        "A_METHOD": "I"
+      },
+      "minimumStats": {},
+      "beforeReadingScreens": 15,
+      "afterReadingScreens": 13,
+      "decisionScreensUnchanged": true,
+      "beforeBodyCharacters": 573,
+      "afterBodyCharacters": 443,
+      "bodyReductionPercent": 22.69
+    },
+    {
+      "routeId": "B_E_BASE",
+      "condition": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "E",
+        "B_ABILITY_1": "SKIP"
+      },
+      "minimumStats": {},
+      "beforeReadingScreens": 13,
+      "afterReadingScreens": 12,
+      "decisionScreensUnchanged": true,
+      "beforeBodyCharacters": 483,
+      "afterBodyCharacters": 421,
+      "bodyReductionPercent": 12.84
+    },
+    {
+      "routeId": "B_E_BASIC",
+      "condition": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "E",
+        "B_ABILITY_1": "USE",
+        "B_ABILITY_2": "SKIP"
+      },
+      "minimumStats": {
+        "재주": 30
+      },
+      "beforeReadingScreens": 15,
+      "afterReadingScreens": 14,
+      "decisionScreensUnchanged": true,
+      "beforeBodyCharacters": 586,
+      "afterBodyCharacters": 496,
+      "bodyReductionPercent": 15.36
+    },
+    {
+      "routeId": "B_E_DEEP",
+      "condition": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "E",
+        "B_ABILITY_1": "USE",
+        "B_ABILITY_2": "USE"
+      },
+      "minimumStats": {
+        "재주": 42
+      },
+      "beforeReadingScreens": 16,
+      "afterReadingScreens": 15,
+      "decisionScreensUnchanged": true,
+      "beforeBodyCharacters": 635,
+      "afterBodyCharacters": 541,
+      "bodyReductionPercent": 14.8
+    },
+    {
+      "routeId": "B_I_BASE",
+      "condition": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "I",
+        "B_ABILITY_1": "SKIP"
+      },
+      "minimumStats": {},
+      "beforeReadingScreens": 13,
+      "afterReadingScreens": 11,
+      "decisionScreensUnchanged": true,
+      "beforeBodyCharacters": 455,
+      "afterBodyCharacters": 399,
+      "bodyReductionPercent": 12.31
+    },
+    {
+      "routeId": "B_I_BASIC",
+      "condition": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "I",
+        "B_ABILITY_1": "USE",
+        "B_ABILITY_2": "SKIP"
+      },
+      "minimumStats": {
+        "재주": 30
+      },
+      "beforeReadingScreens": 15,
+      "afterReadingScreens": 13,
+      "decisionScreensUnchanged": true,
+      "beforeBodyCharacters": 558,
+      "afterBodyCharacters": 474,
+      "bodyReductionPercent": 15.05
+    },
+    {
+      "routeId": "B_I_DEEP",
+      "condition": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "I",
+        "B_ABILITY_1": "USE",
+        "B_ABILITY_2": "USE"
+      },
+      "minimumStats": {
+        "재주": 42
+      },
+      "beforeReadingScreens": 16,
+      "afterReadingScreens": 14,
+      "decisionScreensUnchanged": true,
+      "beforeBodyCharacters": 607,
+      "afterBodyCharacters": 519,
+      "bodyReductionPercent": 14.5
+    },
+    {
+      "routeId": "C_E_BASE",
+      "condition": {
+        "RESPONSIBILITY": "C",
+        "C_METHOD": "E"
+      },
+      "minimumStats": {},
+      "beforeReadingScreens": 14,
+      "afterReadingScreens": 13,
+      "decisionScreensUnchanged": true,
+      "beforeBodyCharacters": 489,
+      "afterBodyCharacters": 469,
+      "bodyReductionPercent": 4.09
+    },
+    {
+      "routeId": "C_I_BASE",
+      "condition": {
+        "RESPONSIBILITY": "C",
+        "C_METHOD": "I"
+      },
+      "minimumStats": {},
+      "beforeReadingScreens": 13,
+      "afterReadingScreens": 12,
+      "decisionScreensUnchanged": true,
+      "beforeBodyCharacters": 499,
+      "afterBodyCharacters": 456,
+      "bodyReductionPercent": 8.62
+    },
+    {
+      "routeId": "D_E_BASE",
+      "condition": {
+        "RESPONSIBILITY": "D",
+        "D_METHOD": "E",
+        "D_ABILITY": "SKIP"
+      },
+      "minimumStats": {},
+      "beforeReadingScreens": 14,
+      "afterReadingScreens": 13,
+      "decisionScreensUnchanged": true,
+      "beforeBodyCharacters": 563,
+      "afterBodyCharacters": 476,
+      "bodyReductionPercent": 15.45
+    },
+    {
+      "routeId": "D_E_BASIC",
+      "condition": {
+        "RESPONSIBILITY": "D",
+        "D_METHOD": "E",
+        "D_ABILITY": "USE"
+      },
+      "minimumStats": {
+        "지식": 30
+      },
+      "beforeReadingScreens": 15,
+      "afterReadingScreens": 14,
+      "decisionScreensUnchanged": true,
+      "beforeBodyCharacters": 633,
+      "afterBodyCharacters": 528,
+      "bodyReductionPercent": 16.59
+    },
+    {
+      "routeId": "D_I_BASE",
+      "condition": {
+        "RESPONSIBILITY": "D",
+        "D_METHOD": "I",
+        "D_ABILITY": "SKIP"
+      },
+      "minimumStats": {},
+      "beforeReadingScreens": 14,
+      "afterReadingScreens": 13,
+      "decisionScreensUnchanged": true,
+      "beforeBodyCharacters": 571,
+      "afterBodyCharacters": 465,
+      "bodyReductionPercent": 18.56
+    },
+    {
+      "routeId": "D_I_BASIC",
+      "condition": {
+        "RESPONSIBILITY": "D",
+        "D_METHOD": "I",
+        "D_ABILITY": "USE"
+      },
+      "minimumStats": {
+        "지식": 30
+      },
+      "beforeReadingScreens": 15,
+      "afterReadingScreens": 14,
+      "decisionScreensUnchanged": true,
+      "beforeBodyCharacters": 641,
+      "afterBodyCharacters": 517,
+      "bodyReductionPercent": 19.34
+    }
+  ],
+  "summary": {
+    "routeCount": 14,
+    "averageBeforeCharacters": 560.07,
+    "averageAfterCharacters": 477.71,
+    "averageBeforeReadingScreens": 14.5,
+    "averageAfterReadingScreens": 13.21,
+    "characterReductionRange": [
+      4.09,
+      22.69
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+using UDT3.UI;
+using UDT3.DebugTools;
+using UDT3.Runtime;
+using UDT3.Core;
+namespace UDT3.EditorTools {
+ [InitializeOnLoad]public static class HomeMemoryGuideAudit {
+  const string K="UDT3.HomeMemoryGuideAudit",Folder="D:/unity/project/UDT3/UDT3/Tools/HomeMemoryAndBgmExit_20261016/";
+  const BindingFlags P=BindingFlags.NonPublic|BindingFlags.Instance;static IEnumerator run;static int checks;static double start;static string error;static bool expectedSaveFailure;
+  static HomeMemoryGuideAudit(){if(SessionState.GetBool(K,false))EditorApplication.update+=Tick;}
+  static void Check(bool ok,string why){if(!ok)throw new Exception(why);checks++;}
+  static object Get(object o,string field)=>o.GetType().GetField(field,P).GetValue(o);
+  static void Set(object o,string field,object value)=>o.GetType().GetField(field,P).SetValue(o,value);
+  static void Call(object o,string method)=>o.GetType().GetMethod(method,P).Invoke(o,null);
+  static IEnumerator Wait(float seconds){double end=EditorApplication.timeSinceStartup+seconds;while(EditorApplication.timeSinceStartup<end)yield return null;}
+  public static void Execute(){
+   if(Application.companyName!="UDT3_PrologueAudit")throw new Exception("Isolation required");
+   EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life));
+   var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();flow.enabled=false;
+   typeof(VisitMapPlayAudit).GetMethod("SetViewport",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,new object[]{1280,720});
+   SessionState.SetBool(K,true);EditorApplication.update-=Tick;EditorApplication.update+=Tick;EditorApplication.EnterPlaymode();
+  }
+  static void Tick(){if(!SessionState.GetBool(K,false)||!EditorApplication.isPlaying)return;
+   try{Application.runInBackground=true;EditorApplication.QueuePlayerLoopUpdate();
+    var game=EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView"));game.Focus();game.Repaint();
+    if(run==null){start=EditorApplication.timeSinceStartup;Application.logMessageReceived+=(m,t,type)=>{if((type==LogType.Error||type==LogType.Exception)&&!(expectedSaveFailure&&m.Contains("Disk Save 실패")))error=m;};run=Run();}
+    Check(error==null,error);Check(EditorApplication.timeSinceStartup-start<150,"Timeout");
+    if(!run.MoveNext()){File.WriteAllText(Folder+"RESULT.txt","PASS | Checks:"+checks+" | MarchFirstHome | CalendarNoTrigger | AprilFirstHome | Popup5Seconds | HomeLock | NativeCardLock | Selection | SaveOnly | DiskResumeAllStages | SaveFailureRollback | CompletionUnlock | NoReplay | ExistingEquipped | NormalDeckRegression | BgmExit1Second | CustomBgmDuration | LongFadeWait | ZeroFade | SeamlessMusicPreserved");SessionState.SetBool(K,false);EditorApplication.Exit(0);}
+   }catch(Exception e){File.WriteAllText(Folder+"RESULT.txt","FAIL "+e);SessionState.SetBool(K,false);EditorApplication.Exit(1);}
+  }
+  static HalfMonthPlanPlayTest Create(string file,bool capture){
+   var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();var view=flow.GetComponentInChildren<LifeSceneView>(true);
+   var life=UnityEngine.Object.Instantiate(view.stateTemplate,view.stateTemplate.transform.parent);life.name="April Memory Audit";
+   Set(life,"lifeSaveFileName",file);life.sceneUi=view.lifeUi;life.ConfigureFlowOnboarding();
+   if(capture)life.ConfigureCompletedPrologueMemory(Resources.Load<PrologueManuscript>("Prologue/ReturnDayContent").completionMemory);
+   life.gameObject.SetActive(true);Set(view,"activeLife",life);Check(!life.IsSaveBlocked,"Fixture restore blocked: "+life.Feedback);return life;
+  }
+  static void CompleteMarchGuides(HalfMonthPlanPlayTest life){
+   foreach(string tag in new[]{HalfMonthPlanPlayTest.ChiefOnboardingCompleteTag,HalfMonthPlanPlayTest.ChiefOnboardingV2CompleteTag,HalfMonthPlanPlayTest.ChiefFirstGuideCompleteTag,HalfMonthPlanPlayTest.ChiefSecondGuideCompleteTag,HalfMonthPlanPlayTest.ChiefFreeGuideAcknowledgedTag,HalfMonthPlanPlayTest.ChiefScheduleGuideStartedTag,HalfMonthPlanPlayTest.WorkGuideCompletedTag,HalfMonthPlanPlayTest.LearnGuideCompletedTag,HalfMonthPlanPlayTest.EconomyFreeAcknowledgedTag})life.LifeRunState.MemoryState.SetGlobalTag(new StableId(tag),true,out _);
+  }
+  static void Advance(HalfMonthPlanPlayTest life){
+   var p=life.Progression;for(int i=0;i<4;i++)Check(p.Plan.TrySetSlot(i,"ACT_REST_HOME",out _),"Rest draft");
+   Check(p.TryConfirmPlan(out _),"Rest confirm");for(int i=0;i<4;i++)Check(p.TryApplySlot(p.Plan,i,out _,out _),"Rest settle");
+   Check(life.StartNextPlan(),"Advance half-month");
+  }
+  static bool Tag(HalfMonthPlanPlayTest life,string id)=>life.LifeRunState.MemoryState.ContainsGlobalTag(id);
+  static IEnumerator Run(){
+   SceneFlowCurtain.Get().Set(0);SceneFlowCurtain.Get().Block(false);
+   var testFlow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();
+   var presentation=testFlow.GetComponentInChildren<FlowScenePresentation>(true);presentation.Show(null,presentation.background,false);if(testFlow.backgroundView!=null)testFlow.backgroundView.gameObject.SetActive(false);
+   foreach(var group in UnityEngine.Object.FindAnyObjectByType<FlowSceneController>().TransitionPlan.initiallyHidden){group.alpha=1;group.interactable=group.blocksRaycasts=true;}
+   string file="april_memory_"+Guid.NewGuid().ToString("N")+".json";
+   var life=Create(file,true);CompleteMarchGuides(life);Check(life.LifeRunState.MemoryCards.Entries.Count==1,"First card missing");
+   Check(life.HalfMonthOffset==0&&!life.IsMemoryGuidePending,"Guide started before return home");
+   Check(life.OpenSchedule(),"Open calendar after guides");Check(!life.IsMemoryGuidePending,"Calendar triggered memory guide");
+   Check(life.ReturnHome(),"Calendar back failed");Check(life.HalfMonthOffset==0&&life.IsMemoryGuidePending&&life.IsMemoryGuidePopupOpen,"First March home did not trigger guide");
+   var wait=Wait(.7f);while(wait.MoveNext())yield return null;
+   Check(life.CurrentScreen==PlanScreen.Home,"Guide not at home");Check(!life.OpenSchedule()&&!life.OpenHomePanel(PlanScreen.MemoryCards),"Popup bypass");
+   ScreenCapture.CaptureScreenshot(Folder+"01-popup.png");wait=Wait(.25f);while(wait.MoveNext())yield return null;
+   // Restore before acknowledgement.
+   life.gameObject.SetActive(false);UnityEngine.Object.Destroy(life.gameObject);yield return null;life=Create(file,false);
+   Check(life.IsMemoryGuidePopupOpen&&life.CurrentScreen==PlanScreen.Home,"Popup resume failed");
+   wait=Wait(6f);while(wait.MoveNext())yield return null;
+   Check(!life.IsMemoryGuidePopupOpen&&life.IsMemoryGuidePending,"Popup did not auto dismiss");
+   Check(!life.OpenSchedule()&&!life.OpenHomePanel(PlanScreen.Stats)&&!life.ReturnHome(),"Home guide escape");
+   ScreenCapture.CaptureScreenshot(Folder+"02-home-highlight.png");wait=Wait(.25f);while(wait.MoveNext())yield return null;
+   // Acknowledged home step must resume at home, not skip menu selection.
+   life.gameObject.SetActive(false);UnityEngine.Object.Destroy(life.gameObject);yield return null;life=Create(file,false);
+   wait=Wait(.7f);while(wait.MoveNext())yield return null;
+   Check(life.CurrentScreen==PlanScreen.Home&&!life.IsMemoryGuidePopupOpen,"Home resume skipped menu");
+   Check(life.OpenHomePanel(PlanScreen.MemoryCards),"Open memory menu");wait=Wait(.8f);while(wait.MoveNext())yield return null;
+   var deck=life.GetComponent<MemoryDeckView>();Check(deck!=null&&deck.IsGuideSpotlightVisible,"Native spotlight missing");
+   var root=(GameObject)Get(deck,"root");var buttons=root.GetComponentsInChildren<Button>(false);
+   Check(buttons.Count(x=>x.interactable)==1&&buttons.Single(x=>x.interactable).name.StartsWith("Stored Card"),"Only storage card should be enabled");
+   Check(!life.sceneUi.GetComponentsInChildren<Button>(false).Any(x=>x.IsInteractable()),"Footer active before card selection");
+   Check(!life.SaveMemoryDeck()&&!life.ReturnHome(),"Save/back allowed before selection");ScreenCapture.CaptureScreenshot(Folder+"03-card-highlight.png");wait=Wait(.25f);while(wait.MoveNext())yield return null;
+   life.gameObject.SetActive(false);UnityEngine.Object.Destroy(life.gameObject);yield return null;life=Create(file,false);wait=Wait(.8f);while(wait.MoveNext())yield return null;
+   Check(life.CurrentScreen==PlanScreen.MemoryCards&&!life.IsMemoryGuideAwaitingSave,"Selection resume failed");
+   deck=life.GetComponent<MemoryDeckView>();root=(GameObject)Get(deck,"root");root.GetComponentsInChildren<Button>(false).Single(x=>x.interactable).onClick.Invoke();
+   Check(life.IsMemoryGuideAwaitingSave&&life.LifeRunState.MemoryCards.IsEquipped("CARD_PROLOGUE_RETURN_DAY"),"Card selection failed");
+   wait=Wait(.5f);while(wait.MoveNext())yield return null;
+   Check(root.GetComponentsInChildren<Button>(false).All(x=>!x.interactable),"Cards still enabled after selection");
+   var enabledFooter=life.sceneUi.GetComponentsInChildren<Button>(false).Where(x=>x.IsInteractable()).ToArray();Check(enabledFooter.Length==1&&enabledFooter[0].GetComponentsInChildren<Text>().Any(x=>x.text=="저장"),"Save is not the only native footer action");
+   Check(!life.ToggleMemoryCard("CARD_PROLOGUE_RETURN_DAY")&&!life.ReturnHome()&&!life.OpenSchedule(),"Save-only step escape");
+   ScreenCapture.CaptureScreenshot(Folder+"04-save-highlight.png");wait=Wait(.25f);while(wait.MoveNext())yield return null;
+   life.gameObject.SetActive(false);UnityEngine.Object.Destroy(life.gameObject);yield return null;life=Create(file,false);wait=Wait(.8f);while(wait.MoveNext())yield return null;
+   Check(life.IsMemoryGuideAwaitingSave&&life.CurrentScreen==PlanScreen.MemoryCards,"Save-only resume failed");
+   string before=File.ReadAllText(life.LifeSavePath);
+   expectedSaveFailure=true;
+   using(var locked=new FileStream(life.LifeSavePath,FileMode.Open,FileAccess.Read,FileShare.None)){Check(!life.SaveMemoryDeck()&&life.IsSaveBlocked&&!Tag(life,HalfMonthPlanPlayTest.MemoryGuideCompleteTag),"Failed save incorrectly completed guide");}
+   expectedSaveFailure=false;
+   Check(File.ReadAllText(life.LifeSavePath)==before,"Failed save damaged disk");
+   Check(life.SaveLifeProgress("SAVE_RETRY"),"Retry failed");Check(life.SaveMemoryDeck()&&!life.IsMemoryGuidePending,"Guide save completion failed");
+   wait=Wait(.3f);while(wait.MoveNext())yield return null;Check(!life.GetComponent<MemoryDeckView>().IsGuideSpotlightVisible,"Guide mask remained after save");
+   Check(life.ToggleMemoryCard("CARD_PROLOGUE_RETURN_DAY")&&!life.LifeRunState.MemoryCards.IsEquipped("CARD_PROLOGUE_RETURN_DAY"),"Normal unequip blocked after guide");Check(life.ReturnHome()&&life.OpenSchedule(),"Normal navigation not restored");
+   life.gameObject.SetActive(false);UnityEngine.Object.Destroy(life.gameObject);yield return null;life=Create(file,false);wait=Wait(.7f);while(wait.MoveNext())yield return null;
+   Check(!life.IsMemoryGuidePending&&!life.IsMemoryGuidePopupOpen&&Tag(life,HalfMonthPlanPlayTest.MemoryGuideCompleteTag),"Completed guide replayed");
+   // A pre-equipped card is confirmed rather than accidentally removed by the tutorial.
+   string file2="april_equipped_"+Guid.NewGuid().ToString("N")+".json";life.gameObject.SetActive(false);UnityEngine.Object.Destroy(life.gameObject);yield return null;life=Create(file2,true);CompleteMarchGuides(life);
+   Check(life.LifeRunState.MemoryCards.TryToggle("CARD_PROLOGUE_RETURN_DAY"),"Pre-equipped fixture");Check(life.OpenSchedule()&&life.ReturnHome(),"Equipped March return");wait=Wait(.7f);while(wait.MoveNext())yield return null;
+   Check(life.AcknowledgeMemoryGuide(),"Manual popup dismiss");Check(life.OpenHomePanel(PlanScreen.MemoryCards),"Equipped open");wait=Wait(.7f);while(wait.MoveNext())yield return null;
+   Check(life.ToggleMemoryCard("CARD_PROLOGUE_RETURN_DAY")&&life.LifeRunState.MemoryCards.IsEquipped("CARD_PROLOGUE_RETURN_DAY"),"Guide removed pre-equipped card");Check(life.SaveMemoryDeck(),"Equipped save");
+   
+   Advance(life);Advance(life);Check(life.HalfMonthOffset==2,"April fixture date");Check(life.OpenSchedule(),"April calendar");
+   foreach(var tag in new[]{HalfMonthPlanPlayTest.MemoryGuideStartedTag,HalfMonthPlanPlayTest.MemoryGuideAcknowledgedTag,HalfMonthPlanPlayTest.MemoryGuideOpenedTag,HalfMonthPlanPlayTest.MemoryGuideSelectedTag,HalfMonthPlanPlayTest.MemoryGuideCompleteTag})life.LifeRunState.MemoryState.SetGlobalTag(new StableId(tag),false,out _);
+   Check(!life.IsMemoryGuidePending,"April migration fixture state");Check(life.ReturnHome()&&life.IsMemoryGuidePopupOpen,"April home without past guide did not trigger");
+   Check(UDT3.State.RunState.CurrentSaveVersion==20,"Unexpected save version");
+   var musicTests=MusicExits();while(musicTests.MoveNext())yield return null;
+  }
+  static IEnumerator MusicExits(){
+   var session=FlowSession.Get();session.masterVolume=1;
+   var clip=AudioClip.Create("BGM exit test",441000,1,44100,false);
+   float[] durations={1,.25f,1.4f,0};
+   foreach(float duration in durations){
+    session.PlayNarrativeMusic(clip,1,0,true);var wait=Wait(.12f);while(wait.MoveNext())yield return null;
+    Check(session.AudibleVolume>.98f,"BGM not started");
+    var director=new GameObject("Exit BGM test").AddComponent<SceneFlowDirector>();
+    director.routes=new[]{new SceneFlowDirector.Route{destination=GameFlowScreen.Life,musicFadeOut=duration,steps=new[]{new SceneFlowDirector.Step{effect=SceneFlowDirector.Effect.Wait,seconds=.1f}}}};
+    bool completed=false;double startAt=EditorApplication.timeSinceStartup;bool observedFade=false;
+    Check(director.TryExit(GameFlowScreen.Life,keep=>{Check(!keep,"Unexpected keep");Check(session.AudibleVolume<.005f&&!session.IsSceneMusicFadingOut,"Scene advanced before music faded");completed=true;}),"Exit rejected");
+    float prior=session.AudibleVolume;
+    while(!completed){
+     float volume=session.AudibleVolume;Check(volume<=prior+.005f,"BGM exit volume rose");prior=volume;
+     observedFade|=volume>.04f&&volume<.96f;
+     if(EditorApplication.timeSinceStartup-startAt>.2f && session.IsSceneMusicFadingOut){Check(director.IsBusy,"Long music wait did not block navigation");Check(((Image)Get(SceneFlowCurtain.Get(),"image")).raycastTarget,"Long music wait released input curtain");}
+     Check(EditorApplication.timeSinceStartup-startAt<duration+1,"Music exit stalled");yield return null;
+    }
+    Check(EditorApplication.timeSinceStartup-startAt>=Mathf.Max(duration,.1f)-.04f,"Configured fade duration ignored");
+    if(duration>.2f)Check(observedFade,"No interpolated music fade");
+    UnityEngine.Object.Destroy(director.gameObject);yield return null;
+   }
+   session.PlayNarrativeMusic(clip,.7f,0,true);var hold=Wait(.12f);while(hold.MoveNext())yield return null;
+   var keepDirector=new GameObject("Seamless BGM test").AddComponent<SceneFlowDirector>();
+   keepDirector.routes=new[]{new SceneFlowDirector.Route{destination=GameFlowScreen.Title,keepBackgroundAndMusic=true,musicFadeOut=2,steps=new[]{new SceneFlowDirector.Step{effect=SceneFlowDirector.Effect.Wait,seconds=.15f}}}};
+   bool kept=false;Check(keepDirector.TryExit(GameFlowScreen.Title,k=>kept=k),"Keep exit rejected");
+   while(!kept){Check(!session.IsSceneMusicFadingOut&&Mathf.Abs(session.AudibleVolume-.7f)<.01f,"Seamless route faded music");yield return null;}
+   UnityEngine.Object.Destroy(keepDirector.gameObject);session.BeginSceneTransition(0);yield return null;UnityEngine.Object.Destroy(clip);
+  }
+ }
+}

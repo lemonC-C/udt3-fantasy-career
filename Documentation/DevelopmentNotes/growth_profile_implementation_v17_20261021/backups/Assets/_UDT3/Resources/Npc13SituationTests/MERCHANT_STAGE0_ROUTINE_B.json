@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_MERCHANT_STAGE0_ROUTINE_B",
+  "npcId": "NPC_MERCHANT",
+  "activityId": "ACT_VISIT_MERCHANT",
+  "openingNodeId": "N_MERCHANT_STAGE0_ROUTINE_B_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_MERCHANT_FIRST_VISIT",
+  "situationTitle": "맡긴 물건이 팔린 날",
+  "situationText": "사용 조건\nStage 0. 현재 장소와 업무에 맞을 때. 과거 발화·행동은 실제 이력을 확인한다.\n루디아가 찾아온 주민 앞에 동전을 세어놓는다.\n맡기신 천 판 몫이에요. 한번 세어보세요.\n생각보다 빨리 팔렸네요. 다음 것도 가져올게요.\n좋아요. 같은 걸 찾는 사람이 또 있었거든요.\n주민이 돈을 확인하고 돌아간다. 루디아가 당신이 보고 있던 천을 가리킨다.\n그 천도 저분이 짠 거야. 맡아 팔고 있어.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_B_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "루디아가 찾아온 주민 앞에 동전을 세어놓는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "맡기신 천 판 몫이에요. 한번 세어보세요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "LOCAL:resident",
+          "speakerLabel": "주민",
+          "text": "생각보다 빨리 팔렸네요. 다음 것도 가져올게요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "좋아요. 같은 걸 찾는 사람이 또 있었거든요."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "주민이 돈을 확인하고 돌아간다. 루디아가 당신이 보고 있던 천을 가리킨다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "그 천도 저분이 짠 거야. 맡아 팔고 있어."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_B_CHOICE"
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_B_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_MERCHANT_STAGE0_ROUTINE_B_OPTION_01",
+          "text": "마을 분들이 만든 물건도 맡아 파시는군요.",
+          "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_B_REPLY_01"
+        },
+        {
+          "choiceId": "CH_MERCHANT_STAGE0_ROUTINE_B_OPTION_02",
+          "text": "맡길 때 판매할 값도 정하나요?",
+          "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_B_REPLY_02"
+        },
+        {
+          "choiceId": "CH_MERCHANT_STAGE0_ROUTINE_B_OPTION_03",
+          "text": "같은 걸 다시 찾는 손님도 있네요.",
+          "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_B_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_B_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "마을 분들이 만든 물건도 맡아 파시는군요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "응. 만드는 건 저분이 잘하고, 손님 찾는 건 내가 잘하니까."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "저분이 하루 종일 가게를 지킬 필요도 없고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_B_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "맡길 때 판매할 값도 정하나요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "값하고 내 몫을 먼저 맞춰. 팔고 나서 서로 다른 얘기 하면 곤란하잖아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "안 팔리고 남으면 어떻게 할지도 그때 이야기하고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_B_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "같은 걸 다시 찾는 손님도 있네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "그렇지! 써보고 다시 찾으면 나도 권하기가 좋거든."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "다음 건 어떤 천일지 벌써 궁금하네."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_B_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "루디아가 계산을 마치고 다음 손님이 물건을 볼 자리를 정돈한다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "LYDIA-S0B",
+    "sourceTextSha256": "ff84838d6256211be36356a31218817a67b39a59f8a850a877381cd407dcc4a0",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

@@ -1,0 +1,735 @@
+{
+  "schema": "UDT3_CURRENT_COMBAT_ENGINE_CONTRACT_V1",
+  "audit_date": "2026-10-20",
+  "source_project": "D:\\unity\\project\\UDT3\\UDT3",
+  "scope": {
+    "mode": "read_only_source_audit",
+    "unity_executed": false,
+    "fresh_runtime_tests": false,
+    "production_files_modified": false,
+    "owner_saves_accessed": false,
+    "not_a_theme_tuning_approval": true
+  },
+  "reusable_entry_points": [
+    {
+      "class": "UDT3.Core.CombatEncounterDefinition",
+      "method": "CreateAxisSelection(cards, actions, enemyValues, initialComposure, initialVigor, baseValues, comparison)",
+      "purpose": "Resolve one immutable encounter with independent player/enemy resources. Does not choose themes, growth, rewards or exploration consequences.",
+      "evidence": {
+        "path": "Assets/_UDT3/Scripts/Core/CombatEncounterDefinition.cs",
+        "line_start": 98,
+        "line_end": 104
+      }
+    },
+    {
+      "class": "UDT3.Runtime.MemoryCombatSession",
+      "methods": [
+        "TryCreate(definition,out session,out reason)",
+        "TryDecide(expectedTurnIndex,playerAxis,boostCardIndex,out receipt,out reason)",
+        "TryAdvanceTurn(out reason)"
+      ],
+      "purpose": "Authoritative ordinary-combat transition; no RunState access, disk IO or reward grants.",
+      "evidence": {
+        "path": "Assets/_UDT3/Scripts/Runtime/MemoryCombatSession.cs",
+        "line_start": 44,
+        "line_end": 46
+      }
+    },
+    {
+      "class": "UDT3.Runtime.CombatStatConverter",
+      "method": "TryCapture(player,rules,out snapshot,out reason)",
+      "purpose": "Read-only nine-stat to three-axis and maximum-composure projection.",
+      "evidence": {
+        "path": "Assets/_UDT3/Scripts/Runtime/CombatStatConverter.cs",
+        "line_start": 20,
+        "line_end": 47
+      }
+    },
+    {
+      "class": "UDT3.Runtime.CombatRunSnapshotBuilder",
+      "method": "TryCapture(player,memories,statRules,blueprint,vigorBonus,findContent,out snapshot,out reason)",
+      "purpose": "Read equipped saved imprints and freeze the entry definition. Existing overload derives player entry composure from full stat average.",
+      "evidence": {
+        "path": "Assets/_UDT3/Scripts/Runtime/CombatRunSnapshotBuilder.cs",
+        "line_start": 39,
+        "line_end": 69
+      }
+    }
+  ],
+  "axes": [
+    {
+      "index": 0,
+      "enum": "Execution",
+      "label": "실행",
+      "stat_ids": [
+        "STAT_STAMINA",
+        "STAT_AGILITY",
+        "STAT_CRAFT"
+      ],
+      "display_stats": [
+        "체력",
+        "기민",
+        "재주"
+      ]
+    },
+    {
+      "index": 1,
+      "enum": "Insight",
+      "label": "통찰",
+      "stat_ids": [
+        "STAT_KNOWLEDGE",
+        "STAT_OBSERVATION",
+        "STAT_INTUITION"
+      ],
+      "display_stats": [
+        "지식",
+        "관찰",
+        "예측"
+      ]
+    },
+    {
+      "index": 2,
+      "enum": "Connection",
+      "label": "연결",
+      "stat_ids": [
+        "STAT_EMPATHY",
+        "STAT_LEADERSHIP",
+        "STAT_CREATIVITY"
+      ],
+      "display_stats": [
+        "공감",
+        "통솔",
+        "창의"
+      ]
+    }
+  ],
+  "stat_transform": {
+    "production_rules": "Assets/_UDT3/Resources/Combat/OwnerStatConversionV1.json",
+    "source_stat_range_inclusive": [
+      10,
+      100
+    ],
+    "base_axis_formula": "floor((sum(three mapped integer stat values)+15)/30)",
+    "equivalent": "round_half_up(mean(three mapped stats)/10), rounding only once at the final quotient",
+    "base_axis_range_inclusive": [
+      1,
+      10
+    ],
+    "maximum_composure_formula": "M=floor(sum(all nine stat values)/9)",
+    "maximum_composure_range_inclusive": [
+      10,
+      100
+    ],
+    "temporary_card_boost_can_exceed_base_axis_10": true,
+    "no_intermediate_mean_rounding": true,
+    "invalid_missing_duplicate_or_out_of_range_stats": "Reject; never silently replace with 10 or normalize the saved player.",
+    "examples": [
+      {
+        "three_stat_sum": 44,
+        "base_axis": 1
+      },
+      {
+        "three_stat_sum": 45,
+        "base_axis": 2
+      },
+      {
+        "three_stat_sum": 75,
+        "base_axis": 3
+      },
+      {
+        "nine_stat_sum": 143,
+        "M": 15
+      }
+    ],
+    "approval_evidence": "Tools/CombatStatConversion_20261014/OWNER-DECISION.json: message=3축 반올림·여유 버림; scope=Stat conversion only",
+    "evidence": [
+      {
+        "path": "Assets/_UDT3/Scripts/Runtime/CombatStatConverter.cs",
+        "line_start": 27,
+        "line_end": 47
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Core/CombatStatConversionDefinition.cs",
+        "line_start": 33,
+        "line_end": 46
+      }
+    ]
+  },
+  "resolved_encounter_contract": {
+    "axis_selection_content_version": 2,
+    "legacy_card_only_content_version": 1,
+    "actions_exactly": 7,
+    "maximum_turns": 7,
+    "incoming_action_sequence": "Exactly seven pre-resolved authored actions; the pure engine does not reroll or reactively choose an enemy action.",
+    "action_fields": [
+      "axis",
+      "title",
+      "description"
+    ],
+    "enemy_axes": "Nonnegative integers; zero allowed; sum must fit Int32. No universal threat total, per-axis maximum 5, or mandated axis frequency exists in the ordinary engine.",
+    "initial_resources": "initialComposure>0 and initialVigor>0; independently supplied by CreateAxisSelection.",
+    "fixed_axes_during_battle": true,
+    "evidence": [
+      {
+        "path": "Assets/_UDT3/Scripts/Core/CombatEncounterDefinition.cs",
+        "line_start": 50,
+        "line_end": 59
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Core/CombatEncounterDefinition.cs",
+        "line_start": 114,
+        "line_end": 141
+      }
+    ]
+  },
+  "ordinary_turn_formula": {
+    "inputs": {
+      "a": "enemy current-action axis",
+      "p": "chosen player axis",
+      "B": "frozen base three-axis vector",
+      "C": "optional selected card imprint vector",
+      "E": "frozen enemy three-axis vector",
+      "P": "current player composure",
+      "V": "current enemy vigor"
+    },
+    "response": "R=B[p]+(C[p] if card selected else 0)",
+    "effective_response": "Q=R if p==a else 0",
+    "difference": "d=Q-E[a]",
+    "next_composure": "P_next=max(0,P+d) if d<0 else P",
+    "next_vigor": "V_next=max(0,V-d) if d>0 else V",
+    "card_consumption": "If a card index is supplied on an accepted decision, mark it used once even when axes mismatch or d==0.",
+    "history_flag": "hasLostComposure |= (P_next<P)",
+    "one_decision_per_turn": true,
+    "awaiting_advance_after_decision": true,
+    "rejects": [
+      "finished combat",
+      "stale expectedTurnIndex",
+      "unacknowledged previous receipt",
+      "invalid player axis",
+      "cardIndex below -1 or out of range",
+      "already used card"
+    ],
+    "no_other_modifiers": [
+      "no rock-paper-scissors cycle",
+      "no accuracy roll",
+      "no critical roll",
+      "no defense coefficient",
+      "no free recovery",
+      "no enemy healing",
+      "no generic special-action execution"
+    ],
+    "comparison_enum_note": "EnemyActingAxis/SameSelectedAxis remain serialized compatibility fields. Current TryDecide ignores both policy values and always requires matching the enemy acting axis.",
+    "evidence": {
+      "path": "Assets/_UDT3/Scripts/Runtime/MemoryCombatSession.cs",
+      "line_start": 114,
+      "line_end": 151
+    }
+  },
+  "termination_and_outcomes": {
+    "termination": "After a successful decision, stop when player composure is 0 OR enemy vigor is 0 OR completed receipt count reaches 7.",
+    "ordered_outcome_checks": [
+      {
+        "priority": 1,
+        "condition": "P==0",
+        "enum": "Faint",
+        "label": "기절"
+      },
+      {
+        "priority": 2,
+        "condition": "hasLostComposure==false",
+        "enum": "PerfectResolve",
+        "label": "완전 해결",
+        "note": "Enemy vigor need not be 0."
+      },
+      {
+        "priority": 3,
+        "condition": "V==0 OR P>V",
+        "enum": "Resolve",
+        "label": "해결"
+      },
+      {
+        "priority": 4,
+        "condition": "P==V",
+        "enum": "Endure",
+        "label": "버텨냄"
+      },
+      {
+        "priority": 5,
+        "condition": "otherwise",
+        "enum": "Retreat",
+        "label": "후퇴"
+      }
+    ],
+    "reward_or_exploration_effects": "Not implemented by MemoryCombatSession. Caller owns item rewards, field composure carryover, time, retreat and faint consequences.",
+    "evidence": [
+      {
+        "path": "Assets/_UDT3/Scripts/Runtime/MemoryCombatSession.cs",
+        "line_start": 150,
+        "line_end": 179
+      }
+    ]
+  },
+  "combat_menus": {
+    "actual_four": [
+      "실행",
+      "통찰",
+      "연결",
+      "기억카드"
+    ],
+    "axis_menus": "Select one response axis; changing selected axis before 결정 is allowed. All three use the same ordinary difference formula.",
+    "memory_menu": "Select one unused entry card, reserve its vector through 이 기억으로 강화, return to the axis menu, then 결정 commits axis+card together.",
+    "boost_reservation_cost": "No turn, damage, resource change or card consumption until 결정. One reservation per turn; may change response axis after reserving.",
+    "normal_enhancement": "No additional non-card strengthen menu or permanent combat-stat upgrade command exists.",
+    "recovery": "No in-combat recovery menu, recovery card effect or positive composure transition exists in the current ordinary session.",
+    "escape": "No in-combat flee command. Planned 싸운다/도망친다 belongs to an exploration encounter menu before combat and is not implemented by this four-menu view.",
+    "presentation_blocking": "Entrance, damage/receipt animation, boost animation, guide, intro/outcome/history block combat choice as appropriate.",
+    "evidence": [
+      {
+        "path": "Assets/_UDT3/Scripts/Debug/MemoryCombatPlayTest.FourMenus.cs",
+        "line_start": 52,
+        "line_end": 96
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Debug/MemoryCombatPlayTest.FourMenus.cs",
+        "line_start": 121,
+        "line_end": 135
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Debug/MemoryCombatPlayTest.Guide.cs",
+        "line_start": 16,
+        "line_end": 18
+      }
+    ]
+  },
+  "cards_and_equipment": {
+    "equipped_slot_limit": 8,
+    "entry_card_count_range_inclusive": [
+      0,
+      8
+    ],
+    "owned_card_limit": "No numeric collection cap in RunMemoryCollection; card IDs and captured scene occurrence IDs must be unique.",
+    "owned_does_not_mean_equipped": true,
+    "equipping_time": "Life memory-card screen, before entry snapshot. CombatRunSnapshotBuilder reads equipped IDs only; no storage-wide hand or mid-fight swap.",
+    "duplicate_equipment": "Rejected; one owned card ID cannot occupy multiple slots.",
+    "cards_per_turn_max": 1,
+    "uses_per_card_per_battle_max": 1,
+    "max_cards_used_in_seven_turn_battle": 7,
+    "next_turn": "pending boost resets; permanent owned card and saved imprint remain. New MemoryCombatSession creates a fresh used array.",
+    "saved_imprint_authority": "Capture fixes the authored route imprint; later stats, familiarity, trust, or content edits do not recompute it.",
+    "production_capture_policies": {
+      "StandardFive": "nonnegative integer vector summing to 5",
+      "CommemorativeEqualSix": "exactly 2/2/2"
+    },
+    "axis_session_validation": "contentVersion2 permits any nonnegative card vector within integer/overflow bounds. It does not itself enforce total five; production capture does.",
+    "current_production_card_assets": [
+      "Assets/_UDT3/Resources/MemoryCards/ReturnDay.json"
+    ],
+    "current_production_card": {
+      "id": "CARD_PROLOGUE_RETURN_DAY",
+      "imprint": [
+        2,
+        2,
+        2
+      ],
+      "policy": "CommemorativeEqualSix"
+    },
+    "npc_friend_card_100_familiarity": "Planning-only acquisition change. No automatic card grant at Familiarity100, NPC/friend card family mechanics, healing, permanent buff or special-effect dispatch found in current engine. New cards must declare route/imprint and follow the same vector boost unless separately implemented.",
+    "evidence": [
+      {
+        "path": "Assets/_UDT3/Scripts/Runtime/RunMemoryCollection.cs",
+        "line_start": 34,
+        "line_end": 82
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Runtime/CombatRunSnapshotBuilder.cs",
+        "line_start": 51,
+        "line_end": 65
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Core/MemoryCardContent.cs",
+        "line_start": 6,
+        "line_end": 21
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Runtime/MemoryCombatSession.cs",
+        "line_start": 82,
+        "line_end": 86
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Debug/MemoryCombatPlayTest.cs",
+        "line_start": 153,
+        "line_end": 160
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.MemoryCards.cs",
+        "line_start": 71,
+        "line_end": 90
+      }
+    ],
+    "registered_production_standard_five_card_count": 0,
+    "fixture_eight_card_benchmark": {
+      "source": "Assets/_UDT3/Resources/CombatTests/PrototypeV05.json",
+      "test_only": true,
+      "owned_or_unlockable_in_current_production": false,
+      "interpretation": "Useful for 3-card/8-card conditional upper-bound benchmarks; not evidence of C01/NPC/friend acquisition or available equipment at a given date.",
+      "cards": [
+        {
+          "local_key": "c1",
+          "title": "후람에게 배운 매듭",
+          "imprint": [
+            4,
+            1,
+            0
+          ]
+        },
+        {
+          "local_key": "c2",
+          "title": "디모데와 찾은 샛길",
+          "imprint": [
+            0,
+            4,
+            1
+          ]
+        },
+        {
+          "local_key": "c3",
+          "title": "마르다의 따뜻한 식사",
+          "imprint": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "local_key": "c4",
+          "title": "물이 넘친 날",
+          "imprint": [
+            3,
+            2,
+            0
+          ]
+        },
+        {
+          "local_key": "c5",
+          "title": "요안나의 작업표",
+          "imprint": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "local_key": "c6",
+          "title": "로다와 맞춘 박자",
+          "imprint": [
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "local_key": "c7",
+          "title": "에단의 흔적 읽기",
+          "imprint": [
+            0,
+            4,
+            1
+          ]
+        },
+        {
+          "local_key": "c8",
+          "title": "우리야와 옮긴 상자",
+          "imprint": [
+            4,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "production_library_evidence": {
+      "path": "Assets/_UDT3/Scripts/Runtime/MemoryCardLibrary.cs",
+      "line_start": 19,
+      "line_end": 22,
+      "resource_folder": "MemoryCards"
+    }
+  },
+  "player_observation_contract": {
+    "before_each_response": [
+      "current enemy action title and description",
+      "public sum threat E.execution+E.insight+E.connection",
+      "current/initial enemy vigor meter",
+      "current/initial player composure meter",
+      "own three response values including reserved boost",
+      "equipped hand with card imprints and used status"
+    ],
+    "not_shown_as_answer": [
+      "enemy current-action axis label",
+      "enemy hidden three-axis distribution",
+      "future seven-action sequence"
+    ],
+    "timing": "Current action title/description are drawn on the response screen before the player commits. Entrance/guide block input until presentation is ready. Subsequent action text appears after the previous receipt/reaction advances the turn.",
+    "after_response_history": "Live history records action title, chosen player axis/response value, card or 기억 미사용 and observed resource change. Saved-run history restoration currently reconstructs only turn/resource change summaries.",
+    "end_reveal_engine_api": "TryRevealEnemyValues and TryRevealActions return false until the encounter finishes.",
+    "end_reveal_ui_gap": "Independent test view draws distribution/action axes after finish; runMode explicitly hides both even after finish. Demo seven-turn flow bypasses the outcome window.",
+    "privileged_data_note": "C# CurrentAction includes Axis and receipt includes enemy values. A simulator reading these internals has privileged information beyond the player UI.",
+    "oracle_vs_playable_policy": "An optimal policy given all hidden axes/values is an upper bound, not a realistic player win probability or blind-play simulation. Player inference requires explicit text-to-axis knowledge assumptions.",
+    "evidence": [
+      {
+        "path": "Assets/_UDT3/Scripts/Debug/MemoryCombatPlayTest.cs",
+        "line_start": 244,
+        "line_end": 281
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Debug/MemoryCombatPlayTest.FourMenus.cs",
+        "line_start": 91,
+        "line_end": 95
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Debug/MemoryCombatPlayTest.cs",
+        "line_start": 31,
+        "line_end": 43
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Debug/MemoryCombatPlayTest.cs",
+        "line_start": 364,
+        "line_end": 386
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Runtime/MemoryCombatSession.cs",
+        "line_start": 160,
+        "line_end": 172
+      }
+    ]
+  },
+  "initial_resources_and_exploration_gap": {
+    "actual_stat_maximum": "M=floor(sum(nine stats)/9)",
+    "actual_current_demo_adapter": "CombatRunSnapshotBuilder obtains stats.InitialComposure=M, then OrdinaryCombatBlueprint.Resolve sets P0=M and V0=M+k. It does not accept an exploration current-composure remainder.",
+    "actual_blueprint_formula": "Resolve(cards,bases,composure,bonus) -> CreateAxisSelection(...,initialComposure=composure,initialVigor=composure+bonus,...)",
+    "bonus_authority": "Blueprint declares allowed min/max bonus. Current demo uses 0..3; DemoCombatFlow deterministically hashes run seed, half-month and blueprint ID once and saves resolved definition. Do not infer a measured seed distribution or reroll on resume.",
+    "planned_exploration_user_rules": {
+      "P0": "half_up(current field remainder C)",
+      "V0": "M+k, independent of C",
+      "postcombat": "Carry actual combat composure loss into the field; do not refill automatically."
+    },
+    "planned_operational_proposals_not_final_approval": {
+      "positive_fraction_guard": "P0=max(1,floor(C+0.5)) for C>0",
+      "carryback": "C_after=clamp(C+P_after-P0,0,M); Faint forces C_after=0",
+      "camp_duration": "6 hours is a proposal in copied v5 rules"
+    },
+    "concrete_gap_example": {
+      "M": 10,
+      "field_C": 5,
+      "k": 2,
+      "planning_P0": 5,
+      "planning_V0": 12,
+      "unmodified_blueprint_if_composure_5": {
+        "P0": 5,
+        "V0": 7
+      },
+      "current_full_stat_snapshot": {
+        "P0": 10,
+        "V0": 12
+      }
+    },
+    "safe_reuse_for_planning": "Supply independent P0 and M+k to CreateAxisSelection; retain current ordinary turn formula. This source audit did not implement that adapter.",
+    "zero_boundary": "Current resolved engine rejects P0<=0. Plain half-up of 0<C<0.5 yields 0; choosing reject/skip/minimum1 requires explicit operational policy.",
+    "evidence": [
+      {
+        "path": "Assets/_UDT3/Scripts/Runtime/CombatRunSnapshotBuilder.cs",
+        "line_start": 50,
+        "line_end": 65
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Core/OrdinaryCombatBlueprint.cs",
+        "line_start": 44,
+        "line_end": 50
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/UI/DemoCombatFlow.cs",
+        "line_start": 110,
+        "line_end": 123
+      }
+    ],
+    "planning_evidence": {
+      "path": "output/exploration_v6_20261020/source_rules.json",
+      "field": "text",
+      "section": "2. 최대 여유·현재 여유·반올림",
+      "snapshot_status": "Copied Notion planning text; no live Notion fetch in this task."
+    }
+  },
+  "not_general_theme_tuning": {
+    "demo_fixture": {
+      "path": "Assets/_UDT3/Resources/Combat/DemoFirstEncounter.json",
+      "enemy": [
+        3,
+        1,
+        1
+      ],
+      "threat": 5,
+      "actions": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0
+      ],
+      "allowed_card_ids": [
+        "CARD_PROLOGUE_RETURN_DAY"
+      ],
+      "k_range": [
+        0,
+        3
+      ]
+    },
+    "warning": "This C01 first-battle tuning is not a default for all 11 exploration themes. Legacy PrototypeV05 threat8/13-pool is also a test fixture, not a current universal enemy generator.",
+    "eleven_actor_specials": "Current CombatActionDefinition has only axis/title/description. No effect payload for healing, locks, number hiding, hand shuffle, two-card response or Field exists. Such proposed content must be modelled as a separate planning scenario or implemented before claiming runtime parity.",
+    "ui_reuse_gap": "ConfigureForRun still loads CombatTests/SproutV05 art and MemoryCombatPrototype enemy title. Theme-specific art/title and discovery orchestration require presentation integration beyond a valid encounter definition.",
+    "evidence": [
+      {
+        "path": "Assets/_UDT3/Scripts/Core/CombatEncounterDefinition.cs",
+        "line_start": 50,
+        "line_end": 59
+      },
+      {
+        "path": "Assets/_UDT3/Scripts/Debug/MemoryCombatPlayTest.cs",
+        "line_start": 31,
+        "line_end": 38
+      }
+    ]
+  },
+  "approval_and_runtime_differences": [
+    {
+      "kind": "historical_spec_superseded",
+      "detail": "10/13 independent spec used free selected-axis comparison as REVIEW; current 10/17 matching-axis patch and BattleGuide require matching the enemy acting axis. Do not reuse old highest-own-axis or SameSelectedAxis model.",
+      "evidence": [
+        "Tools/Combat4MenuReview_20261013/received/IMPLEMENTATION-SPEC.md:53-57",
+        "Tools/CombatMatchingAxis_20261017/REPORT.md:4-12",
+        "Assets/_UDT3/Scripts/Runtime/MemoryCombatSession.cs:127-139"
+      ]
+    },
+    {
+      "kind": "observation_gap",
+      "detail": "10/13 approved UI grammar says hidden distributions/actions are disclosed after finish; current runMode hides them while independent review shows them. This is a presentation difference, not a different damage formula.",
+      "evidence": [
+        "Tools/Combat4MenuReview_20261013/received/IMPLEMENTATION-SPEC.md:57",
+        "Assets/_UDT3/Scripts/Debug/MemoryCombatPlayTest.cs:375-382"
+      ]
+    },
+    {
+      "kind": "planning_adapter_missing",
+      "detail": "Exploration P0=rounded current C and enemy=M+k is not representable by the existing one-composure Blueprint.Resolve overload without adaptation; pure resolved encounter accepts independent resources.",
+      "evidence": [
+        "Assets/_UDT3/Scripts/Core/OrdinaryCombatBlueprint.cs:44-50",
+        "Assets/_UDT3/Scripts/Core/CombatEncounterDefinition.cs:98-104"
+      ]
+    },
+    {
+      "kind": "not_implemented_effects",
+      "detail": "Familiarity100 grants and NPC/friend card definitions, recovery and Actor Special effects are not current battle actions. Plain standard memories boost one chosen axis on one committed turn.",
+      "evidence": [
+        "Assets/_UDT3/Scripts/Core/MemoryCardContent.cs:6-21",
+        "Assets/_UDT3/Scripts/Runtime/MemoryCombatSession.cs:114-151"
+      ]
+    },
+    {
+      "kind": "demo_only_orchestration",
+      "detail": "Seven-turn auto exit and current sprout presentation are demo-specific; do not apply automatic application quit or current C01 threat5 to exploration encounters.",
+      "evidence": [
+        "Assets/_UDT3/Scripts/UI/DemoCombatFlow.cs:126-156"
+      ]
+    },
+    {
+      "kind": "save_migration_debt",
+      "detail": "Saved decisions are replayed under current matching-axis rules without a calculation-rule version, so older nonmatching decisions can change outcome or fail restoration. No migration was performed by this task.",
+      "evidence": [
+        "Assets/_UDT3/Scripts/State/RunCombatState.cs:53-72",
+        "Tools/CombatMatchingAxis_20261017/REPORT.md:21"
+      ]
+    }
+  ],
+  "source_sha256": [
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/MemoryCombatSession.cs",
+      "sha256": "48d978ab54e0d2806d7ed1623bfd410868c70fc6b407ed4f8fa0728d480c7df7"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/CombatStatConverter.cs",
+      "sha256": "056d3397fc851d665aca1f71f9eef906353368da47c87d20914e6eec13c5ef30"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/CombatRunSnapshotBuilder.cs",
+      "sha256": "7b166941215ce884f448e1bdb5294b13bef7d1fd47dd8338479083218c3915e8"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/RunMemoryCollection.cs",
+      "sha256": "c4823e10185ea75f6c3bb24a682ee3c52e1967d5036b432dd8b5fafc11839418"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Core/CombatEncounterDefinition.cs",
+      "sha256": "4101865ee1d041b87c873cc9d1ab3109b79d3f000307c89f7e082bcbeafa0c1a"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Core/CombatStatConversionDefinition.cs",
+      "sha256": "0f53ed342bcd90ac316f79e7658728959c0c544433b9e8b0a1360fdc115fa203"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Core/OrdinaryCombatBlueprint.cs",
+      "sha256": "f43d779a92e0deeda54cfa2eb2413cd28b5cceac36e7d84322d889251b05d84a"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Core/MemoryCardContent.cs",
+      "sha256": "0a7d02bcc6aaafe13b0ae694e36afbc25111b5cc9674518f9bca0a9334155768"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Debug/MemoryCombatPlayTest.cs",
+      "sha256": "9f321d9f4252ccf3e5936bc9c7dd11bc90b634d96d336f29744ad7371720e78e"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Debug/MemoryCombatPlayTest.FourMenus.cs",
+      "sha256": "a85ba539d96da593c12d98a3bde6ef6c658d56867b790485bc01a9b65d69afe1"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Debug/MemoryCombatPlayTest.Motion.cs",
+      "sha256": "76ee56b037eb4b6d3dea673299e38f16b86f107cab7693ab846069b98704c1ca"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Debug/MemoryCombatPlayTest.Guide.cs",
+      "sha256": "7f912de1b2e2c098078f1d7f15a2921d30f7733750c756ff76e0b2b53cf2dc6a"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/UI/DemoCombatFlow.cs",
+      "sha256": "cd6153af31c0e55431189bb73e106d33b1ec6a596c466e051fd93b63365696a2"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/State/RunCombatState.cs",
+      "sha256": "c6ccfaa5d2d3ea6b463508ed5c306d17217723ae3dd2e2ddccbb4987380aa45d"
+    },
+    {
+      "path": "Assets/_UDT3/Resources/Combat/OwnerStatConversionV1.json",
+      "sha256": "61476009d1f626d7e1c69295aba664e1e7e9ba0b5cec9fcaf772152893d7e36c"
+    },
+    {
+      "path": "Assets/_UDT3/Resources/Combat/BattleGuide.json",
+      "sha256": "7c50d50449c978695e88052316ceaa2d62d9f9787ed8aead2d24581fb5083217"
+    },
+    {
+      "path": "Assets/_UDT3/Resources/Combat/DemoFirstEncounter.json",
+      "sha256": "892ab028e8f76f4269f5afae10b6864b7cee7b299a93a2587698470dec91fa60"
+    },
+    {
+      "path": "Assets/_UDT3/Resources/MemoryCards/ReturnDay.json",
+      "sha256": "3d8eb6cf61556607990b95196f779d394203fb023173a8c6c97ce3a4218bed21"
+    },
+    {
+      "path": "Assets/_UDT3/Resources/CombatTests/PrototypeV05.json",
+      "sha256": "a5cf9371be9ff4843753bbbb0cd97c2016311208f9591550f8bd3dd718aff28d"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/MemoryCardLibrary.cs",
+      "sha256": "c773fd2b81bc63eecc7b8018de1f9cd59ad42130124d584b1c81cfc5c5436f64"
+    }
+  ]
+}

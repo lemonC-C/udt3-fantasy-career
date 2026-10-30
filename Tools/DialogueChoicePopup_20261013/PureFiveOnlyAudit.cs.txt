@@ -1,0 +1,90 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+namespace UDT3.EditorTools
+{
+    [InitializeOnLoad]
+    public static class PureFiveOnlyAudit
+    {
+        const string Key="UDT3.PureFiveOnly.";
+        const string Folder="Tools/DialogueChoicePopup_20261013/evidence";
+        static GenericChoicePopupFixture fixture;
+        static double started;
+        static int checks;
+        static PureFiveOnlyAudit(){if(SessionState.GetBool(Key+"Active",false))Attach();}
+        public static void Execute()
+        {
+            RoutineDialogueAudit.RequireIsolated();
+            if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Outside Play required.");
+            var source=EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life),OpenSceneMode.Single);
+            var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();
+            var typography=flow.lifeTemplate.Typography;
+            var presentation=flow.GetComponentInChildren<FlowScenePresentation>(true);
+            var background=presentation.seasons?.ForMonth(3)??presentation.background;
+            var canvas=SceneUiRenderer.Find("Core").canvas.gameObject;
+            var detached=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
+            var clone=UnityEngine.Object.Instantiate(canvas);UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(clone,detached);
+            var camera=new GameObject("Layout camera",typeof(Camera));UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(camera,detached);
+            var def=AssetDatabase.LoadAssetAtPath<CoreEventDefinition>("Assets/_UDT3/Data/CoreEvents/C05_Phase7.asset");
+            var node=def.Nodes.Single(x=>x.NodeType.Value==CoreNodeTypeIds.ResponsibilityChoice);
+            var state=RunState.CreateDebugInitialState(def.EventId.Value,def.OpeningNodeId.Value,PlayerState.CreateLifeInitialState(0));
+            var predecessor=def.Nodes.Single(x=>x.NextNodeId.Value==node.NodeId.Value);
+            Check(DialoguePresentationResolver.TryResolve(def,state,predecessor,out _,out var variant),"Approved unique predecessor source variant missing.");
+            var lines=variant.Lines;
+            string retained=DialogueTextTokenResolver.Resolve(lines[lines.Count-1].Text,state);
+            var texts=def.FindResponsibilityChoiceSet(node.ChoiceSetId.Value).Options.Select(x=>PresentationTextResolver.Resolve(def,x.ChoiceId.Value)).ToList();
+            Check(texts.Count==4,"Production C05 remains four choices.");
+            var staging=JsonUtility.FromJson<StagingSource>(File.ReadAllText("Tools/C05ResonanceStaging_20261007/c05-guardian-fragment.json"));
+            texts.Add(staging.presentationTexts.Single(x=>x.sourceId.value==staging.responsibilityOption.choiceId.value).text);
+            var go=new GameObject("Pure approved five-text layout");UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go,detached);
+            fixture=go.AddComponent<GenericChoicePopupFixture>();fixture.fonts=typography;fixture.options=texts.ToArray();fixture.retained=retained;fixture.spoken=lines[lines.Count-1].DisplayRole=="NPC_DIALOGUE" || lines[lines.Count-1].DisplayRole=="PLAYER_DIALOGUE";fixture.title=def.DisplayName;fixture.background=background;
+            EditorSceneManager.CloseScene(source,true);UnityEngine.SceneManagement.SceneManager.SetActiveScene(detached);
+            EditorSceneManager.playModeStartScene=null;
+            EditorSceneManager.SaveScene(detached,"Assets/_UDT3/Scenes/PureFiveAudit_"+Guid.NewGuid().ToString("N")+".unity");
+            SessionState.SetBool(Key+"Active",true);SessionState.SetInt(Key+"Phase",0);Attach();Show();EditorApplication.EnterPlaymode();
+        }
+        [Serializable] class StagingSource{public StagingOption responsibilityOption;public StagingText[] presentationTexts;}
+        [Serializable] class StagingOption{public StagingId choiceId;}
+        [Serializable] class StagingId{public string value;}
+        [Serializable] class StagingText{public StagingId sourceId;public string text;}
+        static void Attach(){EditorApplication.update-=Tick;EditorApplication.update+=Tick;}
+        static void Check(bool okay,string message){checks++;if(!okay)throw new InvalidOperationException(message);}
+        static void Show()=>typeof(TrainingMultiStatPlayAudit).GetMethod("ShowGameView",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{800,450});
+        static void Tick()
+        {
+            try
+            {
+                if(!SessionState.GetBool(Key+"Active",false)||!EditorApplication.isPlaying)return;
+                EditorApplication.QueuePlayerLoopUpdate();SceneUiRenderer.CaptureHierarchy=false;
+                if(fixture==null){fixture=UnityEngine.Object.FindAnyObjectByType<GenericChoicePopupFixture>();started=EditorApplication.timeSinceStartup;Show();}
+                if(fixture==null || fixture.DrawCount<2 || EditorApplication.timeSinceStartup-started<.4)return;
+                Check(EditorApplication.timeSinceStartup-started<30,"Pure five native capture timeout.");
+                if(SessionState.GetInt(Key+"Phase",0)==0)
+                {
+                    Check(Screen.width==800 && Screen.height==450 && fixture.TextsFit && !fixture.Popup.Overlaps(fixture.Retained),"Five Native rows clipped/overlapped retained source.");
+                    var nodes=SceneUiRenderer.Find("Core").GetComponentsInChildren<SceneUiControl>(false);
+                    var buttons=nodes.Where(x=>x.button!=null && x.key.Contains("ChoicePopupOption")).ToArray();Check(buttons.Length==5,"Five Native labels required.");
+                    foreach(var b in buttons){Check(b.label.preferredHeight<=b.label.rectTransform.rect.height+2,"Five Native text clipped.");var corners=new Vector3[4];b.GetComponent<RectTransform>().GetWorldCorners(corners);Check(corners.All(c=>c.x>=-1 && c.x<=Screen.width+1 && c.y>=-1 && c.y<=Screen.height+1),"Five Native row outside viewport.");Check(b.label.font==fixture.fonts.ChoiceFont,"Approved choice font changed.");}
+                    Check(nodes.Any(x=>x.label!=null && x.label.text==fixture.retained),"Approved retained source missing.");
+                    File.WriteAllText(Folder+"/pure-five-state.json",JsonUtility.ToJson(new Evidence{status="PASS",checks=checks,productionChoiceCount=4,displayFixtureChoiceCount=5,retainedText=fixture.retained,popup=fixture.Popup,retained=fixture.Retained,logicalScale=fixture.Scale,saveVersion=RunState.CurrentSaveVersion},true));
+                    ScreenCapture.CaptureScreenshot(Folder+"/layout-five-staging-text-800x450.png");SessionState.SetInt(Key+"Phase",1);return;
+                }
+                string path=Folder+"/layout-five-staging-text-800x450.png";if(!File.Exists(path))return;byte[] png=File.ReadAllBytes(path);if(png.Length<24)return;
+                Check((png[16]<<24|png[17]<<16|png[18]<<8|png[19])==800 && (png[20]<<24|png[21]<<16|png[22]<<8|png[23])==450,"Native screenshot dimensions changed.");
+                SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;typeof(TrainingMultiStatPlayAudit).GetMethod("RestoreEditor",BindingFlags.Static|BindingFlags.NonPublic)?.Invoke(null,null);Debug.Log("[UDT3] PURE FIVE NATIVE AUDIT PASS | Checks:"+checks);EditorApplication.Exit(0);
+            }
+            catch(Exception e){SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;Debug.LogError("[UDT3] PURE FIVE NATIVE AUDIT FAIL | "+e);typeof(TrainingMultiStatPlayAudit).GetMethod("RestoreEditor",BindingFlags.Static|BindingFlags.NonPublic)?.Invoke(null,null);EditorApplication.Exit(1);}
+        }
+        [Serializable] class Evidence{public string status,retainedText;public int checks,productionChoiceCount,displayFixtureChoiceCount,saveVersion;public Rect popup,retained;public float logicalScale;}
+    }
+}
+#endif

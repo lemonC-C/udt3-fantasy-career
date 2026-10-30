@@ -1,0 +1,68 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using UDT3.ExplorationPreview;
+using UDT3.UI;
+namespace UDT3.EditorTools {
+public static class ExplorationTilemapV30Audit {
+const string Root="N:/개인/0게임개발/UDT3/output/exploration_tilemap_v30_20261022";
+static int assertions;static ExplorationTilemapPreview view;static GameObject owner;
+[Serializable]class Report{public string status,error,captureError;public int assertions,maps,links;public bool unityExecuted,saveAccess,physicalInputTested;}
+static void Check(bool value,string message){assertions++;if(!value)throw new Exception(message);}
+static void Place(PreviewMapId map,Vector2 at){typeof(ExplorationTilemapPreview).GetMethod("LoadMap",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(view,new object[]{map,at});}
+static void Layout(PreviewMapId id){
+ var visited=new HashSet<Vector2Int>();var q=new Queue<Vector2Int>();q.Enqueue(new Vector2Int(20,12));visited.Add(q.Peek());
+ while(q.Count>0){var c=q.Dequeue();foreach(var d in new[]{Vector2Int.up,Vector2Int.right,Vector2Int.down,Vector2Int.left}){var n=c+d;if(!visited.Contains(n)&&ExplorationPreviewMap.IsWalkable(id,n.x,n.y)){visited.Add(n);q.Enqueue(n);}}}
+ for(int y=0;y<ExplorationPreviewMap.Height;y++)for(int x=0;x<ExplorationPreviewMap.Width;x++){
+ if(ExplorationPreviewMap.IsPath(id,x,y))Check(ExplorationPreviewMap.IsWalkable(id,x,y),"Blocked path "+id);
+ if(ExplorationPreviewMap.IsExitCell(id,x,y,out var direction))Check(visited.Contains(new Vector2Int(x,y)),"Exit unreachable "+id+direction);
+ }
+ foreach(PreviewExit e in Enum.GetValues(typeof(PreviewExit)))if(ExplorationPreviewMap.TryExit(id,e,out var n)){
+ Check(ExplorationPreviewMap.TryExit(n,ExplorationTilemapPreview.Opposite(e),out var back)&&back==id,"Asymmetric graph");
+ var at=ExplorationPreviewMap.SpawnForEntry(id,e);Place(id,at);Check(view.CanOccupy(at),"Spawn blocked");
+ var motion=e==PreviewExit.North?Vector2.up:e==PreviewExit.South?Vector2.down:e==PreviewExit.East?Vector2.right:Vector2.left;
+ for(int i=0;i<60&&view.CurrentMap==id;i++)view.MoveForReview(motion,.1f);
+ Check(view.CurrentMap==n&&view.CanOccupy(view.Position),"Gate traversal failed "+id+e);
+ }
+}
+static void Movement(){
+ Place(PreviewMapId.Village,new Vector2(20.5f,12.5f));var p=view.Position;float old=view.DistanceWalked;
+ for(int i=0;i<100;i++)view.MoveForReview(Vector2.zero,.1f);
+ Check(view.Position==p&&view.DistanceWalked==old,"Idle moves");
+ for(int i=0;i<10;i++)view.MoveForReview(Vector2.right,.1f);float straight=view.DistanceWalked-old;
+ Place(PreviewMapId.Village,p);old=view.DistanceWalked;for(int i=0;i<10;i++)view.MoveForReview(Vector2.one,.1f);float diagonal=view.DistanceWalked-old;
+ Check(diagonal<=straight+.001f,"Diagonal speed boost");
+ Place(PreviewMapId.Village,p);bool found=false;
+ for(int y=1;y<23&&!found;y++)for(int x=1;x<39&&!found;x++)if(!ExplorationPreviewMap.IsWalkable(PreviewMapId.Village,x,y)){Check(!view.CanOccupy(new Vector2(x+.5f,y+.5f)),"Obstacle ignored");found=true;}
+ Check(found,"No obstacle sample");
+ p=view.Position;view.MoveForReview(new Vector2(float.NaN,0),.1f);view.MoveForReview(Vector2.right,float.NaN);Check(view.Position==p,"Invalid input moved");
+}
+static void Joystick(){
+ Canvas.ForceUpdateCanvases();var j=owner.GetComponentInChildren<ExplorationPreviewJoystick>();var events=owner.GetComponentInChildren<EventSystem>();
+ var center=RectTransformUtility.WorldToScreenPoint(null,j.transform.position);var data=new PointerEventData(events){pointerId=1,position=center+new Vector2(70,0)};
+ j.OnPointerDown(data);Check(j.Direction.x>0&&j.Direction.magnitude<=1.0001f,"Joystick drag");
+ j.OnPointerUp(new PointerEventData(events){pointerId=2});Check(j.Direction.x>0,"Other finger released active drag");
+ j.OnPointerUp(data);Check(j.Direction==Vector2.zero,"Joystick release stuck");
+}
+public static void Execute(){var r=new Report{unityExecuted=true,saveAccess=false,physicalInputTested=false};try{
+ string project=Path.GetFullPath(Directory.GetParent(Application.dataPath).FullName).Replace('\\','/');
+ Check(project=="D:/Temp/UDT3TrustQuestAudit_20261020"&&Application.isBatchMode&&Application.productName=="ExplorationTilemapV3020261022","Owned clone only");
+ ExplorationTilemapReviewEditor.EnsureScene();EditorSceneManager.OpenScene(ExplorationTilemapReviewEditor.ScenePath,OpenSceneMode.Single);
+ view=UnityEngine.Object.FindFirstObjectByType<ExplorationTilemapPreview>();owner=view.gameObject;Check(view!=null,"Scene missing view");view.InitializePreview();Check(view.Initialized,"World init");
+ foreach(PreviewMapId id in Enum.GetValues(typeof(PreviewMapId))){Layout(id);r.maps++;}
+ Check(ExplorationPreviewMap.TryExit(PreviewMapId.WestPasture,PreviewExit.South,out var sw)&&sw==PreviewMapId.SouthwestPassage&&ExplorationPreviewMap.TryExit(sw,PreviewExit.East,out var south)&&south==PreviewMapId.SouthPasture,"Requested west-south-east route");
+ Movement();Joystick();
+ Place(PreviewMapId.EastPasture,new Vector2(20.5f,12.5f));
+ try{var camera=owner.GetComponentInChildren<Camera>();var canvas=owner.GetComponentInChildren<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceCamera;canvas.worldCamera=camera;canvas.planeDistance=2;var rt=new RenderTexture(1600,900,24);camera.targetTexture=rt;Canvas.ForceUpdateCanvases();camera.Render();var old=RenderTexture.active;RenderTexture.active=rt;var image=new Texture2D(1600,900,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,1600,900),0,0);image.Apply();File.WriteAllBytes(Root+"/eastern_pasture_preview.png",image.EncodeToPNG());RenderTexture.active=old;camera.targetTexture=null;UnityEngine.Object.DestroyImmediate(image);UnityEngine.Object.DestroyImmediate(rt);}catch(Exception e){r.captureError=e.ToString();}
+ r.status="PASS";
+ }catch(Exception e){r.status="FAIL";r.error=e.ToString();Debug.LogException(e);}finally{if(owner!=null)UnityEngine.Object.DestroyImmediate(owner);r.assertions=assertions;File.WriteAllText(Root+"/runner_result.json",JsonUtility.ToJson(r,true));EditorApplication.Exit(r.status=="PASS"?0:1);}}
+}}
+#endif

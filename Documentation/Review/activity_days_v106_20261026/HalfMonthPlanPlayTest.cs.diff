@@ -1,0 +1,59 @@
+--- before/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs
++++ Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs
+@@ -680,7 +680,7 @@
+         {
+             // Leaving the result reveals settled values; returning must not count them backwards again.
+             if (currentScreen == PlanScreen.Results && screen != PlanScreen.Results)
+-                growthAnimationStart = Time.realtimeSinceStartupAsDouble - GrowthAnimationDuration;
++                growthAnimationStart = Time.realtimeSinceStartupAsDouble - CurrentResultAnimationDuration;
+             currentScreen = screen;
+             ResetVisitMapFocus();
+             activityPopupOpen = false;
+@@ -920,7 +920,7 @@
+         public int RenderedPopupActivityCount { get; private set; }
+         public bool ActivityCardTextFits { get; private set; } = true;
+         public bool IsGrowthAnimationPlaying => currentScreen == PlanScreen.Results && settlement != null &&
+-            settlement.Receipts.Count > 0 && Time.realtimeSinceStartupAsDouble - growthAnimationStart < GrowthAnimationDuration;
++            settlement.Receipts.Count > 0 && CurrentResultAnimationElapsed < CurrentResultAnimationDuration;
+         public bool TryGetPresentedStatProgress(string statId, out float valueWithProgress) =>
+             presentedStats.TryGetValue(statId, out valueWithProgress);
+ 
+@@ -981,8 +981,7 @@
+             ConfigureLifePresentationLayers();
+             buttonVisuals.Clear();
+             CalculateViewPresentation();
+-            resultAnimationProgress = Mathf.SmoothStep(0, 1,
+-                Mathf.Clamp01((float)(Time.realtimeSinceStartupAsDouble - growthAnimationStart) / GrowthAnimationDuration));
++            resultAnimationProgress = CurrentResultAnimationProgress;
+             bool repaint = Event.current.type == EventType.Repaint;
+             if (repaint)
+             {
+@@ -1120,8 +1119,10 @@
+             if (ReferenceEquals(visualPlan, plan) && visualReceiptCount == count) return;
+             visualPlan = plan;
+             visualReceiptCount = count;
+-            growthAnimationStart = Time.realtimeSinceStartupAsDouble;
+             resultActivitySlot = count == 0 ? 0 : settlement.Receipts[count - 1].SlotIndex;
++            // A loaded/previously viewed receipt stays settled; only a newly applied slot plays its days.
++            growthAnimationStart = Time.realtimeSinceStartupAsDouble - (newActivity ? 0 : CurrentResultAnimationDuration);
++            activityDayLastTick = Time.realtimeSinceStartupAsDouble;
+             visitExitFailure = "";
+             visitPreview = null;
+             ResetVisitPurchasePresentation();
+@@ -1674,6 +1675,8 @@
+ 
+         private void DrawResultsScreen()
+         {
++            if (TryGetActivityDayReceipt(out var dayActivity, out var dayReceipt))
++            { DrawActivityDayScreen(dayActivity, dayReceipt); return; }
+             PageBody("이번 달의 기록");
+             Rect frame = ContentFrame();
+             Rect content = FrameContent(frame);
+@@ -2462,6 +2465,7 @@
+         private void OnDestroy() { ReleaseManualExplorationView(); ReleaseExplorationCombatPresentation(); ReleaseVisuals(); }
+         private void ReleaseVisuals()
+         {
++            ReleaseActivityDayVisuals();
+             ReleaseVisitMapSprites();
+             // Fonts are imported shared assets, not owned runtime objects.
+             foreach (Texture2D texture in presentationTextures) if (texture != null) Destroy(texture);

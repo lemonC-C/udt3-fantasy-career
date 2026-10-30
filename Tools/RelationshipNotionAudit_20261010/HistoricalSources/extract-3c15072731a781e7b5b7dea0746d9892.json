@@ -1,0 +1,150 @@
+{
+  "id": "3c15072731a781e7b5b7dea0746d9892",
+  "title": "🛠️ 🛠️ Core Graybox 구현 로그",
+  "url": "https://app.notion.com/p/3c15072731a781e7b5b7dea0746d9892?pvs=204",
+  "lastEdited": "2026-09-09T07:30:58.480Z",
+  "path": "우당탕 줄줄이 대행진 — 게임 기획서·SSOT",
+  "lineCount": 1224,
+  "matches": [
+    {
+      "line": 12,
+      "context": "<content>\n<callout icon=\"🧪\" color=\"blue_bg\">\n\t이 페이지는 《우당탕 줄줄이 대행진》의 실제 Unity 프로토타입 구현 과정과 단계별 PASS/FAIL을 누적한다. **기획 정본은 각 SSOT 세부 페이지의 ✅ 현행 확정이며, 이 페이지는 구현 작업 기록용이다.**\n</callout>\n## 2026-08-19 — Core Graybox 01 착수\n- 목표: **이동·카메라·맵 외곽 제한만 먼저 검증**한다."
+    },
+    {
+      "line": 27,
+      "context": "- PlayerSettings 기본 해상도는 이미 `1920×1080`.\n- `activeInputHandler: 2`이며 New Input System 패키지가 설치되어 있다.\n- 현재 모바일 Orientation은 Auto Rotation이며 Portrait/Landscape 네 방향이 모두 허용되어 있다. **가로 고정은 Core Graybox 디바이스 검증 전에 별도 확인 필요.**\n- Build Settings에는 기존 UDT 본편/Lab 씬 12개가 등록되어 있으며 《줄줄이 대행진》 전용 씬은 아직 없다.\n- 저장소의 기존 게임 구조는 **2D 횡스크롤 UDT 본편**이다. 새 게임의 탑뷰/2.5D 이동·영역 시스템과 직접 섞지 않는다.\n- 구현 안전안: 기존 `main`을 보존하고, 프로토타입은 새 브랜치 + 전용 폴더/씬으로 격리하는 방식을 우선 제안한다. 이는 장기 프로젝트 구조 확정이 아니라 **Core Graybox 실험을 위한 가역적 작업 방식**이다."
+    },
+    {
+      "line": 119,
+      "context": "- Player Inspector에서 최신 `PlayerGrayboxMover`의 `Input / Virtual Joystick` 직렬화 필드가 보이지 않아 **이전 버전 스크립트가 아직 적용된 상태**로 판단.\n- 해결 원칙: 현재 단계 스크립트 전체를 ZIP으로 제공하고, 기존 `.cs`만 덮어써 Unity 재컴파일 후 Inspector 필드를 재확인한다. `.meta`는 건드리지 않는다.\n- 전달 방식 변경: 이후 Unity 스크립트는 개별 파일보다 **단계별 ZIP 묶음**을 기본으로 제공한다.\n- 현재 판정: **01-E 아직 PASS 아님**. 최신 Mover 적용 및 Virtual Joystick 연결 후 런타임 검증 필요.\n## 2026-08-20 — Core Graybox 01-E PASS / 01-F 착수\n- 01-E 고정형 가상 조이스틱 연결 완료."
+    },
+    {
+      "line": 128,
+      "context": "- 다음 단계: 카메라를 완전 탑뷰에서 약한 3/4 Orthographic 시점으로 전환하고 `Tilt From Top Down` 15° / 20° / 25° 후보 비교.\n- Orthographic Size는 우선 `10` 유지. 카메라가 기울어지면 지면 기준 세로 가시 깊이는 탑뷰 기준 20U보다 소폭 증가하므로, 최종 Pitch 선택 후 실제 가시범위 재검증 예정.\n- 스크립트 전달 원칙: 앞으로 단계별 스크립트는 ZIP 묶음으로 제공.\n## 2026-08-20 — 01-F 카메라 Tilt 1차 비교\n- 15° / 20° / 25° / 30°를 Game View에서 비교.\n- 현재 Ground가 단색 평면이라 각도 차이가 플레이 화면에서 거의 드러나지 않고, Player 그림자 길이 변화 정도만 눈에 띔."
+    },
+    {
+      "line": 165,
+      "context": "- 화면상 원형 영토는 Cell 기반 계단 외곽으로 표시되며, 이는 Grid Foundation 단계의 예상된 표현.\n- 기존 `GrayboxTerritoryStateProbe`와 `GrayboxLiveLineRecorder` 동작도 회귀 없이 정상: 짧은 원정 `9.79U / 61 points`, 장거리 원정 `94.70U / 585 points` 완료 로그 확인.\n- 장거리 `94.70U`는 아직 최대 Live Line 제한을 구현하지 않은 현 단계에서는 정상이며, 이후 별도 시스템에서 제한 예정.\n- 현재 판정: **02-C1 Territory Grid Foundation PASS**.\n- 다음 구현 전제: 현재 `GrayboxTerritoryStateProbe`는 아직 초기 원형 `GrayboxStartTerritory`만 기준으로 Inside/Outside를 판단하므로, 영토 확장 구현 후에는 Grid를 영토 Authority로 전환해야 함.\n## 2026-08-20 — Core Graybox 02-C1 PASS · 02-C2 착수"
+    },
+    {
+      "line": 174,
+      "context": "- 다음 단계 02-C2에서는 SSOT 03의 현행 확정에 맞춰 **현재 자기 소유 영역 전체를 Territory Authority**로 승격한다. 최초 원은 영구 거점이 아니며, 점령 후 넓어진 새 영역도 즉시 안전지대·다음 원정의 출발점·귀환점이 되어야 한다.\n- 02-C2 범위: 일반 단순 루프 귀환 → Live Line을 Grid barrier로 rasterize → Arena 외곽 Flood Fill → 외부에서 도달 불가능한 Cell을 내 소유로 전환 → Mesh 즉시 갱신 → 새 영토에서 INSIDE 판정.\n- 이번 단계 제외: 맵 외곽을 경계 일부로 쓰는 루프, 매우 얇은/오목/self-touch 루프, 자기 미완성 선 되짚기, 상대 소유권 탈취. 해당 항목은 SSOT의 별도 검증 케이스로 유지한다.\n- 구현 파일: `GrayboxTerritoryGrid.cs`, `GrayboxTerritoryStateProbe.cs`, `GrayboxLiveLineRecorder.cs` 수정본 ZIP 제공.\n- 실제 Unity Play 검증 전이므로 **02-C2 PASS 아님 / IMPLEMENTATION READY**.\n## 2026-08-20 — Core Graybox 02-C2 일반 점령 루프 검증"
+    },
+    {
+      "line": 191,
+      "context": "- Owner 피드백: **원정 중에도 자기 영역이 화면에서 완전히 사라지지 않고 계속 시각적으로 연결되어 있어야 한다**는 방향을 선호.\n- 현재 SSOT 02는 기준 가시범위 약 `35.6×20U`, MVP 고정 줌 우선이며 화면 가장자리 영역 방향 인디케이터/미니맵은 🟡 미결정.\n- 구현 해석: 확장될수록 `자기 영역 전체`를 고정 줌 화면 안에 항상 담는 것은 불가능하므로, MVP 우선안은 **원정 중 Live Line 출발점 또는 귀환 가능한 자기 영역의 일부 경계를 화면 안전영역 안에 유지하는 Camera Leash/Expedition Framing**으로 검증한다. 전체 영토 표시가 필요해질 경우 동적 줌/미니맵/가장자리 인디케이터를 별도 비교한다.\n- 다음 구현 우선순위: 원정거리 Budget보다 먼저 Camera Leash 프로토타입을 검증하고, Player 조작성과 자기 영역 귀환 가독성에 문제가 없는지 PASS 후 다음 단계로 진행.\n## 2026-08-20 — 카메라 가시범위 해석 보정\n- Owner 의도 재확인: **카메라는 항상 Player를 중심으로 추적한다.** 영토를 화면에 남기기 위해 카메라 중심을 영토 쪽으로 끌어당기는 Expedition Camera Leash 방식은 사용하지 않는다."
+    },
+    {
+      "line": 258,
+      "context": "- 길동무 1개당 최대 Live Line `+2.5U` 연동을 검증한다. 0/1/2/3명 기준 최대거리는 `12.0 / 14.5 / 17.0 / 19.5U`.\n- 이번 단계에서는 수집된 Graybox 길동무를 숨기며 실제 행렬 Follow와 Live Line 말뚝 배치는 다음 하위 단계로 분리한다.\n- Return Mode의 임시 소유/Exhausted 수집 잠금은 본 Foundation 단계에서 상태 오염 방지를 위해 정상 상태 외 수집을 임시 차단하고, 실제 임시 소유 규칙은 행렬 Foundation 이후 별도 연결한다.\n## 2026-08-20 — Core Graybox 03-A1 PASS\n- **03-A1 중립 길동무 수집 Foundation PASS**.\n- 실제 Play에서 `Neutral_A → Neutral_B → Neutral_C` 순서 수집 성공."
+    },
+    {
+      "line": 267,
+      "context": "- 3명 수집 후 새 원정 시작 로그 `Max=19.50U (Base=12.00 + Companions=3×2.50 + Formation=0.00)` 확인.\n- 기존 영역 Fill / 비상회수 / Return Mode 회귀 없음.\n- 추가 관찰: 매우 짧은 외출에서 `0.06U`, `0.25U` Live Line으로 각 1 Cell이 점령되는 현상은 별도 최소 유효 루프 규칙 검토 대상으로 남긴다. 이번 03-A1 PASS 범위에는 영향 없음.\n- 다음 단계: **03-A2 — 수집한 길동무가 수집순서대로 Player 뒤를 따라가는 Graybox 행렬 구현**.\n## 2026-08-20 — Core Graybox 03-A2 착수\n- **03-A1 PASS**: Neutral_A → Neutral_B → Neutral_C 수집 순서 보존, Companion Count 1→2→3, 최대 Live Line 14.50→17.00→19.50U 연동 확인."
+    },
+    {
+      "line": 290,
+      "context": "- 비상회수 시 Live Line 취소와 함께 전원 행렬 복귀 후 Return Mode 진입 정상.\n- 기존 `MaxLiveLine = 12U + 길동무 수×2.5U`, 영역 Fill, Return Mode 회귀 없음.\n- 별도 기술부채 유지: `0.25U` 안팎의 극소 Live Line에서도 1 Cell 점령이 발생할 수 있음. 최소 유효 루프/최소 점령 면적 규칙은 아직 임의로 확정하지 않음.\n- 다음 단계: **03-B1 — 절단 판정 Foundation**. 먼저 능력·흩어짐 애니메이션 없이 `선분 절단`과 `길동무 직접 충돌`을 구분하고, 어떤 길동무가 꼬리 방향/캐릭터 방향에 속하는지 계산만 PASS시킨다.\n## 2026-08-20 — Core Graybox 03-A3 PASS\n- 사용자 실제 Play 검증에서 Live Line 위 길동무 말뚝 배치가 정상 동작함."
+    },
+    {
+      "line": 300,
+      "context": "- Companion Count와 최대 Live Line `12 + n×2.5U` 연동 유지, 기존 Territory/Return Mode 회귀 없음.\n- 판정: **Core Graybox 03-A3 PASS**.\n- 별도 기술부채: `0.25U` 등 극단적으로 짧은 원정에서 1 Cell 점령이 생기는 현상은 최소 유효 루프/최소 점령 면적 규칙 검증 단계에서 별도 처리.\n## 2026-08-20 \\~ 2026-09-04 — Core Graybox 03-B1 / 03-B1B 절단 토폴로지 정정·PASS\n- 최초 03-B1 Probe는 **절단 방향 해석이 잘못되어 PASS 처리하지 않음**. 수집 순서 `A → B → C`는 평상시 행렬에서 `Character → A → B → C`이지만, Live Line에 전부 Stake된 뒤에는 캐릭터 기준 실제 체인이 `Character → C → B → A → Territory`가 되므로 수집 인덱스만으로 Scatter/Recall 방향을 정할 수 없음이 확인됨.\n- 절단 가능 조건도 `Stake 여부`나 `활성 Live Line 존재`만으로 제한하지 않음. 정상 원정의 Train/Stake 체인과 Return/Exhausted 귀환 중 노출된 Train 체인 모두 절단 가능하며, 자기 영역 안 Normal 상태에서는 `NoExposedChain`으로 차단한다."
+    },
+    {
+      "line": 338,
+      "context": "- **04-A5 Target Type Foundation — PASS**: Target을 타입으로 분류하는 공통 기반 추가.\n- **04-A6 Actual Neutral Target Source Adapter — PASS**: 실제 Neutral 길동무를 자동 후보로 공급.\n- **04-A7 Actor Companion Ownership — PASS**: Player/Opponent별 길동무 소유권과 Roster 분리.\n- **04-A8 Opponent Companion Train Visual — PASS**: Opponent도 최종 잠근 B3B3R1 경로 추종 감각을 재사용해 길동무 행렬 표시.\n- **04-A9 Actor Territory Separation — PASS**: Player/Opponent Territory identity와 Probe/Grid를 분리.\n- **04-A10 Opponent Live Line Foundation — FULL PASS**: Opponent 전용 Live Line 생성·완료·취소 흐름 독립화."
+    },
+    {
+      "line": 371,
+      "context": "- 판정: **05-B1 FULL PASS**.\n<callout icon=\"📍\" color=\"green_bg\">\n\t**2026-09-06 현재 구현 체크포인트:** `05-B1 FULL PASS`. 다음은 **05-B2 — Self-Line Retrace / Incomplete Line Shortening Foundation**이며 회귀 위험을 줄이기 위해 두 단계로 분리한다. **05-B2A**는 길동무 0명에서 자기 미완성 Live Line 재접촉 → Capture 금지 → 접촉 지점 이후 Polyline 제거 → 현재 Live Line 길이/Expedition 사용량 회복만 검증한다. **05-B2B**는 B2A PASS 후 Stake/Train이 존재할 때 잘려나간 구간과 길동무 상태를 연결한다. B2B의 세부 동료 처리 규칙은 SSOT에 명시되지 않은 부분을 임의 구현하지 않고 별도 확정한다.\n\t**05-B2A IMPLEMENTATION READY / PLAYTEST PENDING:** 사용자가 첨부한 현재 `Scripts.zip` 전체를 기준선으로 감사했다. `05-B1 Capture Validity Gate`, Shared Territory, AI/Opponent, Return/Companion 인터페이스는 유지하고 `GrayboxLiveLineRecorder.cs`에 활성 미완성 Polyline의 과거 구간 조회·안전한 Shorten API와 `LiveLineShortened` 이벤트만 추가했다. 신규 `GrayboxSelfLineRetraceController.cs`는 Player 이동 방향·과거 선과의 평면 접촉·최근 꼬리 제외를 이용해 Self-Retrace를 감지한다. B2A 중에는 `requireZeroCompanions=true`로 길동무가 1명 이상이면 기능을 명시적으로 차단하여 미검증 Stake/Train 상태를 변경하지 않는다. 현재 상태는 **코드 준비 완료 / Unity 컴파일·플레이 PASS 전**이며 PASS 승격 금지.\n</callout>\n## 2026-09-06 — PDF 개발 대화 정합성 확인"
+    },
+    {
+      "line": 465,
+      "context": "- 사용자 재검증 로그에서 AI2가 `ReturnMode → ExhaustedReturn → TerritoryReturnPoint → 실제 자기 Territory 재진입 → EXIT Owner=AI2 → ReturnBudget 종료 → 5.50U/s 복구`까지 성공. 따라서 **06-A2B Auto Brain FIX1 FULL PASS**.\n- 추가 Owner 결정: AI 전용 기본 행동의 **1순위 목표는 Territory 확장**이다. 상대 선은 상시 추격 대상이 아니라, 가까우며 실제로 끊을 가능성과 귀환 여유가 충분한 경우에만 잠시 확장 목표를 중단하는 **Opportunistic Cut**으로 취급한다.\n- 06-A2C1 현재 테스트 정책은 `ExpansionClose > Qualified RivalLine > TerritoryExpansion > Neutral/Legacy`였으나, Owner가 AI 장기 전략을 추가 확정했다. **최종 목적은 Territory Expansion**이며, 더 큰 Territory Expansion을 위한 **Companion Recruitment는 Rival Line Cut보다 우선**해야 한다. Rival Line Cut은 가까우며 안전하고 성공 가능성이 있을 때만 실행하는 Opportunistic Interruption으로 유지한다. Companion과 일반 ExpansionPoint 사이의 구체적 행동 스케줄·목표 보유 수·탐색 반경은 Neutral/Companion AI 테스트 단계에서 별도 Graybox 검증 후 확정한다.\n- Cut Opportunity Graybox 판정값: 직접 선 거리 `<=5.00U`, 또는 상대 캐릭터 `<=5.00U`이면서 선 `<=7.00U`; 상대 Live Line 최소 `1.50U`; 선 시작점에서 최소 `0.35U`; Normal 예상 경로(현재 LiveLine + 접근 + 직선 귀환) `<= 최대 원정거리의 88%`; ReturnMode에서는 예상 우회 경로 `<= 남은 Return Budget의 80%`; ExhaustedReturn에서는 상대선 타깃 금지. 모두 **Graybox 테스트값이며 최종 밸런스 확정값 아님**.\n- AI2 Rival Line Source를 Player 단일 대상에서 **Player + Opponent 다중 Rival**로 확장. 자기 자신의 Live Line은 자동 제외한다.\n- Territory Expansion Planner Foundation 추가: 현재 최대 원정거리 비율을 이용해 `Outbound → Sweep → Close` 루프를 생성하고, 귀환 안전 여유가 부족하면 계획보다 일찍 Close로 전환한다. Close는 실제 자기 Territory 재진입까지 완료해야 도착으로 인정한다."
+    },
+    {
+      "line": 530,
+      "context": "- AI3 수동 I/J/K/L 원정에서 반복 `CAPTURE_WRITE Owner=AI3 SharedOwner=AI3 Accepted=True`가 확인됐고, Player Territory 19셀 실제 Transfer 및 `Transferred=19 / RivalRemoved=19 / Conflicts=0 / Invariant=True`까지 검증했다.\n- AI3 Emergency Recall → ReturnMode → ExhaustedReturn → 자기 Territory 재진입 → RETURNED 회귀도 정상.\n- 다음 단계 전에 **06-A3V 4-Owner Territory Appearance / Future Skin Foundation**을 삽입한다. 이유는 4인 상황부터 Owner별 Territory를 눈으로 구분하는 것이 기능 검증 자체에 필요하기 때문.\n- 06-A3V 구현안: 테마 Ground는 그대로 보이고 Territory는 별도 **반투명 Overlay 레이어**로 표시한다. Graybox 기본 배정은 Player=Blue, Opponent=Orange, AI2=Green, AI3=Purple, 기본 Opacity 0.34.\n- `GrayboxTerritoryGrid`의 시각 UV만 월드 좌표 기준으로 변경해, 향후 Capture/Transfer로 Mesh가 재생성되어도 Territory Skin 패턴이 늘어나거나 끊기지 않고 연속 타일링되게 한다.\n- 새 `GrayboxTerritoryAppearance`는 `SolidTint / PatternTint`, Pattern Texture, Pattern World Size, Pattern Offset를 보유하며, 향후 플레이어가 선택한 Territory Skin을 `SetPatternSkin(...)`으로 적용할 수 있게 한다."
+    },
+    {
+      "line": 531,
+      "context": "- AI3 Emergency Recall → ReturnMode → ExhaustedReturn → 자기 Territory 재진입 → RETURNED 회귀도 정상.\n- 다음 단계 전에 **06-A3V 4-Owner Territory Appearance / Future Skin Foundation**을 삽입한다. 이유는 4인 상황부터 Owner별 Territory를 눈으로 구분하는 것이 기능 검증 자체에 필요하기 때문.\n- 06-A3V 구현안: 테마 Ground는 그대로 보이고 Territory는 별도 **반투명 Overlay 레이어**로 표시한다. Graybox 기본 배정은 Player=Blue, Opponent=Orange, AI2=Green, AI3=Purple, 기본 Opacity 0.34.\n- `GrayboxTerritoryGrid`의 시각 UV만 월드 좌표 기준으로 변경해, 향후 Capture/Transfer로 Mesh가 재생성되어도 Territory Skin 패턴이 늘어나거나 끊기지 않고 연속 타일링되게 한다.\n- 새 `GrayboxTerritoryAppearance`는 `SolidTint / PatternTint`, Pattern Texture, Pattern World Size, Pattern Offset를 보유하며, 향후 플레이어가 선택한 Territory Skin을 `SetPatternSkin(...)`으로 적용할 수 있게 한다.\n- **소유권 Authority와 Appearance는 분리**한다. Skin/색상/문양은 Capture·Transfer·Return·Cut 판정에 영향을 주지 않는다."
+    },
+    {
+      "line": 655,
+      "context": "- 시작 시 TerritoryConsumerAudit의 순간 `Consistent=False`는 다음 LateUpdate에서 True로 수렴하는 기존 초기화 순서 진단으로, B1C 실패 요인으로 보지 않음.\n- 기존 05-B1 최소 Capture Reject(`BelowMinimumLineLength`)도 그대로 유지됨.\n- 다음 단계: **06-B1D Participant Activation Foundation** — 2P/3P에서 불필요한 AI Owner를 안전하게 제외하고, Participant Count에 맞춰 실제 Spawn/Owner 구성을 적용하는 단계. 5P/6P 신규 Actor 추가는 그 이후 별도 단계로 분리.\n## 2026-09-07 — 06-B1C FULL PASS / 06-B1D Participant Activation 착수\n- **06-B1C Arena Geometry Resize/Restore = FULL PASS.** 6P Geometry Shell에서 `120×70U / 480×280`, 4P 복구에서 `90×52U / 360×208`이 정확히 왕복했고, 각 활성 시작 Territory 448셀, `SamplesInsideOwn=True`, `SharedInvariant=True`를 유지함.\n- 4P 복구 후 실제 Play에서 Player/Opponent/AI2/AI3 LiveLine·Capture가 정상 작동했고 반복 Capture 후에도 `Conflicts=0 / Invariant=True` 유지."
+    },
+    {
+      "line": 720,
+      "context": "- B1E2 FULL PASS 이후 Neutral Companion 실제 활성화 단계 시작.\n- 우선 4P baseline에서 28개 static Neutral 배치만 검증: Near 16(각 참가자 주변 4), Competition 8(중앙선 4쌍), Center 4.\n- 기존 3개 inactive legacy Neutral prototype은 보존하고, 별도 `NeutralCompanions_06B2A` root 아래 28개 clone 생성.\n- 0.25U layout grid phase에 스냅, 시작 Territory 내부 배치 금지, Arena 내부/최소 간격 검증.\n- **B2A에서는 AI recruit priority를 변경하지 않는다.** TargetSource가 28개를 인식하고 Player manual collection 및 ExpeditionBudget `12.00→14.50U` 연결을 먼저 확인한다.\n- Respawn, Theme/타입 비율, comeback bias는 후속 단계로 보류. 모든 현재 수치는 graybox이며 final balance 값이 아니다."
+    },
+    {
+      "line": 729,
+      "context": "- 런타임 TargetSource: Discovered=31 / Eligible=28 확인. 기존 AI 정책은 `ExpansionFirstWithOpportunisticCut` 유지이며 시작 선택도 TerritoryExpansion으로 유지됨.\n- Player 실제 수집 검증: B2A_N01부터 수집되어 Roster와 Train에 정상 편입. Companion 수 증가에 따라 MaxLiveLine이 14.50U → 17.00U → 19.50U → 22.00U → 24.50U → 27.00U로 +2.50U씩 증가.\n- AI도 이동 경로상 Neutral을 실제 수집함: AI3는 3명까지 수집하여 MaxLiveLine=19.50U, Opponent도 1명 수집하여 14.50U 확인. 이는 B2B의 명시적 Recruit 우선순위와 별개인 자연 충돌 수집 결과.\n- Player 다수 Companion 상태에서도 EmergencyThreshold 110% → EmergencyRecall → LiveLine CANCEL → ReturnMode → TerritoryReentered 복귀가 정상 유지됨.\n- Territory 시스템은 테스트 전반에서 Conflicts=0 / Invariant=True 유지.\n- 결론: 06-B2A FULL PASS. 다음 단계는 06-B2B AI Recruit Priority Integration."
+    },
+    {
+      "line": 797,
+      "context": "- 각 사이클 ComebackRequested=1 / ComebackPlaced=1, NeutralPlaced=2, Invariant=True 확인.\n- 판정: **06-B2D FULL PASS**. OutskirtsBand와 bias 개수는 Graybox 검증값이며 FinalBalanceValue=False 유지.\n- 다음 후보: Neutral Respawn의 타입/Theme 구성 정책을 별도 단계로 검증한다.\n## 2026-09-08 — 06-B2E Neutral Companion Type Composition — IMPLEMENTATION READY / PLAYTEST PENDING\n- 전제 기준선: 06-B2A Static Neutral 28, 06-B2B AI Recruit Priority, 06-B2C Respawn, 06-B2D Comeback Respawn Bias까지 실제 런타임 PASS.\n- 목표: 공통 Neutral Companion 생명주기는 그대로 두고 각 개체에 `T01~T11` 타입 정체성만 데이터로 부여한다."
+    },
+    {
+      "line": 801,
+      "context": "- 전제 기준선: 06-B2A Static Neutral 28, 06-B2B AI Recruit Priority, 06-B2C Respawn, 06-B2D Comeback Respawn Bias까지 실제 런타임 PASS.\n- 목표: 공통 Neutral Companion 생명주기는 그대로 두고 각 개체에 `T01~T11` 타입 정체성만 데이터로 부여한다.\n- B2A 정적 28개에는 11종이 모두 포함되도록 deterministic balanced bag으로 타입을 배정한다. 28개 기준 각 타입은 2\\~3개이며 타입별 수량 차이는 최대 1개.\n- B2C/B2D 런타임 Respawn도 shuffled 11-type bag을 사용해 11회 Respawn 단위마다 T01\\~T11이 한 번씩 등장하도록 한다.\n- 이번 단계에서는 Formation 효과, Theme 공명, 개별 특수능력은 전부 비활성. `ThemeWeighting=False`, `ThemeWeightingDeferred=True`, `FinalBalanceValue=False`.\n- 기존 B2A 위치, B2B AI 모집 정책, B2C 23/24/2/3초 cadence, B2D Comeback 1개/2.5\\~6U 보정은 변경하지 않는다."
+    },
+    {
+      "line": 803,
+      "context": "- B2A 정적 28개에는 11종이 모두 포함되도록 deterministic balanced bag으로 타입을 배정한다. 28개 기준 각 타입은 2\\~3개이며 타입별 수량 차이는 최대 1개.\n- B2C/B2D 런타임 Respawn도 shuffled 11-type bag을 사용해 11회 Respawn 단위마다 T01\\~T11이 한 번씩 등장하도록 한다.\n- 이번 단계에서는 Formation 효과, Theme 공명, 개별 특수능력은 전부 비활성. `ThemeWeighting=False`, `ThemeWeightingDeferred=True`, `FinalBalanceValue=False`.\n- 기존 B2A 위치, B2B AI 모집 정책, B2C 23/24/2/3초 cadence, B2D Comeback 1개/2.5\\~6U 보정은 변경하지 않는다.\n- 현재 판정: **IMPLEMENTATION READY / PLAYTEST PENDING**. 실제 Unity Setup READY와 typed Respawn 로그 확인 전에는 PASS로 기록하지 않는다.\n## 2026-09-08 — 06-B2E Companion Type Composition — SETUP PASS / RUNTIME PENDING"
+    },
+    {
+      "line": 839,
+      "context": "- 안전성: `InvariantFailures=0`, `ConflictFailures=0`, `RuntimeErrors=0`, `KinematicWarnings=0`, `UnexpectedFormation=0`. Observer 판정 `HardSafety=PASS`, `NaturalLoop=PASS`, `Verdict=SMOKE_PASS_CANDIDATE`, `Missing=(none)`.\n- `ConsumerAuditTransient=7`은 경계 프레임에서 발생한 기존 ReadOnly 진단 일시 불일치이며 Shared Ownership invariant 실패로 연결되지 않았다.\n- `Exhausted=0`은 06-C1 자연 플레이에서 발생하지 않았다는 뜻이며 실패가 아니다. Exhausted Return과 추가 위험 경계조건은 06-C2에서 의도 재현해 별도 검증한다.\n- 판정: **06-C1 FULL PASS**. 다음 단계는 `06-C2 — 4P Hazard / Edge-case Regression`.\n## 2026-09-08 — 06-C2 Hazard / Edge-case Regression — IMPLEMENTATION READY / PLAYTEST PENDING\n- 06-C1 120초 4P 자연 플레이 통합 회귀는 FULL PASS 기준선으로 유지한다."
+    },
+    {
+      "line": 885,
+      "context": "- 사용자 시각 피드백: LiveLine과 Territory의 꺾임, 특히 긴 Companion 행렬이 동선 전환점에서 직각으로 접히는 표현을 더 부드러운 곡선으로 개선하고 싶음.\n- 다음 시각 개선을 `06-C4A → C4B → C4C`로 분리한다. C4A=LiveLine 시각 곡선, C4B=Companion Visual Curve Follow, C4C=Territory Smooth Contour.\n- **06-C4A Implementation Ready / Playtest Pending**. `GrayboxLiveLineRecorder`의 Raw gameplay path는 수정하지 않고 별도 `GrayboxSmoothLiveLineVisual`이 원본 LineRenderer 점을 읽어 `RDP 0.04U → 최대 0.75U control segment → Chaikin 2회 → 0.08U arc resample`로 보기용 곡선만 생성한다.\n- Visual path는 Raw polyline에서 최대 `0.40U` 이내로 제한한다. Capture/Cut/Expedition/Companion Stake/Territory Grid 계산은 기존 Raw path를 그대로 사용한다.\n- 현재 수치는 모두 Graybox 시각 튜닝값이며 최종 제품값이 아니다.\n## 2026-09-08 — 06-C4A 시각 판정 / 06-C4B 착수"
+    },
+    {
+      "line": 919,
+      "context": "- Recorder 설정 확인: `Playback=Constant`, `Target FPS=30`, `Cap FPS=On`, Source=`Game View`, Output=`1280×720`.\n- 첨부 녹화 파일도 실제 `30 fps`로 기록됨.\n- 판정: **06-C4B FIX2 = NOT FULL PASS / FRAME-TIMING DEPENDENCE SUSPECTED**. Recorder가 30fps 일정 프레임 페이싱을 강제할 때 시각 추종이 정상화되는 점 때문에, 현재 C4B Visual Follow가 높은/변동 FPS 또는 프레임별 이동량에 의존할 가능성이 높음.\n- 다음 단계: `06-C4B FIX3 Frame-Rate Independent Visual Follow` 검증. 후보 조치: Visual 계산을 물리/Train 갱신 이후로 정렬, 단일 프레임 displacement 대신 안정화된 이동 방향 사용, Guard/hold를 실제 시간 기준으로 유지, SmoothDamp 및 No-Retreat 보정을 FPS 변화에 독립적으로 만들기.\n- Core Rule, Companion Root, Collider, Stake, Cut/Capture/Expedition Path는 계속 불변. Visual-only 원칙 유지.\n- PASS 기준: Recorder OFF에서도 정상이며, 30/60/120fps 조건 변화에서 U턴/되돌림 시 앞쪽 길동무의 상대적 후퇴가 재발하지 않아야 함."
+    },
+    {
+      "line": 924,
+      "context": "- PASS 기준: Recorder OFF에서도 정상이며, 30/60/120fps 조건 변화에서 U턴/되돌림 시 앞쪽 길동무의 상대적 후퇴가 재발하지 않아야 함.\n## 2026-09-08 — 06-C4B FIX2 프레임레이트 분리 테스트\n- Unity Recorder `Playback=Constant`, `Cap FPS=On` 조건에서 프레임레이트별 비교 실시.\n- 30fps: C4B FIX2 시각 추종이 수용 가능한 수준으로 동작.\n- 60fps (`Movie_003`): 길동무 간격이 대체로 유지되고 U턴/곡선 추종도 수용 가능.\n- 120fps (`Movie_004`): 약 7.5초 이후 Player 근처의 보이는 Companion Visual Proxy들이 같은 위치로 압축되듯 겹치는 **spacing collapse / clumping** 현상 확인."
+    },
+    {
+      "line": 949,
+      "context": "- 다음 단계: **06-C4B FIX3A — Frame-Rate Independent Train History Sampling / IMPLEMENTATION READY**. Normal path도 Exhausted path처럼 `Committed Sample + Moving Live Tail` 구조로 바꾸어 여러 프레임 이동거리를 월드 거리 기준으로 누적한 뒤 0.08U마다 commit한다.\n- 보존: `trainSpacing=1.20U`, `historySampleSpacing=0.08U`, Root/Collider/Stake/Cut/Capture/Expedition 규칙과 C4A/C4B Visual 구조는 변경하지 않음.\n- FIX3A PASS 후보: 새 Play 세션 기준 60fps와 120fps에서 History가 모두 약 3U 수준으로 정상 누적되고, 120fps 길동무 한점 뭉침이 사라질 것. 이후 U턴 잔여감이 있으면 Visual FIX3B로 별도 분리.\n## 2026-09-08 — 06-C4B 시각 기준선 잠금 / 06-C4C 착수\n- Owner 확인: FIX3A 적용 후 **120fps에서 길동무 뭉침이 사라지고 U턴도 자연스럽게 동작**, 무엇보다 원래 문제였던 **Game View와 Recorder 녹화 시 움직임 차이도 해소**됨.\n- 따라서 `06-C4B Companion Visual Curve Follow`는 현재 **VISUAL ACCEPT / NEXT STEP GO**로 잠근다."
+    },
+    {
+      "line": 953,
+      "context": "- Owner 확인: FIX3A 적용 후 **120fps에서 길동무 뭉침이 사라지고 U턴도 자연스럽게 동작**, 무엇보다 원래 문제였던 **Game View와 Recorder 녹화 시 움직임 차이도 해소**됨.\n- 따라서 `06-C4B Companion Visual Curve Follow`는 현재 **VISUAL ACCEPT / NEXT STEP GO**로 잠근다.\n- 단, Recorder를 `Constant 120fps`로 돌릴 때 전체 체감 속도가 매우 느려지는 현상은 별도 Capture/Performance 이슈로 기록하며 C4B 시각 PASS를 막지 않는다. 일반 Game View에서 의도한 이동감이 확보된 상태를 우선 기준선으로 삼는다.\n- `B3B3 Train History Frame-Rate Independence` hotfix는 원래 120fps에서 `History Point Count=1 / Stored History Length=0`이던 결함을 해소하는 목적이며, Core Rule / Stake / Cut / Capture / Expedition 규칙은 변경하지 않았다.\n- 다음 단계: **06-C4C Territory Smooth Contour Visual — IMPLEMENTATION READY / PLAYTEST PENDING**.\n- C4C는 `GrayboxTerritoryGrid`의 실제 bool Cell 소유권을 변경하지 않고, 읽기 전용 Runtime Mask Texture를 생성해 Bilinear + 3x3 Gaussian 방식으로 **시각 외곽만 부드럽게 표시**한다."
+    },
+    {
+      "line": 966,
+      "context": "- 판정: **06-C4C Territory Smooth Contour = VISUAL ACCEPT / LOCK**.\n- C4A LiveLine Smooth Visual, C4B Companion Visual Curve Follow(+FIX3A Train History frame-rate independence), C4C Territory Smooth Contour까지 완료되어 **06-C4 시각 개선 구간을 종료**한다.\n- 120fps Recorder에서 전체 게임 속도가 느려지는 현상은 C4B 기능 오류와 분리된 별도 Recorder/고FPS 캡처 이슈로 보류한다. 일반 Game View에서 C4B 움직임은 의도대로 확인됨.\n- 다음 작업은 현행 MVP 로드맵과 Core Fun 검증 흐름으로 복귀해 후속 우선순위를 확정한다.\n## 2026-09-08 — 06-C4C Owner Lock / 다음 단계 전환\n- Owner 판정: 현재 Territory Smooth Contour 시각 결과를 그대로 잠그고 다음 단계로 진행."
+    },
+    {
+      "line": 1011,
+      "context": "- Owner 요청으로 HUD 길동무 아이콘 입력을 `Texture2D`가 아니라 **Sprite** 기준으로 전환.\n- 하단 Companion 10×3 Grid와 Formation Sticker Preview가 T01\\~T11 Sprite override를 공용 사용.\n- Atlas/Sliced Sprite의 개별 textureRect를 사용해 표시하도록 보정했으며 미지정 시 기존 Graybox fallback 유지.\n- Gameplay/Formation 효과에는 영향 없음. 현재 상태: **FIX2C IMPLEMENTATION READY / PLAYTEST PENDING**.\n## 2026-09-08 — 07-H1 HUD LOCK / 07-F1 T01 Formation Pilot\n- Owner 실제 Game View 확인으로 `07-H1 FIX2D`를 **HUD GRAYBOX ACCEPT / LOCK**한다."
+    },
+    {
+      "line": 1072,
+      "context": "- 현재 판정: **07-F2 PARTIAL PASS / CLEAN DETERMINISTIC RETEST PENDING**.\n## 2026-09-09 — 07-F2 T02 그루터기 Formation Pilot FULL PASS\n- Unity 6.5 호환성 보정: deprecated `GetInstanceID()` 사용을 `GetEntityId()` 기반 식별로 교체한 뒤 정상 컴파일.\n- T02 발동 기준: 일반 Theme `3연속=T1 / 5연속=T2`, 방어 충전은 `T1=1회 / T2=2회`, Theme Resonance는 이번 Pilot에서 OFF.\n- 최신 한 판 실플레이에서 T1 그루터기 Formation 본체 직접 접촉이 `Charges=1→0`, `CutPrevented=True`, `Bounce=0.85U`, `CutOutcomeApplied=False`로 정상 방어됨.\n- 동일 Formation의 방어가 0이 된 뒤 다음 독립 접촉에서는 정상 `Direct Cut → Scatter → ReturnMode(Reason=OpponentCut)`로 이어짐을 확인."
+    },
+    {
+      "line": 1107,
+      "context": "- Setup/Runtime 모두 `T03Stun=3.00/5.00s`로 동기화 확인.\n- 판정: **07-F3 FULL PASS / LOCK**.\n- 참고: 콘솔의 다수 `FindObjectsSortMode`/`FindFirstObjectByType` 메시지는 Unity 6.5 obsolete 경고이며 이번 F3 기능 실패는 아님. 별도 기술부채 정리 대상으로 유지.\n## 2026-09-09 — 07-F4 T04 산호 Formation Pilot 구현\n- 07-F1 새싹 / 07-F2 그루터기 / 07-F3 선인장 LOCK 상태를 유지한 채 T04 산호 지속형 오라를 추가.\n- 일반 `3연속 = T1`, `5연속 = T2`; Theme 공명은 계속 OFF."
+    },
+    {
+      "line": 1113,
+      "context": "- 현행 v0.1 수치 기준을 적용: 반경 `4.00U`, T1 최대 `35%` 감속, T2 최대 `50%` 감속.\n- 활성 연속 산호 Formation의 각 구성 길동무를 오라 발생점으로 사용하며, 여러 산호 오라가 겹치면 **가장 강한 감속 1개만 적용**하고 중첩하지 않음.\n- 거리별 감속은 Pilot에서 **선형 감쇠**(`4U 경계=0%`, 중심에 가까울수록 최대값 접근)로 구현. 선형 곡선 자체는 최종 밸런스 값으로 잠그지 않음.\n- `PlayerGrayboxMover`에 산호 전용 속도 배율 입력 채널을 추가해 Player/AI 공통 이동속도에 적용. Input, AI Targeting, Cut/Scatter/Return, Territory, LiveLine 규칙은 변경하지 않음.\n- 새 런타임 `GrayboxCoralSlowController`는 각 Actor에서 상대 Formation만 읽고, 현재 가장 강한 산호 감속을 적용/해제. 디버그 로그는 `APPLY/CLEAR`, 거리, 감속률, 실제 EffectiveSpeed를 출력.\n- HUD T04 문구를 `4U 주변 상대 · 최대 35%/50% 감속 · 가까울수록 강함`으로 동기화."
+    },
+    {
+      "line": 1128,
+      "context": "## 2026-09-09 — 07-F4 FIX2 산호 Hard Aura 체감 보강\n- FIX1 `5U / T1 45% / T2 60% + 선형 감쇠` 실제 플레이 로그에서 T1은 `4.74U=2.4%`, `3.15U=16.7%`, T2는 `3.97U=12.3%`, `3.15U=22.1%` 수준으로 중거리 체감이 여전히 약함을 확인.\n- Owner 요청에 따라 **거리별 선형 감쇠를 제거**하고, 활성 산호 Formation 구성원 기준 `5.00U` 안에 들어오는 순간 Tier 전체 감속을 즉시 적용하는 Step/Hard Aura 방식으로 변경.\n- T1: 범위 내 즉시 `45%` 감속(`Multiplier=0.550`, 기본 5.5U/s 기준 약 3.03U/s). T2: 범위 내 즉시 `60%` 감속(`Multiplier=0.400`, 약 2.20U/s). 5U 밖에서는 즉시 0%로 해제.\n- 여러 산호 오라는 계속 **StrongestOnly**, 중첩 없음. T01\\~T03, Cut/Scatter/Return, AI Targeting, Territory, LiveLine 규칙 변경 없음.\n- HUD/Setup/Test 로그도 `Falloff=None / FullStrengthInsideRadius=True / BoundaryStep=True`로 동기화."
+    },
+    {
+      "line": 1170,
+      "context": "- Pilot 해석: 위 값은 **전체 유효 점령선 폭 증가량**으로 적용한다. 따라서 Capture Raster는 양쪽으로 각각 `+0.25U / +0.50U` 확장한다.\n- 구현 위치는 Territory Capture Raster/Barrier 계산에만 한정한다. LiveLine 경로·LineRenderer 폭·절단/접촉 Hitbox는 변경하지 않는다.\n- 별도 T06 연속 묶음이 여러 개 있어도 합산하지 않고 가장 높은 활성 Tier 하나만 적용한다.\n- 실제 Capture 완료 시 기본 prospective cell 수와 T06 확장 후 prospective cell 수를 함께 출력하여 실제 점령 셀 증가를 검증한다.\n- Playtest 메뉴: `07-F6 Playtest Force Player T06 x3`, `x5`, `Refresh Player Pillar Debug`.\n- 상태: **IMPLEMENTATION READY / PLAYTEST PENDING**. `+0.5/+1.0U` 수치는 SSOT v0.1이며, ‘전체 폭 증가량’ 해석은 이번 Pilot 검증 대상이다."
+    }
+  ]
+}

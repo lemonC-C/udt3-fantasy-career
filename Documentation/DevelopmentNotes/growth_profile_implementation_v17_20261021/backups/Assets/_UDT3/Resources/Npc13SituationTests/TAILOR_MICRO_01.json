@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_TAILOR_MICRO_01",
+  "npcId": "NPC_TAILOR",
+  "activityId": "ACT_VISIT_TAILOR",
+  "openingNodeId": "N_TAILOR_MICRO_01_BODY",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_TAILOR_FIRST_VISIT",
+  "situationTitle": "핀 없는 자리",
+  "situationText": "사용 조건\n같은 반달 두 번째 실제 만남. 손님 안전자리. Stage 0 이상.\n다비다가 걸상 위를 손으로 한번 살펴본다.\n됐어. 여기 앉아.\n핀 있는지 먼저 보는 건 버릇이야. 손님을 찌를 순 없잖아.",
+  "requiredVisitOrdinal": 2,
+  "nodes": [
+    {
+      "nodeId": "N_TAILOR_MICRO_01_BODY",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "다비다가 걸상 위를 손으로 한번 살펴본다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "됐어. 여기 앉아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "핀 있는지 먼저 보는 건 버릇이야. 손님을 찌를 순 없잖아."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "TABITHA-M01",
+    "sourceTextSha256": "05756d21fd2e200b50f7f1e40ee16b16a6ca4c7848b31c5bdd585ceef1c430d6",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

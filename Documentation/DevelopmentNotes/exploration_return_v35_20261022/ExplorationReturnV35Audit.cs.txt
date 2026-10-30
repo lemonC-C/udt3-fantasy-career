@@ -1,0 +1,648 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.Rendering;
+using UnityEngine.UI;
+using UDT3.Core;
+using UDT3.DebugTools;
+using UDT3.ExplorationPreview;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+
+namespace UDT3.EditorTools
+{
+    /// <summary>
+    /// SOURCE-ONLY deliverable: root installs/runs this in its exact owned clone.
+    /// Invoke Execute in graphics batch Editor, without -quit/-nographics.
+    /// Actual-host tests use queued synthetic Mouse/Keyboard events through native input.
+    /// Pre-Play fixture and detached geometry tests are explicitly separate from that flow.
+    /// No physical keyboard, mobile touch, natural full-demo or deployment claim is made.
+    /// </summary>
+    [InitializeOnLoad]
+    public static class ExplorationReturnV35Audit
+    {
+        const string Clone = "D:/Temp/UDT3TrustQuestAudit_20261020";
+        const string Company = "UDT3_AutomatedAudit";
+        const string Product = "ReturnV3520261022";
+        const string Output = "N:/개인/0게임개발/UDT3/output/exploration_return_v35_20261022";
+        const string InGame = "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity";
+        const string Prefix = "UDT3.ExplorationReturnV35.";
+        const int Width = 1600, Height = 900;
+        const BindingFlags Instance = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        static readonly Vector2Int[] Cardinal = { Vector2Int.up, Vector2Int.right, Vector2Int.down, Vector2Int.left };
+        static readonly Vector2Int[] SinglePresses = { Vector2Int.right, Vector2Int.left, Vector2Int.up, Vector2Int.down };
+        static Report report;
+        static RunState fixtureRun;
+        static ActivityPlanCatalog fixtureCards;
+        static LifeCalendarDefinition fixtureDates;
+        static LifeResourceDefinition fixtureCosts;
+        static LifeCorePlayTest fixtureCore;
+        static string initialSnapshot,clickAfter;
+        static readonly PreviewMapId[] ArtFields={PreviewMapId.EastPasture,PreviewMapId.WestPasture,PreviewMapId.SouthPasture,PreviewMapId.SouthwestPassage,PreviewMapId.EastForestEasy,PreviewMapId.SoutheastForestEasy,PreviewMapId.SoutheastInnerForestEasy};
+        static EditorWindow gameView;
+        static Mouse pointerMouse;
+        static Keyboard pointerKeyboard;
+        static string stage, pendingCapture, captureAfter, stableState;
+        static Vector2 pointerAt;
+        static Vector2Int beforeTile;
+        static int stageFrame, beforeSteps, pressIndex;
+        static double stageSince, started, beforeHours, beforeMargin, stepHours;
+        static bool finishing;
+        static bool Active => SessionState.GetBool(Prefix + "Active", false);
+        static string Folder => SessionState.GetString(Prefix + "Folder", "");
+        static double Elapsed => EditorApplication.timeSinceStartup - stageSince;
+        static bool Frames(int count = 2) => Time.frameCount >= stageFrame + count;
+
+        [Serializable] sealed class Capture { public string path, role; public int width, height, distinctSampleColors; }
+        [Serializable] sealed class PressResult
+        {
+            public string direction;
+            public int beforeX, beforeY, afterX, afterY, steps;
+            public double hoursSpent, marginSpent;
+        }
+        [Serializable] sealed class ThemeRecord { public string field,resource,groundPath,propsPath; public bool artwork; }
+        [Serializable] sealed class Report
+        {
+            public string status="RUNNING",error,folder,savePath,fixtureScope;
+            public string inputMethod="Queued synthetic Mouse states; native InputSystemUIInputModule/EventSystem keycap and popup dispatch";
+            public string assertionScope="Focused return/theme scenarios plus lightweight 27-map/76-directed-gate regression; v34 full route matrix not rerun";
+            public bool unityExecuted=true,userSaveAccess=false,physicalDeviceInputTested=false;
+            public bool renderTextureVerified,actualHostRenderVerified,applicationFocused;
+            public bool nativeBorderPromptVerified,noExactStateVerified,returnInputLockVerified,heldResetVerified,freshRepressVerified,menuGuardVerified,promptGeometryVerified;
+            public bool yesReturnVerified,settlementOnceVerified,remainingPlanVerified,diskStateVerified;
+            public bool domainAdjacentReturnsVerified,domainNonVillageRejected,domainStaleEncounterRejected,previewConfirmationVerified;
+            public bool artworkScopeVerified,autoOptOutVerified,explicitThemeOverrideVerified;
+            public int assertions,previewMaps,previewDirectedGates,previewVillageConfirmations,domainReturnCases,negativeReturnCases,artFields;
+            public int fixtureSeed=1,hostDrawCount,resultReceiptsBeforeNext,resultReceiptsAfterNext;
+            public int width=Width,height=Height;
+            public List<Capture> captures=new List<Capture>();
+            public List<ThemeRecord> themes=new List<ThemeRecord>();
+            public List<string> errors=new List<string>();
+        }
+        [Serializable] sealed class Receipt
+        {
+            public string scope, company, product, savePath, createdUtc, entryScene, field, firstInput, seedSelection;
+            public int seed, tileX, tileY, movedTiles, collectedQuantity;
+        }
+
+        static ExplorationReturnV35Audit() { if (Active) { LoadReport(); Attach(); } }
+        static void Check(bool condition, string message)
+        { report.assertions++; if (!condition) throw new InvalidOperationException(message); }
+        static void Field(object owner, string name, object value) =>
+            (owner.GetType().GetField(name, Instance) ?? throw new MissingFieldException(name)).SetValue(owner, value);
+        static object Get(object owner, string name) =>
+            (owner.GetType().GetField(name, Instance) ?? throw new MissingFieldException(name)).GetValue(owner);
+        static string Normal(string path) => Path.GetFullPath(path).Replace('\\', '/').TrimEnd('/');
+        static void RequireClone()
+        {
+            if (!Normal(Path.GetDirectoryName(Application.dataPath)).Equals(Clone, StringComparison.OrdinalIgnoreCase) ||
+                Application.companyName != Company || Application.productName != Product ||
+                !Normal(Application.persistentDataPath).EndsWith("/" + Company + "/" + Product, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Exact owned clone/company/product required. No save access is permitted elsewhere.");
+        }
+        static void Attach()
+        {
+            EditorApplication.update -= Tick; EditorApplication.update += Tick;
+            EditorApplication.playModeStateChanged -= OnPlay; EditorApplication.playModeStateChanged += OnPlay;
+            Application.logMessageReceived -= OnLog; Application.logMessageReceived += OnLog;
+        }
+        static void SaveReport()
+        {
+            if (report == null) return;
+            string json = JsonUtility.ToJson(report, true);
+            SessionState.SetString(Prefix + "Report", json);
+            if (!string.IsNullOrEmpty(Folder)) File.WriteAllText(Path.Combine(Folder, "visual_result.json"), json);
+            File.WriteAllText(Path.Combine(Output, "visual_runner_result.json"), json);
+        }
+        static void LoadReport() => report = JsonUtility.FromJson<Report>(SessionState.GetString(Prefix + "Report", "{}"));
+        static void Stage(string value)
+        {
+            stage = value; stageFrame = Time.frameCount; stageSince = EditorApplication.timeSinceStartup;
+            SessionState.SetString(Prefix + "Stage", value); SaveReport();
+        }
+
+        public static void Execute()
+        {
+            Directory.CreateDirectory(Output); report=new Report();
+            try
+            {
+                RequireClone();
+                Check(Application.isBatchMode&&!EditorApplication.isPlayingOrWillChangePlaymode&&!Active,"Fresh owned graphics batch Editor required.");
+                Check(SystemInfo.graphicsDeviceType!=GraphicsDeviceType.Null,"Graphics required; omit -nographics and -quit.");
+                string folder=Path.Combine(Output,"visual_evidence_"+DateTime.UtcNow.ToString("yyyyMMdd_HHmmss",CultureInfo.InvariantCulture));
+                Check(!Directory.Exists(folder),"Preserve existing evidence.");Directory.CreateDirectory(folder);
+                SessionState.SetString(Prefix+"Folder",folder);report.folder=folder;
+                SessionState.SetString(Prefix+"PreviousStart",AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+                SessionState.SetBool(Prefix+"PreviousPlayOptions",EditorSettings.enterPlayModeOptionsEnabled);
+                PrepareInitialFixture();
+                DomainReturnRegression();
+                DetachedPreviewRegression();
+                EditorSettings.enterPlayModeOptionsEnabled=false;
+                SessionState.SetBool(Prefix+"Active",true);SaveReport();Attach();ShowGameView();
+                EditorSceneManager.playModeStartScene=AssetDatabase.LoadAssetAtPath<SceneAsset>(InGame);
+                Check(EditorSceneManager.playModeStartScene!=null,"Actual InGame entry scene missing.");
+                Stage("entering-play");EditorApplication.delayCall+=()=>{if(Active)EditorApplication.EnterPlaymode();};
+            }
+            catch(Exception error){Finish(error);}
+        }
+
+
+
+        static void Load(ExplorationTilemapPreview view, PreviewMapId id, Vector2 position) =>
+            typeof(ExplorationTilemapPreview).GetMethod("LoadMap", Instance).Invoke(view, new object[] { id, position });
+        static bool HalfCenter(float value) => Mathf.Abs(value - Mathf.Floor(value) - .5f) < .00001f;
+        static void Centered(ExplorationTilemapPreview view, string reason)
+        { Check(HalfCenter(view.Position.x) && HalfCenter(view.Position.y) && view.CanOccupy(view.Position), reason); }
+        static void Step(ExplorationTilemapPreview view, Vector2 direction)
+        {
+            // Expire the real cadence with idle time, then request exactly one review step.
+            // This is detached controller QA, never an actual-host input shortcut.
+            for (int i = 0; i < Mathf.CeilToInt(view.TileStepSeconds / .1f) + 1; i++) view.MoveForReview(Vector2.zero, .1f);
+            view.MoveForReview(direction, .001f);
+        }
+
+        static void DomainReturnRegression()
+        {
+            foreach(var definition in ExplorationPreviewMap.Definitions)
+                foreach(PreviewExit exit in Enum.GetValues(typeof(PreviewExit)))
+                {
+                    if(!ExplorationPreviewMap.TryExit(definition.Id,exit,out var destination)||destination!=PreviewMapId.Village)continue;
+                    var run=Copy(fixtureRun);InitializeAt(run,definition.Id,Gate(exit));var direction=Motion(exit);
+                    string before=JsonUtility.ToJson(run.ExplorationProgress);
+                    Check(ManualExplorationSession.IsVillageReturnStep(run,direction.x,direction.y),"Adjacent outward gate must request return: "+definition.Id);
+                    Check(JsonUtility.ToJson(run.ExplorationProgress)==before,"Return predicate must not consume cost/RNG/state.");
+                    Check(!ManualExplorationSession.IsVillageReturnStep(run,-direction.x,-direction.y)&&
+                        !ManualExplorationSession.IsVillageReturnStep(run,1,1),"Inward and diagonal commands must not request return.");
+                    var interior=Copy(run);InitializeAt(interior,definition.Id,Gate(exit)-direction);
+                    Check(!ManualExplorationSession.IsVillageReturnStep(interior,direction.x,direction.y),"Interior cell must not request return before boundary.");
+                    Check(ManualExplorationSession.ReturnThroughVillageExit(run,direction.x,direction.y,out _)&&run.ExplorationProgress.Phase==ExplorationPhase.Finished,
+                        "Confirmed adjacent border return must finish the outing.");
+                    var expected=JsonUtility.FromJson<ExplorationProgressState>(before);
+                    Field(expected,"phase",ExplorationPhase.Finished);Field(expected,"lastEventText",run.ExplorationProgress.LastEventText);
+                    Check(JsonUtility.ToJson(expected)==JsonUtility.ToJson(run.ExplorationProgress),
+                        "Domain return may change only phase/event text; map/cost/time/RNG/receipts must remain exact.");
+                    string finished=JsonUtility.ToJson(run.ExplorationProgress);
+                    Check(!ManualExplorationSession.ReturnThroughVillageExit(run,direction.x,direction.y,out _)&&JsonUtility.ToJson(run.ExplorationProgress)==finished,
+                        "Stale repeat return must be rejected without mutation.");report.domainReturnCases++;
+                }
+            Check(report.domainReturnCases==4,"Exercise all four actual neighbors of Village.");report.domainAdjacentReturnsVerified=true;
+            var outside=Copy(fixtureRun);InitializeAt(outside,PreviewMapId.EastPasture,Gate(PreviewExit.East));
+            string outsideBefore=JsonUtility.ToJson(outside.ExplorationProgress);
+            Check(!ManualExplorationSession.IsVillageReturnStep(outside,1,0)&&!ManualExplorationSession.ReturnThroughVillageExit(outside,1,0,out _)&&
+                JsonUtility.ToJson(outside.ExplorationProgress)==outsideBefore,"A non-Village exit must not be treated as return.");
+            report.negativeReturnCases++;report.domainNonVillageRejected=true;
+            RunState encounter=null;
+            for(int seed=1;seed<=100&&encounter==null;seed++)
+            {
+                var candidate=Fresh(fixtureCards,fixtureDates,fixtureCosts,fixtureCore,seed);InitializeAt(candidate,PreviewMapId.EastPasture,new Vector2Int(0,12));
+                if(ManualExplorationSession.Move(candidate,1,0,out _)&&candidate.ExplorationProgress.EncounterPending)encounter=candidate;
+            }
+            Check(encounter!=null&&encounter.ExplorationProgress.MapState.TileX==0,"Find genuine disposable encounter at the declared border, without phase/RNG injection.");
+            string encounterBefore=JsonUtility.ToJson(encounter.ExplorationProgress);
+            Check(!ManualExplorationSession.IsVillageReturnStep(encounter,-1,0)&&!ManualExplorationSession.ReturnThroughVillageExit(encounter,-1,0,out _)&&
+                JsonUtility.ToJson(encounter.ExplorationProgress)==encounterBefore,"Encounter phase must reject stale boundary return without changing combat/RNG/state.");
+            report.negativeReturnCases++;report.domainStaleEncounterRejected=true;
+        }
+        static ExplorationPreviewTheme EffectiveTheme(ExplorationTilemapPreview view,PreviewMapId id)=>
+            (ExplorationPreviewTheme)typeof(ExplorationTilemapPreview).GetMethod("ThemeFor",Instance).Invoke(view,new object[]{id});
+        static bool ArtActive(ExplorationTilemapPreview view)=>(bool)typeof(ExplorationTilemapPreview).GetProperty("ArtworkActive",Instance).GetValue(view);
+        static void DetachedPreviewRegression()
+        {
+            var owner=new GameObject("@owned/v35-detached-themes-gates");owner.SetActive(false);
+            try
+            {
+                var view=owner.AddComponent<ExplorationTilemapPreview>();view.InitializePreview();
+                foreach(var definition in ExplorationPreviewMap.Definitions)
+                {
+                    report.previewMaps++;Load(view,definition.Id,new Vector2(20.5f,12.5f));
+                    bool approved=Array.IndexOf(ArtFields,definition.Id)>=0;
+                    Check(ArtActive(view)==approved,"Artwork must apply to exactly the approved seven fields: "+definition.Id);
+                    if(approved)
+                    {
+                        var theme=EffectiveTheme(view,definition.Id);report.artFields++;
+                        Check(theme!=null&&theme.useArtwork&&theme.artworkMap==definition.Id&&theme.ground!=null&&theme.path!=null&&
+                            theme.tree!=null&&theme.shrub!=null&&theme.rock!=null&&theme.flowers!=null&&theme.playerFrames!=null&&theme.playerFrames.Length==12,
+                            "Approved field must have its complete art theme and twelve traveler frames: "+definition.Id);
+                        Check(theme.pathBlendMaterial!=null&&theme.pathBlendMaterial.shader!=null&&theme.pathBlendMaterial.shader.isSupported,
+                            "Art path shader must be supported.");
+                        report.themes.Add(new ThemeRecord{field=definition.Id.ToString(),resource=AssetDatabase.GetAssetPath(theme),
+                            groundPath=AssetDatabase.GetAssetPath(theme.ground.texture),propsPath=AssetDatabase.GetAssetPath(theme.tree.texture),artwork=true});
+                    }
+                    foreach(PreviewExit exit in Enum.GetValues(typeof(PreviewExit)))
+                    {
+                        if(!ExplorationPreviewMap.TryExit(definition.Id,exit,out var target))continue;
+                        report.previewDirectedGates++;
+                        Check(ExplorationPreviewMap.TryExit(target,ExplorationTilemapPreview.Opposite(exit),out var back)&&back==definition.Id,
+                            "Lightweight gate graph must remain reciprocal.");
+                        var gate=Gate(exit);Check(ExplorationPreviewMap.IsWalkable(definition.Id,gate.x,gate.y),"Gate tile must remain walkable.");
+                        Load(view,definition.Id,(Vector2)gate+Vector2.one*.5f);var before=view.Position;var distance=view.DistanceWalked;var transitions=view.MapTransitions;
+                        Step(view,Motion(exit));
+                        if(target==PreviewMapId.Village)
+                        {
+                            Check(view.IsReturnConfirmationOpen&&view.Position==before&&view.CurrentMap==definition.Id&&view.DistanceWalked==distance&&view.MapTransitions==transitions,
+                                "Detached Village gate opens confirmation without moving/counting distance.");
+                            Step(view,Motion(exit));view.ToggleWorldMap();
+                            Check(view.IsReturnConfirmationOpen&&!view.IsWorldMapOpen&&view.Position==before,"Detached confirmation locks movement and M map.");
+                            view.ConfirmReturnForReview(false);
+                            Check(!view.IsReturnConfirmationOpen&&view.Position==before&&view.CurrentMap==definition.Id&&view.DistanceWalked==distance,
+                                "Detached No must preserve pose/map/distance.");
+                            Step(view,Motion(exit));Check(view.IsReturnConfirmationOpen,"Fresh detached request must reopen confirmation.");
+                            view.ConfirmReturnForReview(true);report.previewVillageConfirmations++;
+                        }
+                        else Check(!view.IsReturnConfirmationOpen,"Non-Village exit must not open return prompt.");
+                        Check(view.CurrentMap==target&&view.CanOccupy(view.Position)&&view.Position==ExplorationPreviewMap.SpawnForEntry(target,ExplorationTilemapPreview.Opposite(exit)),
+                            "Detached accepted gate must reach its reciprocal spawn.");
+                    }
+                }
+                Check(report.previewMaps==27&&report.previewDirectedGates==76&&report.previewVillageConfirmations==4&&report.artFields==7,
+                    "Lightweight scope must cover 27 maps, 76 gates, four Village confirmations, seven artwork fields.");
+                report.previewConfirmationVerified=report.artworkScopeVerified=true;
+                var auto=Resources.Load<ExplorationPreviewTheme>("Exploration/EastPastureTheme");
+                Check(auto!=null,"Automatic EastPasture theme exists.");
+                bool oldUse=auto.useArtwork;var oldMap=auto.artworkMap;
+                try
+                {
+                    auto.useArtwork=false;Check(EffectiveTheme(view,PreviewMapId.EastPasture)==null,"Automatic opt-out must restore fallback.");
+                    auto.useArtwork=true;auto.artworkMap=PreviewMapId.Village;
+                    Check(EffectiveTheme(view,PreviewMapId.EastPasture)==null,"Mismatched automatic artworkMap must restore fallback.");report.autoOptOutVerified=true;
+                }
+                finally{auto.useArtwork=oldUse;auto.artworkMap=oldMap;}
+                var explicitTheme=ScriptableObject.CreateInstance<ExplorationPreviewTheme>();
+                try
+                {
+                    view.theme=explicitTheme;explicitTheme.useArtwork=false;
+                    foreach(var definition in ExplorationPreviewMap.Definitions)Check(EffectiveTheme(view,definition.Id)==explicitTheme,
+                        "Explicit non-art theme retains its legacy all-field override.");
+                    explicitTheme.useArtwork=true;explicitTheme.artworkMap=PreviewMapId.EastPasture;
+                    Check(EffectiveTheme(view,PreviewMapId.EastPasture)==explicitTheme&&EffectiveTheme(view,PreviewMapId.EastForestEasy)==null,
+                        "Explicit art theme remains scoped to its exact map.");report.explicitThemeOverrideVerified=true;
+                }
+                finally{view.theme=null;UnityEngine.Object.DestroyImmediate(explicitTheme);}
+                Load(view,PreviewMapId.EastForestEasy,new Vector2(20.5f,12.5f));
+                CaptureDetachedForest(view);
+            }
+            finally{UnityEngine.Object.DestroyImmediate(owner);}
+        }
+        static void CaptureDetachedForest(ExplorationTilemapPreview view)
+        {
+            foreach(var child in view.GetComponentsInChildren<Transform>(true))child.gameObject.layer=31;
+            var camera=view.GetComponentInChildren<Camera>(true);camera.cullingMask=1<<31;
+            var texture=RenderTexture.GetTemporary(Width,Height,16);var previous=RenderTexture.active;
+            var pixels=new Texture2D(Width,Height,TextureFormat.RGB24,false);
+            try
+            {
+                view.gameObject.SetActive(true);camera.targetTexture=texture;camera.Render();RenderTexture.active=texture;
+                pixels.ReadPixels(new Rect(0,0,Width,Height),0,0);pixels.Apply();
+                var capture=new Capture{path=Path.Combine(Folder,"00_DECLARED_DETACHED_forest_theme.png"),
+                    role="DECLARED DETACHED EastForestEasy visual fixture at tile20,12, ortho5.5; new forest props, not actual host traversal",width=Width,height=Height};
+                capture.distinctSampleColors=VerifyImage(pixels);File.WriteAllBytes(capture.path,pixels.EncodeToPNG());report.captures.Add(capture);
+            }
+            finally{view.gameObject.SetActive(false);camera.targetTexture=null;RenderTexture.active=previous;UnityEngine.Object.DestroyImmediate(pixels);RenderTexture.ReleaseTemporary(texture);}
+        }
+
+
+        static RunState Fresh(ActivityPlanCatalog cards, LifeCalendarDefinition dates, LifeResourceDefinition costs, LifeCorePlayTest core, int seed)
+        {
+            var run = RunState.CreateDebugInitialState("EV_CORE_C01", "N_C01_OPEN_00");
+            Check(run.TryInitializeProgressionProfile(ProgressionProfiles.Current), "Current fixture profile.");
+            Field(run, "runId", "OWNED_V35_RETURN_" + seed.ToString(CultureInfo.InvariantCulture)); Field(run, "runSeed", seed);
+            Check(run.TryRegisterFreshCoreContent(core.Definition, out var contentReason), "Register actual clean Core opening: " + contentReason);
+            // Seeded calendar capture accepts a genuinely fresh run with LifeProgress == null.
+            // Capture once before declaring/confirming the life plan or beginning its outing.
+            core.PrepareCalendar(run, dates.CreateCalendar(), true);
+            var life = new HalfMonthXpProgression(dates.CreateCalendar(), run.PlayerState, cards.IsKnownActivity,
+                id => ProgressionActivityRules.ResolveGrowth(cards.FindCard(id), run.PlayerState.GrowthProfile),
+                StatXpOverflowPolicy.Discard, costs.CreatePolicy(), id => costs.Resolve(cards, id));
+            for (int slot = 0; slot < 4; slot++)
+                Check(life.Plan.TrySetSlot(slot, slot == 0 ? ExplorationSlotSession.ActivityId : "ACT_REST_HOME", out _), "Declared initial plan.");
+            run.SetLifeProgress(life.CaptureState(), 0, false);
+            Check(TrustQuestService.TrySetExplorationTarget(run, 0, "E2", out _), "Declared eastern target.");
+            Check(life.TryConfirmPlan(out _), "Confirm initial plan."); run.SetLifeProgress(life.CaptureState(), 0, false);
+            Check(ManualExplorationSession.Begin(run, 0, 72, out _), "Start declared manual outing.");
+            return run;
+        }
+        static void InitializeAt(RunState run,PreviewMapId id,Vector2Int tile)
+        {
+            typeof(ExplorationProgressState).GetMethod("InitializeManual",Instance).Invoke(run.ExplorationProgress,new object[]{id,tile.x,tile.y});
+        }
+        static Vector2Int Gate(PreviewExit exit)=>exit==PreviewExit.North?new Vector2Int(20,23):exit==PreviewExit.South?new Vector2Int(20,0):
+            exit==PreviewExit.East?new Vector2Int(39,12):new Vector2Int(0,12);
+        static Vector2Int Motion(PreviewExit exit)=>exit==PreviewExit.North?Vector2Int.up:exit==PreviewExit.South?Vector2Int.down:
+            exit==PreviewExit.East?Vector2Int.right:Vector2Int.left;
+        static RunState Copy(RunState source)
+        {
+            Check(RunStateJsonSerializer.TrySerialize(source,out var json)&&RunStateJsonSerializer.TryDeserialize(json,out _),"Disposable regression copy must serialize and validate.");
+            Check(RunStateJsonSerializer.TryDeserialize(json,out var copy),"Deserialize disposable run copy.");return copy;
+        }
+        static void PrepareInitialFixture()
+        {
+            RequireClone();Check(!Application.isPlaying,"Fixture declarations must precede Play.");
+            fixtureCards=AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");
+            fixtureDates=AssetDatabase.LoadAssetAtPath<LifeCalendarDefinition>("Assets/_UDT3/Data/System/LifeCalendar.asset");
+            fixtureCosts=AssetDatabase.LoadAssetAtPath<LifeResourceDefinition>("Assets/_UDT3/Data/System/LifeResources_Prototype.asset");
+            Check(fixtureCards!=null&&fixtureDates!=null&&fixtureCosts!=null,"Actual fixture assets exist.");
+            EditorSceneManager.OpenScene(InGame);fixtureCore=UnityEngine.Object.FindAnyObjectByType<LifeCorePlayTest>(FindObjectsInactive.Include);
+            Check(fixtureCore!=null,"Actual core template exists.");
+            string save=FlowSceneController.SavePath;
+            Check(Normal(save).StartsWith(Normal(Application.persistentDataPath)+"/",StringComparison.OrdinalIgnoreCase),"Owned save namespace.");
+            foreach(string suffix in new[]{"",".bak",".tmp"})Check(!File.Exists(save+suffix)&&!Directory.Exists(save+suffix),"Preserve existing owned QA slot: "+save+suffix);
+            fixtureRun=Fresh(fixtureCards,fixtureDates,fixtureCosts,fixtureCore,report.fixtureSeed);
+            // Explicit initial border checkpoint, not a natural traversal claim.
+            InitializeAt(fixtureRun,PreviewMapId.EastPasture,new Vector2Int(0,12));
+            var tags=new[]{"FLAG_PROLOGUE_COMPLETE",HalfMonthPlanPlayTest.ChiefOnboardingRequiredTag,HalfMonthPlanPlayTest.ChiefOnboardingCompleteTag,
+                HalfMonthPlanPlayTest.ChiefOnboardingFamiliarityTag,HalfMonthPlanPlayTest.ChiefOnboardingV2CompleteTag,HalfMonthPlanPlayTest.ChiefVisitGuideAcknowledgedTag,
+                HalfMonthPlanPlayTest.ChiefFirstGuideAcknowledgedTag,HalfMonthPlanPlayTest.ChiefFirstGuideCompleteTag,HalfMonthPlanPlayTest.ChiefSecondGuideAcknowledgedTag,
+                HalfMonthPlanPlayTest.ChiefSecondGuideCompleteTag,HalfMonthPlanPlayTest.ChiefFreeGuideAcknowledgedTag,HalfMonthPlanPlayTest.MemoryGuideCompleteTag,
+                HalfMonthPlanPlayTest.WorkGuideAcknowledgedTag,HalfMonthPlanPlayTest.WorkGuideCompletedTag,HalfMonthPlanPlayTest.LearnGuideAcknowledgedTag,
+                HalfMonthPlanPlayTest.LearnGuideCompletedTag,HalfMonthPlanPlayTest.EconomyFreeAcknowledgedTag,HalfMonthPlanPlayTest.LessonGrantAcknowledgedTag};
+            foreach(var tag in tags)fixtureRun.MemoryState.SetGlobalTag(new StableId(tag),true,out _);
+            fixtureCore.PrepareCalendar(fixtureRun,fixtureDates.CreateCalendar(),false);
+            Check(fixtureCore.TryPrepareSavedState(fixtureRun,out var reason),"Actual core fixture validation: "+reason);
+            Check(ExplorationProgressState.Validate(fixtureRun),"Explicit E2 border fixture validates.");
+            Check(RunStateFileStore.TrySave(fixtureRun,save,out _),"Write isolated pre-Play checkpoint.");
+            File.Copy(save,Path.Combine(Folder,"initial_fixture_save.json"),false);report.savePath=save;
+            report.fixtureScope="Declared pre-Play Current profile, complete-guide tags, confirmed EXPLORE/rest/rest/rest, E2 border checkpoint at tile(0,12), moved0/elapsed0/pickups0. Not natural walk-to-gate evidence. No live position/time/RNG/reward/movement-command injection.";
+            File.WriteAllText(Path.Combine(Folder,"fixture_receipt.json"),JsonUtility.ToJson(new Receipt{
+                scope=report.fixtureScope,company=Company,product=Product,savePath=save,createdUtc=DateTime.UtcNow.ToString("o"),entryScene=InGame,
+                seed=report.fixtureSeed,field="EastPasture",tileX=0,tileY=12,movedTiles=0,collectedQuantity=0,
+                firstInput="Synthetic native Mouse holds actual Left keycap, then native No, fresh Left press, native Yes and existing result Next"},true));
+        }
+
+
+        static void CheckNoMagenta(Texture2D pixels, string role)
+        {
+            int magenta = 0;
+            foreach (var pixel in pixels.GetPixels32()) if (pixel.r >= 245 && pixel.b >= 245 && pixel.g <= 12) magenta++;
+            Check(magenta < pixels.width * pixels.height / 1000, "Capture must not show an unsupported-shader magenta region: " + role);
+        }
+
+        static int VerifyImage(Texture2D texture)
+        {
+            Check(texture.width == Width && texture.height == Height, "Capture dimensions must match the actual target.");
+            var colors = new HashSet<Color32>();
+            for (int y = 0; y < Height; y += 17) for (int x = 0; x < Width; x += 17) colors.Add(texture.GetPixel(x, y));
+            Check(colors.Count >= 8, "Capture must contain meaningful map/UI pixels, rather than a blank render.");
+            CheckNoMagenta(texture, "Rendered map/UI evidence"); return colors.Count;
+        }
+
+        static void ShowGameView()
+        {
+            var assembly = typeof(Editor).Assembly; var sizesType = assembly.GetType("UnityEditor.GameViewSizes");
+            Check(sizesType != null, "GameView sizes API must exist.");
+            object sizes = typeof(ScriptableSingleton<>).MakeGenericType(sizesType).GetProperty("instance").GetValue(null);
+            object group = sizesType.GetMethod("GetGroup").Invoke(sizes, new object[] { 0 });
+            int count = (int)group.GetType().GetMethod("GetTotalCount").Invoke(group, null), selected = -1;
+            for (int i = 0; i < count; i++)
+            { object size = group.GetType().GetMethod("GetGameViewSize").Invoke(group, new object[] { i }); if ((int)size.GetType().GetProperty("width").GetValue(size) == Width && (int)size.GetType().GetProperty("height").GetValue(size) == Height) { selected = i; break; } }
+            if (selected < 0)
+            {
+                object size = Activator.CreateInstance(assembly.GetType("UnityEditor.GameViewSize"), new object[] {
+                    Enum.ToObject(assembly.GetType("UnityEditor.GameViewSizeType"), 1), Width, Height, "Grid exploration audit 1600x900" });
+                group.GetType().GetMethod("AddCustomSize").Invoke(group, new[] { size }); selected = count;
+            }
+            gameView = EditorWindow.GetWindow(assembly.GetType("UnityEditor.GameView"));
+            gameView.GetType().GetProperty("selectedSizeIndex", Instance).SetValue(gameView, selected);
+            gameView.position = new Rect(50, 30, Width + 24, Height + 64); gameView.Show(); gameView.Focus(); gameView.Repaint();
+        }
+
+        static void OnPlay(PlayModeStateChange change)
+        {
+            if (!Active) return;
+            if (change == PlayModeStateChange.EnteredPlayMode)
+            { LoadReport(); Application.runInBackground = true; started = EditorApplication.timeSinceStartup; ShowGameView(); Stage("wait-host"); }
+            else if (change == PlayModeStateChange.EnteredEditMode && SessionState.GetBool(Prefix + "Finishing", false)) ExitEditor();
+        }
+        static HalfMonthPlanPlayTest Host()
+        {
+            var life = UnityEngine.Object.FindAnyObjectByType<LifeSceneView>();
+            return life != null ? life.ActiveLife : null;
+        }
+        static ManualExplorationMapView View(HalfMonthPlanPlayTest host) => Get(host, "manualExplorationView") as ManualExplorationMapView;
+        static string Snapshot(HalfMonthPlanPlayTest host) => JsonUtility.ToJson(host.LifeRunState.ExplorationProgress);
+        static bool MapOpen(HalfMonthPlanPlayTest host) => (bool)Get(host, "manualWorldMapOpen");
+        static ExplorationDirectionalPad Pad(HalfMonthPlanPlayTest host) => View(host).GetComponentInChildren<ExplorationDirectionalPad>(true);
+        static Vector2Int Tile(HalfMonthPlanPlayTest host)
+        { var map = host.LifeRunState.ExplorationProgress.MapState; return new Vector2Int(map.TileX, map.TileY); }
+        static ExplorationDirectionKey Keycap(HalfMonthPlanPlayTest host, Vector2Int direction)
+        {
+            foreach (var key in Pad(host).GetComponentsInChildren<ExplorationDirectionKey>(true)) if (key.Direction == direction) return key;
+            throw new InvalidOperationException("Actual keycap absent: " + direction);
+        }
+        static Vector2 KeycapPoint(HalfMonthPlanPlayTest host, Vector2Int direction)
+        {
+            Canvas.ForceUpdateCanvases(); var key = Keycap(host, direction); var rect = key.GetComponent<RectTransform>();
+            var position = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center));
+            var data = new PointerEventData(EventSystem.current) { position = position };
+            var hits = new List<RaycastResult>(); EventSystem.current.RaycastAll(data, hits);
+            Check(key.gameObject.activeInHierarchy && key.GetComponent<Button>().IsInteractable() && hits.Count > 0 &&
+                ExecuteEvents.GetEventHandler<IPointerDownHandler>(hits[0].gameObject) == key.gameObject,
+                "Actual native pointer raycast must hit the requested visible keycap: " + direction);
+            return position;
+        }
+        static void MouseAt(Vector2 position, bool down)
+        {
+            if (pointerMouse == null) pointerMouse = InputSystem.AddDevice<Mouse>("ReturnV35SyntheticNativePointer");
+            pointerAt = position; var state = new MouseState { position = position };
+            InputSystem.QueueStateEvent(pointerMouse, down ? state.WithButton(MouseButton.Left) : state);
+        }
+        static void KeyboardAt(params Key[] keys)
+        {
+            if (pointerKeyboard == null) pointerKeyboard = InputSystem.AddDevice<Keyboard>("ReturnV35SyntheticNativeKeyboard");
+            InputSystem.QueueStateEvent(pointerKeyboard, new KeyboardState(keys));
+        }
+
+
+        static void CaptureHost(string name, string role, string next)
+        {
+            Check(Screen.width == Width && Screen.height == Height, "Actual rendered viewport must be 1600x900.");
+            pendingCapture = Path.Combine(Folder, name); ScreenCapture.CaptureScreenshot(pendingCapture);
+            captureAfter = next; report.captures.Add(new Capture { path = pendingCapture, role = role }); Stage("wait-capture");
+        }
+        static void CaptureMap(HalfMonthPlanPlayTest host)
+        {
+            var view = View(host); var texture = view.MapTexture as RenderTexture;
+            Check(texture != null && texture.IsCreated() && texture.width == Width && texture.height == Height, "Actual embedded RenderTexture must exist at 1600x900.");
+            var camera = view.GetComponentInChildren<Camera>();
+            Check(camera != null && camera.targetTexture == texture && Mathf.Abs(camera.orthographicSize - 5.5f) < .0001f,
+                "Actual embedded map camera must use the closer 5.5 zoom.");
+            camera.Render(); var old = RenderTexture.active; var pixels = new Texture2D(Width, Height, TextureFormat.RGB24, false);
+            try
+            {
+                RenderTexture.active = texture; pixels.ReadPixels(new Rect(0, 0, Width, Height), 0, 0); pixels.Apply();
+                var capture = new Capture { path = Path.Combine(Folder, "01_actual_embedded_grid_zoom5_5.png"),
+                    role = "ACTUAL production embedded map camera, ortho5.5; current E2 grid and traveler", width = Width, height = Height };
+                capture.distinctSampleColors = VerifyImage(pixels); File.WriteAllBytes(capture.path, pixels.EncodeToPNG()); report.captures.Add(capture);
+            }
+            finally { RenderTexture.active = old; UnityEngine.Object.DestroyImmediate(pixels); }
+            bool displayed = false;
+            foreach (var raw in UnityEngine.Object.FindObjectsByType<RawImage>(FindObjectsSortMode.None))
+                if (raw.gameObject.activeInHierarchy && raw.texture == texture) { displayed = true; Check(!raw.raycastTarget, "Map output must not intercept native input."); }
+            Check(displayed, "Actual SceneUiRenderer must display the RenderTexture."); report.renderTextureVerified = true;
+        }
+        static Button TextButton(string exact)
+        {
+            foreach(var text in UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None))
+                if(text.text==exact&&text.gameObject.activeInHierarchy)
+                {var button=text.GetComponentInParent<Button>();if(button!=null&&button.IsInteractable())return button;}
+            return null;
+        }
+        static void BeginClick(Button button,string after)
+        {
+            Check(button!=null&&button.gameObject.activeInHierarchy&&button.IsInteractable(),"Visible native button must be ready.");
+            Canvas.ForceUpdateCanvases();var rect=button.GetComponent<RectTransform>();
+            var position=RectTransformUtility.WorldToScreenPoint(null,rect.TransformPoint(rect.rect.center));
+            var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=position},hits);
+            Check(hits.Count>0&&ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject)==button.gameObject,"Popup/result button must be native raycast target.");
+            clickAfter=after;MouseAt(position,false);Stage("click-position");
+        }
+        static bool Prompt(HalfMonthPlanPlayTest host)=>host.IsManualExplorationReturnConfirmationOpen;
+        static void CheckDisk(HalfMonthPlanPlayTest host)
+        {
+            Check(RunStateFileStore.TryLoad(host.LifeSavePath,out var loaded,out _),"Isolated actual-host checkpoint must load.");
+            Check(JsonUtility.ToJson(loaded.ExplorationProgress)==JsonUtility.ToJson(host.LifeRunState.ExplorationProgress)&&
+                JsonUtility.ToJson(loaded.LifeProgress)==JsonUtility.ToJson(host.LifeRunState.LifeProgress),"Actual exploration and remaining-plan state must equal disk.");
+            report.diskStateVerified=true;
+        }
+        static void Tick()
+        {
+            if(!Active||finishing)return;
+            try
+            {
+                RequireClone();if(stage=="entering-play"||!EditorApplication.isPlaying)return;
+                if(EditorApplication.timeSinceStartup-started>=180||Elapsed>=35)throw new TimeoutException("V35 stage timeout: "+stage);
+                if(report.errors.Count>0)throw new InvalidOperationException("Runtime errors: "+string.Join(" | ",report.errors));
+                EditorApplication.QueuePlayerLoopUpdate();gameView?.Repaint();var host=Host();
+                if(stage=="wait-host")
+                {
+                    if(host==null||View(host)==null||host.DrawCount<4||Screen.width!=Width||Screen.height!=Height||!Application.isFocused||!host.CanMoveManualExploration)return;
+                    Check(host.sceneUi!=null&&!host.IsSaveBlocked&&Tile(host)==new Vector2Int(0,12)&&host.LifeRunState.ExplorationProgress.MovedTiles==0,
+                        "Actual E2 border fixture must load healthy and idle.");
+                    report.applicationFocused=true;report.hostDrawCount=host.DrawCount;
+                    initialSnapshot=JsonUtility.ToJson(host.LifeRunState);stableState=Snapshot(host);
+                    CaptureMap(host);CaptureHost("01_actual_border_before_return_1600x900.png","ACTUAL E2 west-border checkpoint before native outward Left", "first-left");return;
+                }
+                if(host==null||host.IsSaveBlocked)throw new InvalidOperationException("Actual host must remain healthy/saveable.");
+                if(stage=="wait-capture")
+                {
+                    if(!Frames()||!File.Exists(pendingCapture))return;var bytes=File.ReadAllBytes(pendingCapture);
+                    if(bytes.Length<32||bytes[bytes.Length-8]!=73||bytes[bytes.Length-7]!=69||bytes[bytes.Length-6]!=78||bytes[bytes.Length-5]!=68)return;
+                    var image=new Texture2D(2,2);
+                    try{Check(ImageConversion.LoadImage(image,bytes),"Screenshot must decode.");var capture=report.captures[report.captures.Count-1];
+                        capture.distinctSampleColors=VerifyImage(image);capture.width=image.width;capture.height=image.height;}
+                    finally{UnityEngine.Object.DestroyImmediate(image);}
+                    report.actualHostRenderVerified=true;Stage(captureAfter);return;
+                }
+                if(stage=="click-position"&&Frames()){MouseAt(pointerAt,true);Stage("click-down");return;}
+                if(stage=="click-down"&&Frames()){MouseAt(pointerAt,false);Stage(clickAfter);return;}
+                if(stage=="first-left"||stage=="fresh-left")
+                {
+                    MouseAt(KeycapPoint(host,Vector2Int.left),false);Stage(stage=="first-left"?"first-position":"fresh-position");return;
+                }
+                if((stage=="first-position"||stage=="fresh-position")&&Frames())
+                {MouseAt(pointerAt,true);Stage(stage=="first-position"?"first-prompt":"second-prompt");return;}
+                if(stage=="first-prompt")
+                {
+                    if(!Prompt(host)||!Frames()||Elapsed<.2)return;
+                    Check(Snapshot(host)==stableState&&JsonUtility.ToJson(host.LifeRunState)==initialSnapshot,
+                        "Opening border prompt must not change any run state, time, cost, RNG or rewards.");
+                    Check(!host.CanMoveManualExploration&&Pad(host).Direction==Vector2Int.zero&&Pad(host).PendingDirection==Vector2Int.zero&&!Pad(host).gameObject.activeInHierarchy,
+                        "Return prompt must lock movement and clear held/queued native pad input.");
+                    var menu=UnityEngine.Object.FindAnyObjectByType<LifeMenuView>();
+                    Check(menu!=null&&menu.menuButton!=null&&!menu.menuButton.interactable,"Menu button must be disabled behind return prompt.");
+                    menu.Open();Check(!menu.IsOpen,"Public menu Open guard must reject an active return prompt.");
+                    Check(host.ChoicePopupTextsFit&&host.PresentedChoicePopupRect.yMin>=host.PresentedChoiceRetainedPanelRect.yMax+11,
+                        "Common return options must fit below retained question with visible separation.");
+                    report.menuGuardVerified=report.promptGeometryVerified=true;
+                    report.nativeBorderPromptVerified=report.returnInputLockVerified=report.heldResetVerified=true;
+                    // Keep initial Left physically held through a bounded pause to detect leaked repeats.
+                    Stage("prompt-held-idle");return;
+                }
+                if(stage=="prompt-held-idle"&&Frames()&&Elapsed>=.4)
+                {
+                    Check(Prompt(host)&&Snapshot(host)==stableState&&JsonUtility.ToJson(host.LifeRunState)==initialSnapshot,"Held Left during prompt must not auto-move or mutate state.");
+                    CaptureHost("02_actual_return_prompt_1600x900.png","ACTUAL native border return prompt, No/Yes below question, held input reset, menu blocked","click-no");return;
+                }
+                if(stage=="click-no")
+                {var no=TextButton("아니오");if(no==null)return;BeginClick(no,"after-no");return;}
+                if(stage=="after-no")
+                {
+                    if(!Frames()||Elapsed<.3||Prompt(host)||!host.CanMoveManualExploration)return;
+                    Check(Snapshot(host)==stableState&&JsonUtility.ToJson(host.LifeRunState)==initialSnapshot&&Tile(host)==new Vector2Int(0,12),
+                        "Native No must retain exact whole-run state, original border pose, costs and RNG.");
+                    Check(Pad(host).Direction==Vector2Int.zero&&Pad(host).PendingDirection==Vector2Int.zero,"No must restore idle input without a leaked queued step.");
+                    report.noExactStateVerified=true;Stage("no-released-idle");return;
+                }
+                if(stage=="no-released-idle"&&Frames()&&Elapsed>=.35)
+                {
+                    Check(!Prompt(host)&&Snapshot(host)==stableState,"No must remain closed and idle until fresh input.");
+                    CheckDisk(host);Stage("fresh-left");return;
+                }
+                if(stage=="second-prompt")
+                {
+                    if(!Prompt(host)||!Frames()||Elapsed<.2)return;
+                    Check(Snapshot(host)==stableState,"Fresh re-press reopens prompt without a movement command committing.");
+                    report.freshRepressVerified=true;MouseAt(pointerAt,false);Stage("click-yes");return;
+                }
+                if(stage=="click-yes")
+                {if(!Frames()||Elapsed<.15)return;var yes=TextButton("예");if(yes==null)return;BeginClick(yes,"wait-results");return;}
+                if(stage=="wait-results")
+                {
+                    if(!Frames()||Elapsed<.3||Prompt(host)||host.CurrentScreen.ToString()!="Results"||host.Settlement==null||!host.CanAdvanceActivity)return;
+                    var state=host.LifeRunState.ExplorationProgress;
+                    Check(state.IsSettled&&state.MovedTiles==0&&state.ElapsedHours==0&&state.CollectedQuantity==0&&state.AwardedXp==0,
+                        "Native Yes must use existing zero-distance return settlement, without a charged move or invented XP.");
+                    Check(host.Settlement.Receipts.Count==1&&host.Settlement.NextSlotIndex==1&&host.HalfMonthOffset==0,
+                        "Return settles exactly slot0 and leaves three same-half-month activities.");
+                    for(int i=1;i<4;i++)Check(host.Plan.GetSlot(i)=="ACT_REST_HOME","Remaining declared plan slots must stay unchanged.");
+                    report.yesReturnVerified=report.settlementOnceVerified=true;report.resultReceiptsBeforeNext=host.Settlement.Receipts.Count;
+                    CheckDisk(host);CaptureHost("03_actual_return_results_1600x900.png","ACTUAL existing results after native Yes, slot0 settled once, three remaining activities","next-activity");return;
+                }
+                if(stage=="next-activity")
+                {if(!host.CanAdvanceActivity)return;var next=TextButton("다음");if(next==null)return;BeginClick(next,"wait-next-result");return;}
+                if(stage=="wait-next-result")
+                {
+                    if(!Frames()||Elapsed<.3||host.Settlement==null||host.Settlement.Receipts.Count<2||host.CurrentScreen.ToString()!="Results"||host.IsGrowthAnimationPlaying)return;
+                    Check(host.Settlement.Receipts.Count==2&&host.Settlement.NextSlotIndex==2&&host.HalfMonthOffset==0,
+                        "Existing native Next must execute the next planned activity, without repeating return settlement or advancing half-month.");
+                    Check(host.LifeRunState.ExplorationProgress.IsSettled,"Exploration receipt remains settled after next activity.");
+                    report.resultReceiptsAfterNext=host.Settlement.Receipts.Count;report.remainingPlanVerified=true;CheckDisk(host);
+                    CaptureHost("04_actual_next_planned_activity_1600x900.png","ACTUAL next planned rest result after return, two receipts and remaining plan saved","finish");return;
+                }
+                if(stage=="finish")Finish(null);
+            }
+            catch(Exception error){Finish(error);}
+        }
+        static void OnLog(string message, string stack, LogType kind)
+        {
+            if (Active && report != null && (kind == LogType.Error || kind == LogType.Exception || kind == LogType.Assert))
+                if (report.errors.Count < 20) report.errors.Add(message);
+        }
+        static void Finish(Exception error)
+        {
+            finishing = true; report.status = error == null ? "PASS" : "FAIL"; report.error = error?.ToString(); SaveReport();
+            if (pointerMouse != null) { InputSystem.RemoveDevice(pointerMouse); pointerMouse = null; }
+            if (pointerKeyboard != null) { InputSystem.RemoveDevice(pointerKeyboard); pointerKeyboard = null; }
+            SessionState.SetBool(Prefix + "Finishing", true);
+            if (EditorApplication.isPlayingOrWillChangePlaymode) EditorApplication.ExitPlaymode(); else ExitEditor();
+        }
+        static void ExitEditor()
+        {
+            LoadReport(); string previous = SessionState.GetString(Prefix + "PreviousStart", "");
+            EditorSceneManager.playModeStartScene = string.IsNullOrEmpty(previous) ? null : AssetDatabase.LoadAssetAtPath<SceneAsset>(previous);
+            EditorSettings.enterPlayModeOptionsEnabled = SessionState.GetBool(Prefix + "PreviousPlayOptions", false);
+            SessionState.SetBool(Prefix + "Active", false); SessionState.SetBool(Prefix + "Finishing", false);
+            EditorApplication.Exit(report != null && report.status == "PASS" ? 0 : 1);
+        }
+    }
+}
+#endif

@@ -1,0 +1,28 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UDT3.UI;
+namespace UDT3.EditorTools
+{
+    [InitializeOnLoad] public static class InGameSceneSplitOwnerRefresh
+    {
+        const string Folder="Tools/InGameSceneSplit_20261016/";
+        static InGameSceneSplitOwnerRefresh(){EditorApplication.delayCall+=Run;}
+        [Serializable] class Evidence{public bool dirty,playing,reopened,hostLinked,sceneMapOpened;public string activeScene;public int presentationFiles;}
+        static void Run(){
+            if(!File.Exists(Folder+"OWNER-REFRESH.REQUEST") || !Application.dataPath.Replace('\\','/').Equals("D:/unity/project/UDT3/UDT3/Assets",StringComparison.OrdinalIgnoreCase))return;
+            if(EditorApplication.isCompiling||EditorApplication.isUpdating){EditorApplication.delayCall+=Run;return;}
+            var e=new Evidence{playing=EditorApplication.isPlayingOrWillChangePlaymode,dirty=Enumerable.Range(0,SceneManager.sceneCount).Any(i=>SceneManager.GetSceneAt(i).isDirty),presentationFiles=Directory.GetFiles(InGameScreenScene.Folder,"*.unity").Length};
+            if(!e.playing&&!e.dirty){var scene=EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life),OpenSceneMode.Single);e.reopened=true;e.hostLinked=scene.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<LifeSceneView>(true)).Any(v=>v.sceneHost!=null);}
+            e.activeScene=SceneManager.GetActiveScene().path;
+            InGameSceneMap.Open();e.sceneMapOpened=true;
+            File.WriteAllText(Folder+"OWNER-EDITOR.json",JsonUtility.ToJson(e,true));File.Delete(Folder+"OWNER-REFRESH.REQUEST");
+        }
+    }
+}
+#endif

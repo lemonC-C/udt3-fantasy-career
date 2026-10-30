@@ -1,0 +1,75 @@
+using UnityEngine;
+using UDT3.State;
+
+namespace UDT3.Runtime
+{
+    /// <summary>
+    /// U2 JSON serialization bridge for RunState round-trip verification.
+    ///
+    /// This does NOT lock JSON as the final shipping save-file format.
+    /// It verifies that the current RunState meaning can survive
+    /// serialization/deserialization before disk I/O is introduced.
+    /// </summary>
+    public static class RunStateJsonSerializer
+    {
+        public static bool TrySerialize(
+            RunState runState,
+            out string json,
+            bool prettyPrint = false)
+        {
+            json = "";
+
+            if (runState == null)
+            {
+                Debug.LogError(
+                    "[UDT3] RunState JSON Serialize 실패 | RunState가 null입니다.");
+
+                return false;
+            }
+
+            json =
+                JsonUtility.ToJson(
+                    runState,
+                    prettyPrint);
+
+            if (string.IsNullOrWhiteSpace(json))
+            {
+                Debug.LogError(
+                    "[UDT3] RunState JSON Serialize 실패 | JSON이 비어 있습니다.");
+
+                return false;
+            }
+
+            return true;
+        }
+
+        public static bool TryDeserialize(
+            string json,
+            out RunState runState)
+        {
+            runState = null;
+
+            if (string.IsNullOrWhiteSpace(json))
+            {
+                Debug.LogError(
+                    "[UDT3] RunState JSON Deserialize 실패 | JSON이 비어 있습니다.");
+
+                return false;
+            }
+
+            runState =
+                JsonUtility.FromJson<RunState>(
+                    json);
+
+            if (runState == null)
+            {
+                Debug.LogError(
+                    "[UDT3] RunState JSON Deserialize 실패 | RunState 복원 결과가 null입니다.");
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+}

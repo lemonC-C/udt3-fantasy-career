@@ -1,0 +1,242 @@
+--- Scripts\Debug\HalfMonthPlanPlayTest.cs
++++ Scripts\Debug\HalfMonthPlanPlayTest.cs
+@@ -2020,9 +2020,10 @@
+                 QueueView(() => { if (showTestTools) { showTestTools = false; ResetPlan(); } else showTestTools = true; });
+         }
+ 
++        public string CurrentPresentationActivityModeId => currentScreen==PlanScreen.Results && settlement!=null ? catalog.FindCard(ResultActivityId(Mathf.Clamp(resultActivitySlot,0,plan.SlotCount-1)))?.ModeId.Value ?? "" : "";
+         private Texture2D ResolveActivityTexture(string id)
+         {
+-            if (activityVisuals == null) return null;
++            if (activityVisuals != null)
+             foreach (ActivityVisual visual in activityVisuals)
+             {
+                 if (visual == null || !string.Equals(visual.activityId, id, StringComparison.Ordinal)) continue;
+@@ -2033,9 +2034,10 @@
+                     Texture2D animated = visual.animationFrames[(int)(frame % visual.animationFrames.Length)];
+                     if (animated != null) return animated;
+                 }
+-                return visual.image;
+-            }
+-            return null;
++                if(visual.image!=null)return visual.image;
++                break;
++            }
++            return Resources.Load<ActivityMediaCatalog>("ActivityPresentationMedia")?.ForMode(catalog.FindCard(id)?.ModeId.Value,CurrentDate.Month)?.texture;
+         }
+ 
+         private string ResultActivityId(int slot) => settlement == null ? plan.GetSlot(slot) : settlement.Entries[slot].ActivityId;
+--- Scripts\Debug\HalfMonthPlanPlayTest.VisitMap.cs
++++ Scripts\Debug\HalfMonthPlanPlayTest.VisitMap.cs
+@@ -241,8 +241,6 @@
+             if (SceneUiRenderer.Current == null)
+                 visitMapHoveredId = GUI.enabled ? NearestVisitMapLocation(Event.current.mousePosition, visitMapLogicalHotspots) : "";
+             visitMapFocusedId = !string.IsNullOrEmpty(visitMapHoveredId) ? visitMapHoveredId : visitMapArmedId;
+-            if (IsChiefOnboardingPending && string.IsNullOrEmpty(visitMapFocusedId))
+-                foreach (var location in visitMapLogicalHotspots) { visitMapFocusedId = location.Key; break; }
+             if (!CanChooseVisitMapLocation(visitMapFocusedId)) visitMapFocusedId = "";
+             if (visitMapAnimationFrame != Time.frameCount && Event.current.type == EventType.Repaint)
+             {
+--- Scripts\Editor\PrologueManuscriptEditor.cs
++++ Scripts\Editor\PrologueManuscriptEditor.cs
+@@ -78,6 +78,12 @@
+                         EditorGUILayout.PropertyField(page.FindPropertyRelative("speaker"),new GUIContent("화자 이름","PLAYER를 입력하면 플레이어 이름으로 표시됩니다. 공란이면 이름을 표시하지 않습니다."));
+                         EditorGUILayout.PropertyField(page.FindPropertyRelative("npcId"),new GUIContent("기본 캐릭터 ID","기존 미디어 모음에서 초상을 찾습니다. 모르면 아래에 이미지를 직접 넣어도 됩니다."));
+                         EditorGUILayout.PropertyField(page.FindPropertyRelative("portraitOverride"),new GUIContent("이 페이지의 캐릭터 이미지","비워두면 기본 캐릭터 ID의 이미지를 사용합니다."));
++                        var expressions=book.portraits?.Find(page.FindPropertyRelative("npcId").stringValue)?.expressions;
++                        if(expressions!=null && expressions.Length>0){
++                            string[] expressionLabels=new[]{"표정 선택…"}.Concat(expressions.Select(x=>x.label)).ToArray();
++                            int expression=EditorGUILayout.Popup("캐릭터 표정",0,expressionLabels);
++                            if(expression>0)page.FindPropertyRelative("portraitOverride").objectReferenceValue=expressions[expression-1].sprite;
++                        }
+                     }
+                     var continuations=page.FindPropertyRelative("continuations");
+                     int readingCount=1+continuations.arraySize;
+@@ -92,7 +98,9 @@
+                     EditorGUILayout.PropertyField(sound.FindPropertyRelative("clip"),new GUIContent("이 문장의 효과음"));
+                     EditorGUILayout.PropertyField(sound.FindPropertyRelative("volume"),new GUIContent("효과음 음량"));
+                     EditorGUILayout.PropertyField(sound.FindPropertyRelative("delay"),new GUIContent("문장 시작 후 지연(초)"));
+-                    EditorGUILayout.HelpBox("효과음은 문장 시작 후 한 번 재생됩니다. 비워두면 무음입니다. 다음 문장으로 넘어가면 아직 재생되지 않은 예약은 취소됩니다. 게임 설정의 효과음 음량도 적용됩니다.",MessageType.None);
++                    EditorGUILayout.PropertyField(sound.FindPropertyRelative("fadeInSeconds"),new GUIContent("효과음 페이드 인(초)"));
++                    EditorGUILayout.PropertyField(sound.FindPropertyRelative("fadeOutSeconds"),new GUIContent("효과음 페이드 아웃(초)"));
++                    EditorGUILayout.HelpBox("효과음은 문장 시작 후 한 번 재생됩니다. 비워두면 무음입니다. 다음 문장으로 넘어가면 아직 재생되지 않은 예약은 취소됩니다. 페이드 0은 즉시 재생/종료입니다. 페이드 아웃은 소리 끝부분과 페이지 전환에 적용됩니다. 원고가 닫히면 남은 소리는 정리됩니다. 게임 설정의 효과음 음량도 적용됩니다.",MessageType.None);
+                     var music=page.FindPropertyRelative("music").GetArrayElementAtIndex(selectedReading);
+                     var action=music.FindPropertyRelative("action");
+                     action.enumValueIndex=EditorGUILayout.Popup("이 문장의 BGM",action.enumValueIndex,new[]{"유지","시작 · 교체","정지"});
+@@ -179,7 +187,7 @@
+         private static void EnsureSounds(SerializedProperty page) {
+             var sounds=page.FindPropertyRelative("sounds");int count=1+page.FindPropertyRelative("continuations").arraySize;
+             while(sounds.arraySize<count){int i=sounds.arraySize;sounds.arraySize++;var cue=sounds.GetArrayElementAtIndex(i);
+-                cue.FindPropertyRelative("clip").objectReferenceValue=null;cue.FindPropertyRelative("volume").floatValue=.7f;cue.FindPropertyRelative("delay").floatValue=0;}
++                cue.FindPropertyRelative("clip").objectReferenceValue=null;cue.FindPropertyRelative("volume").floatValue=.7f;cue.FindPropertyRelative("delay").floatValue=0;cue.FindPropertyRelative("fadeInSeconds").floatValue=0;cue.FindPropertyRelative("fadeOutSeconds").floatValue=0;}
+             if(sounds.arraySize>count)sounds.arraySize=count;
+             var music=page.FindPropertyRelative("music");
+             while(music.arraySize<count){int i=music.arraySize;music.arraySize++;var cue=music.GetArrayElementAtIndex(i);
+--- Scripts\UI\FlowScenePresentation.cs
++++ Scripts\UI\FlowScenePresentation.cs
+@@ -57,6 +57,8 @@
+             Sprite actorSeason=actor?.seasons?.ForMonth(month),npcSeason=npc?.seasons?.ForMonth(month);
+             Sprite sceneSeason=screen==GameFlowScreen.Life ? seasons?.ForMonth(month) : null;
+             Sprite backgroundSprite=actor?.background!=null ? actor.background : actorSeason!=null ? actorSeason : npcSeason!=null ? npcSeason : npc?.backgroundSprite!=null ? npc.backgroundSprite : sceneSeason!=null ? sceneSeason : presentation?.background;
++            var activitySeason=Resources.Load<ActivityMediaCatalog>("ActivityPresentationMedia")?.ForMode(activeLife?.CurrentPresentationActivityModeId,month);
++            if(!coreActive && activitySeason!=null)backgroundSprite=activitySeason;
+             bool keepEntrance=flow.SeamlessEntry && (screen==GameFlowScreen.Title || screen==GameFlowScreen.CharacterCreation);
+             if(keepEntrance && session.entranceBackground!=null)backgroundSprite=session.entranceBackground;
+             if(keepEntrance)foreach(var shade in flow.GetComponentsInChildren<Image>(true))if(shade.name.Contains("Readability"))shade.color=session.entranceShade;
+--- Scripts\UI\NpcMediaCatalog.cs
++++ Scripts\UI\NpcMediaCatalog.cs
+@@ -3,6 +3,7 @@
+ using UnityEngine;
+ namespace UDT3.UI
+ {
++    [Serializable] public sealed class NpcPortraitExpression { public string label; public Sprite sprite; }
+     [Serializable] public sealed class NpcMediaEntry
+     {
+         public string npcId, displayName;
+@@ -11,6 +12,7 @@
+         public Rect relationshipFaceCrop = new Rect(.25f,.035f,.5f,.25f);
+         public Texture2D background;
+         public Sprite backgroundSprite,portraitSprite;
++        public NpcPortraitExpression[] expressions = Array.Empty<NpcPortraitExpression>();
+         public SeasonalBackgrounds seasons=new SeasonalBackgrounds();
+         public AudioClip bgm;
+         [Range(0,1)] public float volume = .6f;
+--- Scripts\UI\PrologueManuscript.cs
++++ Scripts\UI\PrologueManuscript.cs
+@@ -12,6 +12,7 @@
+         public Sprite[] backgrounds = new Sprite[6];
+         public PrologueScreenView.Page[] pages = Array.Empty<PrologueScreenView.Page>();
+ 
++        private static bool ValidFade(float value) => !float.IsNaN(value) && !float.IsInfinity(value) && value>=0;
+         public virtual string ValidationError()
+         {
+             if (pages == null || pages.Length == 0) return "원고에 페이지가 없습니다.";
+@@ -27,8 +28,8 @@
+                     if(cue.action == PrologueScreenView.MusicAction.Play && cue.clip == null) return $"{i+1}페이지: 시작할 BGM 파일을 지정하세요.";
+                 }
+                 foreach (var cue in page.sounds ?? Array.Empty<PrologueScreenView.SoundCue>())
+-                    if (cue != null && (float.IsNaN(cue.volume) || float.IsInfinity(cue.volume) || cue.volume < 0 || cue.volume > 1 || float.IsNaN(cue.delay) || float.IsInfinity(cue.delay) || cue.delay < 0))
+-                        return $"{i+1}페이지: 효과음 음량(0~1)과 지연(0 이상)을 확인하세요.";
++                    if (cue != null && (float.IsNaN(cue.volume) || float.IsInfinity(cue.volume) || cue.volume < 0 || cue.volume > 1 || float.IsNaN(cue.delay) || float.IsInfinity(cue.delay) || cue.delay < 0 || !ValidFade(cue.fadeInSeconds) || !ValidFade(cue.fadeOutSeconds)))
++                        return $"{i+1}페이지: 효과음 음량(0~1), 지연·페이드(0 이상)를 확인하세요.";
+                 if (backgrounds == null || page.background < 0 || page.background >= backgrounds.Length)
+                     return $"{i+1}페이지의 배경 번호를 확인해 주세요.";
+                 if (page.text.Contains("<") || page.text.Contains(">"))
+--- Scripts\UI\PrologueScreenView.cs
++++ Scripts\UI\PrologueScreenView.cs
+@@ -19,6 +19,7 @@
+             public AudioClip clip;
+             [Range(0,1)] public float volume = .7f;
+             [Min(0)] public float delay;
++            [Min(0)] public float fadeInSeconds, fadeOutSeconds;
+         }
+         [Serializable] public sealed class Page
+         {
+@@ -60,9 +61,12 @@
+         private float visible, held, readyAt;
+         private int previousBackground = -1;
+         private bool armed, exiting;
+-        private AudioSource soundSource;
++        private NarrativeSoundPlayer soundPlayer;
+         private Coroutine pendingSound;
+-        private float cueVolume;
++        public bool IsMemoryNoticeVisible { get; private set; }
++        private bool memoryNoticeDismissed;
++        private double memoryNoticeReady;
++        public void DismissMemoryNotice() { if(IsMemoryNoticeVisible && Time.realtimeSinceStartupAsDouble >= memoryNoticeReady) memoryNoticeDismissed=true; }
+         private Coroutine pendingMusic;
+         private bool ownsMusic;
+         private Action sequenceCompleted;
+@@ -107,7 +111,7 @@
+                 section=page.section, background=page.background, text=page.text, speaker=page.speaker,
+                 npcId=page.npcId, dialogue=page.dialogue, portraitOverride=page.portraitOverride,
+                 continuations=page.continuations == null ? Array.Empty<string>() : (string[])page.continuations.Clone(),
+-                sounds=page.sounds == null ? Array.Empty<SoundCue>() : Array.ConvertAll(page.sounds, cue => cue == null ? null : new SoundCue { clip=cue.clip, volume=cue.volume, delay=cue.delay }),
++                sounds=page.sounds == null ? Array.Empty<SoundCue>() : Array.ConvertAll(page.sounds, cue => cue == null ? null : new SoundCue { clip=cue.clip, volume=cue.volume, delay=cue.delay, fadeInSeconds=cue.fadeInSeconds, fadeOutSeconds=cue.fadeOutSeconds }),
+                 music=page.music == null ? Array.Empty<MusicCue>() : Array.ConvertAll(page.music, cue => cue == null ? null : new MusicCue { action=cue.action, clip=cue.clip, volume=cue.volume, fadeSeconds=cue.fadeSeconds, loop=cue.loop }) }) };
+             backgrounds = (Sprite[])authored.backgrounds.Clone();
+             cinematicFont = authored.font;
+@@ -136,8 +140,7 @@
+         }
+         private void Build()
+         {
+-            soundSource = gameObject.AddComponent<AudioSource>();
+-            soundSource.playOnAwake = false; soundSource.loop = false; soundSource.spatialBlend = 0;
++            soundPlayer = gameObject.AddComponent<NarrativeSoundPlayer>();
+             if(!sequenceMode)foreach (var button in flow.GetComponentsInChildren<Button>(true)) button.interactable = false;
+             stage = new GameObject("Prologue Cinematic", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+             // A dialogue host may be inside the life Canvas. Nested canvases inherit its
+@@ -203,7 +206,7 @@
+         }
+         private void ScheduleSound(bool newPage) {
+             if (pendingSound != null) { StopCoroutine(pendingSound); pendingSound = null; }
+-            if (newPage) soundSource.Stop();
++            if (newPage) soundPlayer.Stop(true);
+             var cues = manuscript.pages[cursor].sounds;
+             if (cues == null || readingIndex >= cues.Length || cues[readingIndex]?.clip == null) return;
+             pendingSound = StartCoroutine(PlaySound(cues[readingIndex]));
+@@ -213,16 +216,16 @@
+             yield return new WaitForSecondsRealtime(Mathf.Max(0,readyAt-Time.unscaledTime) + Mathf.Max(0,cue.delay));
+             pendingSound = null;
+             if (exiting) yield break;
+-            soundSource.Stop(); soundSource.clip = cue.clip; cueVolume = Mathf.Clamp01(cue.volume);
+-            soundSource.volume = cueVolume * session.effectsVolume; soundSource.Play();
++            soundPlayer.Play(cue, session.effectsVolume);
+         }
+         private void StopSound() {
+             if (pendingSound != null) { StopCoroutine(pendingSound); pendingSound = null; }
+-            if (soundSource != null) soundSource.Stop();
++            if (soundPlayer != null) soundPlayer.Stop(true);
+         }
+         private void OnDisable() {
+             if(sequenceMode && stage!=null)stage.SetActive(false);
+             StopSound();
++            if(soundPlayer != null) soundPlayer.Stop(false);
+             if (pendingMusic != null) { StopCoroutine(pendingMusic); pendingMusic=null; }
+             if (!sequenceMode && ownsMusic && session != null) { session.ReleaseNarrativeMusic(); ownsMusic=false; }
+         }
+@@ -244,7 +247,7 @@
+         }
+         private void Update()
+         {
+-            if (soundSource != null && session != null) soundSource.volume = cueVolume * session.effectsVolume;
++            if (soundPlayer != null && session != null) soundPlayer.MasterVolume = session.effectsVolume;
+             if (stage == null || exiting || !Application.isFocused) return;
+             if (Time.unscaledTime < readyAt) return;
+             SetContentVisible(true);
+@@ -284,9 +287,16 @@
+         public void BeginLife()
+         {
+             if (session == null || exiting || cursor != PageCount - 1 || readingIndex != ReadingCount - 1 || !TextComplete) return;
+-            if(sequenceMode){exiting=true;StopSound();if(pendingMusic!=null){StopCoroutine(pendingMusic);pendingMusic=null;}sequenceCompleted?.Invoke();return;}
++            if(sequenceMode){exiting=true;StartCoroutine(FinishSequence());return;}
+             if (!session.profileConfirmed) { next.text = "이름·생일 설정 필요"; return; }
+             exiting = true; StartCoroutine(Finish());
++        }
++        private IEnumerator FinishSequence() {
++            StopSound();
++            if(pendingMusic!=null){StopCoroutine(pendingMusic);pendingMusic=null;}
++            float seconds=soundPlayer!=null?soundPlayer.RemainingFadeSeconds:0;
++            if(seconds>0)yield return new WaitForSecondsRealtime(seconds);
++            sequenceCompleted?.Invoke();
+         }
+         private IEnumerator Finish()
+         {
+@@ -297,6 +307,17 @@
+             yield return new WaitForSecondsRealtime(.4f);
+             Box("Ending Black",stage.transform,Vector2.zero,Vector2.one,Color.black);
+             yield return new WaitForSecondsRealtime(.2f);
++            // Presentation only. Card identity/effect/grant remains a separate content contract.
++            var notice = Box("Memory Acquisition Notice",stage.transform,new Vector2(.28f,.44f),new Vector2(.72f,.56f),new Color(.98f,.98f,.95f,.96f));
++            notice.sprite=dialoguePanelSprite; notice.type=Image.Type.Sliced;
++            var caption=Label("Memory Acquisition Text",notice.transform,Vector2.zero,Vector2.one,28,new Color(.2f,.26f,.23f));
++            caption.alignment=TextAnchor.MiddleCenter;caption.text="기억카드를 획득했습니다.";
++            var input=Box("Dismiss Memory Notice",stage.transform,Vector2.zero,Vector2.one,Color.clear);
++            input.raycastTarget=true;var button=input.gameObject.AddComponent<Button>();button.targetGraphic=input;button.onClick.AddListener(DismissMemoryNotice);
++            IsMemoryNoticeVisible=true;memoryNoticeDismissed=false;memoryNoticeReady=Time.realtimeSinceStartupAsDouble+.25;
++            double end=Time.realtimeSinceStartupAsDouble+5;
++            while(!memoryNoticeDismissed && Time.realtimeSinceStartupAsDouble<end)yield return null;
++            IsMemoryNoticeVisible=false;input.gameObject.SetActive(false);notice.gameObject.SetActive(false);
+             session.startFresh = true; flow.Navigate(GameFlowScreen.Life);
+         }
+     }

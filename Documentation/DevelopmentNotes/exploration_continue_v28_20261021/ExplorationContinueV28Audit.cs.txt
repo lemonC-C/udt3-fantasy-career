@@ -1,0 +1,87 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
+using UnityEditor;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+using UDT3.DebugTools;
+
+namespace UDT3.EditorTools
+{
+    // API/host audit only. Rendering receipts are never fabricated to claim native UI coverage.
+    public static class ExplorationContinueV28Audit {
+ const string Clone="D:/Temp/UDT3TrustQuestAudit_20261020",Product="ExplorationContinueV2820261021",Npc="NPC_INNKEEPER";
+ const string Input="N:/개인/0게임개발/UDT3/output/exploration_recovery_v22_20261021";
+ static BindingFlags Instance=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
+ static ActivityPlanCatalog catalog; static LifeResourceDefinition costs;static string evidence; static int assertions,normalizations;
+ [Serializable] sealed class DoubleProbe{public double value;}
+ [Serializable] sealed class Report{public string status,error;public int assertions;public bool unityExecuted,userSaveAccess,renderedPlaythrough;}
+ sealed class Host:IDisposable{public GameObject go;public HalfMonthPlanPlayTest ui;public RunState run=>ui.LifeRunState;public HalfMonthXpProgression life=>ui.Progression;public void Dispose(){if(go!=null)UnityEngine.Object.DestroyImmediate(go);}}
+        static void Check(bool okay,string reason){assertions++;if(!okay)throw new InvalidOperationException(reason);}
+        static void Field(object obj,string name,object value){(obj.GetType().GetField(name,Instance)??throw new MissingFieldException(name)).SetValue(obj,value);}
+        static object Invoke(object obj,string name,params object[] args)=>(obj.GetType().GetMethod(name,Instance)??throw new MissingMethodException(name)).Invoke(obj,args);
+        static string Hash(byte[] bytes){using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();}
+        static string Json(RunState run){Check(RunStateJsonSerializer.TrySerialize(run,out var json),"Valid checkpoint failed serialization.");return json;}
+        static string Mask(string json,RunState run){string payload=JsonUtility.ToJson(run.ExplorationProgress);int at=json.IndexOf(payload,StringComparison.Ordinal);Check(at>=0&&at==json.LastIndexOf(payload,StringComparison.Ordinal),"Unique exploration payload required.");var rx=new Regex("\"elapsedHours\":-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?");Check(rx.Matches(payload).Count==1,"Unique exploration time token required.");return json.Substring(0,at)+rx.Replace(payload,"\"elapsedHours\":0",1)+json.Substring(at+payload.Length);}
+        static RunState Copy(RunState run){string before=Json(run);Check(RunStateJsonSerializer.TryDeserialize(before,out var copy)&&copy.TryUpgradeLegacyVersion(),"Valid save replay failed.");string after=Json(copy);if(before!=after){double a=run.ExplorationProgress.ElapsedHours,b=copy.ExplorationProgress.ElapsedHours;var probe=JsonUtility.FromJson<DoubleProbe>(JsonUtility.ToJson(new DoubleProbe{value=a}));Check(!double.IsNaN(a)&&!double.IsInfinity(a)&&!double.IsNaN(b)&&!double.IsInfinity(b)&&Math.Abs(a-b)<=1e-9&&Mask(before,run)==Mask(after,copy)&&BitConverter.DoubleToInt64Bits(probe.value)==BitConverter.DoubleToInt64Bits(b),"Save changed beyond isolated Unity double normalization.");string stem=Path.Combine(evidence,"n"+(++normalizations).ToString("D3"));File.WriteAllText(stem+"a.json",before);File.WriteAllText(stem+"b.json",after);}return copy;}
+        static Host Bind(RunState run,bool persist=true)
+        {
+            Check(HalfMonthXpProgression.TryRestore(new LifeCalendar(3,5,4),run.PlayerState,catalog.IsKnownActivity,id=>ProgressionActivityRules.ResolveGrowth(catalog.FindCard(id),run.PlayerState.GrowthProfile),StatXpOverflowPolicy.Discard,run.LifeProgress,costs.CreatePolicy(),id=>costs.Resolve(catalog,id),out var life,out var reason,LifeResourceCheckpoint.AllowsCoreResourceChanges(run,run.LifeProgress)),"Actual life restore failed: "+reason);
+            var go=new GameObject("@owned/v22-recovery");go.SetActive(false);var ui=go.AddComponent<HalfMonthPlanPlayTest>();
+            Field(ui,"catalog",catalog);Field(ui,"resourceDefinition",costs);Field(ui,"configuredResources",costs.CreatePolicy());Field(ui,"progression",life);Field(ui,"lifeRunState",run);Field(ui,"persistLifeProgress",persist);Field(ui,"requireChiefOnboarding",false);Field(ui,"currentScreen",PlanScreen.Exploration);
+            Field(ui,"lifeSaveFileName","v28_"+Guid.NewGuid().ToString("N").Substring(0,8)+".json");
+            Check(!File.Exists(ui.LifeSavePath)&&!Directory.Exists(ui.LifeSavePath),"Refusing existing QA host checkpoint target.");
+            return new Host{go=go,ui=ui};
+        }
+        static void Dialogue(RunState run){Check(ExplorationSlotSession.AdvanceRecoveryNotice(run,out _),"Domain notice-to-dialogue failed.");}
+        static AffinityGainReceipt Affinity(RunState run){Check(ExplorationSlotSession.CompleteRecoveryDialogue(run,out _),"Domain dialogue-to-affinity failed.");var receipt=run.TrustQuests.FindAffinityGain(Npc,run.ExplorationProgress.RecoveryOccurrenceId);Check(receipt!=null,"Recovery affinity receipt missing.");return receipt;}
+        static void Ack(RunState run,AffinityGainReceipt gain){Check(TrustQuestService.TryAcknowledgeAffinity(run,gain.ReceiptId,out _),"Actual affinity receipt ACK failed.");}
+        static void C01Regression()
+        {
+            var first=ReadOwnedPrior("153_A_Marda_recovery_line0.json","be2276c1d3b724c32031c44df520a4b028362c89699cfd74088bbd0fcc0a9081");int before=first.RelationStates.GetFamiliarityOrDefault(Npc);Check(first.CombatProgress.Phase==CombatFlowPhase.RecoveryDialogue&&first.CombatProgress.AdvanceRecoveryPage(1)&&first.CombatProgress.CompleteRecovery(first,1,Npc),"Existing C01 recovery dialogue contract failed.");Check(first.RelationStates.GetFamiliarityOrDefault(Npc)==before+1&&!first.CombatProgress.CompleteRecovery(first,1,Npc),"Existing C01 affinity was lost or duplicated.");
+            var gain=first.TrustQuests.FindAffinityGain(Npc,"COMBAT_RECOVERY:COMBAT_DEMO_FIRST_ENCOUNTER:5");Check(gain!=null,"Existing C01 recovery source changed.");using(var h=Bind(first)){Check(!h.ui.AdvanceAfterCombat(),"C01 advanced before its own ACK.");Ack(first,gain);Check(h.ui.AdvanceAfterCombat()&&first.HalfMonthIndex==6&&first.CombatProgress.Phase==CombatFlowPhase.EndingNarration,"C01 shared recovery calendar contract failed.");Copy(first);}
+            var pending=ReadOwnedPrior("158_A_recovery_common_toast_before_resume.json","9b78fa3c33df2a793d86feff7c7a0000b74daf4063c4aceb5fb7f490097165b2");Check(pending.CombatProgress.Phase==CombatFlowPhase.AdvanceCalendar&&pending.RelationStates.GetFamiliarityOrDefault(Npc)==5,"Genuine C01 pending boundary changed.");Copy(pending);
+            var completed=ReadOwnedPrior("160_A_recovery_after_auto_ack.json","e8025275c7ef3a8413e31bed3dd0be933061774145995eec757a1fe5c5a8a273");Check(completed.HalfMonthIndex==6&&completed.CombatProgress.Phase==CombatFlowPhase.EndingNarration&&completed.RelationStates.GetFamiliarityOrDefault(Npc)==5,"Genuine C01 advanced boundary changed.");Copy(completed);
+        }
+        static RunState ReadOwnedPrior(string name,string expectedHash){string path=Path.Combine(Input,"baseline/qa_recovery_inputs",name);byte[] raw=File.ReadAllBytes(path);Check(Hash(raw)==expectedHash,"Read-only genuine QA fixture changed: "+name);Check(RunStateJsonSerializer.TryDeserialize(Encoding.UTF8.GetString(raw).TrimStart('\uFEFF'),out var run)&&run.TryUpgradeLegacyVersion(),"Genuine QA checkpoint failed: "+name);return run;}
+ static Host Fresh(int slot){
+ var run=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00");Check(run.TryInitializeProgressionProfile(ProgressionProfiles.Current),"Profile");
+ Field(run,"runId","OWNED_V28_"+Guid.NewGuid().ToString("N"));Field(run,"runSeed",31);
+ var life=new HalfMonthXpProgression(new LifeCalendar(3,5,4),run.PlayerState,catalog.IsKnownActivity,id=>ProgressionActivityRules.ResolveGrowth(catalog.FindCard(id),run.PlayerState.GrowthProfile),StatXpOverflowPolicy.Discard,costs.CreatePolicy(),id=>costs.Resolve(catalog,id));
+ for(int n=0;n<4;n++)Check(life.Plan.TrySetSlot(n,n==slot?ExplorationSlotSession.ActivityId:"ACT_REST_HOME",out _),"Plan slot");
+ run.SetLifeProgress(life.CaptureState(),0,false);Check(life.TryConfirmPlan(out _),"Confirm");run.SetLifeProgress(life.CaptureState(),0,false);
+ var h=Bind(run);for(int n=0;n<=slot;n++)Check(h.ui.ApplySlotXp(n),"Owner begin slot "+n);return h;}
+ static void Encounter(RunState r,bool nearZero){var s=r.ExplorationProgress;Field(s,"encounters",1);Field(s,"phase",ExplorationPhase.Encounter);if(nearZero)Field(s,"marginTenths",4);Check(ExplorationProgressState.Validate(r),"Declared encounter fixture");}
+ static void Retreat(){using(var h=Fresh(0)){var r=h.run;Encounter(r,false);Check(ExplorationSlotSession.BeginCombat(r,out var b,out _),"Battle");
+ while(!b.IsFinished){Check(ExplorationSlotSession.DecideCombat(r,b.TurnIndex,b.CurrentAction.Axis,-1,out _,out _),"Decide");Check(ExplorationSlotSession.RestoreCombat(r,out b,out _),"Restore");if(!b.IsFinished){Check(ExplorationSlotSession.AdvanceCombatTurn(r,out _),"Advance");Check(ExplorationSlotSession.RestoreCombat(r,out b,out _),"Replay");}}
+ Check(b.Outcome==CombatOutcome.Retreat,"Fixture must retreat");double before=r.ExplorationProgress.CurrentMargin;int loss=b.InitialComposure-b.Composure;
+ var copy=Copy(r);Check(ExplorationSlotSession.CompleteCombat(r,out _)&&ExplorationSlotSession.CompleteCombat(copy,out _),"Commit both");
+ var s=r.ExplorationProgress;Check(s.Phase==ExplorationPhase.Moving&&!s.IsFinished&&s.LastOutcome==CombatOutcome.Retreat,"Retreat must continue");Check(Math.Abs(s.CurrentMargin-Math.Max(0,before-loss))<1e-9,"Margin retained");
+ Check(h.ui.Settlement.NextSlotIndex==0&&r.HalfMonthIndex==0,"No early settlement/calendar");Check(!ExplorationSlotSession.CompleteCombat(r,out _),"No duplicate");Copy(r);Check(h.ui.AdvanceExplorationActivity(),"Continue moving/camp");Check(ExplorationProgressState.Validate(r),"Post-retreat valid");}}
+ static void Recover(int slot,bool reload){using(var initial=Fresh(slot)){var r=initial.run;Encounter(r,true);Check(ExplorationSlotSession.BeginCombat(r,out _,out _),"Zero-entry faint");Check(r.ExplorationProgress.IsFinished&&r.ExplorationProgress.LastOutcome==CombatOutcome.Faint,"Faint exits");
+ Check(initial.ui.FinishExplorationActivity(),"Owner settles once and notice");Check(initial.ui.Settlement.NextSlotIndex==slot+1,"Only current slot");
+ Check(!initial.ui.FinishExplorationRecovery(),"Notice cannot skip");if(reload)r=Copy(r);Dialogue(r);if(reload)r=Copy(r);var gain=Affinity(r);Check(!ExplorationSlotSession.CanFinishRecovery(r),"Wait affinity ACK");Ack(r,gain);if(reload)r=Copy(r);
+ using(var resumed=Bind(r)){var ui=resumed.ui;var frozen=JsonUtility.ToJson(ui.Plan);int xp=ui.Settlement.Receipts[slot].TotalAwardedXp;
+ Check(ui.FinishExplorationRecovery(),"Finish recovery: "+ui.Feedback);Check(r.HalfMonthIndex==0&&ui.HalfMonthOffset==0,"Same half");Check(ui.CurrentScreen==PlanScreen.Results,"Results");Check(ui.Settlement.NextSlotIndex==slot+1&&r.LifeProgress.ActivityHistory.SkippedSlots==0,"No skipped slots");Check(r.RelationStates.GetFamiliarityOrDefault(Npc)==1,"Marda +1");Check(ui.Settlement.Receipts[slot].TotalAwardedXp==xp,"No extra XP");Check(JsonUtility.ToJson(ui.Plan)==frozen,"Frozen plan preserved");
+ Check(!ui.FinishExplorationRecovery(),"No repeated finish");Copy(r);if(slot<3){Check(ui.ApplySlotXp(slot+1),"Next planned activity");Check(ui.Settlement.NextSlotIndex==slot+2&&r.HalfMonthIndex==0,"Remaining activity performed");Copy(r);}else Check(ui.Settlement.IsComplete,"Final slot awaits normal result review");
+ Check(RunStateFileStore.TryLoad(ui.LifeSavePath,out var disk,out _),"Real isolated disk checkpoint");Check(disk.HalfMonthIndex==0&&disk.LifeProgress.ActivityHistory.SkippedSlots==0,"Disk retains same half/no skip");}}
+ }
+ public static void Execute(){var report=new Report{unityExecuted=true,userSaveAccess=false,renderedPlaythrough=false};try{
+ string project=Path.GetFullPath(Directory.GetParent(Application.dataPath).FullName).Replace('\\','/').TrimEnd('/');
+ if(project!=Clone||Application.isPlaying||!Application.isBatchMode||Application.companyName!="UDT3_AutomatedAudit"||Application.productName!=Product)throw new Exception("Owned clone only");
+ catalog=AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");costs=AssetDatabase.LoadAssetAtPath<LifeResourceDefinition>("Assets/_UDT3/Data/System/LifeResources_Prototype.asset");
+ evidence=Path.Combine(Application.persistentDataPath,"V28",Guid.NewGuid().ToString("N"));Directory.CreateDirectory(evidence);
+ Retreat();using(var h=Fresh(0)){Encounter(h.run,true);Check(h.ui.ChooseExplorationEncounter(true),"Owner immediate rescue");Check(h.run.ExplorationProgress.Phase==ExplorationPhase.RecoveryNotice,"No extra results click");Copy(h.run);}for(int slot=0;slot<4;slot++){Recover(slot,false);Recover(slot,true);}C01Regression();report.status="PASS";
+ }catch(Exception e){report.status="FAIL";report.error=e.ToString();Debug.LogException(e);}finally{report.assertions=assertions;File.WriteAllText("N:/개인/0게임개발/UDT3/output/exploration_continue_v28_20261021/runner_result.json",JsonUtility.ToJson(report,true));EditorApplication.Exit(report.status=="PASS"?0:1);}}
+ }}
+ #endif

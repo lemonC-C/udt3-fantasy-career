@@ -1,0 +1,123 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+namespace UDT3.EditorTools
+{
+    [InitializeOnLoad]
+    public static class TitleSafePopupAudit
+    {
+        const string Key="UDT3.TitleSafePopup.";
+        const string Folder="Tools/DialogueChoicePopup_20261013/evidence";
+        static int phase,checks;
+        static double started,next;
+        static CorePresentationView view;
+        static CoreEventRunner runner;
+        static GenericChoicePopupFixture fixture;
+        static SceneUiControl clicked;
+        static string definitionPath="Assets/_UDT3/Data/CoreEvents/C05_Phase7.asset",decision,branch,choice,selectedSnapshot;
+        static Rect actualPopup,actualRetained;
+        static TitleSafePopupAudit(){if(SessionState.GetBool(Key+"Active",false))Attach();}
+        public static void Execute()
+        {
+            RoutineDialogueAudit.RequireIsolated();
+            var source=EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life),OpenSceneMode.Single);
+            var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();var fonts=flow.lifeTemplate.Typography;
+            var presentation=flow.GetComponentInChildren<FlowScenePresentation>(true);var bg=presentation.seasons?.ForMonth(3)??presentation.background;
+            var canvas=SceneUiRenderer.Find("Core").canvas.gameObject;
+            var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
+            var native=UnityEngine.Object.Instantiate(canvas);UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(native,scene);
+            var camera=new GameObject("Native title audit camera",typeof(Camera));UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(camera,scene);
+            var def=AssetDatabase.LoadAssetAtPath<CoreEventDefinition>(definitionPath);
+            var node=def.Nodes.Single(x=>x.NodeType.Value==CoreNodeTypeIds.ResponsibilityChoice);
+            var predecessor=def.Nodes.Single(x=>x.NextNodeId.Value==node.NodeId.Value);var initial=RunState.CreateDebugInitialState(def.EventId.Value,def.OpeningNodeId.Value,PlayerState.CreateLifeInitialState(0));
+            Check(DialoguePresentationResolver.TryResolve(def,initial,predecessor,out _,out var variant),"Unique retained original missing.");
+            var texts=def.FindResponsibilityChoiceSet(node.ChoiceSetId.Value).Options.Select(x=>PresentationTextResolver.Resolve(def,x.ChoiceId.Value)).ToList();
+            Check(texts.Count==4,"Production C05 has four options.");
+            var staging=JsonUtility.FromJson<StagingSource>(File.ReadAllText("Tools/C05ResonanceStaging_20261007/c05-guardian-fragment.json"));texts.Add(staging.presentationTexts.Single(x=>x.sourceId.value==staging.responsibilityOption.choiceId.value).text);
+            var five=new GameObject("Approved staging five row title safe layout");five.SetActive(false);UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(five,scene);
+            fixture=five.AddComponent<GenericChoicePopupFixture>();fixture.fonts=fonts;fixture.options=texts.ToArray();fixture.retained=DialogueTextTokenResolver.Resolve(variant.Lines[variant.Lines.Count-1].Text,initial);fixture.spoken=false;fixture.title=def.DisplayName;fixture.background=bg;
+            EditorSceneManager.CloseScene(source,true);UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);EditorSceneManager.playModeStartScene=null;EditorSceneManager.SaveScene(scene,"Assets/_UDT3/Scenes/TitleSafePopupAudit_"+Guid.NewGuid().ToString("N")+".unity");
+            SessionState.SetBool(Key+"Active",true);Attach();Show();EditorApplication.EnterPlaymode();
+        }
+        [Serializable]class StagingSource{public StagingOption responsibilityOption;public StagingText[] presentationTexts;}
+        [Serializable]class StagingOption{public StagingId choiceId;}
+        [Serializable]class StagingId{public string value;}
+        [Serializable]class StagingText{public StagingId sourceId;public string text;}
+        static void Attach(){EditorApplication.update-=Tick;EditorApplication.update+=Tick;}
+        static void Check(bool okay,string message){checks++;if(!okay)throw new InvalidOperationException(message);}
+        static void Show()=>typeof(TrainingMultiStatPlayAudit).GetMethod("ShowGameView",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{800,450});
+        static SceneUiControl[] Nodes()=>SceneUiRenderer.Find("Core").GetComponentsInChildren<SceneUiControl>(false);
+        static void Validate(Rect popup,Rect retained,int count)
+        {
+            Check(Screen.width==800&&Screen.height==450,"Actual 800x450 viewport required.");
+            Check(popup.yMin>=84 && !popup.Overlaps(new Rect(32,20,1056,44)) && !popup.Overlaps(retained),"Popup overlaps title or approved retained panel.");
+            var nodes=Nodes();var rows=nodes.Where(x=>x.button!=null&&x.key.Contains("ChoicePopupOption")).ToArray();Check(rows.Length==count,"Native choice count changed.");
+            foreach(var r in rows){Check(r.label.preferredHeight<=r.label.rectTransform.rect.height+2,"Native choice text clipped.");var c=new Vector3[4];r.GetComponent<RectTransform>().GetWorldCorners(c);Check(c.All(p=>p.x>=-1&&p.x<=801&&p.y>=-1&&p.y<=451),"Choice row outside viewport.");}
+            Check(nodes.Any(x=>x.label!=null&&x.label.text==runner.CoreEvent.DisplayName),"Core title not shown natively.");
+            Check(nodes.Any(x=>x.label!=null&&x.label.text==fixture.retained),"Approved retained text not shown.");
+        }
+        static bool Png(string name){string path=Folder+"/"+name+".png";if(!File.Exists(path))return false;byte[] b=File.ReadAllBytes(path);if(b.Length<24)return false;Check((b[16]<<24|b[17]<<16|b[18]<<8|b[19])==800&&(b[20]<<24|b[21]<<16|b[22]<<8|b[23])==450,"Wrong actual capture dimensions.");return true;}
+        static void Tick()
+        {
+            try
+            {
+                if(!SessionState.GetBool(Key+"Active",false)||!EditorApplication.isPlaying)return;EditorApplication.QueuePlayerLoopUpdate();SceneUiRenderer.CaptureHierarchy=false;
+                if(view==null)
+                {
+                    fixture=UnityEngine.Object.FindObjectsByType<GenericChoicePopupFixture>(FindObjectsInactive.Include).Single();phase=checks=0;started=EditorApplication.timeSinceStartup;Show();
+                    var def=AssetDatabase.LoadAssetAtPath<CoreEventDefinition>(definitionPath);var go=new GameObject("Actual C05 title safe Native");go.SetActive(false);
+                    runner=go.AddComponent<CoreEventRunner>();Check(runner.TryInitializeMemorySession(def,RunState.CreateDebugInitialState(def.EventId.Value,def.OpeningNodeId.Value,PlayerState.CreateLifeInitialState(0)),out var reason),reason);
+                    view=go.AddComponent<CorePresentationView>();view.BindRunner(runner,fixture.fonts);view.SetPresentationBackgroundSprite(fixture.background);view.SetPresentationBackground(fixture.background.texture);
+                    typeof(CorePresentationView).GetField("charactersPerSecond",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(view,1f);go.SetActive(true);
+                }
+                Check(EditorApplication.timeSinceStartup-started<40,"Narrow title layout audit timed out.");
+                if(phase==0)
+                {
+                    if(!view.IsSceneInteractionReady)return;
+                    var node=runner.CoreEvent.FindNode(runner.RunState.CurrentNodeId.Value);
+                    if(node.NodeType.Value!=CoreNodeTypeIds.ResponsibilityChoice){view.StepTextReveal(10000,false);view.TryAdvancePresentation();return;}
+                    if(!view.IsChoicePopupReady||view.DrawCount<3)return;
+                    Validate(view.ChoicePopupRect,view.PresentedRetainedPanelRect,4);Check(view.AreChoicePopupTextsFitting,"Actual Core 4 fit diagnostic failed.");actualPopup=view.ChoicePopupRect;actualRetained=view.PresentedRetainedPanelRect;
+                    decision=node.NodeId.Value;var option=runner.CoreEvent.FindResponsibilityChoiceSet(node.ChoiceSetId.Value).Options[0];branch=option.BranchId;choice=option.ChoiceId.Value;
+                    ScreenCapture.CaptureScreenshot(Folder+"/core-C05-responsibility4-title-safe-800x450.png");phase=1;return;
+                }
+                if(phase==1)
+                {
+                    if(!Png("core-C05-responsibility4-title-safe-800x450"))return;clicked=Nodes().First(x=>x.button!=null&&x.key.Contains("ChoicePopupOption"));clicked.button.onClick.Invoke();next=EditorApplication.timeSinceStartup+.15;phase=2;return;
+                }
+                if(phase==2)
+                {
+                    if(EditorApplication.timeSinceStartup<next||view.CurrentLineCount==0)return;
+                    Check(runner.RunState.CurrentNodeId.Value!=decision&&runner.RunState.ActiveCoreEventState.ChosenResponsibilityId.Value==choice&&runner.RunState.JobEvidenceState.PrimarySelections.Count==1,"Actual Native selection not exactly once.");
+                    Check(!view.IsChoicePopupOpen&&view.CurrentLineIndex==0&&!view.IsTextComplete,"Selection skipped its first authored response.");
+                    var node=runner.CoreEvent.FindNode(runner.RunState.CurrentNodeId.Value);Check(DialoguePresentationResolver.TryResolve(runner.CoreEvent,runner.RunState,node,out _,out var variant),"Selected reply original missing.");
+                    string source=string.Join("\n",variant.Lines.Take(view.CurrentGroupEndIndex+1).Select(x=>DialogueTextTokenResolver.Resolve(x.Text,runner.RunState)));Check(view.CurrentText==source,"Selected first reply differs from original.");
+                    selectedSnapshot=JsonUtility.ToJson(runner.RunState);Check(!view.TrySelectResponsibility(branch)&&selectedSnapshot==JsonUtility.ToJson(runner.RunState),"Duplicate selection changed state.");clicked.button.onClick.Invoke();next=EditorApplication.timeSinceStartup+.08;phase=3;return;
+                }
+                if(phase==3)
+                {
+                    if(EditorApplication.timeSinceStartup<next)return;Check(selectedSnapshot==JsonUtility.ToJson(runner.RunState)&&view.CurrentLineIndex==0&&!view.IsTextComplete,"Stale Native click skipped/duplicated the response.");view.gameObject.SetActive(false);fixture.gameObject.SetActive(true);next=EditorApplication.timeSinceStartup+.3;phase=4;return;
+                }
+                if(phase==4)
+                {
+                    if(EditorApplication.timeSinceStartup<next||fixture.DrawCount<2)return;Validate(fixture.Popup,fixture.Retained,5);Check(fixture.TextsFit,"Generic approved 5 fit diagnostic failed.");ScreenCapture.CaptureScreenshot(Folder+"/layout-five-staging-text-title-safe-800x450.png");phase=5;return;
+                }
+                if(!Png("layout-five-staging-text-title-safe-800x450"))return;
+                File.WriteAllText(Folder+"/title-safe-popup-report.json",JsonUtility.ToJson(new Report{status="PASS",checks=checks,actualFourPopup=actualPopup,actualRetained=actualRetained,pureFivePopup=fixture.Popup,pureFiveRetained=fixture.Retained,titleRect=new Rect(32,20,1056,44),actualResponsibilityChoice=choice,selectedFirstReplyNode=runner.RunState.CurrentNodeId.Value,selectionAndJobEvidenceCount=runner.RunState.JobEvidenceState.PrimarySelections.Count,saveVersion=RunState.CurrentSaveVersion},true));
+                SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;typeof(TrainingMultiStatPlayAudit).GetMethod("RestoreEditor",BindingFlags.Static|BindingFlags.NonPublic)?.Invoke(null,null);Debug.Log("[UDT3] TITLE SAFE POPUP AUDIT PASS | Checks:"+checks);EditorApplication.Exit(0);
+            }
+            catch(Exception e){SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;Debug.LogError("[UDT3] TITLE SAFE POPUP AUDIT FAIL | Phase:"+phase+" | "+e);typeof(TrainingMultiStatPlayAudit).GetMethod("RestoreEditor",BindingFlags.Static|BindingFlags.NonPublic)?.Invoke(null,null);EditorApplication.Exit(1);}
+        }
+        [Serializable]class Report{public string status,actualResponsibilityChoice,selectedFirstReplyNode;public int checks,selectionAndJobEvidenceCount,saveVersion;public Rect actualFourPopup,actualRetained,pureFivePopup,pureFiveRetained,titleRect;}
+    }
+}
+#endif

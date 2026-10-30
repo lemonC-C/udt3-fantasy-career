@@ -1,0 +1,73 @@
+#if UNITY_EDITOR
+using System;using System.IO;using System.Collections.Generic;using System.Reflection;using UnityEditor;using UnityEngine;using UDT3.Core;using UDT3.State;using UDT3.Runtime;using UDT3.ExplorationPreview;
+public static class RuntimeGrowthV73 {
+const string O="N:/개인/0게임개발/UDT3/output/runtime_growth_replay_v73_20261023/";const BindingFlags B=BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public;
+[Serializable]class Row{public string npc;public int halfMonth,slot;public string activity;public int affinity,gold,fatigue,energy;public int xp;public string quest;}
+[Serializable]class Result{public bool pass;public int assertions;public string error,scope="Current runtime XP/resource/calendar/affinity plus actual quest exploration; declared successful visit completion, no core/absence/story or native UI replay";public List<Row> activities=new List<Row>();public List<string> checkpoints=new List<string>();}
+static Result report=new Result();static ActivityPlanCatalog catalog;static LifeCalendar calendar;static LifeResourceDefinition resources;static void Check(bool v,string why){report.assertions++;if(!v)throw new Exception(why);}
+static void Save(RunState run,string name){Check(RunStateJsonSerializer.TrySerialize(run,out var json),"Serialize grown state");Check(RunStateJsonSerializer.TryDeserialize(json,out var copy),"Reload grown state");File.WriteAllText(O+name+".json",json);}
+static int Node(PreviewMapId f,int x,int y)=>(int)f*960+y*40+x;static PreviewMapId Field(int n)=>(PreviewMapId)(n/960);static int X(int n)=>n%40;static int Y(int n)=>n%960/40;
+static readonly Vector2Int[] D={Vector2Int.up,Vector2Int.right,Vector2Int.down,Vector2Int.left};
+static bool Next(int node,Vector2Int d,out int next){var f=Field(node);int x=X(node)+d.x,y=Y(node)+d.y;next=0;if(x<0||y<0||x>=40||y>=24){if(!ExplorationPreviewMap.IsExitCell(f,X(node),Y(node),out var side)||!((side==PreviewExit.North&&d.y==1)||(side==PreviewExit.South&&d.y==-1)||(side==PreviewExit.East&&d.x==1)||(side==PreviewExit.West&&d.x==-1))||!ExplorationPreviewMap.TryExit(f,side,out f)||f==PreviewMapId.Village)return false;var opposite=side==PreviewExit.North?PreviewExit.South:side==PreviewExit.South?PreviewExit.North:side==PreviewExit.East?PreviewExit.West:PreviewExit.East;var p=ExplorationPreviewMap.SpawnForEntry(f,opposite);x=Mathf.FloorToInt(p.x);y=Mathf.FloorToInt(p.y);}if(!ExplorationPreviewMap.IsWalkable(f,x,y,3))return false;next=Node(f,x,y);return true;}
+
+static List<Vector2Int> Nearest(int start,Func<int,bool> goal){var prev=new Dictionary<int,int>();var dirs=new Dictionary<int,Vector2Int>();var queue=new Queue<int>();prev[start]=start;queue.Enqueue(start);int found=-1;while(queue.Count>0){int n=queue.Dequeue();if(goal(n)){found=n;break;}foreach(var d in D)if(Next(n,d,out var v)&&!prev.ContainsKey(v)){prev[v]=n;dirs[v]=d;queue.Enqueue(v);}}if(found<0)return null;var result=new List<Vector2Int>();for(int n=found;n!=start;n=prev[n])result.Add(dirs[n]);result.Reverse();return result;}
+static int Duration(HalfMonthXpProgression life,int slot){int days=calendar.DaysInMonth(life.CurrentDate.Month),start=life.CurrentDate.Half==1?1:16,end=life.CurrentDate.Half==1?15:days,count=0;for(int day=start;day<=end;day++)if(UDT3.DebugTools.HalfMonthPlanPlayTest.CalendarSlotForDay(day,days)==slot)count++;Check(count==3||count==4,"Real calendar slot duration");return count*24;}
+static void Sync(RunState run,HalfMonthXpProgression life){run.SetLifeProgress(life.CaptureState(),life.HalfMonthOffset,false);}
+static void Explore(RunState run,HalfMonthXpProgression life,TrustQuestDefinition q,int slot){
+ typeof(TrustQuestState).GetMethod("SetExplorationTarget",B).Invoke(run.TrustQuests,new object[]{life.HalfMonthOffset,slot,q.RegionId});Sync(run,life);Check(ManualExplorationSession.Begin(run,slot,Duration(life,slot),out var why),why);
+ var station=PreparedQuestCollection.Find(q.QuestId);PreviewMapId target=station!=null?station.Field:q.RegionId=="W1"?PreviewMapId.WestPasture:q.RegionId=="E3"?PreviewMapId.Lake:q.RegionId=="E2"?PreviewMapId.EastForestEasy:q.RegionId=="S2"?PreviewMapId.Wilderness:PreviewMapId.DividedSea;
+ var route=new List<Vector2Int>();int index=0,guard=0;bool returnEarly=false;
+ while(!run.ExplorationProgress.IsFinished&&guard++<10000){var state=run.ExplorationProgress;
+ if(state.EncounterPending){Check(ExplorationSlotSession.BeginCombat(run,out _,out why),why);continue;}
+ if(state.InCombat){Check(ExplorationSlotSession.RestoreCombat(run,out var battle,out why),why);if(battle.IsFinished)Check(ExplorationSlotSession.CompleteCombat(run,out why),why);else if(battle.AwaitingAdvance)Check(ExplorationSlotSession.AdvanceCombatTurn(run,out why),why);else Check(ExplorationSlotSession.TryEscapeCombat(run,battle.TurnIndex,out _,out why),why);continue;}
+ if(state.CurrentMargin<1){Check(ExplorationSlotSession.Camp(run,out why),why);continue;}
+ var map=state.MapState;int here=Node(map.Field,map.TileX,map.TileY);
+ if(station!=null&&PreparedQuestCollection.CanCollect(run,q.QuestId,out _))while(PreparedQuestCollection.CanCollect(run,q.QuestId,out _))Check(PreparedQuestCollection.TryCollect(run,q.QuestId,out _,out why),why);
+ bool enough=run.TrustQuests.GetQuantity(q.ResourceId)>=q.Quantity||returnEarly;
+ if(index>=route.Count){
+ if(enough){if(ManualExplorationSession.IsVillageReturnStep(run,0,-1)||ManualExplorationSession.IsVillageReturnStep(run,0,1)||ManualExplorationSession.IsVillageReturnStep(run,1,0)||ManualExplorationSession.IsVillageReturnStep(run,-1,0)){foreach(var d in D)if(ManualExplorationSession.IsVillageReturnStep(run,d.x,d.y)){Check(ManualExplorationSession.ReturnThroughVillageExit(run,d.x,d.y,out why),why);break;}continue;}
+ route=Nearest(here,n=>{foreach(var d in D){if(!ExplorationPreviewMap.IsExitCell(Field(n),X(n),Y(n),out var exit))continue;bool edge=(exit==PreviewExit.North&&d.y==1&&Y(n)==23)||(exit==PreviewExit.South&&d.y==-1&&Y(n)==0)||(exit==PreviewExit.East&&d.x==1&&X(n)==39)||(exit==PreviewExit.West&&d.x==-1&&X(n)==0);if(edge&&ExplorationPreviewMap.TryExit(Field(n),exit,out var f)&&f==PreviewMapId.Village)return true;}return false;});
+ }else if(station!=null){var at=PreparedQuestCollection.Tile(station,3);route=Nearest(here,n=>Field(n)==target&&X(n)==at.x&&Y(n)==at.y);}
+ else route=Nearest(here,n=>Field(n)==target&&!System.Linq.Enumerable.Contains(map.SurveyedCells,ExplorationMapState.CellKey((int)Field(n),X(n),Y(n))));
+ if(route==null&&!enough&&station==null){returnEarly=true;route=new List<Vector2Int>();index=0;continue;}Check(route!=null,"Connected route to station or village");index=0;Check(route.Count>0,"Nonempty next exploration path");}
+ int before=state.MovedTiles;Check(ManualExplorationSession.Move(run,route[index].x,route[index].y,out why),why);if(state.MovedTiles>before)index++;
+ }
+ Check(guard<10000,"Finite quest outing");Check(life.Settlement.TryResolveExplorationSlot(slot,run.ExplorationProgress.AwardedXp,out var fail),fail.ToString());
+}
+public static void Execute(){try{
+ Check(Application.productName=="RuntimeGrowthV73","Owned clone");catalog=AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");calendar=AssetDatabase.LoadAssetAtPath<LifeCalendarDefinition>("Assets/_UDT3/Data/System/LifeCalendar.asset").CreateCalendar();resources=AssetDatabase.LoadAssetAtPath<LifeResourceDefinition>("Assets/_UDT3/Data/System/LifeResources_Prototype.asset");catalog.Validate();
+ foreach(var targetId in new[]{TrustQuestDefinitions.GaiusThirdQuestId,TrustQuestDefinitions.BenaiahThirdQuestId,TrustQuestDefinitions.RhodaThirdQuestId}){
+ var third=TrustQuestDefinitions.Find(targetId);var second=TrustQuestDefinitions.Find(third.PreviousQuestId);var first=TrustQuestDefinitions.Find(second.PreviousQuestId);var player=PlayerState.CreateLifeInitialState(0);Check((bool)typeof(PlayerState).GetMethod("BindGrowthProfile",B).Invoke(player,new object[]{ProgressionProfiles.Current}),"Current new game profile");var run=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00",player);typeof(RunState).GetField("runSeed",B).SetValue(run,20261023);var life=new HalfMonthXpProgression(calendar,player,catalog.IsKnownActivity,id=>ProgressionActivityRules.ResolveGrowth(catalog.FindCard(id),player.GrowthProfile),StatXpOverflowPolicy.Discard,resources.CreatePolicy(),id=>resources.Resolve(catalog,id));
+ life.SetActivityAvailability(id=>ActivityAccessEvaluator.IsAvailable(catalog.FindCard(id),player,run.MemoryState,run.RelationStates,run.RoutineDialogue,life.HalfMonthOffset,run.TrustQuests));
+ PlanActivityCard visit=null;foreach(var card in catalog.Cards)if(card.ModeId.Value=="VISIT"&&card.OwnerNpcId.Value==third.NpcId){visit=card;break;}Check(visit!=null,"Visit card");Sync(run,life);
+ bool done=false;
+ for(int half=0;half<110&&!done;half++){
+ Check(TrustQuestService.SynchronizeArrivals(run,"calendar:"+half,out _,out _),"Arrival sync");TrustQuestDefinition pending=run.TrustQuests.IsAvailable(first.QuestId)?first:run.TrustQuests.IsAvailable(second.QuestId)?second:null;
+ if(pending!=null)Check(TrustQuestService.TryMarkRead(run,pending.QuestId,out _),"Read request");
+ var ids=new[]{"ACT_TRAIN_SELF_STAMINA_BASIC","ACT_TRAIN_SELF_AGILITY_BASIC",visit.ActivityId.Value,"ACT_REST_HOME"};if(pending!=null)ids[1]=ExplorationSlotSession.ActivityId;
+ for(int i=0;i<4;i++)Check(life.Plan.TrySetSlot(i,ids[i],out _),"Set real activity");Check(life.TryConfirmPlan(out var why),"Confirm resources: "+why);Sync(run,life);
+ for(int slot=0;slot<4;slot++){
+ if(ids[slot]==ExplorationSlotSession.ActivityId)Explore(run,life,pending,slot);
+ Check(life.TryApplySlot(life.Plan,slot,out var receipt,out why),"Apply real XP/resources:"+why);Sync(run,life);
+ if(ids[slot]==visit.ActivityId.Value)Check(TrustQuestService.TryRecordScheduledAffinity(run,third.NpcId,4,half*4+slot,"VISIT_GREETING:"+half+":"+slot+":"+third.NpcId,out _,out _),"Declared successfully completed visit, current host gain4");
+ if(ids[slot]==ExplorationSlotSession.ActivityId){Check(ExplorationSlotSession.MarkSettled(run,out var reason),reason);if(run.ExplorationProgress.LastOutcome==CombatOutcome.Faint){Check(ExplorationSlotSession.BeginRecovery(run,out reason),reason);Check(ExplorationSlotSession.AdvanceRecoveryNotice(run,out reason),reason);Check(ExplorationSlotSession.CompleteRecoveryDialogue(run,out reason),reason);var gain=run.TrustQuests.FindAffinityGain(ExplorationSlotSession.RecoveryNpcId,run.ExplorationProgress.RecoveryOccurrenceId);Check(TrustQuestService.TryAcknowledgeAffinity(run,gain.ReceiptId,out reason),reason);Check(ExplorationSlotSession.FinishRecovery(run,out reason),reason);}}
+ report.activities.Add(new Row{npc=third.NpcId,halfMonth=half,slot=slot,activity=ids[slot],affinity=run.RelationStates.Find(third.NpcId)?.Familiarity??0,gold=player.Gold,fatigue=player.Fatigue,energy=player.EnergyBudgetCurrent,xp=receipt.TotalAwardedXp,quest=pending?.QuestId});
+ }
+ if(pending!=null&&run.TrustQuests.GetQuantity(pending.ResourceId)>=pending.Quantity){var context=new TrustQuestHandoverContext(run.RunId,pending.NpcId,pending.HandoverSceneId,"handover:"+half,true,true);Check(TrustQuestService.TryComplete(run,pending.QuestId,context,run.TrustQuests.InventoryRevision,out _,out var reason),reason);}
+ Check(TrustQuestService.SynchronizeArrivals(run,"end:"+half,out _,out _),"End arrival");
+ foreach(var gain in run.TrustQuests.AffinityGains)Check(TrustQuestService.TryAcknowledgeAffinity(run,gain.ReceiptId,out _),"Review feedback");
+ Save(run,third.NpcId+"_latest");
+ if(run.TrustQuests.IsAvailable(third.QuestId)){Check(run.RelationStates.Find(third.NpcId).Familiarity>=90&&run.TrustQuests.GetTrustStars(third.NpcId)==2,"Earned prerequisites and affinity90");Save(run,targetId+"_grown");report.checkpoints.Add(targetId+"_grown.json");
+ Check(life.TryStartNextPlan(life.Plan,out var nextFailure),"Start earned north plan:"+nextFailure);Sync(run,life);
+ foreach(var arrival in run.TrustQuests.Arrivals){Check(TrustQuestService.TryAcknowledgeArrival(run,arrival.QuestId,out _),"Review prior arrival");}
+ Check(TrustQuestService.TryMarkRead(run,third.QuestId,out _),"Read north quest");
+ typeof(TrustQuestState).GetMethod("SetExplorationTarget",B).Invoke(run.TrustQuests,new object[]{life.HalfMonthOffset,0,third.RegionId});
+ for(int i=0;i<4;i++)Check(life.Plan.TrySetSlot(i,i==0?ExplorationSlotSession.ActivityId:"ACT_REST_HOME",out _),"North plan slot");Check(life.TryConfirmPlan(out var nextConfirm),"Confirm north plan:"+nextConfirm);Sync(run,life);Check(ManualExplorationSession.Begin(run,0,Duration(life,0),out var northReason),northReason);Save(run,targetId+"_station_fixture");done=true;break;}
+ Check(life.TryStartNextPlan(life.Plan,out var calendarFailure),"Advance earned calendar:"+calendarFailure);Sync(run,life);
+ }
+ Check(done,"Reach third quest within calendar");
+ }
+ report.pass=true;
+}catch(Exception e){report.error=e.ToString();}File.WriteAllText(O+"growth_result.json",JsonUtility.ToJson(report,true));EditorApplication.Exit(report.pass?0:1);}
+}
+#endif

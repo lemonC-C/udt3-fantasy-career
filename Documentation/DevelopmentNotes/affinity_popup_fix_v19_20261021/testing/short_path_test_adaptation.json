@@ -1,0 +1,15 @@
+{
+  "scope": "QA-only Windows path-length correction; production unchanged",
+  "beforeSha256": "bcd454105c44045c0220ec63cdd266b3966566a315844e77193f21acd52d0c5b",
+  "afterSha256": "a6b6712c008dfaec3df070d8567e8e2f98ab8b627ac649a602a5721f57a05498",
+  "replacements": [
+    {
+      "old": "Path.Combine(persistent, \"V19SelectedSaveAudit\", Guid.NewGuid().ToString(\"N\"))",
+      "new": "Path.Combine(persistent, \"V19S\", Guid.NewGuid().ToString(\"N\").Substring(0,8))"
+    },
+    {
+      "old": "Path.Combine(evidence, label + \"_\" + Guid.NewGuid().ToString(\"N\"))",
+      "new": "Path.Combine(evidence, \"c\" + cases.Count.ToString(\"D2\") + \"_\" + Guid.NewGuid().ToString(\"N\").Substring(0,8))"
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "status": "PRE_IMPLEMENTATION_SOURCE_ORACLE_NOT_EXECUTION",
+  "source": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\Npc13SituationTests\\SCRIBE_STAGE0_ROUTINE_A.json",
+  "sha256": "cb02c7690a9aaaef6b8992b2a32faef16f3cc2580c3610681d6764343ac8b7ae",
+  "source_graph": {
+    "schemaVersion": 1,
+    "contentVersion": 1,
+    "sceneId": "DLG_SCRIBE_STAGE0_ROUTINE_A",
+    "npcId": "NPC_SCRIBE",
+    "activityId": "ACT_VISIT_SCRIBE",
+    "openingNodeId": "N_SCRIBE_STAGE0_ROUTINE_A_OPEN",
+    "requiredStage": 0,
+    "requiresKnownFirstGeneralConversation": false,
+    "completionGlobalTagId": "",
+    "repeatable": true,
+    "choiceFree": false,
+    "avoidImmediateRepeat": false,
+    "requiredCompletedSceneId": "DLG_SCRIBE_FIRST_VISIT",
+    "situationTitle": "날짜도 한 줄",
+    "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n바룩이 짧은 글 아래에 날짜를 덧붙인다.\n내용보다 날짜 적는 데 시간이 더 드는 날도 있지.\n적을 때 확인해두는 편이 낫더군.",
+    "requiredVisitOrdinal": 1,
+    "nodes": [
+      {
+        "nodeId": "N_SCRIBE_STAGE0_ROUTINE_A_OPEN",
+        "kind": "Lines",
+        "lines": [
+          {
+            "speakerKind": "Narration",
+            "speakerId": "",
+            "speakerLabel": "",
+            "text": "바룩이 짧은 글 아래에 날짜를 덧붙인다."
+          },
+          {
+            "speakerKind": "Dialogue",
+            "speakerId": "NPC_SCRIBE",
+            "speakerLabel": "바룩",
+            "text": "내용보다 날짜 적는 데 시간이 더 드는 날도 있지."
+          },
+          {
+            "speakerKind": "Dialogue",
+            "speakerId": "NPC_SCRIBE",
+            "speakerLabel": "바룩",
+            "text": "적을 때 확인해두는 편이 낫더군."
+          }
+        ],
+        "choices": [],
+        "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_A_CHOICE"
+      },
+      {
+        "nodeId": "N_SCRIBE_STAGE0_ROUTINE_A_CHOICE",
+        "kind": "Choice",
+        "lines": [],
+        "choices": [
+          {
+            "choiceId": "CH_SCRIBE_STAGE0_ROUTINE_A_OPTION_01",
+            "text": "나중에 찾을 때 도움이 되겠네요.",
+            "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_A_REPLY_01"
+          },
+          {
+            "choiceId": "CH_SCRIBE_STAGE0_ROUTINE_A_OPTION_02",
+            "text": "날짜를 모르는 기록은 어떻게 해요?",
+            "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_A_REPLY_02"
+          },
+          {
+            "choiceId": "CH_SCRIBE_STAGE0_ROUTINE_A_OPTION_03",
+            "text": "저도 오늘 본 일을 한 줄 적어보고 싶어요.",
+            "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_A_REPLY_03"
+          }
+        ],
+        "nextNodeId": ""
+      },
+      {
+        "nodeId": "N_SCRIBE_STAGE0_ROUTINE_A_REPLY_01",
+        "kind": "Lines",
+        "lines": [
+          {
+            "speakerKind": "Dialogue",
+            "speakerId": "PLAYER",
+            "speakerLabel": "나",
+            "text": "나중에 찾을 때 도움이 되겠네요."
+          },
+          {
+            "speakerKind": "Dialogue",
+            "speakerId": "NPC_SCRIBE",
+            "speakerLabel": "바룩",
+            "text": "응. 같은 말이 여러 번 나와도 시점은 다르니까."
+          },
+          {
+            "speakerKind": "Dialogue",
+            "speakerId": "NPC_SCRIBE",
+            "speakerLabel": "바룩",
+            "text": "그 차이를 남겨두는 거야."
+          }
+        ],
+        "choices": [],
+        "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_A_CLOSE"
+      },
+      {
+        "nodeId": "N_SCRIBE_STAGE0_ROUTINE_A_REPLY_02",
+        "kind": "Lines",
+        "lines": [
+          {
+            "speakerKind": "Dialogue",
+            "speakerId": "PLAYER",
+            "speakerLabel": "나",
+            "text": "날짜를 모르는 기록은 어떻게 해요?"
+          },
+          {
+            "speakerKind": "Dialogue",
+            "speakerId": "NPC_SCRIBE",
+            "speakerLabel": "바룩",
+            "text": "모른다고 적어."
+          },
+          {
+            "speakerKind": "Dialogue",
+            "speakerId": "NPC_SCRIBE",
+            "speakerLabel": "바룩",
+            "text": "그럴듯한 날짜를 내가 붙이진 않아."
+          }
+        ],
+        "choices": [],
+        "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_A_CLOSE"
+      },
+      {
+        "nodeId": "N_SCRIBE_STAGE0_ROUTINE_A_REPLY_03",
+        "kind": "Lines",
+        "lines": [
+          {
+            "speakerKind": "Dialogue",
+            "speakerId": "PLAYER",
+            "speakerLabel": "나",
+            "text": "저도 오늘 본 일을 한 줄 적어보고 싶어요."
+          },
+          {
+            "speakerKind": "Dialogue",
+            "speakerId": "NPC_SCRIBE",
+            "speakerLabel": "바룩",
+            "text": "좋지. 무슨 말부터 적고 싶은지 생각해봐."
+          },
+          {
+            "speakerKind": "Dialogue",
+            "speakerId": "NPC_SCRIBE",
+            "speakerLabel": "바룩",
+            "text": "네 이야기는 네 문장으로 남겨도 돼."
+          }
+        ],
+        "choices": [],
+        "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_A_CLOSE"
+      },
+      {
+        "nodeId": "N_SCRIBE_STAGE0_ROUTINE_A_CLOSE",
+        "kind": "End",
+        "lines": [
+          {
+            "speakerKind": "Narration",
+            "speakerId": "",
+            "speakerLabel": "",
+            "text": "바룩이 마른 종이를 따로 놓는다."
+          }
+        ],
+        "choices": [],
+        "nextNodeId": ""
+      }
+    ],
+    "authoringMetadata": {
+      "sourceLabel": "BARUCH-S0A",
+      "sourceTextSha256": "e8be6d39840a38aaf91fb3e8292691c758d98732410771c3fb6715aecd6991e2",
+      "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+      "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+      "context": "Explicit situation test only",
+      "notes": []
+    }
+  },
+  "existing_production_definitions": [
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\RoutineDialogues\\BaruchFirstVisit.json",
+      "sha256": "e51313869dbdc454580404b6f0485ec0506dea5523bdaaa2d01f3fd506958163",
+      "sceneId": "DLG_SCRIBE_FIRST_VISIT"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\RoutineDialogues\\BenFirstVisit.json",
+      "sha256": "5c0ecd520fc1394143dc9a6254f9567069936bc34bb4687eb34054edf6fe6426",
+      "sceneId": "DLG_GUARD_FIRST_VISIT"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\RoutineDialogues\\EthanFirstVisit.json",
+      "sha256": "e5850c8e3b0d8ebafeb8b594fa6a3b721f761897abe722d3a7363ed8d83238af",
+      "sceneId": "DLG_HUNTER_FIRST_VISIT"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\RoutineDialogues\\GaiusFirstVisit.json",
+      "sha256": "4365b9926a5b3ee1434f9b06d619cd22b1eb7bed398455f1206daf26f5cf9d52",
+      "sceneId": "DLG_COACHMAN_FIRST_VISIT"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\RoutineDialogues\\GaiusRoutineAfterFirstTrust.json",
+      "sha256": "7e06812af5c1cfbc62a3e6b120089bfc300921f5655804e16427daf47e5ace5e",
+      "sceneId": "DLG_COACHMAN_ORDINARY_REVISIT_TRUST_01"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\RoutineDialogues\\GaiusRoutineHorseRest.json",
+      "sha256": "6cd63c4e1907b1ae347ca5734c741ffed42b55246608152a1c76456512891026",
+      "sceneId": "DLG_COACHMAN_ORDINARY_REVISIT_03_HORSE_REST"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\RoutineDialogues\\GaiusRoutineRope.json",
+      "sha256": "d12dcffb76162b4943f931dc5ba09f9d38e5f3d17e489cc3a7212633d359534e",
+      "sceneId": "DLG_COACHMAN_ORDINARY_REVISIT_01_ROPE"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\RoutineDialogues\\GaiusRoutineWheel.json",
+      "sha256": "e0bc6530b38b4fb8b287386ff35646b3923ce18066fdf5ec67f7bf8b52ed68d5",
+      "sceneId": "DLG_COACHMAN_ORDINARY_REVISIT_02_WHEEL"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\RoutineDialogues\\HuramFirstVisit.json",
+      "sha256": "c2eaed4b1122a5a760d4ad90cb11ae51fd0a44ede9d8ec1e5cd07f0aa65c4f2f",
+      "sceneId": "DLG_BLACKSMITH_FIRST_VISIT"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\RoutineDialogues\\IdroFirstVisit.json",
+      "sha256": "5b7b220fa1a79686d53140d61ae20f3e004dc6a511315192f3ff846b21104ca7",
+      "sceneId": "DLG_CHIEF_FIRST_VISIT"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\RoutineDialogues\\JoannaFirstVisit.json",
+      "sha256": "9bf42b30b67359a09c9d2e97fb4cc9490f36f926d17baa8cb97fa685ebb506ae",
+      "sceneId": "DLG_STOREKEEPER_FIRST_VISIT"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\RoutineDialogues\\LydiaFirstVisit.json",
+      "sha256": "05ddf190958805fc47223389e8f629bbc2972a54773b836e664cbfb1bbefbc29",
+      "sceneId": "DLG_MERCHANT_FIRST_VISIT"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\RoutineDialogues\\MarthaFirstVisit.json",
+      "sha256": "e1af81084f13f82243a84a4eee172ed22b1ff18c9503f27354f672aa2106c0b5",
+      "sceneId": "DLG_INNKEEPER_FIRST_VISIT"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\RoutineDialogues\\PhoebeFirstVisit.json",
+      "sha256": "812d2b077fdaa4bf6dcfe37db3dd18f6d136c07fd03d02e062ca31a32ce1c6e3",
+      "sceneId": "DLG_HERBALIST_FIRST_VISIT"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\RoutineDialogues\\RhodaFirstVisit.json",
+      "sha256": "05ccac9b119fea5ce68aadd77842a9cbcb37e78ad460da363c955085ca333cf7",
+      "sceneId": "DLG_MUSICIAN_FIRST_VISIT"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\RoutineDialogues\\TabithaFirstVisit.json",
+      "sha256": "e5f43e5334ae54e7617c65cc256a32335f040a74c176bb615a1b51d6ba31a0e7",
+      "sceneId": "DLG_TAILOR_FIRST_VISIT"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\RoutineDialogues\\TitusFirstVisit.json",
+      "sha256": "419f2243129d90ace0c2849e80302baad2ec8cc332d5a0335aba13d334ae577e",
+      "sceneId": "DLG_INSTRUCTOR_FIRST_VISIT"
+    }
+  ],
+  "source_hashes": {
+    "Runtime/RoutineDialogueSession.cs": "7021e8f5d428a77a038038604069a3efaaddd6194dda6f619bc1a7b0c4b774cd",
+    "Runtime/RoutineDialogueAutoSelector.cs": "9d87ed73e78fc3b721adb2dc4a26f1d4000e494c58830dd24cbe690f3d15106e",
+    "Runtime/RoutineVisitFacts.cs": "d53f854dcbe2115034f7f6bde5302d3c88847108aeb5d5363cf021196c53cfa8",
+    "State/RoutineDialogueState.cs": "b55965e3de92dbce4ec485205af8f69f4980b926cf7bce151372553de1c2952d",
+    "Core/RoutineDialogueDefinition.cs": "6b76693d79bdddd6bb6ae5fa2b71ca38648f6b27346d1152be143cb30ec863c4",
+    "Debug/HalfMonthPlanPlayTest.RoutineDialogue.cs": "314684c6b2a18a0d811cfff520581aba78b72311425b111265ac97f3be5b9150"
+  },
+  "approved_choice_ids": [
+    "CH_SCRIBE_STAGE0_ROUTINE_A_OPTION_01",
+    "CH_SCRIBE_STAGE0_ROUTINE_A_OPTION_02",
+    "CH_SCRIBE_STAGE0_ROUTINE_A_OPTION_03"
+  ],
+  "approved_choice_texts": [
+    "나중에 찾을 때 도움이 되겠네요.",
+    "날짜를 모르는 기록은 어떻게 해요?",
+    "저도 오늘 본 일을 한 줄 적어보고 싶어요."
+  ],
+  "negative_scope": [
+    "No Baruch trust quest registered",
+    "No new work/lesson acceptance for choice3",
+    "No invented weather/presence/urgency fact",
+    "Do not turn ordinaryRevisit on or choiceFree true",
+    "No v20 affinity22/actual18 retroactive edit"
+  ]
+}

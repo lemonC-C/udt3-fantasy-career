@@ -1,0 +1,45 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+using UDT3.UI;
+namespace UDT3.EditorTools {
+    public static class SceneFlowFinalAudit {
+        public static void Execute(){
+            if(Application.companyName!="UDT3_PrologueAudit")throw new Exception("Isolation");int checks=0,buttons=0;
+            foreach(GameFlowScreen screen in Enum.GetValues(typeof(GameFlowScreen))){
+                var scene=EditorSceneManager.OpenScene(FlowSceneController.ScenePath(screen));
+                var flow=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<FlowSceneController>(true)).Single();
+                var plan=flow.TransitionPlan;if(plan==null||plan.ValidationError()!=null)throw new Exception("Plan validation");checks++;
+                if(flow.GetComponentsInChildren<FlowTransitionSettings>(true).Length!=0||flow.GetComponentsInChildren<FlowUiTransition>(true).Length!=0)throw new Exception("Old active settings");checks++;
+                foreach(var t in flow.GetComponentsInChildren<Transform>(true)){
+                    if(GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject)!=0)throw new Exception("Missing script: "+t.name);checks++;
+                    if(t.name.StartsWith("10 화면 UI")||t.name.StartsWith("20 설정")||t.name.StartsWith("90 시스템")){
+                        var hint=t.GetComponent<SceneFlowGroup>()??t.gameObject.AddComponent<SceneFlowGroup>();
+                        hint.purpose=t.name.StartsWith("10")?"배치와 화면 묶음입니다. 개별 UI 오브젝트는 이 안에서 찾습니다. 씬 전체 전환은 00 화면 전환 편집에서 설정합니다.":t.name.StartsWith("20")?"원고·이미지·UI 연결 설정입니다. 전환 시간은 00 화면 전환 편집에서 조절합니다. 내부 로직의 컴포넌트는 임의로 제거하지 마세요.":"카메라와 입력 시스템입니다. 일반적인 연출 편집에서는 이동하거나 끄지 않아도 됩니다.";
+                    }
+                }
+                foreach(var button in flow.GetComponentsInChildren<Button>(true))for(int i=0;i<button.onClick.GetPersistentEventCount();i++){
+                    if(button.onClick.GetPersistentTarget(i)==null)throw new Exception("Button target lost: "+button.name);buttons++;
+                }
+                if(screen==GameFlowScreen.Boot){
+                    var logo=flow.GetComponentInChildren<BootLogoView>(true).logo;
+                    logo.GetComponent<SceneFlowGroup>().purpose="로고 묶음입니다. 위치는 RectTransform, 크기는 로고 이미지 설정에서 바꿉니다. 등장·유지·퇴장 시간은 00 화면 전환 편집에서 조절합니다.";
+                    if(plan.entrance.Length!=5||plan.entrance[3].seconds!=2||plan.entranceDestination!=GameFlowScreen.Title)throw new Exception("Boot default drift");checks++;
+                }
+                if(screen==GameFlowScreen.Prologue||screen==GameFlowScreen.Life){
+                    var name="30 실행 중 생성되는 화면 · 안내";
+                    var target=flow.transform.Find(name);if(target==null){var go=new GameObject(name);go.transform.SetParent(flow.transform,false);target=go.transform;}
+                    var note=target.GetComponent<SceneFlowGroup>()??target.gameObject.AddComponent<SceneFlowGroup>();
+                    note.purpose=screen==GameFlowScreen.Prologue?"프롤로그의 배경·대화·나레이션·레터박스는 원고를 따라 실행 중 생성됩니다. 내용/이미지/음향은 ReturnDayContent.asset에서, 씬 진입/종료는 00 화면 전환 편집에서 수정합니다. Play 중 생성된 화면의 배치를 바꿔도 종료 시 저장되지 않습니다.":"생활·방문·Core·전투 화면 일부는 실행 중 생성됩니다. 이 씬 밖으로 이동하는 전환은 00 화면 전환 편집에서 수정합니다. 방문 내부 연출과 활동 결과의 기존 규칙은 별도이며 이번 교체로 바뀌지 않았습니다. 화면 UI의 Life/Core 렌더러를 임의로 삭제하지 마세요.";
+                }
+                if(!EditorSceneManager.SaveScene(scene))throw new Exception("Save failed");
+            }
+            File.WriteAllText("D:/unity/project/UDT3/UDT3/Tools/SceneFlowEditing_20261016/STRUCTURE.txt","PASS | Scenes:5 | OldActiveTransitions:0 | MissingScripts:0 | RetainedPersistentButtonActions:"+buttons+" | Checks:"+checks);
+            Debug.Log("[UDT3] SCENE FLOW STRUCTURE PASS | Checks:"+checks);
+        }
+    }
+}

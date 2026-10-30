@@ -1,0 +1,246 @@
+v20 회복 친밀 토스트 외부 표시 bridge — 적용하지 않은 코드 제안
+2026-10-21
+
+이 파일은 생산/clone에 적용한 patch가 아니다. 현재 소스의 메서드·원장 구조를 읽어 만든 제안이다.
+실제 UI·IPC·Editor·원 persistentDataPath는 접근하지 않았다. 친밀/달력/전투 상태·Save23 schema는 변경하지 않는다.
+
+1. 현재 소스에서 연결이 끊기는 곳
+
+- RunCombatState.CompleteRecovery(run,...): RunCombatState.cs:111–121.
+  sourceOccurrenceId="COMBAT_RECOVERY:"+blueprintId+":"+sourceHalfMonth 으로 +1을 기록하고 familiarityGranted=true,
+  phase=AdvanceCalendar가 된다. 영수증은 친밀 지급과 별개로 FeedbackAcknowledged=false 상태다.
+- DemoCombatFlow.Update:74–77은 life.enabled=false 후 AdvanceAfterCombat를 즉시 호출한다.
+- HalfMonthPlanPlayTest.Combat.cs:8–21에는 pending affinity 대기가 없으며 달력+1 뒤 EndingNarration을 저장한다.
+- 공통 토스트 Tick은 HalfMonthPlanPlayTest.DialoguePointer.cs:47→TrustQuests.cs:385,
+  Draw는 main.cs:1053, Queue된 ACK 실행은 main.cs:948–952의 Layout에 있다.
+  disabled life에는 Unity Update/OnGUI가 오지 않아 이 세 경로가 모두 정지한다.
+- SceneUiRenderer.Begin(source,group)는 source를 owner로 저장하며 LateUpdate:162에서
+  !owner.isActiveAndEnabled인 그룹을 숨긴다. 따라서 외부 bridge에서 Begin(life,...)를 호출하면 안 된다.
+
+2. 범위 선택: 회복 영수증까지의 FIFO만, 의뢰 공지는 제외
+
+달력 전진을 막는 근거는 해당 전투의 COMBAT_RECOVERY:<blueprint>:<sourceHalfMonth> 영수증이다.
+ActualDelta>0이고 미ACK인 그 영수증이 있을 때만 대기한다. 친밀100으로 ActualDelta=0이면 가짜 안내를 만들지 않는다.
+
+기존 Draw/Tick/Dismiss는 NextPendingAffinityGain(최초 미ACK positive receipt)을 사용한다.
+회복 영수증을 건너뛰어 직접 선택하면 기존 QueueDismiss의 receipt 일치 검사를 어기게 되므로,
+그 앞에 남아 있던 친밀 영수증이 있다면 기존 FIFO대로 하나씩 실제 표시하고 개별 ACK한다.
+회복 영수증까지 ACK된 순간 대기를 끝낸다. 그 이후의 알림을 무조건 모두 비우는 새 규칙은 만들지 않는다.
+의뢰 도착·인계·카드 청구 공지는 열거나 자동 ACK하지 않는다. 특히 DrawTrustNotices 전체를 호출하지 않는다.
+
+3. 제안 변경 A — HalfMonthPlanPlayTest.TrustQuests.cs 내부
+
+기존 공통 toast의 크기/문구/20pt/페이드/5초/Repaint 타이밍/receipt ACK는 그대로 재사용한다.
+새 지속 필드·세이브 phase·지급 호출은 추가하지 않는다. 아래 helper는 기존 readonly 영수증 조회만 한다.
+
+--- 추가 helper / public gate ---
+
+        private AffinityGainReceipt PendingCombatRecoveryAffinity
+        {
+            get
+            {
+                var combat = lifeRunState?.CombatProgress;
+                if (combat == null || combat.Phase != CombatFlowPhase.AdvanceCalendar ||
+                    !combat.FamiliarityGranted || combat.SourceHalfMonth != HalfMonthOffset ||
+                    lifeRunState.TrustQuests == null) return null;
+                string source = "COMBAT_RECOVERY:" + combat.BlueprintId + ":" + combat.SourceHalfMonth;
+                foreach (var gain in lifeRunState.TrustQuests.AffinityGains)
+                    if (gain != null && gain.SourceOccurrenceId == source &&
+                        gain.ActualDelta > 0 && !gain.FeedbackAcknowledged) return gain;
+                return null;
+            }
+        }
+
+        public bool HasPendingCombatRecoveryAffinity => PendingCombatRecoveryAffinity != null;
+
+        // The authoritative combat phase owns the external presentation. Only the
+        // disabled life owner's old LOCAL presentation timers are inapplicable here.
+        // Keep persistence/Core/exploration/menu/global-fade input barriers intact.
+        private bool CanPresentCombatRecoveryAffinity => HasPendingCombatRecoveryAffinity &&
+            !enabled && gameObject.activeInHierarchy && !IsCoreInputLocked() &&
+            !IsExplorationUnsettled && !HasPendingRoutineDialogue &&
+            FindAnyObjectByType<LifeMenuView>()?.IsOpen != true &&
+            FindAnyObjectByType<FlowScreenFade>()?.IsBusy != true;
+
+주의: 현재 회복 생산 호출자는 content.recoveryNpcId(마르다)로만 해당 source를 기록한다.
+원장에는 SourceOccurrenceId/NpcId/ActualDelta/FeedbackAcknowledged가 공개되어 있다.
+방어 검사를 더 좁히려면 DemoFlow의 gate 전에 PendingCombatRecoveryAffinity.NpcId와 content.recoveryNpcId가
+같은지를 검사하고 다르면 Fail할 수 있다. 새 NPC 지급·새 source는 생성하지 않는다.
+
+--- 기존 두 표현식만 좁게 확장 ---
+
+기존 ShouldPresentTrustNotice는 다음처럼 경계 한 곳만 OR 확장한다.
+이것은 Button→ChiefGuideAllowsButton의 기존 notice whitelist가 외부 토스트의 투명 shield에도 적용되도록 하기 위함이다.
+일반 홈/가이드에서 TrustNoticeBoundary 또는 CanPresentGuide를 완화하는 변경은 없다.
+
+        private bool ShouldPresentTrustNotice => (TrustNoticeBoundary || CanPresentCombatRecoveryAffinity) &&
+            (lifeRunState?.TrustQuests.NextPendingAffinityGain != null ||
+             (!IsTrustHandoverOpen && lifeRunState?.TrustQuests.HasPendingArrivalNotice == true));
+
+        private bool CanPresentAffinityToast =>
+            ((ShouldPresentTrustNotice && CanPresentGuide && !IsScreenTransitioning) ||
+             CanPresentCombatRecoveryAffinity) &&
+            FindAnyObjectByType<LifeMenuView>()?.IsOpen != true;
+
+CanPresentGuide 실제 정의는 Transitions.cs:26의
+homePresentationStart<0 && activityPresentationStart<0 && (!localPresentationBusy || menuEntering)다.
+이는 LOCAL 생활 화면의 상태이며 disabled host에서 TickLifeTransitions를 호출해 해결하면
+원치 않는 홈/가이드/활동 연출까지 실행할 수 있다. 위의 단일 combat-phase 경계에서만 대체한다.
+FlowScreenFade·저장실패·Core·실제 메뉴 차단은 그대로다.
+
+--- public Tick bridge ---
+
+        public void TickCombatRecoveryAffinityToast()
+        {
+            if (!CanPresentCombatRecoveryAffinity)
+            {
+                ResetAffinityToast();
+                return;
+            }
+            TickAffinityToast();
+        }
+
+--- public Draw bridge: DemoFlow의 활성 renderer scope 안에서만 호출 ---
+
+        public void DrawCombatRecoveryAffinityToast()
+        {
+            if (!CanPresentCombatRecoveryAffinity || Event.current == null) return;
+
+            // Queue() stores only the first action; disabled life has no OnGUI
+            // to consume it. This replaces ONLY the relevant Layout dispatch.
+            // OnDisable already clears old life pendingUiAction when combat takes ownership.
+            if (Event.current.type == EventType.Layout)
+            {
+                Action command = pendingUiAction;
+                pendingUiAction = null;
+                command?.Invoke();
+            }
+            if (!CanPresentCombatRecoveryAffinity || IsSaveBlocked) return;
+            var gain = lifeRunState.TrustQuests.NextPendingAffinityGain;
+            if (gain == null) return;
+
+            // GUI.skin is valid here. Actual method is EnsureStyles(), not InitStyles().
+            EnsureStyles();
+            Rect viewport = LifeLandscapeViewport.Resolve(Screen.width, Screen.height, Screen.safeArea,
+                out viewScale, out Vector2 viewSize);
+            viewWidth = viewSize.x;
+            viewHeight = viewSize.y;
+            viewOrigin = viewport.position;
+            BeginChiefGuideFrame();
+            buttonVisuals.Clear();
+
+            Matrix4x4 oldMatrix = GUI.matrix;
+            Color oldColor = GUI.color;
+            bool oldEnabled = GUI.enabled;
+            try
+            {
+                GUI.matrix = BaseViewMatrix();
+                GUI.color = Color.white;
+                GUI.enabled = true;
+                DrawAffinityToast(gain);
+            }
+            finally
+            {
+                GUI.matrix = oldMatrix;
+                GUI.color = oldColor;
+                GUI.enabled = oldEnabled;
+            }
+        }
+
+여기에서 SceneUiRenderer.Begin(this,...)를 새로 열지 않는다.
+이미 외부의 DemoFlow.Begin(this,...)가 활성 owner와 group을 유지한다.
+ViewScale/ViewOrigin은 기존 viewport 해석과 같은 값이며 저장 상태가 아니다.
+DrawAffinityToast는 기존 620×60·20pt·닫기 없음·투명 fullscreen shield·guidePopupFadeIn을 그대로 사용한다.
+최초 Repaint/페이드 완료 뒤 affinityToastPresentedAt을 시작하므로 보이지 않은 시간을5초로 계산하지 않는다.
+
+--- QueueAffinityToastDismiss 기존 callback의 성공 분기만 좁게 변경 ---
+
+기존 callback에서 eligibility/receiptId 일치 검사는 그대로 둔다.
+ACK하기 직전에 외부 회복 문맥인지 기록하고, 외부 문맥에서는 일반 활동 재개 callback을 부르지 않는다.
+
+                bool combatRecovery = CanPresentCombatRecoveryAffinity;
+                if (TrustQuestService.TryAcknowledgeAffinity(lifeRunState, receiptId, out _) &&
+                    SaveLifeProgress("AFFINITY_NOTICE_ACKNOWLEDGED"))
+                {
+                    ResetAffinityToast();
+                    if (!combatRecovery) ResumeAfterTrustNotices();
+                }
+
+이 임시 지역변수는 저장 필드가 아니다. 일반 방문·의뢰의 ResumeAfterTrustNotices는 기존대로다.
+외부 회복 경로의 달력 authority는 오직 DemoFlow→AdvanceAfterCombat에 남긴다.
+
+4. 제안 변경 B — DemoCombatFlow.cs
+
+--- Update의 기존 AdvanceCalendar 분기만 교체 ---
+
+            if(State.Phase==CombatFlowPhase.AdvanceCalendar)
+            {
+                if(life.HasPendingCombatRecoveryAffinity)
+                {
+                    life.TickCombatRecoveryAffinityToast();
+                    return;
+                }
+                if(!life.AdvanceAfterCombat())Fail("전투 후 다음 반달로 이동하지 못했습니다.");
+                return;
+            }
+
+바로 위 기존 if(life.IsSaveBlocked) return 경로는 유지한다.
+ACK되지 않은 회복 영수증이 있으면 menu/fade 등으로 잠시 표시할 수 없어도 달력은 전진하지 않는다.
+ACK가 Layout에서 저장 성공한 다음 Update에만 기존 달력 이동이 한 번 실행된다.
+기절이 아닌7턴 직접 엔딩에는 HasPendingCombatRecoveryAffinity가 false이므로 영향이 없다.
+
+--- Draw의 현재 recovery/home 배경 부분에 narrow 분기 ---
+
+                bool recoveryAffinity = State.Phase==CombatFlowPhase.AdvanceCalendar &&
+                    life.HasPendingCombatRecoveryAffinity;
+                bool recovery = State.Phase==CombatFlowPhase.FaintNotice ||
+                    State.Phase==CombatFlowPhase.RecoveryDialogue || recoveryAffinity;
+                bool home=State.Phase==CombatFlowPhase.RetreatNotice;
+
+recoveryAffinity일 때도 기존 flow.npcMedia/FlowNpcActor의 여관 배경 선택을 재사용한다.
+기존 회복 대화용 .7 dim은 이 토스트에는 그리지 않는다(배경 위 토스트 자체에는 dim 추가 없음).
+기존 배경 draw 이후 CurrentText/대사/빈 popup/final fade를 그리기 전에 아래를 둔다.
+
+                if(recoveryAffinity)
+                {
+                    // TrustAffinityToast/Text and the transparent shield use the
+                    // renderer's ContentOpacity. A disabled life view may leave it stale.
+                    // Keep it at1 through the OUTER SceneUiRenderer scope's End().
+                    if(life.sceneUi!=null)life.sceneUi.ContentOpacity=1;
+                    life.DrawCombatRecoveryAffinityToast();
+                    return;
+                }
+
+구체적으로 기존 dim draw를 다음처럼 조건부로 두어야 한다.
+
+                    if(!recoveryAffinity)
+                        SceneUiDrawing.DrawTexture(full,Texture2D.whiteTexture,ScaleMode.StretchToFill,true,0,
+                            new Color(0,0,0,.7f),0,0);
+
+Draw의 기존 failure/saveBlocked 분기는 위 코드보다 먼저 유지한다.
+현재 DemoFlow.OnGUI는 life.sceneUi.Begin(this,...)로 Draw를 호출하므로 renderer owner는 활성 DemoFlow다.
+중첩 Begin을 열거나 disabled life를 native renderer owner로 사용하지 않는다.
+토스트 대기 중 빈 AdvanceCalendar popup/다음 표시/종료 입력을 그리지 않는다.
+
+5. 저장·재개·중복 방지
+
+- CompleteRecovery가 기존 고유 source로 +1/flag/AdvanceCalendar를 저장하는 정책은 변경하지 않는다.
+- ACK는 기존 TrustQuestService.TryAcknowledgeAffinity 및 SaveLifeProgress를 쓴다. 친밀 지급 재호출은 없다.
+- ACK 저장 실패면 메모리에서 ACK가 바뀌었어도 life.IsSaveBlocked가 위쪽에서 다음 달력 이동을 차단한다.
+  기존 DemoFlow retry UI로 같은 상태를 재저장한다. 저장 성공 전에는 달력+1을 실행하지 않는다.
+- 프로세스가 ACK 저장 전에 종료되면 마지막 디스크의 AdvanceCalendar+미ACK receipt를 복원해 다시 표시한다.
+  친밀+1은 이미 영수증/flag로 기록돼 있으므로 다시 지급하지 않는다.
+- ACK 저장 후 달력 이동 전 종료되면 receipt가ACK이고 phase=AdvanceCalendar이므로 기존 달력을 한 번만 이동한다.
+- 달력 이동 저장은 기존 MarkCalendarAdvanced의 source+1 검사와 EndingNarration phase를 보존한다.
+- 대기 중 화면 타이머는 다시 시작해도 되지만 영수증 ACK/친밀/달력은 중복되면 안 된다.
+
+6. 최소 재검수 제안(기존 genuine153 사본을 이용한 별도 복제 재생임을 명시)
+
+1) 마지막 마르다 대사 확인 전 genuine 상태를 이어하기로 열기.
+2) 대사를 완료하면 마르다4→5/receipt1개/half5/AdvanceCalendar/미ACK 유지와620×60토스트 Repaint 확인.
+3) 입력 없이 표시 완료 후5초 자동 ACK→half6/EndingNarration. 또는 별도 같은 genuine 지점에서 어디든 클릭 ACK.
+4) 토스트 중 실제 재시작: receipt1개/+1 유지, 미ACK면 다시 표시, ACK/달력 중복0.
+5) 정상 기존 방문 친밀 토스트와7턴 직접 엔딩이 바뀌지 않았는지 좁게 확인.
+
+이 파일 자체는 컴파일/적용/실행 검증을 거치지 않은 제안이다. root가 실제 관측과 파일 소유권·백업을 확인한 뒤
+채택한 부분만 구현하고, 기존 원고/수치/Save23/사용자 저장 보존 검사를 다시 해야 한다.

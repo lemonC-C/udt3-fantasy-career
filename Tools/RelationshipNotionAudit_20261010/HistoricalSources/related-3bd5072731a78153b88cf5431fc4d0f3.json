@@ -1,0 +1,159 @@
+{
+  "id": "3bd5072731a78153b88cf5431fc4d0f3",
+  "title": "📚 우당탕 원정대(UDT) — 통합 개발 백과사전·현행 SSOT·의사결정 아카이브 (2025-08-31~2026-08-17)",
+  "url": "https://app.notion.com/p/3bd5072731a78153b88cf5431fc4d0f3?pvs=204",
+  "nativeLastEdited": "2026-08-21T15:16:46.876Z",
+  "nativeVerification": {
+    "state": "unverified"
+  },
+  "path": null,
+  "fetchedTruncatedField": null,
+  "fetchedUnknownBlockCount": null,
+  "fullMarkdownLines": 341,
+  "relatedExtracts": [
+    {
+      "line": 15,
+      "text": "\t**2026-08-18 DOCUMENTATION FREEZE COMPLETE — Codex Owner P0 = 0**\n\tCodex 착수 전에 필요했던 Owner 설계 P0를 모두 닫았다. 최종 `PlayerProgressV1 schemaVersion=1`은 `Meta / Economy / Characters / Stages / MatchmakingDiscipline / Transactions`를 사용하며, `MatchmakingDiscipline={leavePenaltyLevel,lastLeaveAtUtc,pendingQueuePenalty,queueDelayUntilUtc}`를 사용한다. Single Score Rule은 서로 다른 Version을 직접 비교하지 않고 새 Version 첫 성공 Clear가 현행 기록을 연다. `Transactions.recentProcessed[]`는 `{transactionId,type,appliedRevision}` receipt를 최대 **1024개** 유지하고 `Applied`만 추가하며 초과 시 가장 오래된 `appliedRevision`부터 제거한다. 다음 단계는 새 Owner 설계가 아니라 **P0 Phase 0 Release Codebase Audit → T01_E Guardian Single Vertical Slice**의 실제 Repository 작업이다.\n</callout>\n<callout icon=\"🏆\" color=\"green_bg\">"
+    },
+    {
+      "line": 19,
+      "text": "\t**2026-08-18 Owner Decision — Single Score Rule Rollover v1**\n\t서로 다른 `scoreRuleVersion`의 raw `bestScore`는 직접 비교하지 않는다. 새 Version에서 해당 역할의 첫 성공 Clear가 나오면 과거 기록보다 낮더라도 새 Score와 현재 Version으로 교체하고, 이후 같은 Version끼리만 최고점수를 비교한다. 구 Version 기록은 새 Version 첫 성공 전까지만 개인 Cloud에 보존하며 현행 Ranking 비대상이다. `bestStar`, Clear/Unlock, First Clear 지급 여부와 Reward는 유지한다. 과거 Score 세대 장기 보존은 향후 Leaderboard/Season Archive 책임으로 두고 `PlayerProgressV1`에 history 배열을 추가하지 않는다.\n</callout>\n<callout icon=\"⏳\" color=\"green_bg\">"
+    },
+    {
+      "line": 24,
+      "text": "\t자동매칭 탈주 제재는 기존 Strike 누적/3 Clean Match 감산 방식에서 **다음 Matchmaking 1회 Queue delay** 방식으로 변경한다. 같은 24시간 내 LeaveEvent 횟수 Level1/2/3+에 따라 Friendly=`5/10/15분`, Ranked=`10/20/30분`; 3회 이후 최대값 유지, 마지막 탈주 후 24시간이 지나면 초기화한다. 대기 뒤 authoritative MatchStart에 성공하면 Pending penalty는 소비되고 이후 게임에는 추가 delay가 없다. 다시 탈주할 때만 다음 delay가 생긴다. Single/Custom은 영향 없음.\n\tLeaveEvent는 명시적 VoluntaryForfeit 또는 Disconnect가 실제 권위 Gameplay 변화를 일으킨 경우(Emergency Handoff, active MiniGame Cancel, planned Runner Handoff Skip, Terminal까지 Offline, NoAvailableRunner), 그리고 HostDisconnect다. 영향 없는 짧은 Disconnect와 Server/Authority 자체 장애는 Player penalty가 아니다. `PlayerProgressV1.MatchmakingDiscipline`은 `leavePenaltyLevel / lastLeaveAtUtc / pendingQueuePenalty / queueDelayUntilUtc`를 저장하며 기존 `strikePoints / cleanAutoMatchesSinceDecay` 필드는 Superseded다.\n</callout>\n<callout icon=\"🔒\" color=\"green_bg\">"
+    },
+    {
+      "line": 28,
+      "text": "\t**2026-08-18 Owner Revision — PlayerProgressV1 schemaVersion=1 최종 동결 / Leave Penalty v2 반영**\n\tCloud Progress v1의 top-level 정본은 `Meta / Economy / Characters / Stages / MatchmakingDiscipline / Transactions`다. 신규 계정은 `MatchmakingDiscipline={leavePenaltyLevel:0,lastLeaveAtUtc:0,pendingQueuePenalty:false,queueDelayUntilUtc:0}`로 시작한다. StageDifficulty 최초 생성 시 아직 성공 Clear가 없는 역할은 `bestScore=0 / scoreRuleVersion=0` sentinel을 사용하며 실제 Score Rule은 1부터 시작한다. `Transactions.recentProcessed[]` 최대 보관 수는 1024개다. 저장 필드명은 `MatchmakingDiscipline`, 구현 DTO/Class에는 필요 시 `V1` 접미사를 허용한다. 아직 서비스 v1 배포 전이므로 최종 구조를 `schemaVersion=1`로 유지한다.\n</callout>\n<callout icon=\"⏱️\" color=\"green_bg\">"
+    },
+    {
+      "line": 56,
+      "text": "\t**2026-08-18 Owner Decision — Single Reward Balance v1 확정**\n\tSingle 성공 보상은 `실제 획득 Coin×1G + Star별 반복 Clear Gold/XP + 해당 시 Stage+Difficulty First Clear 1회 보너스`다. 반복 Clear E ★1/★2/★3=`3G/6XP·5G/8XP·8G/10XP`, N=`5G/8XP·8G/10XP·12G/12XP`, H=`8G/10XP·12G/12XP·18G/15XP`. First Clear E/N/H=`30G/20XP·50G/30XP·80G/50XP`. 실패는 실제 획득 Coin만 지급하고 추가 Gold/XP는 0, First Reach는 UI만, NoHit/All Break는 Role Mastery Score만 사용한다. XP 보상은 xpPool과 accountXpTotalEarned에 동일 가산하며 `CommitSingleResult` Trusted Authority가 원자 적용한다. **다음 Balance Decision은 Tutorial 최초 완료 Gem 수량**이다.\n</callout>\n<callout icon=\"🎁\" color=\"green_bg\">"
+    },
+    {
+      "line": 60,
+      "text": "\t**2026-08-18 Owner Decision — Multi Reward Balance v1 / CommitMultiResult v1**\n\tCustom은 영구 `0G/0XP`. Friendly 승/패는 1v1=`24G/8XP | 12G/4XP`, 2v2=`36G/12XP | 18G/6XP`, 3v3=`48G/16XP | 24G/8XP`. Ranked 승/패는 1v1=`30G/10XP | 15G/5XP`, 2v2=`45G/15XP | 23G/8XP`, 3v3=`60G/20XP | 30G/10XP`. NoContest는 전원, VoluntaryForfeit는 해당 Player가 `0G/0XP`다. 보상은 실제 elapsed time이 아니라 2/3/4 Segment 모드 구조에 고정하며 개인 기여점수로 증감하지 않는다. 영구 지급은 `CommitMultiResultRequest={transactionId,expectedSaveRevision,matchId,resultRevision}`만 받아 Trusted Authority가 권위 Match Result로 mode/result/eligibility를 판정한다. Accepted XP는 `xpPool`과 `accountXpTotalEarned`에 동일 누적하고 Gold와 함께 `saveRevision+1 + MultiResult receipt`를 원자 Commit하며, `matchId + PlayerID` 유일성으로 동일 Match 중복 지급을 차단한다.\n</callout>\n<callout icon=\"🪙\" color=\"blue_bg\">"
+    },
+    {
+      "line": 64,
+      "text": "\t**2026-08-18 경제·콘텐츠 소모속도 기준 복구**\n\tCoin 배치 확대 이후 경제를 다시 환산했던 2026-08-09 기준을 현행 참고축으로 복구했다. `1 Coin=1G`, 물리 Coin E/N/H=`33/44/60`, 일반 역할 정상 Route 접근 목표=`16/22/30`. 당시 기대 Pickup+2★ 결과 혼합 평균은 약 `27G+10XP/Run`이었고, **실제 시간환산은 10분 약 8 Run(평균 약 75초/Run)**을 사용했다. 이 기준에서 한 캐릭터 Lv1→9는 약 9\\~10시간이었다. 과거 초장 E/N/H `34~44 Run / 6~7일`은 첫 콘텐츠의 과속 소모를 막기 위한 Balance hypothesis다. 구형 Failure Progress·First Reach 보상 자체는 현행이 아니며, 이 값들은 앞으로 Friendly/Ranked Gold+XP의 시간효율을 Single보다 낮게/적절하게 맞추는 비교 기준으로 사용한다.\n</callout>\n<callout icon=\"✅\" color=\"green_bg\">"
+    },
+    {
+      "line": 88,
+      "text": "\t**2026-08-17 Owner Decision — Live Match Disconnect / Reconnect Contract v1**\n\t첫 출시 Multi는 일반 Client 재접속을 지원한다. Non-Host disconnect 시 `PlayerID + Fixed Slot + matchRevision`을 기준으로 Slot을 configurable Grace 동안 보존하고, 재접속 후 ClientId가 바뀌어도 같은 Slot에 최신 Match Snapshot으로 복구한다. 현재 Runner disconnect는 reconnect를 기다리며 경기를 멈추지 않고 즉시 Emergency Handoff하며 Segment clock을 유지한다. Supporter disconnect는 해당 Supporter의 active MiniGame Session만 Cancel·무보상·무점수 처리하고 3v3의 다른 Supporter는 계속 진행한다. reconnect한 Player는 이미 넘긴 Runner 자리를 되찾거나 Cancel된 MiniGame Slot을 다시 실행하지 않으며 현재 authoritative role과 다음 미개봉 Slot부터 참여한다. 경기 중 Host Migration은 첫 출시에서 지원하지 않고 Host disconnect는 Match Abort/NoContest로 종료한다. Result/Room 단계의 기존 Host 승계는 별도 Room 기능으로 유지한다. exact Grace 시간과 Abort/NoContest Friendly 보상·표시 문구는 후속 튜닝/Reward 정책이다.\n</callout>\n<callout icon=\"🕹️\" color=\"green_bg\">"
+    },
+    {
+      "line": 104,
+      "text": "\t**2026-08-17 Owner Decision — PlayerProgress Load / Initialize / Migration / Recovery v1**\n\tAuthentication으로 `UGS PlayerID`가 확정된 뒤에는 반드시 Cloud의 Protected `PlayerProgressV1`을 먼저 Load하고, 그 결과가 준비된 뒤에만 Tutorial/Lobby routing을 결정한다. **권위 Cloud 응답이 NotFound임을 확인한 경우에만** 새 진행을 `create-if-absent` 방식으로 생성한다. 초기값은 `Meta={schemaVersion:1, saveRevision:0, tutorialVersionCompleted:0}`, `Economy={gold:0, gem:0, xpPool:0, accountXpTotalEarned:0}`, 세 Character 모두 `{level:1, investedXp:0}`, `Stages={}` sparse empty, `Transactions.recentProcessed=[]`이며 초기 생성 자체는 Gameplay Progress Transaction이 아니므로 receipt와 revision 증가가 없다. 동시 초기화 요청은 먼저 생성된 canonical Save를 우선하고 후발 요청은 덮어쓰지 않고 재조회한다. 저장의 schema가 현재 버전과 같으면 Validate 후 사용하고, 더 낮으면 Trusted 순차 Migration을 거쳐 검증한 뒤 사용하며 Migration 성공 시 canonical 구조 변경 보호를 위해 `saveRevision+1`하되 보상·Gem/Gold/XP 지급이나 Transaction receipt는 만들지 않는다. Cloud schema가 앱보다 더 높으면 `UpdateRequired`로 모든 Progress write를 차단하고 다운그레이드/초기화하지 않는다. 손상·필수필드 불일치는 `RecoveryRequired`로 차단하며 자동 새 Save 생성·덮어쓰기를 금지한다. Network/Timeout/Service 오류는 NotFound가 아니므로 새 계정으로 간주하지 않고 Retry한다. 기존 `udt_single_progress.json` 같은 Local progression은 첫 출시 Cloud 정본으로 자동 import/merge하지 않으며, 필요 시 별도 개발자 Migration Tool로만 다룬다.\n</callout>\n<callout icon=\"🔁\" color=\"green_bg\">"
+    },
+    {
+      "line": 108,
+      "text": "\t**2026-08-17 Owner Decision — Progress Transaction Failure & Retry Contract v1**\n\t첫 출시의 계정 진행 Transaction(`SingleResult`, `TutorialComplete`, `CharacterGrowth`)은 공통 결과 의미를 `Applied / AlreadyProcessed / StaleRevision / DomainReject / TransportUnknown`으로 통일한다. `Applied`는 정상 Commit 완료, `AlreadyProcessed`는 동일 `transactionId`가 이미 적용되어 **재적용 없이 성공으로 복구된 상태**다. `StaleRevision`은 아무 mutation도 하지 않고 최신 canonical `PlayerProgressV1`을 반환/재로드해야 하는 상태다. `DomainReject`는 자원 부족·잘못된 상태·잘못된 요청처럼 서버가 명시적으로 미적용을 확정한 상태이며 자동 재시도하지 않는다. Timeout·NetworkUnavailable·ServiceUnavailable처럼 응답을 잃은 `TransportUnknown`은 서버 미처리를 뜻하지 않으므로 **새 transactionId를 만들지 않고 같은 ID로 재시도**한다. 자동 재시도는 bounded exponential backoff 3회(초기 기본 1s→2s→4s, 정확한 값은 운영 튜닝 가능) 뒤 사용자 `다시 시도`로 전환한다. `SingleResult`와 최초 `TutorialComplete`가 StaleRevision이면 동일 logical payload와 동일 transactionId를 유지한 채 최신 `expectedSaveRevision`에서 재검증할 수 있다. `CharacterGrowth`가 StaleRevision이면 기존 투자 Preview를 폐기하고 최신 xpPool/Gold/Bar를 표시한 뒤 플레이어 입력을 다시 받아 **새 Growth transaction**을 만든다. Cloud 적용 여부가 확인되기 전에는 Result 보상 완료, Tutorial 완료/Lobby 진입, Growth 재화 차감·레벨업을 최종 상태로 표시하지 않는다.\n</callout>\n<callout icon=\"📨\" color=\"green_bg\">"
+    },
+    {
+      "line": 112,
+      "text": "\t**2026-08-17 Owner Decision — CommitCharacterGrowth v1 Request·Response·Reject Contract**\n\t첫 출시 성장 요청은 `CommitCharacterGrowthRequest = {transactionId, expectedSaveRevision, character, action, requestedXp?}`로 고정한다. `action = InvestXp | LevelUp`. `requestedXp`는 `InvestXp`에서만 사용하며 Tap/Hold 입력 세션이 만든 총 투자 의도다. Client는 Gold 비용, 적용 후 xpPool/gold/investedXp/level 값을 직접 지정하지 않는다. Trusted Authority가 현재 `PlayerProgressV1`, 성장 비용표, Bar 잔여량을 기준으로 전량 적용 가능 여부를 다시 검증한다. `InvestXp`는 부분 적용하지 않으며 요청량 전체가 xpPool·Gold·Bar 잔여량을 모두 만족할 때만 `xpPool -= requestedXp`, `gold -= authoritativeGoldCost`, 대상 `investedXp += requestedXp`, `saveRevision+1`, `{transactionId,type=CharacterGrowth,appliedRevision}` receipt를 하나의 원자 Transaction으로 Commit한다. 하나라도 부족하면 아무 값도 바꾸지 않는다. `LevelUp`은 Bar 충족 상태에서만 허용하고 추가 XP/Gold 비용은 0이며 `level+1`과 해당 레벨 필요 XP의 `investedXp` 소비를 같은 Transaction으로 적용한다. 정상 v1 UI에서는 Bar 초과 투자가 금지되므로 레벨업 뒤 investedXp는 보통 0이다. 응답은 `status / transactionId / appliedRevision? / growthSummary? / canonicalProgress` 구조를 사용하고 상태는 `Applied`, `AlreadyProcessed`, `StaleRevision`, `InvalidCharacter`, `InvalidAmount`, `InsufficientXp`, `InsufficientGold`, `BarAlreadyFull`, `BarNotFull`, `MaxLevel`을 첫 출시 공통 집합으로 사용한다. `AlreadyProcessed`는 중복 차감 없는 idempotent 성공, 나머지 reject는 mutation·receipt·revision 증가가 없다. UI의 버튼 비활성은 사전 예방이며 Trusted Authority는 모든 조건을 다시 검증한다.\n</callout>\n<callout icon=\"📈\" color=\"green_bg\">"
+    },
+    {
+      "line": 116,
+      "text": "\t**2026-08-17 Owner Decision — CommitCharacterGrowth v1 / XP+Gold 투자·홀드 가속·부족 시 비활성**\n\t첫 출시 Character Growth의 현행 UX는 선택 캐릭터의 다음 레벨 EXP Bar를 **공용 ****`xpPool`****과 ****`gold`****를 동시에 소비하여 채우는 방식**으로 고정한다. `Characters.{Role}.investedXp`는 해당 캐릭터의 현재 레벨에서 다음 레벨을 향해 이미 투자된 EXP Bar 진행값이다. 투자 버튼 탭의 기본 투자 단위는 **10XP**이며, 버튼을 홀드하면 처음에는 10XP 단위로 느리게 반복하고 홀드 시간이 길어질수록 반복 속도가 점차 증가한다. 설정된 홀드 기준을 넘으면 투자 단위가 **100XP**로 승격되어 더 빠르게 채운다. 정확한 반복 간격·100XP 전환 시점은 🟡 UX Tuning 파라미터로 남기되 `10 → 가속 → 100`의 단계적 문법은 🟢 현행 규칙이다. 각 투자 단위에는 현재 성장 비용표가 정한 Gold가 함께 필요하며 **공용 XP 또는 Gold 중 하나라도 다음 유효 투자 단위를 지불하기 부족하면 투자 버튼을 비활성화**한다. 홀드 중 다음 단위를 더 이상 지불할 수 없거나 Bar가 가득 차면 자동으로 투자를 멈춘다. EXP Bar가 100%가 되면 동일 버튼은 `Level Up`으로 전환되며, 이때 **추가 XP/Gold 비용은 0**이고 성공 시 `level +1`과 해당 레벨에 사용된 `investedXp` 정리를 적용한다. XP·Gold 차감과 investedXp 증가는 한 `CommitCharacterGrowth` Trusted Transaction에서 원자적으로 반영하며 부분 차감을 허용하지 않는다. 홀드의 시각적 개별 틱마다 Cloud write하지 않고 한 입력 세션의 누적 투자 의도를 하나의 Invest Transaction으로 Commit한다. Client는 최종 잔액·Gold 비용·새 Level을 직접 지정하지 않고 Trusted Authority가 현재 `PlayerProgressV1`, 성장비용표, Bar 잔여량을 기준으로 검증·계산한다.\n</callout>\n<callout icon=\"💎\" color=\"green_bg\">"
+    },
+    {
+      "line": 120,
+      "text": "\t**2026-08-17 Owner Decision — CommitTutorialComplete v1 + 최초 완료 Gem 보상**\n\t첫 출시 Tutorial 완료의 공식 영구 진행 경계는 `CommitTutorialComplete v1`으로 고정한다. Guardian·Healer·Pioneer 세 클래스 Quest가 모두 완료되고 Tutorial Finish/Terminal Authority가 정상 완료를 확정한 뒤에만 요청한다. 요청 최소 계약은 `transactionId / expectedSaveRevision / tutorialVersion`이며 첫 출시는 `tutorialVersion=1`이다. 클라이언트는 `tutorialVersionCompleted`, Gem 지급량, `saveRevision` 같은 영구 변경값을 직접 쓰지 않는다. Trusted Progress/Reward Authority가 Authentication, duplicate transactionId, stale revision, tutorialVersion 유효성, 기존 완료 버전을 확인한다. 최초 Tutorial v1 완료(`stored tutorialVersionCompleted < 1`)이면 같은 논리 Transaction에서 `Meta.tutorialVersionCompleted=1`, `Economy.gem += tutorialCompletionGemReward`, `Meta.saveRevision +1`, receipt `{transactionId,type=TutorialComplete,appliedRevision}`를 **원자적으로** Commit하고 canonical `PlayerProgressV1 + Reward Summary`를 반환한다. Tutorial 완료 보상 재화는 **Gem으로 확정**하며 정확한 Gem 수량은 🟡 Balance Tuning으로 남긴다. 현재 Gem 소비처가 없어도 Economy v1의 영구 계정 잔액으로 그대로 보관하며 만료·자동 변환·자동 소비하지 않는다. 같은 Tutorial Version의 Replay는 보상을 다시 주지 않고 진행값·revision도 변경하지 않는다. duplicate retry는 같은 transactionId로 idempotent 처리하여 Gem을 두 번 지급하지 않는다. 최초 완료에서는 Cloud Commit 성공 뒤에만 완료 상태와 Lobby 진입을 최종 확정하고, 저장 실패/연결 끊김 시 같은 transactionId로 재시도한다. 향후 Tutorial v2가 생겨도 Gem 재지급 여부는 자동 상속하지 않고 그 버전의 Reward Policy를 별도 Owner Decision으로 정한다. 과거 `Tutorial 완료 → 무료 스킨/스킨 뽑기권` 기록은 🔵/⚪ 역사 자료이며 현행 첫 출시 보상은 **Gem**이 우선한다.\n</callout>\n<callout icon=\"📸\" color=\"green_bg\">"
+    },
+    {
+      "line": 124,
+      "text": "\t**2026-08-17 Owner Decision — Result Snapshot v1 확정**\n\tSingle Run의 immutable 결과 정본은 `ResultSnapshotV1`으로 고정한다. 최소 필드는 `snapshotVersion=1`, `stageDifficultyId`, `character`, `outcome`, `heartsCollected`, `clearObjectsCollected`, `mapCoinsCollected`, `hitCount`, `hpRemaining`, `elapsedTimeSeconds`, `distanceTiles`, `stars`, `totalScore`, `scoreRuleVersion`, `mapPlanSignature`, `guardianEligibleBreaksDestroyed`다. `outcome`은 `Cleared / ObjectiveIncomplete / HpZero / Fall / Timeout / Quit` 단일 enum으로 사용하며 기존 `finished + failedByHpZero + failedByFall`의 중복 상태 표현을 대체한다. `CommitSingleResultRequest`는 `transactionId / runRevision / expectedSaveRevision + snapshot`을 감싼다. Snapshot에는 Reward/Progress 변경량을 넣지 않는다. `heartTarget`, `clearObjectTarget`, `targetLengthTiles`, `noHit`, `progressPercent`, `progressMilestone`, L3 PP 환급 기록, Gold/XP/FirstClear/FirstReach/repeat-decay 계산값은 Stage·Map·Trusted Authority 또는 파생값이므로 v1 Snapshot에서 제외한다. Star는 Snapshot 생성 시 1회만 확정하며 실패는 ★0, 성공 Clear는 Heart `0~4=★1 / 5~9=★2 / 10=★3`. Guardian All Break는 `mapPlanSignature`에 대응하는 권위 Map Plan의 Guardian-valid 대상 수와 `guardianEligibleBreaksDestroyed`를 비교하고, Healer/Pioneer No Hit는 `hitCount==0`으로 판정한다. 현재 `SingleRunResult`는 이 계약과 비교해 구현 정합이 필요한 🟡 Legacy/Runtime 구조이며 이번 결정 자체는 🟢 Owner Decision / Architecture SSOT다.\n</callout>\n<callout icon=\"📨\" color=\"green_bg\">"
+    },
+    {
+      "line": 128,
+      "text": "\t**2026-08-17 Owner Decision — CommitSingleResult v1 확정**\n\tSingle Run 영구 진행 반영은 immutable Result Snapshot을 입력으로 하는 `CommitSingleResult` 1회 논리 Transaction으로 고정한다. Client는 결과 사실·revision·Stage/Character·검증 근거를 제출하고 영구 Gold/XP/Star/Score delta를 직접 지정하지 않는다. Trusted Authority가 중복/stale/Result·Map·Role Mastery 일관성을 확인하여 collected Coin, 성공 Clear의 bestStar/현재 Character bestScore, 반복 Clear/First Clear Reward를 결정한다. 정상 Commit에서 `saveRevision` 증가와 Transaction receipt를 함께 기록하고 canonical Progress + Reward Summary를 반환한다. 실패 Run은 collected Coin 외의 Clear 보상·영구 Star/Score 갱신이 없다. Star는 Result Snapshot에서 1회 확정된 값을 공유하며, 완전한 Single anti-cheat가 아닌 raw progression write/duplicate/stale/replay 방지가 첫 출시 보안 목표다. 정확한 Clear/First Clear Gold·XP 수치는 T01 E/N/H 실측 뒤 결정한다.\n</callout>\n<callout icon=\"🧾\" color=\"green_bg\">"
+    },
+    {
+      "line": 132,
+      "text": "\t**2026-08-17 Owner Decision — Transactions v1 / Cloud Save v1 구조 완료**\n\t`PlayerProgressV1.Transactions`는 `recentProcessed[] = {transactionId, type, appliedRevision}`의 bounded receipt 목록으로 확정한다. 같은 논리 Transaction 재시도는 같은 ID를 사용하며 이미 처리된 ID는 보상·진행을 다시 적용하지 않는다. 정확한 receipt 보관 개수는 구현 단계에서 정한다. 이 결정으로 첫 출시 `PlayerProgressV1`의 물리 도메인 **Meta / Economy / Characters / Stages / Transactions**의 v1 필드 구조가 Owner Decision 기준으로 완성되었다. 다음 설계 단계는 `CommitSingleResult` 요청·검증·변경·응답 Transaction Contract다.\n</callout>\n<callout icon=\"🗺️\" color=\"green_bg\">"
+    },
+    {
+      "line": 135,
+      "text": "<callout icon=\"🗺️\" color=\"green_bg\">\n\t**2026-08-17 Owner Decision — Stages v1 확정**\n\t`PlayerProgressV1.Stages`는 `StageDifficulty ID`를 key로 사용하고, 각 레코드는 `bestStar`와 `scores.{Guardian|Healer|Pioneer}.{bestScore,scoreRuleVersion}`만 영구 정본으로 둔다. `bestStar`는 캐릭터 공통 진행/해금 원본이고, 역할별 `bestScore`는 성공 Clear Run만 갱신한다. `clear`, bestTime, Heart/ClearObject/Progress 최고치, 시도/최근 기록, Overall/Composite/Rank/RankedQualified는 Cloud Save v1에 중복 저장하지 않는다. T01_E/N/H 이후 T02\\~T11도 같은 구조로 확장한다.\n</callout>"
+    },
+    {
+      "line": 136,
+      "text": "\t**2026-08-17 Owner Decision — Stages v1 확정**\n\t`PlayerProgressV1.Stages`는 `StageDifficulty ID`를 key로 사용하고, 각 레코드는 `bestStar`와 `scores.{Guardian|Healer|Pioneer}.{bestScore,scoreRuleVersion}`만 영구 정본으로 둔다. `bestStar`는 캐릭터 공통 진행/해금 원본이고, 역할별 `bestScore`는 성공 Clear Run만 갱신한다. `clear`, bestTime, Heart/ClearObject/Progress 최고치, 시도/최근 기록, Overall/Composite/Rank/RankedQualified는 Cloud Save v1에 중복 저장하지 않는다. T01_E/N/H 이후 T02\\~T11도 같은 구조로 확장한다.\n</callout>\n<callout icon=\"🧍\" color=\"green_bg\">"
+    },
+    {
+      "line": 140,
+      "text": "\t**2026-08-17 Owner Decision — Characters v1**\n\t`PlayerProgressV1.Characters`는 Guardian/Healer/Pioneer 각각 `level + investedXp`만 첫 출시 영구 정본으로 저장한다. MaxHP/MaxPP는 Level에서 파생하고 currentHP/currentPP는 Run 상태, selectedCharacter는 실행/Local UI 상태로 분리한다. 세 기본 캐릭터의 별도 unlock bool과 상자·스킨 소유/장착 정보는 v1에 넣지 않는다.\n</callout>\n<callout icon=\"🎨\" color=\"blue_bg\">"
+    },
+    {
+      "line": 156,
+      "text": "\t**2026-08-17 Owner Decision — Cloud Save v1 = Protected ****`PlayerProgressV1`**** 단일 정본**\n\t첫 출시 UDT의 계정 진행은 **Protected ****`PlayerProgressV1`**** 하나**를 Cloud Save 정본으로 사용한다. 내부는 `Meta / Economy / Characters / Stages / Transactions`로 구분하지만 서로 다른 canonical key로 쪼개지 않는다. Single Result 한 번에서 Gold·XP·bestStar·성공 Clear Character bestScore가 같은 Progress Transaction과 `saveRevision` 경계에서 함께 처리되도록 단순성을 우선한다. `PlayerID`는 Authentication이 소유하며 Progress에 중복 저장하지 않고, 기기 설정은 Local에 둔다. 파생 가능한 Clear·Overall/Composite Score·Ranked qualification·Rank·MaxPP는 정본으로 중복 저장하지 않는다. 향후 실제 규모·동시성·운영 요구가 생길 때 schemaVersion migration으로 분리할 수 있다.\n</callout>\n<callout icon=\"✅\" color=\"green_bg\">"
+    },
+    {
+      "line": 160,
+      "text": "\t**2026-08-17 Owner Decision — Single Best Score는 성공 Clear 기록만**\n\t`Stage + Difficulty + Character`별 영구 `bestScore + scoreRuleVersion`은 **성공 Clear Run에서만** 비교·갱신한다. 실패 Run Score는 해당 Result 화면에서 피드백으로 표시할 수 있지만 Cloud 최고기록, Character Ranking, Overall Best, Composite, 향후 Leaderboard 제출에는 사용하지 않는다. 재클리어 성공 Run은 더 높은 Score면 정상 갱신 가능하다. 현재 `SingleRunRecordStore`의 clear 미검사 최고점 제출 경로는 🟡 코드 정합 대상이다.\n</callout>\n<callout icon=\"☁️\" color=\"green_bg\">"
+    },
+    {
+      "line": 163,
+      "text": "<callout icon=\"☁️\" color=\"green_bg\">\n\t**2026-08-17 Owner Decision — Cloud Save v1 Single Stage 최소 기록 / Best Time 제외**\n\tCloud Save v1의 Single Stage 기록은 **`bestStar`**** + Guardian/Healer/Pioneer 각각의 ****`bestScore + scoreRuleVersion`**을 정본으로 사용한다. 개인 `bestTime`, `bestScoreTimeMs`, `fastestClearTimeMs`는 저장하지 않는다. `Overall Best Score`, `Composite Score`, `rank`도 역할별 최고점수에서 계산 가능한 파생값이므로 Cloud 정본으로 저장하지 않는다. Single Run 시간은 Score/Result 계산 입력으로만 사용하며, Multi Finish Time은 팀 경기 판정용 데이터로 별개다. 향후 Single Speedrun Ranking을 실제 기능으로 확정할 때만 새 schema/version에 독립 시간 기록을 추가한다.\n</callout>"
+    },
+    {
+      "line": 164,
+      "text": "\t**2026-08-17 Owner Decision — Cloud Save v1 Single Stage 최소 기록 / Best Time 제외**\n\tCloud Save v1의 Single Stage 기록은 **`bestStar`**** + Guardian/Healer/Pioneer 각각의 ****`bestScore + scoreRuleVersion`**을 정본으로 사용한다. 개인 `bestTime`, `bestScoreTimeMs`, `fastestClearTimeMs`는 저장하지 않는다. `Overall Best Score`, `Composite Score`, `rank`도 역할별 최고점수에서 계산 가능한 파생값이므로 Cloud 정본으로 저장하지 않는다. Single Run 시간은 Score/Result 계산 입력으로만 사용하며, Multi Finish Time은 팀 경기 판정용 데이터로 별개다. 향후 Single Speedrun Ranking을 실제 기능으로 확정할 때만 새 schema/version에 독립 시간 기록을 추가한다.\n</callout>\n<callout icon=\"🏁\" color=\"green_bg\">"
+    },
+    {
+      "line": 168,
+      "text": "\t**2026-08-17 Owner Decision — Role Mastery Score·Character Ranking·Overall/Composite 준비**\n\tSingle은 기존 공통 Base Score를 유지하면서 역할별 Mastery Bonus를 추가한다. **Guardian=All Break**, **Healer=No Hit**, **Pioneer=No Hit**. 이 조건들은 Gold·AccountXP 보상이 아니라 경쟁 Score 구성요소다. `Stage + Difficulty + Character`별 검증된 `bestScore + scoreRuleVersion`을 경쟁 기록 정본으로 저장하고 Character Ranking에 사용한다. 월드맵에 이미 있는 캐릭터별 점수 표시도 이 구조와 맞춘다. `Overall Best Score = max(G,H,P)`는 파생값이며, `Composite Score`는 세 역할 최고기록에서 파생한다. 세 역할의 attainable score budget을 비슷한 범위로 맞춰 전체 비교가 가능하도록 튜닝하되, Composite의 raw sum/normalized sum과 Mastery Bonus의 실제 점수는 플레이테스트 후 확정한다. Role Mastery가 실제 공식에 추가되는 세대에서는 `scoreRuleVersion`을 변경한다.\n</callout>\n<callout icon=\"🧮\" color=\"green_bg\">"
+    },
+    {
+      "line": 176,
+      "text": "\t**2026-08-17 Owner Decision — Single Reward Type·Repeat Policy**\n\t첫 출시 Single 보상은 **Run에서 실제 획득한 Coin(성공/실패 공통) + 성공 Clear 반복 보상 + Stage/Difficulty별 First Clear 1회 보너스**로 단순화한다. First Clear는 별도 bool을 저장하지 않고 기존 `bestStar=0`에서 이번 유효 Result의 `stars>=1`로 바뀌는 최초 전이로 판정한다. 실패에는 별도 Failure Gold/AccountXP를 지급하지 않으며 First Reach도 재화 보상·영구 Reward flag를 만들지 않고 필요하면 UI 피드백으로만 사용한다. **NoHit/All Break는 재화 보상이 아니라 Role Mastery Score로 확정**했으며 반복 Clear/First Clear의 E/N/H 실제 Gold·AccountXP와 Mastery Bonus 점수는 후속 Balance에서 결정한다.\n</callout>\n<callout icon=\"🔄\" color=\"green_bg\">"
+    },
+    {
+      "line": 184,
+      "text": "\t**2026-08-17 Owner Decision — Single Best Score·Ranking Ready Schema**\n\tCloud Save는 원본 사실 우선 원칙을 유지하되, Single은 **`Stage + Difficulty + Character`****별 ****`bestScore`****를 향후 Ranking에 필요한 영구 경쟁 기록 원본**으로 저장한다. `bestStar`는 진행·해금 원본, Guardian/Healer/Pioneer 각각의 `bestScore`는 경쟁 기록 원본으로 분리하고, 점수 규칙 세대를 구분하는 `scoreRuleVersion`을 각 역할 기록과 함께 보존한다. `Overall Best Score`, `Composite Score`, `clear`, `totalStars`, `rankedQualification`, `rank`처럼 역할별 정본에서 계산 가능한 값은 중복 정본으로 저장하지 않는다. 향후 Ranking은 별도 Leaderboard 계층이 검증된 Score Transaction을 소비하며 Cloud Save는 역할별 개인 최고기록의 복구·표시 기준을 담당한다.\n</callout>\n<callout icon=\"🧩\" color=\"green_bg\">"
+    },
+    {
+      "line": 188,
+      "text": "\t**2026-08-17 Owner Decision — Canonical Save Schema: Source Facts First**\n\tCloud Save에는 **복원 불가능한 원본·정본 상태를 우선 저장**하고, 다른 정본으로 계산 가능한 파생 상태는 가능한 한 중복 저장하지 않는다. `Ranked qualification`은 Theme E/N/H ★3에서, `MaxPP`는 Character Level 공식에서, Stage `Clear`는 최고 Star에서 계산하는 방향을 우선한다. 파생값 캐시가 운영상 필요하면 정본과 명확히 분리한다. 정확한 첫 출시 key/field 목록은 다음 Cloud Save Schema 단계에서 확정한다. 이 결정은 **🟢 설계 SSOT / 🟡 구현 대기**다.\n</callout>\n<callout icon=\"🛡️\" color=\"green_bg\">"
+    },
+    {
+      "line": 192,
+      "text": "\t**2026-08-17 Owner Decision — Protected Progress Write·Transaction Commit·Online Required**\n\tGold·Gem·XP·Level·Clear·Star·Unlock·Tutorial·영구 보상·구매 등 계정 진행은 **클라이언트가 직접 최종 수정하지 않는다**. 클라이언트는 Run Result·성장·구매 같은 Transaction을 요청하고, 중앙 Result/Progress/Reward Authority가 검증·계산하여 **UGS Cloud Save에 Transaction 단위로 Commit**한다. 첫 출시는 **Online Required**이며 Offline Progress·Offline Reward 확정은 지원하지 않는다. Cloud Commit 성공 전에는 진행을 최종 완료 처리하지 않고 revision·transactionId 기반 idempotency로 재시도 중복 지급·오래된 write 덮어쓰기를 막는다. Local은 기기 설정·재생성 가능한 캐시만 담당한다. 이 결정은 🟢 설계 SSOT이며 Cloud Code·Access Control·Protected Data 구현과 disconnect/retry Build 회귀는 🟡 후속이다.\n</callout>\n<callout icon=\"☁️\" color=\"green_bg\">"
+    },
+    {
+      "line": 197,
+      "text": "\t첫 출시는 **로그인 후 Tutorial 진입**으로 고정한다. 로그인 방식은 **Google / Apple / Guest**, 계정 Identity는 `UGS Authentication PlayerID`, 계정 진행의 Source of Truth는 **UGS Cloud Save**다. Local 저장은 기기 설정·재생성 가능한 캐시만 담당한다. Guest는 Anonymous PlayerID로 시작하고 이후 Google/Apple을 같은 PlayerID에 Link해 진행도를 유지하며 계정을 보호한다. 이미 다른 UDT PlayerID에 연결된 외부 계정과 충돌하면 **자동 Account Merge와 Force Link를 사용하지 않고**, 기존 계정으로 전환하거나 현재 Guest를 유지/취소한다.\n\tGold·Gem·AccountXP·Character XP/Level·Stage Clear/Star·Theme Unlock·Tutorial completion·영구 보상/구매는 **클라이언트 UI가 직접 최종 확정하지 않는다.** Result/Progress/Reward Authority가 검증·결정한 뒤 Cloud에 기록한다. 저장은 매 행동마다 하지 않고 **Tutorial 완료 / Run Result / 성장 / 구매 / 계정 Link** 같은 의미 있는 Transaction 단위로 Commit한다. 첫 출시는 **Online Required**이며 Offline Progress·Offline Reward 확정을 지원하지 않는다. Cloud Commit 성공 전에는 계정 진행·보상·해금을 완료 처리하지 않고, 재시도는 revision/transaction ID로 중복 반영을 방지한다. 이 블록은 🟢 설계 SSOT이며 실제 Provider·Cloud Code/Backend·Protected Data·schema/migration·network failure UX·Build 검증은 🟡 후속 작업이다.\n</callout>\n<callout icon=\"✅\" color=\"green_bg\">"
+    },
+    {
+      "line": 211,
+      "text": "- ClearObject: E/N/H = **1/2/3**, 전부 **L2 전용**. 필수 수량을 모두 획득하지 못하면 Finish에 도달해도 클리어 실패.\n- 별 판정: **클리어 성공 후 Heart 수만으로** 판정한다. ★0은 사용하지 않으며 Heart **0\\~4 = ★1 / 5\\~9 = ★2 / 10 = ★3**으로 고정한다.\n- **Star Authority Architecture:** 별은 **Run 종료 시 단 한 번만 계산**하여 Result Snapshot에 기록하고, Result UI·Save·WorldMap·Reward는 그 값을 **재계산하지 않고 공통 소비**한다. 이 구조는 🟢 현행 Architecture SSOT이며, 현재 코드의 `ScoreFormula` / `SingleResultTwoPagePanel` / `SingleRunResult·ProgressCommitter` 중복 계산은 🔵 현재 Runtime 사실이자 🟡 구현 정합 대상이다.\n- L4: 진입은 HJ 1PP + DJ 1PP = **2PP**, Warp 이동 자체는 **0PP**."
+    },
+    {
+      "line": 214,
+      "text": "- L4: 진입은 HJ 1PP + DJ 1PP = **2PP**, Warp 이동 자체는 **0PP**.\n- Multi Theme 사용: Custom/Friendly는 계정에서 열린 Theme를 별 조건 없이 사용. Ranked는 해당 Theme의 Single E/N/H를 각각 ★3, 즉 **9/9★** 달성해야 사용 가능.\n- Multi 난이도: 사용자는 Theme만 선택. 각 Segment는 authoritative seed로 E/N/H를 각각 **독립 1/3 추첨**. 양 팀은 같은 Theme·난이도 시퀀스·seed/signature를 사용. 작전회의 전에 Plan 공개, 경기 중 reroll 금지, rematch는 새 authoritative seed 사용.\n- 조합 수: 1v1=9, 2v2=27, 3v3=81."
+    },
+    {
+      "line": 229,
+      "text": "- **성격:** 한 번 완성하고 얼려 두는 기획서가 아니라, Stable 승격과 중요한 결정이 생길 때마다 갱신하는 살아 있는 지식 체계.\n- **이전 대형 통합본과의 관계:** `2025-08-31~2026-08-07 통합 개발 역사·SSOT·의사결정 아카이브`의 역사와 설명을 계승하되, 오래된 한 페이지 통합본을 그대로 연장하지 않는다. 최신 사실은 이 문서와 하위 세부 문서에서 관리하고, 이전 통합본은 당시 맥락을 확인하는 보존 자료로 사용한다.\n## 이 문서가 해결하려는 문제\n우당탕 원정대는 하나의 기획서만으로 설명할 수 있는 초기 아이디어 단계를 지났다. 지금 프로젝트에는 게임 철학, 세 캐릭터의 공간 문법, 튜토리얼과 싱글 진행, 실제 4인 2v2 네트워크, 보조 미니게임, Map V2 하이브리드 제작 체계, 수백 개의 Unity Script와 Scene, GitHub Branch·PR·Issue, 경제와 출시 로드맵이 함께 존재한다. 이 지식이 흩어지면 다음 문제가 반복된다."
+    },
+    {
+      "line": 231,
+      "text": "## 이 문서가 해결하려는 문제\n우당탕 원정대는 하나의 기획서만으로 설명할 수 있는 초기 아이디어 단계를 지났다. 지금 프로젝트에는 게임 철학, 세 캐릭터의 공간 문법, 튜토리얼과 싱글 진행, 실제 4인 2v2 네트워크, 보조 미니게임, Map V2 하이브리드 제작 체계, 수백 개의 Unity Script와 Scene, GitHub Branch·PR·Issue, 경제와 출시 로드맵이 함께 존재한다. 이 지식이 흩어지면 다음 문제가 반복된다.\n- 과거의 실험값이 현재 확정값처럼 사용된다.\n- Script가 존재한다는 사실을 실제 플레이 검증 완료로 오해한다."
+    },
+    {
+      "line": 265,
+      "text": "- `M7 Network` — 실제 목표 Host/Client 인원에서 통과.\n- `M8 Regression Stable` — 반복·재시작·여러 조합에서 기존 기준선을 보존.\n- `M9 Release Ready` — 실제 Build·기기·Save migration·성능·운영까지 확인.\n‘완료’라는 단어를 단독으로 쓰지 않고, **무엇이 어느 단계에서 통과했는지**를 기록한다."
+    },
+    {
+      "line": 275,
+      "text": "- **🔵 Issue Snapshot / 🟡 최신 재조회:** 당시 핵심 축 #4 Release Audit, #8 Economy·Theme/Rank, #9 B01/B02.\n- **🟢 2026-08-16 Owner Release Scope:** 모든 33 Stage와 Ranked를 한꺼번에 싣는 것이 아니라 **Boot·계정 식별·세 클래스 Tutorial·초장 E/N/H·Single 성장/저장·Custom 초장·Friendly 1v1/2v2/3v3·Result/Rematch·모바일 Build**가 끊기지 않는 작은 완결 제품. T02 숲길 E/N/H와 Ranked는 다음 업데이트 대비 범위.\n## 읽는 길\n### 새 개발을 시작할 때"
+    },
+    {
+      "line": 339,
+      "text": "<page url=\"https://app.notion.com/p/3c35072731a7819e9410c6d5df154f3d\">2026-08-22 Map V2 선택 경로·맵 본체·수집물 우선순위 결정</page>\n<page url=\"https://app.notion.com/p/3cb5072731a781b08fe9ebb319da3ada\">2026-08-30 Map V3 T01 3역할 연속 실플레이 진단 — 승인 보류</page>\n</content>\n</page>"
+    }
+  ]
+}

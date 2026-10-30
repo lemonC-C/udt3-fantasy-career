@@ -1,0 +1,147 @@
+using System;
+using System.Collections;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using UnityEngine;
+using UDT3.UI;
+
+namespace UDT3.EditorTools
+{
+    // Supplemental disposable Play fixture. Copy only to the isolated project's Editor folder.
+    public static class HostedBackgroundPlayAudit
+    {
+        public static int Checks { get; private set; }
+        public static string Evidence => evidence.ToString();
+        private static readonly StringBuilder evidence = new StringBuilder();
+        private static readonly BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
+        private static double Now => Time.realtimeSinceStartupAsDouble;
+        private static void Check(bool condition, string message)
+        { if (!condition) throw new Exception("Hosted page background: " + message); Checks++; }
+        private static void Near(float value, float expected, string message, float epsilon = .08f)
+        { Check(Mathf.Abs(value - expected) <= epsilon, message + " actual=" + value + " expected=" + expected); }
+        private static void CompleteText(PrologueScreenView view)
+        { typeof(PrologueScreenView).GetField("visible", Private).SetValue(view, float.MaxValue); }
+        private static Texture2D Texture(Color color)
+        {
+            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            texture.SetPixels(new[] { color, color, color, color }); texture.Apply(); return texture;
+        }
+        private static bool HasCue(PrologueScreenView view, AudioClip cue) =>
+            view.GetComponents<AudioSource>().Any(source => source.clip == cue);
+        private static void Sample(PrologueScreenView view, double began, string phase)
+        {
+            evidence.AppendLine(phase + " | t=" + (Now - began).ToString("F3") +
+                " page=" + view.PageIndex + " background=" + view.PresentedBackground?.name +
+                " dim=" + view.PresentedHostDimAlpha.ToString("F3") +
+                " black=" + view.PresentedHostBlackAlpha.ToString("F3") +
+                " transitioning=" + view.IsPageTransitioning + " text=" + view.RevealedText);
+        }
+        public static IEnumerator Verify()
+        {
+            Check(Application.isPlaying && Application.companyName == "UDT3_PrologueAudit", "Isolated Play project required.");
+            var flow = UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();
+            Check(flow != null && flow.screen == GameFlowScreen.Life, "Actual Life scene fixture required.");
+            var source = Resources.LoadAll<DialogueSequenceManuscript>("DialogueSequences")
+                .FirstOrDefault(asset => !asset.omitted && asset.pages != null && asset.pages.Length > 0);
+            Check(source != null, "No original dialogue manuscript available to clone.");
+            var prologue = Resources.Load<PrologueManuscript>("Prologue/ReturnDayContent");
+            string sourceBefore = JsonUtility.ToJson(source), prologueBefore = JsonUtility.ToJson(prologue);
+            var content = UnityEngine.Object.Instantiate(source);
+            var redTexture = Texture(Color.red); var blueTexture = Texture(Color.blue);
+            var red = Sprite.Create(redTexture, new Rect(0, 0, 2, 2), Vector2.one * .5f);
+            var blue = Sprite.Create(blueTexture, new Rect(0, 0, 2, 2), Vector2.one * .5f);
+            red.name = "Runtime audit red"; blue.name = "Runtime audit blue";
+            var cue = AudioClip.Create("Runtime audit silent cue", 88200, 1, 44100, false);
+            GameObject host = null, legacyHost = null;
+            bool completed = false;
+            try
+            {
+                content.omitted = false;
+                content.backgrounds = new[] { red, blue, blue };
+                content.pages = new[] {
+                    new PrologueScreenView.Page { section=1, background=0, text="First page.", continuations=new[]{"Added on the same page."} },
+                    new PrologueScreenView.Page { section=2, background=1, text="Second page.",
+                        backgroundTransition=PrologueScreenView.BackgroundTransition.Crossfade,
+                        overrideTransition=true, transition=new PrologueManuscript.TransitionTiming {
+                            blackHold=.02f, backgroundFadeIn=.02f, backgroundFadeOut=.02f,
+                            backgroundHold=.02f, dimFadeIn=.02f, dimFadeOut=.02f },
+                        sounds=new[]{new PrologueScreenView.SoundCue { action=PrologueScreenView.SoundAction.Play, clip=cue, volume=0 }} },
+                    new PrologueScreenView.Page { section=3, background=2, text="Third page, same actual sprite." }
+                };
+                string runtimeContentBefore = JsonUtility.ToJson(content);
+                host = new GameObject("Disposable Hosted Background Audit"); host.transform.SetParent(flow.transform, false);
+                var view = host.AddComponent<PrologueScreenView>();
+                view.InitializeSequence(content, red, null, () => completed = true, null, true, DialogueSceneTiming.Default());
+                Check(view.UsesHostPageTransitions && !view.IsPageTransitioning && view.PageIndex == 0,
+                    "First hosted page replayed its host's scene entrance.");
+                Near(view.PresentedHostBlackAlpha, 0, "First page black");
+                Near(view.PresentedHostDimAlpha, .7f, "First page host dim");
+                CompleteText(view); view.Advance();
+                Check(view.PageIndex == 0 && view.ReadingIndex == 1 && !view.IsPageTransitioning,
+                    "Continuation changed pages or replayed a fade.");
+                Check(view.PresentedText == "First page.\nAdded on the same page.", "Continuation did not append text.");
+                CompleteText(view); double began = Now; view.Advance();
+                Check(view.PageIndex == 1 && view.IsPageTransitioning && view.PresentedBackground == red,
+                    "Changed-background page did not retain its outgoing background.");
+                Near(view.PresentedHostDimAlpha, 0, "Outgoing dim must disappear immediately");
+                while (Now < began + .45) yield return null;
+                Sample(view, began, "Outgoing background fade");
+                Check(view.PresentedHostBlackAlpha > .05f && view.PresentedHostBlackAlpha < .95f && view.PresentedBackground == red,
+                    "Outgoing black fade did not interpolate over one second.");
+                Check(view.RevealedText == "" && !view.TextComplete && !HasCue(view, cue), "Text or incoming cue began during outgoing fade.");
+                view.Advance(); Check(view.PageIndex == 1 && view.IsPageTransitioning, "Advance skipped a transitioning page.");
+                while (Now < began + 1.25) yield return null;
+                Sample(view, began, "Black hold");
+                Near(view.PresentedHostBlackAlpha, 1, "Black hold alpha");
+                Check(view.PresentedBackground == red && !HasCue(view, cue), "Black hold changed the background or started its cue too early.");
+                while (Now < began + 2.45) yield return null;
+                Sample(view, began, "Incoming background reveal");
+                Check(view.PresentedBackground == blue && view.PresentedHostBlackAlpha > .05f && view.PresentedHostBlackAlpha < .95f,
+                    "Incoming background did not reveal through black over one second.");
+                Near(view.PresentedHostDimAlpha, 0, "Dim during incoming background reveal");
+                Check(!HasCue(view, cue) && view.RevealedText == "", "Incoming cue or text started during background reveal.");
+                while (Now < began + 3.25) yield return null;
+                Sample(view, began, "Background-only hold");
+                Near(view.PresentedHostBlackAlpha, 0, "Black during background-only hold");
+                Near(view.PresentedHostDimAlpha, 0, "Dim during background-only hold");
+                Check(view.IsPageTransitioning && !HasCue(view, cue), "Background-only hold ended early.");
+                while (Now < began + 4.22) yield return null;
+                Sample(view, began, "Dim entrance");
+                Check(view.PresentedHostDimAlpha > 0 && view.PresentedHostDimAlpha < .7f && view.IsPageTransitioning,
+                    "Incoming dim did not interpolate for half a second.");
+                Check(!HasCue(view, cue) && view.RevealedText == "", "Incoming text or cue started before dim finished.");
+                double timeout = began + 6;
+                while (view.IsPageTransitioning) { Check(Now < timeout, "Background transition did not finish."); yield return null; }
+                Check(Now - began >= 4.45, "Per-page custom short timings bypassed unified in-game timing.");
+                Near(view.PresentedHostBlackAlpha, 0, "Finished page black"); Near(view.PresentedHostDimAlpha, .7f, "Finished page dim");
+                double cueStop = Now + .5;
+                while (!HasCue(view, cue)) { Check(Now < cueStop, "Incoming sound cue was not released after the transition."); yield return null; }
+                Sample(view, began, "Ready");
+                CompleteText(view); view.Advance();
+                Check(view.PageIndex == 2 && !view.IsPageTransitioning && view.PresentedBackground == blue,
+                    "A different slot with the same actual background replayed a fade.");
+                Check(!completed, "Presentation page advancement completed the host dialogue prematurely.");
+                Check(JsonUtility.ToJson(content) == runtimeContentBefore, "Runtime transition setup mutated its manuscript asset.");
+                host.SetActive(false); yield return null;
+
+                legacyHost = new GameObject("Disposable Legacy Sequence Audit"); legacyHost.transform.SetParent(flow.transform, false);
+                var legacy = legacyHost.AddComponent<PrologueScreenView>();
+                legacy.InitializeSequence(content, red, null, () => { }, null, true);
+                Check(!legacy.UsesHostPageTransitions && !legacy.IsPageTransitioning,
+                    "Sequence callers without host timings unexpectedly acquired in-game transitions.");
+                Check(JsonUtility.ToJson(source) == sourceBefore, "Original shared dialogue asset changed.");
+                Check(JsonUtility.ToJson(prologue) == prologueBefore, "Standalone prologue asset changed.");
+                evidence.AppendLine("PASS | Supplemental checks=" + Checks);
+            }
+            finally
+            {
+                if (host != null) { host.SetActive(false); UnityEngine.Object.Destroy(host); }
+                if (legacyHost != null) { legacyHost.SetActive(false); UnityEngine.Object.Destroy(legacyHost); }
+                UnityEngine.Object.Destroy(content); UnityEngine.Object.Destroy(cue);
+                UnityEngine.Object.Destroy(red); UnityEngine.Object.Destroy(blue);
+                UnityEngine.Object.Destroy(redTexture); UnityEngine.Object.Destroy(blueTexture);
+            }
+        }
+    }
+}

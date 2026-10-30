@@ -1,0 +1,1532 @@
+{
+  "schema": "C01_MANUSCRIPT_SEQUENTIAL_V2_FLOW_REVIEW_1",
+  "createdLocal": "2026-10-18 Asia/Seoul",
+  "scope": "원고 개편용 정적 흐름 목록. Unity 실행·코드 검사·빌드 결과가 아니다.",
+  "status": "STATIC_ROUTE_INVENTORY_COMPLETE_MANUSCRIPT_REVIEW_PENDING",
+  "workflow": {
+    "tracker": "WF02",
+    "stateSource": "workflow_state.json",
+    "statePolicy": "workflow_state.json 참조; V1 historical31/23; V2 writing rebaseline",
+    "currentStateAuthority": "workflow_state.json 원본을 현재 진척의 기준으로 삼는다. 이 원고 정적 목록은 진척 원본을 변경하지 않는다.",
+    "v1Historical": {
+      "progress": 31,
+      "approval": 23,
+      "status": "HISTORICAL_V1_NOT_CURRENT_V2"
+    },
+    "v2WritingRebaseline": {
+      "WF02": 30,
+      "production": 25,
+      "approval": 21,
+      "status": "MANUSCRIPT_ONLY_START"
+    },
+    "v2FinalManuscriptReviewTarget": {
+      "WF02": 35,
+      "production": 26,
+      "approval": 21,
+      "condition": "전체 원고 검수 완료 때만 반영",
+      "status": "CONDITIONAL_NOT_APPLIED_BY_THIS_FILE"
+    },
+    "progressChanged": false,
+    "canonicalG1Changed": false,
+    "unityChanged": false
+  },
+  "counting": {
+    "uniqueStaticPaths": 44,
+    "byResponsibility": {
+      "A": 24,
+      "B": 12,
+      "C": 4,
+      "D": 4
+    },
+    "profileExpandedScenarioInstances": 68,
+    "definition": "선택지 상태와 실제 완료 결과가 같은 프로필은 고유 경로 하나에 sourceProfiles로 함께 매핑한다. B의16/28은 모두 체력16 이상이라 동등하고 C/D는 능력 프로필과 무관하다. 44는 원고 정적 경로 수이며 Unity 수행 수가 아니다.",
+    "profileMeaning": "10/16/28은 각 책임의 관련 능력 문턱 비교값이다. A는 재주, B는 체력이며 C/D에는 적용하지 않는다. 기존 검토 UI의 재주28/체력16 프로필도 B16PLUS에 해당한다."
+  },
+  "sources": [
+    {
+      "path": "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/C01_review_draft.json",
+      "sha256": "3027aabb5553a7b6219b74105df4d9ec68a0a763f88bbc3ba394b6dd99dfd09d",
+      "purpose": "G1 정본의 책임·방법·성과·이름·후속 사실 기준, 수정하지 않음"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/CoreRework/C01_G1.json",
+      "sha256": "09eb27dcb507a9fdaa0e0124eb9963d39c8788b1f824ffe179d5643bd7624eb1",
+      "purpose": "28개 sourceOutcomeRouteId와 기존 원문 기준"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/CoreRework/C01_DirectPresentation.json",
+      "sha256": "209ab027be8480e9fc82d9be231c7323ee23f97736638eebeae60c7aaa23e024",
+      "purpose": "현재 패널 묶음·A_SETUP 표시 overlay 기준"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Data/CoreEvents/C01_Phase7.asset",
+      "sha256": "964a63662878f92acd1c7c47c0c76351f001f1c7705ba4618ac86354ffc3c75a",
+      "purpose": "이전 본편의 잠금 표시·기본 마무리·두 단계 인과 구조 기준"
+    }
+  ],
+  "acceptedFlow": {
+    "lockedOptionDisplay": "displayWhenLocked=1 유지. 능력 부족 시 해당 능력 선택지를 잠금으로 보여 주고 완료된 기본 작업을 마무리하는 선택은 활성화한다.",
+    "AFirst": "A의 모든 프로필에서 [재주16] 1차 메뉴를 보여 준다. 실제 USE 완료 시에만 큰 가지 제거를 기록한다.",
+    "ASecond": "1차 USE가 실제 완료된 뒤 [재주28] 2차 메뉴를 보여 준다. 재주16이면 잠금+기본 마무리, 재주28이면 USE/SKIP. 1차 SKIP 또는 잠금 마무리 뒤에는 2차 메뉴가 없다.",
+    "B": "[체력16] 1차 메뉴만 노출한다. 체력10이면 잠금+기본 마무리,16 이상이면 USE/SKIP. 2차 메뉴는 없다.",
+    "CD": "능력 메뉴를 노출하지 않는다. 책임·방법 선택과 실제 기본 작업 성공을 유지한다.",
+    "successfulBase": "능력 메뉴 전에 이미 물길 확보 또는 길가 기본 받침·표시 작업이 성공했다. 능력 미사용을 전체 작업 실패로 쓰지 않는다.",
+    "intermediate": "A 1차 수행 성과와 기존 핀·가이드의 걸림 발견을 한 읽기 묶음에 담고 그 화면에 2차 선택 문맥을 붙인다.",
+    "decisionContextExtraNext": 0
+  },
+  "readingTargets": {
+    "status": "현재 패널 묶음을 기준으로 하는 개편 원고 목표. 실제 완성 원고의 묶음 수와 Unity 입력 수는 아직 측정하지 않았다.",
+    "firstResponsibilityBeforeReadingGroups": 5,
+    "A_BASE": {
+      "KNOWN": 12,
+      "ASK": 13
+    },
+    "A_BASIC": {
+      "KNOWN": 13,
+      "ASK": 14
+    },
+    "A_DEEP": {
+      "KNOWN": 13,
+      "ASK": 14
+    },
+    "B_BASE_OR_BASIC": {
+      "KNOWN": 12,
+      "ASK": 13
+    },
+    "CD_J": {
+      "KNOWN": 12,
+      "ASK": 13
+    },
+    "CD_P": {
+      "KNOWN": 13,
+      "ASK": 14
+    },
+    "rule": "A BASIC/DEEP는 중간 성과·걸림 발견 묶음 1개만 증가시킨다. 잠금 설명·선택 문맥·BASIC 칭찬을 별도 Next 화면으로 늘리지 않는다."
+  },
+  "invariants": [
+    {
+      "id": "A_FIRST_SKIP_NO_SECOND",
+      "requirement": "A 1차 SKIP 또는 잠금 마무리는 BASE/NONE으로 완료하며 2차 메뉴0, 가지 제거0회다."
+    },
+    {
+      "id": "A_SECOND_SKIP_PRESERVES_BASIC",
+      "requirement": "A 1차 USE 완료 뒤 2차 SKIP 또는 잠금 마무리는 BASIC을 유지한다. 큰 가지는 제거된 상태이며 BASE의 가지 표시 상태로 되돌리지 않는다."
+    },
+    {
+      "id": "A_BRANCH_REMOVAL_ONCE",
+      "requirement": "A DEEP는 가지 제거1회+기존 핀·가이드 조정1회+개폐 시험1회다. 2차 결과에서 가지를 다시 빼거나 BASIC 수행 문장을 반복하지 않는다."
+    },
+    {
+      "id": "A_DEEP_ACTUAL_PREREQUISITE",
+      "requirement": "재주28이라는 조건만으로 2차나 DEEP 성과를 주지 않는다. 1차 실제 완료와 2차 실제 완료가 각각 필요하다."
+    },
+    {
+      "id": "LOCKED_IS_CONTEXT_NOT_FAILURE",
+      "requirement": "잠긴 능력 선택은 실행할 수 없다. 활성 기본 마무리는 이미 끝낸 현장 성과를 보존한다. 실패·소극성·도덕 판단을 추가하지 않는다."
+    },
+    {
+      "id": "B_SINGLE_STAGE",
+      "requirement": "B는 체력16 능력 단계 하나만 있다. 추가 큰 들돌1개와 기존 작은 받침 보존을 구분한다."
+    },
+    {
+      "id": "EVIDENCE_UNCHANGED",
+      "requirement": "책임 근거1회·J/P 방법 근거1회 유지. 능력 단계마다 직업·성향 근거를 중복 발급하지 않는다."
+    },
+    {
+      "id": "NAME_TIMING_UNCHANGED",
+      "requirement": "KNOWN/ASK는 기존 이름 교환 시점을 유지한다. ASK에서 실제 이름 응답을 생략하지 않고 성과별 이름 접근을 차등하지 않는다."
+    },
+    {
+      "id": "NO_NEW_NUMERIC_REWARDS",
+      "requirement": "새 Gold/XP/Trust/카드 보상은 모두0. 단계 성과는 현장 변화·짧은 반응·실제 완료 사실의 후속 기억으로 구분한다."
+    },
+    {
+      "id": "CALLBACK_ACTUAL_OUTCOME",
+      "requirement": "후속은 실제 완료 BASE/BASIC/DEEP와 별도 현장 확인 여부에 맞춘다. BASIC을 수문 완전 정상화로, 미확인 상태를 확인 사실로 쓰지 않는다."
+    }
+  ],
+  "evidence": [
+    {
+      "source": "C01_Phase7.asset",
+      "lines": "691-733",
+      "fact": "A 재주16/B 체력16/A 재주28 모두 displayWhenLocked1이며 각각 기본 마무리 경로가 있다."
+    },
+    {
+      "source": "C01_Phase7.asset",
+      "lines": "344-373",
+      "fact": "A_BASIC_ACTION 뒤에만 A_DEEP_GATE. 첫 SKIP는 회수 합류로 가므로 두 번째 선택에 진입하지 않는다."
+    },
+    {
+      "source": "C01_Phase7.asset",
+      "lines": "1711",
+      "fact": "큰 가지 제거 뒤 기존 하단 가이드와 핀의 걸림이 비로소 드러난다. 2차의 물리적 선행조건이다."
+    },
+    {
+      "source": "C01_Phase7.asset",
+      "lines": "2597-2625",
+      "fact": "능력 선택과 지금 상태/지금 만든 상태로 마무리하는 선택을 함께 둔다."
+    },
+    {
+      "source": "C01_G1.json",
+      "beatIds": [
+        "A_BASIC01",
+        "A_DEEP01"
+      ],
+      "fact": "G1 DEEP 문장에는 가지를 빼고가 포함되어 있다. 순차 원고에서는 앞 단계와 중복되므로 2차 표현을 핀 조정·개폐의 새 변화에만 한정해야 한다."
+    },
+    {
+      "source": "C01_DirectPresentation.json",
+      "field": "setupOverlayNew",
+      "fact": "A_SETUP 표시 원문은 여기서 손은 닿아.로 줄여져 있다. 미실행 상위 성과의 사전 약속을 되살리지 않는다."
+    }
+  ],
+  "templates": [
+    {
+      "id": "A10_BASE",
+      "role": "A",
+      "sourceProfiles": [
+        10
+      ],
+      "first": "LOCKED_FINISH",
+      "second": "NOT_REACHED",
+      "firstLocked": true,
+      "secondLocked": null,
+      "depth": "BASE",
+      "branchRemovalCount": 0,
+      "pinAlignmentCount": 0,
+      "gateTestCount": 0,
+      "abilityInputs": 1
+    },
+    {
+      "id": "A16_BASE",
+      "role": "A",
+      "sourceProfiles": [
+        16
+      ],
+      "first": "SKIP",
+      "second": "NOT_REACHED",
+      "firstLocked": false,
+      "secondLocked": null,
+      "depth": "BASE",
+      "branchRemovalCount": 0,
+      "pinAlignmentCount": 0,
+      "gateTestCount": 0,
+      "abilityInputs": 1
+    },
+    {
+      "id": "A16_BASIC",
+      "role": "A",
+      "sourceProfiles": [
+        16
+      ],
+      "first": "USE_COMPLETED",
+      "second": "LOCKED_FINISH",
+      "firstLocked": false,
+      "secondLocked": true,
+      "depth": "BASIC",
+      "branchRemovalCount": 1,
+      "pinAlignmentCount": 0,
+      "gateTestCount": 0,
+      "abilityInputs": 2
+    },
+    {
+      "id": "A28_BASE",
+      "role": "A",
+      "sourceProfiles": [
+        28
+      ],
+      "first": "SKIP",
+      "second": "NOT_REACHED",
+      "firstLocked": false,
+      "secondLocked": null,
+      "depth": "BASE",
+      "branchRemovalCount": 0,
+      "pinAlignmentCount": 0,
+      "gateTestCount": 0,
+      "abilityInputs": 1
+    },
+    {
+      "id": "A28_BASIC",
+      "role": "A",
+      "sourceProfiles": [
+        28
+      ],
+      "first": "USE_COMPLETED",
+      "second": "SKIP",
+      "firstLocked": false,
+      "secondLocked": false,
+      "depth": "BASIC",
+      "branchRemovalCount": 1,
+      "pinAlignmentCount": 0,
+      "gateTestCount": 0,
+      "abilityInputs": 2
+    },
+    {
+      "id": "A28_DEEP",
+      "role": "A",
+      "sourceProfiles": [
+        28
+      ],
+      "first": "USE_COMPLETED",
+      "second": "USE_COMPLETED",
+      "firstLocked": false,
+      "secondLocked": false,
+      "depth": "DEEP",
+      "branchRemovalCount": 1,
+      "pinAlignmentCount": 1,
+      "gateTestCount": 1,
+      "abilityInputs": 2
+    },
+    {
+      "id": "B10_BASE",
+      "role": "B",
+      "sourceProfiles": [
+        10
+      ],
+      "first": "LOCKED_FINISH",
+      "second": "NOT_APPLICABLE",
+      "firstLocked": true,
+      "secondLocked": null,
+      "depth": "BASE",
+      "stoneMoveCount": 0,
+      "abilityInputs": 1
+    },
+    {
+      "id": "B16PLUS_BASE",
+      "role": "B",
+      "sourceProfiles": [
+        16,
+        28
+      ],
+      "first": "SKIP",
+      "second": "NOT_APPLICABLE",
+      "firstLocked": false,
+      "secondLocked": null,
+      "depth": "BASE",
+      "stoneMoveCount": 0,
+      "abilityInputs": 1
+    },
+    {
+      "id": "B16PLUS_BASIC",
+      "role": "B",
+      "sourceProfiles": [
+        16,
+        28
+      ],
+      "first": "USE_COMPLETED",
+      "second": "NOT_APPLICABLE",
+      "firstLocked": false,
+      "secondLocked": null,
+      "depth": "BASIC",
+      "stoneMoveCount": 1,
+      "abilityInputs": 1
+    },
+    {
+      "id": "C_BASE",
+      "role": "C",
+      "sourceProfiles": [
+        10,
+        16,
+        28
+      ],
+      "first": "NOT_APPLICABLE",
+      "second": "NOT_APPLICABLE",
+      "firstLocked": null,
+      "secondLocked": null,
+      "depth": "BASE",
+      "abilityInputs": 0
+    },
+    {
+      "id": "D_BASE",
+      "role": "D",
+      "sourceProfiles": [
+        10,
+        16,
+        28
+      ],
+      "first": "NOT_APPLICABLE",
+      "second": "NOT_APPLICABLE",
+      "firstLocked": null,
+      "secondLocked": null,
+      "depth": "BASE",
+      "abilityInputs": 0
+    }
+  ],
+  "routes": [
+    {
+      "id": "SEQ2_A10_BASE_J_KNOWN",
+      "templateId": "A10_BASE",
+      "responsibility": "A",
+      "method": "J",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        10
+      ],
+      "sourceOutcomeRouteId": "C01_A_J_BASE_KNOWN",
+      "firstChoice": "LOCKED_FINISH",
+      "secondChoice": "NOT_REACHED",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 12,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A10_BASE_J_ASK",
+      "templateId": "A10_BASE",
+      "responsibility": "A",
+      "method": "J",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        10
+      ],
+      "sourceOutcomeRouteId": "C01_A_J_BASE_ASK",
+      "firstChoice": "LOCKED_FINISH",
+      "secondChoice": "NOT_REACHED",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A10_BASE_P_KNOWN",
+      "templateId": "A10_BASE",
+      "responsibility": "A",
+      "method": "P",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        10
+      ],
+      "sourceOutcomeRouteId": "C01_A_P_BASE_KNOWN",
+      "firstChoice": "LOCKED_FINISH",
+      "secondChoice": "NOT_REACHED",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 12,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A10_BASE_P_ASK",
+      "templateId": "A10_BASE",
+      "responsibility": "A",
+      "method": "P",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        10
+      ],
+      "sourceOutcomeRouteId": "C01_A_P_BASE_ASK",
+      "firstChoice": "LOCKED_FINISH",
+      "secondChoice": "NOT_REACHED",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A16_BASE_J_KNOWN",
+      "templateId": "A16_BASE",
+      "responsibility": "A",
+      "method": "J",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        16
+      ],
+      "sourceOutcomeRouteId": "C01_A_J_BASE_KNOWN",
+      "firstChoice": "SKIP",
+      "secondChoice": "NOT_REACHED",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 12,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A16_BASE_J_ASK",
+      "templateId": "A16_BASE",
+      "responsibility": "A",
+      "method": "J",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        16
+      ],
+      "sourceOutcomeRouteId": "C01_A_J_BASE_ASK",
+      "firstChoice": "SKIP",
+      "secondChoice": "NOT_REACHED",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A16_BASE_P_KNOWN",
+      "templateId": "A16_BASE",
+      "responsibility": "A",
+      "method": "P",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        16
+      ],
+      "sourceOutcomeRouteId": "C01_A_P_BASE_KNOWN",
+      "firstChoice": "SKIP",
+      "secondChoice": "NOT_REACHED",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 12,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A16_BASE_P_ASK",
+      "templateId": "A16_BASE",
+      "responsibility": "A",
+      "method": "P",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        16
+      ],
+      "sourceOutcomeRouteId": "C01_A_P_BASE_ASK",
+      "firstChoice": "SKIP",
+      "secondChoice": "NOT_REACHED",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A16_BASIC_J_KNOWN",
+      "templateId": "A16_BASIC",
+      "responsibility": "A",
+      "method": "J",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        16
+      ],
+      "sourceOutcomeRouteId": "C01_A_J_BASIC_KNOWN",
+      "firstChoice": "USE_COMPLETED",
+      "secondChoice": "LOCKED_FINISH",
+      "abilityMenuCount": 2,
+      "totalChoiceInputs": 4,
+      "expectedSourceDepth": "BASIC",
+      "expectedActualMastery": "BASIC",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A16_BASIC_J_ASK",
+      "templateId": "A16_BASIC",
+      "responsibility": "A",
+      "method": "J",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        16
+      ],
+      "sourceOutcomeRouteId": "C01_A_J_BASIC_ASK",
+      "firstChoice": "USE_COMPLETED",
+      "secondChoice": "LOCKED_FINISH",
+      "abilityMenuCount": 2,
+      "totalChoiceInputs": 4,
+      "expectedSourceDepth": "BASIC",
+      "expectedActualMastery": "BASIC",
+      "readingGroupTarget": 14,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A16_BASIC_P_KNOWN",
+      "templateId": "A16_BASIC",
+      "responsibility": "A",
+      "method": "P",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        16
+      ],
+      "sourceOutcomeRouteId": "C01_A_P_BASIC_KNOWN",
+      "firstChoice": "USE_COMPLETED",
+      "secondChoice": "LOCKED_FINISH",
+      "abilityMenuCount": 2,
+      "totalChoiceInputs": 4,
+      "expectedSourceDepth": "BASIC",
+      "expectedActualMastery": "BASIC",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A16_BASIC_P_ASK",
+      "templateId": "A16_BASIC",
+      "responsibility": "A",
+      "method": "P",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        16
+      ],
+      "sourceOutcomeRouteId": "C01_A_P_BASIC_ASK",
+      "firstChoice": "USE_COMPLETED",
+      "secondChoice": "LOCKED_FINISH",
+      "abilityMenuCount": 2,
+      "totalChoiceInputs": 4,
+      "expectedSourceDepth": "BASIC",
+      "expectedActualMastery": "BASIC",
+      "readingGroupTarget": 14,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A28_BASE_J_KNOWN",
+      "templateId": "A28_BASE",
+      "responsibility": "A",
+      "method": "J",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_A_J_BASE_KNOWN",
+      "firstChoice": "SKIP",
+      "secondChoice": "NOT_REACHED",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 12,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A28_BASE_J_ASK",
+      "templateId": "A28_BASE",
+      "responsibility": "A",
+      "method": "J",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_A_J_BASE_ASK",
+      "firstChoice": "SKIP",
+      "secondChoice": "NOT_REACHED",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A28_BASE_P_KNOWN",
+      "templateId": "A28_BASE",
+      "responsibility": "A",
+      "method": "P",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_A_P_BASE_KNOWN",
+      "firstChoice": "SKIP",
+      "secondChoice": "NOT_REACHED",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 12,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A28_BASE_P_ASK",
+      "templateId": "A28_BASE",
+      "responsibility": "A",
+      "method": "P",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_A_P_BASE_ASK",
+      "firstChoice": "SKIP",
+      "secondChoice": "NOT_REACHED",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A28_BASIC_J_KNOWN",
+      "templateId": "A28_BASIC",
+      "responsibility": "A",
+      "method": "J",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_A_J_BASIC_KNOWN",
+      "firstChoice": "USE_COMPLETED",
+      "secondChoice": "SKIP",
+      "abilityMenuCount": 2,
+      "totalChoiceInputs": 4,
+      "expectedSourceDepth": "BASIC",
+      "expectedActualMastery": "BASIC",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A28_BASIC_J_ASK",
+      "templateId": "A28_BASIC",
+      "responsibility": "A",
+      "method": "J",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_A_J_BASIC_ASK",
+      "firstChoice": "USE_COMPLETED",
+      "secondChoice": "SKIP",
+      "abilityMenuCount": 2,
+      "totalChoiceInputs": 4,
+      "expectedSourceDepth": "BASIC",
+      "expectedActualMastery": "BASIC",
+      "readingGroupTarget": 14,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A28_BASIC_P_KNOWN",
+      "templateId": "A28_BASIC",
+      "responsibility": "A",
+      "method": "P",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_A_P_BASIC_KNOWN",
+      "firstChoice": "USE_COMPLETED",
+      "secondChoice": "SKIP",
+      "abilityMenuCount": 2,
+      "totalChoiceInputs": 4,
+      "expectedSourceDepth": "BASIC",
+      "expectedActualMastery": "BASIC",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A28_BASIC_P_ASK",
+      "templateId": "A28_BASIC",
+      "responsibility": "A",
+      "method": "P",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_A_P_BASIC_ASK",
+      "firstChoice": "USE_COMPLETED",
+      "secondChoice": "SKIP",
+      "abilityMenuCount": 2,
+      "totalChoiceInputs": 4,
+      "expectedSourceDepth": "BASIC",
+      "expectedActualMastery": "BASIC",
+      "readingGroupTarget": 14,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A28_DEEP_J_KNOWN",
+      "templateId": "A28_DEEP",
+      "responsibility": "A",
+      "method": "J",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_A_J_DEEP_KNOWN",
+      "firstChoice": "USE_COMPLETED",
+      "secondChoice": "USE_COMPLETED",
+      "abilityMenuCount": 2,
+      "totalChoiceInputs": 4,
+      "expectedSourceDepth": "DEEP",
+      "expectedActualMastery": "DEEP",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A28_DEEP_J_ASK",
+      "templateId": "A28_DEEP",
+      "responsibility": "A",
+      "method": "J",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_A_J_DEEP_ASK",
+      "firstChoice": "USE_COMPLETED",
+      "secondChoice": "USE_COMPLETED",
+      "abilityMenuCount": 2,
+      "totalChoiceInputs": 4,
+      "expectedSourceDepth": "DEEP",
+      "expectedActualMastery": "DEEP",
+      "readingGroupTarget": 14,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A28_DEEP_P_KNOWN",
+      "templateId": "A28_DEEP",
+      "responsibility": "A",
+      "method": "P",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_A_P_DEEP_KNOWN",
+      "firstChoice": "USE_COMPLETED",
+      "secondChoice": "USE_COMPLETED",
+      "abilityMenuCount": 2,
+      "totalChoiceInputs": 4,
+      "expectedSourceDepth": "DEEP",
+      "expectedActualMastery": "DEEP",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_A28_DEEP_P_ASK",
+      "templateId": "A28_DEEP",
+      "responsibility": "A",
+      "method": "P",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_A_P_DEEP_ASK",
+      "firstChoice": "USE_COMPLETED",
+      "secondChoice": "USE_COMPLETED",
+      "abilityMenuCount": 2,
+      "totalChoiceInputs": 4,
+      "expectedSourceDepth": "DEEP",
+      "expectedActualMastery": "DEEP",
+      "readingGroupTarget": 14,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_B10_BASE_J_KNOWN",
+      "templateId": "B10_BASE",
+      "responsibility": "B",
+      "method": "J",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        10
+      ],
+      "sourceOutcomeRouteId": "C01_B_J_BASE_KNOWN",
+      "firstChoice": "LOCKED_FINISH",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 12,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_B10_BASE_J_ASK",
+      "templateId": "B10_BASE",
+      "responsibility": "B",
+      "method": "J",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        10
+      ],
+      "sourceOutcomeRouteId": "C01_B_J_BASE_ASK",
+      "firstChoice": "LOCKED_FINISH",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_B10_BASE_P_KNOWN",
+      "templateId": "B10_BASE",
+      "responsibility": "B",
+      "method": "P",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        10
+      ],
+      "sourceOutcomeRouteId": "C01_B_P_BASE_KNOWN",
+      "firstChoice": "LOCKED_FINISH",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 12,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_B10_BASE_P_ASK",
+      "templateId": "B10_BASE",
+      "responsibility": "B",
+      "method": "P",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        10
+      ],
+      "sourceOutcomeRouteId": "C01_B_P_BASE_ASK",
+      "firstChoice": "LOCKED_FINISH",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_B16PLUS_BASE_J_KNOWN",
+      "templateId": "B16PLUS_BASE",
+      "responsibility": "B",
+      "method": "J",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        16,
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_B_J_BASE_KNOWN",
+      "firstChoice": "SKIP",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 12,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_B16PLUS_BASE_J_ASK",
+      "templateId": "B16PLUS_BASE",
+      "responsibility": "B",
+      "method": "J",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        16,
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_B_J_BASE_ASK",
+      "firstChoice": "SKIP",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_B16PLUS_BASE_P_KNOWN",
+      "templateId": "B16PLUS_BASE",
+      "responsibility": "B",
+      "method": "P",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        16,
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_B_P_BASE_KNOWN",
+      "firstChoice": "SKIP",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 12,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_B16PLUS_BASE_P_ASK",
+      "templateId": "B16PLUS_BASE",
+      "responsibility": "B",
+      "method": "P",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        16,
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_B_P_BASE_ASK",
+      "firstChoice": "SKIP",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_B16PLUS_BASIC_J_KNOWN",
+      "templateId": "B16PLUS_BASIC",
+      "responsibility": "B",
+      "method": "J",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        16,
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_B_J_BASIC_KNOWN",
+      "firstChoice": "USE_COMPLETED",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASIC",
+      "expectedActualMastery": "BASIC",
+      "readingGroupTarget": 12,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_B16PLUS_BASIC_J_ASK",
+      "templateId": "B16PLUS_BASIC",
+      "responsibility": "B",
+      "method": "J",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        16,
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_B_J_BASIC_ASK",
+      "firstChoice": "USE_COMPLETED",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASIC",
+      "expectedActualMastery": "BASIC",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_B16PLUS_BASIC_P_KNOWN",
+      "templateId": "B16PLUS_BASIC",
+      "responsibility": "B",
+      "method": "P",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        16,
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_B_P_BASIC_KNOWN",
+      "firstChoice": "USE_COMPLETED",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASIC",
+      "expectedActualMastery": "BASIC",
+      "readingGroupTarget": 12,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_B16PLUS_BASIC_P_ASK",
+      "templateId": "B16PLUS_BASIC",
+      "responsibility": "B",
+      "method": "P",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        16,
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_B_P_BASIC_ASK",
+      "firstChoice": "USE_COMPLETED",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 1,
+      "totalChoiceInputs": 3,
+      "expectedSourceDepth": "BASIC",
+      "expectedActualMastery": "BASIC",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_C_BASE_J_KNOWN",
+      "templateId": "C_BASE",
+      "responsibility": "C",
+      "method": "J",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        10,
+        16,
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_C_J_BASE_KNOWN",
+      "firstChoice": "NOT_APPLICABLE",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 0,
+      "totalChoiceInputs": 2,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 12,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_C_BASE_J_ASK",
+      "templateId": "C_BASE",
+      "responsibility": "C",
+      "method": "J",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        10,
+        16,
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_C_J_BASE_ASK",
+      "firstChoice": "NOT_APPLICABLE",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 0,
+      "totalChoiceInputs": 2,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_C_BASE_P_KNOWN",
+      "templateId": "C_BASE",
+      "responsibility": "C",
+      "method": "P",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        10,
+        16,
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_C_P_BASE_KNOWN",
+      "firstChoice": "NOT_APPLICABLE",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 0,
+      "totalChoiceInputs": 2,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_C_BASE_P_ASK",
+      "templateId": "C_BASE",
+      "responsibility": "C",
+      "method": "P",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        10,
+        16,
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_C_P_BASE_ASK",
+      "firstChoice": "NOT_APPLICABLE",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 0,
+      "totalChoiceInputs": 2,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 14,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_D_BASE_J_KNOWN",
+      "templateId": "D_BASE",
+      "responsibility": "D",
+      "method": "J",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        10,
+        16,
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_D_J_BASE_KNOWN",
+      "firstChoice": "NOT_APPLICABLE",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 0,
+      "totalChoiceInputs": 2,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 12,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_D_BASE_J_ASK",
+      "templateId": "D_BASE",
+      "responsibility": "D",
+      "method": "J",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        10,
+        16,
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_D_J_BASE_ASK",
+      "firstChoice": "NOT_APPLICABLE",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 0,
+      "totalChoiceInputs": 2,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_D_BASE_P_KNOWN",
+      "templateId": "D_BASE",
+      "responsibility": "D",
+      "method": "P",
+      "nameState": "KNOWN",
+      "sourceProfiles": [
+        10,
+        16,
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_D_P_BASE_KNOWN",
+      "firstChoice": "NOT_APPLICABLE",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 0,
+      "totalChoiceInputs": 2,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 13,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    },
+    {
+      "id": "SEQ2_D_BASE_P_ASK",
+      "templateId": "D_BASE",
+      "responsibility": "D",
+      "method": "P",
+      "nameState": "ASK",
+      "sourceProfiles": [
+        10,
+        16,
+        28
+      ],
+      "sourceOutcomeRouteId": "C01_D_P_BASE_ASK",
+      "firstChoice": "NOT_APPLICABLE",
+      "secondChoice": "NOT_APPLICABLE",
+      "abilityMenuCount": 0,
+      "totalChoiceInputs": 2,
+      "expectedSourceDepth": "BASE",
+      "expectedActualMastery": "NONE",
+      "readingGroupTarget": 14,
+      "readingCountStatus": "PLANNED_MANUSCRIPT_TARGET_NOT_UNITY_MEASUREMENT",
+      "extraNextForChoiceContext": 0,
+      "rewardDelta": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "cards": 0
+      }
+    }
+  ],
+  "exclusions": [
+    "Unity 코드 수정·추가 실행·빌드",
+    "G1 정본 교체",
+    "생산 C01 원고/에셋 변경",
+    "workflow_state.json 진척 원본 변경",
+    "신규 수치 보상 설계"
+  ]
+}

@@ -1,0 +1,1858 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bebda6e1b3c83b45aaf83e28278aaf8, type: 3}
+  m_Name: C10_Phase7
+  m_EditorClassIdentifier: Assembly-CSharp::UDT3.Core.CoreEventDefinition
+  eventId:
+    value: EV_CORE_C10
+  coreOrder: 10
+  displayName: "\uBCBC\uB791 \uC544\uB798\uC758 \uC57C\uC601\uC9C0"
+  contentSchemaVersion: 2
+  contentVersion: 1
+  locationId:
+    value: LOC_CORE_C10_PRIMARY
+  openingNodeId:
+    value: N_C10_OPEN
+  nodes:
+  - nodeId:
+      value: N_C10_OPEN
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_RESP
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_RESP
+    nodeType:
+      value: RESPONSIBILITY_CHOICE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: SET_C10_RESP
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_COMMON_RESULT
+    nodeType:
+      value: RECONVERGE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_REVEAL
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_REVEAL
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_COMPLETE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_COMPLETE
+    nodeType:
+      value: COMPLETE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PIONEER_ENTER
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C10_PIONEER_ADD_JOB
+    nextNodeId:
+      value: N_C10_PIONEER_ANCHOR
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PIONEER_ANCHOR
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_PIONEER_STYLE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PIONEER_STYLE
+    nodeType:
+      value: STYLE_CHOICE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: SET_C10_PIONEER_STYLE_JP
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: TOOL_OR_APPROACH
+  - nodeId:
+      value: N_C10_PIONEER_EXECUTE_J
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C10_PIONEER_STYLE_J
+    nextNodeId:
+      value: N_C10_PIONEER_BASIC_GATE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PIONEER_EXECUTE_P
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C10_PIONEER_STYLE_P
+    nextNodeId:
+      value: N_C10_PIONEER_BASIC_GATE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PIONEER_RESULT_BASE
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_COMMON_RESULT
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PIONEER_RESULT_BASIC
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_COMMON_RESULT
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PIONEER_RESULT_DEEP
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_COMMON_RESULT
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PIONEER_BASIC_GATE
+    nodeType:
+      value: STAT_GATE_BASIC
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes:
+    - value: GATE_C10_PIONEER_BASIC
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PIONEER_BASIC_ACTION
+    nodeType:
+      value: STAT_ACTION_BASIC
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_PIONEER_DEEP_GATE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PIONEER_DEEP_GATE
+    nodeType:
+      value: STAT_GATE_DEEP
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes:
+    - value: GATE_C10_PIONEER_DEEP
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PIONEER_DEEP_ACTION
+    nodeType:
+      value: STAT_ACTION_DEEP
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_PIONEER_RESULT_DEEP
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_GUARDIAN_ENTER
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C10_GUARDIAN_ADD_JOB
+    nextNodeId:
+      value: N_C10_GUARDIAN_ANCHOR
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_GUARDIAN_ANCHOR
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_GUARDIAN_STYLE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_GUARDIAN_STYLE
+    nodeType:
+      value: STYLE_CHOICE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: SET_C10_GUARDIAN_STYLE_JP
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: TOOL_OR_APPROACH
+  - nodeId:
+      value: N_C10_GUARDIAN_EXECUTE_J
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C10_GUARDIAN_STYLE_J
+    nextNodeId:
+      value: N_C10_GUARDIAN_BASIC_GATE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_GUARDIAN_EXECUTE_P
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C10_GUARDIAN_STYLE_P
+    nextNodeId:
+      value: N_C10_GUARDIAN_BASIC_GATE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_GUARDIAN_RESULT_BASE
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_COMMON_RESULT
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_GUARDIAN_RESULT_BASIC
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_COMMON_RESULT
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_GUARDIAN_BASIC_GATE
+    nodeType:
+      value: STAT_GATE_BASIC
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes:
+    - value: GATE_C10_GUARDIAN_BASIC
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_GUARDIAN_BASIC_ACTION
+    nodeType:
+      value: STAT_ACTION_BASIC
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_GUARDIAN_RESULT_BASIC
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_ARTISAN_ENTER
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C10_ARTISAN_ADD_JOB
+    nextNodeId:
+      value: N_C10_ARTISAN_ANCHOR
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_ARTISAN_ANCHOR
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_ARTISAN_STYLE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_ARTISAN_STYLE
+    nodeType:
+      value: STYLE_CHOICE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: SET_C10_ARTISAN_STYLE_SN
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: TOOL_OR_APPROACH
+  - nodeId:
+      value: N_C10_ARTISAN_EXECUTE_S
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C10_ARTISAN_STYLE_S
+    nextNodeId:
+      value: N_C10_ARTISAN_RESULT_BASE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_ARTISAN_EXECUTE_N
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C10_ARTISAN_STYLE_N
+    nextNodeId:
+      value: N_C10_ARTISAN_RESULT_BASE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_ARTISAN_RESULT_BASE
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_COMMON_RESULT
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PROPHET_ENTER
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C10_PROPHET_ADD_JOB
+    nextNodeId:
+      value: N_C10_PROPHET_ANCHOR
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PROPHET_ANCHOR
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_PROPHET_STYLE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PROPHET_STYLE
+    nodeType:
+      value: STYLE_CHOICE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: SET_C10_PROPHET_STYLE_TF
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: TOOL_OR_APPROACH
+  - nodeId:
+      value: N_C10_PROPHET_EXECUTE_T
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C10_PROPHET_STYLE_T
+    nextNodeId:
+      value: N_C10_PROPHET_BASIC_GATE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PROPHET_EXECUTE_F
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C10_PROPHET_STYLE_F
+    nextNodeId:
+      value: N_C10_PROPHET_BASIC_GATE
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PROPHET_RESULT_BASE
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_COMMON_RESULT
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PROPHET_RESULT_BASIC
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_COMMON_RESULT
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PROPHET_BASIC_GATE
+    nodeType:
+      value: STAT_GATE_BASIC
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes:
+    - value: GATE_C10_PROPHET_BASIC
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+    presentationMode: ACTION_CARD
+  - nodeId:
+      value: N_C10_PROPHET_BASIC_ACTION
+    nodeType:
+      value: STAT_ACTION_BASIC
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C10_PROPHET_RESULT_BASIC
+    presentationMode: ACTION_CARD
+  responsibilityChoiceSets:
+  - choiceSetId:
+      value: SET_C10_RESP
+    options:
+    - choiceId:
+        value: CHO_C10_RESP_PIONEER
+      branchId: PIONEER
+      displayTextKey:
+        value: 
+      jobId:
+        value: JOB_PIONEER
+      nextNodeId:
+        value: N_C10_PIONEER_ENTER
+    - choiceId:
+        value: CHO_C10_RESP_GUARDIAN
+      branchId: GUARDIAN
+      displayTextKey:
+        value: 
+      jobId:
+        value: JOB_GUARDIAN
+      nextNodeId:
+        value: N_C10_GUARDIAN_ENTER
+    - choiceId:
+        value: CHO_C10_RESP_ARTISAN
+      branchId: ARTISAN
+      displayTextKey:
+        value: 
+      jobId:
+        value: JOB_ARTISAN
+      nextNodeId:
+        value: N_C10_ARTISAN_ENTER
+    - choiceId:
+        value: CHO_C10_RESP_PROPHET
+      branchId: PROPHET
+      displayTextKey:
+        value: 
+      jobId:
+        value: JOB_PROPHET
+      nextNodeId:
+        value: N_C10_PROPHET_ENTER
+  styleChoiceSets:
+  - choiceSetId:
+      value: SET_C10_PIONEER_STYLE_JP
+    branchId: PIONEER
+    axis:
+      value: AXIS_JP
+    fitness: 3
+    optionLeft:
+      choiceId:
+        value: CHO_C10_PIONEER_STYLE_J
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_J
+      nextNodeId:
+        value: N_C10_PIONEER_EXECUTE_J
+    optionRight:
+      choiceId:
+        value: CHO_C10_PIONEER_STYLE_P
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_P
+      nextNodeId:
+        value: N_C10_PIONEER_EXECUTE_P
+  - choiceSetId:
+      value: SET_C10_GUARDIAN_STYLE_JP
+    branchId: GUARDIAN
+    axis:
+      value: AXIS_JP
+    fitness: 3
+    optionLeft:
+      choiceId:
+        value: CHO_C10_GUARDIAN_STYLE_J
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_J
+      nextNodeId:
+        value: N_C10_GUARDIAN_EXECUTE_J
+    optionRight:
+      choiceId:
+        value: CHO_C10_GUARDIAN_STYLE_P
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_P
+      nextNodeId:
+        value: N_C10_GUARDIAN_EXECUTE_P
+  - choiceSetId:
+      value: SET_C10_ARTISAN_STYLE_SN
+    branchId: ARTISAN
+    axis:
+      value: AXIS_SN
+    fitness: 3
+    optionLeft:
+      choiceId:
+        value: CHO_C10_ARTISAN_STYLE_S
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_S
+      nextNodeId:
+        value: N_C10_ARTISAN_EXECUTE_S
+    optionRight:
+      choiceId:
+        value: CHO_C10_ARTISAN_STYLE_N
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_N
+      nextNodeId:
+        value: N_C10_ARTISAN_EXECUTE_N
+  - choiceSetId:
+      value: SET_C10_PROPHET_STYLE_TF
+    branchId: PROPHET
+    axis:
+      value: AXIS_TF
+    fitness: 3
+    optionLeft:
+      choiceId:
+        value: CHO_C10_PROPHET_STYLE_T
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_T
+      nextNodeId:
+        value: N_C10_PROPHET_EXECUTE_T
+    optionRight:
+      choiceId:
+        value: CHO_C10_PROPHET_STYLE_F
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_F
+      nextNodeId:
+        value: N_C10_PROPHET_EXECUTE_F
+  statGates:
+  - gateId:
+      value: GATE_C10_PIONEER_BASIC
+    stage:
+      value: BASIC
+    statId:
+      value: STAT_AGILITY
+    requiredValue: 40
+    displayWhenLocked: 1
+    publicRequirementTextKey:
+      value: 
+    enabledNextNodeId:
+      value: N_C10_PIONEER_BASIC_ACTION
+    lockedNextNodeId:
+      value: N_C10_PIONEER_RESULT_BASE
+  - gateId:
+      value: GATE_C10_PIONEER_DEEP
+    stage:
+      value: DEEP
+    statId:
+      value: STAT_AGILITY
+    requiredValue: 54
+    displayWhenLocked: 1
+    publicRequirementTextKey:
+      value: 
+    enabledNextNodeId:
+      value: N_C10_PIONEER_DEEP_ACTION
+    lockedNextNodeId:
+      value: N_C10_PIONEER_RESULT_BASIC
+  - gateId:
+      value: GATE_C10_GUARDIAN_BASIC
+    stage:
+      value: BASIC
+    statId:
+      value: STAT_STAMINA
+    requiredValue: 40
+    displayWhenLocked: 1
+    publicRequirementTextKey:
+      value: 
+    enabledNextNodeId:
+      value: N_C10_GUARDIAN_BASIC_ACTION
+    lockedNextNodeId:
+      value: N_C10_GUARDIAN_RESULT_BASE
+  - gateId:
+      value: GATE_C10_PROPHET_BASIC
+    stage:
+      value: BASIC
+    statId:
+      value: STAT_OBSERVATION
+    requiredValue: 40
+    displayWhenLocked: 1
+    publicRequirementTextKey:
+      value: 
+    enabledNextNodeId:
+      value: N_C10_PROPHET_BASIC_ACTION
+    lockedNextNodeId:
+      value: N_C10_PROPHET_RESULT_BASE
+  resultOperations:
+  - operationId:
+      value: OP_C10_PIONEER_ADD_JOB
+    type:
+      value: ADD_JOB_SELECTION
+    key:
+      value: JOB_PIONEER
+    value: 
+    sourceEventId:
+      value: EV_CORE_C10
+    sourceChoiceId:
+      value: CHO_C10_RESP_PIONEER
+  - operationId:
+      value: OP_C10_PIONEER_STYLE_J
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_JP
+    value: STYLE_J
+    sourceEventId:
+      value: EV_CORE_C10
+    sourceChoiceId:
+      value: CHO_C10_PIONEER_STYLE_J
+  - operationId:
+      value: OP_C10_PIONEER_STYLE_P
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_JP
+    value: STYLE_P
+    sourceEventId:
+      value: EV_CORE_C10
+    sourceChoiceId:
+      value: CHO_C10_PIONEER_STYLE_P
+  - operationId:
+      value: OP_C10_GUARDIAN_ADD_JOB
+    type:
+      value: ADD_JOB_SELECTION
+    key:
+      value: JOB_GUARDIAN
+    value: 
+    sourceEventId:
+      value: EV_CORE_C10
+    sourceChoiceId:
+      value: CHO_C10_RESP_GUARDIAN
+  - operationId:
+      value: OP_C10_GUARDIAN_STYLE_J
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_JP
+    value: STYLE_J
+    sourceEventId:
+      value: EV_CORE_C10
+    sourceChoiceId:
+      value: CHO_C10_GUARDIAN_STYLE_J
+  - operationId:
+      value: OP_C10_GUARDIAN_STYLE_P
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_JP
+    value: STYLE_P
+    sourceEventId:
+      value: EV_CORE_C10
+    sourceChoiceId:
+      value: CHO_C10_GUARDIAN_STYLE_P
+  - operationId:
+      value: OP_C10_ARTISAN_ADD_JOB
+    type:
+      value: ADD_JOB_SELECTION
+    key:
+      value: JOB_ARTISAN
+    value: 
+    sourceEventId:
+      value: EV_CORE_C10
+    sourceChoiceId:
+      value: CHO_C10_RESP_ARTISAN
+  - operationId:
+      value: OP_C10_ARTISAN_STYLE_S
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_SN
+    value: STYLE_S
+    sourceEventId:
+      value: EV_CORE_C10
+    sourceChoiceId:
+      value: CHO_C10_ARTISAN_STYLE_S
+  - operationId:
+      value: OP_C10_ARTISAN_STYLE_N
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_SN
+    value: STYLE_N
+    sourceEventId:
+      value: EV_CORE_C10
+    sourceChoiceId:
+      value: CHO_C10_ARTISAN_STYLE_N
+  - operationId:
+      value: OP_C10_PROPHET_ADD_JOB
+    type:
+      value: ADD_JOB_SELECTION
+    key:
+      value: JOB_PROPHET
+    value: 
+    sourceEventId:
+      value: EV_CORE_C10
+    sourceChoiceId:
+      value: CHO_C10_RESP_PROPHET
+  - operationId:
+      value: OP_C10_PROPHET_STYLE_T
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_TF
+    value: STYLE_T
+    sourceEventId:
+      value: EV_CORE_C10
+    sourceChoiceId:
+      value: CHO_C10_PROPHET_STYLE_T
+  - operationId:
+      value: OP_C10_PROPHET_STYLE_F
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_TF
+    value: STYLE_F
+    sourceEventId:
+      value: EV_CORE_C10
+    sourceChoiceId:
+      value: CHO_C10_PROPHET_STYLE_F
+  dialoguePresentationBlocks:
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_OPEN
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: NPC_HUNTER
+        speakerLabel: "\uC5D0\uB2E8"
+        displayRole: NPC_DIALOGUE
+        text: "\uC800 \uC544\uB798\uAC00 \uAE30\uB85D\uC5D0 \uB098\uC628 \uC57C\uC601\uC9C0\uC57C. \uADF8\uB300\uB85C \uB0B4\uB824\uAC00\uBA74 \uBC1C \uB514\uB51C \uB370\uAC00 \uC5C6\uC5B4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uBCBC\uB791 \uC544\uB798\uC5D0 \uB0A1\uC740 \uCC9C \uC870\uAC01\uACFC \uB3CC\uBB34\uB354\uAE30, \uB0AE\uC740 \uD2C8\uC5D0 \uB07C\uC778 \uAE30\uB85D\uD310\uC774 \uBCF4\uC778\uB2E4."
+      - speakerId:
+          value: PLAYER
+        speakerLabel: "\uB098"
+        displayRole: PLAYER_DIALOGUE
+        text: "\uC800 \uAE30\uB85D\uAE4C\uC9C0 \uAC00\uB824\uBA74 \uAE38\uBD80\uD130 \uB9CC\uB4E4\uC5B4\uC57C\uACA0\uB124\uC694."
+      - speakerId:
+          value: NPC_HUNTER
+        speakerLabel: "\uC5D0\uB2E8"
+        displayRole: NPC_DIALOGUE
+        text: "\uAE38, \uC548\uC804, \uAEBC\uB0B4\uB294 \uBC29\uBC95, \uC77D\uB294 \uC21C\uC11C. \uB2E4 \uD544\uC694\uD558\uC9C0. \uB124 \uBAAB \uD558\uB098\uBD80\uD130 \uB9E1\uC544."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uBC14\uB78C\uC5D0 \uD759\uC774 \uB5A8\uC5B4\uC9C0\uACE0 \uC791\uC740 \uB3CC \uD558\uB098\uAC00 \uAD74\uB7EC\uB0B4\uB9B0\uB2E4. \uAE30\uB85D\uD310\uC758 \uD06C\uAE30\xB7\uBC1B\uCE68\uC810\xB7\uB2FF\uC73C\uBA74 \uC548 \uB418\uB294 \uBA74\uB3C4 \uD68C\uC218 \uC804\uC5D0 \uBCF4\uC778\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_REVEAL
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD68C\uC218\uB41C \uAE30\uB85D\uC5D0\uB294 \uC11C\uB85C \uB2E4\uB978 \uD544\uCCB4\uC758 \uB450 \uBB38\uC7A5\uC774 \uB0A8\uC544 \uC788\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uAE30\uB85D\uD310"
+        displayRole: NPC_DIALOGUE
+        text: "\uB3CC\uC544\uAC00\uC790"
+      - speakerId:
+          value: 
+        speakerLabel: "\uAE30\uB85D\uD310"
+        displayRole: NPC_DIALOGUE
+        text: "\uC870\uAE08\uB9CC \uB354 \uAC00\uBA74 \uB41C\uB2E4"
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB204\uAC00 \uC5B4\uB290 \uBB38\uC7A5\uC744 \uC37C\uB294\uC9C0\uB294 \uD655\uC815\uD558\uC9C0 \uC54A\uB294\uB2E4. \uC6D0\uC815\uB300 \uB0B4\uBD80\uC5D0 \uC2E4\uC81C \uAC08\uB4F1\uC774 \uC788\uC5C8\uB2E4\uB294 \uC0AC\uC2E4\uB9CC \uACF5\uD1B5\uC73C\uB85C \uD655\uC778\uD55C\uB2E4."
+      - speakerId:
+          value: NPC_HUNTER
+        speakerLabel: "\uC5D0\uB2E8"
+        displayRole: NPC_DIALOGUE
+        text: "\uC5EC\uAE30\uC11C \uC2F8\uC6B4 \uAC74 \uB9DE\uACA0\uC9C0. \uADF8\uB2E4\uC74C\uC740 \uC544\uC9C1 \uBAA8\uB974\uB294 \uAC70\uACE0."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB450 \uBB38\uC7A5\uC774 \uAC19\uC740 \uAE30\uB85D\uD310 \uC704\uC5D0 \uB0A8\uC740 \uCC44 \uC57C\uC601\uC9C0\uB294 \uB2E4\uC2DC \uC870\uC6A9\uD574\uC9C4\uB2E4."
+    allowNarrationGrouping: 0
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_PIONEER_ANCHOR
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC548\uC804 \uAC00\uB2A5\uC131\uC774 \uC788\uB294 \uBC1C\uD310\xB7\uACE0\uC815\uC810 \uB458 \uC774\uC0C1 \uD655\uC778."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_PIONEER_EXECUTE_J
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD50C\uB808\uC774\uC5B4\uAC00 \uC704\uC5D0\uC11C \uBCF4\uC774\uB294 \uACE0\uC815\uC810\uB4E4\uC744 \uC120\uC73C\uB85C \uC787\uACE0 \uB418\uB3CC\uC544\uC62C \uAE30\uC900\uC744 \uD45C\uC2DC\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uCCAB \uACE0\uC815\uC810 \uD655\uBCF4 \u2192 \uB450 \uBC88\uC9F8 \uBC1C\uD310 \uD655\uC778 \u2192 \uADC0\uD658\uC810 \uD45C\uC2DC \u2192 \uC815\uD55C \uC21C\uC11C\uB300\uB85C \uD558\uAC15 \u2192 \uC9E7\uC740 \uC655\uBCF5 \uAC80\uC99D."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB3D9\uD589\uC790\uAC00 \u201C\uC62C\uB77C\uC62C \uAE38\uB3C4 \uAC19\uC740 \uC120\uC73C\uB85C \uC7A1\uD600 \uC788\uB124.\u201D\uB77C\uACE0 \uC655\uBCF5 \uAC00\uB2A5\uC131\uB9CC \uD655\uC778\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC57C\uC601\uC9C0\uAE4C\uC9C0 \uC2E4\uC81C \uC655\uBCF5 \uAC00\uB2A5\uD55C \uC548\uC804 \uACBD\uB85C\uAC00 \uC0DD\uAE34\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uACE0\uC815\uC810\uB4E4\uC774 \uD55C \uC5F0\uC18D\uC120\uC73C\uB85C \uB0A8\uB294\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_PIONEER_EXECUTE_P
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD50C\uB808\uC774\uC5B4\uAC00 \uBC14\uB85C \uC544\uB798 \uCCAB \uBC1C\uD310 \uD558\uB098\uB9CC \uD655\uC778\uD558\uACE0 \uACE0\uC815\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uCCAB \uC810 \uD655\uBCF4 \u2192 \uADF8 \uC704\uCE58\uC5D0\uC11C \uB2E4\uC74C \uC810 \uD655\uC778 \u2192 \uB2E4\uC74C \uACE0\uC815 \u2192 \uB9E4 \uB2E8\uACC4 \uADC0\uD658 \uAC00\uB2A5 \uC5EC\uBD80 \uC7AC\uD655\uC778."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB3D9\uD589\uC790\uAC00 \u201C\uC5EC\uAE30\uC11C \uB3CC\uC544\uAC08 \uC218 \uC788\uC73C\uB2C8 \uD55C \uC810 \uB354 \uB0B4\uB824\uAC00\uB3C4 \uB418\uACA0\uB124.\u201D\uB77C\uACE0 \uD655\uC778\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC57C\uC601\uC9C0\uAE4C\uC9C0 \uC2E4\uC81C \uC655\uBCF5 \uAC00\uB2A5\uD55C \uC548\uC804 \uACBD\uB85C\uAC00 \uC0DD\uAE34\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_PIONEER_BASIC_ACTION
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC881\uC740 \uD131\uC758 \uAE30\uC874 \uCE21\uBA74 \uACE0\uC815\uC810\uAE4C\uC9C0 \uADE0\uD615\uC744 \uC720\uC9C0\uD574 \uC774\uB3D9\uD558\uACE0, \uC7A5\uBE44\uB97C \uB4E0 \uC0AC\uB78C\uC774 \uD06C\uAC8C \uB3CC\uC9C0 \uC54A\uC544\uB3C4 \uC7A1\uC744 \uC218 \uC788\uB294 \uBCF4\uC870 \uC190\uC904 \uD558\uB098\uB97C \uAC74\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_PIONEER_DEEP_ACTION
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uBCF4\uC870 \uC190\uC904\uC744 \uBC18\uB300\uCABD \uAE30\uC874 \uACE0\uC815\uC810\uAE4C\uC9C0 \uC774\uC5B4, \uB0B4\uB824\uAC08 \uB54C\uC640 \uC62C\uB77C\uC62C \uB54C \uBAA8\uB450 \uAC19\uC740 \uC804\uD658 \uD131\uC5D0\uC11C \uC7A1\uC744 \uC218 \uC788\uAC8C \uD55C\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_GUARDIAN_ANCHOR
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB099\uC11D\xB7\uBBF8\uB044\uB7FC\xB7\uC548\uC815 \uC9C0\uC810\uC774 \uAD6C\uC5ED\uBCC4\uB85C \uB4DC\uB7EC\uB0A8."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_GUARDIAN_EXECUTE_J
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD50C\uB808\uC774\uC5B4\uAC00 \uD604\uC7A5 \uBC14\uB2E5\uC5D0 \uC138 \uC885\uB958\uC758 \uACBD\uACC4\uD45C\uC2DC\uB97C \uBA3C\uC800 \uB454\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB099\uC11D \uAE08\uC9C0\uC120 \u2192 \uD1B5\uACFC\uC120 \u2192 \uC791\uC5C5\uC120 \uC124\uCE58 \u2192 \uC870\uC0AC\uC790\uC5D0\uAC8C \uBC94\uC704 \uACF5\uC720 \u2192 \uBCC0\uD654 \uC5EC\uBD80 \uD655\uC778."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC870\uC0AC\uC790\uAC00 \u201C\uC791\uC5C5\uC740 \uC5EC\uAE30 \uC548\uCABD, \uC800\uCABD\uC740 \uC9C0\uB098\uAC00\uAE30\uB9CC.\u201D\uC774\uB77C\uACE0 \uAD6C\uC5ED\uC744 \uB418\uC9DA\uB294\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC870\uC0AC \uC778\uC6D0\uC774 \uC704\uD5D8\uAD6C\uC5ED\uC744 \uCE68\uBC94\uD558\uC9C0 \uC54A\uACE0 \uC791\uC5C5\uD560 \uC218 \uC788\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC138 \uC885\uB958\uC758 \uAD6C\uC5ED \uD45C\uC2DC\uAC00 \uD55C\uB208\uC5D0 \uBCF4\uC778\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_GUARDIAN_EXECUTE_P
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uCCAB \uC870\uC0AC \uC9C0\uC810 \uC55E\uC758 \uBBF8\uB044\uB7FC\xB7\uB099\uC11D \uBC94\uC704\uB9CC \uC9E7\uAC8C \uD45C\uC2DC\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC870\uC0AC\uC790 \uC774\uB3D9 \u2192 \uB2E4\uC74C \uC704\uCE58 \uC55E \uC548\uC804\uC120 \uC124\uCE58 \u2192 \uBB3C\uAE30\uB098 \uB099\uC11D \uBCC0\uD654\uC5D0 \uB9DE\uCDB0 \uC774\uC804 \uD45C\uC2DC \uC774\uB3D9 \u2192 \uCD5C\uC885 \uBC94\uC704 \uC815\uB9AC."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC870\uC0AC\uC790\uAC00 \uC774\uB3D9\uC744 \uBA48\uCD94\uACE0 \uC0C8 \uD45C\uC2DC\uAC00 \uB193\uC778 \uB4A4 \uB4E4\uC5B4\uAC04\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC870\uC0AC \uC778\uC6D0\uC774 \uC704\uD5D8\uAD6C\uC5ED\uC744 \uCE68\uBC94\uD558\uC9C0 \uC54A\uACE0 \uC791\uC5C5\uD560 \uC218 \uC788\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_GUARDIAN_BASIC_ACTION
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB3CC\uC758 \uAD74\uB7EC\uAC08 \uBC29\uD5A5\uC744 \uB9C9\uC740 \uB4A4 \uC548\uC815\uB41C \uD648\uC73C\uB85C \uC62E\uACA8, \uAE30\uC874 \uC548\uC804\uC120\uC744 \uBC14\uAFB8\uC9C0 \uC54A\uACE0 \uC7A5\uBE44\uB97C \uB0B4\uB824\uB193\uC744 \uD55C \uC790\uB9AC\uB97C \uB354 \uB9CC\uB4E0\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_ARTISAN_ANCHOR
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uAE30\uB85D\uD310 \uD06C\uAE30\xB7\uBC1B\uCE68\uC810\xB7\uAE08\uC9C0 \uC811\uCD09\uBA74\uC774 \uD68C\uC218 \uC804\uC5D0 \uBAA8\uB450 \uBCF4\uC784."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_ARTISAN_EXECUTE_S
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD50C\uB808\uC774\uC5B4\uAC00 \uAE30\uB85D\uD310 \uD3ED\xB7\uB450\uAED8\xB7\uBC1B\uCE68 \uAC00\uB2A5\uC810\uACFC \uB2FF\uC73C\uBA74 \uC548 \uB418\uB294 \uBA74\uC744 \uC9C1\uC811 \uC7B0\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uBC1B\uCE68 \uC704\uCE58 \uD45C\uC2DC \u2192 \uBC27\uC904 \uAE38\uC774 \uCE21\uC815 \u2192 \uBE48 \uD558\uC911 \uBAA8\uC758\uC2DC\uD5D8 \u2192 \uC2E4\uC81C \uD310\uC744 \uB4E4\uC5B4\uC62C\uB9B4 \uC900\uBE44 \uC644\uB8CC."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB3D9\uD589\uC790\uAC00 \uBE48 \uD2C0\uC774 \uD754\uB4E4\uB9AC\uC9C0 \uC54A\uB294 \uAC83\uC744 \uBCF4\uACE0 \u201C\uC774 \uC815\uB3C4\uBA74 \uD310\uC774 \uBC14\uB2E5\uC5D0 \uB2FF\uC9C4 \uC54A\uACA0\uB124.\u201D\uB77C\uACE0 \uD655\uC778\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uAE30\uB85D\uD310\uC744 \uC548\uC804\uD558\uAC8C \uD68C\uC218\uD560 \uC218 \uC788\uB294 \uD2C0\uC774 \uC900\uBE44\uB41C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uCE58\uC218\uC5D0 \uB9DE\uCD98 \uBC1B\uCE68\uC810\uACFC \uBC27\uC904 \uC704\uCE58 \uD45C\uC2DC."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_ARTISAN_EXECUTE_N
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD50C\uB808\uC774\uC5B4\uAC00 \uD310\uC774 \uD2C8\uC5D0\uC11C \uC704\uB85C \uB4E4\uB9AC\uACE0 \uC606\uC73C\uB85C \uBE60\uC838\uB098\uC624\uB294 \uACBD\uB85C\uB97C \uBA3C\uC800 \uB208\uC73C\uB85C \uB530\uB77C\uAC04\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD798\uC774 \uAC78\uB9B4 \uB450 \uC9C0\uC810 \uC120\uC815 \u2192 \uBC27\uC904 \uBC29\uD5A5 \uC815\uB9AC \u2192 \uBE48 \uD310\uC790 \uC870\uAC01\uC73C\uB85C \uC774\uB3D9 \uBAA8\uC758\uC2DC\uD5D8 \u2192 \uC2E4\uC81C \uD68C\uC218 \uC900\uBE44."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB3D9\uD589\uC790\uAC00 \u201C\uC5EC\uAE30\uC11C \uBC29\uD5A5\uB9CC \uBC14\uAFB8\uBA74 \uBCBD\uC5D0 \uC548 \uB2FF\uACA0\uB124.\u201D\uB77C\uACE0 \uC6C0\uC9C1\uC784\uB9CC \uD655\uC778\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uAE30\uB85D\uD310\uC744 \uC548\uC804\uD558\uAC8C \uD68C\uC218\uD560 \uC218 \uC788\uB294 \uD2C0\uC774 \uC900\uBE44\uB41C\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_PROPHET_ANCHOR
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD544\uCCB4 \uC704\uCE58\xB7\uBB3C\uAC74 \uBC29\uD5A5\xB7\uAC70\uB9AC\xB7\uC811\uADFC \uD754\uC801\uC744 \uD568\uAED8 \uBE44\uAD50 \uAC00\uB2A5."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_PROPHET_EXECUTE_T
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD50C\uB808\uC774\uC5B4\uAC00 \uD544\uCCB4 \uC704\uCE58\uC640 \uBB3C\uAC74 \uBC29\uD5A5\uC744 \uAC19\uC740 \uD45C\uC5D0 \uB193\uACE0 \uB3D9\uC2DC\uC5D0 \uC131\uB9BD\uD558\uB294 \uC870\uD569\uC744 \uCCB4\uD06C\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uBD88\uAC00\uB2A5\uD55C \uC21C\uC11C \uC81C\uAC70 \u2192 \uB0A8\uC740 \uC21C\uC11C \uD604\uC7A5 \uAC70\uB9AC\uC640 \uB300\uC870 \u2192 \uBAA8\uC21C \uC5C6\uB294 \uD6C4\uBCF4\uB9CC \uC720\uC9C0."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB3D9\uD589\uC790\uAC00 \u201C\uC774 \uC21C\uC11C\uB294 \uC800 \uBB3C\uAC74 \uBC29\uD5A5\uD558\uACE0\uB294 \uC548 \uB9DE\uB124.\u201D\uB77C\uACE0 \uC99D\uAC70 \uBAA8\uC21C\uB9CC \uD655\uC778\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uAC00\uB2A5\uD55C \uD589\uB3D9 \uC21C\uC11C \uBC94\uC704\uAC00 \uC881\uC544\uC9C4\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC81C\uC678\uB41C \uC21C\uC11C\uC640 \uB0A8\uC740 \uD6C4\uBCF4\uAC00 \uBD84\uB9AC\uB41C \uD45C."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_PROPHET_EXECUTE_F
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uD50C\uB808\uC774\uC5B4\uAC00 \uAC01 \uC0AC\uB78C\uC774 \uB9E1\uC558\uB358 \uC77C\uACFC \uC774\uB3D9 \uAC00\uB2A5\uD55C \uAD6C\uAC04\uC744 \uAE30\uC874 \uC99D\uAC70\uD45C \uC606\uC5D0 \uBD99\uC778\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uC5ED\uD560\uBCC4 \uCD9C\uBC1C \uC704\uCE58 \u2192 \uC774\uB3D9 \uC81C\uC57D \uD655\uC778 \u2192 \uC99D\uAC70\uC640 \uB3D9\uC2DC\uC5D0 \uC131\uB9BD\uD558\uB294 \uC21C\uC11C\uB9CC \uB0A8\uAE40 \u2192 \uD6C4\uBCF4 \uBC94\uC704 \uC815\uB9AC."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB3D9\uD589\uC790\uAC00 \u201C\uADF8 \uC77C\uC744 \uB9E1\uC558\uB2E4\uBA74 \uC774\uCABD\uC5D0\uC11C \uBC14\uB85C \uC800\uAE30\uB85C \uAC08 \uC21C \uC5C6\uC5C8\uACA0\uB124.\u201D\uB77C\uACE0 \uC81C\uC57D\uB9CC \uD655\uC778\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "A\uC640 \uAC19\uC740 \uC0AC\uC2E4 \uBC94\uC704 \uC548\uC5D0\uC11C \uD589\uB3D9 \uC21C\uC11C \uD6C4\uBCF4\uAC00 \uC881\uC544\uC9C4\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C10_PROPHET_BASIC_ACTION
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        displayRole: NARRATION
+        text: "\uB450 \uD754\uC801\uC758 \uACB9\uCE68 \uC21C\uC11C\uB97C \uC0B4\uD3B4 \uD55C \uBB3C\uAC74 \uC774\uB3D9\uC774 \uAE30\uB85D \uD754\uC801\uBCF4\uB2E4 \uC55E\uC778\uC9C0 \uB4A4\uC778\uC9C0\uB77C\uB294 \uAD6D\uC18C \uC804\uD6C4\uAD00\uACC4 \uD558\uB098\uB9CC \uCD94\uAC00\uB85C \uD45C\uC2DC\uD55C\uB2E4."
+    allowNarrationGrouping: 1
+    presentationMode: ACTION_CARD
+  presentationTexts:
+  - sourceId:
+      value: CHO_C10_RESP_PIONEER
+    text: "\uC548\uC804\uC774 \uD655\uC778\uB41C \uBC1C\uD310\uACFC \uACE0\uC815\uC810\uC744 \uB530\uB77C, \uC57C\uC601\uC9C0\uB85C \uC624\uB974\uB0B4\uB9AC\uACE0 \uB3CC\uC544\uC62C \uC218 \uC788\uB294 \uACBD\uB85C\uB97C \uB9CC\uB4E4\uC5B4\uC57C \uD55C\uB2E4."
+  - sourceId:
+      value: CHO_C10_PIONEER_STYLE_J
+    text: "\uB0B4\uB824\uAC00\uAE30 \uC804 \uBC1C\uD310, \uACE0\uC815\uC810, \uB418\uB3CC\uC544\uC62C \uC9C0\uC810\uC744 \uD55C \uC904\uB85C \uBB36\uC5B4, \uD558\uAC15 \uC21C\uC11C\uB97C \uBA3C\uC800 \uC815\uD55C\uB2E4."
+  - sourceId:
+      value: CHO_C10_PIONEER_STYLE_P
+    text: "\uB2E4\uC74C \uBC1C\uD310 \uD558\uB098\uB97C \uD655\uC778\uD558\uACE0 \uACE0\uC815\uD55C \uB4A4\uC5D0\uB9CC \uB354 \uB0B4\uB824\uAC00\uBA70, \uB9E4 \uB2E8\uACC4\uC5D0\uC11C \uB2E4\uC74C \uC5F0\uACB0\uC744 \uACB0\uC815\uD55C\uB2E4."
+  - sourceId:
+      value: N_C10_PIONEER_RESULT_BASE
+    text: "\uC9C0\uAE08 \uC0C1\uD0DC\uB85C \uC791\uC5C5\uC744 \uB9C8\uBB34\uB9AC\uD55C\uB2E4."
+  - sourceId:
+      value: GATE_C10_PIONEER_BASIC
+    text: "\uAE30\uBBFC40 \xB7 \uC881\uC740 \uD131\uC758 \uAE30\uC874 \uCE21\uBA74 \uACE0\uC815\uC810\uAE4C\uC9C0 \uADE0\uD615\uC744 \uC720\uC9C0\uD574 \uC774\uB3D9\uD558\uACE0, \uC7A5\uBE44\uB97C \uB4E0 \uC0AC\uB78C\uC774 \uD06C\uAC8C \uB3CC\uC9C0 \uC54A\uC544\uB3C4 \uC7A1\uC744 \uC218 \uC788\uB294 \uBCF4\uC870 \uC190\uC904 \uD558\uB098\uB97C \uAC74\uB2E4."
+  - sourceId:
+      value: N_C10_PIONEER_RESULT_BASIC
+    text: "\uC9C0\uAE08 \uB9CC\uB4E0 \uC0C1\uD0DC\uB85C \uB9C8\uBB34\uB9AC\uD55C\uB2E4."
+  - sourceId:
+      value: GATE_C10_PIONEER_DEEP
+    text: "\uAE30\uBBFC54 \xB7 \uBCF4\uC870 \uC190\uC904\uC744 \uBC18\uB300\uCABD \uAE30\uC874 \uACE0\uC815\uC810\uAE4C\uC9C0 \uC774\uC5B4, \uB0B4\uB824\uAC08 \uB54C\uC640 \uC62C\uB77C\uC62C \uB54C \uBAA8\uB450 \uAC19\uC740 \uC804\uD658 \uD131\uC5D0\uC11C \uC7A1\uC744 \uC218 \uC788\uAC8C \uD55C\uB2E4."
+  - sourceId:
+      value: CHO_C10_RESP_GUARDIAN
+    text: "\uB099\uC11D, \uBBF8\uB044\uB7FC \uC704\uD5D8\uC774 \uC788\uB294 \uACF3\uACFC \uBA38\uBB3C \uC218 \uC788\uB294 \uACF3\uC744 \uB098\uB220, \uC870\uC0AC \uC778\uC6D0\uC774 \uC548\uC804\uD558\uAC8C \uC791\uC5C5\uD560 \uBC94\uC704\uB97C \uC9C0\uCF1C\uC57C \uD55C\uB2E4."
+  - sourceId:
+      value: CHO_C10_GUARDIAN_STYLE_J
+    text: "\uB099\uC11D \uAD6C\uC5ED, \uD1B5\uACFC \uAD6C\uC5ED, \uC791\uC5C5 \uAD6C\uC5ED\uC744 \uBA3C\uC800 \uB098\uB220 \uD45C\uC2DC\uD558\uACE0, \uC815\uD55C \uACBD\uACC4 \uC548\uC5D0\uC11C \uC870\uC0AC\uD558\uAC8C \uD55C\uB2E4."
+  - sourceId:
+      value: CHO_C10_GUARDIAN_STYLE_P
+    text: "\uC870\uC0AC\uC790\uAC00 \uC6C0\uC9C1\uC77C \uACF3 \uC55E\uC5D0 \uD544\uC694\uD55C \uC548\uC804 \uAD6C\uC5ED\uB9CC \uBA3C\uC800 \uB9CC\uB4E4\uACE0, \uB099\uC11D, \uBB3C\uAE30 \uBCC0\uD654\uC5D0 \uB530\uB77C \uD45C\uC2DC\uB97C \uC62E\uAE34\uB2E4."
+  - sourceId:
+      value: N_C10_GUARDIAN_RESULT_BASE
+    text: "\uC9C0\uAE08 \uC0C1\uD0DC\uB85C \uC791\uC5C5\uC744 \uB9C8\uBB34\uB9AC\uD55C\uB2E4."
+  - sourceId:
+      value: GATE_C10_GUARDIAN_BASIC
+    text: "\uCCB4\uB82540 \xB7 \uB3CC\uC758 \uAD74\uB7EC\uAC08 \uBC29\uD5A5\uC744 \uB9C9\uC740 \uB4A4 \uC548\uC815\uB41C \uD648\uC73C\uB85C \uC62E\uACA8, \uAE30\uC874 \uC548\uC804\uC120\uC744 \uBC14\uAFB8\uC9C0 \uC54A\uACE0 \uC7A5\uBE44\uB97C \uB0B4\uB824\uB193\uC744 \uD55C \uC790\uB9AC\uB97C \uB354 \uB9CC\uB4E0\uB2E4."
+  - sourceId:
+      value: CHO_C10_RESP_ARTISAN
+    text: "\uB0AE\uC740 \uD2C8\uC758 \uAE30\uB85D\uD310\uC744 \uAEBC\uB0BC \uB54C \uD718\uAC70\uB098 \uBC14\uB2E5\uC5D0 \uB2FF\uC9C0 \uC54A\uB3C4\uB85D, \uD604\uC7A5 \uBC1B\uCE68\uACFC \uBC27\uC904\uB85C \uB4E4\uC5B4\uC62C\uB9BC \uD2C0\uC744 \uB9CC\uB4E4\uC5B4\uC57C \uD55C\uB2E4."
+  - sourceId:
+      value: CHO_C10_ARTISAN_STYLE_S
+    text: "\uAE30\uB85D\uD310 \uD06C\uAE30, \uBC1B\uCE68\uC810, \uB2FF\uC73C\uBA74 \uC548 \uB418\uB294 \uBA74\uC744 \uC9C1\uC811 \uC7AC\uC5B4 \uD2C0\uC744 \uB9DE\uCD98\uB2E4."
+  - sourceId:
+      value: CHO_C10_ARTISAN_STYLE_N
+    text: "\uAE30\uB85D\uD310\uC774 \uB4E4\uC5B4\uC62C\uB824\uC9C0\uACE0 \uBE60\uC838\uB098\uC624\uB294 \uC804\uCCB4 \uC6C0\uC9C1\uC784\uC744 \uADF8\uB824, \uD798\uC774 \uC5B4\uB514\uB85C \uAC78\uB9B4\uC9C0 \uBCF4\uACE0 \uD2C0\uC744 \uB9DE\uCD98\uB2E4."
+  - sourceId:
+      value: CHO_C10_RESP_PROPHET
+    text: "\uC11C\uB85C \uB2E4\uB978 \uD544\uCCB4\uC640 \uBB3C\uAC74 \uC704\uCE58\uB97C \uB300\uC870\uD574, \uADF8\uB0A0 \uD589\uB3D9 \uC21C\uC11C\uB85C \uAC00\uB2A5\uD55C \uBC94\uC704\uB97C \uC881\uD600\uC57C \uD55C\uB2E4."
+  - sourceId:
+      value: CHO_C10_PROPHET_STYLE_T
+    text: "\uD544\uCCB4 \uC704\uCE58\uC640 \uBB3C\uAC74 \uBC29\uD5A5\uC774 \uB3D9\uC2DC\uC5D0 \uC131\uB9BD\uD558\uB294\uC9C0\uB97C \uAC19\uC740 \uC99D\uAC70 \uAE30\uC900\uC73C\uB85C \uB530\uC838, \uAC00\uB2A5\uD55C \uC21C\uC11C\uB9CC \uB0A8\uAE34\uB2E4."
+  - sourceId:
+      value: CHO_C10_PROPHET_STYLE_F
+    text: "\uAC19\uC740 \uC99D\uAC70\uB97C \uC9C0\uD0A4\uB418, \uB2F9\uC2DC \uAC01 \uC0AC\uB78C\uC774 \uB9E1\uC558\uB358 \uC77C\uACFC \uC2E4\uC81C \uC774\uB3D9 \uC81C\uC57D\uC744 \uD568\uAED8 \uB123\uC5B4 \uAC00\uB2A5\uD55C \uC21C\uC11C\uB97C \uB0A8\uAE34\uB2E4."
+  - sourceId:
+      value: N_C10_PROPHET_RESULT_BASE
+    text: "\uC9C0\uAE08 \uC0C1\uD0DC\uB85C \uC791\uC5C5\uC744 \uB9C8\uBB34\uB9AC\uD55C\uB2E4."
+  - sourceId:
+      value: GATE_C10_PROPHET_BASIC
+    text: "\uAD00\uCC3040 \xB7 \uB450 \uD754\uC801\uC758 \uACB9\uCE68 \uC21C\uC11C\uB97C \uC0B4\uD3B4 \uD55C \uBB3C\uAC74 \uC774\uB3D9\uC774 \uAE30\uB85D \uD754\uC801\uBCF4\uB2E4 \uC55E\uC778\uC9C0 \uB4A4\uC778\uC9C0\uB77C\uB294 \uAD6D\uC18C \uC804\uD6C4\uAD00\uACC4 \uD558\uB098\uB9CC \uCD94\uAC00\uB85C \uD45C\uC2DC\uD55C\uB2E4."
+  completionPayloads:
+  - sourceResultNodeId:
+      value: N_C10_PIONEER_RESULT_BASE
+    resultStateId:
+      value: RES_C10_PIONEER_BASE
+    statVariantId:
+      value: 
+    notableMemoryTagIds: []
+    storyRevealIds:
+    - value: REVEAL_C10_CONFLICTING_FIELD_NOTES
+    npcMemoryOperationId:
+      value: 
+    npcMemoryNpcId:
+      value: 
+    npcMemoryTagId:
+      value: 
+  - sourceResultNodeId:
+      value: N_C10_PIONEER_RESULT_BASIC
+    resultStateId:
+      value: RES_C10_PIONEER_BASIC
+    statVariantId:
+      value: RES_C10_PIONEER_BASIC
+    notableMemoryTagIds: []
+    storyRevealIds:
+    - value: REVEAL_C10_CONFLICTING_FIELD_NOTES
+    npcMemoryOperationId:
+      value: 
+    npcMemoryNpcId:
+      value: 
+    npcMemoryTagId:
+      value: 
+  - sourceResultNodeId:
+      value: N_C10_PIONEER_RESULT_DEEP
+    resultStateId:
+      value: RES_C10_PIONEER_DEEP
+    statVariantId:
+      value: RES_C10_PIONEER_DEEP
+    notableMemoryTagIds: []
+    storyRevealIds:
+    - value: REVEAL_C10_CONFLICTING_FIELD_NOTES
+    npcMemoryOperationId:
+      value: 
+    npcMemoryNpcId:
+      value: 
+    npcMemoryTagId:
+      value: 
+  - sourceResultNodeId:
+      value: N_C10_GUARDIAN_RESULT_BASE
+    resultStateId:
+      value: RES_C10_GUARDIAN_BASE
+    statVariantId:
+      value: 
+    notableMemoryTagIds: []
+    storyRevealIds:
+    - value: REVEAL_C10_CONFLICTING_FIELD_NOTES
+    npcMemoryOperationId:
+      value: 
+    npcMemoryNpcId:
+      value: 
+    npcMemoryTagId:
+      value: 
+  - sourceResultNodeId:
+      value: N_C10_GUARDIAN_RESULT_BASIC
+    resultStateId:
+      value: RES_C10_GUARDIAN_BASIC
+    statVariantId:
+      value: RES_C10_GUARDIAN_BASIC
+    notableMemoryTagIds: []
+    storyRevealIds:
+    - value: REVEAL_C10_CONFLICTING_FIELD_NOTES
+    npcMemoryOperationId:
+      value: 
+    npcMemoryNpcId:
+      value: 
+    npcMemoryTagId:
+      value: 
+  - sourceResultNodeId:
+      value: N_C10_ARTISAN_RESULT_BASE
+    resultStateId:
+      value: RES_C10_ARTISAN_BASE
+    statVariantId:
+      value: 
+    notableMemoryTagIds: []
+    storyRevealIds:
+    - value: REVEAL_C10_CONFLICTING_FIELD_NOTES
+    npcMemoryOperationId:
+      value: 
+    npcMemoryNpcId:
+      value: 
+    npcMemoryTagId:
+      value: 
+  - sourceResultNodeId:
+      value: N_C10_PROPHET_RESULT_BASE
+    resultStateId:
+      value: RES_C10_PROPHET_BASE
+    statVariantId:
+      value: 
+    notableMemoryTagIds: []
+    storyRevealIds:
+    - value: REVEAL_C10_CONFLICTING_FIELD_NOTES
+    npcMemoryOperationId:
+      value: 
+    npcMemoryNpcId:
+      value: 
+    npcMemoryTagId:
+      value: 
+  - sourceResultNodeId:
+      value: N_C10_PROPHET_RESULT_BASIC
+    resultStateId:
+      value: RES_C10_PROPHET_BASIC
+    statVariantId:
+      value: RES_C10_PROPHET_BASIC
+    notableMemoryTagIds: []
+    storyRevealIds:
+    - value: REVEAL_C10_CONFLICTING_FIELD_NOTES
+    npcMemoryOperationId:
+      value: 
+    npcMemoryNpcId:
+      value: 
+    npcMemoryTagId:
+      value: 

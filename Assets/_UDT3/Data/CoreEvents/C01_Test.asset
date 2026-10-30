@@ -1,0 +1,2074 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bebda6e1b3c83b45aaf83e28278aaf8, type: 3}
+  m_Name: C01_Test
+  m_EditorClassIdentifier: Assembly-CSharp::UDT3.Core.CoreEventDefinition
+  eventId:
+    value: EV_CORE_C01
+  coreOrder: 1
+  displayName: "\uBB3C\uC774 \uB118\uCE5C \uB0A0"
+  openingNodeId:
+    value: N_C01_OPEN_00
+  nodes:
+  - nodeId:
+      value: N_C01_OPEN_00
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: DLG_C01_OPEN_WALK
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C01_SIGNAL_01
+  - nodeId:
+      value: N_C01_SIGNAL_01
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: DLG_C01_SIGNAL_CART_STOPS
+    sceneCueIds:
+    - value: CUE_C01_HORSE_STOPS
+    - value: CUE_C01_BLOCKAGE_SHIFT
+    - value: CUE_C01_OVERFLOW_SPREAD
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C01_AUTONOMY_02
+  - nodeId:
+      value: N_C01_AUTONOMY_02
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: DLG_C01_ACTOR_AUTONOMY
+    sceneCueIds:
+    - value: CUE_C01_URIYA_SAFETY
+    - value: CUE_C01_DEBORAH_FIRST_AID
+    - value: CUE_C01_TIMOTHY_OBSERVE
+    - value: CUE_C01_COACHMAN_CART
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C01_RESP_03
+  - nodeId:
+      value: N_C01_RESP_03
+    nodeType:
+      value: RESPONSIBILITY_CHOICE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: SET_C01_RESP
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+  - nodeId:
+      value: N_C01_A_APPROACH
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: DLG_C01_A_APPROACH
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C01_A_ADD_JOB
+    nextNodeId:
+      value: N_C01_A_STYLE
+  - nodeId:
+      value: N_C01_B_APPROACH
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C01_B_ADD_JOB
+    nextNodeId:
+      value: N_C01_B_STYLE
+  - nodeId:
+      value: N_C01_C_APPROACH
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C01_C_ADD_JOB
+    nextNodeId:
+      value: N_C01_C_STYLE
+  - nodeId:
+      value: N_C01_D_APPROACH
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C01_D_ADD_JOB
+    nextNodeId:
+      value: N_C01_D_STYLE
+  - nodeId:
+      value: N_C01_A_STYLE
+    nodeType:
+      value: STYLE_CHOICE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: SET_C01_A_STYLE_JP
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+  - nodeId:
+      value: N_C01_B_STYLE
+    nodeType:
+      value: STYLE_CHOICE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: SET_C01_B_STYLE_SN
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+  - nodeId:
+      value: N_C01_C_STYLE
+    nodeType:
+      value: STYLE_CHOICE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: SET_C01_C_STYLE_JP
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+  - nodeId:
+      value: N_C01_D_STYLE
+    nodeType:
+      value: STYLE_CHOICE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: SET_C01_D_STYLE_TF
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+  - nodeId:
+      value: N_C01_A_STYLE_RESULT
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C01_A_BASIC_GATE
+  - nodeId:
+      value: N_C01_A_BASIC_GATE
+    nodeType:
+      value: STAT_GATE_BASIC
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes:
+    - value: GATE_C01_A_CRAFT_BASIC
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+  - nodeId:
+      value: N_C01_B_BASIC_GATE
+    nodeType:
+      value: STAT_GATE_BASIC
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes:
+    - value: GATE_C01_B_STAMINA_BASIC
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+  - nodeId:
+      value: N_C01_C_EXECUTE
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C01_C_RESULT
+  - nodeId:
+      value: N_C01_C_RESULT
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C01_RECOVERY_00
+  - nodeId:
+      value: N_C01_D_EXECUTE
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C01_D_RESULT
+  - nodeId:
+      value: N_C01_D_RESULT
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C01_RECOVERY_00
+  - nodeId:
+      value: N_C01_A_BASIC_ACTION
+    nodeType:
+      value: STAT_ACTION_BASIC
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C01_A_DEEP_GATE
+  - nodeId:
+      value: N_C01_A_RESULT_BASIC_SKIPPED
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C01_RECOVERY_00
+  - nodeId:
+      value: N_C01_B_BASIC_ACTION
+    nodeType:
+      value: STAT_ACTION_BASIC
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C01_B_RESULT_BASIC
+  - nodeId:
+      value: N_C01_B_RESULT_STYLE_ONLY
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C01_RECOVERY_00
+  - nodeId:
+      value: N_C01_A_DEEP_GATE
+    nodeType:
+      value: STAT_GATE_DEEP
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes:
+    - value: GATE_C01_A_CRAFT_DEEP
+    resultOperationIds: []
+    nextNodeId:
+      value: 
+  - nodeId:
+      value: N_C01_A_DEEP_ACTION
+    nodeType:
+      value: STAT_ACTION_DEEP
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C01_A_RESULT_DEEP
+  - nodeId:
+      value: N_C01_A_RESULT_BASIC
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C01_RECOVERY_00
+  - nodeId:
+      value: N_C01_A_RESULT_DEEP
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C01_RECOVERY_00
+  - nodeId:
+      value: N_C01_RECOVERY_00
+    nodeType:
+      value: RECONVERGE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C01_NAME_00
+  - nodeId:
+      value: N_C01_NAME_00
+    nodeType:
+      value: SCENE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: DLG_C01_NAME_BEAT
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C01_SET_LOCAL_NAME_MEMORY
+    nextNodeId:
+      value: N_C01_COMPLETE
+  - nodeId:
+      value: N_C01_COMPLETE
+    nodeType:
+      value: COMPLETE
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds:
+    - value: OP_C01_SET_WATERWAY_RESPONSIBILITY
+    nextNodeId:
+      value: 
+  - nodeId:
+      value: N_C01_B_RESULT_BASIC
+    nodeType:
+      value: RESULT
+    sceneLocationId:
+      value: 
+    dialogueBlockId:
+      value: 
+    sceneCueIds: []
+    choiceSetId:
+      value: 
+    conditionRoutes: []
+    resultOperationIds: []
+    nextNodeId:
+      value: N_C01_RECOVERY_00
+  responsibilityChoiceSets:
+  - choiceSetId:
+      value: SET_C01_RESP
+    options:
+    - choiceId:
+        value: CHO_C01_RESP_A
+      branchId: A
+      displayTextKey:
+        value: TXT_C01_RESP_A
+      jobId:
+        value: JOB_ARTISAN
+      nextNodeId:
+        value: N_C01_A_APPROACH
+    - choiceId:
+        value: CHO_C01_RESP_B
+      branchId: B
+      displayTextKey:
+        value: TXT_C01_RESP_B
+      jobId:
+        value: JOB_GUARDIAN
+      nextNodeId:
+        value: N_C01_B_APPROACH
+    - choiceId:
+        value: CHO_C01_RESP_C
+      branchId: C
+      displayTextKey:
+        value: TXT_C01_RESP_C
+      jobId:
+        value: JOB_TRADER
+      nextNodeId:
+        value: N_C01_C_APPROACH
+    - choiceId:
+        value: CHO_C01_RESP_D
+      branchId: D
+      displayTextKey:
+        value: TXT_C01_RESP_D
+      jobId:
+        value: JOB_MESSENGER
+      nextNodeId:
+        value: N_C01_D_APPROACH
+  styleChoiceSets:
+  - choiceSetId:
+      value: SET_C01_A_STYLE_JP
+    branchId: A
+    axis:
+      value: AXIS_JP
+    fitness: 3
+    optionLeft:
+      choiceId:
+        value: CHO_C01_A_STYLE_J
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_J
+      nextNodeId:
+        value: N_C01_A_STYLE_RESULT
+    optionRight:
+      choiceId:
+        value: CHO_C01_A_STYLE_P
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_P
+      nextNodeId:
+        value: N_C01_A_STYLE_RESULT
+  - choiceSetId:
+      value: SET_C01_B_STYLE_SN
+    branchId: B
+    axis:
+      value: AXIS_SN
+    fitness: 3
+    optionLeft:
+      choiceId:
+        value: CHO_C01_B_STYLE_S
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_S
+      nextNodeId:
+        value: N_C01_B_BASIC_GATE
+    optionRight:
+      choiceId:
+        value: CHO_C01_B_STYLE_N
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_N
+      nextNodeId:
+        value: N_C01_B_BASIC_GATE
+  - choiceSetId:
+      value: SET_C01_C_STYLE_JP
+    branchId: C
+    axis:
+      value: AXIS_JP
+    fitness: 3
+    optionLeft:
+      choiceId:
+        value: CHO_C01_C_STYLE_J
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_J
+      nextNodeId:
+        value: N_C01_C_EXECUTE
+    optionRight:
+      choiceId:
+        value: CHO_C01_C_STYLE_P
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_P
+      nextNodeId:
+        value: N_C01_C_EXECUTE
+  - choiceSetId:
+      value: SET_C01_D_STYLE_TF
+    branchId: D
+    axis:
+      value: AXIS_TF
+    fitness: 3
+    optionLeft:
+      choiceId:
+        value: CHO_C01_D_STYLE_T
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_T
+      nextNodeId:
+        value: N_C01_D_EXECUTE
+    optionRight:
+      choiceId:
+        value: CHO_C01_D_STYLE_F
+      displayTextKey:
+        value: 
+      actionDescriptionKey:
+        value: 
+      styleSide:
+        value: STYLE_F
+      nextNodeId:
+        value: N_C01_D_EXECUTE
+  statGates:
+  - gateId:
+      value: GATE_C01_A_CRAFT_BASIC
+    stage:
+      value: BASIC
+    statId:
+      value: STAT_CRAFT
+    requiredValue: 16
+    displayWhenLocked: 1
+    publicRequirementTextKey:
+      value: 
+    enabledNextNodeId:
+      value: N_C01_A_BASIC_ACTION
+    lockedNextNodeId:
+      value: N_C01_A_RESULT_BASIC_SKIPPED
+  - gateId:
+      value: GATE_C01_B_STAMINA_BASIC
+    stage:
+      value: BASIC
+    statId:
+      value: STAT_STAMINA
+    requiredValue: 16
+    displayWhenLocked: 1
+    publicRequirementTextKey:
+      value: 
+    enabledNextNodeId:
+      value: N_C01_B_BASIC_ACTION
+    lockedNextNodeId:
+      value: N_C01_B_RESULT_STYLE_ONLY
+  - gateId:
+      value: GATE_C01_A_CRAFT_DEEP
+    stage:
+      value: DEEP
+    statId:
+      value: STAT_CRAFT
+    requiredValue: 28
+    displayWhenLocked: 1
+    publicRequirementTextKey:
+      value: 
+    enabledNextNodeId:
+      value: N_C01_A_DEEP_ACTION
+    lockedNextNodeId:
+      value: N_C01_A_RESULT_BASIC
+  resultOperations:
+  - operationId:
+      value: OP_C01_A_ADD_JOB
+    type:
+      value: ADD_JOB_SELECTION
+    key:
+      value: JOB_ARTISAN
+    value: 
+    sourceEventId:
+      value: EV_CORE_C01
+    sourceChoiceId:
+      value: CHO_C01_RESP_A
+  - operationId:
+      value: OP_C01_B_ADD_JOB
+    type:
+      value: ADD_JOB_SELECTION
+    key:
+      value: JOB_GUARDIAN
+    value: 
+    sourceEventId:
+      value: EV_CORE_C01
+    sourceChoiceId:
+      value: CHO_C01_RESP_B
+  - operationId:
+      value: OP_C01_C_ADD_JOB
+    type:
+      value: ADD_JOB_SELECTION
+    key:
+      value: JOB_TRADER
+    value: 
+    sourceEventId:
+      value: EV_CORE_C01
+    sourceChoiceId:
+      value: CHO_C01_RESP_C
+  - operationId:
+      value: OP_C01_D_ADD_JOB
+    type:
+      value: ADD_JOB_SELECTION
+    key:
+      value: JOB_MESSENGER
+    value: 
+    sourceEventId:
+      value: EV_CORE_C01
+    sourceChoiceId:
+      value: CHO_C01_RESP_D
+  - operationId:
+      value: OP_C01_A_STYLE_J
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_JP
+    value: STYLE_J
+    sourceEventId:
+      value: EV_CORE_C01
+    sourceChoiceId:
+      value: CHO_C01_A_STYLE_J
+  - operationId:
+      value: OP_C01_A_STYLE_P
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_JP
+    value: STYLE_P
+    sourceEventId:
+      value: EV_CORE_C01
+    sourceChoiceId:
+      value: CHO_C01_A_STYLE_P
+  - operationId:
+      value: OP_C01_B_STYLE_S
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_SN
+    value: STYLE_S
+    sourceEventId:
+      value: EV_CORE_C01
+    sourceChoiceId:
+      value: CHO_C01_B_STYLE_S
+  - operationId:
+      value: OP_C01_B_STYLE_N
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_SN
+    value: STYLE_N
+    sourceEventId:
+      value: EV_CORE_C01
+    sourceChoiceId:
+      value: CHO_C01_B_STYLE_N
+  - operationId:
+      value: OP_C01_C_STYLE_J
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_JP
+    value: STYLE_J
+    sourceEventId:
+      value: EV_CORE_C01
+    sourceChoiceId:
+      value: CHO_C01_C_STYLE_J
+  - operationId:
+      value: OP_C01_C_STYLE_P
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_JP
+    value: STYLE_P
+    sourceEventId:
+      value: EV_CORE_C01
+    sourceChoiceId:
+      value: CHO_C01_C_STYLE_P
+  - operationId:
+      value: OP_C01_D_STYLE_T
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_TF
+    value: STYLE_T
+    sourceEventId:
+      value: EV_CORE_C01
+    sourceChoiceId:
+      value: CHO_C01_D_STYLE_T
+  - operationId:
+      value: OP_C01_D_STYLE_F
+    type:
+      value: ADD_STYLE_OBSERVATION
+    key:
+      value: AXIS_TF
+    value: STYLE_F
+    sourceEventId:
+      value: EV_CORE_C01
+    sourceChoiceId:
+      value: CHO_C01_D_STYLE_F
+  - operationId:
+      value: OP_C01_SET_LOCAL_NAME_MEMORY
+    type:
+      value: SET_MEMORY_TAG
+    key:
+      value: MEM_C01_NAME_RECOGNIZED_LOCAL
+    value: true
+    sourceEventId:
+      value: EV_CORE_C01
+    sourceChoiceId:
+      value: 
+  - operationId:
+      value: OP_C01_SET_WATERWAY_RESPONSIBILITY
+    type:
+      value: SET_MEMORY_TAG
+    key:
+      value: MEM_C01_WATERWAY_RESPONSIBILITY
+    value: true
+    sourceEventId:
+      value: EV_CORE_C01
+    sourceChoiceId:
+      value: 
+  dialoguePresentationBlocks:
+  - dialogueBlockId:
+      value: DLG_C01_OPEN_WALK
+    sourceNodeId:
+      value: 
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: FRIEND_TIMOTHY
+        speakerLabel: "\uB514\uBAA8\uB370"
+        text: "\uBE44\uB294 \uADF8\uCCE4\uB294\uB370 \uBB3C\uC740 \uC544\uC9C1 \uB9CE\uB124."
+      - speakerId:
+          value: FRIEND_DEBORAH
+        speakerLabel: "\uB4DC\uBCF4\uB77C"
+        text: "\uADF8\uB7EC\uB2C8\uAE4C \uAC00\uC7A5\uC790\uB9AC\uB85C \uAC00\uC9C0 \uB9C8."
+      - speakerId:
+          value: FRIEND_URIYA
+        speakerLabel: "\uC6B0\uB9AC\uC57C"
+        text: "\uADF8 \uB9D0, \uB514\uBAA8\uB370\uD55C\uD14C \uD558\uB294 \uAC70 \uB9DE\uC9C0?"
+      - speakerId:
+          value: FRIEND_TIMOTHY
+        speakerLabel: "\uB514\uBAA8\uB370"
+        text: "\uB098 \uC544\uC9C1 \uC544\uBB34 \uB370\uB3C4 \uC548 \uAC14\uAC70\uB4E0."
+  - dialogueBlockId:
+      value: DLG_C01_SIGNAL_CART_STOPS
+    sourceNodeId:
+      value: 
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC6CC, \uC6CC. \uC7A0\uAE50."
+      - speakerId:
+          value: FRIEND_URIYA
+        speakerLabel: "\uC6B0\uB9AC\uC57C"
+        text: "\uC5B4, \uC7A0\uAE50! \uB4A4\uB85C!"
+      - speakerId:
+          value: FRIEND_DEBORAH
+        speakerLabel: "\uB4DC\uBCF4\uB77C"
+        text: "\uAD1C\uCC2E\uC544\uC694? \uC7A0\uAE50 \uC549\uC544\uBCF4\uC138\uC694. \uC190\uBAA9\uBD80\uD130 \uBCFC\uAC8C\uC694."
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uB9D0 \uC606\uC73C\uB85C \uC624\uC9C0 \uB9C8. \uC218\uB808\uB294 \uB0B4\uAC00 \uC7A1\uC744\uAC8C."
+  - dialogueBlockId:
+      value: DLG_C01_ACTOR_AUTONOMY
+    sourceNodeId:
+      value: 
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: FRIEND_URIYA
+        speakerLabel: "\uC6B0\uB9AC\uC57C"
+        text: "\uC774\uCABD\uC73C\uB85C \uC624\uC138\uC694. \uAC00\uC7A5\uC790\uB9AC\uB294 \uBC1F\uC9C0 \uB9C8\uC138\uC694."
+      - speakerId:
+          value: FRIEND_DEBORAH
+        speakerLabel: "\uB4DC\uBCF4\uB77C"
+        text: "\uCC9C\uCC9C\uD788 \uC6C0\uC9C1\uC5EC\uBCF4\uC138\uC694. \uC544\uD504\uBA74 \uBC14\uB85C \uB9D0\uD558\uACE0\uC694."
+      - speakerId:
+          value: FRIEND_TIMOTHY
+        speakerLabel: "\uB514\uBAA8\uB370"
+        text: "\uC704\uCABD \uBB3C\uC740 \uACC4\uC18D \uB0B4\uB824\uC624\uACE0 \uC788\uC5B4. \uC5EC\uAE30\uC11C \uB118\uCE5C \uBB3C\uB3C4 \uC544\uC9C1 \uD750\uB974\uACE0 \uC788\uACE0."
+  - dialogueBlockId:
+      value: DLG_C01_A_APPROACH
+    sourceNodeId:
+      value: 
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC218\uBB38 \uCABD\uC740 \uBB34\uB9AC\uD558\uC9C0 \uB9C8. \uC9C0\uAE08 \uBCF4\uC774\uB294 \uAC83\uBD80\uD130 \uD574."
+  - dialogueBlockId:
+      value: DLG_C01_NAME_BEAT
+    sourceNodeId:
+      value: 
+    variants:
+    - variantId:
+        value: DLG_C01_NAME_KNOWN_VARIANT
+      priority: 100
+      conditionType: NPC_FAMILIARITY_AT_LEAST
+      conditionKey:
+        value: NPC_COACHMAN
+      conditionValue: NAME_KNOWN
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC8FC\uBBFC"
+        text: "\uC544\uAE4C \uAC19\uC774 \uC6C0\uC9C1\uC774\uB358 \uCE5C\uAD6C, \uC774\uB984\uC774 \uBB50\uC600\uC9C0?"
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: '[PLAYER_NAME].'
+      - speakerId:
+          value: 
+        speakerLabel: "\uC8FC\uBBFC"
+        text: "\uC544, [PLAYER_NAME]."
+    - variantId:
+        value: DLG_C01_NAME_ASK_VARIANT
+      priority: 0
+      conditionType: 
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC8FC\uBBFC"
+        text: "\uC544\uAE4C \uAC19\uC774 \uC6C0\uC9C1\uC774\uB358 \uCE5C\uAD6C \uB9D0\uC774\uC57C."
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uADF8\uB7EC\uACE0 \uBCF4\uB2C8 \uC774\uB984\uC744 \uC81C\uB300\uB85C \uBABB \uBB3C\uC5C8\uB124. \uC790\uB124 \uC774\uB984\uC774 \uBB50\uC600\uC9C0?"
+      - speakerId:
+          value: PLAYER
+        speakerLabel: "\uC774\uB984"
+        text: '[PLAYER_NAME]'
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "[PLAYER_NAME]. \uADF8\uB798, \uC774\uC81C \uAE30\uC5B5\uD558\uACA0\uB124."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC8FC\uBBFC"
+        text: "[PLAYER_NAME]\u2026 \uC54C\uACA0\uC5B4."
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C01_B_APPROACH
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: FRIEND_URIYA
+        speakerLabel: "\uC6B0\uB9AC\uC57C"
+        text: "\uC0AC\uB78C\uC740 \uB0B4\uAC00 \uC548\uCABD\uC73C\uB85C \uBCF4\uB0BC\uAC8C. \uAC00\uC7A5\uC790\uB9AC\uB294 \uACC4\uC18D \uAE4E\uC774\uACE0 \uC788\uC5B4."
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C01_C_APPROACH
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC624\uB298 \uAF2D \uB0B4\uB824\uAC00\uC57C \uD558\uB294 \uAC74 \uC800 \uC528\uC557\uD558\uACE0 \uC0DD\uD65C\uBB3C\uC790\uC57C. \uB098\uBA38\uC9C4 \uC5EC\uAE30 \uC788\uC5B4\uB3C4 \uB3FC."
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C01_D_APPROACH
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uAD7D\uC740 \uB370 \uB4E4\uC5B4\uC624\uAE30 \uC804\uC5D0 \uC54C\uB824\uC918! \uC218\uB808\uB294 \uC9C0\uAE08 \uBABB \uC9C0\uB098\uAC00!"
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C01_A_STYLE_RESULT
+    variants:
+    - variantId:
+        value: 
+      priority: 100
+      conditionType: ACTIVE_STYLE_CHOICE_EQUALS
+      conditionKey:
+        value: CHO_C01_A_STYLE_J
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "Player\uAC00 \uAC00\uC7A5 \uBC14\uAE65\uC5D0 \uAC78\uB9B0 \uC794\uAC00\uC9C0, \uAC00\uC6B4\uB370 \uC5C9\uD0A8 \uAC00\uC9C0, \uC791\uC740 \uB3CC \uC21C\uC73C\uB85C \uC190\uB308 \uACF3\uC744 \uC815\uD55C\uB2E4. \uD558\uB098\uB97C \uB05D\uB0B8 \uB4A4 \uB2E4\uC74C\uC73C\uB85C \uB118\uC5B4\uAC04\uB2E4."
+      - speakerId:
+          value: FRIEND_TIMOTHY
+        speakerLabel: "\uB514\uBAA8\uB370"
+        text: "\uC624, \uB0B4\uB824\uAC04\uB2E4."
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uAC70\uAE30 \uD070 \uAC74 \uD568\uBD80\uB85C \uB2F9\uAE30\uC9C0 \uB9C8. \uC9C0\uAE08\uB3C4 \uBB3C\uC740 \uBE60\uC9C0\uB2C8\uAE4C."
+    - variantId:
+        value: 
+      priority: 100
+      conditionType: ACTIVE_STYLE_CHOICE_EQUALS
+      conditionKey:
+        value: CHO_C01_A_STYLE_P
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "Player\uAC00 \uC791\uC740 \uAC00\uC9C0 \uD558\uB098\uB97C \uBA3C\uC800 \uBE7C\uBCF8\uB2E4. \uBB3C\uC774 \uD750\uB974\uB294 \uBC29\uD5A5\uC774 \uB2EC\uB77C\uC9C0\uB294 \uAC83\uC744 \uBCF4\uACE0 \uB2E4\uC74C \uAC78\uB9BC\uC744 \uACE0\uB978\uB2E4. \uBA87 \uBC88 \uC870\uC815\uD558\uBA70 \uD45C\uBA74 \uAC78\uB9BC\uC744 \uC904\uC778\uB2E4."
+      - speakerId:
+          value: FRIEND_TIMOTHY
+        speakerLabel: "\uB514\uBAA8\uB370"
+        text: "\uC624, \uB0B4\uB824\uAC04\uB2E4."
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uAC70\uAE30 \uD070 \uAC74 \uD568\uBD80\uB85C \uB2F9\uAE30\uC9C0 \uB9C8. \uC9C0\uAE08\uB3C4 \uBB3C\uC740 \uBE60\uC9C0\uB2C8\uAE4C."
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C01_B_BASIC_GATE
+    variants:
+    - variantId:
+        value: 
+      priority: 100
+      conditionType: ACTIVE_STYLE_CHOICE_EQUALS
+      conditionKey:
+        value: CHO_C01_B_STYLE_S
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "Player\uAC00 \uC2E4\uC81C\uB85C \uD759\uC774 \uAEBC\uC9C0\uACE0 \uC53B\uAE30\uB294 \uACF3\uC744 \uD558\uB098\uC529 \uD655\uC778\uD55C\uB2E4. \uC8FC\uBCC0 \uB3CC\uACFC \uD759\uC73C\uB85C \uAC00\uC7A5 \uC57D\uD55C \uACF3\uBD80\uD130 \uBC1B\uCE5C\uB2E4."
+      - speakerId:
+          value: FRIEND_URIYA
+        speakerLabel: "\uC6B0\uB9AC\uC57C"
+        text: "\uC88B\uC544. \uC801\uC5B4\uB3C4 \uB354 \uBB34\uB108\uC9C0\uC9C4 \uC54A\uACA0\uB2E4."
+    - variantId:
+        value: 
+      priority: 100
+      conditionType: ACTIVE_STYLE_CHOICE_EQUALS
+      conditionKey:
+        value: CHO_C01_B_STYLE_N
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "Player\uAC00 \uBB3C\uC790\uAD6D\uACFC \uB0AE\uC740 \uD648\uC774 \uC774\uC5B4\uC9C0\uB294 \uC9E7\uC740 \uC120\uC744 \uB530\uB77C\uBCF8\uB2E4. \uAC19\uC740 \uC8FC\uBCC0 \uB3CC\uACFC \uD759\uC744 \uADF8 \uD750\uB984\uC5D0 \uB9DE\uCDB0 \uC774\uC5B4 \uB193\uB294\uB2E4."
+      - speakerId:
+          value: FRIEND_URIYA
+        speakerLabel: "\uC6B0\uB9AC\uC57C"
+        text: "\uC88B\uC544. \uC801\uC5B4\uB3C4 \uB354 \uBB34\uB108\uC9C0\uC9C4 \uC54A\uACA0\uB2E4."
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C01_C_EXECUTE
+    variants:
+    - variantId:
+        value: 
+      priority: 100
+      conditionType: ACTIVE_STYLE_CHOICE_EQUALS
+      conditionKey:
+        value: CHO_C01_C_STYLE_J
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "Player\uAC00 \uB9C8\uB978 \uC778\uACC4 \uC9C0\uC810\uC744 \uBA3C\uC800 \uC815\uD558\uACE0 \uC528\uC557 \uC790\uB8E8\uC640 \uC0DD\uD65C\uBB3C\uC790 \uBB36\uC74C\uC758 \uC21C\uC11C\uB97C \uC7A1\uB294\uB2E4. \uAC00\uC774\uC624\uAC00 \uB0B4\uB824\uC8FC\uB294 \uC9D0\uC744 \uD55C \uBB36\uC74C\uC529 \uBC1B\uC544 \uC8FC\uBBFC\uACFC \uD568\uAED8 \uAC74\uB108\uD3B8\uC73C\uB85C \uB118\uAE34\uB2E4."
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uB2E4\uC74C \uAC74 \uC528\uC557. \uADF8 \uB4A4\uC5D0 \uC791\uC740 \uBB36\uC74C."
+    - variantId:
+        value: 
+      priority: 100
+      conditionType: ACTIVE_STYLE_CHOICE_EQUALS
+      conditionKey:
+        value: CHO_C01_C_STYLE_P
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "Player\uAC00 \uC6B0\uC120 \uD55C \uBB36\uC74C\uC744 \uB4E4\uACE0 \uAC74\uB10C\uB2E4. \uC816\uC740 \uC9C4\uC785\uBD80\uC758 \uBC1C \uB514\uB51C \uC0C1\uD0DC\uC640 \uC2E4\uC81C \uBB34\uAC8C\uB97C \uD655\uC778\uD55C \uB4A4 \uB2E4\uC74C \uBB36\uC74C\uC744 \uC870\uAE08 \uC791\uAC8C \uB098\uB208\uB2E4. \uAC74\uB108\uD3B8 \uC190\uC218\uB808 \uACF5\uAC04\uC744 \uBCF4\uBA70 \uC21C\uC11C\uB97C \uC870\uC815\uD55C\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC8FC\uBBFC"
+        text: "\uC774 \uC815\uB3C4\uBA74 \uD55C \uBC88 \uB354 \uBC1B\uC744 \uC218 \uC788\uC5B4."
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C01_C_RESULT
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "\uD544\uC694\uD55C \uC528\uC557\uACFC \uC0DD\uD65C\uBB3C\uC790\uAC00 \uAC74\uB108\uD3B8 \uC791\uC740 \uC190\uC218\uB808\uC5D0 \uC2E4\uB9B0\uB2E4. \uC190\uC218\uB808\uAC00 \uC544\uB798 \uB18D\uACBD\uC9C0 \uCABD\uC73C\uB85C \uB2E4\uC2DC \uC6C0\uC9C1\uC774\uAE30 \uC2DC\uC791\uD55C\uB2E4."
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uB0B4\uB824\uAC08 \uAC74 \uAC14\uB124. \uADF8\uB7FC \uB410\uC5B4."
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C01_D_EXECUTE
+    variants:
+    - variantId:
+        value: 
+      priority: 100
+      conditionType: ACTIVE_STYLE_CHOICE_EQUALS
+      conditionKey:
+        value: CHO_C01_D_STYLE_T
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "Player\uAC00 \uB450 \uC8FC\uBBFC\uC5D0\uAC8C \uBA3C\uC800 \uAC19\uC740 \uD1B5\uD589 \uC0C1\uD0DC\uB97C \uBD84\uBA85\uD788 \uC54C\uB9B0\uB2E4."
+      - speakerId:
+          value: PLAYER
+        speakerLabel: Player
+        text: "\uC218\uB808\uB294 \uC9C0\uAE08 \uC9C0\uB098\uAC08 \uC218 \uC5C6\uACE0, \uC0AC\uB78C\uC740 \uC870\uC2EC\uD558\uBA74 \uAC74\uB110 \uC218 \uC788\uC5B4\uC694. \uB2E4\uC2DC \uC5F4\uB9AC\uB294 \uC2DC\uAC04\uC740 \uC544\uC9C1 \uC815\uD574\uC9C0\uC9C0 \uC54A\uC558\uC5B4\uC694."
+    - variantId:
+        value: 
+      priority: 100
+      conditionType: ACTIVE_STYLE_CHOICE_EQUALS
+      conditionKey:
+        value: CHO_C01_D_STYLE_F
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "Player\uAC00 \uBA3C\uC800 \uB2E4\uAC00\uC624\uB294 \uC8FC\uBBFC\uC758 \uC774\uB3D9 \uB9E5\uB77D\uC744 \uBB3B\uB294\uB2E4."
+      - speakerId:
+          value: PLAYER
+        speakerLabel: Player
+        text: "\uC5B4\uB514\uB85C \uAC00\uC138\uC694? \uC190\uC218\uB808\uB3C4 \uAC19\uC774 \uAC74\uB108\uC57C \uD558\uB098\uC694?"
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C01_D_RESULT
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "\uAC78\uC5B4\uAC00\uB294 \uC8FC\uBBFC\uC740 \uC870\uC2EC\uD574 \uAC74\uB110 \uC218 \uC788\uC74C\uC744 \uC54C\uACE0, \uC190\uC218\uB808 \uC8FC\uBBFC\uC740 \uC816\uC740 \uAD6C\uAC04\uC5D0 \uB4E4\uC5B4\uAC00\uAE30 \uC804\uC5D0 \uBA48\uCD98\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC8FC\uBBFC"
+        text: "\uC54C\uACA0\uC5B4\uC694. \uC5EC\uAE30\uC11C \uAE30\uB2E4\uB9B4\uAC8C\uC694."
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C01_RECOVERY_00
+    variants:
+    - variantId:
+        value: 
+      priority: 100
+      conditionType: ACTIVE_RESPONSIBILITY_EQUALS
+      conditionKey:
+        value: CHO_C01_RESP_A
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: FRIEND_DEBORAH
+        speakerLabel: "\uB4DC\uBCF4\uB77C"
+        text: "\uC774\uC81C \uCC9C\uCC9C\uD788 \uC77C\uC5B4\uB098\uBCFC\uB798\uC694? \uC5B4\uC9C0\uB7EC\uC6B0\uBA74 \uBC14\uB85C \uB2E4\uC2DC \uC549\uACE0\uC694."
+      - speakerId:
+          value: FRIEND_URIYA
+        speakerLabel: "\uC6B0\uB9AC\uC57C"
+        text: "\uC5EC\uAE34 \uC624\uB298 \uC218\uB808\uB85C \uC9C0\uB098\uAC00\uBA74 \uC548 \uB418\uACA0\uB2E4."
+      - speakerId:
+          value: FRIEND_TIMOTHY
+        speakerLabel: "\uB514\uBAA8\uB370"
+        text: "\uC544\uAE4C\uBCF4\uB2E4 \uD6E8\uC52C \uB0B4\uB824\uAC14\uC5B4."
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uBB3C\uC740 \uB2E4\uC2DC \uBE60\uC9C0\uB124. \uC800\uCABD\uC740 \uB0B4\uC77C \uD55C \uBC88 \uB354 \uBD10\uC57C\uACA0\uC5B4."
+    - variantId:
+        value: 
+      priority: 100
+      conditionType: ACTIVE_RESPONSIBILITY_EQUALS
+      conditionKey:
+        value: CHO_C01_RESP_B
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: FRIEND_DEBORAH
+        speakerLabel: "\uB4DC\uBCF4\uB77C"
+        text: "\uC774\uC81C \uCC9C\uCC9C\uD788 \uC77C\uC5B4\uB098\uBCFC\uB798\uC694? \uC5B4\uC9C0\uB7EC\uC6B0\uBA74 \uBC14\uB85C \uB2E4\uC2DC \uC549\uACE0\uC694."
+      - speakerId:
+          value: FRIEND_URIYA
+        speakerLabel: "\uC6B0\uB9AC\uC57C"
+        text: "\uC5EC\uAE34 \uC624\uB298 \uC218\uB808\uB85C \uC9C0\uB098\uAC00\uBA74 \uC548 \uB418\uACA0\uB2E4."
+      - speakerId:
+          value: FRIEND_TIMOTHY
+        speakerLabel: "\uB514\uBAA8\uB370"
+        text: "\uC544\uAE4C\uBCF4\uB2E4 \uD6E8\uC52C \uB0B4\uB824\uAC14\uC5B4."
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uAC00\uC7A5\uC790\uB9AC\uB294 \uBC84\uD2F0\uACA0\uB124. \uC218\uB808\uB294 \uC624\uB298 \uBB34\uB9AC\uD558\uC9C0 \uB9D0\uC790."
+    - variantId:
+        value: 
+      priority: 100
+      conditionType: ACTIVE_RESPONSIBILITY_EQUALS
+      conditionKey:
+        value: CHO_C01_RESP_C
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: FRIEND_DEBORAH
+        speakerLabel: "\uB4DC\uBCF4\uB77C"
+        text: "\uC774\uC81C \uCC9C\uCC9C\uD788 \uC77C\uC5B4\uB098\uBCFC\uB798\uC694? \uC5B4\uC9C0\uB7EC\uC6B0\uBA74 \uBC14\uB85C \uB2E4\uC2DC \uC549\uACE0\uC694."
+      - speakerId:
+          value: FRIEND_URIYA
+        speakerLabel: "\uC6B0\uB9AC\uC57C"
+        text: "\uC5EC\uAE34 \uC624\uB298 \uC218\uB808\uB85C \uC9C0\uB098\uAC00\uBA74 \uC548 \uB418\uACA0\uB2E4."
+      - speakerId:
+          value: FRIEND_TIMOTHY
+        speakerLabel: "\uB514\uBAA8\uB370"
+        text: "\uC544\uAE4C\uBCF4\uB2E4 \uD6E8\uC52C \uB0B4\uB824\uAC14\uC5B4."
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uB0B4\uB824\uAC08 \uC9D0\uC740 \uBA3C\uC800 \uAC14\uB124. \uC218\uB808\uB294 \uC5EC\uAE30\uC11C \uAE30\uB2E4\uB9AC\uACE0."
+    - variantId:
+        value: 
+      priority: 100
+      conditionType: ACTIVE_RESPONSIBILITY_EQUALS
+      conditionKey:
+        value: CHO_C01_RESP_D
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: FRIEND_DEBORAH
+        speakerLabel: "\uB4DC\uBCF4\uB77C"
+        text: "\uC774\uC81C \uCC9C\uCC9C\uD788 \uC77C\uC5B4\uB098\uBCFC\uB798\uC694? \uC5B4\uC9C0\uB7EC\uC6B0\uBA74 \uBC14\uB85C \uB2E4\uC2DC \uC549\uACE0\uC694."
+      - speakerId:
+          value: FRIEND_URIYA
+        speakerLabel: "\uC6B0\uB9AC\uC57C"
+        text: "\uC5EC\uAE34 \uC624\uB298 \uC218\uB808\uB85C \uC9C0\uB098\uAC00\uBA74 \uC548 \uB418\uACA0\uB2E4."
+      - speakerId:
+          value: FRIEND_TIMOTHY
+        speakerLabel: "\uB514\uBAA8\uB370"
+        text: "\uC544\uAE4C\uBCF4\uB2E4 \uD6E8\uC52C \uB0B4\uB824\uAC14\uC5B4."
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC544\uB798\uCABD\uB3C4 \uC54C\uC558\uC73C\uB2C8 \uAD1C\uD788 \uB4E4\uC5B4\uC624\uB294 \uC218\uB808\uB294 \uC5C6\uACA0\uB124."
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C01_A_BASIC_ACTION
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "Player\uAC00 \uAC00\uC9C0\uAC00 \uB2FF\uC740 \uACF3\uACFC \uAE30\uC874 \uC218\uBB38 \uC6C0\uC9C1\uC784\uC744 \uC190\uC73C\uB85C \uD655\uC778\uD558\uACE0, \uD604\uC7A5 \uC9C0\uB81B\uB300\uC640 \uBC1B\uCE68\uC744 \uC774\uC6A9\uD574 \uD798 \uBC29\uD5A5\uC744 \uBC14\uAFD4 \uCC9C\uCC9C\uD788 \uBE7C\uB0B8\uB2E4. \uB07C\uC775\u2026 \uD22D. \uBB3C\uC774 \uD55C\uCE35 \uB354 \uC2DC\uC6D0\uD558\uAC8C \uB0B4\uB824\uAC04\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "\uAD75\uC740 \uAC00\uC9C0\uAC00 \uBE60\uC9C0\uACE0 \uC218\uBB38 \uCABD \uC0C1\uD0DC\uAC00 \uB4DC\uB7EC\uB09C\uB2E4."
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC88B\uC544. \uC218\uBB38 \uCABD\uC740 \uC548 \uC0C1\uD588\uB124."
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C01_A_RESULT_BASIC_SKIPPED
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "Player\uB294 \uBB34\uB9AC\uD558\uC9C0 \uC54A\uB294\uB2E4. \uC8FC\uBCC0 \uC794\uAC00\uC9C0\uB9CC \uC815\uB9AC\uD558\uACE0 \uD45C\uC2DC\uB97C \uB0A8\uAE34\uB2E4."
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C01_A_DEEP_ACTION
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "Player\uAC00 \uAE30\uC874 \uD540\xB7\uAC00\uC774\uB4DC\xB7\uBC1B\uCE68 \uC704\uCE58\uB97C \uACBD\uBBF8\uD558\uAC8C \uB9DE\uCD98\uB2E4. \uC0C8 \uBD80\uD488\uC744 \uB9CC\uB4E4\uC9C0\uB294 \uC54A\uB294\uB2E4."
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "\uC218\uBB38\uC774 \uD55C \uBC88 \uC5F4\uB9AC\uACE0 \uB2EB\uD788\uBA70 \uBD80\uB4DC\uB7FD\uAC8C \uC6C0\uC9C1\uC778\uB2E4."
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC751. \uC774 \uC815\uB3C4\uBA74 \uB0B4\uC77C \uB2E4\uC2DC \uBCFC \uB54C\uB3C4 \uD3B8\uD558\uACA0\uC5B4."
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C01_A_RESULT_BASIC
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "\uD604\uC7AC \uC0C1\uD0DC\uB85C\uB3C4 \uC624\uB298 \uC0AC\uAC74\uC740 \uC131\uACF5\uC774\uB2E4. \uC218\uBB38\uC740 \uB2E4\uC2DC \uBB3C\uC744 \uD758\uB824\uBCF4\uB0B4\uACE0 \uC788\uB2E4."
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C01_A_RESULT_DEEP
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "\uAD75\uC740 \uAC00\uC9C0\uAC00 \uC81C\uAC70\uB410\uACE0, \uC218\uBB38\uB3C4 \uB2E4\uC2DC \uBD80\uB4DC\uB7FD\uAC8C \uC6C0\uC9C1\uC778\uB2E4."
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C01_B_BASIC_ACTION
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "Player\uAC00 \uD070 \uB4E4\uB3CC\uC744 \uBC00\uACE0 \uC62E\uACA8 \uC57D\uD574\uC9C4 \uBC11\uBD80\uBD84 \uC55E\uC5D0 \uB193\uB294\uB2E4."
+      - speakerId:
+          value: FRIEND_URIYA
+        speakerLabel: "\uC6B0\uB9AC\uC57C"
+        text: "\uC7A0\uAE50, \uB05D\uC740 \uAC19\uC774 \uB9DE\uCD9C\uAC8C."
+      - speakerId:
+          value: FRIEND_URIYA
+        speakerLabel: "\uC6B0\uB9AC\uC57C"
+        text: "\uB410\uB2E4. \uC774\uC81C \uC5EC\uAE30\uC120 \uBE60\uC838\uB098\uC624\uC790."
+  - dialogueBlockId:
+      value: 
+    sourceNodeId:
+      value: N_C01_B_RESULT_STYLE_ONLY
+    variants:
+    - variantId:
+        value: 
+      priority: 0
+      conditionType: ALWAYS
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: 
+        speakerLabel: "\uC5F0\uCD9C"
+        text: "\uD604\uC7AC \uBCF4\uAC15\uB9CC\uC73C\uB85C\uB3C4 \uCD94\uAC00 \uC720\uC2E4\uC740 \uBA48\uCD98 \uC0C1\uD0DC\uB2E4. \uD070 \uB4E4\uB3CC\uC740 \uC62E\uAE30\uC9C0 \uC54A\uACE0 \uD604\uC7AC \uC0C1\uD0DC\uB85C \uC218\uC2B5\uC744 \uC774\uC5B4\uAC04\uB2E4."
+  - dialogueBlockId:
+      value: DLG_COACHMAN_C01_HISTORY_CALLBACK
+    sourceNodeId:
+      value: 
+    variants:
+    - variantId:
+        value: DLG_COACHMAN_C01_CALLBACK_ARTISAN
+      priority: 100
+      conditionType: NPC_MEMORY_TAG
+      conditionKey:
+        value: NPC_COACHMAN
+      conditionValue: MEM_NPC_COACHMAN_C01_ARTISAN
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC9C0\uB09C\uBC88 \uBB3C\uAE38\uC5D0\uC11C\uB294 \uC218\uBB38 \uCABD\uC744 \uB9E1\uC558\uC9C0. \uC624\uB298\uB3C4 \uBB3C\uAE38\uC774 \uB9C9\uD788\uBA74 \uBA3C\uC800 \uC5B4\uB514\uAC00 \uAC78\uB838\uB294\uC9C0\uBD80\uD130 \uBCF4\uC790."
+    - variantId:
+        value: DLG_COACHMAN_C01_CALLBACK_GUARDIAN
+      priority: 100
+      conditionType: NPC_MEMORY_TAG
+      conditionKey:
+        value: NPC_COACHMAN
+      conditionValue: MEM_NPC_COACHMAN_C01_GUARDIAN
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC9C0\uB09C\uBC88 \uBB3C\uAE38\uC5D0\uC11C\uB294 \uBB34\uB108\uC9C0\uB294 \uAC00\uC7A5\uC790\uB9AC\uB97C \uB9E1\uC558\uC9C0. \uC624\uB298\uB3C4 \uC0AC\uB78C \uC124 \uC790\uB9AC\uBD80\uD130 \uC548\uC804\uD55C\uC9C0 \uBCF4\uC790."
+    - variantId:
+        value: DLG_COACHMAN_C01_CALLBACK_TRADER
+      priority: 100
+      conditionType: NPC_MEMORY_TAG
+      conditionKey:
+        value: NPC_COACHMAN
+      conditionValue: MEM_NPC_COACHMAN_C01_TRADER
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC9C0\uB09C\uBC88\uC5D4 \uC218\uB808\uAC00 \uBA48\uCDB0\uB3C4 \uB0B4\uB824\uAC08 \uC9D0\uC740 \uC774\uC5B4 \uBCF4\uB0C8\uC9C0. \uC624\uB298\uB3C4 \uAF2D \uAC00\uC57C \uD558\uB294 \uC9D0\uBD80\uD130 \uAC00\uB9AC\uC790."
+    - variantId:
+        value: DLG_COACHMAN_C01_CALLBACK_MESSENGER
+      priority: 100
+      conditionType: NPC_MEMORY_TAG
+      conditionKey:
+        value: NPC_COACHMAN
+      conditionValue: MEM_NPC_COACHMAN_C01_MESSENGER
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC9C0\uB09C\uBC88\uC5D4 \uB2E4\uC74C \uC218\uB808\uAC00 \uB4E4\uC5B4\uC624\uAE30 \uC804\uC5D0 \uAE38 \uC0AC\uC815\uC744 \uC54C\uB838\uC9C0. \uC624\uB298\uB3C4 \uC5B4\uB514\uAE4C\uC9C0 \uC9C0\uB098\uAC08 \uC218 \uC788\uB294\uC9C0\uBD80\uD130 \uB9DE\uCD94\uC790."
+    - variantId:
+        value: DLG_COACHMAN_C01_CALLBACK_NONE
+      priority: 0
+      conditionType: 
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC624\uB298 \uAE38\uBD80\uD130 \uBCF4\uC790. \uB9D0\uC774 \uBA3C\uC800 \uC2EB\uC5B4\uD558\uB294 \uB370\uAC00 \uC788\uC73C\uBA74 \uAC70\uAE30\uBD80\uD130 \uD655\uC778\uD558\uBA74 \uB3FC."
+  - dialogueBlockId:
+      value: DLG_COACHMAN_C01_RELATION_MEMORY_CALLBACK
+    sourceNodeId:
+      value: 
+    variants:
+    - variantId:
+        value: DLG_COACHMAN_C01_RM_ARTISAN_KNOWN
+      priority: 200
+      conditionType: NPC_FAMILIARITY_AT_LEAST
+      conditionKey:
+        value: NPC_COACHMAN
+      conditionValue: NAME_KNOWN
+      secondaryConditionType: NPC_MEMORY_TAG
+      secondaryConditionKey:
+        value: NPC_COACHMAN
+      secondaryConditionValue: MEM_NPC_COACHMAN_C01_ARTISAN
+      fallback: 0
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC654\uB124, [PLAYER_NAME]. \uC9C0\uB09C\uBC88 \uBB3C\uAE38\uC5D0\uC11C\uB294 \uC218\uBB38 \uCABD\uC744 \uB9E1\uC558\uC9C0. \uC624\uB298\uB3C4 \uBB3C\uAE38\uC774 \uB9C9\uD788\uBA74 \uBA3C\uC800 \uC5B4\uB514\uAC00 \uAC78\uB838\uB294\uC9C0\uBD80\uD130 \uBCF4\uC790."
+    - variantId:
+        value: DLG_COACHMAN_C01_RM_GUARDIAN_KNOWN
+      priority: 200
+      conditionType: NPC_FAMILIARITY_AT_LEAST
+      conditionKey:
+        value: NPC_COACHMAN
+      conditionValue: NAME_KNOWN
+      secondaryConditionType: NPC_MEMORY_TAG
+      secondaryConditionKey:
+        value: NPC_COACHMAN
+      secondaryConditionValue: MEM_NPC_COACHMAN_C01_GUARDIAN
+      fallback: 0
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC654\uB124, [PLAYER_NAME]. \uC9C0\uB09C\uBC88 \uBB3C\uAE38\uC5D0\uC11C\uB294 \uBB34\uB108\uC9C0\uB294 \uAC00\uC7A5\uC790\uB9AC\uB97C \uB9E1\uC558\uC9C0. \uC624\uB298\uB3C4 \uC0AC\uB78C \uC124 \uC790\uB9AC\uBD80\uD130 \uC548\uC804\uD55C\uC9C0 \uBCF4\uC790."
+    - variantId:
+        value: DLG_COACHMAN_C01_RM_TRADER_KNOWN
+      priority: 200
+      conditionType: NPC_FAMILIARITY_AT_LEAST
+      conditionKey:
+        value: NPC_COACHMAN
+      conditionValue: NAME_KNOWN
+      secondaryConditionType: NPC_MEMORY_TAG
+      secondaryConditionKey:
+        value: NPC_COACHMAN
+      secondaryConditionValue: MEM_NPC_COACHMAN_C01_TRADER
+      fallback: 0
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC654\uB124, [PLAYER_NAME]. \uC9C0\uB09C\uBC88\uC5D4 \uC218\uB808\uAC00 \uBA48\uCDB0\uB3C4 \uB0B4\uB824\uAC08 \uC9D0\uC740 \uC774\uC5B4 \uBCF4\uB0C8\uC9C0. \uC624\uB298\uB3C4 \uAF2D \uAC00\uC57C \uD558\uB294 \uC9D0\uBD80\uD130 \uAC00\uB9AC\uC790."
+    - variantId:
+        value: DLG_COACHMAN_C01_RM_MESSENGER_KNOWN
+      priority: 200
+      conditionType: NPC_FAMILIARITY_AT_LEAST
+      conditionKey:
+        value: NPC_COACHMAN
+      conditionValue: NAME_KNOWN
+      secondaryConditionType: NPC_MEMORY_TAG
+      secondaryConditionKey:
+        value: NPC_COACHMAN
+      secondaryConditionValue: MEM_NPC_COACHMAN_C01_MESSENGER
+      fallback: 0
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC654\uB124, [PLAYER_NAME]. \uC9C0\uB09C\uBC88\uC5D4 \uB2E4\uC74C \uC218\uB808\uAC00 \uB4E4\uC5B4\uC624\uAE30 \uC804\uC5D0 \uAE38 \uC0AC\uC815\uC744 \uC54C\uB838\uC9C0. \uC624\uB298\uB3C4 \uC5B4\uB514\uAE4C\uC9C0 \uC9C0\uB098\uAC08 \uC218 \uC788\uB294\uC9C0\uBD80\uD130 \uB9DE\uCD94\uC790."
+    - variantId:
+        value: DLG_COACHMAN_C01_RM_ARTISAN_UNKNOWN
+      priority: 100
+      conditionType: NPC_MEMORY_TAG
+      conditionKey:
+        value: NPC_COACHMAN
+      conditionValue: MEM_NPC_COACHMAN_C01_ARTISAN
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC9C0\uB09C\uBC88 \uBB3C\uAE38\uC5D0\uC11C\uB294 \uC218\uBB38 \uCABD\uC744 \uB9E1\uC558\uC9C0. \uC624\uB298\uB3C4 \uBB3C\uAE38\uC774 \uB9C9\uD788\uBA74 \uBA3C\uC800 \uC5B4\uB514\uAC00 \uAC78\uB838\uB294\uC9C0\uBD80\uD130 \uBCF4\uC790."
+    - variantId:
+        value: DLG_COACHMAN_C01_RM_GUARDIAN_UNKNOWN
+      priority: 100
+      conditionType: NPC_MEMORY_TAG
+      conditionKey:
+        value: NPC_COACHMAN
+      conditionValue: MEM_NPC_COACHMAN_C01_GUARDIAN
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC9C0\uB09C\uBC88 \uBB3C\uAE38\uC5D0\uC11C\uB294 \uBB34\uB108\uC9C0\uB294 \uAC00\uC7A5\uC790\uB9AC\uB97C \uB9E1\uC558\uC9C0. \uC624\uB298\uB3C4 \uC0AC\uB78C \uC124 \uC790\uB9AC\uBD80\uD130 \uC548\uC804\uD55C\uC9C0 \uBCF4\uC790."
+    - variantId:
+        value: DLG_COACHMAN_C01_RM_TRADER_UNKNOWN
+      priority: 100
+      conditionType: NPC_MEMORY_TAG
+      conditionKey:
+        value: NPC_COACHMAN
+      conditionValue: MEM_NPC_COACHMAN_C01_TRADER
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC9C0\uB09C\uBC88\uC5D4 \uC218\uB808\uAC00 \uBA48\uCDB0\uB3C4 \uB0B4\uB824\uAC08 \uC9D0\uC740 \uC774\uC5B4 \uBCF4\uB0C8\uC9C0. \uC624\uB298\uB3C4 \uAF2D \uAC00\uC57C \uD558\uB294 \uC9D0\uBD80\uD130 \uAC00\uB9AC\uC790."
+    - variantId:
+        value: DLG_COACHMAN_C01_RM_MESSENGER_UNKNOWN
+      priority: 100
+      conditionType: NPC_MEMORY_TAG
+      conditionKey:
+        value: NPC_COACHMAN
+      conditionValue: MEM_NPC_COACHMAN_C01_MESSENGER
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC9C0\uB09C\uBC88\uC5D4 \uB2E4\uC74C \uC218\uB808\uAC00 \uB4E4\uC5B4\uC624\uAE30 \uC804\uC5D0 \uAE38 \uC0AC\uC815\uC744 \uC54C\uB838\uC9C0. \uC624\uB298\uB3C4 \uC5B4\uB514\uAE4C\uC9C0 \uC9C0\uB098\uAC08 \uC218 \uC788\uB294\uC9C0\uBD80\uD130 \uB9DE\uCD94\uC790."
+    - variantId:
+        value: DLG_COACHMAN_C01_RM_KNOWN_NONE
+      priority: 50
+      conditionType: NPC_FAMILIARITY_AT_LEAST
+      conditionKey:
+        value: NPC_COACHMAN
+      conditionValue: NAME_KNOWN
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 0
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC654\uB124, [PLAYER_NAME]. \uC624\uB298 \uAE38\uBD80\uD130 \uBCF4\uC790. \uB9D0\uC774 \uBA3C\uC800 \uC2EB\uC5B4\uD558\uB294 \uB370\uAC00 \uC788\uC73C\uBA74 \uAC70\uAE30\uBD80\uD130 \uD655\uC778\uD558\uBA74 \uB3FC."
+    - variantId:
+        value: DLG_COACHMAN_C01_RM_UNKNOWN_NONE
+      priority: 0
+      conditionType: 
+      conditionKey:
+        value: 
+      conditionValue: 
+      secondaryConditionType: 
+      secondaryConditionKey:
+        value: 
+      secondaryConditionValue: 
+      fallback: 1
+      lines:
+      - speakerId:
+          value: NPC_COACHMAN
+        speakerLabel: "\uAC00\uC774\uC624"
+        text: "\uC624\uB298 \uAE38\uBD80\uD130 \uBCF4\uC790. \uB9D0\uC774 \uBA3C\uC800 \uC2EB\uC5B4\uD558\uB294 \uB370\uAC00 \uC788\uC73C\uBA74 \uAC70\uAE30\uBD80\uD130 \uD655\uC778\uD558\uBA74 \uB3FC."
+  presentationTexts:
+  - sourceId:
+      value: CHO_C01_RESP_A
+    text: "\uBB3C\uAE38\uC744 \uB418\uC0B4\uB9B0\uB2E4."
+  - sourceId:
+      value: CHO_C01_RESP_B
+    text: "\uAE38\uC744 \uB354 \uBB34\uB108\uC9C0\uC9C0 \uC54A\uAC8C \uC9C0\uD0A8\uB2E4."
+  - sourceId:
+      value: CHO_C01_RESP_C
+    text: "\uD544\uC694\uD55C \uBB3C\uC790\uB97C \uACC4\uC18D \uC774\uC5B4\uC900\uB2E4."
+  - sourceId:
+      value: CHO_C01_RESP_D
+    text: "\uC704\uD5D8\uD55C \uAE38\uC758 \uC18C\uC2DD\uC744 \uC774\uC5B4\uC900\uB2E4."
+  - sourceId:
+      value: CHO_C01_A_STYLE_J
+    text: "\uBA3C\uC800 \uD480 \uC21C\uC11C\uB97C \uC815\uD558\uACE0 \uD558\uB098\uC529 \uD558\uC790."
+  - sourceId:
+      value: CHO_C01_A_STYLE_P
+    text: "\uC870\uAE08 \uD480\uC5B4\uBCF4\uACE0 \uBB3C \uC6C0\uC9C1\uC784\uC5D0 \uB9DE\uCD94\uC790."
+  - sourceId:
+      value: CHO_C01_B_STYLE_S
+    text: "\uC9C0\uAE08 \uBB34\uB108\uC9C0\uB294 \uACF3\uBD80\uD130 \uB9C9\uC790."
+  - sourceId:
+      value: CHO_C01_B_STYLE_N
+    text: "\uC774\uC5B4\uC9C4 \uBB3C\uC790\uAD6D\uC744 \uB530\uB77C \uB9C9\uC790."
+  - sourceId:
+      value: CHO_C01_C_STYLE_J
+    text: "\uBCF4\uB0BC \uC21C\uC11C\uC640 \uB118\uACA8\uBC1B\uC744 \uC790\uB9AC\uB97C \uBA3C\uC800 \uC815\uD558\uC790."
+  - sourceId:
+      value: CHO_C01_C_STYLE_P
+    text: "\uD55C \uBB36\uC74C\uC529 \uC62E\uAE30\uBA70 \uD750\uB984\uC744 \uB9DE\uCD94\uC790."
+  - sourceId:
+      value: CHO_C01_D_STYLE_T
+    text: "\uAE38 \uC0C1\uD0DC\uBD80\uD130 \uBA3C\uC800 \uC54C\uB824\uC900\uB2E4."
+  - sourceId:
+      value: CHO_C01_D_STYLE_F
+    text: "\uC5B4\uB514\uB85C \uAC00\uB294\uC9C0\uBD80\uD130 \uBA3C\uC800 \uBB3B\uB294\uB2E4."
+  - sourceId:
+      value: GATE_C01_A_CRAFT_BASIC
+    text: "[\uC7AC\uC8FC 16] \uAC78\uB9B0 \uD798\uC744 \uD480\uC5B4\uC11C \uBE7C\uB0BC \uC218 \uC788\uC744 \uAC83 \uAC19\uB2E4."
+  - sourceId:
+      value: GATE_C01_A_CRAFT_DEEP
+    text: "[\uC7AC\uC8FC 28] \uC218\uBB38\uC774 \uB2E4\uC2DC \uBD80\uB4DC\uB7FD\uAC8C \uC6C0\uC9C1\uC774\uB3C4\uB85D \uB9DE\uCDB0\uB458 \uC218 \uC788\uACA0\uB2E4."
+  - sourceId:
+      value: GATE_C01_B_STAMINA_BASIC
+    text: "[\uCCB4\uB825 16] \uD070 \uB4E4\uB3CC\uC744 \uC62E\uACA8 \uC57D\uD574\uC9C4 \uBC11\uBD80\uBD84\uAE4C\uC9C0 \uBC1B\uCCD0\uB458 \uC218 \uC788\uACA0\uB2E4."
+  completionPayloads:
+  - sourceResultNodeId:
+      value: N_C01_A_RESULT_BASIC_SKIPPED
+    resultStateId:
+      value: RES_C01_A_STYLE_ONLY
+    statVariantId:
+      value: 
+    notableMemoryTagIds:
+    - value: MEM_C01_WATERWAY_RESPONSIBILITY
+    - value: MEM_C01_NAME_RECOGNIZED_LOCAL
+    storyRevealIds: []
+    npcMemoryOperationId:
+      value: OP_C01_SET_COACHMAN_BRANCH_MEMORY
+    npcMemoryNpcId:
+      value: NPC_COACHMAN
+    npcMemoryTagId:
+      value: MEM_NPC_COACHMAN_C01_ARTISAN
+  - sourceResultNodeId:
+      value: N_C01_A_RESULT_BASIC
+    resultStateId:
+      value: RES_C01_A_BASIC
+    statVariantId:
+      value: RES_C01_A_BASIC
+    notableMemoryTagIds:
+    - value: MEM_C01_WATERWAY_RESPONSIBILITY
+    - value: MEM_C01_NAME_RECOGNIZED_LOCAL
+    storyRevealIds: []
+    npcMemoryOperationId:
+      value: OP_C01_SET_COACHMAN_BRANCH_MEMORY
+    npcMemoryNpcId:
+      value: NPC_COACHMAN
+    npcMemoryTagId:
+      value: MEM_NPC_COACHMAN_C01_ARTISAN
+  - sourceResultNodeId:
+      value: N_C01_A_RESULT_DEEP
+    resultStateId:
+      value: RES_C01_A_DEEP
+    statVariantId:
+      value: RES_C01_A_DEEP
+    notableMemoryTagIds:
+    - value: MEM_C01_WATERWAY_RESPONSIBILITY
+    - value: MEM_C01_NAME_RECOGNIZED_LOCAL
+    storyRevealIds: []
+    npcMemoryOperationId:
+      value: OP_C01_SET_COACHMAN_BRANCH_MEMORY
+    npcMemoryNpcId:
+      value: NPC_COACHMAN
+    npcMemoryTagId:
+      value: MEM_NPC_COACHMAN_C01_ARTISAN
+  - sourceResultNodeId:
+      value: N_C01_B_RESULT_STYLE_ONLY
+    resultStateId:
+      value: RES_C01_B_STYLE_ONLY
+    statVariantId:
+      value: 
+    notableMemoryTagIds:
+    - value: MEM_C01_WATERWAY_RESPONSIBILITY
+    - value: MEM_C01_NAME_RECOGNIZED_LOCAL
+    storyRevealIds: []
+    npcMemoryOperationId:
+      value: OP_C01_SET_COACHMAN_BRANCH_MEMORY
+    npcMemoryNpcId:
+      value: NPC_COACHMAN
+    npcMemoryTagId:
+      value: MEM_NPC_COACHMAN_C01_GUARDIAN
+  - sourceResultNodeId:
+      value: N_C01_B_RESULT_BASIC
+    resultStateId:
+      value: RES_C01_B_BASIC
+    statVariantId:
+      value: RES_C01_B_BASIC
+    notableMemoryTagIds:
+    - value: MEM_C01_WATERWAY_RESPONSIBILITY
+    - value: MEM_C01_NAME_RECOGNIZED_LOCAL
+    storyRevealIds: []
+    npcMemoryOperationId:
+      value: OP_C01_SET_COACHMAN_BRANCH_MEMORY
+    npcMemoryNpcId:
+      value: NPC_COACHMAN
+    npcMemoryTagId:
+      value: MEM_NPC_COACHMAN_C01_GUARDIAN
+  - sourceResultNodeId:
+      value: N_C01_C_RESULT
+    resultStateId:
+      value: RES_C01_C_BASE
+    statVariantId:
+      value: 
+    notableMemoryTagIds:
+    - value: MEM_C01_WATERWAY_RESPONSIBILITY
+    - value: MEM_C01_NAME_RECOGNIZED_LOCAL
+    storyRevealIds: []
+    npcMemoryOperationId:
+      value: OP_C01_SET_COACHMAN_BRANCH_MEMORY
+    npcMemoryNpcId:
+      value: NPC_COACHMAN
+    npcMemoryTagId:
+      value: MEM_NPC_COACHMAN_C01_TRADER
+  - sourceResultNodeId:
+      value: N_C01_D_RESULT
+    resultStateId:
+      value: RES_C01_D_BASE
+    statVariantId:
+      value: 
+    notableMemoryTagIds:
+    - value: MEM_C01_WATERWAY_RESPONSIBILITY
+    - value: MEM_C01_NAME_RECOGNIZED_LOCAL
+    storyRevealIds: []
+    npcMemoryOperationId:
+      value: OP_C01_SET_COACHMAN_BRANCH_MEMORY
+    npcMemoryNpcId:
+      value: NPC_COACHMAN
+    npcMemoryTagId:
+      value: MEM_NPC_COACHMAN_C01_MESSENGER

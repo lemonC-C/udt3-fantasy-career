@@ -1,0 +1,466 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UDT3.DebugTools;
+using UDT3.UI;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+
+namespace UDT3.EditorTools
+{
+    // Disposable-project integration audit: dispatches the same pointer events as the native Canvas.
+    [InitializeOnLoad]
+    public static class VisitMapPlayAudit
+    {
+        const string Key = "UDT3.VisitMapNativeAudit";
+        const string Folder = "Tools/VisitMapNativeAudit_20261015";
+        static HalfMonthPlanPlayTest life;
+        static int phase, item, viewport;
+        static double started, next;
+        static string playerBefore, memoryBefore, relationBefore, planBefore;
+        static string[] ids;
+        static SceneUiControl hoveredControl;
+        static string pendingCapture;
+        static DateTime captureRequested;
+        static Rect captureMapRect, captureFocusedRect;
+        static Rect captureNameRect;
+        static string captureExpectedName;
+        static Texture2D referenceBase, referenceForeground;
+        static readonly BindingFlags Instance = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+
+        static VisitMapPlayAudit() { if (SessionState.GetBool(Key, false)) Attach(); }
+        static void Attach()
+        {
+            EditorApplication.update -= Tick; EditorApplication.update += Tick;
+            Application.logMessageReceived -= Log; Application.logMessageReceived += Log;
+        }
+        static void Check(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
+        static object Get(object target, string name) => target.GetType().GetField(name, Instance).GetValue(target);
+        static void Set(object target, string name, object value) => target.GetType().GetField(name, Instance).SetValue(target, value);
+        static object Invoke(object target, string name, params object[] args) => target.GetType().GetMethod(name, Instance).Invoke(target, args);
+
+        public static void Execute()
+        {
+            Check(Application.companyName == "UDT3_PrologueAudit" && Application.productName == "PrologueSegmentsAudit", "This audit only runs in the disposable project.");
+            Check(!EditorApplication.isPlayingOrWillChangePlaymode, "Edit mode required.");
+            EditorSettings.enterPlayModeOptionsEnabled = false;
+            Directory.CreateDirectory(Folder);
+            foreach (string path in new[] { "Assets/_UDT3/Resources/VisitMap/Base.png", "Assets/_UDT3/Resources/VisitMap/Foreground.png" })
+            {
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                importer.textureType = TextureImporterType.Default;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.sRGBTexture = true; importer.alphaIsTransparency = true;
+                importer.mipmapEnabled = false; importer.npotScale = TextureImporterNPOTScale.None;
+                importer.wrapMode = TextureWrapMode.Clamp; importer.maxTextureSize = 2048;
+                importer.SaveAndReimport();
+            }
+            ActivityPlanCatalogAudit.Execute();
+            var scene = EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life), OpenSceneMode.Single);
+            var flow = UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();
+            Check(flow != null && flow.lifeTemplate != null, "Main life template missing.");
+            flow.enabled = false;
+            foreach (var view in flow.GetComponentsInChildren<LifeSceneView>(true)) view.enabled = false;
+            var host = UnityEngine.Object.Instantiate(flow.lifeTemplate, flow.lifeTemplate.transform.parent);
+            host.name = "VisitMapAuditHost";
+            var so = new SerializedObject(host);
+            so.FindProperty("lifeSaveFileName").stringValue = "visit_map_audit_" + Guid.NewGuid().ToString("N") + ".json";
+            so.FindProperty("persistLifeProgress").boolValue = true;
+            so.FindProperty("requireChiefOnboarding").boolValue = false;
+            so.FindProperty("useHomeHub").boolValue = true;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            Check(host.ConfigureInitialIdentity("지도 검수", 3, 5), "Audit identity configuration failed.");
+            host.gameObject.SetActive(true);
+            // The disabled flow controller cannot perform its normal Life-screen startup. Its
+            // separate entrance/prologue background (Canvas sort 20) would cover Life UI (sort 10).
+            // Reproduce only the public presentation startup here, in the disposable scene.
+            var presentation = flow.GetComponentInChildren<FlowScenePresentation>(true);
+            Check(presentation != null, "Native scene presentation missing.");
+            presentation.Show(null, presentation.background, false);
+            if (flow.backgroundView != null) flow.backgroundView.gameObject.SetActive(false);
+            Sprite home = presentation.seasons?.ForMonth(host.CurrentDate.Month) ?? presentation.background;
+            if (home != null) { host.SetPresentationBackground(home.texture); host.SetPresentationBackgroundSprite(home); }
+            Debug.Log("VISIT MAP AUDIT FIXTURE | Public FlowScenePresentation.Show(false) reproduces normal Life startup | Entrance background Canvas20 hidden | Native Life Canvas10 preserved | Main production scene unchanged");
+            EditorSceneManager.SaveScene(scene, "Assets/_UDT3/Scenes/VisitMapAudit.unity");
+            EditorSceneManager.playModeStartScene = null;
+            SetViewport(911, 512);
+            SessionState.SetBool(Key, true);
+            SessionState.SetString(Key + "Error", "");
+            Attach();
+            EditorApplication.EnterPlaymode();
+        }
+
+        static void SetViewport(int width, int height)
+        {
+            var assembly = typeof(Editor).Assembly;
+            var sizes = assembly.GetType("UnityEditor.GameViewSizes");
+            var singleton = typeof(ScriptableSingleton<>).MakeGenericType(sizes);
+            object instance = singleton.GetProperty("instance").GetValue(null);
+            object group = sizes.GetMethod("GetGroup").Invoke(instance, new object[] { 0 });
+            var groupType = group.GetType();
+            int count = (int)groupType.GetMethod("GetTotalCount").Invoke(group, null), index = -1;
+            for (int i = 0; i < count; i++)
+            {
+                object size = groupType.GetMethod("GetGameViewSize").Invoke(group, new object[] { i });
+                if ((int)size.GetType().GetProperty("width").GetValue(size) == width && (int)size.GetType().GetProperty("height").GetValue(size) == height) { index = i; break; }
+            }
+            if (index < 0)
+            {
+                var sizeType = assembly.GetType("UnityEditor.GameViewSize");
+                var enumType = assembly.GetType("UnityEditor.GameViewSizeType");
+                var size = Activator.CreateInstance(sizeType, new object[] { Enum.ToObject(enumType, 1), width, height, "UDT3 Map Audit " + width });
+                groupType.GetMethod("AddCustomSize").Invoke(group, new[] { size });
+                index = count;
+            }
+            var game = EditorWindow.GetWindow(assembly.GetType("UnityEditor.GameView"));
+            game.position = new Rect(40, 40, width + 20, height + 64);
+            game.GetType().GetProperty("selectedSizeIndex", Instance).SetValue(game, index);
+            game.Show(); game.Focus(); game.Repaint();
+        }
+
+        static SceneUiControl[] Controls() => SceneUiRenderer.Find("Life").GetComponentsInChildren<SceneUiControl>(false);
+        static SceneUiControl[] Places() => Controls().Where(x => x.button != null && x.key.Contains("VisitMapHotspot_ACT_")).ToArray();
+        static SceneUiControl Place(string id) => Places().FirstOrDefault(x => x.key.Contains("VisitMapHotspot_" + id + "/"));
+        static string Focused => (string)life.GetType().GetProperty("VisitMapFocusedActivityId", Instance).GetValue(life);
+        static string Armed => (string)life.GetType().GetProperty("VisitMapArmedActivityId", Instance).GetValue(life);
+        static PointerEventData Pointer(SceneUiControl node, int pointerId)
+        {
+            var corners = new Vector3[4]; node.GetComponent<RectTransform>().GetWorldCorners(corners);
+            var center = RectTransformUtility.WorldToScreenPoint(null, (corners[0] + corners[2]) * .5f);
+            return new PointerEventData(EventSystem.current) { pointerId = pointerId, button = PointerEventData.InputButton.Left, position = center };
+        }
+        static SceneUiControl RaycastTarget(SceneUiControl node, PointerEventData pointer)
+        {
+            var hits = new System.Collections.Generic.List<RaycastResult>();
+            EventSystem.current.RaycastAll(pointer, hits);
+            var target = hits.Count == 0 ? null : hits[0].gameObject.GetComponentInParent<SceneUiControl>();
+            bool map = node.key.Contains("VisitMapHotspot_");
+            Check(target != null && (map ? target.key.Contains("VisitMapHotspot_") : target == node),
+                "Destination hitbox is covered by another control: " + node.key + " | " +
+                string.Join(" / ", hits.Take(3).Select(x => x.gameObject.name)));
+            // Nearby transparent hitboxes can overlap; dispatch to the actual top hit. The production
+            // nearest-location rule must still resolve this screen point to the requested destination.
+            return target;
+        }
+        static void Hover(SceneUiControl node, bool inside)
+        {
+            var pointer = Pointer(node, -1);
+            if (inside)
+            {
+                hoveredControl = RaycastTarget(node, pointer);
+                ExecuteEvents.Execute(hoveredControl.gameObject, pointer, ExecuteEvents.pointerEnterHandler);
+            }
+            else
+            {
+                ExecuteEvents.Execute((hoveredControl != null ? hoveredControl : node).gameObject, pointer, ExecuteEvents.pointerExitHandler);
+                hoveredControl = null;
+            }
+        }
+        static void Click(SceneUiControl node, bool touch = false)
+        {
+            Check(node != null && node.button.IsInteractable(), "Native button missing or disabled.");
+            var pointer = Pointer(node, touch ? 0 : -1);
+            var target = RaycastTarget(node, pointer);
+            ExecuteEvents.Execute(target.gameObject, pointer, ExecuteEvents.pointerDownHandler);
+            ExecuteEvents.Execute(target.gameObject, pointer, ExecuteEvents.pointerUpHandler);
+            ExecuteEvents.Execute(target.gameObject, pointer, ExecuteEvents.pointerClickHandler);
+        }
+        static string Plan() => string.Join("|", Enumerable.Range(0, life.Plan.SlotCount).Select(life.Plan.GetSlot));
+        static void Baseline()
+        {
+            playerBefore = JsonUtility.ToJson(life.Player);
+            memoryBefore = JsonUtility.ToJson(life.LifeRunState.MemoryState);
+            relationBefore = JsonUtility.ToJson(life.LifeRunState.RelationStates);
+            planBefore = Plan();
+        }
+        static void CheckNoExecution()
+        {
+            Check(JsonUtility.ToJson(life.Player) == playerBefore, "Opening/focusing a visit spent resources or granted XP.");
+            Check(JsonUtility.ToJson(life.LifeRunState.MemoryState) == memoryBefore, "Map interaction wrote discovery/onboarding/evidence flags.");
+            Check(JsonUtility.ToJson(life.LifeRunState.RelationStates) == relationBefore, "Map interaction changed relations.");
+            Check(life.HalfMonthOffset == 0 && life.Settlement == null, "Map interaction executed the plan.");
+        }
+        static void Capture(string file)
+        {
+            Check(pendingCapture == null, "A previous frame capture is still pending.");
+            Canvas.ForceUpdateCanvases();
+            var renderer = SceneUiRenderer.Find("Life");
+            var canvas = renderer.canvas;
+            Debug.Log("VISIT MAP CAPTURE CANVAS | " + file + " | canvas:" + canvas.name + " | enabled:" + canvas.enabled +
+                " | active:" + canvas.gameObject.activeInHierarchy + " | renderMode:" + canvas.renderMode + " | sort:" + canvas.sortingOrder +
+                " | layer:" + canvas.gameObject.layer + " | scale:" + canvas.scaleFactor + " | ownerIsAuditHost:" + (Get(renderer, "owner") == life));
+            foreach (var group in renderer.GetComponentsInParent<CanvasGroup>(true))
+                Debug.Log("VISIT MAP CAPTURE CANVAS GROUP | " + group.name + " | alpha:" + group.alpha + " | active:" + group.gameObject.activeInHierarchy);
+            foreach (var node in Controls().Where(x => x.key.Contains("VisitMapBase") || x.key.Contains("VisitMapForeground") || x.key.Contains("VisitMapFocusedDetail")))
+            {
+                Check(node.image != null && node.image.isActiveAndEnabled && node.image.color.a > .95f, "Map sprite is transparent or inactive: " + node.key);
+                Debug.Log("VISIT MAP CAPTURE IMAGE | " + node.key + " | alpha:" + node.image.color.a + " | inheritedAlpha:" +
+                    node.image.canvasRenderer.GetInheritedAlpha() + " | cull:" + node.image.canvasRenderer.cull + " | sprite:" + node.image.sprite.texture.name);
+            }
+            Check(canvas.enabled && canvas.gameObject.activeInHierarchy, "Life Canvas is hidden.");
+            pendingCapture = Path.GetFullPath(Path.Combine(Folder, file + ".png"));
+            captureRequested = DateTime.UtcNow;
+            captureMapRect = (Rect)life.GetType().GetProperty("VisitMapBounds", Instance).GetValue(life);
+            captureFocusedRect = (Rect)life.GetType().GetProperty("VisitMapFocusedRect", Instance).GetValue(life);
+            captureExpectedName = "";
+            if (!string.IsNullOrEmpty(Focused))
+            {
+                var name = Controls().FirstOrDefault(x => x.key.Contains("VisitMapFocusedName/Label/") && x.label != null);
+                Check(name != null && name.label.text == life.Catalog.FindCard(Focused).Description, "Focused destination caption is missing.");
+                captureExpectedName = name.label.text;
+                var corners = new Vector3[4]; name.label.rectTransform.GetWorldCorners(corners);
+                Vector2 bottom = RectTransformUtility.WorldToScreenPoint(null, corners[0]);
+                Vector2 top = RectTransformUtility.WorldToScreenPoint(null, corners[2]);
+                captureNameRect = new Rect(bottom.x, Screen.height - top.y, top.x - bottom.x, top.y - bottom.y);
+            }
+            ScreenCapture.CaptureScreenshot(pendingCapture);
+        }
+        static bool FinishCapture()
+        {
+            if (pendingCapture == null) return true;
+            if (!File.Exists(pendingCapture) || File.GetLastWriteTimeUtc(pendingCapture) < captureRequested) return false;
+            byte[] bytes;
+            try { bytes = File.ReadAllBytes(pendingCapture); } catch (IOException) { return false; }
+            if (bytes.Length < 100 || bytes[bytes.Length - 8] != 73 || bytes[bytes.Length - 7] != 69 || bytes[bytes.Length - 6] != 78 || bytes[bytes.Length - 5] != 68) return false;
+            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                Check(texture.LoadImage(bytes), "Screenshot decode failed.");
+                Check(texture.width == Screen.width && texture.height == Screen.height, "Screenshot resolution differs from tested viewport.");
+                if (referenceBase == null)
+                {
+                    referenceBase = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                    referenceForeground = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                    Check(referenceBase.LoadImage(File.ReadAllBytes("Assets/_UDT3/Resources/VisitMap/Base.png")) &&
+                        referenceForeground.LoadImage(File.ReadAllBytes("Assets/_UDT3/Resources/VisitMap/Foreground.png")), "Map reference decode failed.");
+                }
+                int samples = 0, matches = 0;
+                for (int y = 0; y < 6; y++) for (int x = 0; x < 8; x++)
+                {
+                    float nx = (x + .5f) / 8, ny = (y + .5f) / 6;
+                    var point = new Vector2(captureMapRect.x + nx * captureMapRect.width, captureMapRect.y + ny * captureMapRect.height);
+                    Rect excluded = captureFocusedRect; excluded.xMin -= 24; excluded.xMax += 24; excluded.yMin -= 40; excluded.yMax += 24;
+                    if (captureFocusedRect.width > 0 && excluded.Contains(point)) continue;
+                    Color background = referenceBase.GetPixelBilinear(nx, 1 - ny), foreground = referenceForeground.GetPixelBilinear(nx, 1 - ny);
+                    Color expected = Color.Lerp(background, foreground, foreground.a);
+                    Color actual = texture.GetPixel(Mathf.Clamp(Mathf.RoundToInt(point.x), 0, texture.width - 1), Mathf.Clamp(texture.height - 1 - Mathf.RoundToInt(point.y), 0, texture.height - 1));
+                    float distance = Mathf.Max(Mathf.Abs(expected.r - actual.r), Mathf.Abs(expected.g - actual.g), Mathf.Abs(expected.b - actual.b));
+                    samples++; if (distance < .15f) matches++;
+                }
+                Debug.Log("VISIT MAP COMPOSITED PIXELS | " + Path.GetFileName(pendingCapture) + " | Matches:" + matches + "/" + samples);
+                Check(samples >= 30 && matches >= samples * .72f, "Captured frame does not contain the actual map Canvas: " + pendingCapture + " | matching map samples " + matches + "/" + samples);
+                if (!string.IsNullOrEmpty(captureExpectedName))
+                {
+                    int ink = 0;
+                    for (int y = Mathf.CeilToInt(captureNameRect.yMin + 2); y < Mathf.FloorToInt(captureNameRect.yMax - 2); y++)
+                        for (int x = Mathf.CeilToInt(captureNameRect.xMin + 2); x < Mathf.FloorToInt(captureNameRect.xMax - 2); x++)
+                        {
+                            Color pixel = texture.GetPixel(Mathf.Clamp(x, 0, texture.width - 1), Mathf.Clamp(texture.height - 1 - y, 0, texture.height - 1));
+                            if (pixel.r < .6f && pixel.g < .6f && pixel.b < .6f) ink++;
+                        }
+                    Debug.Log("VISIT MAP VISIBLE CAPTION INK | " + captureExpectedName + " | DarkPixels:" + ink + " | Rect:" + captureNameRect);
+                    Check(ink >= 18, "Destination label exists in the hierarchy but its text is covered/invisible in the final screenshot: " + captureExpectedName);
+                }
+                pendingCapture = null;
+                return true;
+            }
+            finally { UnityEngine.Object.Destroy(texture); }
+        }
+
+        static void Tick()
+        {
+            if (!SessionState.GetBool(Key, false) || !EditorApplication.isPlaying) return;
+            try
+            {
+                EditorApplication.QueuePlayerLoopUpdate();
+                var game = EditorWindow.GetWindow(typeof(Editor).Assembly.GetType("UnityEditor.GameView")); game.Focus(); game.Repaint();
+                Application.runInBackground = true;
+                if (life == null)
+                {
+                    life = UnityEngine.Object.FindObjectsByType<HalfMonthPlanPlayTest>(FindObjectsInactive.Include, FindObjectsSortMode.None).First(x => x.name == "VisitMapAuditHost");
+                    started = EditorApplication.timeSinceStartup;
+                }
+                Check(EditorApplication.timeSinceStartup - started < 240, "Visit map timeout. Phase=" + phase + " Item=" + item);
+                Check(!life.IsSaveBlocked, "Life save/restore blocked.");
+                string error = SessionState.GetString(Key + "Error", ""); Check(error.Length == 0, error);
+                if (!FinishCapture()) return;
+                if (EditorApplication.timeSinceStartup < next || life.IsScreenTransitioning || life.DrawCount < 3) return;
+                RunPhase();
+                next = EditorApplication.timeSinceStartup + .15;
+            }
+            catch (Exception error)
+            {
+                SessionState.SetBool(Key, false); Debug.LogException(error); EditorApplication.Exit(1);
+            }
+        }
+
+        static void ValidateGeometry(bool focused = false)
+        {
+            Rect map = (Rect)life.GetType().GetProperty("VisitMapBounds", Instance).GetValue(life);
+            Check(map.width > 400 && map.height > 200, "Map did not occupy the visit screen.");
+            Check(map.xMin >= -1 && map.yMin >= -1 && map.xMax <= Screen.width + 1 && map.yMax <= Screen.height + 1, "Map outside viewport.");
+            var rects = (System.Collections.Generic.IReadOnlyDictionary<string, Rect>)life.GetType().GetProperty("VisitMapHotspotRects", Instance).GetValue(life);
+            Check(rects.Count == (life.IsChiefOnboardingPending ? 1 : 13), "Visible destination rect count differs.");
+            foreach (var pair in rects)
+            {
+                Rect r = pair.Value;
+                Check(r.width >= 15 && r.height >= 15, "Destination cannot be targeted at this viewport: " + pair.Key + " " + r);
+                Check(r.xMin >= map.xMin - 1 && r.yMin >= map.yMin - 1 && r.xMax <= map.xMax + 1 && r.yMax <= map.yMax + 1, "Destination outside map: " + pair.Key);
+            }
+            if (focused)
+            {
+                Rect r = (Rect)life.GetType().GetProperty("VisitMapFocusedRect", Instance).GetValue(life);
+                Check(r.width > 30 && r.height > 30 && r.xMin >= -1 && r.yMin >= -1 && r.xMax <= Screen.width + 1 && r.yMax <= Screen.height + 1, "Expanded destination clipped.");
+                string label = life.Catalog.FindCard(Focused)?.Description;
+                Check(!string.IsNullOrWhiteSpace(label) && Controls().Any(x => x.label != null && x.label.text == label), "Hovered destination name is missing.");
+            }
+            foreach (Rect r in life.LastResourceHeaderRects)
+                Check(!map.Overlaps(r), "Map overlaps persistent resource header.");
+            foreach (Rect r in life.LastBottomActionRects)
+                Check(!map.Overlaps(r), "Map overlaps back/cancel button.");
+        }
+
+        static void RunPhase()
+        {
+            if (phase == 0)
+            {
+                var cards = life.Catalog.Cards.Where(x => x.ModeId.Value == "VISIT").ToArray();
+                ids = cards.Select(x => x.ActivityId.Value).ToArray();
+                Check(ids.Length == 13 && ids.Distinct().Count() == 13 && cards.Select(x => x.OwnerNpcId.Value).Distinct().Count() == 13, "Original thirteen visit destinations/NPC identities were lost.");
+                foreach (string suffix in new[] { "CHIEF", "GUARD", "SCRIBE", "STOREKEEPER", "MERCHANT", "HERBALIST", "INNKEEPER", "BLACKSMITH", "TAILOR", "INSTRUCTOR", "HUNTER", "MUSICIAN", "COACHMAN" })
+                    Check(life.Catalog.FindCard("ACT_VISIT_" + suffix)?.OwnerNpcId.Value == "NPC_" + suffix,
+                        "Previously approved activity/NPC association changed: " + suffix);
+                Check(cards.All(x => x.EffectiveVisitsPerHalfMonth == 2 && x.TotalXp == 0), "Visit familiar activity effects changed.");
+                Check(life.OpenSchedule() && life.OpenSlotPicker(0) && life.ChooseActivityKind("VISIT"), "Opening normal visit map failed.");
+                Baseline(); phase = 1; return;
+            }
+            if (phase == 1)
+            {
+                if (Places().Length != 13) return;
+                Check((bool)life.GetType().GetProperty("IsVisitMapLoaded", Instance).GetValue(life), "Map data/images did not load.");
+                ValidateGeometry(); Capture("map-911x512-default");
+                Hover(Place(ids[0]), true); phase = 2; return;
+            }
+            if (phase == 2)
+            {
+                Check(Focused == ids[0] && string.IsNullOrEmpty(Armed), "Hover armed a destination or failed to enlarge it.");
+                Check(Plan() == planBefore, "Hover placed an activity."); CheckNoExecution(); ValidateGeometry(true); Capture("map-911x512-hover");
+                Hover(Place(ids[0]), false); Click(Place(ids[0]), true); phase = 3; return;
+            }
+            if (phase == 3)
+            {
+                Check(Armed == ids[0] && Focused == ids[0] && Plan() == planBefore && life.IsActivityPopupOpen, "First touch selected instead of previewing.");
+                CheckNoExecution(); Click(Place(ids[1])); phase = 4; return;
+            }
+            if (phase == 4)
+            {
+                Check(Armed == ids[1] && Focused == ids[1] && Plan() == planBefore, "First click on another destination did not replace focus without choosing.");
+                CheckNoExecution(); Click(Place(ids[1]), true); phase = 5; return;
+            }
+            if (phase == 5)
+            {
+                Check(life.CurrentScreen == PlanScreen.Calendar && !life.IsActivityPopupOpen && life.Plan.GetSlot(0) == ids[1], "Second touch did not select exact activity and return to calendar.");
+                CheckNoExecution(); Check(life.ClearSelectedSlot() && life.OpenSlotPicker(0) && life.ChooseActivityKind("VISIT"), "Reopening empty visit slot failed.");
+                Baseline(); phase = 6; return;
+            }
+            if (phase == 6)
+            {
+                if (Places().Length != 13) return;
+                Check(string.IsNullOrEmpty(Armed), "A destination remained armed after returning/reopening.");
+                Hover(Place(ids[item]), true); phase = 7; return;
+            }
+            if (phase == 7)
+            {
+                Check(Focused == ids[item] && string.IsNullOrEmpty(Armed) && Plan() == planBefore, "Hover changed selection during full thirteen-place coverage.");
+                ValidateGeometry(true); CheckNoExecution();
+                if (item == 0 || item == 12) Capture("map-" + Screen.width + "x" + Screen.height + "-hover-" + item);
+                Hover(Place(ids[item]), false); Click(Place(ids[item]), item % 2 == 0); phase = 8; return;
+            }
+            if (phase == 8)
+            {
+                Check(Armed == ids[item] && Focused == ids[item] && Plan() == planBefore, "First pointer click changed a planned activity.");
+                CheckNoExecution(); Click(Place(ids[item]), item % 2 != 0); phase = 9; return;
+            }
+            if (phase == 9)
+            {
+                Check(life.CurrentScreen == PlanScreen.Calendar && !life.IsActivityPopupOpen && life.Plan.GetSlot(0) == ids[item], "Destination selected wrong activity: " + ids[item]);
+                Check(Enumerable.Range(1, 3).All(i => string.IsNullOrEmpty(life.Plan.GetSlot(i))), "Selecting a visit changed other schedule slots.");
+                CheckNoExecution();
+                Check(RunStateFileStore.TryLoad(life.LifeSavePath, out var saved, out _) && saved.SaveVersion == 18 &&
+                    saved.LifeProgress.ActivityIds[0] == ids[item] && !saved.LifeProgress.IsConfirmed,
+                    "Selected activity draft did not persist with its existing Stable ID and SaveVersion18.");
+                var resources = (ActivityResourceInput)Invoke(life, "ResolveResources", ids[item]);
+                Check(life.PlanningEnergyRemaining == life.Player.EnergyBudgetCurrent - resources.EnergyCost, "Visit reservation stopped using the existing resource policy.");
+                Debug.Log("VISIT MAP POINTER PASS | Viewport:" + Screen.width + "x" + Screen.height + " | " + ids[item] + " | NPC:" + life.Catalog.FindCard(ids[item]).OwnerNpcId.Value);
+                Check(life.ClearSelectedSlot(), "Clearing isolated test draft failed.");
+                item++;
+                if (item == 13)
+                {
+                    if (viewport == 0) { viewport = 1; item = 0; SetViewport(800, 450); }
+                    else { phase = 10; return; }
+                }
+                Check(life.OpenSlotPicker(0) && life.ChooseActivityKind("VISIT"), "Next isolated destination test failed."); Baseline(); phase = 6; return;
+            }
+            if (phase == 10)
+            {
+                Check(life.OpenSlotPicker(0) && life.ChooseActivityKind("VISIT"), "Back cancellation fixture failed."); Baseline(); phase = 11; return;
+            }
+            if (phase == 11)
+            {
+                if (Places().Length != 13) return;
+                Click(Place(ids[0])); phase = 12; return;
+            }
+            if (phase == 12)
+            {
+                Check(Armed == ids[0], "Cancellation fixture did not arm place.");
+                var back = Controls().FirstOrDefault(x => x.button != null && x.label != null && x.label.text == "뒤로가기");
+                Check(back != null, "Visit map back button missing."); Click(back); phase = 13; return;
+            }
+            if (phase == 13)
+            {
+                Check(!life.IsActivityPopupOpen && Plan() == planBefore, "Leaving preview placed an activity."); CheckNoExecution();
+                var so = new SerializedObject(life); so.FindProperty("requireChiefOnboarding").boolValue = true; so.ApplyModifiedPropertiesWithoutUndo();
+                life.ResetPlan(); Check(life.IsChiefOnboardingPending && life.OpenChiefOnboardingVisitPicker(), "Chief-only map fixture failed.");
+                Baseline(); phase = 14; return;
+            }
+            if (phase == 14)
+            {
+                if (Places().Length != 1) return;
+                Check(Places()[0].key.Contains("ACT_VISIT_CHIEF") && Places()[0].button.IsInteractable(), "Onboarding map exposes an unrelated place.");
+                ValidateGeometry(); Capture("map-chief-only-default"); Hover(Place("ACT_VISIT_CHIEF"), true); phase = 15; return;
+            }
+            if (phase == 15)
+            {
+                Check(Focused == "ACT_VISIT_CHIEF" && string.IsNullOrEmpty(Armed) && Plan() == planBefore, "Chief hover started onboarding.");
+                Click(Place("ACT_VISIT_CHIEF"), true); phase = 16; return;
+            }
+            if (phase == 16)
+            {
+                Check(Armed == "ACT_VISIT_CHIEF" && life.ChiefOnboardingNodeId == null && Plan() == planBefore, "Chief first touch started conversation.");
+                Click(Place("ACT_VISIT_CHIEF"), true); phase = 17; return;
+            }
+            if (phase == 17)
+            {
+                Check(life.ChiefOnboardingNodeId == "OPEN" && Plan() == planBefore, "Second chief touch failed to start onboarding without scheduling a normal visit.");
+                CheckNoExecution();
+                File.WriteAllText(Path.Combine(Folder, "validation.txt"), "PASS\nActual Canvas pointer events (mouse and touch IDs)\n13 places at 911x512 and 800x450 (26 exact activity selections)\nHover previews without arming or selecting\nFirst click/tap arms, second matching click/tap chooses\nFirst different destination replaces preview\nBack cancels without planning\nChief-only onboarding with two-touch activation\nNo execution rewards, resources, time, memory or relation effects\nExisting Stable IDs/NPC identities/slot count and resource reservation preserved\nSaveVersion18 and isolated UUID save only\n");
+                SessionState.SetBool(Key, false); Debug.Log("VISIT MAP NATIVE PLAY AUDIT PASS | MouseTouch | HoverNoArm | TwoClick | SwitchFocus | BackCancel | 13Placesx2Viewports | ChiefOnly | ExactDraftSave | NoRewards | Save18");
+                EditorApplication.Exit(0);
+            }
+        }
+        static void Log(string condition, string stack, LogType type)
+        {
+            if (SessionState.GetBool(Key, false) && (type == LogType.Error || type == LogType.Exception || type == LogType.Assert))
+                SessionState.SetString(Key + "Error", condition);
+        }
+    }
+}
+#endif

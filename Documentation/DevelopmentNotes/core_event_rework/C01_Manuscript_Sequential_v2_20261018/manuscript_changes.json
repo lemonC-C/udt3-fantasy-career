@@ -1,0 +1,879 @@
+{
+  "schemaVersion": "C01_A_SEQUENTIAL_MANUSCRIPT_V2_REVIEW",
+  "date": "2026-10-18",
+  "status": "MANUSCRIPT_REVIEW_NOT_CANON_NOT_IMPLEMENTED",
+  "purpose": "기본 물길 회복을 정상 완료로 보존하면서 A의 재주16 1차와 재주28 2차를 실제 인과와 별도 선택으로 제시하는 원고 검토본",
+  "ownership": "이 폴더의 C01_A_2단계_원고검토_v2.txt와 manuscript_changes.json만 이번 원고 작업에서 작성한다.",
+  "sources": [
+    {
+      "file": "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/C01_review_draft.json",
+      "sha256": "3027aabb5553a7b6219b74105df4d9ec68a0a763f88bbc3ba394b6dd99dfd09d"
+    },
+    {
+      "file": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Data/CoreEvents/C01_Phase7.asset",
+      "sha256": "964a63662878f92acd1c7c47c0c76351f001f1c7705ba4618ac86354ffc3c75a"
+    },
+    {
+      "file": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/CoreRework/C01_DirectPresentation.json",
+      "sha256": "209ab027be8480e9fc82d9be231c7323ee23f97736638eebeae60c7aaa23e024"
+    }
+  ],
+  "authority": {
+    "latestDirection": "사용자가 A의 1차/2차 직접 사용 선택과 요구치 표시 복원을 요청했다. 이전 한 번의 최고 묶음 선택 제한을 이번 검토 구조의 제약으로 사용하지 않는다.",
+    "specificNewWordingStatus": "새 제작 지시·scope·단서 표현·BASIC_ACK는 원고 REVIEW 후보다. 새 문구 전문이 자동 정본 승인됐다고 쓰지 않는다.",
+    "originalG1Changed": false,
+    "unityChanged": false,
+    "canonicalPromotion": false,
+    "progress": "최종 진척은 workflow_state.json 참조; 이 원고는 진척을 별도로 가산하지 않음"
+  },
+  "exactChanges": [
+    {
+      "id": "A_SCOPE_V2",
+      "sourceBeat": "A",
+      "targetPath": "/responsibilities/0/scope",
+      "exactOld": "안쪽 마른 발판에서 물목의 막힘을 풀고 같은 수문의 움직임을 회복한다. 물에 들어가기·수문 구조 개조·다른 구간 공사는 포함하지 않는다.",
+      "exactNew": "안쪽 마른 발판에서 잔가지와 작은 걸림을 정리해 물이 정상 방향으로 흐르게 한다. 이 기본 물길 회복으로 책임은 정상 완료된다. 남은 굵은 가지 제거는 1차 선택 숙련이며, 그 아래 드러난 기존 핀과 가이드의 위치 맞춤과 한 번의 개폐 확인은 1차를 실제 수행한 뒤의 2차 선택 숙련이다. 물에 들어가기·수문 구조 개조·다른 구간 공사는 포함하지 않는다.",
+      "tag": "NEW_PRODUCTION_DEFINITION_REVIEW",
+      "factStatus": "기본 성과와 기존 숙련 행동의 책임 경계 재정리; 새 물리 행동 없음"
+    },
+    {
+      "id": "A_SETUP_TEXT_V2",
+      "sourceBeat": "A_SETUP",
+      "targetPath": "/responsibilities/0/setup/0/player_visible/text",
+      "exactOld": "여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자.",
+      "exactNew": "여기서 손은 닿아.",
+      "tag": "EXISTING_TEXT_DELETION_REVIEW",
+      "factStatus": "상위 수행 선행 약속 삭제; 기존 첫 문장 재사용"
+    },
+    {
+      "id": "A_SETUP_DIRECTION_V2",
+      "sourceBeat": "A_SETUP",
+      "targetPath": "/responsibilities/0/setup/0/author_direction",
+      "exactOld": "안전한 안쪽 발판과 손으로 움직일 수 있는 잔가지를 보여준다. 굵은 가지의 걸림은 남는다. 가이오가 수레 공구를 사용할 수 있게 지렛대와 받침을 손 닿는 곳에 두었다. 수문 움직임 회복까지 같은 작업 범위임을 방법 선택 전에 실제 대사로 알린다. 재주가 높아도 첫 선택 전 정보는 같으며, 숙련 실행은 기본 물이 빠지고 가지에 걸린 압력이 줄어든 뒤로 한정한다.",
+      "exactNew": "안전한 안쪽 발판과 손으로 움직일 수 있는 잔가지를 보여준다. 굵은 가지의 걸림은 남는다. 가이오가 사용을 허락한 지렛대와 받침은 손 닿는 곳에 있다. 기본 공개 정보와 방법 선택은 능력과 무관하게 같다. 방법 수행으로 잔가지와 작은 걸림을 정리해 물이 정상 방향으로 흐르는 기본 성과를 먼저 보인다. 굵은 가지 제거와 수문 움직임 회복까지 처음부터 하겠다고 약속하지 않는다. 기본 흐름 회복으로 가지에 걸린 압력이 줄어든 뒤 1차 숙련 선택을 제시한다. 1차로 굵은 가지를 실제 제거하면 같은 수문을 안전 위치에서 가볍게 움직여, 그 아래 원래 가려져 있던 핀과 가이드의 걸림을 확인한다. 이 확인은 수리 완료나 한 번의 완전 개폐 시험이 아니다. 1차 성과와 기존 걸림의 발견을 같은 묶음에서 보여 준 뒤 2차 선택을 제시하며, 별도 진행 입력을 추가하지 않는다. 두 선택은 요구치가 부족해도 잠금 상태로 노출하고, 현재 성과로 마무리하는 대안을 유지한다. 선택하지 않은 상위 동작은 수행·회상으로 기록하지 않는다.",
+      "tag": "NEW_PRODUCTION_DIRECTION_REVIEW",
+      "factStatus": "기존 동작·안전·실제 수행 조건을 기본/1차/2차 순서로 정리"
+    },
+    {
+      "id": "A_BASE_NARRATION_TRIM_V2",
+      "sourceBeat": "A_BASE01",
+      "targetPath": "/responsibilities/0/outcomes/0/beats/0/player_visible/text",
+      "exactOld": "물이 빠졌다. 움직이지 않는 굵은 가지에는 표시를 남겼다.",
+      "exactNew": "움직이지 않는 굵은 가지에는 표시를 남겼다.",
+      "tag": "EXISTING_TEXT_DELETION_REVIEW",
+      "factStatus": "물 빠짐 재서술만 삭제; 가지 표시 행동 보존"
+    },
+    {
+      "id": "A_DEEP_NARRATION_TRIM_V2",
+      "sourceBeat": "A_DEEP01",
+      "targetPath": "/responsibilities/0/outcomes/2/beats/0/player_visible/text",
+      "exactOld": "가지를 빼고 기존 핀을 맞췄다. 수문을 열었다 닫자, 걸리던 손잡이가 부드럽게 돌아왔다.",
+      "exactNew": "기존 핀을 맞췄다. 수문을 열었다 닫자, 걸리던 손잡이가 부드럽게 돌아왔다.",
+      "tag": "EXISTING_TEXT_DELETION_REVIEW",
+      "factStatus": "가지 제거 중복만 삭제; 기존 핀 정렬과 완전 개폐 보존"
+    },
+    {
+      "id": "A_BASIC_FINAL_ACK_V2",
+      "sourceBeat": "A_BASIC02",
+      "targetPath": "/responsibilities/0/outcomes/1/beats/1/player_visible/text",
+      "exactOld": "저걸 그냥 잡아당겼으면 수문까지 상했겠네. 걸린 데만 풀었구나.",
+      "exactNew": "좋아. 남은 건 점검 맡기자.",
+      "tag": "NEW_DIALOGUE_REVIEW_CANDIDATE_ONE_RECOMMENDED",
+      "factStatus": "점검 인계 의사 표현. 완료를 주장하지 않으며 최종 BASIC 마무리에만 배치"
+    },
+    {
+      "id": "A_DEEP_REVEAL_SHORTENED_V2",
+      "sourceBeat": "N_C01_A_DEEP_GATE",
+      "sourceFile": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Data/CoreEvents/C01_Phase7.asset",
+      "exactOld": "재주16으로 굵은 가지를 제거한 뒤 수문을 움직여보니, 가지가 눌러 가리고 있던 기존 하단 가이드와 핀 한쪽의 걸림이 비로소 드러난다.",
+      "exactNew": "가지 아래에 가려져 있던 핀과 가이드의 걸림이 드러났다.",
+      "tag": "NEW_WORDING_REVIEW_EXISTING_FACT",
+      "factStatus": "이전 본편의 기존 가림/걸림 발견을 짧게 표현; 새 고장·새 사건·새 스토리 단서 없음"
+    }
+  ],
+  "choiceChanges": [
+    {
+      "id": "A_TIER1_USE",
+      "exactOld": "[재주16] 현장 지렛대와 받침을 이용해 걸린 힘을 풀고 굵은 가지를 수문 구조를 손상하지 않게 빼낸다.",
+      "exactNew": "[재주16] 지렛대로 굵은 가지를 빼낸다.",
+      "sourceGateId": "GATE_C01_A_CRAFT_BASIC",
+      "tag": "USER_REQUESTED_REVIEW_LABEL"
+    },
+    {
+      "id": "A_TIER2_USE",
+      "exactOld": "[재주28] 수문이 다시 부드럽게 움직이도록 기존 핀과 가이드를 맞춘다.",
+      "exactNew": "[재주28] 기존 핀과 가이드를 맞춘다.",
+      "sourceGateId": "GATE_C01_A_CRAFT_DEEP",
+      "tag": "USER_REQUESTED_REVIEW_LABEL"
+    },
+    {
+      "id": "A_TIER1_SKIP",
+      "exactOld": "지금 상태로 작업을 마무리한다.",
+      "exactNew": "남은 가지에 표시를 남기고 마무리한다.",
+      "tag": "USER_REQUESTED_REVIEW_LABEL"
+    },
+    {
+      "id": "A_TIER2_SKIP",
+      "exactOld": "지금 만든 상태로 마무리한다.",
+      "exactNew": "가지가 빠졌으니 여기서 마무리한다.",
+      "tag": "USER_REQUESTED_REVIEW_LABEL"
+    }
+  ],
+  "reviewBeats": {
+    "A_SETUP_V2": {
+      "id": "A_SETUP_V2",
+      "sourceBeatId": "A_SETUP",
+      "tag": "EXISTING_TEXT_DELETION_REVIEW",
+      "mode": "dialogue",
+      "speaker": "디모데",
+      "text": "여기서 손은 닿아.",
+      "authorDirection": "안전한 안쪽 발판과 손으로 움직일 수 있는 잔가지를 보여준다. 굵은 가지의 걸림은 남는다. 가이오가 사용을 허락한 지렛대와 받침은 손 닿는 곳에 있다. 기본 공개 정보와 방법 선택은 능력과 무관하게 같다. 방법 수행으로 잔가지와 작은 걸림을 정리해 물이 정상 방향으로 흐르는 기본 성과를 먼저 보인다. 굵은 가지 제거와 수문 움직임 회복까지 처음부터 하겠다고 약속하지 않는다. 기본 흐름 회복으로 가지에 걸린 압력이 줄어든 뒤 1차 숙련 선택을 제시한다. 1차로 굵은 가지를 실제 제거하면 같은 수문을 안전 위치에서 가볍게 움직여, 그 아래 원래 가려져 있던 핀과 가이드의 걸림을 확인한다. 이 확인은 수리 완료나 한 번의 완전 개폐 시험이 아니다. 1차 성과와 기존 걸림의 발견을 같은 묶음에서 보여 준 뒤 2차 선택을 제시하며, 별도 진행 입력을 추가하지 않는다. 두 선택은 요구치가 부족해도 잠금 상태로 노출하고, 현재 성과로 마무리하는 대안을 유지한다. 선택하지 않은 상위 동작은 수행·회상으로 기록하지 않는다.",
+      "newStoryFact": false,
+      "canonicalPromotion": false,
+      "reason": "기본 접근 정보만 남기고 상위 수문 복구의 선행 약속을 삭제한다."
+    },
+    "A_J02": {
+      "id": "A_J02",
+      "sourceBeatId": "A_J02",
+      "tag": "G1_APPROVED_TEXT_VERBATIM_REUSE",
+      "mode": "narration",
+      "speaker": "",
+      "text": "나는 정해 둔 순서대로 막힌 곳을 열었다. 물이 제 물길로 돌아갔다.",
+      "authorDirection": "정한 순서로 움직이는 잔가지를 걷고 작은 돌을 옆에 놓는다. 뒤에서 기다리는 디모데는 요청받은 공구만 건넨다. 사람의 발은 공통 안전 발판에 남아 있다.",
+      "newStoryFact": false,
+      "canonicalPromotion": false,
+      "reason": ""
+    },
+    "A_P02": {
+      "id": "A_P02",
+      "sourceBeatId": "A_P02",
+      "tag": "G1_APPROVED_TEXT_VERBATIM_REUSE",
+      "mode": "narration",
+      "speaker": "",
+      "text": "한 곳을 풀자 물이 다른 틈을 밀었다. 나는 그 흐름을 보며 막힌 곳을 이어 열었다.",
+      "authorDirection": "잔가지가 빠진 뒤 흐름이 닿는 돌 틈으로 손을 옮긴다. 흐름 변화에 따라 다음 걸림을 풀며 공통 안전 발판을 벗어나지 않는다.",
+      "newStoryFact": false,
+      "canonicalPromotion": false,
+      "reason": ""
+    },
+    "A_BASIC01": {
+      "id": "A_BASIC01",
+      "sourceBeatId": "A_BASIC01",
+      "tag": "G1_APPROVED_TEXT_VERBATIM_REUSE",
+      "mode": "narration",
+      "speaker": "",
+      "text": "나는 받침에 지렛대를 대고 걸린 힘을 풀었다. 굵은 가지가 빠지며 물목이 시원하게 열렸다.",
+      "authorDirection": "물이 빠진 뒤 안정된 받침에 지렛대를 대고 가지의 걸린 힘만 푼다. 발판 이탈·큰 물살 속 작업·다른 구조의 변경은 하지 않는다. 과한 힘이 필요한 경우 상위 자동 수행을 중단하고 BASE 결과로 마무리해야 한다.",
+      "newStoryFact": false,
+      "canonicalPromotion": false,
+      "reason": ""
+    },
+    "A_BASE02": {
+      "id": "A_BASE02",
+      "sourceBeatId": "A_BASE02",
+      "tag": "G1_APPROVED_TEXT_VERBATIM_REUSE",
+      "mode": "dialogue",
+      "speaker": "가이오",
+      "text": "물이 제 길로 가네. 큰 가지는 사람 불러서 보자.",
+      "authorDirection": "가이오는 자기 자리에서 물이 줄어든 것을 보며 말의 고삐를 조금 느슨하게 한다. 상대 능력을 평가하지 않는다.",
+      "newStoryFact": false,
+      "canonicalPromotion": false,
+      "reason": ""
+    },
+    "A_DEEP02": {
+      "id": "A_DEEP02",
+      "sourceBeatId": "A_DEEP02",
+      "tag": "G1_APPROVED_TEXT_VERBATIM_REUSE",
+      "mode": "dialogue",
+      "speaker": "가이오",
+      "text": "손잡이까지 돌아오네. 다음에 물 조절할 사람이 한결 편하겠어.",
+      "authorDirection": "가이오는 한 번의 개폐를 실제로 본다. 숙련의 물리적 변화에만 반응한다.",
+      "newStoryFact": false,
+      "canonicalPromotion": false,
+      "reason": ""
+    },
+    "H01": {
+      "id": "H01",
+      "sourceBeatId": "H01",
+      "tag": "G1_APPROVED_TEXT_VERBATIM_REUSE",
+      "mode": "narration",
+      "speaker": "",
+      "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+      "authorDirection": "선택하지 않은 책임은 주민들의 짧은 연속 동작으로 해결한다. A외 경로에서는 주민이 잔가지만 치워 기본 흐름을 회복하고 굵은 가지는 표시를 남긴다. B외 경로에서는 주민이 작은 임시 받침과 통행 표시를 잇되 큰 들돌은 자동 배치하지 않는다. C외 경로의 물자는 가이오가 종류를 알려 주고 주민이 안쪽 보행 길로 나누어 보낸다. D외 경로는 디모데가 현재 보행 가능·수레 대기·재개 시간 미정을 알려 준다. 플레이어 수행으로 기록하지 않는다. 드보라가 다친 주민을 먼저 앉혀 상태를 살핀 뒤 함께 일어나게 돕는다. 수레 통행은 끝까지 재개하지 않는다.",
+      "newStoryFact": false,
+      "canonicalPromotion": false,
+      "reason": ""
+    },
+    "NAME_K01": {
+      "id": "NAME_K01",
+      "sourceBeatId": "NAME_K01",
+      "tag": "G1_APPROVED_TEXT_VERBATIM_REUSE",
+      "mode": "dialogue",
+      "speaker": "가이오",
+      "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.",
+      "authorDirection": "가이오는 이전에 들은 이름을 자연스럽게 부른다. 반응의 근거는 방금 선택해 맡은 책임이다. 직업명이나 내면 동기를 선언하지 않는다.",
+      "newStoryFact": false,
+      "canonicalPromotion": false,
+      "reason": ""
+    },
+    "NAME_A01": {
+      "id": "NAME_A01",
+      "sourceBeatId": "NAME_A01",
+      "tag": "G1_APPROVED_TEXT_VERBATIM_REUSE",
+      "mode": "dialogue",
+      "speaker": "가이오",
+      "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?",
+      "authorDirection": "물리적 상황이 멎은 뒤에만 묻는다. 사용자가 수정한 이름 질문을 그대로 보존한다.",
+      "newStoryFact": false,
+      "canonicalPromotion": false,
+      "reason": ""
+    },
+    "NAME_A02": {
+      "id": "NAME_A02",
+      "sourceBeatId": "NAME_A02",
+      "tag": "G1_APPROVED_TEXT_VERBATIM_REUSE",
+      "mode": "dialogue",
+      "speaker": "PLAYER",
+      "text": "[PLAYER_NAME]요.",
+      "authorDirection": "생성 화면에서 정한 이름을 실제로 말한다. 추가 입력이나 이름 재작성 화면을 띄우지 않는다.",
+      "newStoryFact": false,
+      "canonicalPromotion": false,
+      "reason": ""
+    },
+    "NAME_A03": {
+      "id": "NAME_A03",
+      "sourceBeatId": "NAME_A03",
+      "tag": "G1_APPROVED_TEXT_VERBATIM_REUSE",
+      "mode": "dialogue",
+      "speaker": "가이오",
+      "text": "[PLAYER_NAME]. 그래, 이제 기억할게.",
+      "authorDirection": "가이오는 이름을 한 번 받아 말한다. 사용자가 수정한 핵심 문장을 그대로 보존한다. 주변 주민의 이름 인지는 자동으로 올리지 않는다.",
+      "newStoryFact": false,
+      "canonicalPromotion": false,
+      "reason": ""
+    },
+    "END01": {
+      "id": "END01",
+      "sourceBeatId": "END01",
+      "tag": "G1_APPROVED_TEXT_VERBATIM_REUSE",
+      "mode": "dialogue",
+      "speaker": "디모데",
+      "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+      "authorDirection": "드보라가 다친 주민을 데려가는 가족을 눈으로 확인한다. 네 친구가 비켜 서는 동작을 시작한다. 현재 사용자 대사 보존.",
+      "newStoryFact": false,
+      "canonicalPromotion": false,
+      "reason": ""
+    },
+    "END02": {
+      "id": "END02",
+      "sourceBeatId": "END02",
+      "tag": "G1_APPROVED_TEXT_VERBATIM_REUSE",
+      "mode": "dialogue",
+      "speaker": "우리야",
+      "text": "그건 맞아.",
+      "authorDirection": "우리야가 바닥에 남은 공구를 가이오 쪽으로 밀어 놓고 친구들을 따라간다. 현재 사용자 대사 보존.",
+      "newStoryFact": false,
+      "canonicalPromotion": false,
+      "reason": ""
+    },
+    "END03": {
+      "id": "END03",
+      "sourceBeatId": "END03",
+      "tag": "G1_APPROVED_TEXT_VERBATIM_REUSE",
+      "mode": "narration",
+      "speaker": "",
+      "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+      "authorDirection": "가이오가 고삐를 잡은 손으로 짧게 인사한다. 플레이어의 감정은 작은 인정의 감각까지만 제시하며, 남의 일을 전부 해결했다거나 직업·사명이 정해졌다고 선언하지 않는다. 손에 흙이 묻었는지 등 미선택 손작업의 결과는 공통 문장에 넣지 않는다.",
+      "newStoryFact": false,
+      "canonicalPromotion": false,
+      "reason": ""
+    },
+    "A_BASE01_MARK_ONLY_V2": {
+      "id": "A_BASE01_MARK_ONLY_V2",
+      "sourceBeatId": "A_BASE01",
+      "tag": "EXISTING_TEXT_DELETION_REVIEW",
+      "mode": "narration",
+      "speaker": "",
+      "text": "움직이지 않는 굵은 가지에는 표시를 남겼다.",
+      "authorDirection": "굵은 가지는 당기지 않는다. 플레이어는 작업 표시를 걸고 사용한 잔가지를 도구로 남겨 두지 않고 안쪽에 모은다. 물이 길 위로 넘지 않는 모습이 결과다.",
+      "newStoryFact": false,
+      "canonicalPromotion": false,
+      "reason": "기본 방법 수행에서 보인 물길 회복을 다시 말하지 않고 남은 가지 표시만 남긴다."
+    },
+    "A_DEEP01_TRIM_V2": {
+      "id": "A_DEEP01_TRIM_V2",
+      "sourceBeatId": "A_DEEP01",
+      "tag": "EXISTING_TEXT_DELETION_REVIEW",
+      "mode": "narration",
+      "speaker": "",
+      "text": "기존 핀을 맞췄다. 수문을 열었다 닫자, 걸리던 손잡이가 부드럽게 돌아왔다.",
+      "authorDirection": "지렛대로 가지를 뺀 뒤 기존 핀과 가이드의 위치를 맞춘다. 구조를 늘리거나 새 부품을 만들지 않는다. 디모데가 물의 변화, 플레이어가 한 번의 개폐를 서로 확인한다.",
+      "newStoryFact": false,
+      "canonicalPromotion": false,
+      "reason": "1차에서 완료한 가지 제거를 2차에서 다시 서술하지 않는다."
+    },
+    "A_DEEP_REVEAL_V2": {
+      "id": "A_DEEP_REVEAL_V2",
+      "sourceBeatId": "N_C01_A_DEEP_GATE",
+      "tag": "NEW_WORDING_REVIEW_EXISTING_FACT",
+      "mode": "narration",
+      "speaker": "",
+      "text": "가지 아래에 가려져 있던 핀과 가이드의 걸림이 드러났다.",
+      "authorDirection": "1차로 굵은 가지를 실제 제거한 뒤 같은 수문을 안전 위치에서 가볍게 움직여 기존 걸림을 확인한다. 가지 아래에 원래 가려져 있던 핀·가이드의 걸림이 보일 뿐, 새 고장이나 파손을 만들지 않는다. 1차 성과 문장 A_BASIC01과 같은 묶음에서 표시하고 곧바로 2차 선택을 붙인다. 별도 Next는 추가하지 않는다.",
+      "newStoryFact": false,
+      "newWording": true,
+      "canonicalPromotion": false,
+      "factEvidence": {
+        "file": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Data/CoreEvents/C01_Phase7.asset",
+        "sourceNodeId": "N_C01_A_DEEP_GATE",
+        "exactOld": "재주16으로 굵은 가지를 제거한 뒤 수문을 움직여보니, 가지가 눌러 가리고 있던 기존 하단 가이드와 핀 한쪽의 걸림이 비로소 드러난다."
+      },
+      "notMysteryClue": true
+    },
+    "A_BASIC_ACK_V2": {
+      "id": "A_BASIC_ACK_V2",
+      "sourceBeatId": "A_BASIC02",
+      "tag": "NEW_DIALOGUE_REVIEW_CANDIDATE_ONE_RECOMMENDED",
+      "mode": "dialogue",
+      "speaker": "가이오",
+      "text": "좋아. 남은 건 점검 맡기자.",
+      "authorDirection": "1차로 굵은 가지를 제거하고 2차에서는 현재 성과로 마무리하기를 고른 경우에만 말한다. 가이오는 남은 점검을 맡길 의사를 보인다. 이미 점검이 완료됐다고 기록하지 않는다. 중간 칭찬으로 재생하지 않는다.",
+      "showOnlyIf": "tier1ActuallyCompleted and tier2Decision==SKIP and actualCompletedDepth==BASIC",
+      "newStoryFact": false,
+      "newWording": true,
+      "canonicalPromotion": false,
+      "exactOld": "저걸 그냥 잡아당겼으면 수문까지 상했겠네. 걸린 데만 풀었구나.",
+      "recommendation": "짧은 최종 반응 후보는 이 1개만 제안한다. 기존 긴 반사실 경고 대사는 비교용 전후 전문에만 남긴다."
+    }
+  },
+  "responsibilityChoice": {
+    "sourceChoiceId": "C01_REWORK_RESP",
+    "optionId": "A",
+    "text": "막힌 물길을 뚫는다"
+  },
+  "methodChoice": {
+    "id": "C01_REWORK_A_JP",
+    "prompt": "어떻게 시작할까?",
+    "axis": "JP",
+    "options": [
+      {
+        "pole": "J",
+        "text": "풀 순서를 정해 차례로 손본다"
+      },
+      {
+        "pole": "P",
+        "text": "한 곳을 풀고 물을 보며 이어간다"
+      }
+    ]
+  },
+  "abilityChoices": {
+    "A_TIER1_V2": {
+      "stage": 1,
+      "prompt": "여기서 어떻게 마무리할까?",
+      "showAfter": "selected_method_first_actual_performance_completed",
+      "displayWhenLocked": true,
+      "sourceDisplayWhenLocked": 1,
+      "sourceGateId": "GATE_C01_A_CRAFT_BASIC",
+      "options": [
+        {
+          "id": "USE",
+          "text": "[재주16] 지렛대로 굵은 가지를 빼낸다.",
+          "requiredStat": "CRAFT",
+          "requiredValue": 16,
+          "enabledOnlyIf": "CRAFT>=16 and original_A_BASIC_safety_requirements_satisfied",
+          "onLocked": "표시하되 선택 불가",
+          "onActualCompletion": "A_BASIC01 -> A_DEEP_REVEAL_V2 -> A_TIER2_V2"
+        },
+        {
+          "id": "SKIP",
+          "text": "남은 가지에 표시를 남기고 마무리한다.",
+          "enabled": true,
+          "resultDepth": "BASE"
+        }
+      ]
+    },
+    "A_TIER2_V2": {
+      "stage": 2,
+      "prompt": "여기서 어떻게 마무리할까?",
+      "showOnlyIf": "REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT actually completed",
+      "displayWhenLocked": true,
+      "sourceDisplayWhenLocked": 1,
+      "sourceGateId": "GATE_C01_A_CRAFT_DEEP",
+      "options": [
+        {
+          "id": "USE",
+          "text": "[재주28] 기존 핀과 가이드를 맞춘다.",
+          "requiredStat": "CRAFT",
+          "requiredValue": 28,
+          "enabledOnlyIf": "CRAFT>=28 and actual_A_BASIC_completed and original_A_DEEP_safety_requirements_satisfied",
+          "onLocked": "표시하되 선택 불가",
+          "onActualCompletion": "A_DEEP01_TRIM_V2 -> A_DEEP02",
+          "resultDepth": "DEEP"
+        },
+        {
+          "id": "SKIP",
+          "text": "가지가 빠졌으니 여기서 마무리한다.",
+          "enabled": true,
+          "resultDepth": "BASIC",
+          "finalReactionId": "A_BASIC_ACK_V2"
+        }
+      ]
+    }
+  },
+  "conditionTable": [
+    {
+      "craftRange": "CRAFT<16",
+      "tier1": "재주16 사용 잠금 노출; 기본 마무리 선택 가능",
+      "tier2": "미출현",
+      "outcome": "BASE"
+    },
+    {
+      "craftRange": "16<=CRAFT<28",
+      "tier1": "사용/기본 마무리 선택 가능",
+      "tier2": "1차 실제 완료 후 재주28 사용 잠금 노출; 현재 성과로 마무리 선택 가능",
+      "outcome": "1차SKIP=BASE; 1차USE+2차SKIP=BASIC"
+    },
+    {
+      "craftRange": "CRAFT>=28",
+      "tier1": "사용/기본 마무리 선택 가능",
+      "tier2": "1차 실제 완료 후 사용/현재 성과로 마무리 선택 가능",
+      "outcome": "1차SKIP=BASE; 1차USE+2차SKIP=BASIC; 둘USE=DEEP"
+    }
+  ],
+  "groupContract": {
+    "A_BASELINE_AND_TIER1_CHOICE": {
+      "selectedMethodBeatIds": [
+        "A_J02",
+        "A_P02"
+      ],
+      "selectExactlyOneMethodBeat": true,
+      "abilityChoiceId": "A_TIER1_V2",
+      "showPreChoiceDescriptionWithChoice": true,
+      "extraNextBeforeChoice": 0,
+      "note": "선택한 방법의 실제 기본 수행을 완료·표시한 같은 묶음에 1차 선택을 붙인다. 방법 수행을 보여 주는 일을 없애거나 선택 클릭으로 수행을 대체하지 않는다."
+    },
+    "A_TIER1_RESULT_AND_TIER2_CHOICE": {
+      "beatIds": [
+        "A_BASIC01",
+        "A_DEEP_REVEAL_V2"
+      ],
+      "abilityChoiceId": "A_TIER2_V2",
+      "showOnlyIf": "tier1ActuallyCompleted",
+      "extraNextBetweenResultAndDiscovery": 0,
+      "extraNextBeforeChoice": 0,
+      "intermediateAckCount": 0,
+      "note": "가지 제거 성과와 기존 걸림의 발견을 한 묶음에서 보여 준 뒤 같은 묶음에 2차 선택을 붙인다."
+    },
+    "A_BASE_FINAL": {
+      "beatIds": [
+        "A_BASE01_MARK_ONLY_V2",
+        "A_BASE02"
+      ],
+      "outcomeReactionCount": 1
+    },
+    "A_BASIC_FINAL": {
+      "beatIds": [
+        "A_BASIC_ACK_V2"
+      ],
+      "outcomeReactionCount": 1,
+      "showOnlyIf": "tier2Decision==SKIP and tier1ActuallyCompleted"
+    },
+    "A_DEEP_FINAL": {
+      "beatIds": [
+        "A_DEEP01_TRIM_V2",
+        "A_DEEP02"
+      ],
+      "outcomeReactionCount": 1,
+      "omit": [
+        "A_BASIC_ACK_V2",
+        "A_BASIC02"
+      ]
+    }
+  },
+  "branchManuscripts": {
+    "BASE": {
+      "condition": "tier1Decision==SKIP",
+      "tier1Decision": "SKIP",
+      "tier2Decision": "NOT_OFFERED",
+      "actualCompletedDepth": "BASE",
+      "bodyBeatIds": [
+        "A_BASE01_MARK_ONLY_V2",
+        "A_BASE02"
+      ],
+      "finalReactionId": "A_BASE02",
+      "performTier1": false,
+      "performTier2": false,
+      "callbackId": "CB_C01_A_BASE",
+      "after": "COMMON_ENDING"
+    },
+    "BASIC": {
+      "condition": "tier1ActuallyCompleted and tier2Decision==SKIP",
+      "tier1Decision": "USE",
+      "tier2Decision": "SKIP",
+      "actualCompletedDepth": "BASIC",
+      "bodyBeatIds": [
+        "A_BASIC01",
+        "A_DEEP_REVEAL_V2",
+        "A_BASIC_ACK_V2"
+      ],
+      "finalReactionId": "A_BASIC_ACK_V2",
+      "performTier1": true,
+      "performTier2": false,
+      "callbackId": "CB_C01_A_BASIC",
+      "after": "COMMON_ENDING"
+    },
+    "DEEP": {
+      "condition": "tier1ActuallyCompleted and tier2ActuallyCompleted",
+      "tier1Decision": "USE",
+      "tier2Decision": "USE",
+      "actualCompletedDepth": "DEEP",
+      "bodyBeatIds": [
+        "A_BASIC01",
+        "A_DEEP_REVEAL_V2",
+        "A_DEEP01_TRIM_V2",
+        "A_DEEP02"
+      ],
+      "finalReactionId": "A_DEEP02",
+      "performTier1": true,
+      "performTier2": true,
+      "callbackId": "CB_C01_A_DEEP",
+      "after": "COMMON_ENDING"
+    }
+  },
+  "commonEnding": {
+    "handoffBeatIds": [
+      "H01"
+    ],
+    "nameVariantSelection": "원래 시작 시 가이오 이름 인지 상태로 KNOWN/ASK를 택한다. 능력 단계와 무관하다.",
+    "nameVariants": [
+      {
+        "id": "KNOWN",
+        "condition": {
+          "npc": "NPC_COACHMAN",
+          "name_known_before_scene": true
+        },
+        "beats": [
+          {
+            "id": "NAME_K01",
+            "author_direction": "가이오는 이전에 들은 이름을 자연스럽게 부른다. 반응의 근거는 방금 선택해 맡은 책임이다. 직업명이나 내면 동기를 선언하지 않는다.",
+            "player_visible": {
+              "mode": "dialogue",
+              "speaker": "가이오",
+              "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게."
+            },
+            "reading_units": 1,
+            "auto_advance_visual": false
+          }
+        ],
+        "record_after": {
+          "coachman_name_known": true,
+          "name_source": "prior_meeting"
+        }
+      },
+      {
+        "id": "ASK",
+        "condition": {
+          "npc": "NPC_COACHMAN",
+          "name_known_before_scene": false
+        },
+        "beats": [
+          {
+            "id": "NAME_A01",
+            "author_direction": "물리적 상황이 멎은 뒤에만 묻는다. 사용자가 수정한 이름 질문을 그대로 보존한다.",
+            "player_visible": {
+              "mode": "dialogue",
+              "speaker": "가이오",
+              "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?"
+            },
+            "reading_units": 1,
+            "auto_advance_visual": false
+          },
+          {
+            "id": "NAME_A02",
+            "author_direction": "생성 화면에서 정한 이름을 실제로 말한다. 추가 입력이나 이름 재작성 화면을 띄우지 않는다.",
+            "player_visible": {
+              "mode": "dialogue",
+              "speaker": "PLAYER",
+              "text": "[PLAYER_NAME]요."
+            },
+            "reading_units": 1,
+            "auto_advance_visual": false
+          },
+          {
+            "id": "NAME_A03",
+            "author_direction": "가이오는 이름을 한 번 받아 말한다. 사용자가 수정한 핵심 문장을 그대로 보존한다. 주변 주민의 이름 인지는 자동으로 올리지 않는다.",
+            "player_visible": {
+              "mode": "dialogue",
+              "speaker": "가이오",
+              "text": "[PLAYER_NAME]. 그래, 이제 기억할게."
+            },
+            "reading_units": 1,
+            "auto_advance_visual": false
+          }
+        ],
+        "record_after": {
+          "coachman_name_known": true,
+          "name_source": "C01_explicit_introduction"
+        }
+      }
+    ],
+    "closingBeatIds": [
+      "END01",
+      "END02",
+      "END03"
+    ],
+    "otherNpcNameKnowledge": "unchanged"
+  },
+  "callbacks": [
+    {
+      "id": "CB_C01_A_BASE",
+      "responsibility": "A",
+      "actual_depth": "BASE",
+      "trigger": "C01 완료 이후 가이오와 처음 만나는 합당한 생활 장면. 수레 준비·적재·길 확인 활동에 진입했을 때 1회. 달력 자동 강제 만남은 만들지 않는다.",
+      "additional_requirements": [
+        "C01_COMPLETED",
+        "C01_CALLBACK_NOT_CONSUMED",
+        "saved_actual_role_depth_matches",
+        "referenced_world_followup_confirmed"
+      ],
+      "beats": [
+        {
+          "id": "CB_A_BASE_01",
+          "author_direction": "가이오가 표시하던 끈을 접어 수레의 점검 주머니에 넣는다. BASE에서는 플레이어가 굵은 가지를 뺐다고 회상하지 않는다.",
+          "player_visible": {
+            "mode": "dialogue",
+            "speaker": "가이오",
+            "text": "수문에 네가 남긴 표시 봤어. 남은 가지는 사람 불러서 뺐지. 물은 그 뒤로 제 길로 가고 있어."
+          },
+          "reading_units": 1,
+          "auto_advance_visual": false
+        }
+      ],
+      "if_followup_not_confirmed": {
+        "id": "CB_A_BASE_F",
+        "author_direction": "후속 정비·물자 도착을 확인하지 못했다면 장담하지 않고 오늘의 변화만 보인다. 이 대사는 실제 지난 책임과만 연결된다.",
+        "player_visible": {
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "지난번엔 물길에서 손을 보탰지. 오늘은 출발 전에 물목부터 보고 가려고."
+        },
+        "reading_units": 1,
+        "auto_advance_visual": false
+      },
+      "visible_life_return": "플레이어의 지난 행동이 가이오의 오늘 준비 행동으로 돌아온다. 감사 보고만 추가하지 않는다.",
+      "reward": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "card": null,
+        "status": "G1 비교본은 지급 신설 없이 생활 반환을 검증한다. 전체 보상 정책의 확정을 대신하지 않는다."
+      }
+    },
+    {
+      "id": "CB_C01_A_BASIC",
+      "responsibility": "A",
+      "actual_depth": "BASIC",
+      "trigger": "C01 완료 이후 가이오와 처음 만나는 합당한 생활 장면. 수레 준비·적재·길 확인 활동에 진입했을 때 1회. 달력 자동 강제 만남은 만들지 않는다.",
+      "additional_requirements": [
+        "C01_COMPLETED",
+        "C01_CALLBACK_NOT_CONSUMED",
+        "saved_actual_role_depth_matches",
+        "referenced_world_followup_confirmed"
+      ],
+      "beats": [
+        {
+          "id": "CB_A_BASIC_01",
+          "author_direction": "가이오가 수레 바퀴보다 먼저 지난 물목 쪽을 돌아본다. 핀 조정은 다른 사람의 후속 점검으로 처리되며 플레이어 수행에 합산하지 않는다.",
+          "player_visible": {
+            "mode": "dialogue",
+            "speaker": "가이오",
+            "text": "지난번에 뺀 큰 가지 말이야. 다시 걸리지 않게 물목을 한 번 더 보고 왔어. 수문 점검도 맡겼고."
+          },
+          "reading_units": 1,
+          "auto_advance_visual": false
+        }
+      ],
+      "if_followup_not_confirmed": {
+        "id": "CB_A_BASIC_F",
+        "author_direction": "후속 정비·물자 도착을 확인하지 못했다면 장담하지 않고 오늘의 변화만 보인다. 이 대사는 실제 지난 책임과만 연결된다.",
+        "player_visible": {
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "지난번엔 물길에서 손을 보탰지. 오늘은 출발 전에 물목부터 보고 가려고."
+        },
+        "reading_units": 1,
+        "auto_advance_visual": false
+      },
+      "visible_life_return": "플레이어의 지난 행동이 가이오의 오늘 준비 행동으로 돌아온다. 감사 보고만 추가하지 않는다.",
+      "reward": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "card": null,
+        "status": "G1 비교본은 지급 신설 없이 생활 반환을 검증한다. 전체 보상 정책의 확정을 대신하지 않는다."
+      }
+    },
+    {
+      "id": "CB_C01_A_DEEP",
+      "responsibility": "A",
+      "actual_depth": "DEEP",
+      "trigger": "C01 완료 이후 가이오와 처음 만나는 합당한 생활 장면. 수레 준비·적재·길 확인 활동에 진입했을 때 1회. 달력 자동 강제 만남은 만들지 않는다.",
+      "additional_requirements": [
+        "C01_COMPLETED",
+        "C01_CALLBACK_NOT_CONSUMED",
+        "saved_actual_role_depth_matches",
+        "referenced_world_followup_confirmed"
+      ],
+      "beats": [
+        {
+          "id": "CB_A_DEEP_01",
+          "author_direction": "가이오가 물조절 주민의 직접 후속 확인을 받았다는 맥락을 둔다. 다른 사람의 만족을 실제 대사 없이 세계 사실로 구현하지 않도록 콜백 시점에 확인 플래그가 필요하다.",
+          "player_visible": {
+            "mode": "dialogue",
+            "speaker": "가이오",
+            "text": "네가 맞춘 수문 손잡이, 오늘도 잘 돌아가더라. 물 조절하러 가는 분이 한결 덜 힘들대."
+          },
+          "reading_units": 1,
+          "auto_advance_visual": false
+        }
+      ],
+      "if_followup_not_confirmed": {
+        "id": "CB_A_DEEP_F",
+        "author_direction": "후속 정비·물자 도착을 확인하지 못했다면 장담하지 않고 오늘의 변화만 보인다. 이 대사는 실제 지난 책임과만 연결된다.",
+        "player_visible": {
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "지난번엔 물길에서 손을 보탰지. 오늘은 출발 전에 물목부터 보고 가려고."
+        },
+        "reading_units": 1,
+        "auto_advance_visual": false
+      },
+      "visible_life_return": "플레이어의 지난 행동이 가이오의 오늘 준비 행동으로 돌아온다. 감사 보고만 추가하지 않는다.",
+      "reward": {
+        "gold": 0,
+        "xp": 0,
+        "trust": 0,
+        "card": null,
+        "status": "G1 비교본은 지급 신설 없이 생활 반환을 검증한다. 전체 보상 정책의 확정을 대신하지 않는다."
+      }
+    }
+  ],
+  "preservedActionsByDepth": {
+    "BASE": [
+      "CLEAR_LOOSE_TWIGS",
+      "CLEAR_SMALL_STONES",
+      "RESTORE_BASIC_WATER_FLOW",
+      "MARK_REMAINING_HEAVY_BRANCH"
+    ],
+    "BASIC": [
+      "CLEAR_LOOSE_TWIGS",
+      "CLEAR_SMALL_STONES",
+      "RESTORE_BASIC_WATER_FLOW",
+      "REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT"
+    ],
+    "DEEP": [
+      "CLEAR_LOOSE_TWIGS",
+      "CLEAR_SMALL_STONES",
+      "RESTORE_BASIC_WATER_FLOW",
+      "REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT",
+      "ALIGN_EXISTING_GATE_PIN_GUIDE",
+      "TEST_ONE_GATE_OPEN_CLOSE"
+    ]
+  },
+  "safetyAndRecords": {
+    "abilityThresholds": "기존 검토값 재주16/28을 보존한다. 정상 새 회차에서 재주28 도달 가능성은 확정하지 않는다.",
+    "safeExecutionRequirements": {
+      "A_BASIC": [
+        "기본 흐름 회복으로 물의 압력이 낮아짐",
+        "안쪽 작업 발판 확보",
+        "공구와 안정된 받침 사용 허용",
+        "지렛대로 힘을 풀며 구조를 변경하지 않음"
+      ],
+      "A_DEEP": [
+        "A_BASIC 실제 완료",
+        "기존 핀·가이드의 위치 맞춤만 필요",
+        "한 번의 개폐를 안전 위치에서 확인 가능"
+      ],
+      "B_BASIC": [
+        "기본 임시 받침과 사람 접근 표시 유지",
+        "돌이 안쪽에 놓여 있음",
+        "같은 약한 지점의 밑부분까지 물 진입 없이 운반 가능"
+      ]
+    },
+    "actualPerformanceRule": "1차 버튼을 눌렀다는 사실만으로 2차가 열리지 않는다. 굵은 가지 제거를 실제 완료해야 한다.",
+    "firstPerformanceEvidence": {
+      "A_J": "A_J02",
+      "A_P": "A_P02"
+    },
+    "extraJobEvidence": 0,
+    "extraStyleEvidence": 0,
+    "abilitySnapshotRule": "방법 선택 후 실제 실행 진입 시 능력을 한 번 읽어 저장한다. 도중 능력이 변해 결과가 바뀌거나 재진입으로 상위 행동이 덧기록되지 않게 한다.",
+    "interruption": "실행 중단은 실제 완료한 낮은 깊이를 따른다. 원고 본문의 세 정상 완료 분기와 별개이며, 중단을 위한 새 질책·칭찬 대사를 이 파일에서 만들지 않는다. BASIC_ACK_V2는 2차 마무리 선택에만 사용한다.",
+    "npcMemory": "실제 깊이·행동과 후속 정비/도착 확인 조건을 모두 따른다. 높은 현재 능력으로 과거 상위 수행을 만들지 않는다."
+  },
+  "otherRoles": {
+    "BReferenceLabelOnly": "[체력16] 들돌을 옮겨 밑부분을 더 받친다.",
+    "BNewSecondStage": false,
+    "CNewStages": 0,
+    "DNewStages": 0,
+    "note": "B 문구는 라벨 참조만 기록한다. B 전체 원고나 C/D 신규 능력 행동을 작성하지 않는다."
+  },
+  "rewards": {
+    "newGold": false,
+    "newXp": false,
+    "newTrust": false,
+    "newCard": false,
+    "costRiskTimeOrPayoutTuning": false,
+    "note": "수행 결과·이름·후속 기억을 보존하며 새 지급량이나 비용을 정하지 않는다."
+  },
+  "evidence": [
+    {
+      "source": "G1",
+      "key": "responsibilities[A].outcomes[BASIC].beats[A_BASIC01]",
+      "supports": "1차 가지 제거 실제 수행 전문 재사용"
+    },
+    {
+      "source": "G1",
+      "key": "presentation_contract.safe_execution_requirements.A_DEEP",
+      "supports": "1차 실제 완료 후 기존 핀/가이드 정렬 및 한 번의 개폐"
+    },
+    {
+      "source": "legacy",
+      "key": "dialoguePresentationBlocks[sourceNodeId=N_C01_A_DEEP_GATE]",
+      "exactText": "재주16으로 굵은 가지를 제거한 뒤 수문을 움직여보니, 가지가 눌러 가리고 있던 기존 하단 가이드와 핀 한쪽의 걸림이 비로소 드러난다.",
+      "supports": "새 고장이 아니라 굵은 가지 아래 가려져 있던 기존 걸림 발견"
+    },
+    {
+      "source": "legacy",
+      "key": "statGates[GATE_C01_A_CRAFT_BASIC/GATE_C01_A_CRAFT_DEEP].displayWhenLocked",
+      "value": 1,
+      "supports": "요구치 미달 사용 버튼도 잠금 노출"
+    },
+    {
+      "source": "legacy",
+      "key": "statGates",
+      "supports": "A는 재주16/28, B는 체력16뿐이며 C/D는 해당 능력 gate 없음"
+    },
+    {
+      "source": "Direct",
+      "key": "setupOverlayNew",
+      "supports": "이미 분리 검토에 사용한 A_SETUP 첫 문장 삭제 후보 재사용"
+    }
+  ],
+  "validation": {
+    "prescribedAbilityLabelsExact": true,
+    "tier1PerformanceVerbatim": true,
+    "tier2BranchRemovalRepeatRemoved": true,
+    "actualTier1PrerequisiteForTier2": true,
+    "displayWhenLockedPreserved": true,
+    "finalOutcomeReactionCountPerBranch": 1,
+    "newBasicAckCandidateCount": 1,
+    "nameAndExitTextPreserved": true,
+    "sourceFilesUnchanged": true,
+    "newMysteryFacts": 0,
+    "newCOrDStages": 0,
+    "normalCraft28ReachabilityProven": false,
+    "newCanonicalPromotion": false,
+    "originalAndUnityWrites": 0
+  }
+}

@@ -1,0 +1,11 @@
+--- before/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.TrustQuests.cs
++++ Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.TrustQuests.cs
+@@ -56,7 +56,7 @@
+         private bool TrustNoticeBoundary => !IsCoreInputLocked() && !IsExplorationUnsettled &&
+             currentScreen != PlanScreen.Quests &&
+             (!IsTrustHandoverOpen || handoverPhase == HandoverPresentationPhase.AwaitAffinity) &&
+-            !IsVisitPresentation && !IsChiefOnboardingPending &&
++            !IsVisitPresentation && (!IsActivityDayPresentation || !IsGrowthAnimationPlaying) && !IsChiefOnboardingPending &&
+             !IsChiefDialogueScene && !chiefExitPending && !IsMemoryGuidePending && !IsLocalPresentationBusy;
+         public bool IsDeferredTrustQuestGuidePending {
+             get {if(lifeRunState?.TrustQuests.Arrivals==null)return false;foreach(var arrival in lifeRunState.TrustQuests.Arrivals)if(!arrival.ArrivalAcknowledged&&arrival.HalfMonthOffset<HalfMonthOffset&&lifeRunState.TrustQuests.IsAvailable(arrival.QuestId))return true;return false;}

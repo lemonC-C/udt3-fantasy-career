@@ -1,0 +1,72 @@
+{
+  "utc": "2026-10-24T04:38:42.869398+00:00",
+  "scope": "Windows QA build, CLI-opt-in UI probe; not release package",
+  "build": {
+    "status": "Succeeded",
+    "error": "",
+    "output": "D:/Temp/UDT3WindowsV89Build2/UDT3Demo.exe",
+    "errors": 0,
+    "warnings": 8,
+    "bytes": 1004601455,
+    "seconds": 36.1154984,
+    "scenes": [
+      "Assets/_UDT3/Scenes/GameFlow/00_Boot.unity",
+      "Assets/_UDT3/Scenes/GameFlow/01_Title.unity",
+      "Assets/_UDT3/Scenes/GameFlow/02_CharacterCreation.unity",
+      "Assets/_UDT3/Scenes/GameFlow/03_Prologue.unity",
+      "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity",
+      "Assets/_UDT3/Scenes/InGame/10_Home.unity",
+      "Assets/_UDT3/Scenes/InGame/11_Visit.unity",
+      "Assets/_UDT3/Scenes/InGame/12_Results.unity",
+      "Assets/_UDT3/Scenes/InGame/13_CoreEvents.unity",
+      "Assets/_UDT3/Scenes/InGame/14_Combat.unity",
+      "Assets/_UDT3/Scenes/InGame/15_Exploration.unity",
+      "Assets/_UDT3/Scenes/InGame/16_Quests.unity",
+      "Assets/_UDT3/Scenes/InGame/17_SeasonEvents.unity",
+      "Assets/_UDT3/Scenes/InGame/18_ReturnEvents.unity"
+    ],
+    "options": "None",
+    "scope": "Isolated Windows QA build with CLI-opt-in probe; not final release package"
+  },
+  "freshNewGameThroughChiefEntry": true,
+  "normalGrowthCheckpointContinueDeepTo7TurnAutoExit": true,
+  "freshFullStandaloneLifeRoute": false,
+  "runtimeErrorsObserved": [],
+  "sourceComparison": {
+    "different": [],
+    "groups": [
+      "Scripts",
+      "Resources",
+      "Scenes"
+    ],
+    "productionFileCount": 2167
+  },
+  "cloneSettingsRestored": true,
+  "temporaryQaSourcesRemoved": true,
+  "screenshotsArchived": 22,
+  "visualReview": [
+    "fresh/01_title.png",
+    "fresh/03_prologue_observed.png",
+    "fresh/06_onboarding_worldmap.png",
+    "fresh/07_chief_dialogue.png",
+    "resumeB/02_deep_boundary.png",
+    "resumeB/04_card_selected.png",
+    "resumeB/06_boosted_axes.png",
+    "resumeB/09_thanks.png"
+  ],
+  "limitations": [
+    "Editor-built v88 real checkpoint replay, no full fresh Windows life route",
+    "No physical device input QA",
+    "Exploration/rest/recovery/cold resume in Windows remains",
+    "Audio clip playing/time/volume observed, no listening QA",
+    "Probe initial hidden-frame FPS numbers invalid for performance claims",
+    "URP stripped unsupported post-processing shader warnings observed; no visible issue in sampled UI, not cleared as harmless globally",
+    "Ending narrative approval reconciliation remains"
+  ],
+  "qaToolIssues": [
+    "Build helper compile int counters fixed before successful builds",
+    "Hidden original prologue text in observation incorrectly looked like fallback; actual screenshot correct; no game fix",
+    "Result JSON sharing collision fixed in Python client; game saves unaffected"
+  ],
+  "workflow": "T1-T3 approved3/4=75%, T4 in progress; not whole-game completion"
+}

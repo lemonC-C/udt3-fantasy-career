@@ -1,0 +1,135 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+namespace UDT3.EditorTools
+{
+    public static class CombatRunSnapshotAudit
+    {
+        private static int checks, battles;
+        private static void Check(bool value, string message)
+        { checks++; if (!value) throw new InvalidOperationException(message); }
+        private static OrdinaryCombatBlueprint blueprint;
+        private static CombatStatConversionDefinition rules;
+        private static MemoryCardContent card;
+        private static CombatRunSnapshot Capture(PlayerState p, RunMemoryCollection m, int bonus,
+            OrdinaryCombatBlueprint b = null, Func<string, MemoryCardContent> finder = null)
+        {
+            Check(CombatRunSnapshotBuilder.TryCapture(p, m, rules, b ?? blueprint, bonus,
+                finder ?? MemoryCardLibrary.Find, out var snapshot, out string why), "Capture: " + why);
+            return snapshot;
+        }
+        private static RunMemoryCollection Memories(bool equip)
+        {
+            var result = new RunMemoryCollection();
+            Check(result.TryCapture(card, card.Routes[0].Id, "AUDIT_OCCURRENCE", "AUDIT_EVIDENCE", out _) == MemoryCaptureResult.Captured, "Grant");
+            if (equip) Check(result.TryToggle(card.Id), "Equip");
+            return result;
+        }
+        public static void Execute()
+        {
+            Check(Application.isBatchMode && Application.companyName == "UDT3_PrologueAudit" &&
+                Application.productName == "PrologueSegmentsAudit" &&
+                System.IO.Path.GetFullPath(Application.dataPath).Replace('\\','/').StartsWith("D:/CodexData/temp/UDT3-Prologue-20261014/",StringComparison.OrdinalIgnoreCase), "Isolated project required");
+            blueprint = OrdinaryCombatBlueprint.FromJson(Resources.Load<TextAsset>("Combat/DemoFirstEncounter").text);
+            rules = CombatStatConversionDefinition.FromJson(Resources.Load<TextAsset>("Combat/OwnerStatConversionV1").text);
+            card = MemoryCardLibrary.Find("CARD_PROLOGUE_RETURN_DAY");
+            Check(card != null && RunState.CurrentSaveVersion == 19, "Card/version");
+            int[] axes = {0,0,1,0,0,2,0};
+            foreach (bool equip in new[]{false,true})
+            foreach (int bonus in new[]{0,1,2,3})
+            {
+                var p = PlayerState.CreateLifeInitialState(73); p.SetPlayerName("Audit Name");
+                var m = Memories(equip); string before = JsonUtility.ToJson(m), playerBefore = JsonUtility.ToJson(p);
+                var s = Capture(p,m,bonus); var d = s.Definition;
+                Check(s.PlayerName == "Audit Name" && s.BlueprintId == "COMBAT_DEMO_FIRST_ENCOUNTER", "Identity");
+                Check(d.InitialComposure == 10 && d.InitialVigor == 10+bonus && d.EnemyThreatTotal == 5, "Resources");
+                Check(d.EnemyValues.Execution == 3 && d.EnemyValues.Insight == 1 && d.EnemyValues.Connection == 1, "Enemy distribution");
+                for(int i=0;i<7;i++) Check((int)d.Actions[i].Axis == axes[i], "Sequence");
+                Check(d.Cards.Count == (equip?1:0) && s.SourceSlots.Count == d.Cards.Count, "Equipped only");
+                if(equip) Check(d.Cards[0].Key == card.Id && d.Cards[0].Values.Execution == 2, "Saved card");
+                Check(before == JsonUtility.ToJson(m) && playerBefore == JsonUtility.ToJson(p), "Capture mutation");
+                var restored = JsonUtility.FromJson<RunMemoryCollection>(before);
+                Check(JsonUtility.ToJson(Capture(p,restored,bonus).Definition) == JsonUtility.ToJson(d), "Serialization roundtrip");
+                p.SetStatValueForDebug("STAT_STAMINA",100); m.TryToggle(card.Id);
+                Check(s.Stats.StatValues["STAT_STAMINA"] == 10 && s.Definition.Cards.Count == d.Cards.Count, "Frozen source");
+                JsonUtility.FromJsonOverwrite("{\"initialComposure\":999}",d);
+                Check(s.Definition.InitialComposure == 10, "Defensive copy");
+            }
+            Invalid(); GeneralEquipment(); SavedImprint(); RunRoundtrip();
+            // Replay all player decisions/card timings for the baseline, all four bonuses.
+            foreach(int bonus in new[]{0,1,2,3})
+            for(int timing=-1;timing<7;timing++)
+            for(int schedule=0;schedule<2187;schedule++)
+            {
+                var s = Capture(PlayerState.CreateDebugInitialState(),Memories(true),bonus);
+                Check(MemoryCombatSession.TryCreate(s.Definition,out var session,out _),"Session");
+                int choices=schedule;
+                for(int turn=0;turn<7 && !session.IsFinished;turn++)
+                {
+                    var axis=(CombatAxis)(choices%3);choices/=3;
+                    Check(session.TryDecide(turn,axis,timing==turn?0:-1,out var receipt,out _),"Decision");
+                    Check(receipt.BoostAxisValue == (timing==turn?2:0),"One-turn boost");
+                    if(!session.IsFinished) Check(session.TryAdvanceTurn(out _),"Advance");
+                }
+                Check(session.Outcome==CombatOutcome.Retreat || session.Outcome==CombatOutcome.Faint,"Forced-loss package");
+                battles++;
+            }
+            Debug.Log("[UDT3] COMBAT RUN SNAPSHOT AUDIT PASS | Checks:"+checks+" | Battles:"+battles+" | SaveVersion:19 | SourceMutation:NONE | Equipment:0-8 | SavedImprint:AUTHORITY | Frozen:PASS");
+        }
+        private static void Invalid()
+        {
+            var p=PlayerState.CreateDebugInitialState();var m=Memories(true);
+            foreach(int bonus in new[]{-1,4,int.MaxValue})
+                Check(!CombatRunSnapshotBuilder.TryCapture(p,m,rules,blueprint,bonus,MemoryCardLibrary.Find,out var s,out _) && s==null,"Bad bonus");
+            Check(!CombatRunSnapshotBuilder.TryCapture(p,m,rules,blueprint,0,_=>null,out _,out _),"Missing content");
+            var bad = JsonUtility.FromJson<RunMemoryCollection>("{\"entries\":[],\"equippedCardIds\":[\"unknown\"],\"seenCardIds\":[]}");
+            Check(!CombatRunSnapshotBuilder.TryCapture(p,bad,rules,blueprint,0,MemoryCardLibrary.Find,out _,out _),"Bad ledger");
+            Check(!CombatRunSnapshotBuilder.TryCapture(null,m,rules,blueprint,0,MemoryCardLibrary.Find,out _,out _),"Null source");
+        }
+        private static void GeneralEquipment()
+        {
+            var unrestricted=OrdinaryCombatBlueprint.FromJson(JsonUtility.ToJson(blueprint));
+            JsonUtility.FromJsonOverwrite("{\"restrictCards\":false}",unrestricted);
+            var map=new Dictionary<string,MemoryCardContent>();var m=new RunMemoryCollection();
+            for(int i=0;i<8;i++)
+            {
+                string id="AUDIT_CARD_"+i;
+                var c=new MemoryCardContent(id,"Audit","Audit description","AUDIT",new[]{new MemoryCaptureRoute("AUDIT_ROUTE",new CombatVector(3,1,1))});map.Add(id,c);
+                Check(m.TryCapture(c,"AUDIT_ROUTE","O_"+i,"E_"+i,out _)==MemoryCaptureResult.Captured && m.TryToggle(id),"General grant");
+            }
+            var p=PlayerState.CreateDebugInitialState();var s=Capture(p,m,0,unrestricted,id=>map[id]);
+            Check(s.Definition.Cards.Count==8,"Eight cards");
+            m.TryToggle("AUDIT_CARD_0");m.TryToggle("AUDIT_CARD_3");
+            s=Capture(p,m,0,unrestricted,id=>map[id]);
+            Check(s.SourceSlots[0]==1 && s.SourceSlots[2]==4 && s.Definition.Cards[0].Key=="AUDIT_CARD_1","Sparse order");
+            string before=JsonUtility.ToJson(m);
+            Check(!CombatRunSnapshotBuilder.TryCapture(p,m,rules,blueprint,0,id=>map[id],out _,out _),"Demo allowlist");
+            Check(before==JsonUtility.ToJson(m),"Rejected equipment mutated");
+        }
+        private static void SavedImprint()
+        {
+            var b=OrdinaryCombatBlueprint.FromJson(JsonUtility.ToJson(blueprint));JsonUtility.FromJsonOverwrite("{\"restrictCards\":false}",b);
+            var oldCard=new MemoryCardContent("AUDIT_CARD","Old","Description","AUDIT",new[]{new MemoryCaptureRoute("ROUTE",new CombatVector(4,1,0))});
+            var newCard=new MemoryCardContent("AUDIT_CARD","New","Description","AUDIT",new[]{new MemoryCaptureRoute("ROUTE",new CombatVector(0,1,4))});
+            var m=new RunMemoryCollection();m.TryCapture(oldCard,"ROUTE","O","E",out _);m.TryToggle(oldCard.Id);
+            var s=Capture(PlayerState.CreateDebugInitialState(),m,0,b,_=>newCard);
+            Check(s.Definition.Cards[0].Values.Execution==4 && s.Definition.Cards[0].Values.Connection==0,"Imprint recomputed from edited content");
+        }
+        private static void RunRoundtrip()
+        {
+            var run=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00");
+            run.MemoryCards.TryCapture(card,card.Routes[0].Id,"AUDIT_RUN","AUDIT_RUN_DONE",out _);
+            run.MemoryCards.TryToggle(card.Id);
+            string before=JsonUtility.ToJson(run);
+            var restored=JsonUtility.FromJson<RunState>(before);
+            Check(CombatRunSnapshotBuilder.TryCapture(restored,rules,blueprint,3,MemoryCardLibrary.Find,out var s,out _),"Run roundtrip capture");
+            Check(s.Definition.Cards.Count==1 && s.Definition.InitialVigor==13,"Run data projection");
+            Check(JsonUtility.ToJson(run)==before && JsonUtility.ToJson(restored)==before,"Run mutated");
+        }
+    }
+}
+#endif

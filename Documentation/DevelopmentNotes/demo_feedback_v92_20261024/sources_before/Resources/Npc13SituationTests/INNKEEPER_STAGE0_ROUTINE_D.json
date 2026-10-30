@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_INNKEEPER_STAGE0_ROUTINE_D",
+  "npcId": "NPC_INNKEEPER",
+  "activityId": "ACT_VISIT_INNKEEPER",
+  "openingNodeId": "N_INNKEEPER_STAGE0_ROUTINE_D_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_INNKEEPER_FIRST_VISIT",
+  "situationTitle": "지금은 듣는 자리",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n손님들 사이의 대화가 잠깐 조용해진다.\n조용하니 그릇 놓는 소리가 크네.\n네가 편하면 여기 앉아 있어도 돼.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_D_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "손님들 사이의 대화가 잠깐 조용해진다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "조용하니 그릇 놓는 소리가 크네."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "네가 편하면 여기 앉아 있어도 돼."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_D_CHOICE"
+    },
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_D_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_INNKEEPER_STAGE0_ROUTINE_D_OPTION_01",
+          "text": "네. 잠깐 쉬다 갈게요.",
+          "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_D_REPLY_01"
+        },
+        {
+          "choiceId": "CH_INNKEEPER_STAGE0_ROUTINE_D_OPTION_02",
+          "text": "사람이 많아도 조용할 때가 있네요.",
+          "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_D_REPLY_02"
+        },
+        {
+          "choiceId": "CH_INNKEEPER_STAGE0_ROUTINE_D_OPTION_03",
+          "text": "마르다 님은 사람들 이야기 듣는 게 좋으세요?",
+          "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_D_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_D_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "네. 잠깐 쉬다 갈게요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "그러렴."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "무슨 사연이 있어야 쉬는 건 아니니까."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_D_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "사람이 많아도 조용할 때가 있네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "응. 다들 같은 날을 보낸 건 아니잖아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "지금은 각자 쉬는 시간인가 보지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_D_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "마르다 님은 사람들 이야기 듣는 게 좋으세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "좋지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "그래도 말하고 싶은 사람 얘기를 듣는 게 좋더라."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_D_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "마르다는 조용한 식탁에 새 화제를 억지로 꺼내지 않는다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "MARTHA-S0D",
+    "sourceTextSha256": "ad740b1b8e72849ec67eb5ce31e9113f4031227ddab13361cf8c82500edd48bb",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

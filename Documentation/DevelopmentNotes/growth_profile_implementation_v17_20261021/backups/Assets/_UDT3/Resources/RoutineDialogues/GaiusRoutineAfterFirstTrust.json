@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_COACHMAN_ORDINARY_REVISIT_TRUST_01",
+  "npcId": "NPC_COACHMAN",
+  "activityId": "ACT_VISIT_COACHMAN",
+  "openingNodeId": "N_COACHMAN_ORDINARY_REVISIT_TRUST_01_CLOSE",
+  "requiredStage": 0,
+  "allowHigherStages": true,
+  "requiresKnownFirstGeneralConversation": false,
+  "repeatable": true,
+  "ordinaryRevisit": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_COACHMAN_FIRST_VISIT",
+  "requiredVisitOrdinal": 0,
+  "completionGlobalTagId": "",
+  "nodes": [
+    {
+      "nodeId": "N_COACHMAN_ORDINARY_REVISIT_TRUST_01_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "마구간 옆 수레장. 가이오가 가죽끈의 느슨한 곳을 손가락으로 눌러보고 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "그때 가져온 풀은 잘 썼어. 말 쉴 자리는 덕분에 갈아줬지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "오늘은 뭘 보러 왔어?"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "title": "말이 쉴 자리 이후의 일반 재방문",
+    "sourceFileName": "N:\\개인\\0게임개발\\UDT3\\output\\gaius_trust_quest_v11_20261020\\gaius_dialogue_draft.json",
+    "sourceSha256": "3d0a37de64b8bad2cd22dc4bcffa6c576c90b6dfba5a4278c39f70a3a30ba675",
+    "sourceDraftKey": "revisit",
+    "contentApprovalStatus": "USER_AUTHORIZED_IMPLEMENTATION_20261020",
+    "stableIdApprovalStatus": "IMPLEMENTATION_SCOPED_ADOPTION",
+    "eligibility": "Actual first general conversation completed and first trust quest completed (new trust stars >= 1). Old relation stage is not evidence.",
+    "completionBoundary": "One paid normal visit slot; common visit familiarity only, never a free handover interaction."
+  },
+  "afterFirstTrust": true
+}

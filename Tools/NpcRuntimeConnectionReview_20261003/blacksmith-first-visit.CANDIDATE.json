@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_BLACKSMITH_FIRST_VISIT",
+  "npcId": "NPC_BLACKSMITH",
+  "activityId": "ACT_VISIT_BLACKSMITH",
+  "openingNodeId": "N_BLACKSMITH_FIRST_VISIT_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": true,
+  "completionGlobalTagId": "TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED",
+  "nodes": [
+    {
+      "nodeId": "N_BLACKSMITH_FIRST_VISIT_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "두드리는 소리가 멎은 뒤 당신이 대장간 문가에서 인사한다. 후람은 집게를 작업대에 내려놓고 고개를 든다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "안녕하세요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "어서 와. 손님 자리는 이쪽이다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "맡길 물건이 있으면 뜨거운 쪽 말고 저 작업대에 놓아줘."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_BLACKSMITH_FIRST_VISIT_CHOICE"
+    },
+    {
+      "nodeId": "N_BLACKSMITH_FIRST_VISIT_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_BLACKSMITH_FIRST_VISIT_SMALL_PARTS",
+          "text": "저렇게 작은 부품도 만드세요?",
+          "nextNodeId": "N_BLACKSMITH_FIRST_VISIT_REPLY_01"
+        },
+        {
+          "choiceId": "CH_BLACKSMITH_FIRST_VISIT_REPAIR",
+          "text": "고장 난 물건은 먼저 보여드리면 되나요?",
+          "nextNodeId": "N_BLACKSMITH_FIRST_VISIT_REPLY_02"
+        },
+        {
+          "choiceId": "CH_BLACKSMITH_FIRST_VISIT_WATCH_WORK",
+          "text": "일하시는 걸 구경해도 돼요?",
+          "nextNodeId": "N_BLACKSMITH_FIRST_VISIT_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_BLACKSMITH_FIRST_VISIT_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "저렇게 작은 부품도 만드세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "작아도 힘 받는 자리가 있거든."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "큰 것만 중요하면 내 일이 훨씬 간단했겠지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_BLACKSMITH_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_BLACKSMITH_FIRST_VISIT_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "고장 난 물건은 먼저 보여드리면 되나요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "그래. 어디서 어떻게 썼는지도 알려주고."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "봐야 고칠 수 있는지, 다른 사람에게 맡길지 알지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_BLACKSMITH_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_BLACKSMITH_FIRST_VISIT_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "일하시는 걸 구경해도 돼요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "좋아. 이 선 밖에서는 잘 보인다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "만져볼 건 식힌 걸 따로 가져오마."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_BLACKSMITH_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_BLACKSMITH_FIRST_VISIT_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "후람이 손님 쪽 작업대에 식은 부품을 놓고, 뜨거운 도구는 안쪽에 둔다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "title": "불에서 한 걸음 떨어져",
+    "stableIdApprovalStatus": "CANDIDATE_ONLY_NOT_OWNER_ADOPTED_NOT_REGISTERED",
+    "contentApprovalStatus": "OWNER_APPROVED_CONTENT_LOCK_20260930",
+    "sourceLabel": "HURAM-F",
+    "sourceIndexSha256": "0b7d7e930a20b79b4e33bbdbf5dbdb455c8fb925a1fb094cf29f9a14408d8021",
+    "sourceApprovalPages": [
+      602
+    ],
+    "productionEnabled": false,
+    "requiresIndependentPromotionAfterOwnerIdAdoption": true,
+    "presentationLocalSpeakerKeys": [],
+    "localSpeakerKeyContract": "LOCAL:resident is a scene-local display role, never an NPC registry, relation, memory or Save identity.",
+    "requiredContext": "Actual first general conversation after onboarding, Stage 0, NPC present/not urgent, authored setting true. No inferred past history.",
+    "saveVersionChange": false
+  }
+}

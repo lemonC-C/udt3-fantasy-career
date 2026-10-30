@@ -1,0 +1,109 @@
+기준일: <date start="2026-10-27" />
+
+<callout icon="✅" color="blue_bg">
+IMPLEMENTED v121 — 활동별 성향 태그와 같은 활동의 반복 집계를 추가했다. 실제 일정 슬롯 완료1건마다 동일1회이며, 취소·미수행·강제 가이드·동일 영수증 재처리는 제외한다. 기존 대화는 질문별 첫 답변1회 규칙을 유지한다. 자동 검증 26묶음/1867항목 PASS, 빌드 오류0·경고0. Owner 실제 플레이 검수는 아직이다.
+</callout>
+
+## 승인과 최종 동작
+
+사용자 승인: “추가하자 활동별 성항 태그와 반복 집계도 허용이야.” 직전 v120은 생활·온보딩 대화80선택과 코어의 성향 선택만 집계했고 활동 선택 자체는 제외했었다. 이번에 실제 완료된 활동을 별도 출처로 추가했다.
+
+- [기존 v120 생활·온보딩 횟수 규칙과 전문](https://app.notion.com/p/4055072731a781fd871df4879ab77584)
+- [보존된 v119 LOCK](https://app.notion.com/p/4055072731a781b8a464f9ee47218575)
+- 새 실행 파일: `D:/unity/project/UDT3/Builds/UDT3_Demo_RC5_v121/UDT3Demo_RC5.exe`. v120 릴리스235파일 SHA-256 보존 확인.
+- 모든46활동 카드에 주된 축·성향 하나를 부여했다. 같은 활동을 다른 슬롯·반달에서 완료하면 매번1회다. 근거 강도 `weak`는 해석 메타데이터이며 횟수 가중치는 아니다.
+- 예: 혼자 쉬기를4슬롯 수행하고 다음반달1슬롯에서 다시 수행하면 I5회. 같은 완료 영수증의 재저장·로드·결과 화면 재진입은 추가 집계0회다.
+- 계획 카드 클릭·등록·취소·계획 확정만으로는 집계하지 않는다. 실제 XP/자원 정산 영수증이 확정된 일정 슬롯을 완료1건으로 본다. 수행 화면의 'N일째' 연출이나 하루마다 별도로 가산하지 않는다.
+- 강제 온보딩 활동은 제외한다. 기존 `IsChiefGuidedSlotLocked`를 사용하므로 첫반달 방문/수련2칸과 경제가이드 일/배움2칸을 식별하며, 경제가이드가 나중 반달로 미뤄져도 실제 계획 태그를 따른다.
+- 생활·코어·활동 횟수를 합산해 네 축을 비교한다. 미관측·동점은 `?`. 대화 반복은 여전히 같은 의미의 질문에서 첫 답변1회이며, 이번 반복 허용은 활동 완료에 적용한다.
+
+## 활동 태그
+
+방문13종과 친구와 쉬기4종(숨긴 구형1종 포함)은 E, 혼자 쉬기는 I다. 개인수련7·일하기8·배우기12는 수행 문구의 접근 방식을 게임적으로 해석했다. 친구별 XP 차이를 서로 다른 MBTI로 바꾸지 않았다. 능력치·직업·실제 성격과 동일시하는 판정이 아니다.
+
+| 축 | 전체46카드의 태그 분포 |
+| --- | --- |
+| E / I | 17 / 1 |
+| S / N | 5 / 3 |
+| T / F | 6 / 5 |
+| J / P | 7 / 2 |
+
+카탈로그 분포가 실제 유저 비율이나 확률을 뜻하지는 않는다. 방문과 친구쉼 선택이 많을수록 E 관찰이 늘어나는 게임 규칙이다. 반복 활동과 자원·해금 조건의 영향은 이번 승인 범위에서 허용한다.
+
+- 탐방1카드의 태그도 준비했지만 데모 비활성화는 유지했다. 탐방 실제 완료/회복 경로의 별도 플레이 검수는 이번 자동 활동45종 범위에 포함하지 않았다.
+- 새 목록에서 숨긴 구형 친구1카드는 저장 호환 대상으로 유지한다. 모든46카드가 새 데모에서 시작부터 해금되어 있다는 뜻은 아니다.
+- 의뢰·공동작업 메뉴는 현재 실제 활동카드0개이며 의뢰 열람/추적/인계/탐방 배치를 연다. 메뉴 클릭이나 활동칸을 소모하지 않는 인계는 활동 완료로 가산하지 않는다.
+
+## 구현·저장
+
+- 새 리소스: `Assets/_UDT3/Resources/Demo/ActivityTendencyObservationsV1.json` (schema1, 해석 버전 `GAME_ACTIVITY_FREQUENCY_V1_20261027`).
+- 새 런타임 `DemoActivityTendency.RecordCompleted`가 동일 플레이어, 현재 반달·계획·활동·슬롯, 실제 정산 영수증 참조를 대조한다. 임의 복제 영수증이나 다른 플레이어의 영수증은 거부한다.
+- `HalfMonthPlanPlayTest.ApplySlotXp`의 친밀도/부재 처리 성공 이후, 결과 화면 표시와 기존 저장 직전에 기록한다. 탐방도 최종 정산 때 같은 경로를 통과한다.
+- 기존 `RunState.demoChoiceHistory`의schema2에 활동 버전을 구별해 저장한다. 발생ID는 `ACTIVITY:반달:슬롯`, 질문 구분은 `ACTIVITY_COMPLETION`, 선택/활동ID와 태그·근거 강도·출처를 보존한다. 완료 시점에는 계획 당시 대안을 알 수 없으므로 노출 목록은 미관측으로 남긴다.
+- `DemoLifeTendency.ValidateHistory`는 생활V2/활동V1의 각 메타데이터를 대조하고, `BuildSnapshot`은 활동을 질문 중복 제거 밖에서 발생별로 합산한다. 조회만으로 원자료나 다른 보상을 바꾸지 않는다.
+- 저장 버전23과 기존 대화 이력은 유지한다. **이전 버전에서 이미 끝난 활동은 소급 추정하지 않고, 업데이트 이후 실제 완료분부터 기록한다.** 과거 활동별 합계만으로는 가이드 강제 여부와 개별 발생을 확정할 수 없기 때문이다.
+- 새 외부 전송이나 서버는 추가하지 않았다. 원자료는 기존 게임 저장에 포함된다.
+
+## 검증과 영향 범위
+
+- Unity `6000.6.0f1`, 검증 클론 `D:/Temp/UDT3TrustQuestAudit_20261020`, batch edit-mode.
+- 활동 자동 검증: 12묶음/876항목 PASS. 카드46개 정합, 탐방 제외45카드의 실제 정산 API, 반복4+다음반달1, 공식 저장·복원, 취소/미실행 제외, 영수증 증명, 강제 가이드4칸·지연 경제가이드, 비활성 UI 컴포넌트의 완료 연결, 대화/코어/활동 합산, 메타데이터 복사·손상 거부, 소급 집계 없음.
+- 기존 v120 대화/코어 회귀: 14묶음/991항목 PASS. 원래 v120 증거를 덮어쓰지 않고 v121 폴더에 새 회귀 증거를 남겼다.
+- 합계 1867항목 통과. 자동 API/자원/공식JSON/컴포넌트 검증이며, 실제 실행 파일에서 마우스로 전체 데모를 플레이한 검수는 아직이다.
+- 실제 소스와 컴파일 클론의 변경6파일 해시 일치. v120 기존파일2개만 수정하고 신규런타임/리소스와meta4개를 추가했다. 그 외2316소스, 활동 보상/XP·기력·피로·친밀도와 그림 원본37개를 보존했다.
+- 테스트가 실제 사용자 세이브·PlayerPrefs를 읽거나 변경하지 않았다. 정식 모드에서 새 데모 성향 기록을 하지 않는 기존 정책도 유지한다.
+- 빌드 성공, 오류0·경고0. 증거 경로: `D:/unity/project/UDT3/Review/activity_frequency_v121_20261027/`.
+- 핵심 증거: `activity_frequency_audit.json`, `life_frequency_v120_regression.json`, `build_report.json`, `completion_verification.json`, `changes.diff`, `activity_tags.csv`, `source_hash.json`, `build_manifest.json`.
+
+## 적용46활동 전문
+
+아래 수행 문구는 기존 원문을 보존했다. 문구나 보상을 바꾸지 않고 해석 태그만 추가했다.
+
+| 활동 ID | 활동명 | 모드 | 성향 | 완료당 횟수 | 수행 문구 | 해석 근거 | 출처 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ACT_EXPLORE_WEST_PASTURE | 서쪽 초장 탐방 | EXPLORE | P | 1 | 서쪽 초장을 돌아다니며 재료를 찾는다. 이동과 발견은 능력치로 판정하고 적 조우 시 싸움과 도주를 선택한다. | 정해진 답을 따라가기보다 현장에서 만나는 발견과 변화에 대응하는 탐방을 P 방향의 게임 태그로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_WORK_HERBALIST_DRY_HERBS | 약초 말리기 | WORK | S | 1 | 잎과 줄기를 나누어 펼치고 겹친 곳을 살피며 건조대를 정리한다. | 잎과 줄기의 겹침과 건조 상태를 직접 확인하며 손으로 정리하는 접근을 S 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_WORK_TAILOR_MENDING_ASSIST | 수선 보조 | WORK | F | 1 | 옷과 자루의 해진 자리를 살피고 기본 바느질을 돕는다. | 누군가 다시 사용할 옷과 자루의 해진 자리를 돌보는 수선을 F 방향의 게임 태그로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_WORK_STOREKEEPER_DELIVERY_SORT | 배송물자 분류 | WORK | J | 1 | 목적지와 출고 순서를 확인해 물자를 묶고 놓을 자리를 나눈다. | 목적지와 출고 시기를 확인하고 정해진 순서로 물자를 배치하는 접근을 J 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_WORK_MERCHANT_STALL_ASSIST | 가판 정리·판매 보조 | WORK | P | 1 | 물건을 용도별로 정리하고 손님이 찾는 물건을 꺼내 판매를 돕는다. | 가판의 손님 흐름과 그때그때의 요청에 맞춰 판매를 돕는 유연한 대응을 P 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_WORK_INNKEEPER_ROOM_TABLE_PREP | 객실·식탁 준비 | WORK | F | 1 | 손님이 쓸 침구와 물을 준비하고 객실과 식탁 주변을 정돈한다. | 손님에게 필요한 침구와 물, 편히 쉴 자리를 준비하는 배려를 F 방향의 게임 태그로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_WORK_MUSICIAN_PERFORMANCE_PREP | 공연 준비 보조 | WORK | J | 1 | 연주 순서에 맞춰 악보와 의자를 정리하고 공연 준비를 돕는다. | 연주 순서에 맞춰 악보와 의자를 준비하고 공연이 이어질 환경을 갖추는 접근을 J 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_WORK_SCRIBE_DOCUMENT_COPY | 문서 분류·필사 보조 | WORK | T | 1 | 문서를 날짜와 종류별로 나누고 원문을 확인하며 옮겨 적는다. | 문서를 구분하고 원문과 대조하며 정확하게 옮겨 적는 접근을 T 방향의 게임 태그로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_WORK_BLACKSMITH_COLD_HORSESHOE_SORT | 말굽 고치기 보조 | WORK | T | 1 | 차갑게 식은 말굽의 닳은 자리를 살펴 분류한다. 재사용 판단과 장착은 후람에게 맡긴다. | 차가운 말굽의 마모를 비교해 분류하는 기준 중심의 접근을 T 방향으로 해석한다. 최종 재사용 판단과 장착은 NPC가 맡는다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_TRAIN_SELF_STAMINA_BASIC | 맨몸 기초 단련 | TRAIN_SELF | J | 1 | 맨몸 동작을 반복하며 호흡과 자세를 맞춘다. | 맨몸 동작과 호흡, 자세를 정해진 반복으로 맞추는 꾸준한 수련을 J 방향의 게임 태그로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_TRAIN_SELF_KNOWLEDGE_BASIC | 읽고 요약하기 | TRAIN_SELF | T | 1 | 책을 읽고 핵심과 궁금한 점을 자신의 말로 정리한다. | 읽은 내용의 핵심을 추려 자신의 말로 구조화하는 접근을 T 방향의 게임 태그로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_TRAIN_SELF_AGILITY_BASIC | 발놀림·균형 연습 | TRAIN_SELF | S | 1 | 선을 따라 걷고 낮은 장애물을 넘으며 발놀림과 균형을 익힌다. | 선을 걷고 장애물을 넘으며 현재의 발놀림과 균형 감각을 확인하는 접근을 S 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_TRAIN_SELF_CRAFT_BASIC | 매듭·손기술 연습 | TRAIN_SELF | S | 1 | 끈을 묶고 도구를 다루며 손끝의 힘과 움직임을 조절한다. | 끈과 도구를 직접 다루며 손끝의 힘과 움직임을 익히는 접근을 S 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_TRAIN_SELF_OBSERVATION_BASIC | 관찰기록법 따라하기 | TRAIN_SELF | S | 1 | 사물과 풍경을 살피고 눈에 보인 사실과 추측을 나누어 적는다. | 사물과 풍경에서 직접 확인한 사실을 추측과 나누어 적는 접근을 S 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_TRAIN_SELF_EMPATHY_BASIC | 대화 되짚어보기 | TRAIN_SELF | F | 1 | 나눈 대화를 떠올리며 상대의 말과 자신의 해석을 구분한다. | 상대의 말에 담긴 이유를 되짚고 자신의 해석과 구분하는 관심을 F 방향의 게임 태그로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_TRAIN_SELF_CREATIVITY_BASIC | 짧은 이야기·도안 만들기 | TRAIN_SELF | N | 1 | 짧은 이야기나 작은 도안을 만들고 다른 표현으로 고쳐 본다. | 작은 이야기와 도안을 새로 만들고 다른 표현의 가능성을 시도하는 접근을 N 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_REST_HOME | 집에서 푹 쉬기 | REST_HOME | I | 1 | 아무 일도 맡지 않고 충분히 쉰다. | 혼자 머물며 충분히 쉬는 회복 방식의 선택을 I 방향의 게임 태그로 해석한다. 기력과 비용에 따른 선택일 수도 있다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_VISIT_CHIEF | 촌장 | VISIT | E | 1 | 마을 광장 | 마을 사람을 직접 찾아가 만나고 교류하는 방문을 E 방향의 게임 태그로 해석한다. 방문한 NPC의 성격이나 직업을 플레이어에게 부여하는 뜻은 아니다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_VISIT_GUARD | 마을 경비 | VISIT | E | 1 | 경비초소 | 마을 사람을 직접 찾아가 만나고 교류하는 방문을 E 방향의 게임 태그로 해석한다. 방문한 NPC의 성격이나 직업을 플레이어에게 부여하는 뜻은 아니다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_VISIT_SCRIBE | 서기관 | VISIT | E | 1 | 도서관 | 마을 사람을 직접 찾아가 만나고 교류하는 방문을 E 방향의 게임 태그로 해석한다. 방문한 NPC의 성격이나 직업을 플레이어에게 부여하는 뜻은 아니다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_VISIT_STOREKEEPER | 창고지기 | VISIT | E | 1 | 공동창고 | 마을 사람을 직접 찾아가 만나고 교류하는 방문을 E 방향의 게임 태그로 해석한다. 방문한 NPC의 성격이나 직업을 플레이어에게 부여하는 뜻은 아니다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_VISIT_MERCHANT | 시장 상인 | VISIT | E | 1 | 시장 | 마을 사람을 직접 찾아가 만나고 교류하는 방문을 E 방향의 게임 태그로 해석한다. 방문한 NPC의 성격이나 직업을 플레이어에게 부여하는 뜻은 아니다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_VISIT_HERBALIST | 약초사 | VISIT | E | 1 | 약방 | 마을 사람을 직접 찾아가 만나고 교류하는 방문을 E 방향의 게임 태그로 해석한다. 방문한 NPC의 성격이나 직업을 플레이어에게 부여하는 뜻은 아니다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_VISIT_INNKEEPER | 여관주인 | VISIT | E | 1 | 여관 | 마을 사람을 직접 찾아가 만나고 교류하는 방문을 E 방향의 게임 태그로 해석한다. 방문한 NPC의 성격이나 직업을 플레이어에게 부여하는 뜻은 아니다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_VISIT_BLACKSMITH | 대장장이 | VISIT | E | 1 | 대장간 | 마을 사람을 직접 찾아가 만나고 교류하는 방문을 E 방향의 게임 태그로 해석한다. 방문한 NPC의 성격이나 직업을 플레이어에게 부여하는 뜻은 아니다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_VISIT_TAILOR | 재봉사 | VISIT | E | 1 | 가죽 공방 | 마을 사람을 직접 찾아가 만나고 교류하는 방문을 E 방향의 게임 태그로 해석한다. 방문한 NPC의 성격이나 직업을 플레이어에게 부여하는 뜻은 아니다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_VISIT_INSTRUCTOR | 교관 | VISIT | E | 1 | 훈련장 | 마을 사람을 직접 찾아가 만나고 교류하는 방문을 E 방향의 게임 태그로 해석한다. 방문한 NPC의 성격이나 직업을 플레이어에게 부여하는 뜻은 아니다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_VISIT_HUNTER | 사냥꾼 | VISIT | E | 1 | 오두막 | 마을 사람을 직접 찾아가 만나고 교류하는 방문을 E 방향의 게임 태그로 해석한다. 방문한 NPC의 성격이나 직업을 플레이어에게 부여하는 뜻은 아니다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_VISIT_MUSICIAN | 악사 | VISIT | E | 1 | 광장 무대 | 마을 사람을 직접 찾아가 만나고 교류하는 방문을 E 방향의 게임 태그로 해석한다. 방문한 NPC의 성격이나 직업을 플레이어에게 부여하는 뜻은 아니다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_VISIT_COACHMAN | 마부 | VISIT | E | 1 | 마구간 | 마을 사람을 직접 찾아가 만나고 교류하는 방문을 E 방향의 게임 태그로 해석한다. 방문한 NPC의 성격이나 직업을 플레이어에게 부여하는 뜻은 아니다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_LEARN_HERBALIST_IDENTIFY_HERBS | 약재 판별 배우기 | LEARN | S | 1 | 약재의 색과 향, 건조 상태를 비교하며 구분하고 보관하는 기준을 배운다. | 약재의 색과 향, 건조 상태처럼 직접 확인할 수 있는 차이를 비교하는 학습을 S 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_LEARN_BLACKSMITH_FORGE_RING | 철제 고리 제작 배우기 | LEARN | J | 1 | 후람의 지도를 받으며 금속을 달구고 고리 모양을 잡는 순서를 익힌다. | 금속을 달구고 모양을 잡는 제작 순서를 단계별로 익히는 접근을 J 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_LEARN_TAILOR_MAKE_TRAVEL_BAG | 여행용 가방 제작 배우기 | LEARN | F | 1 | 들고 다닐 짐과 움직임을 생각하며 가방의 모양과 보강할 곳을 정한다. | 가방을 사용할 사람의 짐과 움직임을 먼저 생각하고 필요한 보강을 정하는 접근을 F 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_LEARN_GUARD_PATROL_ROUTE | 경계·순찰 동선 배우기 | LEARN | J | 1 | 주변을 살피며 걷는 연습을 하고 사각지대와 돌아올 길을 함께 확인한다. | 사각지대와 돌아올 길을 미리 확인해 순찰 동선을 준비하는 접근을 J 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_LEARN_STOREKEEPER_LOGISTICS | 물류·장부 흐름 배우기 | LEARN | J | 1 | 장부의 수량과 출고 시각을 대조하며 물자를 둘 자리와 나갈 순서를 정한다. | 수량과 출고 시각을 맞추고 물자가 나갈 순서를 계획하는 접근을 J 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_LEARN_COACHMAN_CART_ROUTE | 수레·길 판단 배우기 | LEARN | T | 1 | 말과 수레, 길 상태를 살피며 짐을 싣고 이동할 때의 판단을 배운다. | 말과 수레, 길의 여러 조건을 함께 비교해 이동 판단의 기준을 익히는 접근을 T 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_LEARN_MERCHANT_TRADE_JUDGMENT | 가격·교역 판단 배우기 | LEARN | T | 1 | 가격과 손님이 찾는 이유를 비교하고 같은 필요를 채울 물건을 골라 본다. | 가격과 필요, 대체품을 비교해 선택 기준을 세우는 학습을 T 방향의 게임 태그로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_LEARN_INSTRUCTOR_STAMINA_BASIC | 기초 체력훈련 배우기 | LEARN | J | 1 | 디도의 지도를 받으며 자세와 호흡을 맞추고 자신에게 맞는 반복량을 익힌다. | 지도에 따라 자세와 호흡을 맞추고 자신에게 맞는 반복량을 정하는 체계적 학습을 J 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_LEARN_HUNTER_READ_TRACKS | 흔적 읽기 배우기 | LEARN | N | 1 | 발자국과 주변 흔적을 함께 살피며 확인한 사실과 가능한 해석을 나눈다. | 서로 다른 흔적을 연결하여 눈앞에 없는 상황의 가능한 해석을 찾아보는 접근을 N 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_LEARN_INNKEEPER_GUEST_OPERATIONS | 손님 응대·운영 배우기 | LEARN | F | 1 | 손님의 상태와 이동하는 길을 살피며 필요한 물건과 쉴 자리를 준비한다. | 손님의 상태와 필요한 쉼을 살피며 물건과 공간을 준비하는 접근을 F 방향의 게임 태그로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_LEARN_MUSICIAN_COMPOSE_PERFORMANCE | 연주·이야기 구성 배우기 | LEARN | N | 1 | 곡과 이야기의 순서를 엮고 악기 교체와 쉬는 구간까지 공연을 구성한다. | 음악과 이야기의 흐름을 엮어 공연 전체의 구성을 만들어 보는 접근을 N 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_LEARN_SCRIBE_COMPARE_RECORDS | 기록 대조 배우기 | LEARN | T | 1 | 여러 기록의 작성 시기와 출처를 대조하고 확인되지 않은 부분을 표시한다. | 기록의 작성 시기와 출처를 대조하고 확인되지 않은 내용을 구분하는 접근을 T 방향으로 해석한다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_REST_FRIEND | 친구와 쉬기 | REST_FRIEND | E | 1 | 친구와 여유롭게 시간을 보내며 서로의 이야기를 듣고 쉰다. | 친구와 함께 시간을 보내며 쉬는 회복 방식의 선택을 E 방향으로 해석한다. 친구의 이름이나 추가 XP 종류에 따라 별도 MBTI를 부여하지 않는다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_REST_FRIEND_URIYA | 우리야 | REST_FRIEND | E | 1 | 우리야와 나란히 걸으며 서로 편한 속도에 걸음을 맞춘다. | 친구와 함께 시간을 보내며 쉬는 회복 방식의 선택을 E 방향으로 해석한다. 친구의 이름이나 추가 XP 종류에 따라 별도 MBTI를 부여하지 않는다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_REST_FRIEND_DEBORAH | 드보라 | REST_FRIEND | E | 1 | 드보라와 돗자리를 펴고 간식을 나누며 느긋하게 쉰다. | 친구와 함께 시간을 보내며 쉬는 회복 방식의 선택을 E 방향으로 해석한다. 친구의 이름이나 추가 XP 종류에 따라 별도 MBTI를 부여하지 않는다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |
+| ACT_REST_FRIEND_TIMOTHY | 디모데 | REST_FRIEND | E | 1 | 디모데와 차를 나눠 마시며 번갈아 이야기를 듣고 잠시 쉰다. | 친구와 함께 시간을 보내며 쉬는 회복 방식의 선택을 E 방향으로 해석한다. 친구의 이름이나 추가 XP 종류에 따라 별도 MBTI를 부여하지 않는다. | Assets/_UDT3/Data/System/ActivityPlanCatalog.asset |

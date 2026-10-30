@@ -1,0 +1,146 @@
+등록된 코어 정의의 선택 전문. C02 이후를 현재 데모에서 모두 플레이하는 것으로 읽지 않는다. 현재 C01은v3, 기존 C01 Phase7은 저장 호환/역사 자료로 구별한다.
+
+## EV_CORE_C01 · 물이 넘친 날
+
+상태: demo_current_c01_v3
+
+| 단계/분기 | 선택 원문 | 기존 성향 | 제안 | 근거 | ID |
+| --- | --- | --- | --- | --- | --- |
+| responsibility_job / A | 막힌 물길을 뚫는다 | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C01_V3_RESP_A |
+| responsibility_job / B | 무너지는 길을 받친다 | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C01_V3_RESP_B |
+| responsibility_job / C | 필요한 짐을 나눠 보낸다 | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C01_V3_RESP_C |
+| responsibility_job / D | 들어오는 수레에 길을 알린다 | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C01_V3_RESP_D |
+| mbti_method / A | 풀 순서를 정해 차례로 손본다 | [{"axis": "AXIS_JP", "side": "J", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C01_V3_A_J |
+| mbti_method / A | 한 곳을 풀고 물을 보며 이어간다 | [{"axis": "AXIS_JP", "side": "P", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C01_V3_A_P |
+| mbti_method / B | 받칠 범위를 정해 차례로 놓는다 | [{"axis": "AXIS_JP", "side": "J", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C01_V3_B_J |
+| mbti_method / B | 한 곳을 받치고 상태를 보며 잇는다 | [{"axis": "AXIS_JP", "side": "P", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C01_V3_B_P |
+| mbti_method / C | 보낼 묶음과 순서를 먼저 정한다 | [{"axis": "AXIS_JP", "side": "J", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C01_V3_C_J |
+| mbti_method / C | 첫 묶음을 보내고 다음 것을 맞춘다 | [{"axis": "AXIS_JP", "side": "P", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C01_V3_C_P |
+| mbti_method / D | 알릴 순서와 대기 자리를 정한다 | [{"axis": "AXIS_JP", "side": "J", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C01_V3_D_J |
+| mbti_method / D | 첫 수레를 세우고 자리부터 맞춘다 | [{"axis": "AXIS_JP", "side": "P", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C01_V3_D_P |
+| stat_basic / A | [재주16] 지렛대로 굵은 가지를 빼낸다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C01_V3_A_BASIC:TAKE |
+| stat_basic / A | 남은 가지에 표시를 남기고 마무리한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C01_V3_A_BASIC:CONTINUE |
+| stat_deep / A | [재주28] 기존 핀과 가이드를 맞춘다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C01_V3_A_DEEP:TAKE |
+| stat_deep / A | 가지가 빠졌으니 여기서 마무리한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C01_V3_A_DEEP:CONTINUE |
+| stat_basic / B | [체력16] 들돌을 옮겨 밑부분을 더 받친다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C01_V3_B_BASIC:TAKE |
+| stat_basic / B | 받침과 표시를 두고 마무리한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C01_V3_B_BASIC:CONTINUE |
+
+## EV_CORE_C02 · 내 이름을 걸고
+
+상태: full18_catalog_schedule_connected_beyond_current_demo_end
+
+| 단계/분기 | 선택 원문 | 기존 성향 | 제안 | 근거 | ID |
+| --- | --- | --- | --- | --- | --- |
+| responsibility_job / A | 흔들리는 선반을 고정시켜 다시 물건을 놓아 쓸 수 있게 해야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C02_RESP_A |
+| responsibility_job / B | 상자를 나를 사람과 받을 사람, 정리할 사람의 몫을 나눠 작업이 막히지 않게 해야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C02_RESP_B |
+| responsibility_job / C | 새 물자가 들어오자마자 이어지도록 받을 자리와 곧 쓸 묶음을 정해야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C02_RESP_C |
+| responsibility_job / D | 바뀐 물건 위치를 적어, 오후에 일을 이어받는 사람이 바로 찾을 수 있게 전해야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C02_RESP_D |
+| mbti_method / A | 손볼 순서를 먼저 정하고, 고정점을 차례로 조인다. | [{"axis": "AXIS_JP", "side": "J", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C02_A_STYLE_J |
+| mbti_method / A | 가장 크게 흔들리는 곳부터 잡고, 반응을 보며 다음 고정점을 정한다. | [{"axis": "AXIS_JP", "side": "P", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C02_A_STYLE_P |
+| mbti_method / B | 나르기, 받기, 정리 중 막히는 역할부터 찾아 사람을 붙인다. | [{"axis": "AXIS_TF", "side": "T", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C02_B_STYLE_T |
+| mbti_method / B | 같은 일을 끝내되, 각 사람이 지금 감당하기 쉬운 몫과 부담을 보고 나눈다. | [{"axis": "AXIS_TF", "side": "F", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C02_B_STYLE_F |
+| mbti_method / C | 곧 쓸 물건을 사용하는 사람들과 상자를 하나씩 열어보며, 바로 쓸 묶음과 보관 묶음을 그 자리에서 나눈다. | [{"axis": "AXIS_EI", "side": "E", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C02_C_STYLE_E |
+| mbti_method / C | 입고표와 사용 계획으로 먼저 묶음을 가른 뒤, 애매한 상자만 사용하는 사람에게 가져가 확인한다. | [{"axis": "AXIS_EI", "side": "I", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C02_C_STYLE_I |
+| mbti_method / D | 인계할 위치와 주의점을 먼저 순서대로 정리해 한 번에 넘긴다. | [{"axis": "AXIS_JP", "side": "J", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C02_D_STYLE_J |
+| mbti_method / D | 다음 작업자가 먼저 묻는 곳부터 알려주고, 질문에 따라 필요한 정보를 이어준다. | [{"axis": "AXIS_JP", "side": "P", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C02_D_STYLE_P |
+| stat_basic / A | 가운데 선반판을 손상 없이 풀어 기존 한 칸 위 받침홈에 안정적으로 맞춘다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C02_A_CRAFT_BASIC:TAKE |
+| stat_basic / A | 지금 상태로 작업을 마무리한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C02_A_CRAFT_BASIC:CONTINUE |
+| stat_deep / A | 선반 칸 높이를 쉽게 바꿔 쓸 수 있도록 기존 홈과 판 맞물림을 손질한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C02_A_CRAFT_DEEP:TAKE |
+| stat_deep / A | 지금 만든 상태로 마무리한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C02_A_CRAFT_DEEP:CONTINUE |
+
+## EV_CORE_C03 · 빠진 노래
+
+상태: full18_catalog_schedule_connected_beyond_current_demo_end
+
+| 단계/분기 | 선택 원문 | 기존 성향 | 제안 | 근거 | ID |
+| --- | --- | --- | --- | --- | --- |
+| responsibility_job / BARD | 남아 있는 앞뒤 가락을 살려, 빠진 절을 채우지 않은 채 오늘 연습을 이어갈 새 가락을 만들어야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C03_RESP_BARD |
+| responsibility_job / MESSENGER | 단원들이 기억하는 가사 조각을 모아, 누가 무엇을 기억했는지 구분해 로다에게 정확히 전해야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C03_RESP_MESSENGER |
+| responsibility_job / LEADER | 로다가 정한 박자 안에서 각 파트가 알아볼 신호와 들어올 차례를 맞춰, 빈 절이 있어도 합주가 끊기지 않게 해야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C03_RESP_LEADER |
+| responsibility_job / ALCHEMIST | 물에 쉽게 번지지 않는 잉크를 만들어, 새로 적는 연습용 악보가 오래 읽히도록 해야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C03_RESP_ALCHEMIST |
+| mbti_method / BARD | 앞뒤 리듬과 음을 직접 변주해, 비어 있는 구간에 새 가락을 잇는다. | [{"axis": "AXIS_SN", "side": "S", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C03_BARD_STYLE_S |
+| mbti_method / BARD | 노래가 품은 분위기와 장면을 떠올려, 그 이미지에서 새 가락을 만든다. | [{"axis": "AXIS_SN", "side": "N", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C03_BARD_STYLE_N |
+| mbti_method / MESSENGER | 각 단원이 직접 기억한 단어·음·구간을 그대로 나눠 적는다. | [{"axis": "AXIS_SN", "side": "S", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C03_MESSENGER_STYLE_S |
+| mbti_method / MESSENGER | 여러 기억에서 반복되는 부분과 다른 부분을 묶어, 공통 범위가 보이게 정리한다. | [{"axis": "AXIS_SN", "side": "N", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C03_MESSENGER_STYLE_N |
+| mbti_method / LEADER | 파트 사이를 오가며 바로 반응을 듣고, 신호와 들어올 차례를 맞춘다. | [{"axis": "AXIS_EI", "side": "E", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C03_LEADER_STYLE_E |
+| mbti_method / LEADER | 한 번의 합주 흐름을 끝까지 본 뒤, 흔들린 지점만 골라 신호와 차례를 맞춘다. | [{"axis": "AXIS_EI", "side": "I", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C03_LEADER_STYLE_I |
+| mbti_method / ALCHEMIST | 연주자에게 시험 잉크를 바로 써보게 하고, 사용 반응에 맞춰 배합을 고친다. | [{"axis": "AXIS_EI", "side": "E", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C03_ALCHEMIST_STYLE_E |
+| mbti_method / ALCHEMIST | 시험지의 번짐과 마름을 먼저 비교한 뒤, 고른 잉크만 연주자에게 써보게 한다. | [{"axis": "AXIS_EI", "side": "I", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C03_ALCHEMIST_STYLE_I |
+| stat_basic /  | 창의16 · 새 간주 위에 짧은 두 성부의 무가사 화음을 얹어 전환을 한 단계 더 풍부하게 만든다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C03_BARD_BASIC:TAKE |
+| stat_basic /  | 지금 상태로 작업을 마무리한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C03_BARD_BASIC:CONTINUE |
+| stat_basic /  | 지식16 · 같은 시대 노래의 어휘와 후렴 용례를 대조해 기억 혼입 가능성만 표시한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C03_MESSENGER_BASIC:TAKE |
+| stat_basic /  | 지금 상태로 작업을 마무리한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C03_MESSENGER_BASIC:CONTINUE |
+
+## EV_CORE_C04 · 첫눈의 손님
+
+상태: full18_catalog_schedule_connected_beyond_current_demo_end
+
+| 단계/분기 | 선택 원문 | 기존 성향 | 제안 | 근거 | ID |
+| --- | --- | --- | --- | --- | --- |
+| responsibility_job / HEALER | 춥고 지친 손님에게 먹을 것과 쉴 자리를 마련하고, 다시 움직일 수 있는 상태인지 살펴야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C04_RESP_HEALER |
+| responsibility_job / GUARDIAN | 여관 입구의 얼음과 물기를 정리하고, 젖은 짐과 손님의 이동 자리를 나눠 더 다치지 않게 해야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C04_RESP_GUARDIAN |
+| responsibility_job / TRADER | 한정된 이불·땔감·음식을 밤사이 끊기지 않도록 필요한 양으로 나눠 준비해야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C04_RESP_TRADER |
+| responsibility_job / MESSENGER | 길이 막힌 사실과 손님이 머문다는 소식을, 마을에서 기다리는 사람에게 정확히 전해야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C04_RESP_MESSENGER |
+| mbti_method / HEALER | 손님에게 바로 상태를 물으며, 반응에 맞춰 다음 돌봄을 정한다. | [{"axis": "AXIS_EI", "side": "E", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C04_HEALER_STYLE_E |
+| mbti_method / HEALER | 표정·호흡·움직임을 먼저 살핀 뒤, 필요한 것만 물어 다음 돌봄을 정한다. | [{"axis": "AXIS_EI", "side": "I", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C04_HEALER_STYLE_I |
+| mbti_method / GUARDIAN | 입구·짐·이동 구역을 먼저 나눠, 정한 범위 안에서 지킨다. | [{"axis": "AXIS_JP", "side": "J", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C04_GUARDIAN_STYLE_J |
+| mbti_method / GUARDIAN | 지금 필요한 경계만 먼저 만들고, 사람과 눈의 움직임에 맞춰 범위를 바꾼다. | [{"axis": "AXIS_JP", "side": "P", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C04_GUARDIAN_STYLE_P |
+| mbti_method / TRADER | 밤까지 필요한 양을 먼저 나누고, 정한 시점마다 재고를 확인한다. | [{"axis": "AXIS_JP", "side": "J", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C04_TRADER_STYLE_J |
+| mbti_method / TRADER | 지금 가장 필요한 몫부터 내주고, 남은 양을 볼 때마다 다음 배분을 정한다. | [{"axis": "AXIS_JP", "side": "P", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C04_TRADER_STYLE_P |
+| mbti_method / MESSENGER | 길 상태·머무는 곳·다음 확인 시간을 항목별로 그대로 정리해 전한다. | [{"axis": "AXIS_SN", "side": "S", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C04_MESSENGER_STYLE_S |
+| mbti_method / MESSENGER | 누가 누구를 기다리는지 연결을 따라, 서로 필요한 소식을 묶어 전한다. | [{"axis": "AXIS_SN", "side": "N", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C04_MESSENGER_STYLE_N |
+| stat_basic /  | 공감16 · 현재 상황을 짧게 설명하고 호흡과 말 속도에 맞춰, 손님이 스스로 침상에서 쉴 수 있게 안정시킨다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C04_HEALER_BASIC:TAKE |
+| stat_basic /  | 지금 상태로 작업을 마무리한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C04_HEALER_BASIC:CONTINUE |
+
+## EV_CORE_C05 · 없어진 목적지
+
+상태: full18_catalog_schedule_connected_beyond_current_demo_end
+
+| 단계/분기 | 선택 원문 | 기존 성향 | 제안 | 근거 | ID |
+| --- | --- | --- | --- | --- | --- |
+| responsibility_job / MESSENGER | 사람들의 기억과 기록으로 확인한 배송지를 짐을 나를 사람에게 정확히 전하고, 잘못 들은 곳이 없는지 확인해야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C05_RESP_MESSENGER |
+| responsibility_job / TRADER | 목적지가 확인된 물자의 약속·수량·필요를 보고, 실제로 보낼 출고 묶음을 맞춰야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C05_RESP_TRADER |
+| responsibility_job / PROPHET | 지워진 라벨의 위치와 양상을 비교해, 다음으로 더 확인하거나 격리할 짐을 좁혀야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C05_RESP_PROPHET |
+| responsibility_job / LEADER | 배송지 확인·물자 분류·운송 확인의 역할과 결과를 넘길 순서를 맞춰야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C05_RESP_LEADER |
+| mbti_method / MESSENGER | 배송지 이름·확인 근거·미확인 부분을 짐마다 같은 표시로 붙여, 운송자에게 그대로 넘긴다. | [{"axis": "AXIS_TF", "side": "T", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C05_MESSENGER_STYLE_T |
+| mbti_method / MESSENGER | 같은 사실 범위를 지키되, 운송자가 적재와 이동을 결정할 때 필요한 목적지·주의점부터 묶어 전한다. | [{"axis": "AXIS_TF", "side": "F", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C05_MESSENGER_STYLE_F |
+| mbti_method / TRADER | 보내는 사람·받는 사람·운송자 앞에 묶음을 놓고, 빠진 조건을 바로 주고받으며 출고 묶음을 맞춘다. | [{"axis": "AXIS_EI", "side": "E", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C05_TRADER_STYLE_E |
+| mbti_method / TRADER | 약속·수량·재고를 한 출고안 안에서 끝까지 맞춘 뒤, 남은 빈칸만 당사자에게 확인한다. | [{"axis": "AXIS_EI", "side": "I", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C05_TRADER_STYLE_I |
+| mbti_method / PROPHET | 지워진 위치·모양·짐 종류를 하나씩 직접 비교한다. | [{"axis": "AXIS_SN", "side": "S", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C05_PROPHET_STYLE_S |
+| mbti_method / PROPHET | 여러 라벨에서 반복되는 지워짐의 연결과 순서를 찾아 다음 확인 범위를 잡는다. | [{"axis": "AXIS_SN", "side": "N", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C05_PROPHET_STYLE_N |
+| mbti_method / LEADER | 확인·분류·운송이 어디에서 막히는지 작업 순서와 빈자리를 보고, 필요한 역할부터 배치한다. | [{"axis": "AXIS_TF", "side": "T", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C05_LEADER_STYLE_T |
+| mbti_method / LEADER | 같은 세 일을 끝내되, 누가 이미 어떤 정보를 알고 있는지와 다음 인계를 이어갈 수 있는지를 보고 역할을 나눈다. | [{"axis": "AXIS_TF", "side": "F", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C05_LEADER_STYLE_F |
+| stat_basic /  | 직감30 · 남은 재고·다음 출발 시각·필수 기능을 보고, 지연이 생겼을 때 바로 바꿔 넣을 수 있는 예비 대체 묶음 하나를 미리 분리해 둔다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C05_TRADER_BASIC:TAKE |
+| stat_basic /  | 지금 상태로 작업을 마무리한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C05_TRADER_BASIC:CONTINUE |
+| stat_deep /  | 직감42 · 두 운송편의 여유와 출발 순서를 맞춰, 예비 묶음이 들어갈 우선 편을 미리 정한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C05_TRADER_DEEP:TAKE |
+| stat_deep /  | 예비 묶음만 준비한 상태로 마무리한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C05_TRADER_DEEP:CONTINUE |
+| stat_basic /  | 관찰30 · 종이 섬유의 긁힌 방향·라벨의 지워진 높이를 다시 비교해, 같은 방식으로 훼손됐을 가능성이 높은 묶음 하나를 추가 격리 표시한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C05_PROPHET_BASIC:TAKE |
+| stat_basic /  | 지금 상태로 작업을 마무리한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C05_PROPHET_BASIC:CONTINUE |
+
+## EV_CORE_C06 · 버려진 원정 쉼터
+
+상태: full18_catalog_schedule_connected_beyond_current_demo_end
+
+| 단계/분기 | 선택 원문 | 기존 성향 | 제안 | 근거 | ID |
+| --- | --- | --- | --- | --- | --- |
+| responsibility_job / PIONEER | 묵은 접근로의 막힌 구간을 정리하고, 돌아올 기준점을 남겨 다시 오갈 수 있게 해야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C06_RESP_PIONEER |
+| responsibility_job / ARTISAN | 전면 작업칸의 문과 받침을 손봐, 드나들고 장비를 둘 수 있는 범위를 다시 쓸 수 있게 해야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C06_RESP_ARTISAN |
+| responsibility_job / GUARDIAN | 들뜬 판재와 기울어진 부분을 확인해, 일행이 조사할 수 있는 범위와 들어가면 안 되는 곳을 나눠야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C06_RESP_GUARDIAN |
+| responsibility_job / ALCHEMIST | 젖는 면에 쓸 코팅액을 만들어, 비가 스미는 한 작업, 보관 자리를 임시로 다시 쓸 수 있게 해야 한다. | [] | [] | 선택한 역할과 직업 관심의 증거다. 제작/보호/교역/전달 업무를 성격 축으로 자동 치환하지 않는다. 직업 증거와 MBTI 방법 증거를 분리한다. | CHO_C06_RESP_ALCHEMIST |
+| mbti_method / PIONEER | 오늘 열 구간의 끝과 돌아올 기준점 세 곳을 먼저 정하고, 정한 범위 안에서 길을 낸다. | [{"axis": "AXIS_JP", "side": "J", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C06_PIONEER_STYLE_J |
+| mbti_method / PIONEER | 첫 막힘 뒤 바로 통과되는 한 구간을 열고, 새 지형이 드러날 때마다 다음 기준점을 세운다. | [{"axis": "AXIS_JP", "side": "P", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C06_PIONEER_STYLE_P |
+| mbti_method / ARTISAN | 문, 받침, 작업면을 하나씩 눌러보고 열어보며, 실제로 흔들리거나 닿는 손상 지점을 표시한다. | [{"axis": "AXIS_SN", "side": "S", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C06_ARTISAN_STYLE_S |
+| mbti_method / ARTISAN | 사람이 드나들고 장비를 놓는 순서를 그대로 따라가며, 한 구조의 문제가 다음 사용에 어디서 이어지는지 찾는다. | [{"axis": "AXIS_SN", "side": "N", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C06_ARTISAN_STYLE_N |
+| mbti_method / GUARDIAN | 조사 일행과 첫 구역들을 함께 돌아보며, 멈추거나 비켜서는 지점마다 조사 가능선을 바로 조정한다. | [{"axis": "AXIS_EI", "side": "E", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C06_GUARDIAN_STYLE_E |
+| mbti_method / GUARDIAN | 사람을 들이기 전 한 구역을 끝까지 살펴 기준선을 잡고, 꼭 필요한 지점만 일행과 다시 확인한다. | [{"axis": "AXIS_EI", "side": "I", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C06_GUARDIAN_STYLE_I |
+| mbti_method / ALCHEMIST | 젖는 속도, 표면 변화, 마르는 정도를 샘플마다 직접 비교한다. | [{"axis": "AXIS_SN", "side": "S", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C06_ALCHEMIST_STYLE_S |
+| mbti_method / ALCHEMIST | 재료가 젖고 마르는 흐름에서 반복되는 반응을 보고, 코팅 방향을 정한다. | [{"axis": "AXIS_SN", "side": "N", "style_state_weight": 1, "demo_ending_weight": 2}] | [] | 이미 Core StyleState에 기록하는 방법 선택이다. 기존 관찰값을 한 번만 사용하고 생활 선택 증거 표에 재등록해 이중 가산하지 않는다. | CHO_C06_ALCHEMIST_STYLE_N |
+| stat_basic /  | 관찰30 · 낡은 표식 하나가 옛 통행선의 것인지 현재 지형과 대조해, 후속 사람이 확인할 수 있는 보조 표식으로 연결한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C06_PIONEER_BASIC:TAKE |
+| stat_basic /  | 지금 상태로 작업을 마무리한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C06_PIONEER_BASIC:CONTINUE |
+| stat_deep /  | 관찰42 · 이어지는 옛 표식 간격을 맞춰, 처음 오는 사람도 지금 열린 길을 따라갈 보조 표시를 남긴다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C06_PIONEER_DEEP:TAKE |
+| stat_deep /  | 지금 만든 상태로 마무리한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C06_PIONEER_DEEP:CONTINUE |
+| stat_basic /  | 체력30 · 큰 판재를 안정된 보관 위치로 옮겨 기존 안전선을 바꾸지 않은 채 조사 가능 통행 폭을 한 구간 넓힌다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C06_GUARDIAN_BASIC:TAKE |
+| stat_basic /  | 지금 상태로 작업을 마무리한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C06_GUARDIAN_BASIC:CONTINUE |
+| stat_basic /  | 창의30 · 같은 안전 재료 안에서 남은 소량 샘플의 점성을 조정해 모서리 한 곳에만 쓰는 작은 보강 배합을 만들고 동일 물 시험을 통과시킨다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C06_ALCHEMIST_BASIC:TAKE |
+| stat_basic /  | 지금 상태로 작업을 마무리한다. | [] | [] | 능력치 문턱과 이전 수행에 의해 선택 가능 여부가 달라진다. 추가 수행/마무리를 성향으로 점수화하면 능력치·최적화·재도전 의도를 성격으로 오해한다. | GATE_C06_ALCHEMIST_BASIC:CONTINUE |
+

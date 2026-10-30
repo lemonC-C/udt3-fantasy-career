@@ -1,0 +1,99 @@
+{
+  "review_date": "2026-10-28",
+  "scope": "Nine rendered scenes were visually inspected at frame zero and one or more high-change phases. ACT_VISIT_GENERIC source PNG was additionally reopened to distinguish an existing edge artifact from an animation defect. This is still-frame visual review, not continuous video playback or Unity integration verification.",
+  "scene_count": 9,
+  "game_applied": false,
+  "configuration_changes": false,
+  "summary": "Small scene-specific hand, prop and head motion is visible in all nine comparisons. No new obvious clipped silhouettes, tears or doubled outlines were seen. Static doors, tables, baskets, boards and landscape props do not show obvious large deformation in the inspected phases.",
+  "existing_source_observations": [
+    {
+      "id": "ACT_VISIT_GENERIC",
+      "observation": "Red edge remnants are visible around the doorway top and left outline on a dark background. The same remnants were confirmed in the original source PNG; they were not introduced by the motion shader.",
+      "source_confirmed": true,
+      "changed": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ART_VISIT_CONVERSATION",
+      "viewed_frames": ["000", "010", "015"],
+      "peak_inspected": "010",
+      "observed": "The raised greeting hand shifts and both heads change subtly; the chairs and doorway remain visually stable.",
+      "new_visible_tearing": false,
+      "visible_clipping": false,
+      "status": "PASS"
+    },
+    {
+      "id": "ACT_VISIT_GENERIC",
+      "viewed_frames": ["000", "010", "015"],
+      "peak_inspected": "010",
+      "observed": "The greeting hands change pose, with no apparent breaks at the shoulders. Door structure retains its appearance. Existing red edge remnants are documented separately.",
+      "new_visible_tearing": false,
+      "visible_clipping": false,
+      "status": "PASS_MOTION_WITH_EXISTING_SOURCE_ARTIFACT"
+    },
+    {
+      "id": "ART_REST_FRIEND_WALK",
+      "viewed_frames": ["000", "030"],
+      "peak_inspected": "030",
+      "observed": "The heads and upper bodies alternate rhythm while the conversation hand changes. Feet and ground are preserved; this is a walking-pose cinemagraph rather than a full gait cycle.",
+      "new_visible_tearing": false,
+      "visible_clipping": false,
+      "status": "PASS"
+    },
+    {
+      "id": "ART_REST_FRIEND_PICNIC",
+      "viewed_frames": ["000", "015"],
+      "peak_inspected": "015",
+      "observed": "Fruit-holding hands change position in opposite directions, with small head changes. Picnic basket and blanket remain visually stable.",
+      "new_visible_tearing": false,
+      "visible_clipping": false,
+      "status": "PASS"
+    },
+    {
+      "id": "ART_REST_FRIEND_TEA",
+      "viewed_frames": ["000", "015"],
+      "peak_inspected": "015",
+      "observed": "The right raised arm changes more visibly than in the initial tea study, with small head changes and steam. Cups, teapot and table retain their appearance.",
+      "new_visible_tearing": false,
+      "visible_clipping": false,
+      "status": "PASS"
+    },
+    {
+      "id": "ART_REST_FRIEND_BOARD_GAME",
+      "viewed_frames": ["000", "015"],
+      "peak_inspected": "015",
+      "observed": "The central player's hand shifts and surrounding heads change subtly. The board and pieces retain connected silhouettes; there is no claim of a complete piece-moving turn.",
+      "new_visible_tearing": false,
+      "visible_clipping": false,
+      "status": "PASS"
+    },
+    {
+      "id": "ART_EXPLORE_GENERIC",
+      "viewed_frames": ["000", "015"],
+      "peak_inspected": "015",
+      "observed": "The held map tilts and lifts, with a small head change. Tree, stones and ground retain their appearance.",
+      "new_visible_tearing": false,
+      "visible_clipping": false,
+      "status": "PASS"
+    },
+    {
+      "id": "ART_QUEST_GENERIC",
+      "viewed_frames": ["000", "015"],
+      "peak_inspected": "015",
+      "observed": "The quest sheet and answering hand shift, with small head changes. Basket, carried items and counter remain visually stable.",
+      "new_visible_tearing": false,
+      "visible_clipping": false,
+      "status": "PASS"
+    },
+    {
+      "id": "ART_COOPERATION_GENERIC",
+      "viewed_frames": ["000", "010", "030"],
+      "peak_inspected": "030",
+      "observed": "Both working hands and heads change modestly. Box, tabletop and spare parts retain their connected outlines. This is a small assembly gesture, not a completed construction sequence.",
+      "new_visible_tearing": false,
+      "visible_clipping": false,
+      "status": "PASS"
+    }
+  ]
+}

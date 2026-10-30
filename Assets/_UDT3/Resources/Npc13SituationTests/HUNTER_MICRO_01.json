@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_HUNTER_MICRO_01",
+  "npcId": "NPC_HUNTER",
+  "activityId": "ACT_VISIT_HUNTER",
+  "openingNodeId": "N_HUNTER_MICRO_01_BODY",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_HUNTER_FIRST_VISIT",
+  "situationTitle": "도구가 멈춘 자리",
+  "situationText": "[사용 조건]\n같은 반달 두 번째 실제 방문. 같은 날 두 번째라고 가정하지 않는다. 감상 자체로 별도 XP·Gold·Trust를 지급하지 않는다. Stage 0 이상. 안전한 공개 작업공간.\n에단이 장비를 보관한 뒤 빈 걸상을 가리킨다.\n저기.\n고맙습니다.\n에단이 보관함을 닫고 문밖의 흙을 쓸어낸다.",
+  "requiredVisitOrdinal": 2,
+  "nodes": [
+    {
+      "nodeId": "N_HUNTER_MICRO_01_BODY",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "에단이 장비를 보관한 뒤 빈 걸상을 가리킨다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HUNTER",
+          "speakerLabel": "에단",
+          "text": "저기."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "고맙습니다."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "에단이 보관함을 닫고 문밖의 흙을 쓸어낸다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "ETHAN-M01",
+    "sourceTextSha256": "ecec4b0fcaa5eb803c9b4623b4d5c6ee489fa0e4dbccb3a5d4d31ddbe03615e6",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

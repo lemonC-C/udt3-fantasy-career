@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_STOREKEEPER_STAGE0_ROUTINE_B",
+  "npcId": "NPC_STOREKEEPER",
+  "activityId": "ACT_VISIT_STOREKEEPER",
+  "openingNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_B_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_STOREKEEPER_FIRST_VISIT",
+  "situationTitle": "같아 보이는 자루",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n비슷한 자루에 서로 다른 끈이 묶여 있다.\n겉은 같아도 나갈 곳이 달라.\n같이 놓아도 표시는 나눠야 해.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_B_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "비슷한 자루에 서로 다른 끈이 묶여 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "겉은 같아도 나갈 곳이 달라."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "같이 놓아도 표시는 나눠야 해."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_B_CHOICE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_B_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_STOREKEEPER_STAGE0_ROUTINE_B_OPTION_01",
+          "text": "받을 사람이 기다리고 있겠네요.",
+          "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_B_REPLY_01"
+        },
+        {
+          "choiceId": "CH_STOREKEEPER_STAGE0_ROUTINE_B_OPTION_02",
+          "text": "색깔을 못 알아보면 어떡해요?",
+          "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_B_REPLY_02"
+        },
+        {
+          "choiceId": "CH_STOREKEEPER_STAGE0_ROUTINE_B_OPTION_03",
+          "text": "저 끈들은 직접 고르셨어요?",
+          "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_B_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_B_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "받을 사람이 기다리고 있겠네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "응. 누구 몫인지 알면 늦기 전에 챙길 수 있지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "물건만 보는 일은 아니야."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_B_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "색깔을 못 알아보면 어떡해요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "글씨도 같이 있어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "어느 하나만 알아봐야 찾는 방식은 불편하니까."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_B_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "저 끈들은 직접 고르셨어요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "남는 것 중에 구분 잘 되는 걸 골랐지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "예쁜 순서는 아니고, 헷갈리지 않는 순서야."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_B_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "요안나가 목적지 표를 바깥으로 돌린다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "JOANNA-S0B",
+    "sourceTextSha256": "787c0c9f46f03453c946e95d1bfefac8b87bb4dc44cdc27cfd88ddd1bd1e594b",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

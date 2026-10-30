@@ -1,0 +1,222 @@
+{
+  "scope": "Independent read-only inspection of pruned clone during build; no Unity execution or project writes.",
+  "prunerStatus": "PRUNE_PASS",
+  "checks": [
+    {
+      "name": "All fourteen scenes retained",
+      "passed": true,
+      "evidence": [
+        "Assets/_UDT3/Scenes/GameFlow/00_Boot.unity",
+        "Assets/_UDT3/Scenes/GameFlow/01_Title.unity",
+        "Assets/_UDT3/Scenes/GameFlow/02_CharacterCreation.unity",
+        "Assets/_UDT3/Scenes/GameFlow/03_Prologue.unity",
+        "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity",
+        "Assets/_UDT3/Scenes/InGame/10_Home.unity",
+        "Assets/_UDT3/Scenes/InGame/11_Visit.unity",
+        "Assets/_UDT3/Scenes/InGame/12_Results.unity",
+        "Assets/_UDT3/Scenes/InGame/13_CoreEvents.unity",
+        "Assets/_UDT3/Scenes/InGame/14_Combat.unity",
+        "Assets/_UDT3/Scenes/InGame/15_Exploration.unity",
+        "Assets/_UDT3/Scenes/InGame/16_Quests.unity",
+        "Assets/_UDT3/Scenes/InGame/17_SeasonEvents.unity",
+        "Assets/_UDT3/Scenes/InGame/18_ReturnEvents.unity"
+      ]
+    },
+    {
+      "name": "Receipt protection checks",
+      "passed": true,
+      "evidence": {
+        "dryRun": false,
+        "keepSummer": true,
+        "removeWinterLife": true,
+        "manuscriptsUnchanged": true,
+        "stableCatalogReferencesUnchanged": true,
+        "allNpcPortraitsPreserved": true,
+        "activitySpringBackgroundsPreserved": true,
+        "pastureBattlePreserved": true,
+        "buildScenesUnchanged": true
+      }
+    },
+    {
+      "name": "No unexpected removed dependency category",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "All explicitly checked demo resource paths exist",
+      "passed": true,
+      "evidence": [
+        "Prologue/ReturnDayContent",
+        "Prologue/ReturnDayPortraits",
+        "ActivityPresentationMedia",
+        "ExplorationMusic",
+        "EncounterPresentationMedia",
+        "Combat/DemoFlow",
+        "Combat/DemoCombatAudio",
+        "Combat/BattleGuide",
+        "CombatTests/SproutV05",
+        "CombatTests/PrototypeV05",
+        "Combat/ExplorationSproutActions",
+        "CoreEvents/C01_SequentialV3",
+        "DialogueAdvanceAudio",
+        "Combat/DemoFirstEncounter",
+        "Combat/OwnerStatConversionV1"
+      ]
+    },
+    {
+      "name": "Exploration unavailable in demo",
+      "passed": true,
+      "evidence": {
+        "demo": true,
+        "explorationAvailable": false
+      }
+    },
+    {
+      "name": "Pasture music is non-null and resolves to retained track",
+      "passed": true,
+      "evidence": {
+        "reference": {
+          "fileID": 8300000,
+          "guid": "df94c8ad249343fc965ad3b16fe574a7",
+          "type": 3
+        },
+        "asset": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\Project\\Assets\\_UDT3\\Audio\\Bgm\\Exploration_v01\\초장 배틀.mp3"
+      }
+    },
+    {
+      "name": "Battle music lookup retains primary field, not just fallback",
+      "passed": true,
+      "evidence": "DemoCombatFlow.cs:351 uses ExplorationMusic.pastureBattle whenever the palette exists; the retained field is non-null."
+    },
+    {
+      "name": "Battle and C01 backgrounds resolve",
+      "passed": true,
+      "evidence": {
+        "battle": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\Project\\Assets\\_UDT3\\Art\\BG\\Battle\\01.png",
+        "EV_CORE_C01": "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\Project\\Assets\\_UDT3\\Art\\BG\\CoreEvent\\c01.png"
+      }
+    },
+    {
+      "name": "All manuscripts are byte-identical independently of receipt",
+      "passed": true,
+      "evidence": {
+        "count": 380,
+        "changed": []
+      }
+    },
+    {
+      "name": "Catalogs preserve every field except intended autumn/winter references",
+      "passed": true,
+      "evidence": {
+        "catalogs": [
+          {
+            "asset": "Assets/_UDT3/Resources/Prologue/ReturnDayPortraits.asset",
+            "changedLeafFields": 78
+          },
+          {
+            "asset": "Assets/_UDT3/Data/System/NpcPresentationMedia.asset",
+            "changedLeafFields": 78
+          },
+          {
+            "asset": "Assets/_UDT3/Data/System/NpcPresentationMedia.ReleaseReference.asset",
+            "changedLeafFields": 78
+          },
+          {
+            "asset": "Assets/_UDT3/Resources/ActivityPresentationMedia.asset",
+            "changedLeafFields": 24
+          },
+          {
+            "asset": "Assets/_UDT3/Data/System/GameFlowBgm.asset",
+            "changedLeafFields": 6
+          }
+        ],
+        "unexpectedChanges": []
+      }
+    },
+    {
+      "name": "All non-null spring and summer catalog references resolve",
+      "passed": true,
+      "evidence": {
+        "count": 94,
+        "nonNullCount": 88,
+        "authoredNullCount": 6,
+        "unresolved": []
+      }
+    },
+    {
+      "name": "Every prologue background resolves",
+      "passed": true,
+      "evidence": [
+        "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\Project\\Assets\\_UDT3\\Art\\BG\\Prologue\\01.png",
+        "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\Project\\Assets\\_UDT3\\Art\\BG\\Prologue\\02.png",
+        "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\Project\\Assets\\_UDT3\\Art\\BG\\Prologue\\03.png",
+        "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\Project\\Assets\\_UDT3\\Art\\BG\\Prologue\\04_wall_of_names_khata_v3.png",
+        "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\Project\\Assets\\_UDT3\\Art\\BG\\Prologue\\05_erased_name_closeup_v3.png",
+        "D:\\CodexData\\temp\\UDT3-Sites-Web-20261019\\Project\\Assets\\_UDT3\\Art\\BG\\Prologue\\06.png"
+      ]
+    },
+    {
+      "name": "No other resource paths removed",
+      "passed": true,
+      "evidence": {
+        "checkedResourcePaths": 630,
+        "missing": []
+      }
+    },
+    {
+      "name": "No new unexpected missing literal resource lookups",
+      "passed": true,
+      "evidence": [
+        {
+          "source": "Assets\\_UDT3\\Scripts\\Debug\\NpcManuscriptBrowser.cs",
+          "resource": "ManuscriptReview/NpcCatalog"
+        },
+        {
+          "source": "Assets\\_UDT3\\Scripts\\ExplorationPreview\\ExplorationTilemapPreview.cs",
+          "resource": "Exploration/WhiteMannequin"
+        }
+      ]
+    },
+    {
+      "name": "Excluded review and exploration-preview components absent from build scenes",
+      "passed": true,
+      "evidence": []
+    }
+  ],
+  "risks": [],
+  "notes": [
+    "Unity saves materialized missing legacy NPC fields as their current C# defaults: expressions=[], characterName=null, relationshipFaceCrop=(.25,.035,.5,.25). These are normalized only when absent in serialized input; no existing value is ignored.",
+    "Five remaining Exploration-name dependencies are intentional: traveler artwork, pasture battle BGM, shared sprout actions, the retained music palette, and the required exploration UI host scene.",
+    "Exploration/WhiteMannequin is unavailable after pruning. Its only runtime loader belongs to ExplorationTilemapPreview; demo entry points reject EXPLORE. Re-enabling exploration requires restoring excluded themes/shader/music.",
+    "ManuscriptReview/NpcCatalog is unavailable after pruning. Its source-reader component is absent from all build scenes and is created by an Editor-only review menu.",
+    "Spring and summer references are preserved. C01 begins in May second half; retreat/faint aftermath advances to June first half before ending.",
+    "This checks serialized content, GUID resolution and resource paths. Browser rendering, audio playback and final build inclusion still need runtime validation."
+  ],
+  "removedDependencyGroups": {
+    "autumn_or_winter_life_background": 30,
+    "disabled_exploration_visual_or_theme": 64,
+    "disabled_exploration_music": 11,
+    "autumn_or_winter_life_music": 2,
+    "authoring_review_catalog": 1
+  },
+  "removedDependencyCount": 108,
+  "remainingExplorationDependencies": [
+    "Assets/_UDT3/Art/Exploration/EastPasture_v01/traveler.png",
+    "Assets/_UDT3/Audio/Bgm/Exploration_v01/초장 배틀.mp3",
+    "Assets/_UDT3/Resources/Combat/ExplorationSproutActions.json",
+    "Assets/_UDT3/Resources/ExplorationMusic.asset",
+    "Assets/_UDT3/Scenes/InGame/15_Exploration.unity"
+  ],
+  "missingLiteralResourceLookups": [
+    {
+      "source": "Assets\\_UDT3\\Scripts\\Debug\\NpcManuscriptBrowser.cs",
+      "resource": "ManuscriptReview/NpcCatalog"
+    },
+    {
+      "source": "Assets\\_UDT3\\Scripts\\ExplorationPreview\\ExplorationTilemapPreview.cs",
+      "resource": "Exploration/WhiteMannequin"
+    }
+  ],
+  "status": "PASS",
+  "failedChecks": []
+}

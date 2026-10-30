@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-17",
+  "title": "C01 원고 담당 → Unity 구현 담당 대화 인계",
+  "userInstructionExcerpt": "좋아. 일단 괜찮은 것 같아. 지금 실제 유니티 구현은 다른 대화에서 하고 있어. 그래서 지금 대화에서는 플레이 테스트보다 최대한 코어이벤트의 스토리와 선택지, 그러니까 나레이션과 대사, 선택지 문구를 설계하는대만 신경써줘.",
+  "userFeedback": {
+    "quote": "좋아. 일단 괜찮은 것 같아.",
+    "interpretation": "C01 시범 구성에 대한 1차 긍정 의견",
+    "finalApprovalAdded": false
+  },
+  "scope": {
+    "thisConversation": "코어이벤트 스토리·상황·나레이션·대사·선택지·분기 대사 설계",
+    "implementationConversation": "사용자가 지정한 다른 대화: Unity 구현·실행 검사·빌드·본편 통합",
+    "implementationConversationId": null,
+    "noNewCoreProducedInThisUpdate": true,
+    "noNewExecutionEvidenceInThisUpdate": true
+  },
+  "notion": {
+    "g1": "https://app.notion.com/p/3fc5072731a78106aba2d2d370b3d321",
+    "g2": "https://app.notion.com/p/3fc5072731a7817294b8d9c7e7a387e2",
+    "workflow": "https://app.notion.com/p/3fc5072731a781049125e7dd1e6cbd53"
+  },
+  "copyableHandoff": "코어이벤트 원고 담당 대화에서 만든 C01 개편 검토본을 먼저 확인해줘. Unity 구현은 지금 이 대화에서 계속하고, 원고 담당 대화는 스토리·나레이션·대사·선택지 문구 설계에 집중한다.\n\n기준 문서\n- C01 원고·전체 설계(G1 승인본): https://app.notion.com/p/3fc5072731a78106aba2d2d370b3d321\n- C01 플레이 검토 기록·인계 내용(G2): https://app.notion.com/p/3fc5072731a7817294b8d9c7e7a387e2\n- 기준 원고: N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\C01_review_draft.json\n- 실행 파일·검사 기록의 진입점: N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G2_20261017\\review_package.json\n- Unity 검토 씬: D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scenes\\C01ReworkG2Review.unity\n- 런타임 원고: D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\CoreRework\\C01_G1.json\n- 구현 소스: D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scripts\\Rework\\\n\nC01의 흐름은 상황 제시 → 책임 선택1회 → 방법 선택1회 → 능력에 맞는 실제 수행·결과 → 이름 교환 → 다음 관련 만남의 기억이다. 본편 읽기는 이름 인지 상태에 따라19/21회이며, 설정·후속 방문 입력은 이 수치 밖이다. 역할·능력 결과와 J/P를 합친14조합, 이름 상태까지28경로다. 선택한 의도와 실제 수행 기록, 이름 인지, 후속 기억이 맞물리는 설계를 확인해줘.\n\n검토 당시 Unity Editor에서28경로+수행제한2경로,3해상도,저장재개6지점,후속14변형을 검사했다. 표시 수정 후에는 대표8경로와59장 캡처를 별도로 확인했다. Windows 실행은 A/J/DEEP/이름 미소개1경로의 본문21읽기·2선택·저장재개1회·후속2읽기만 확인했다.\n\n능력10/16/28은 검토 조건이고 정상 육성 도달의 증거는 아니다. 다음 만남은 전용 재현이며 본편 생활 일정 통합은 별도다. 임시 도형 연출이고 새 XP·Gold·Trust·카드 지급은0이다. 기존 S/N·T/F 기록과 새 J/P 관찰의 버전 분리도 확인해줘.\n\n내 의견은 “일단 괜찮은 것 같아”라는1차 긍정 평가다. 현재 작업 내용을 보존하면서 검토본과 현재 구현의 차이·충돌·미연결 항목을 먼저 정리해줘. 의미가 달라지는 대사·선택지나 추가 원고가 필요하면 원고 담당 대화에 전달할 구체적인 수정 요청으로 정리해줘.",
+  "notionUpdateSection": "## 0. 최신 의견·대화별 담당과 인계 — 2026-10-17\n\n기준일: <mention-date start=\"2026-10-17\"/>.\n\n사용자 의견: **“좋아. 일단 괜찮은 것 같아.”** C01 시범 구성에 대한 1차 긍정 의견으로 기록합니다. G1 전체 설계·C01 원고의 기존 승인은 유지하며, 이번 의견을 본편 통합 완료·전체 개편 승인·재미 검증 완료로 확대하지 않습니다.\n\n사용자는 실제 Unity 구현을 다른 대화에서 진행 중이라고 명시했습니다. **이 대화는 코어이벤트의 스토리·상황·나레이션·대사·선택지 문구와 선택별 분기 대사 설계에 집중합니다.**\n\n<table fit-page-width=\"true\" header-row=\"true\">\n<tr><td>담당</td><td>앞으로의 범위</td><td>완료·검토 기준</td></tr>\n<tr><td>원고 담당 대화 — 현재 대화</td><td>메인 스토리 인과,13NPC·세 친구의 성격·인지, 상황 서술, 대사, 선택·분기 문구, 선택 뒤 드러날 성과와 다음 만남의 대본</td><td>원고 완성 → 작가·기획자 관점의 문구·흐름 검수 → 사용자 원고 검토·승인</td></tr>\n<tr><td>Unity 구현 담당 대화 — 사용자 지정 다른 대화</td><td>현재 구현과 검토본 대조, 표시·입력·능력·보상·기록·저장 연결, 본편 생활 일정 통합, 실행 검사·빌드</td><td>현재 작업본에서 확인한 구현·실행 증거. 원고 검토와 별도 집계</td></tr>\n<tr><td>연결 방식</td><td>기준 원고·버전·실제 수행 조건을 전달하고 구현 중 필요한 문구·인과 수정 요청을 되돌려 받음</td><td>대사의 의미가 달라지면 원고 변경점을 기록. 기존 검토본의 통과 결과를 새 구현에 자동 승계하지 않음</td></tr>\n</table>\n\n아래 실행 결과는 **이전에 제작한 별도 G2 검토본 당시의 증거**입니다. 다른 대화의 현재 본편 구현 상태를 뜻하지 않습니다. 이번 기록·인계 작업에서는 새 코어 원고를 제작하거나 새로운 실행 검사를 추가하지 않았습니다.\n\n진척은 기존100점 기준선을 유지합니다. 기록 정리·인계에는 제작 점수를 추가하지 않습니다. 원고 담당 기준 **WF02 40% · 전체 제작31% · 제작물 승인23%**이며, 구현 담당 대화의 최신 진척은 아직 이 기록에 반영하지 않았습니다.\n\n### C01 인계에서 반드시 이어갈 내용\n\n- 기준 원고: G1 승인 C01 v1 / C01_REWORK_G1_v1. 승인 원본 SHA-256: 3027aabb5553a7b6219b74105df4d9ec68a0a763f88bbc3ba394b6dd99dfd09d.\n- 네 책임과 J/P 두 방법, 실제 수행에 맞는14결과 조합, 이름 인지 여부에 따른28경로를 보존합니다. 본편 읽기19/21회와 결정2회는 후속 방문·설정 입력과 구분합니다.\n- 선택 의도 → 실제 수행 → 성과·반응 → 이름 교환 → 다음 만남의 기억이 맞아야 합니다. 수행하지 않은 일을 감사·회상에 넣지 않는 것이 대본의 핵심입니다.\n- 검토 조건10/16/28과 정상 성장 도달, 전용 후속 방문과 실제 생활 일정 통합을 구별합니다. 새 XP·Gold·Trust·카드 자동 지급0인 C01 시범 기준도 인계합니다.\n- 작가 관점의 남은 질문:19/21회 읽기의 피로, 친구·가이오의 개성, 이름을 기억하는 감정의 여운.\n- 기획 관점의 남은 질문: 두 방법의 차이가 문구·기호를 넘어 체감되는가, 선택 뒤 성과와 다음 만남이 보람으로 느껴지는가.\n- 비차단 사항: C 운반 결과의 짧은 고립 줄바꿈, Windows 실행의 미사용 Bloom·종료 자원 경고. 상세는 기존 검사 기록을 참조합니다.\n\n### 구현 담당 대화에 붙여넣을 문구\n\n```text\n코어이벤트 원고 담당 대화에서 만든 C01 개편 검토본을 먼저 확인해줘. Unity 구현은 지금 이 대화에서 계속하고, 원고 담당 대화는 스토리·나레이션·대사·선택지 문구 설계에 집중한다.\n\n기준 문서\n- C01 원고·전체 설계(G1 승인본): https://app.notion.com/p/3fc5072731a78106aba2d2d370b3d321\n- C01 플레이 검토 기록·인계 내용(G2): https://app.notion.com/p/3fc5072731a7817294b8d9c7e7a387e2\n- 기준 원고: N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\C01_review_draft.json\n- 실행 파일·검사 기록의 진입점: N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G2_20261017\\review_package.json\n- Unity 검토 씬: D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scenes\\C01ReworkG2Review.unity\n- 런타임 원고: D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\CoreRework\\C01_G1.json\n- 구현 소스: D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scripts\\Rework\\\n\nC01의 흐름은 상황 제시 → 책임 선택1회 → 방법 선택1회 → 능력에 맞는 실제 수행·결과 → 이름 교환 → 다음 관련 만남의 기억이다. 본편 읽기는 이름 인지 상태에 따라19/21회이며, 설정·후속 방문 입력은 이 수치 밖이다. 역할·능력 결과와 J/P를 합친14조합, 이름 상태까지28경로다. 선택한 의도와 실제 수행 기록, 이름 인지, 후속 기억이 맞물리는 설계를 확인해줘.\n\n검토 당시 Unity Editor에서28경로+수행제한2경로,3해상도,저장재개6지점,후속14변형을 검사했다. 표시 수정 후에는 대표8경로와59장 캡처를 별도로 확인했다. Windows 실행은 A/J/DEEP/이름 미소개1경로의 본문21읽기·2선택·저장재개1회·후속2읽기만 확인했다.\n\n능력10/16/28은 검토 조건이고 정상 육성 도달의 증거는 아니다. 다음 만남은 전용 재현이며 본편 생활 일정 통합은 별도다. 임시 도형 연출이고 새 XP·Gold·Trust·카드 지급은0이다. 기존 S/N·T/F 기록과 새 J/P 관찰의 버전 분리도 확인해줘.\n\n내 의견은 “일단 괜찮은 것 같아”라는1차 긍정 평가다. 현재 작업 내용을 보존하면서 검토본과 현재 구현의 차이·충돌·미연결 항목을 먼저 정리해줘. 의미가 달라지는 대사·선택지나 추가 원고가 필요하면 원고 담당 대화에 전달할 구체적인 수정 요청으로 정리해줘.\n```\n\n이 인계를 먼저 마친 뒤 다음 코어의 원고 제작으로 이어갑니다. C08·C11·C14·C18의 서로 다른 사건형이라는 기존 우선순위를 유지하되, 각 원고 검토와 Unity 구현·실행 검토를 대화별로 진행합니다. 이번 문서 갱신으로 다음 코어 제작에 착수한 것은 아닙니다.\n",
+  "progress": {
+    "basis": "기존 100점 기준선의 누적; 담당 분리와 문서 정리는 배점 추가 없음",
+    "activeWorkflow": "WF02",
+    "workflowProductionPercent": 40,
+    "overallProductionPercent": 31,
+    "overallApprovalPercent": 23
+  },
+  "sourceVersion": "C01_REWORK_G1_v1",
+  "approvedSourceSha256": "3027aabb5553a7b6219b74105df4d9ec68a0a763f88bbc3ba394b6dd99dfd09d",
+  "notionReadbackVerified": true,
+  "notionReadbackChecks": [{"id":"3fc50727-31a7-8172-94b8-d9c7e7a387e2","title":"🎮 G2 C01 플레이 검토본 v1 · 실제 실행과 작가·기획 검수 — 2026-10-17","scopeRecorded":true,"progress31":true,"approval23":true,"feedback":true,"handoff":true,"entry":true,"scene":true,"WindowsScope":true,"noNewWork":true},{"id":"3fc50727-31a7-8104-9125-e7dd1e6cbd53","title":"🔎 코어이벤트 C01~C18 비평·선택·보상·전면 개편 방향 — 2026-10-17","scopeRecorded":true,"progress31":true,"approval23":true},{"id":"3fc50727-31a7-8106-aba2-d2d370b3d321","title":"📝 G1 코어이벤트 개편 · 전체 설계와 C01 완성 검토본 v1 — 2026-10-17","scopeRecorded":true,"progress31":true,"approval23":true}]
+}

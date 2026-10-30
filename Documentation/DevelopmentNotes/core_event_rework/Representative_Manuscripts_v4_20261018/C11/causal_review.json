@@ -1,0 +1,1118 @@
+{
+  "status": "V4_REVIEW_STATIC_MANUSCRIPT_CAUSALITY_CHECK_NOT_RUNTIME_OR_PLAYER_TEST",
+  "event": "C11",
+  "date": "2026-10-18",
+  "allStaticChecksPassed": true,
+  "scope": [
+    "v3 C11 전체 JSON·TXT 및 제작/검수 부속파일",
+    "G1 game_blueprint /events/10",
+    "G1 story_cast_blueprint /eventIndex/9~11 · /c11MinimumEvidenceSet · actorKnowledgeContract·clueTimeline",
+    "12경로의 표시문 전체와 CHOICE 질문·원문·요구조건"
+  ],
+  "editorialDecisions": [
+    {
+      "link": "발견·조사이유·참석",
+      "findingBefore": "꾸러미가 갑자기 놓이고 왜 플레이어와 NPC가 함께 조사하는지 표시 부족",
+      "repair": "첫 나레이션에서 연락·회수·자료출처·동석을 밝히고 바룩의 부탁으로 책임선택의 목적을 연결. 도입 +1화면."
+    },
+    {
+      "link": "책임→방법→실제수행",
+      "findingBefore": "방법 질문은 JSON에 있으나 전문 TXT에서 빠지고 선택을 받은 자료 담당 반응이 약함",
+      "repair": "질문 exact 출력 및 기존 첫 수행문 교체. 역할을 맡으면 해당 NPC가 자료를 건네거나 펼치고 선택한 순서로 검사."
+    },
+    {
+      "link": "수행→공통발견",
+      "findingBefore": "요약판에 수치는 있으나 개별 근거 A~E와 별도 접수계통이 덜 보이고 바룩이 내용을 복창",
+      "repair": "자료창에 출처·합계·선후·미확정범위를 명시. 바룩은 전달자 설명이 필요하다는 반응만 남김."
+    },
+    {
+      "link": "기본산물→추가능력",
+      "findingBefore": "비교판·접수범위 같은 검토어휘가 산물의 모습을 가림",
+      "repair": "선·밑줄·빈칸으로 결과를 표시. 능력은 기존 비교행/기호풀이/기간경계표를 덧붙이며 핵심 발견은 선행."
+    },
+    {
+      "link": "결과→다음질문→후속인지",
+      "findingBefore": "보관 사본 실제 수신은 callback 메모에만 있고 마지막 나레이션은 꾸러미에 놓임만 표시",
+      "repair": "기존 마지막 나레이션을 역할별 NPC의 함께 읽기·사본 받기로 교체. 전 경로 실제 전달처·수령자 질문 유지."
+    }
+  ],
+  "routeReviews": [
+    {
+      "routeLabel": "TRADER/J/SKIP",
+      "status": "STATIC_TEXT_CAUSAL_REVIEW_COMPLETE_NOT_PLAYTESTED",
+      "oneBasedPagePositions": {
+        "자료발견과참석근거": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "책임질문": 5,
+        "방법질문": 6,
+        "선택한책임수락과첫수행": 7,
+        "전경로공통발견": 10,
+        "역할기본산물": 12,
+        "후속질문": 16,
+        "역할별실제사본인계": 17
+      },
+      "abilityChoiceTitles": [
+        "기본 대조가 끝났다. 더 확인할까?"
+      ],
+      "additionalOutput": [],
+      "editorialFinding": "조사 이유→책임·방법→실제 대조→출처가 보이는 공통 발견→기본산물→선택한 능력 산물→다음 질문→확인한 NPC에게 사본 인계가 해당 경로 표시문만으로 이어짐. 화면순서와 명시된 내용의 정적 검토이며 독자 이해·재미의 실증은 아님."
+    },
+    {
+      "routeLabel": "TRADER/J/BASIC",
+      "status": "STATIC_TEXT_CAUSAL_REVIEW_COMPLETE_NOT_PLAYTESTED",
+      "oneBasedPagePositions": {
+        "자료발견과참석근거": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "책임질문": 5,
+        "방법질문": 6,
+        "선택한책임수락과첫수행": 7,
+        "전경로공통발견": 10,
+        "역할기본산물": 12,
+        "후속질문": 19,
+        "역할별실제사본인계": 20
+      },
+      "abilityChoiceTitles": [
+        "기본 대조가 끝났다. 더 확인할까?"
+      ],
+      "additionalOutput": [
+        "예비 봉투의 정상 출고→수령→봉인 반납 비교행. 전체 단위 혼동과 본대 국소 차이를 구분."
+      ],
+      "editorialFinding": "조사 이유→책임·방법→실제 대조→출처가 보이는 공통 발견→기본산물→선택한 능력 산물→다음 질문→확인한 NPC에게 사본 인계가 해당 경로 표시문만으로 이어짐. 화면순서와 명시된 내용의 정적 검토이며 독자 이해·재미의 실증은 아님."
+    },
+    {
+      "routeLabel": "TRADER/P/SKIP",
+      "status": "STATIC_TEXT_CAUSAL_REVIEW_COMPLETE_NOT_PLAYTESTED",
+      "oneBasedPagePositions": {
+        "자료발견과참석근거": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "책임질문": 5,
+        "방법질문": 6,
+        "선택한책임수락과첫수행": 7,
+        "전경로공통발견": 10,
+        "역할기본산물": 12,
+        "후속질문": 16,
+        "역할별실제사본인계": 17
+      },
+      "abilityChoiceTitles": [
+        "기본 대조가 끝났다. 더 확인할까?"
+      ],
+      "additionalOutput": [],
+      "editorialFinding": "조사 이유→책임·방법→실제 대조→출처가 보이는 공통 발견→기본산물→선택한 능력 산물→다음 질문→확인한 NPC에게 사본 인계가 해당 경로 표시문만으로 이어짐. 화면순서와 명시된 내용의 정적 검토이며 독자 이해·재미의 실증은 아님."
+    },
+    {
+      "routeLabel": "TRADER/P/BASIC",
+      "status": "STATIC_TEXT_CAUSAL_REVIEW_COMPLETE_NOT_PLAYTESTED",
+      "oneBasedPagePositions": {
+        "자료발견과참석근거": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "책임질문": 5,
+        "방법질문": 6,
+        "선택한책임수락과첫수행": 7,
+        "전경로공통발견": 10,
+        "역할기본산물": 12,
+        "후속질문": 19,
+        "역할별실제사본인계": 20
+      },
+      "abilityChoiceTitles": [
+        "기본 대조가 끝났다. 더 확인할까?"
+      ],
+      "additionalOutput": [
+        "예비 봉투의 정상 출고→수령→봉인 반납 비교행. 전체 단위 혼동과 본대 국소 차이를 구분."
+      ],
+      "editorialFinding": "조사 이유→책임·방법→실제 대조→출처가 보이는 공통 발견→기본산물→선택한 능력 산물→다음 질문→확인한 NPC에게 사본 인계가 해당 경로 표시문만으로 이어짐. 화면순서와 명시된 내용의 정적 검토이며 독자 이해·재미의 실증은 아님."
+    },
+    {
+      "routeLabel": "PROPHET/J/SKIP",
+      "status": "STATIC_TEXT_CAUSAL_REVIEW_COMPLETE_NOT_PLAYTESTED",
+      "oneBasedPagePositions": {
+        "자료발견과참석근거": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "책임질문": 5,
+        "방법질문": 6,
+        "선택한책임수락과첫수행": 7,
+        "전경로공통발견": 10,
+        "역할기본산물": 12,
+        "후속질문": 16,
+        "역할별실제사본인계": 17
+      },
+      "abilityChoiceTitles": [
+        "기본 대조가 끝났다. 더 확인할까?"
+      ],
+      "additionalOutput": [],
+      "editorialFinding": "조사 이유→책임·방법→실제 대조→출처가 보이는 공통 발견→기본산물→선택한 능력 산물→다음 질문→확인한 NPC에게 사본 인계가 해당 경로 표시문만으로 이어짐. 화면순서와 명시된 내용의 정적 검토이며 독자 이해·재미의 실증은 아님."
+    },
+    {
+      "routeLabel": "PROPHET/J/BASIC",
+      "status": "STATIC_TEXT_CAUSAL_REVIEW_COMPLETE_NOT_PLAYTESTED",
+      "oneBasedPagePositions": {
+        "자료발견과참석근거": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "책임질문": 5,
+        "방법질문": 6,
+        "선택한책임수락과첫수행": 7,
+        "전경로공통발견": 10,
+        "역할기본산물": 12,
+        "후속질문": 20,
+        "역할별실제사본인계": 21
+      },
+      "abilityChoiceTitles": [
+        "기본 대조가 끝났다. 더 확인할까?",
+        "풀이한 줄의 기간도 확인할까?"
+      ],
+      "additionalOutput": [
+        "기호〃의 참조값6 해석. 미확인 기호1개 해소, 새 지급으로는 합산하지 않음."
+      ],
+      "editorialFinding": "조사 이유→책임·방법→실제 대조→출처가 보이는 공통 발견→기본산물→선택한 능력 산물→다음 질문→확인한 NPC에게 사본 인계가 해당 경로 표시문만으로 이어짐. 화면순서와 명시된 내용의 정적 검토이며 독자 이해·재미의 실증은 아님."
+    },
+    {
+      "routeLabel": "PROPHET/J/DEEP",
+      "status": "STATIC_TEXT_CAUSAL_REVIEW_COMPLETE_NOT_PLAYTESTED",
+      "oneBasedPagePositions": {
+        "자료발견과참석근거": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "책임질문": 5,
+        "방법질문": 6,
+        "선택한책임수락과첫수행": 7,
+        "전경로공통발견": 10,
+        "역할기본산물": 12,
+        "후속질문": 23,
+        "역할별실제사본인계": 24
+      },
+      "abilityChoiceTitles": [
+        "기본 대조가 끝났다. 더 확인할까?",
+        "풀이한 줄의 기간도 확인할까?"
+      ],
+      "additionalOutput": [
+        "기호〃의 참조값6 해석. 미확인 기호1개 해소, 새 지급으로는 합산하지 않음.",
+        "참조줄을 다음 배분기 머리로 위치시킨 기간 경계표. 앞 구간 합계에 가짜6몫을 더하지 않음. 다음 구간 실제 인계표를 후속자료로 지정."
+      ],
+      "editorialFinding": "조사 이유→책임·방법→실제 대조→출처가 보이는 공통 발견→기본산물→선택한 능력 산물→다음 질문→확인한 NPC에게 사본 인계가 해당 경로 표시문만으로 이어짐. 화면순서와 명시된 내용의 정적 검토이며 독자 이해·재미의 실증은 아님."
+    },
+    {
+      "routeLabel": "PROPHET/P/SKIP",
+      "status": "STATIC_TEXT_CAUSAL_REVIEW_COMPLETE_NOT_PLAYTESTED",
+      "oneBasedPagePositions": {
+        "자료발견과참석근거": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "책임질문": 5,
+        "방법질문": 6,
+        "선택한책임수락과첫수행": 7,
+        "전경로공통발견": 10,
+        "역할기본산물": 12,
+        "후속질문": 16,
+        "역할별실제사본인계": 17
+      },
+      "abilityChoiceTitles": [
+        "기본 대조가 끝났다. 더 확인할까?"
+      ],
+      "additionalOutput": [],
+      "editorialFinding": "조사 이유→책임·방법→실제 대조→출처가 보이는 공통 발견→기본산물→선택한 능력 산물→다음 질문→확인한 NPC에게 사본 인계가 해당 경로 표시문만으로 이어짐. 화면순서와 명시된 내용의 정적 검토이며 독자 이해·재미의 실증은 아님."
+    },
+    {
+      "routeLabel": "PROPHET/P/BASIC",
+      "status": "STATIC_TEXT_CAUSAL_REVIEW_COMPLETE_NOT_PLAYTESTED",
+      "oneBasedPagePositions": {
+        "자료발견과참석근거": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "책임질문": 5,
+        "방법질문": 6,
+        "선택한책임수락과첫수행": 7,
+        "전경로공통발견": 10,
+        "역할기본산물": 12,
+        "후속질문": 20,
+        "역할별실제사본인계": 21
+      },
+      "abilityChoiceTitles": [
+        "기본 대조가 끝났다. 더 확인할까?",
+        "풀이한 줄의 기간도 확인할까?"
+      ],
+      "additionalOutput": [
+        "기호〃의 참조값6 해석. 미확인 기호1개 해소, 새 지급으로는 합산하지 않음."
+      ],
+      "editorialFinding": "조사 이유→책임·방법→실제 대조→출처가 보이는 공통 발견→기본산물→선택한 능력 산물→다음 질문→확인한 NPC에게 사본 인계가 해당 경로 표시문만으로 이어짐. 화면순서와 명시된 내용의 정적 검토이며 독자 이해·재미의 실증은 아님."
+    },
+    {
+      "routeLabel": "PROPHET/P/DEEP",
+      "status": "STATIC_TEXT_CAUSAL_REVIEW_COMPLETE_NOT_PLAYTESTED",
+      "oneBasedPagePositions": {
+        "자료발견과참석근거": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "책임질문": 5,
+        "방법질문": 6,
+        "선택한책임수락과첫수행": 7,
+        "전경로공통발견": 10,
+        "역할기본산물": 12,
+        "후속질문": 23,
+        "역할별실제사본인계": 24
+      },
+      "abilityChoiceTitles": [
+        "기본 대조가 끝났다. 더 확인할까?",
+        "풀이한 줄의 기간도 확인할까?"
+      ],
+      "additionalOutput": [
+        "기호〃의 참조값6 해석. 미확인 기호1개 해소, 새 지급으로는 합산하지 않음.",
+        "참조줄을 다음 배분기 머리로 위치시킨 기간 경계표. 앞 구간 합계에 가짜6몫을 더하지 않음. 다음 구간 실제 인계표를 후속자료로 지정."
+      ],
+      "editorialFinding": "조사 이유→책임·방법→실제 대조→출처가 보이는 공통 발견→기본산물→선택한 능력 산물→다음 질문→확인한 NPC에게 사본 인계가 해당 경로 표시문만으로 이어짐. 화면순서와 명시된 내용의 정적 검토이며 독자 이해·재미의 실증은 아님."
+    },
+    {
+      "routeLabel": "MESSENGER/J/NONE",
+      "status": "STATIC_TEXT_CAUSAL_REVIEW_COMPLETE_NOT_PLAYTESTED",
+      "oneBasedPagePositions": {
+        "자료발견과참석근거": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "책임질문": 5,
+        "방법질문": 6,
+        "선택한책임수락과첫수행": 7,
+        "전경로공통발견": 10,
+        "역할기본산물": 12,
+        "후속질문": 15,
+        "역할별실제사본인계": 16
+      },
+      "abilityChoiceTitles": [],
+      "additionalOutput": [],
+      "editorialFinding": "조사 이유→책임·방법→실제 대조→출처가 보이는 공통 발견→기본산물→선택한 능력 산물→다음 질문→확인한 NPC에게 사본 인계가 해당 경로 표시문만으로 이어짐. 화면순서와 명시된 내용의 정적 검토이며 독자 이해·재미의 실증은 아님."
+    },
+    {
+      "routeLabel": "MESSENGER/P/NONE",
+      "status": "STATIC_TEXT_CAUSAL_REVIEW_COMPLETE_NOT_PLAYTESTED",
+      "oneBasedPagePositions": {
+        "자료발견과참석근거": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "책임질문": 5,
+        "방법질문": 6,
+        "선택한책임수락과첫수행": 7,
+        "전경로공통발견": 10,
+        "역할기본산물": 12,
+        "후속질문": 15,
+        "역할별실제사본인계": 16
+      },
+      "abilityChoiceTitles": [],
+      "additionalOutput": [],
+      "editorialFinding": "조사 이유→책임·방법→실제 대조→출처가 보이는 공통 발견→기본산물→선택한 능력 산물→다음 질문→확인한 NPC에게 사본 인계가 해당 경로 표시문만으로 이어짐. 화면순서와 명시된 내용의 정적 검토이며 독자 이해·재미의 실증은 아님."
+    }
+  ],
+  "checks": [
+    {
+      "name": "JSON 루트 구조 보존",
+      "passed": true,
+      "evidence": [
+        "schemaVersion",
+        "date",
+        "event",
+        "existingEventIdForReference",
+        "title",
+        "period",
+        "status",
+        "focus",
+        "sourceEvidence",
+        "authorityBoundary",
+        "casting",
+        "evidence",
+        "opening",
+        "responsibilityChoice",
+        "roles",
+        "commonDiscovery",
+        "closing",
+        "routes",
+        "routingRules",
+        "newNumericRewards",
+        "callbacks",
+        "userReviewTargets",
+        "implementation"
+      ]
+    },
+    {
+      "name": "schemaVersion 보존",
+      "passed": true,
+      "evidence": "v3와 값 동일"
+    },
+    {
+      "name": "responsibilityChoice 보존",
+      "passed": true,
+      "evidence": "v3와 값 동일"
+    },
+    {
+      "name": "routingRules 보존",
+      "passed": true,
+      "evidence": "v3와 값 동일"
+    },
+    {
+      "name": "newNumericRewards 보존",
+      "passed": true,
+      "evidence": "v3와 값 동일"
+    },
+    {
+      "name": "callbacks 보존",
+      "passed": true,
+      "evidence": "v3와 값 동일"
+    },
+    {
+      "name": "implementation 보존",
+      "passed": true,
+      "evidence": "v3와 값 동일"
+    },
+    {
+      "name": "자료 내용 완전 보존",
+      "passed": true,
+      "evidence": "A~E·numericModel·상대순서·대안가설·한계 포함 동일"
+    },
+    {
+      "name": "12경로 및 라벨·순서 보존",
+      "passed": true,
+      "evidence": [
+        "TRADER/J/SKIP",
+        "TRADER/J/BASIC",
+        "TRADER/P/SKIP",
+        "TRADER/P/BASIC",
+        "PROPHET/J/SKIP",
+        "PROPHET/J/BASIC",
+        "PROPHET/J/DEEP",
+        "PROPHET/P/SKIP",
+        "PROPHET/P/BASIC",
+        "PROPHET/P/DEEP",
+        "MESSENGER/J/NONE",
+        "MESSENGER/P/NONE"
+      ]
+    },
+    {
+      "name": "도입 최대4화면",
+      "passed": true,
+      "evidence": "3→4. 나머지 수행·발견·결과·마무리 화면수는 보존"
+    },
+    {
+      "name": "상인 예측40 보존",
+      "passed": true,
+      "evidence": "40 / 원문 버튼 보존"
+    },
+    {
+      "name": "예언자 지식40→54 보존",
+      "passed": true,
+      "evidence": "40 직접사용 뒤 54만 도달"
+    },
+    {
+      "name": "전령 능력 추가 없음",
+      "passed": true,
+      "evidence": "새 단계·새 능력 없음"
+    },
+    {
+      "name": "TRADER 방법·기본산물·추가산물·콜백 계약 보존",
+      "passed": true,
+      "evidence": "동일한 책임·운영선택·결과·후속조건"
+    },
+    {
+      "name": "PROPHET 방법·기본산물·추가산물·콜백 계약 보존",
+      "passed": true,
+      "evidence": "동일한 책임·운영선택·결과·후속조건"
+    },
+    {
+      "name": "MESSENGER 방법·기본산물·추가산물·콜백 계약 보존",
+      "passed": true,
+      "evidence": "동일한 책임·운영선택·결과·후속조건"
+    },
+    {
+      "name": "TRADER/J/SKIP 질문·버튼·요구조건 보존",
+      "passed": true,
+      "evidence": [
+        "어떤 확인을 맡을까?",
+        "어떤 순서로 확인할까?",
+        "기본 대조가 끝났다. 더 확인할까?"
+      ]
+    },
+    {
+      "name": "TRADER/J/SKIP 선택·프로필·성과 보존",
+      "passed": true,
+      "evidence": {
+        "responsibility": "식량이 어디로 갔는지 대조할게요.",
+        "method": "출고·인계·반납 순서를 정하고 대조한다.",
+        "basic": "SKIP",
+        "deep": "NOT_REACHED"
+      }
+    },
+    {
+      "name": "TRADER/J/SKIP 화면 증가 +1만",
+      "passed": true,
+      "evidence": {
+        "before": 16,
+        "after": 17
+      }
+    },
+    {
+      "name": "TRADER/J/SKIP 공통핵심 동등 공개",
+      "passed": true,
+      "evidence": "능력선택 전에 모든 경로에서 같은 A~E 요약과 반응"
+    },
+    {
+      "name": "TRADER/J/SKIP 실제 표시물 단일화자 계약",
+      "passed": true,
+      "evidence": "나레이션·선택·자료보기는 speaker=null. 대사는 단일 화자 문자열"
+    },
+    {
+      "name": "TRADER/J/SKIP TXT 실제 표시문 일치",
+      "passed": true,
+      "evidence": "모든 페이지를 공통 renderer로 생성. CHOICE 질문·모든 버튼·요구조건 포함"
+    },
+    {
+      "name": "TRADER/J/BASIC 질문·버튼·요구조건 보존",
+      "passed": true,
+      "evidence": [
+        "어떤 확인을 맡을까?",
+        "어떤 순서로 확인할까?",
+        "기본 대조가 끝났다. 더 확인할까?"
+      ]
+    },
+    {
+      "name": "TRADER/J/BASIC 선택·프로필·성과 보존",
+      "passed": true,
+      "evidence": {
+        "responsibility": "식량이 어디로 갔는지 대조할게요.",
+        "method": "출고·인계·반납 순서를 정하고 대조한다.",
+        "basic": "USE",
+        "deep": "NOT_REACHED"
+      }
+    },
+    {
+      "name": "TRADER/J/BASIC 화면 증가 +1만",
+      "passed": true,
+      "evidence": {
+        "before": 19,
+        "after": 20
+      }
+    },
+    {
+      "name": "TRADER/J/BASIC 공통핵심 동등 공개",
+      "passed": true,
+      "evidence": "능력선택 전에 모든 경로에서 같은 A~E 요약과 반응"
+    },
+    {
+      "name": "TRADER/J/BASIC 실제 표시물 단일화자 계약",
+      "passed": true,
+      "evidence": "나레이션·선택·자료보기는 speaker=null. 대사는 단일 화자 문자열"
+    },
+    {
+      "name": "TRADER/J/BASIC TXT 실제 표시문 일치",
+      "passed": true,
+      "evidence": "모든 페이지를 공통 renderer로 생성. CHOICE 질문·모든 버튼·요구조건 포함"
+    },
+    {
+      "name": "TRADER/P/SKIP 질문·버튼·요구조건 보존",
+      "passed": true,
+      "evidence": [
+        "어떤 확인을 맡을까?",
+        "어떤 순서로 확인할까?",
+        "기본 대조가 끝났다. 더 확인할까?"
+      ]
+    },
+    {
+      "name": "TRADER/P/SKIP 선택·프로필·성과 보존",
+      "passed": true,
+      "evidence": {
+        "responsibility": "식량이 어디로 갔는지 대조할게요.",
+        "method": "먼저 어긋난 칸을 보고 다음 대조를 정한다.",
+        "basic": "SKIP",
+        "deep": "NOT_REACHED"
+      }
+    },
+    {
+      "name": "TRADER/P/SKIP 화면 증가 +1만",
+      "passed": true,
+      "evidence": {
+        "before": 16,
+        "after": 17
+      }
+    },
+    {
+      "name": "TRADER/P/SKIP 공통핵심 동등 공개",
+      "passed": true,
+      "evidence": "능력선택 전에 모든 경로에서 같은 A~E 요약과 반응"
+    },
+    {
+      "name": "TRADER/P/SKIP 실제 표시물 단일화자 계약",
+      "passed": true,
+      "evidence": "나레이션·선택·자료보기는 speaker=null. 대사는 단일 화자 문자열"
+    },
+    {
+      "name": "TRADER/P/SKIP TXT 실제 표시문 일치",
+      "passed": true,
+      "evidence": "모든 페이지를 공통 renderer로 생성. CHOICE 질문·모든 버튼·요구조건 포함"
+    },
+    {
+      "name": "TRADER/P/BASIC 질문·버튼·요구조건 보존",
+      "passed": true,
+      "evidence": [
+        "어떤 확인을 맡을까?",
+        "어떤 순서로 확인할까?",
+        "기본 대조가 끝났다. 더 확인할까?"
+      ]
+    },
+    {
+      "name": "TRADER/P/BASIC 선택·프로필·성과 보존",
+      "passed": true,
+      "evidence": {
+        "responsibility": "식량이 어디로 갔는지 대조할게요.",
+        "method": "먼저 어긋난 칸을 보고 다음 대조를 정한다.",
+        "basic": "USE",
+        "deep": "NOT_REACHED"
+      }
+    },
+    {
+      "name": "TRADER/P/BASIC 화면 증가 +1만",
+      "passed": true,
+      "evidence": {
+        "before": 19,
+        "after": 20
+      }
+    },
+    {
+      "name": "TRADER/P/BASIC 공통핵심 동등 공개",
+      "passed": true,
+      "evidence": "능력선택 전에 모든 경로에서 같은 A~E 요약과 반응"
+    },
+    {
+      "name": "TRADER/P/BASIC 실제 표시물 단일화자 계약",
+      "passed": true,
+      "evidence": "나레이션·선택·자료보기는 speaker=null. 대사는 단일 화자 문자열"
+    },
+    {
+      "name": "TRADER/P/BASIC TXT 실제 표시문 일치",
+      "passed": true,
+      "evidence": "모든 페이지를 공통 renderer로 생성. CHOICE 질문·모든 버튼·요구조건 포함"
+    },
+    {
+      "name": "PROPHET/J/SKIP 질문·버튼·요구조건 보존",
+      "passed": true,
+      "evidence": [
+        "어떤 확인을 맡을까?",
+        "어떤 순서로 확인할까?",
+        "기본 대조가 끝났다. 더 확인할까?"
+      ]
+    },
+    {
+      "name": "PROPHET/J/SKIP 선택·프로필·성과 보존",
+      "passed": true,
+      "evidence": {
+        "responsibility": "서로 맞지 않는 기록을 짚어볼게요.",
+        "method": "각 자료를 확인한 뒤 같은 항목끼리 나란히 놓는다.",
+        "basic": "SKIP",
+        "deep": "NOT_REACHED"
+      }
+    },
+    {
+      "name": "PROPHET/J/SKIP 화면 증가 +1만",
+      "passed": true,
+      "evidence": {
+        "before": 16,
+        "after": 17
+      }
+    },
+    {
+      "name": "PROPHET/J/SKIP 공통핵심 동등 공개",
+      "passed": true,
+      "evidence": "능력선택 전에 모든 경로에서 같은 A~E 요약과 반응"
+    },
+    {
+      "name": "PROPHET/J/SKIP 실제 표시물 단일화자 계약",
+      "passed": true,
+      "evidence": "나레이션·선택·자료보기는 speaker=null. 대사는 단일 화자 문자열"
+    },
+    {
+      "name": "PROPHET/J/SKIP TXT 실제 표시문 일치",
+      "passed": true,
+      "evidence": "모든 페이지를 공통 renderer로 생성. CHOICE 질문·모든 버튼·요구조건 포함"
+    },
+    {
+      "name": "PROPHET/J/SKIP SKIP 심화 차단",
+      "passed": true,
+      "evidence": "기본 직접사용 없으면 심화 질문 없음"
+    },
+    {
+      "name": "PROPHET/J/BASIC 질문·버튼·요구조건 보존",
+      "passed": true,
+      "evidence": [
+        "어떤 확인을 맡을까?",
+        "어떤 순서로 확인할까?",
+        "기본 대조가 끝났다. 더 확인할까?",
+        "풀이한 줄의 기간도 확인할까?"
+      ]
+    },
+    {
+      "name": "PROPHET/J/BASIC 선택·프로필·성과 보존",
+      "passed": true,
+      "evidence": {
+        "responsibility": "서로 맞지 않는 기록을 짚어볼게요.",
+        "method": "각 자료를 확인한 뒤 같은 항목끼리 나란히 놓는다.",
+        "basic": "USE",
+        "deep": "SKIP"
+      }
+    },
+    {
+      "name": "PROPHET/J/BASIC 화면 증가 +1만",
+      "passed": true,
+      "evidence": {
+        "before": 20,
+        "after": 21
+      }
+    },
+    {
+      "name": "PROPHET/J/BASIC 공통핵심 동등 공개",
+      "passed": true,
+      "evidence": "능력선택 전에 모든 경로에서 같은 A~E 요약과 반응"
+    },
+    {
+      "name": "PROPHET/J/BASIC 실제 표시물 단일화자 계약",
+      "passed": true,
+      "evidence": "나레이션·선택·자료보기는 speaker=null. 대사는 단일 화자 문자열"
+    },
+    {
+      "name": "PROPHET/J/BASIC TXT 실제 표시문 일치",
+      "passed": true,
+      "evidence": "모든 페이지를 공통 renderer로 생성. CHOICE 질문·모든 버튼·요구조건 포함"
+    },
+    {
+      "name": "PROPHET/J/DEEP 질문·버튼·요구조건 보존",
+      "passed": true,
+      "evidence": [
+        "어떤 확인을 맡을까?",
+        "어떤 순서로 확인할까?",
+        "기본 대조가 끝났다. 더 확인할까?",
+        "풀이한 줄의 기간도 확인할까?"
+      ]
+    },
+    {
+      "name": "PROPHET/J/DEEP 선택·프로필·성과 보존",
+      "passed": true,
+      "evidence": {
+        "responsibility": "서로 맞지 않는 기록을 짚어볼게요.",
+        "method": "각 자료를 확인한 뒤 같은 항목끼리 나란히 놓는다.",
+        "basic": "USE",
+        "deep": "USE"
+      }
+    },
+    {
+      "name": "PROPHET/J/DEEP 화면 증가 +1만",
+      "passed": true,
+      "evidence": {
+        "before": 23,
+        "after": 24
+      }
+    },
+    {
+      "name": "PROPHET/J/DEEP 공통핵심 동등 공개",
+      "passed": true,
+      "evidence": "능력선택 전에 모든 경로에서 같은 A~E 요약과 반응"
+    },
+    {
+      "name": "PROPHET/J/DEEP 실제 표시물 단일화자 계약",
+      "passed": true,
+      "evidence": "나레이션·선택·자료보기는 speaker=null. 대사는 단일 화자 문자열"
+    },
+    {
+      "name": "PROPHET/J/DEEP TXT 실제 표시문 일치",
+      "passed": true,
+      "evidence": "모든 페이지를 공통 renderer로 생성. CHOICE 질문·모든 버튼·요구조건 포함"
+    },
+    {
+      "name": "PROPHET/P/SKIP 질문·버튼·요구조건 보존",
+      "passed": true,
+      "evidence": [
+        "어떤 확인을 맡을까?",
+        "어떤 순서로 확인할까?",
+        "기본 대조가 끝났다. 더 확인할까?"
+      ]
+    },
+    {
+      "name": "PROPHET/P/SKIP 선택·프로필·성과 보존",
+      "passed": true,
+      "evidence": {
+        "responsibility": "서로 맞지 않는 기록을 짚어볼게요.",
+        "method": "눈에 띈 차이를 따라 다음 자료를 골라 맞춘다.",
+        "basic": "SKIP",
+        "deep": "NOT_REACHED"
+      }
+    },
+    {
+      "name": "PROPHET/P/SKIP 화면 증가 +1만",
+      "passed": true,
+      "evidence": {
+        "before": 16,
+        "after": 17
+      }
+    },
+    {
+      "name": "PROPHET/P/SKIP 공통핵심 동등 공개",
+      "passed": true,
+      "evidence": "능력선택 전에 모든 경로에서 같은 A~E 요약과 반응"
+    },
+    {
+      "name": "PROPHET/P/SKIP 실제 표시물 단일화자 계약",
+      "passed": true,
+      "evidence": "나레이션·선택·자료보기는 speaker=null. 대사는 단일 화자 문자열"
+    },
+    {
+      "name": "PROPHET/P/SKIP TXT 실제 표시문 일치",
+      "passed": true,
+      "evidence": "모든 페이지를 공통 renderer로 생성. CHOICE 질문·모든 버튼·요구조건 포함"
+    },
+    {
+      "name": "PROPHET/P/SKIP SKIP 심화 차단",
+      "passed": true,
+      "evidence": "기본 직접사용 없으면 심화 질문 없음"
+    },
+    {
+      "name": "PROPHET/P/BASIC 질문·버튼·요구조건 보존",
+      "passed": true,
+      "evidence": [
+        "어떤 확인을 맡을까?",
+        "어떤 순서로 확인할까?",
+        "기본 대조가 끝났다. 더 확인할까?",
+        "풀이한 줄의 기간도 확인할까?"
+      ]
+    },
+    {
+      "name": "PROPHET/P/BASIC 선택·프로필·성과 보존",
+      "passed": true,
+      "evidence": {
+        "responsibility": "서로 맞지 않는 기록을 짚어볼게요.",
+        "method": "눈에 띈 차이를 따라 다음 자료를 골라 맞춘다.",
+        "basic": "USE",
+        "deep": "SKIP"
+      }
+    },
+    {
+      "name": "PROPHET/P/BASIC 화면 증가 +1만",
+      "passed": true,
+      "evidence": {
+        "before": 20,
+        "after": 21
+      }
+    },
+    {
+      "name": "PROPHET/P/BASIC 공통핵심 동등 공개",
+      "passed": true,
+      "evidence": "능력선택 전에 모든 경로에서 같은 A~E 요약과 반응"
+    },
+    {
+      "name": "PROPHET/P/BASIC 실제 표시물 단일화자 계약",
+      "passed": true,
+      "evidence": "나레이션·선택·자료보기는 speaker=null. 대사는 단일 화자 문자열"
+    },
+    {
+      "name": "PROPHET/P/BASIC TXT 실제 표시문 일치",
+      "passed": true,
+      "evidence": "모든 페이지를 공통 renderer로 생성. CHOICE 질문·모든 버튼·요구조건 포함"
+    },
+    {
+      "name": "PROPHET/P/DEEP 질문·버튼·요구조건 보존",
+      "passed": true,
+      "evidence": [
+        "어떤 확인을 맡을까?",
+        "어떤 순서로 확인할까?",
+        "기본 대조가 끝났다. 더 확인할까?",
+        "풀이한 줄의 기간도 확인할까?"
+      ]
+    },
+    {
+      "name": "PROPHET/P/DEEP 선택·프로필·성과 보존",
+      "passed": true,
+      "evidence": {
+        "responsibility": "서로 맞지 않는 기록을 짚어볼게요.",
+        "method": "눈에 띈 차이를 따라 다음 자료를 골라 맞춘다.",
+        "basic": "USE",
+        "deep": "USE"
+      }
+    },
+    {
+      "name": "PROPHET/P/DEEP 화면 증가 +1만",
+      "passed": true,
+      "evidence": {
+        "before": 23,
+        "after": 24
+      }
+    },
+    {
+      "name": "PROPHET/P/DEEP 공통핵심 동등 공개",
+      "passed": true,
+      "evidence": "능력선택 전에 모든 경로에서 같은 A~E 요약과 반응"
+    },
+    {
+      "name": "PROPHET/P/DEEP 실제 표시물 단일화자 계약",
+      "passed": true,
+      "evidence": "나레이션·선택·자료보기는 speaker=null. 대사는 단일 화자 문자열"
+    },
+    {
+      "name": "PROPHET/P/DEEP TXT 실제 표시문 일치",
+      "passed": true,
+      "evidence": "모든 페이지를 공통 renderer로 생성. CHOICE 질문·모든 버튼·요구조건 포함"
+    },
+    {
+      "name": "MESSENGER/J/NONE 질문·버튼·요구조건 보존",
+      "passed": true,
+      "evidence": [
+        "어떤 확인을 맡을까?",
+        "어떤 순서로 확인할까?"
+      ]
+    },
+    {
+      "name": "MESSENGER/J/NONE 선택·프로필·성과 보존",
+      "passed": true,
+      "evidence": {
+        "responsibility": "따로 보관된 기록의 출처를 이어볼게요.",
+        "method": "명부·인계·운행철의 확인 순서를 정한다.",
+        "basic": "NOT_PRESENT",
+        "deep": "NOT_REACHED"
+      }
+    },
+    {
+      "name": "MESSENGER/J/NONE 화면 증가 +1만",
+      "passed": true,
+      "evidence": {
+        "before": 15,
+        "after": 16
+      }
+    },
+    {
+      "name": "MESSENGER/J/NONE 공통핵심 동등 공개",
+      "passed": true,
+      "evidence": "능력선택 전에 모든 경로에서 같은 A~E 요약과 반응"
+    },
+    {
+      "name": "MESSENGER/J/NONE 실제 표시물 단일화자 계약",
+      "passed": true,
+      "evidence": "나레이션·선택·자료보기는 speaker=null. 대사는 단일 화자 문자열"
+    },
+    {
+      "name": "MESSENGER/J/NONE TXT 실제 표시문 일치",
+      "passed": true,
+      "evidence": "모든 페이지를 공통 renderer로 생성. CHOICE 질문·모든 버튼·요구조건 포함"
+    },
+    {
+      "name": "MESSENGER/P/NONE 질문·버튼·요구조건 보존",
+      "passed": true,
+      "evidence": [
+        "어떤 확인을 맡을까?",
+        "어떤 순서로 확인할까?"
+      ]
+    },
+    {
+      "name": "MESSENGER/P/NONE 선택·프로필·성과 보존",
+      "passed": true,
+      "evidence": {
+        "responsibility": "따로 보관된 기록의 출처를 이어볼게요.",
+        "method": "답변에서 빠진 출처를 다음에 확인한다.",
+        "basic": "NOT_PRESENT",
+        "deep": "NOT_REACHED"
+      }
+    },
+    {
+      "name": "MESSENGER/P/NONE 화면 증가 +1만",
+      "passed": true,
+      "evidence": {
+        "before": 15,
+        "after": 16
+      }
+    },
+    {
+      "name": "MESSENGER/P/NONE 공통핵심 동등 공개",
+      "passed": true,
+      "evidence": "능력선택 전에 모든 경로에서 같은 A~E 요약과 반응"
+    },
+    {
+      "name": "MESSENGER/P/NONE 실제 표시물 단일화자 계약",
+      "passed": true,
+      "evidence": "나레이션·선택·자료보기는 speaker=null. 대사는 단일 화자 문자열"
+    },
+    {
+      "name": "MESSENGER/P/NONE TXT 실제 표시문 일치",
+      "passed": true,
+      "evidence": "모든 페이지를 공통 renderer로 생성. CHOICE 질문·모든 버튼·요구조건 포함"
+    },
+    {
+      "name": "수량 보존",
+      "passed": true,
+      "evidence": "6+6=12 / 12+2=14 / 예비2 전량반납"
+    },
+    {
+      "name": "정정 선행·비단정 보존",
+      "passed": true,
+      "evidence": "정정5행이 둘째날6몫보다 먼저 존재. 〃 앞6참조이나 신규지급합산불가. 실제이탈일·사망일·범인 미확정."
+    },
+    {
+      "name": "저장본 JSON 실제 재읽기",
+      "passed": true,
+      "evidence": "UTF-8 JSON parse 후 전체 값 일치"
+    },
+    {
+      "name": "A~E JSON 바이트 단위 정확 복제",
+      "passed": true,
+      "evidence": "a12d0d67923deecb3f582be962b01d2515616fae337b129ce60b39c8b177a18f"
+    },
+    {
+      "name": "전문 TXT 실제 재읽기",
+      "passed": true,
+      "evidence": "UTF-8 전체 내용 일치"
+    },
+    {
+      "name": "12경로 TXT 실제 재읽기",
+      "passed": true,
+      "evidence": "UTF-8 전체 내용 일치"
+    },
+    {
+      "name": "v3·G1·참조 원본 해시 보존",
+      "passed": true,
+      "evidence": "15개 읽은 원본 SHA-256 전후 동일"
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Representative_Manuscripts_v3_20261018\\C11\\artifact_manifest.json",
+      "beforeSha256": "9322f8b8712a0ac781cd678ef8dc7e2449b24ef7650e91ad910d893d37abc9c3",
+      "afterSha256": "9322f8b8712a0ac781cd678ef8dc7e2449b24ef7650e91ad910d893d37abc9c3",
+      "unchanged": true
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Representative_Manuscripts_v3_20261018\\C11\\build_c11.py",
+      "beforeSha256": "a4d8b858bb9189d05ffebc294d3c83fa17572a69701bdd61c58aa381533ac1a2",
+      "afterSha256": "a4d8b858bb9189d05ffebc294d3c83fa17572a69701bdd61c58aa381533ac1a2",
+      "unchanged": true
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Representative_Manuscripts_v3_20261018\\C11\\C11_minimum_evidence_REVIEW.json",
+      "beforeSha256": "a12d0d67923deecb3f582be962b01d2515616fae337b129ce60b39c8b177a18f",
+      "afterSha256": "a12d0d67923deecb3f582be962b01d2515616fae337b129ce60b39c8b177a18f",
+      "unchanged": true
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Representative_Manuscripts_v3_20261018\\C11\\C11_review_draft.json",
+      "beforeSha256": "8d40cc66766977a4eed4425d4496456545c5f7b5452c32bc62a95242df45af3e",
+      "afterSha256": "8d40cc66766977a4eed4425d4496456545c5f7b5452c32bc62a95242df45af3e",
+      "unchanged": true
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Representative_Manuscripts_v3_20261018\\C11\\C11_연속읽기_12경로_v3_REVIEW.txt",
+      "beforeSha256": "557517d19d01968815051ba774ef6eefcdce23bc59606c24669b1128f7d0f7ea",
+      "afterSha256": "557517d19d01968815051ba774ef6eefcdce23bc59606c24669b1128f7d0f7ea",
+      "unchanged": true
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Representative_Manuscripts_v3_20261018\\C11\\C11_최소자료_원고전문_v3_REVIEW.txt",
+      "beforeSha256": "77d372459c3b81fa762bad5f1ac700673f4f442cdc9b96fdda3bbd076000c928",
+      "afterSha256": "77d372459c3b81fa762bad5f1ac700673f4f442cdc9b96fdda3bbd076000c928",
+      "unchanged": true
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Representative_Manuscripts_v3_20261018\\C11\\callback_conditions.json",
+      "beforeSha256": "f90e8dd62fb225631005f64cb9ed1bda90ab84db52722334fae592978b62fb00",
+      "afterSha256": "f90e8dd62fb225631005f64cb9ed1bda90ab84db52722334fae592978b62fb00",
+      "unchanged": true
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Representative_Manuscripts_v3_20261018\\C11\\evidence_validation.json",
+      "beforeSha256": "6f0084ccef28bf23934a03717f67aa1900b4b247c1791e3a6dc1342cdf3b67b3",
+      "afterSha256": "6f0084ccef28bf23934a03717f67aa1900b4b247c1791e3a6dc1342cdf3b67b3",
+      "unchanged": true
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Representative_Manuscripts_v3_20261018\\C11\\illustration_requirements.json",
+      "beforeSha256": "4c6c400501f1fdd6c034763bb4142a411dbc24ccc2b458e7496ccbe8e5037a1f",
+      "afterSha256": "4c6c400501f1fdd6c034763bb4142a411dbc24ccc2b458e7496ccbe8e5037a1f",
+      "unchanged": true
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Representative_Manuscripts_v3_20261018\\C11\\review_package.json",
+      "beforeSha256": "5b371a2ae142883c931aa819abf22ed36ce32f912ec144ee8abe3ebd01b527ca",
+      "afterSha256": "5b371a2ae142883c931aa819abf22ed36ce32f912ec144ee8abe3ebd01b527ca",
+      "unchanged": true
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Representative_Manuscripts_v3_20261018\\C11\\source_change_map.json",
+      "beforeSha256": "bfa97731bd05cba0914898cdcb108a6d84aabf9b8bb5d6a4c4ebea53e81c5ab6",
+      "afterSha256": "bfa97731bd05cba0914898cdcb108a6d84aabf9b8bb5d6a4c4ebea53e81c5ab6",
+      "unchanged": true
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\game_blueprint.json",
+      "beforeSha256": "aeed1c5f3b9e6fee26daec12bdf3fe5609e74d9077916d4015fb0d7d097374cb",
+      "afterSha256": "aeed1c5f3b9e6fee26daec12bdf3fe5609e74d9077916d4015fb0d7d097374cb",
+      "unchanged": true
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\story_cast_blueprint.json",
+      "beforeSha256": "14d44e00102877aa6d629e04b8ef39509c1219e6c9c35537efc275b8870adda6",
+      "afterSha256": "14d44e00102877aa6d629e04b8ef39509c1219e6c9c35537efc275b8870adda6",
+      "unchanged": true
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Event_Manuscript_Framework_v2_20261018\\events_c09_c18.json",
+      "beforeSha256": "ebd866ad4a42044b928b63f8cb2f549fa0f3fa96f26db3309f6731ec06f95746",
+      "afterSha256": "ebd866ad4a42044b928b63f8cb2f549fa0f3fa96f26db3309f6731ec06f95746",
+      "unchanged": true
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Deep_Design_Review_20261018\\choice_audit.json",
+      "beforeSha256": "db1c0085dfc036b7e9c6536bb3afae954722ed5dd8691e8ca5c1983520ec2810",
+      "afterSha256": "db1c0085dfc036b7e9c6536bb3afae954722ed5dd8691e8ca5c1983520ec2810",
+      "unchanged": true
+    }
+  ],
+  "limitations": [
+    "새 자료 A~E 자체는 여전히 저술 REVIEW. 기존 canon을 발굴했다는 뜻 아님.",
+    "정적 연결·산술·보존 검수다. 독자 이해와 실제 재미는 플레이 검증 전이다.",
+    "예측40·지식40/54의 정상 육성 도달과 밸런스는 미검증.",
+    "Unity 표시·잠금 입력·자료창 독립 입력 소비는 구현 및 런타임 검증하지 않음.",
+    "C10·C12의 실제 구현·저장 데이터 지식 게이트는 바꾸지 않았으며 후속 발화의 실행은 별도 조건 적용 필요."
+  ],
+  "writeMethod": "JSON/TXT마다 정상 파일명 prefix+UUID.tmp에 UTF-8 기록, flush+fsync, os.replace 뒤 bytes 재읽기·UTF-8 decode·JSON parse 검증",
+  "unityEdited": false,
+  "notionEdited": false,
+  "workflowEdited": false,
+  "newRewards": false,
+  "newAbilities": false
+}

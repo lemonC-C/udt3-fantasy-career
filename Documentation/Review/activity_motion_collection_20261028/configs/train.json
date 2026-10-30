@@ -1,0 +1,95 @@
+[
+  {
+    "id": "ACT_TRAIN_SELF_AGILITY_BASIC",
+    "title": "민첩 수련 · 장애물 넘기",
+    "group": "개인수련",
+    "description": "한쪽 무릎을 들어 올리고 양팔로 균형을 잡습니다.",
+    "scale": 0.88,
+    "regions": [
+      {"c":[742,591],"r":[111,105],"move":[-7,-38],"rotate":-0.045,"pivot":[803,546],"cycles":2,"phase":0,"fixedFromY":648},
+      {"c":[668,449],"r":[120,82],"move":[-5,-27],"rotate":0.055,"pivot":[757,474],"cycles":2,"phase":0,"fixedFromY":560},
+      {"c":[1042,486],"r":[125,87],"move":[5,25],"rotate":-0.05,"pivot":[957,472],"cycles":2,"phase":0,"fixedFromY":578},
+      {"c":[834,275],"r":[235,220],"move":[0,-11],"rotate":0.016,"pivot":[831,449],"cycles":2,"phase":0,"fixedFromY":489}
+    ]
+  },
+  {
+    "id": "ACT_TRAIN_SELF_CRAFT_BASIC",
+    "title": "재주 수련 · 매듭 연습",
+    "group": "개인수련",
+    "description": "줄을 잡은 양손을 번갈아 움직이며 매듭을 다룹니다.",
+    "scale": 0.88,
+    "regions": [
+      {"c":[678,423],"r":[115,120],"move":[-26,-12],"rotate":-0.025,"pivot":[758,440],"cycles":2,"phase":0,"fixedFromY":550},
+      {"c":[975,491],"r":[117,100],"move":[25,9],"rotate":0.025,"pivot":[1018,454],"cycles":2,"phase":0,"fixedFromY":575},
+      {"c":[795,498],"r":[176,73],"move":[9,-7],"rotate":0.017,"pivot":[799,501],"cycles":2,"phase":0,"fixedFromY":577},
+      {"c":[880,215],"r":[234,206],"move":[-4,7],"rotate":0.021,"pivot":[869,393],"cycles":2,"phase":0,"fixedFromY":433}
+    ]
+  },
+  {
+    "id": "ACT_TRAIN_SELF_CREATIVITY_BASIC",
+    "title": "창의 수련 · 그림 그리기",
+    "group": "개인수련",
+    "description": "연필을 쥔 손이 좌우로 움직이고 고개가 그림을 따라 기울어집니다.",
+    "scale": 0.88,
+    "regions": [
+      {"c":[751,435],"r":[112,133],"move":[29,9],"rotate":0.045,"pivot":[779,504],"cycles":3,"phase":0,"fixedFromY":555},
+      {"c":[918,230],"r":[231,212],"move":[-8,7],"rotate":0.029,"pivot":[916,408],"cycles":1,"phase":0,"fixedFromY":444}
+    ]
+  },
+  {
+    "id": "ACT_TRAIN_SELF_EMPATHY_BASIC",
+    "title": "공감 수련 · 마음 살피기",
+    "group": "개인수련",
+    "description": "고개를 천천히 끄덕이고 들고 있는 상황 카드를 기울여 봅니다.",
+    "scale": 0.88,
+    "regions": [
+      {"c":[722,371],"r":[252,221],"move":[-8,10],"rotate":0.031,"pivot":[737,550],"cycles":1,"phase":0,"fixedFromY":584},
+      {"c":[956,595],"r":[144,127],"move":[19,-11],"rotate":0.044,"pivot":[1028,654],"cycles":2,"phase":0,"fixedFromY":714},
+      {"c":[1072,160],"r":[182,156],"move":[0,-16],"rotate":0.01,"pivot":[1070,170],"cycles":1,"phase":0,"fixedFromY":null},
+      {"c":[1224,327],"r":[176,123],"move":[0,14],"rotate":-0.01,"pivot":[1224,330],"cycles":1,"phase":0,"fixedFromY":null}
+    ]
+  },
+  {
+    "id": "ACT_TRAIN_SELF_KNOWLEDGE_BASIC",
+    "title": "지식 수련 · 읽고 정리하기",
+    "group": "개인수련",
+    "description": "책을 보며 깃펜으로 내용을 적고 고개를 작게 끄덕입니다.",
+    "scale": 0.88,
+    "regions": [
+      {"c":[634,429],"r":[119,165],"move":[26,9],"rotate":0.043,"pivot":[677,524],"cycles":3,"phase":0,"fixedFromY":575},
+      {"c":[873,271],"r":[233,212],"move":[-7,10],"rotate":0.023,"pivot":[875,447],"cycles":1,"phase":0,"fixedFromY":490}
+    ]
+  },
+  {
+    "id": "ACT_TRAIN_SELF_OBSERVATION_BASIC",
+    "title": "관찰 수련 · 살펴보고 기록하기",
+    "group": "개인수련",
+    "description": "앞의 표본을 살피며 연필로 관찰 내용을 기록합니다.",
+    "scale": 0.88,
+    "regions": [
+      {"c":[853,560],"r":[116,112],"move":[26,8],"rotate":0.042,"pivot":[913,615],"cycles":3,"phase":0,"fixedFromY":663},
+      {"c":[902,276],"r":[262,241],"move":[-11,9],"rotate":0.029,"pivot":[957,480],"cycles":1,"phase":0,"fixedFromY":525}
+    ]
+  },
+  {
+    "id": "ACT_TRAIN_SELF_STAMINA_BASIC",
+    "title": "체력 수련 · 스쿼트",
+    "group": "개인수련",
+    "description": "발과 매트를 고정하고 상체와 팔이 함께 올라갔다 내려옵니다.",
+    "scale": 0.87,
+    "regions": [],
+    "shaderBody": "float lift=(1.-cos(phase*2.))*.5; vec2 squatSource=p; for(int i=0;i<12;i++){squatSource.y=p.y+66.*lift*(1.-smoothstep(550.,724.,squatSource.y));} float squatW=1.-smoothstep(550.,724.,squatSource.y); squatSource.x=p.x+sin(phase*2.)*4.*squatW; float squatHead=1.-smoothstep(414.,478.,squatSource.y); float squatAngle=sin(phase*2.)*.014*squatHead; vec2 squatQ=squatSource-vec2(820.,472.); squatSource+=vec2(squatQ.y,-squatQ.x)*squatAngle; p=squatSource;"
+  },
+  {
+    "id": "ACT_REST_HOME",
+    "title": "혼자 쉬기 · 편안한 잠",
+    "group": "휴식",
+    "description": "잠든 인물의 머리와 이불이 느린 호흡에 맞춰 부드럽게 움직입니다.",
+    "scale": 0.88,
+    "regions": [
+      {"c":[687,303],"r":[206,184],"move":[0,9],"rotate":0.014,"pivot":[746,445],"cycles":1,"phase":0,"fixedFromY":543},
+      {"c":[977,482],"r":[242,154],"move":[0,-13],"rotate":0.006,"pivot":[1056,578],"cycles":1,"phase":0,"fixedFromY":639},
+      {"c":[780,460],"r":[109,80],"move":[1,-8],"rotate":0,"pivot":[788,466],"cycles":1,"phase":0,"fixedFromY":570}
+    ]
+  }
+]

@@ -1,0 +1,824 @@
+{
+  "status": "COMPLETE_STATIC_CRITICAL_REVIEW",
+  "source": {
+    "id": "3e45072731a78110a2d1c1742c36e1b9",
+    "title": "🔒 06-3. CURRENT Core Style 제작·검수 기준 v1.0 LOCKED — 사건 우선·선택 독립성·관찰 해석",
+    "url": "https://app.notion.com/p/3e45072731a78110a2d1c1742c36e1b9?pvs=204",
+    "readInFull": true
+  },
+  "inputs": [
+    {
+      "name": "sourceB",
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Three_Analysis_Review_20261019\\sources\\source_B.json",
+      "sha256": "9a4153eb3c16d529a9f7062f7347124975c90055121a6ab47871e974dbde4eda"
+    },
+    {
+      "name": "canonicalRoles",
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\canonical_roles.json",
+      "sha256": "028e486048a8acb4392f5379abcf9c99c088f5f5e14089a9ce8d3a1f2f14b88a"
+    },
+    {
+      "name": "canonicalChoices",
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\canonical_choices.json",
+      "sha256": "4173a999912b8d06a415eda0b5a2252861b45135ad28d167269e9a9f680886af"
+    },
+    {
+      "name": "choiceThoughtMapping",
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Choice_Thought_Split_20261019\\choice_thought_mapping.json",
+      "sha256": "921f1478581cf6bca56e34e0c7f2e281c5774906d4201b69f23838cd2da36ffa"
+    },
+    {
+      "name": "splitRules",
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Choice_Thought_Split_20261019\\선택문_독백_분리규칙_20261019.txt",
+      "sha256": "bdc1643811dec4f3e104801eacb3549ac61949793619f873ef5f5794dd561bb2"
+    }
+  ],
+  "observationContract": {
+    "perCompletedCore": 1,
+    "nominalC01C18Total": 18,
+    "weightPerPrimaryStyle": 1,
+    "producedResponsibilityBranches": 72,
+    "producedMethodButtons": 144,
+    "abilityActionsAreNotAdditionalStyleObservations": true,
+    "rereadAndThoughtDisplayAreNotAdditionalStyleObservations": true,
+    "C19C20NewStyleObservationPermissionFromThisDocument": false,
+    "runtimeContractVerified": false
+  },
+  "currentCanonAudit": {
+    "basis": "10/5 Phase7 정본에서 파싱한 FirstCanon_Light_Edit_20261019/sources 구조와 10/19 짧은 버튼 매핑의 축·ID를 대조했다. 10/19 표현 수정은 책임·축·능력 계약을 바꾸지 않았다.",
+    "roles": 72,
+    "choices": 314,
+    "roleCountsPerEvent": {
+      "C01": 4,
+      "C02": 4,
+      "C03": 4,
+      "C04": 4,
+      "C05": 4,
+      "C06": 4,
+      "C07": 4,
+      "C08": 4,
+      "C09": 4,
+      "C10": 4,
+      "C11": 4,
+      "C12": 4,
+      "C13": 4,
+      "C14": 4,
+      "C15": 4,
+      "C16": 4,
+      "C17": 4,
+      "C18": 4
+    },
+    "axisOpportunityCounts": {
+      "E/I": 16,
+      "S/N": 18,
+      "T/F": 20,
+      "J/P": 18
+    },
+    "unresolvedAxes": 0,
+    "mappingAxisIdCrosscheckPassed": true,
+    "staticObservationRangeByAxis": {
+      "E/I": {
+        "minimum": 0,
+        "maximum": 13
+      },
+      "S/N": {
+        "minimum": 0,
+        "maximum": 15
+      },
+      "T/F": {
+        "minimum": 0,
+        "maximum": 14
+      },
+      "J/P": {
+        "minimum": 0,
+        "maximum": 13
+      }
+    },
+    "rangeScope": "각 사건을1회 완료하고 네 책임을 모두 선택 가능하다고 보는 배정표상의 범위다. 실제 Runtime 해금·도달성·응답 분포를 검증하지 않았다.",
+    "zeroAxisWitnesses": {
+      "E/I": {
+        "excludedAxes": [
+          "E/I"
+        ],
+        "observationsByAxis": {
+          "E/I": 0,
+          "S/N": 5,
+          "T/F": 4,
+          "J/P": 9
+        },
+        "responsibilityIds": [
+          "C01_R1_RESP",
+          "C02_R1_RESP",
+          "C03_R1_RESP",
+          "C04_R2_RESP",
+          "C05_R1_RESP",
+          "C06_R1_RESP",
+          "C07_R1_RESP",
+          "C08_R1_RESP",
+          "C09_R1_RESP",
+          "C10_R1_RESP",
+          "C11_R1_RESP",
+          "C12_R1_RESP",
+          "C13_R1_RESP",
+          "C14_R1_RESP",
+          "C15_R2_RESP",
+          "C16_R2_RESP",
+          "C17_R1_RESP",
+          "C18_R1_RESP"
+        ],
+        "exampleMethodIds": [
+          "C01_R1_METHOD_A",
+          "C02_R1_METHOD_A",
+          "C03_R1_METHOD_A",
+          "C04_R2_METHOD_A",
+          "C05_R1_METHOD_A",
+          "C06_R1_METHOD_A",
+          "C07_R1_METHOD_A",
+          "C08_R1_METHOD_A",
+          "C09_R1_METHOD_A",
+          "C10_R1_METHOD_A",
+          "C11_R1_METHOD_A",
+          "C12_R1_METHOD_A",
+          "C13_R1_METHOD_A",
+          "C14_R1_METHOD_A",
+          "C15_R2_METHOD_A",
+          "C16_R2_METHOD_A",
+          "C17_R1_METHOD_A",
+          "C18_R1_METHOD_A"
+        ],
+        "scope": "C01~C18을1회씩 지나고 각 사건의4책임을 선택 가능하다고 놓은 정적 구조 반례다. 실제 해금·능력 조건·Unity 도달성을 검증한 경로가 아니다."
+      },
+      "S/N": {
+        "excludedAxes": [
+          "S/N"
+        ],
+        "observationsByAxis": {
+          "E/I": 5,
+          "S/N": 0,
+          "T/F": 5,
+          "J/P": 8
+        },
+        "responsibilityIds": [
+          "C01_R1_RESP",
+          "C02_R1_RESP",
+          "C03_R3_RESP",
+          "C04_R1_RESP",
+          "C05_R1_RESP",
+          "C06_R1_RESP",
+          "C07_R3_RESP",
+          "C08_R1_RESP",
+          "C09_R1_RESP",
+          "C10_R1_RESP",
+          "C11_R2_RESP",
+          "C12_R2_RESP",
+          "C13_R1_RESP",
+          "C14_R1_RESP",
+          "C15_R1_RESP",
+          "C16_R1_RESP",
+          "C17_R1_RESP",
+          "C18_R1_RESP"
+        ],
+        "exampleMethodIds": [
+          "C01_R1_METHOD_A",
+          "C02_R1_METHOD_A",
+          "C03_R3_METHOD_A",
+          "C04_R1_METHOD_A",
+          "C05_R1_METHOD_A",
+          "C06_R1_METHOD_A",
+          "C07_R3_METHOD_A",
+          "C08_R1_METHOD_A",
+          "C09_R1_METHOD_A",
+          "C10_R1_METHOD_A",
+          "C11_R2_METHOD_A",
+          "C12_R2_METHOD_A",
+          "C13_R1_METHOD_A",
+          "C14_R1_METHOD_A",
+          "C15_R1_METHOD_A",
+          "C16_R1_METHOD_A",
+          "C17_R1_METHOD_A",
+          "C18_R1_METHOD_A"
+        ],
+        "scope": "C01~C18을1회씩 지나고 각 사건의4책임을 선택 가능하다고 놓은 정적 구조 반례다. 실제 해금·능력 조건·Unity 도달성을 검증한 경로가 아니다."
+      },
+      "T/F": {
+        "excludedAxes": [
+          "T/F"
+        ],
+        "observationsByAxis": {
+          "E/I": 6,
+          "S/N": 5,
+          "T/F": 0,
+          "J/P": 7
+        },
+        "responsibilityIds": [
+          "C01_R1_RESP",
+          "C02_R1_RESP",
+          "C03_R1_RESP",
+          "C04_R1_RESP",
+          "C05_R2_RESP",
+          "C06_R1_RESP",
+          "C07_R1_RESP",
+          "C08_R3_RESP",
+          "C09_R1_RESP",
+          "C10_R1_RESP",
+          "C11_R1_RESP",
+          "C12_R1_RESP",
+          "C13_R1_RESP",
+          "C14_R2_RESP",
+          "C15_R1_RESP",
+          "C16_R1_RESP",
+          "C17_R1_RESP",
+          "C18_R3_RESP"
+        ],
+        "exampleMethodIds": [
+          "C01_R1_METHOD_A",
+          "C02_R1_METHOD_A",
+          "C03_R1_METHOD_A",
+          "C04_R1_METHOD_A",
+          "C05_R2_METHOD_A",
+          "C06_R1_METHOD_A",
+          "C07_R1_METHOD_A",
+          "C08_R3_METHOD_A",
+          "C09_R1_METHOD_A",
+          "C10_R1_METHOD_A",
+          "C11_R1_METHOD_A",
+          "C12_R1_METHOD_A",
+          "C13_R1_METHOD_A",
+          "C14_R2_METHOD_A",
+          "C15_R1_METHOD_A",
+          "C16_R1_METHOD_A",
+          "C17_R1_METHOD_A",
+          "C18_R3_METHOD_A"
+        ],
+        "scope": "C01~C18을1회씩 지나고 각 사건의4책임을 선택 가능하다고 놓은 정적 구조 반례다. 실제 해금·능력 조건·Unity 도달성을 검증한 경로가 아니다."
+      },
+      "J/P": {
+        "excludedAxes": [
+          "J/P"
+        ],
+        "observationsByAxis": {
+          "E/I": 4,
+          "S/N": 8,
+          "T/F": 6,
+          "J/P": 0
+        },
+        "responsibilityIds": [
+          "C01_R2_RESP",
+          "C02_R2_RESP",
+          "C03_R1_RESP",
+          "C04_R1_RESP",
+          "C05_R1_RESP",
+          "C06_R2_RESP",
+          "C07_R1_RESP",
+          "C08_R1_RESP",
+          "C09_R2_RESP",
+          "C10_R3_RESP",
+          "C11_R1_RESP",
+          "C12_R1_RESP",
+          "C13_R2_RESP",
+          "C14_R1_RESP",
+          "C15_R1_RESP",
+          "C16_R1_RESP",
+          "C17_R2_RESP",
+          "C18_R1_RESP"
+        ],
+        "exampleMethodIds": [
+          "C01_R2_METHOD_A",
+          "C02_R2_METHOD_A",
+          "C03_R1_METHOD_A",
+          "C04_R1_METHOD_A",
+          "C05_R1_METHOD_A",
+          "C06_R2_METHOD_A",
+          "C07_R1_METHOD_A",
+          "C08_R1_METHOD_A",
+          "C09_R2_METHOD_A",
+          "C10_R3_METHOD_A",
+          "C11_R1_METHOD_A",
+          "C12_R1_METHOD_A",
+          "C13_R2_METHOD_A",
+          "C14_R1_METHOD_A",
+          "C15_R1_METHOD_A",
+          "C16_R1_METHOD_A",
+          "C17_R2_METHOD_A",
+          "C18_R1_METHOD_A"
+        ],
+        "scope": "C01~C18을1회씩 지나고 각 사건의4책임을 선택 가능하다고 놓은 정적 구조 반례다. 실제 해금·능력 조건·Unity 도달성을 검증한 경로가 아니다."
+      }
+    },
+    "twoZeroAxesWitnesses": [
+      {
+        "excludedAxes": [
+          "E/I",
+          "J/P"
+        ],
+        "observationsByAxis": {
+          "E/I": 0,
+          "S/N": 11,
+          "T/F": 7,
+          "J/P": 0
+        },
+        "responsibilityIds": [
+          "C01_R2_RESP",
+          "C02_R2_RESP",
+          "C03_R1_RESP",
+          "C04_R4_RESP",
+          "C05_R1_RESP",
+          "C06_R2_RESP",
+          "C07_R1_RESP",
+          "C08_R1_RESP",
+          "C09_R2_RESP",
+          "C10_R3_RESP",
+          "C11_R1_RESP",
+          "C12_R1_RESP",
+          "C13_R2_RESP",
+          "C14_R1_RESP",
+          "C15_R2_RESP",
+          "C16_R3_RESP",
+          "C17_R3_RESP",
+          "C18_R1_RESP"
+        ],
+        "exampleMethodIds": [
+          "C01_R2_METHOD_A",
+          "C02_R2_METHOD_A",
+          "C03_R1_METHOD_A",
+          "C04_R4_METHOD_A",
+          "C05_R1_METHOD_A",
+          "C06_R2_METHOD_A",
+          "C07_R1_METHOD_A",
+          "C08_R1_METHOD_A",
+          "C09_R2_METHOD_A",
+          "C10_R3_METHOD_A",
+          "C11_R1_METHOD_A",
+          "C12_R1_METHOD_A",
+          "C13_R2_METHOD_A",
+          "C14_R1_METHOD_A",
+          "C15_R2_METHOD_A",
+          "C16_R3_METHOD_A",
+          "C17_R3_METHOD_A",
+          "C18_R1_METHOD_A"
+        ],
+        "scope": "C01~C18을1회씩 지나고 각 사건의4책임을 선택 가능하다고 놓은 정적 구조 반례다. 실제 해금·능력 조건·Unity 도달성을 검증한 경로가 아니다."
+      },
+      {
+        "excludedAxes": [
+          "S/N",
+          "T/F"
+        ],
+        "observationsByAxis": {
+          "E/I": 8,
+          "S/N": 0,
+          "T/F": 0,
+          "J/P": 10
+        },
+        "responsibilityIds": [
+          "C01_R1_RESP",
+          "C02_R1_RESP",
+          "C03_R3_RESP",
+          "C04_R1_RESP",
+          "C05_R2_RESP",
+          "C06_R1_RESP",
+          "C07_R4_RESP",
+          "C08_R3_RESP",
+          "C09_R1_RESP",
+          "C10_R1_RESP",
+          "C11_R2_RESP",
+          "C12_R2_RESP",
+          "C13_R1_RESP",
+          "C14_R3_RESP",
+          "C15_R1_RESP",
+          "C16_R1_RESP",
+          "C17_R1_RESP",
+          "C18_R3_RESP"
+        ],
+        "exampleMethodIds": [
+          "C01_R1_METHOD_A",
+          "C02_R1_METHOD_A",
+          "C03_R3_METHOD_A",
+          "C04_R1_METHOD_A",
+          "C05_R2_METHOD_A",
+          "C06_R1_METHOD_A",
+          "C07_R4_METHOD_A",
+          "C08_R3_METHOD_A",
+          "C09_R1_METHOD_A",
+          "C10_R1_METHOD_A",
+          "C11_R2_METHOD_A",
+          "C12_R2_METHOD_A",
+          "C13_R1_METHOD_A",
+          "C14_R3_METHOD_A",
+          "C15_R1_METHOD_A",
+          "C16_R1_METHOD_A",
+          "C17_R1_METHOD_A",
+          "C18_R3_METHOD_A"
+        ],
+        "scope": "C01~C18을1회씩 지나고 각 사건의4책임을 선택 가능하다고 놓은 정적 구조 반례다. 실제 해금·능력 조건·Unity 도달성을 검증한 경로가 아니다."
+      },
+      {
+        "excludedAxes": [
+          "S/N",
+          "J/P"
+        ],
+        "observationsByAxis": {
+          "E/I": 8,
+          "S/N": 0,
+          "T/F": 10,
+          "J/P": 0
+        },
+        "responsibilityIds": [
+          "C01_R4_RESP",
+          "C02_R2_RESP",
+          "C03_R3_RESP",
+          "C04_R1_RESP",
+          "C05_R1_RESP",
+          "C06_R3_RESP",
+          "C07_R3_RESP",
+          "C08_R1_RESP",
+          "C09_R2_RESP",
+          "C10_R4_RESP",
+          "C11_R3_RESP",
+          "C12_R2_RESP",
+          "C13_R3_RESP",
+          "C14_R1_RESP",
+          "C15_R1_RESP",
+          "C16_R1_RESP",
+          "C17_R2_RESP",
+          "C18_R1_RESP"
+        ],
+        "exampleMethodIds": [
+          "C01_R4_METHOD_A",
+          "C02_R2_METHOD_A",
+          "C03_R3_METHOD_A",
+          "C04_R1_METHOD_A",
+          "C05_R1_METHOD_A",
+          "C06_R3_METHOD_A",
+          "C07_R3_METHOD_A",
+          "C08_R1_METHOD_A",
+          "C09_R2_METHOD_A",
+          "C10_R4_METHOD_A",
+          "C11_R3_METHOD_A",
+          "C12_R2_METHOD_A",
+          "C13_R3_METHOD_A",
+          "C14_R1_METHOD_A",
+          "C15_R1_METHOD_A",
+          "C16_R1_METHOD_A",
+          "C17_R2_METHOD_A",
+          "C18_R1_METHOD_A"
+        ],
+        "scope": "C01~C18을1회씩 지나고 각 사건의4책임을 선택 가능하다고 놓은 정적 구조 반례다. 실제 해금·능력 조건·Unity 도달성을 검증한 경로가 아니다."
+      },
+      {
+        "excludedAxes": [
+          "T/F",
+          "J/P"
+        ],
+        "observationsByAxis": {
+          "E/I": 8,
+          "S/N": 10,
+          "T/F": 0,
+          "J/P": 0
+        },
+        "responsibilityIds": [
+          "C01_R2_RESP",
+          "C02_R3_RESP",
+          "C03_R1_RESP",
+          "C04_R1_RESP",
+          "C05_R2_RESP",
+          "C06_R2_RESP",
+          "C07_R1_RESP",
+          "C08_R3_RESP",
+          "C09_R4_RESP",
+          "C10_R3_RESP",
+          "C11_R1_RESP",
+          "C12_R1_RESP",
+          "C13_R2_RESP",
+          "C14_R2_RESP",
+          "C15_R1_RESP",
+          "C16_R1_RESP",
+          "C17_R2_RESP",
+          "C18_R3_RESP"
+        ],
+        "exampleMethodIds": [
+          "C01_R2_METHOD_A",
+          "C02_R3_METHOD_A",
+          "C03_R1_METHOD_A",
+          "C04_R1_METHOD_A",
+          "C05_R2_METHOD_A",
+          "C06_R2_METHOD_A",
+          "C07_R1_METHOD_A",
+          "C08_R3_METHOD_A",
+          "C09_R4_METHOD_A",
+          "C10_R3_METHOD_A",
+          "C11_R1_METHOD_A",
+          "C12_R1_METHOD_A",
+          "C13_R2_METHOD_A",
+          "C14_R2_METHOD_A",
+          "C15_R1_METHOD_A",
+          "C16_R1_METHOD_A",
+          "C17_R2_METHOD_A",
+          "C18_R3_METHOD_A"
+        ],
+        "scope": "C01~C18을1회씩 지나고 각 사건의4책임을 선택 가능하다고 놓은 정적 구조 반례다. 실제 해금·능력 조건·Unity 도달성을 검증한 경로가 아니다."
+      }
+    ],
+    "jobAxisOpportunityCounts": {
+      "개척자": {
+        "E/I": 0,
+        "S/N": 1,
+        "T/F": 1,
+        "J/P": 4
+      },
+      "상인": {
+        "E/I": 2,
+        "S/N": 1,
+        "T/F": 2,
+        "J/P": 2
+      },
+      "수호자": {
+        "E/I": 2,
+        "S/N": 1,
+        "T/F": 2,
+        "J/P": 4
+      },
+      "연금술사": {
+        "E/I": 1,
+        "S/N": 1,
+        "T/F": 0,
+        "J/P": 1
+      },
+      "예언자": {
+        "E/I": 0,
+        "S/N": 5,
+        "T/F": 3,
+        "J/P": 1
+      },
+      "음유시인": {
+        "E/I": 5,
+        "S/N": 2,
+        "T/F": 1,
+        "J/P": 1
+      },
+      "장인": {
+        "E/I": 0,
+        "S/N": 4,
+        "T/F": 1,
+        "J/P": 1
+      },
+      "전령": {
+        "E/I": 1,
+        "S/N": 3,
+        "T/F": 4,
+        "J/P": 1
+      },
+      "지도자": {
+        "E/I": 4,
+        "S/N": 0,
+        "T/F": 3,
+        "J/P": 2
+      },
+      "치유자": {
+        "E/I": 1,
+        "S/N": 0,
+        "T/F": 3,
+        "J/P": 1
+      }
+    },
+    "C02Current": [
+      {
+        "roleIndex": 1,
+        "role": "장인",
+        "axis": "J/P",
+        "hasBasic": true,
+        "hasDeep": true,
+        "abilityActions": [
+          "[재주16] 가운데 선반판을 손상 없이 풀어 기존 한 칸 위 받침홈에 안정적으로 맞춘다.",
+          "[재주28] 선반 칸 높이를 쉽게 바꿔 쓸 수 있도록 기존 홈과 판 맞물림을 손질한다."
+        ]
+      },
+      {
+        "roleIndex": 2,
+        "role": "지도자",
+        "axis": "T/F",
+        "hasBasic": false,
+        "hasDeep": false,
+        "abilityActions": []
+      },
+      {
+        "roleIndex": 3,
+        "role": "상인",
+        "axis": "E/I",
+        "hasBasic": false,
+        "hasDeep": false,
+        "abilityActions": []
+      },
+      {
+        "roleIndex": 4,
+        "role": "전령",
+        "axis": "J/P",
+        "hasBasic": false,
+        "hasDeep": false,
+        "abilityActions": []
+      }
+    ],
+    "C02HistoricalInB": {
+      "R1": {
+        "role": "장인",
+        "axis": "S/N",
+        "stat": "재주16→28"
+      },
+      "R2": {
+        "role": "지도자",
+        "axis": "미정",
+        "stat": "미정"
+      },
+      "R3": {
+        "role": "교역가",
+        "axis": "J/P",
+        "stat": "없음"
+      },
+      "R4": {
+        "role": "전령",
+        "axis": "미정",
+        "stat": "미정"
+      }
+    },
+    "historicalCountsNotReused": {
+      "E/I": 17,
+      "S/N": 15,
+      "T/F": 17,
+      "J/P": 21,
+      "unresolved": 2
+    }
+  },
+  "findings": [
+    {
+      "id": "B01",
+      "priority": "HIGH",
+      "status": "INTERPRETATION_BOUNDARY",
+      "topic": "제작 기준 LOCK과 실제 검증의 분리",
+      "sourceSections": [
+        "잠금 승인 callout",
+        "§6",
+        "§9 상태 기록"
+      ],
+      "finding": "B는 사건·직업·Style·능력·관계·정보의 분리와 내부 검토/사용자 이해/실행/측정 검증의 구분을 명확히 승인했다. 이것은 좋은 제작 계약이다. 그 계약을 잠갔다는 사실이나 원문·축 보존 PASS는 실제 응답자가 의도한 차이로 골랐다는 검증을 대신하지 않는다.",
+      "currentEvidence": "현재 짧은 버튼 자료의 검증은 정적 대응·의미 검토이며 분리규칙도 Unity 화면·타이핑·실제 플레이 검사를 후속으로 남긴다.",
+      "minimalRecommendation": "기존 승인 상태는 유지하면서 사용자 이해·예상 결과·실행·측정 항목을 각각 미실시/별도 상태로 표시한다. 모델 합의나 Axis Fitness를 실제 사용자 통과로 승격하지 않는다.",
+      "notClaimed": "현재 게임의 심리측정 타당성이 실패했다고 실증한 것이 아니다."
+    },
+    {
+      "id": "B02",
+      "priority": "HIGH",
+      "status": "CONFIRMED_STATIC_COUNTEREXAMPLES",
+      "topic": "제작 분포가 고르게 보여도 한 회차 축 누락은 남는다",
+      "sourceSections": [
+        "§6",
+        "§8",
+        "§11"
+      ],
+      "finding": "현행 72분기의 축은 EI16/SN18/TF20/JP18, 미정0이다. 각 축0회 경로가 모두 구성되고 두 축이 동시에0회인 조합도4개다. 전체 제작 기회의 총수는 실제 회차의 관찰 수·다양성을 보장하지 않는다.",
+      "currentEvidence": "currentCanonAudit.zeroAxisWitnesses와 twoZeroAxesWitnesses에 18개 책임 ID 및 방법 ID를 각각 남겼다. 방법 A/B 어느 쪽을 골라도 관찰 축은 동일하다.",
+      "minimalRecommendation": "기존18회 계약을 유지하고 실제 완료한 선택으로 축별 관찰 수·무관찰·자료 부족을 분리한다. 없는 축을 직업·정규화·동률 처리로 채우지 않는다. 무관찰은 균형이나 유연성의 증거가 아니다.",
+      "notClaimed": "정적 조합이 실제 Unity에서 전부 도달 가능하다거나 사용자에게 같은 확률로 발생한다는 뜻이 아니다. 보완 관찰·공통 J/P·자동 축 재배정을 채택하지 않는다."
+    },
+    {
+      "id": "B03",
+      "priority": "HIGH",
+      "status": "CHOICE_SCREEN_REVIEW_REQUIRED",
+      "topic": "선택 후 독백은 선택 화면의 독립성을 보충할 수 없다",
+      "sourceSections": [
+        "§4 독립성",
+        "§9 4~5"
+      ],
+      "finding": "선택 전 이해를 요구하는 기준과, 필요한 구체 내용을 선택 후에 처음 읽게 하는 표시에는 잠재적 충돌이 있다. 현재 매핑만으로 긴 선행 대본을 가린 화면에서 목적·대상·방식 차이를 이해하는지 통과 판정할 수 없다.",
+      "examples": [
+        {
+          "id": "C01_R1_RESP",
+          "axis": "J/P",
+          "buttonText": "길이 더 이상 무너지지 않게 해야 한다.",
+          "approvedLongText": "씻겨 나가는 길의 약한 부분을 받치고, 사람이 밟지 않을 범위를 표시해 더 무너지지 않게 하자."
+        },
+        {
+          "id": "C06_R2_METHOD_B",
+          "axis": "S/N",
+          "buttonText": "출입·장비 배치를 해보며, 구조 문제의 연결을 찾는다.",
+          "approvedLongText": "사람이 드나들고 장비를 놓는 순서를 그대로 따라가며, 한 구조의 문제가 다음 사용 과정의 어디로 이어지는지 찾는다."
+        },
+        {
+          "id": "C13_R1_DEEP_USE",
+          "axis": "J/P",
+          "buttonText": "[관찰64] 같은 규칙의 옛 표식을 더 이어 보조 표시를 한다.",
+          "approvedLongText": "[관찰64] 같은 규칙의 옛 표식을 더 이어, 처음 오는 사람도 지금 열린 생활길을 놓치지 않게 보조 표시를 남긴다."
+        }
+      ],
+      "exampleInterpretation": "C01 책임 버튼은 길 붕괴 방지라는 목표만 남기고 받침·통행 금지 표시를 독백에 둔다. C06 방법 B의 구조 문제 연결은 앞선 책임·구조물 설명에 의존한다. C13 심화는 초행자가 지금 열린 생활길을 놓치지 않도록 한다는 추가 효용이 독백에서 분명해진다.",
+      "minimalRecommendation": "원고를 고치기 전에 선행 대본을 가린 화면으로 검토한다. 필요한 최소 상황·두 방식의 공통 조건·추가 효과를 선택 화면의 공통 한 줄 또는 선택 전 상세보기로 확인할 수 있게 할지 검토한다.",
+      "notClaimed": "현재 두 방식의 뜻이 뒤집혔다고 판정한 것이 아니다. 실제 팝업 배치와 설명 노출을 아직 확인하지 않았다."
+    },
+    {
+      "id": "B04",
+      "priority": "HIGH",
+      "status": "ALTERNATIVE_REASON_REVIEW_REQUIRED",
+      "topic": "같은 성공뿐 아니라 선택 전 예상 안전성도 동등해야 한다",
+      "sourceSections": [
+        "§3 J/P",
+        "§4 동등성",
+        "§5 대안적 선택 이유"
+      ],
+      "finding": "C10 개척자의 비교는 전체 연결·순서의 선결정과 단계별 다음 연결의 갱신이다. 매 단계의 안전 확인·고정 자체는 어느 방식에서나 필요한 공통 절차이므로 성향의 차이로 세면 안 된다.",
+      "examples": [
+        {
+          "id": "C10_R1_METHOD_A",
+          "axis": "J/P",
+          "buttonText": "하강 전에 발판·고정점·귀환점을 잇고 순서를 정한다.",
+          "approvedLongText": "내려가기 전 발판, 고정점, 되돌아올 지점을 한 줄로 묶어, 하강 순서를 먼저 정한다."
+        },
+        {
+          "id": "C10_R1_METHOD_B",
+          "axis": "J/P",
+          "buttonText": "발판 하나를 확인·고정한 뒤에만 내려가 다음 연결을 정한다.",
+          "approvedLongText": "다음 발판 하나를 확인하고 고정한 뒤에만 더 내려가며, 매 단계에서 다음 연결을 결정한다."
+        }
+      ],
+      "exampleInterpretation": "짧은 B 버튼에는 확인·고정한 뒤에만 내려간다는 안전 제한이 두드러지고 A 버튼은 연결과 순서를 강조한다. 원고의 양쪽 기본 성공은 동등하더라도 실제 선택자가 B만 더 안전하다고 읽는지 별도 확인이 필요하다.",
+      "minimalRecommendation": "양쪽 모두 기본 안전·귀환 기준을 지킨다는 최소 공통 정보를 보인 상태에서 무엇이 다른지, 왜 골랐는지, 어느 쪽이 더 안전하거나 성공할 것 같은지 유형명 없이 확인한다. 축과 실제 사건을 자동 수정하지 않는다.",
+      "notClaimed": "실제 사용자가 B를 더 안전하다고 평가했다는 데이터는 없다."
+    },
+    {
+      "id": "B05",
+      "priority": "MEDIUM",
+      "status": "NARROW_HYPOTHESIS_REVIEW_REQUIRED",
+      "topic": "서로 다른 사건에서도 같은 E/I 운영 틀이 반복될 수 있다",
+      "sourceSections": [
+        "§3 E/I",
+        "§3 하위척도 경계",
+        "§5",
+        "§8"
+      ],
+      "finding": "현행 E/I16분기 중 여러 분기가 즉시 상호작용하며 구성하기와 먼저 정리한 뒤 필요한 확인으로 좁혀진다. 사건 소재가 다르다는 이유만으로 서로 독립적인 관점·관찰 가설이라고 셀 수 없다.",
+      "examples": [
+        {
+          "roleKey": "C02_R3",
+          "contrast": "사용자와 상자를 열며 분류 / 입고표·사용 계획으로 먼저 나눈 뒤 애매한 상자만 확인"
+        },
+        {
+          "roleKey": "C03_R4",
+          "contrast": "연주자 반응을 받으며 배합 / 시험지 비교 후 고른 잉크만 연주자 확인"
+        },
+        {
+          "roleKey": "C05_R2",
+          "contrast": "당사자와 조건 교환 / 출고안 완성 후 빈칸만 확인"
+        },
+        {
+          "roleKey": "C08_R3",
+          "contrast": "한 번 들려주고 반응 속 수정 / 한 장면을 먼저 완성한 뒤 들려줌"
+        },
+        {
+          "roleKey": "C12_R3",
+          "contrast": "장면별 반응을 이어 표현 / 장면 완성 후 필요한 사실 확인"
+        },
+        {
+          "roleKey": "C16_R1",
+          "contrast": "두 화자 사이에서 반응 받기 / 각자의 이야기 완성 후 나란히 정리"
+        }
+      ],
+      "minimalRecommendation": "문항 카드에 좁은 비교 기준과 성향 외 선택 이유를 별도 기록한다. 전문성·재작업 최소화·업무 효율·증언 정확성·예의·역할 연기가 선택을 충분히 설명하는지 확인한다. 같은 사건 안의 실제 행동이 둘 다 필요한 순차 단계인지도 대조한다.",
+      "notClaimed": "E/I 전체16분기를 같은 문항으로 판정하거나 현행 축을 잘못 배정했다고 확정한 것은 아니다. 관점 중복의 정성 검토이며 신뢰도·독립성의 실측값이 아니다."
+    },
+    {
+      "id": "B06",
+      "priority": "MEDIUM",
+      "status": "RUNTIME_REACTIVITY_NOT_VERIFIED",
+      "topic": "반응성은 속마음 출력으로 끝나지 않는다",
+      "sourceSections": [
+        "§4 반응성",
+        "§6",
+        "§9 6"
+      ],
+      "finding": "현재 분리 규칙은 속마음 뒤에 기존 실제 수행·결과를 남기므로 문서상 반응성을 삭제한 것은 아니다. 다만 속마음에 방법 문장을 보여주었다는 사실만으로 약속한 행동·확인 과정이 실제로 반영됐다고 통과시킬 수 없다.",
+      "currentEvidence": "현재 매핑의 공통 순서는 선택 확정→팝업 닫기→주인공 속마음→기존 분기 수행·결과다. 분리규칙은 런타임·Unity·저장 스키마를 이번 작업에서 바꾸지 않았다고 명시한다.",
+      "minimalRecommendation": "구현 시 방법 A/B를 각각 선택한 직후 첫 행동·중간 확인·잔여 흔적이 버튼의 약속과 일치하는지 확인한다. 독백 표시·재독서·추가 Stat 행동을 새 Style 관찰이나 중복 보상으로 세지 않는다.",
+      "notClaimed": "현재 Unity가 잘못 실행된다는 오류 제보가 아니다."
+    },
+    {
+      "id": "B07",
+      "priority": "MEDIUM",
+      "status": "VERSION_BOUNDARY_CONFIRMED",
+      "topic": "B의 C02 및 과거 분포는 현행 실행표가 아니다",
+      "sourceSections": [
+        "상단 2026-10-05 OWNER REVIEW callout",
+        "§8",
+        "§10",
+        "§11"
+      ],
+      "finding": "B는 9월23일 기준과 그 뒤 재개방 이력을 함께 보존한다. §8의 EI17/SN15/TF17/JP21/미정2와 §10의 C02 A=S/N·C=J/P·B/D 미정은 그 시점 기록이다. 후행 10/5 Phase7 및 10/19 채택 정본은 축·명칭·미정 상태를 갱신했다.",
+      "minimalRecommendation": "옛 문구를 오류라며 삭제하거나 복구하지 않는다. 제작 원칙과 버전별 문항 배정표를 구분하고 현재 작업에는 후행 정본의 축·역할·Stat만 사용한다.",
+      "notClaimed": "기준을 폐기하거나 현행 C02를 9월23일 상태로 되돌릴 근거가 아니다."
+    }
+  ],
+  "automaticActionsAdopted": [],
+  "preservedBoundaries": [
+    "기존 원고·Notion·Unity 파일을 수정하지 않았다.",
+    "새 보완 관찰·공통 J/P·선택 수 변경·자동 축 재배정을 채택하지 않았다.",
+    "관찰 누락을 균형·유연성·성격 확률로 해석하지 않았다.",
+    "실제 사용자 이해·심리측정·실행 검증을 수행했다고 주장하지 않는다."
+  ]
+}

@@ -1,0 +1,75 @@
+﻿using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UDT3.UI;
+using UDT3.DebugTools;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+namespace UDT3.EditorTools {
+ [InitializeOnLoad] public static class RelationshipsPlayAudit {
+ const string Key="UDT3.RelationshipsAudit";
+ const string Folder="Tools/RelationshipsFourColumnsNative_20261015";
+ const BindingFlags P=BindingFlags.NonPublic|BindingFlags.Instance;
+ static HalfMonthPlanPlayTest life;static int phase;static double next,started;static int checks;
+ static RelationshipsPlayAudit(){if(SessionState.GetBool(Key,false))EditorApplication.update+=Tick;}
+ static void Check(bool ok,string message){checks++;if(!ok)throw new Exception(message);}
+ static void Set(object obj,string field,object value)=>obj.GetType().GetField(field,P).SetValue(obj,value);
+ public static void Execute(){
+ Check(Application.companyName=="UDT3_PrologueAudit","Disposable project required");Directory.CreateDirectory(Folder);
+ var relation=NPCRelationState.Create("NPC_COACHMAN");Check(relation.TryRecordInteraction(0)&&relation.Familiarity==1,"first interaction");
+ Check(relation.TryRecordInteraction(0)&&relation.Familiarity==1,"duplicate index");Check(relation.TryRecordInteraction(1)&&relation.Familiarity==2,"second interaction");
+ Check(!relation.TryRecordInteraction(-1)&&relation.Familiarity==2,"invalid index");Check(relation.TrustEvidenceIds.Count==0&&relation.Stage==0,"no auto trust stage");
+ var unscheduled=NPCRelationState.Create("NPC_CHIEF");
+ Check(unscheduled.TryRecordUnscheduledInteraction()&&unscheduled.Familiarity==1&&unscheduled.LastMeaningfulInteractionIndex==-1,"Unscheduled meeting consumed first activity");
+ Check(unscheduled.TryRecordInteraction(0)&&unscheduled.Familiarity==2,"First scheduled chief visit lost");
+ Check(unscheduled.TryRecordInteraction(0)&&unscheduled.Familiarity==2,"First scheduled chief visit duplicated");
+ Set(unscheduled,"familiarity",int.MaxValue);Check(!unscheduled.TryRecordUnscheduledInteraction()&&unscheduled.Familiarity==int.MaxValue,"Unscheduled overflow mutated state");
+ Set(relation,"familiarity",int.MaxValue);Check(!relation.TryRecordInteraction(2),"overflow rejected");
+ for(int branch=0;branch<3;branch++) {
+ var state=RoutineDialogueAudit.NewFixture();var definition=RoutineDialogueDefinition.FromJson(Resources.Load<TextAsset>("RoutineDialogues/GaiusFirstVisit").text);
+ Check(RoutineDialogueSession.TryBegin(definition,state,0,0,"ACT_VISIT_COACHMAN",true,true,true,out var session,out var reason),reason);
+ int guard=100;while(!session.CanComplete && --guard>0) {
+ Check((state.RelationStates.Find("NPC_COACHMAN")?.Familiarity??0)==0,"partial dialogue familiarity");
+ if(session.CurrentNode.Kind=="Choice")Check(session.TryChoose(session.Progress.NodeId,session.Choices[branch].ChoiceId,out reason),reason);
+ else Check(session.TryAdvance(session.Progress.NodeId,session.Progress.LineIndex,out reason),reason);
+ }
+ Check(guard>0&&session.TryComplete(session.Progress.NodeId,session.Progress.LineIndex,true,out bool fresh,out reason)&&fresh,reason);
+ Check(state.RelationStates.Find("NPC_COACHMAN").Familiarity==1,"complete dialogue plus one");
+ string snapshot=JsonUtility.ToJson(state);Check(session.TryComplete(session.Progress.NodeId,session.Progress.LineIndex,true,out fresh,out reason)&&!fresh&&snapshot==JsonUtility.ToJson(state),"duplicate complete");
+ string path=Folder+"/branch"+branch+".json";Check(RunStateFileStore.TrySave(state,path,out _)&&RunStateFileStore.TryLoad(path,out state,out _),reason);
+ Check(state.RelationStates.Find("NPC_COACHMAN").Familiarity==1,"disk familiarity");
+ }
+ var cards=AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");cards.Validate();
+ Check(cards.Cards.Count(x=>x.ModeId.Value=="WORK"&&x.FamiliarityGain==1)==8,"work all +1");Check(cards.Cards.Count(x=>x.ModeId.Value=="LEARN"&&x.FamiliarityGain==1)==12,"learn all +1");
+ EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life),OpenSceneMode.Single);
+ var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();flow.enabled=false;foreach(var v in flow.GetComponentsInChildren<LifeSceneView>(true))v.enabled=false;
+ typeof(VisitMapPlayAudit).GetMethod("SetViewport",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,new object[]{911,512});
+ SessionState.SetBool(Key,true);EditorApplication.update+=Tick;EditorApplication.EnterPlaymode();
+ }
+ static void Capture(string name){ScreenCapture.CaptureScreenshot(Path.GetFullPath(Folder+"/"+name+".png"));next=EditorApplication.timeSinceStartup+1;}
+ static void Tick(){try {
+ if(!EditorApplication.isPlaying){if(phase==10){SessionState.SetBool(Key,false);EditorApplication.update-=Tick;EditorApplication.Exit(0);}return;}
+ if(started==0)started=EditorApplication.timeSinceStartup;if(EditorApplication.timeSinceStartup-started>60)throw new Exception("Timeout");
+ if(EditorApplication.timeSinceStartup<next)return;
+ if(phase==0){var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();life=UnityEngine.Object.Instantiate(flow.lifeTemplate,flow.lifeTemplate.transform.parent);
+ var so=new SerializedObject(life);so.FindProperty("lifeSaveFileName").stringValue="relations_"+Guid.NewGuid().ToString("N")+".json";so.ApplyModifiedPropertiesWithoutUndo();life.ConfigureFlowOnboarding();life.ConfigureInitialIdentity("RelationsAudit",3,5);life.gameObject.SetActive(true);var presentation=flow.GetComponentInChildren<FlowScenePresentation>(true);presentation.Show(null,presentation.background,false);if(flow.backgroundView!=null)flow.backgroundView.gameObject.SetActive(false);var home=presentation.seasons?.ForMonth(life.CurrentDate.Month)??presentation.background;if(home!=null){life.SetPresentationBackground(home.texture);life.SetPresentationBackgroundSprite(home);}phase=1;next=EditorApplication.timeSinceStartup+1;return;}
+ if(phase==1){var state=life.LifeRunState;foreach(string tag in new[]{HalfMonthPlanPlayTest.ChiefOnboardingCompleteTag,HalfMonthPlanPlayTest.ChiefOnboardingV2CompleteTag,HalfMonthPlanPlayTest.ChiefFirstGuideCompleteTag,HalfMonthPlanPlayTest.ChiefSecondGuideCompleteTag})state.MemoryState.SetGlobalTag(new StableId(tag),true,out _);
+ var r=state.RelationStates.GetOrCreate("NPC_CHIEF");Set(r,"familiarity",100);Set(r,"trustEvidenceIds",new System.Collections.Generic.List<StableId>{new StableId("AUDIT_TRUST_1"),new StableId("AUDIT_TRUST_2")});
+ Set(state.RelationStates.GetOrCreate("NPC_SCRIBE"),"familiarity",1);Set(life,"currentScreen",PlanScreen.Relations);phase=2;next=EditorApplication.timeSinceStartup+1;return;}
+ if(phase==2){Check(SceneUiRenderer.Find("Life")!=null,"native canvas");Check(SceneUiRenderer.Find("Life").GetComponentsInChildren<SceneUiControl>(false).Count(x=>x.label!=null&&x.label.text.Contains("친밀도"))==13,"thirteen relationship cards rendered");var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();foreach(var npc in flow.npcMedia.entries)Debug.Log("FACE SOURCE "+npc.npcId+" | sprite="+(npc.portraitSprite!=null)+" | crop="+npc.relationshipFaceCrop);
+ var faces=(System.Collections.Generic.Dictionary<string,Texture2D>)typeof(HalfMonthPlanPlayTest).GetField("homeFacePortraits",P).GetValue(life);int imageIndex=0;foreach(var face in faces)File.WriteAllBytes(Folder+"/face"+imageIndex+++".png",face.Value.EncodeToPNG());Capture("mixed-known-unknown");phase=3;return;}
+ if(phase==3){var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();int i=0;foreach(var npc in flow.npcMedia.entries){Set(life.LifeRunState.RelationStates.GetOrCreate(npc.npcId),"familiarity",++i*10);}Set(life,"homePage",0);phase=4;next=EditorApplication.timeSinceStartup+1;return;}
+ if(phase==4){Capture("all-known-page1");phase=5;return;}
+ if(phase==5){Set(life,"homePage",1);phase=6;next=EditorApplication.timeSinceStartup+1;return;}
+ if(phase==6){Capture("all-known-page2");phase=7;return;}
+ if(phase==7){typeof(VisitMapPlayAudit).GetMethod("SetViewport",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,new object[]{800,450});Set(life,"homePage",0);phase=8;next=EditorApplication.timeSinceStartup+1;return;}
+ if(phase==8){Capture("compact-800");phase=9;return;}
+ if(phase==9){Debug.Log("RELATIONSHIPS AUDIT PASS | checks="+checks);File.WriteAllText(Folder+"/validation.txt","PASS checks="+checks);phase=10;EditorApplication.ExitPlaymode();}
+ }catch(Exception e){SessionState.SetBool(Key,false);EditorApplication.update-=Tick;Debug.LogException(e);EditorApplication.Exit(1);}}
+ }
+}

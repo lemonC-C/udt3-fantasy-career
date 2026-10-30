@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_INSTRUCTOR_STAGE0_ROUTINE_A",
+  "npcId": "NPC_INSTRUCTOR",
+  "activityId": "ACT_VISIT_INSTRUCTOR",
+  "openingNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_A_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_INSTRUCTOR_FIRST_VISIT",
+  "situationTitle": "짧게 남긴 표시",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n바닥에 짧은 선 몇 개가 남아 있다.\n먼저 설 자리를 표시한 거야.\n복잡한 동작보다 발 놓을 데를 찾는 사람이 있어서.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_A_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "바닥에 짧은 선 몇 개가 남아 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "먼저 설 자리를 표시한 거야."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "복잡한 동작보다 발 놓을 데를 찾는 사람이 있어서."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_A_CHOICE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_A_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_INSTRUCTOR_STAGE0_ROUTINE_A_OPTION_01",
+          "text": "처음엔 작은 표시가 도움이 되겠네요.",
+          "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_A_REPLY_01"
+        },
+        {
+          "choiceId": "CH_INSTRUCTOR_STAGE0_ROUTINE_A_OPTION_02",
+          "text": "모두 같은 자리에 서요?",
+          "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_A_REPLY_02"
+        },
+        {
+          "choiceId": "CH_INSTRUCTOR_STAGE0_ROUTINE_A_OPTION_03",
+          "text": "이런 준비도 직접 하세요?",
+          "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_A_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_A_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "처음엔 작은 표시가 도움이 되겠네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "응. 기억할 걸 한꺼번에 늘리지 않게."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "익숙해지면 줄일 수 있고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_A_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "모두 같은 자리에 서요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "몸과 도구가 다르니 조절해."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "지킬 기준과 똑같이 할 모양은 다르다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_A_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "이런 준비도 직접 하세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "내가 연습 환경을 맡았으니까."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "가르칠 때만 일하는 건 아니지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_A_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "디도가 필요한 선만 남긴다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "TITUS-S0A",
+    "sourceTextSha256": "0b169d96a91e762cc626f6f5a311c49e8e4c4fd4d56ae990c11805941eb0e57b",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

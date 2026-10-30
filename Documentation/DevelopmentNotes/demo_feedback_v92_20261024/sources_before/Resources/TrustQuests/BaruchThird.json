@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_BARUCH_TRUST_03",
+  "npcId": "NPC_SCRIBE",
+  "handoverSceneId": "DLG_SCRIBE_TRUST_03_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "바룩",
+          "text": "같은 종이인데 빛을 받는 쪽에 따라 글이 다르게 보이더라. 아직 내 눈 탓인지도 모르겠어."
+        },
+        {
+          "speaker": "바룩",
+          "text": "저녁 별길에서 얇고 투명한 운모 조각 세 개만 구해다줄래? 종이 위에 대고 비교해보려고."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "저녁 별길 · 얇고 투명한 운모 조각 3개"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n얇고 투명한 운모 조각 3개가 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n얇고 투명한 운모 조각 3개"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "얇고 투명한 운모 조각 세 개예요."
+        },
+        {
+          "speaker": "바룩",
+          "text": "고마워. 여기 하나씩 놓아보자."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "바룩이 받은 운모 조각을 기록지 위에 나란히 놓고 등불의 위치를 바꾼다."
+        },
+        {
+          "speaker": "바룩",
+          "text": "이쪽이 더 밝은가…… 아니, 그림자가 옮겨갔네."
+        },
+        {
+          "speaker": "나",
+          "text": "아직 차이는 모르는 거죠?"
+        },
+        {
+          "speaker": "바룩",
+          "text": "응. 그래서 아직 안 적었어. 네가 보기엔 어떤지도 궁금하고."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "아직 모르는 빛",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v83_OWNER_APPROVED_v84",
+    "approvedSourceSha256": "a896e65c84dd09dab421fdbf777bcf77a6ecb04726a21eab89dc352a03a4a86d",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\third_trust_dialogue_integration_v84_20261024\\approved_third13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

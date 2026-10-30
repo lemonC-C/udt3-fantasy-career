@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_MARTHA_TRUST_03",
+  "npcId": "NPC_INNKEEPER",
+  "handoverSceneId": "DLG_INNKEEPER_TRUST_03_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "마르다",
+          "text": "밥은 먹고 싶어도 식탁에 앉기는 불편할 때가 있잖니. 다른 자리에도 가져갈 수 있게 해두려고."
+        },
+        {
+          "speaker": "마르다",
+          "text": "남쪽 성 광장에 주문해 둔 뚜껑이 있는 작은 식기 세 세트가 있어. 받아다줄래?"
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "남쪽 성 광장 · 뚜껑이 있는 작은 식기 3세트"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n뚜껑이 있는 작은 식기 3세트가 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n뚜껑이 있는 작은 식기 3세트"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "뚜껑이 있는 작은 식기 세 세트예요."
+        },
+        {
+          "speaker": "마르다",
+          "text": "고맙다. 뚜껑도 함께 맞춰볼게."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "마르다가 받은 식기와 뚜껑을 세 세트로 맞추고, 한 세트에 음식을 담아 쟁반에 놓는다."
+        },
+        {
+          "speaker": "마르다",
+          "text": "어디서 먹을지는 그 사람이 고르면 돼. 나는 옮겨줄 준비만 해놓고."
+        },
+        {
+          "speaker": "마르다",
+          "text": "너도 여기 오면 꼭 말을 해야 하는 건 아니야. 그냥 한 그릇 먹고 가도 되고."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "식탁 밖에도 한 자리",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v83_OWNER_APPROVED_v84",
+    "approvedSourceSha256": "a896e65c84dd09dab421fdbf777bcf77a6ecb04726a21eab89dc352a03a4a86d",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\third_trust_dialogue_integration_v84_20261024\\approved_third13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

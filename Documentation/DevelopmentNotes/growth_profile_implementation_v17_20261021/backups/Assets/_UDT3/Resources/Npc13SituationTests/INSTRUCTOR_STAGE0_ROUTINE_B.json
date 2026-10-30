@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_INSTRUCTOR_STAGE0_ROUTINE_B",
+  "npcId": "NPC_INSTRUCTOR",
+  "activityId": "ACT_VISIT_INSTRUCTOR",
+  "openingNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_B_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_INSTRUCTOR_FIRST_VISIT",
+  "situationTitle": "다시의 뜻",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n디도가 연습 도구를 놓으며 말한다.\n오늘은 동작을 늘리기보다 하나를 다시 봤어.\n새것을 더 한다고 늘 더 배운 건 아니니까.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_B_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "디도가 연습 도구를 놓으며 말한다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "오늘은 동작을 늘리기보다 하나를 다시 봤어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "새것을 더 한다고 늘 더 배운 건 아니니까."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_B_CHOICE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_B_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_INSTRUCTOR_STAGE0_ROUTINE_B_OPTION_01",
+          "text": "같은 걸 해도 달라지는 게 있겠죠.",
+          "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_B_REPLY_01"
+        },
+        {
+          "choiceId": "CH_INSTRUCTOR_STAGE0_ROUTINE_B_OPTION_02",
+          "text": "잘 안 되면 방법도 바꿔요?",
+          "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_B_REPLY_02"
+        },
+        {
+          "choiceId": "CH_INSTRUCTOR_STAGE0_ROUTINE_B_OPTION_03",
+          "text": "오늘 연습은 잘 끝났어요?",
+          "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_B_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_B_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "같은 걸 해도 달라지는 게 있겠죠."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "어디가 달라지는지 알아야 해."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "이유 없이 횟수만 늘리는 건 연습이 아니고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_B_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "잘 안 되면 방법도 바꿔요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "그래야 할 때가 있지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "설명 문제인지 도구 문제인지도 봐야 하고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_B_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "오늘 연습은 잘 끝났어요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "처음보다 멈추는 동작이 안정됐어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "그 정도를 오늘 결과로 남겼다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_B_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "디도가 도구를 보관한다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "TITUS-S0B",
+    "sourceTextSha256": "0011f84c843bfda472cec979d5117015f8220394387c4c29e96a57423805512b",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

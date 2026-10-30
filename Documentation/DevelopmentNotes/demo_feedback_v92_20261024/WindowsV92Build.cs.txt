@@ -1,0 +1,10 @@
+﻿#if UNITY_EDITOR
+using System;using System.IO;using System.Linq;using UnityEditor;using UnityEditor.Build.Reporting;using UnityEngine;
+public static class WindowsV92Build{
+ public static void Execute(){
+ string root=Path.GetFullPath(Path.Combine(Application.dataPath,"..")).Replace((char)92,'/');if(!Application.isBatchMode||root!="D:/Temp/UDT3TrustQuestAudit_20261020")throw new Exception("Owned Windows build clone required");
+ string output="D:/Temp/UDT3WindowsV92Build2/UDT3Demo.exe",report="N:/개인/0게임개발/UDT3/output/demo_feedback_v92_20261024/build_report.json";
+ try{PlayerSettings.companyName="UDT3_AutomatedAudit";PlayerSettings.productName="WindowsDemoV89QA";DemoFeedbackV92Audit.Run();if(Directory.Exists(Path.GetDirectoryName(output)))throw new Exception("Fresh output required");Directory.CreateDirectory(Path.GetDirectoryName(output));var scenes=EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).ToArray();if(scenes.Length!=14||!scenes[0].EndsWith("00_Boot.unity"))throw new Exception("Boot-first14scenes required");var r=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=scenes,locationPathName=output,target=BuildTarget.StandaloneWindows64,options=BuildOptions.None});File.WriteAllText(report,JsonUtility.ToJson(new Receipt{status=r.summary.result.ToString(),errors=r.summary.totalErrors,warnings=r.summary.totalWarnings,bytes=(long)r.summary.totalSize,seconds=r.summary.totalTime.TotalSeconds,output=output,scenes=scenes},true));EditorApplication.Exit(r.summary.result==BuildResult.Succeeded?0:1);}catch(Exception e){File.WriteAllText(report,JsonUtility.ToJson(new Receipt{status="FAIL",error=e.ToString()},true));EditorApplication.Exit(1);}}
+ [Serializable]class Receipt{public string status,error,output;public int errors,warnings;public long bytes;public double seconds;public string[] scenes;public string options="None";public string scope="Isolated Windows QA build with CLI-opt-in probe; not final release package";}
+}
+#endif

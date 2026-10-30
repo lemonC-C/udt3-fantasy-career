@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_COACHMAN_STAGE1_ROUTINE_C",
+  "npcId": "NPC_COACHMAN",
+  "activityId": "ACT_VISIT_COACHMAN",
+  "openingNodeId": "N_COACHMAN_STAGE1_ROUTINE_C_OPEN",
+  "requiredStage": 1,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "requiredCompletedSceneId": "DLG_COACHMAN_FIRST_VISIT",
+  "situationTitle": "네가 챙긴다면",
+  "situationText": "운행 전 잠깐 여유가 난 때. 가이오는 자기 점심을 싸고 있다.\n물주머니와 운행 물품은 별도로 준비되어 있다. 아래 선택은 식량 점검 시험이 아니다.\n플레이어는 실제 준비물을 가져온 것이 아니라 자기가 길에서 먹는다면 무엇을 챙길지 말한다.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_C_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 작은 천 위에 빵을 놓고 모서리를 접다가 당신을 본다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“이건 짐 아니고 내 점심이야.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“너라면 길에서 먹을 걸로 뭘 챙기겠어?”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_C_CHOICE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_C_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_COACHMAN_STAGE1_ROUTINE_C_BREAD",
+          "text": "“저도 빵이요. 들고 먹기 편하잖아요.”",
+          "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_C_REPLY_01"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE1_ROUTINE_C_WARM_FOOD",
+          "text": "“저는 따뜻한 걸 먹을 수 있으면 좋겠어요.”",
+          "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_C_REPLY_02"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE1_ROUTINE_C_FAVORITE_SNACK",
+          "text": "“저는 좋아하는 간식 하나는 꼭 넣을래요.”",
+          "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_C_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_C_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“저도 빵이요. 들고 먹기 편하잖아요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그렇지. 잘라서 싸두면 먹고 남은 건 다시 묶기도 편해.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“다만 짐 맨 아래에는 넣지 마.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“꺼내보면 빵이 아주 얌전하게 눌려 있거든.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_C_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“저는 따뜻한 걸 먹을 수 있으면 좋겠어요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그건 나도 그래.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“돌아오는 길에 굴뚝 연기 보이면 뜨거운 국 생각부터 나더라고.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그때는 수레보다 내 배가 먼저 마을에 가 있어.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_C_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“저는 좋아하는 간식 하나는 꼭 넣을래요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그럼 그건 잘 보이는 데 넣어둬.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“다녀와서야 찾으면 좀 억울하잖아.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“쉬려고 짐을 폈는데 좋아하는 게 하나 있으면 반갑지.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_C_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 빵을 싼 천을 매듭짓고 물주머니 옆에 놓는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“내 점심 얘기 하다가 배만 더 고파졌네.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "scope": "Explicit isolated Stage1 situation test only; not natural entry progression",
+    "sourceFile": "Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+    "sourceSha256": "391910f88ba6cd900846b623a9558033d0f33eab6dd5203f742b50fc890fab1a",
+    "sourceLines": [
+      356,
+      357,
+      358,
+      363,
+      364,
+      365,
+      370,
+      371,
+      372,
+      373,
+      378,
+      379,
+      380,
+      381,
+      386,
+      387,
+      388,
+      389,
+      394,
+      395
+    ],
+    "stableIds": "Existing OWNER_APPROVED ledger",
+    "soundCuePolicy": "Central text placeholder, no audio asset"
+  }
+}

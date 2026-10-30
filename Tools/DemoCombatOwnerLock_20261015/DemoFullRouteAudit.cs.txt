@@ -1,0 +1,132 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+using UDT3.DebugTools;
+namespace UDT3.EditorTools
+{
+    [InitializeOnLoad] public static class DemoFullRouteAudit
+    {
+        const string Key="UDT3.FullDemo.";
+        const string Folder="D:/unity/project/UDT3/UDT3/Tools/DemoCombatOwnerLock_20261015/full-route";
+        static double next;
+        static string error="",status="";
+        static int checks;
+        static DemoFullRouteAudit(){if(SessionState.GetBool(Key+"Active",false))Attach();}
+        static void Attach(){EditorApplication.update-=Tick;EditorApplication.update+=Tick;Application.logMessageReceived-=Log;Application.logMessageReceived+=Log;}
+        static void Check(bool ok,string why){checks++;SessionState.SetInt(Key+"Checks",checks);if(!ok)throw new InvalidOperationException(why);}
+        static void Set(object target,string name,object value){var f=target.GetType().GetField(name,BindingFlags.Instance|BindingFlags.NonPublic);if(f!=null)f.SetValue(target,value);}
+        public static void Execute(){
+            Check(Application.companyName=="UDT3_PrologueAudit" && Application.productName=="PrologueSegmentsAudit","Isolation");
+            var view=EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView"));view.position=new Rect(50,50,1100,700);view.Show();view.Focus();
+            Directory.CreateDirectory(Folder);SessionState.SetBool(Key+"Active",true);SessionState.SetInt(Key+"Stage",0);SessionState.SetFloat(Key+"Started",(float)EditorApplication.timeSinceStartup);
+            EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Title),OpenSceneMode.Single);
+            EditorSceneManager.playModeStartScene=AssetDatabase.LoadAssetAtPath<SceneAsset>(FlowSceneController.ScenePath(GameFlowScreen.Title));Attach();EditorApplication.EnterPlaymode();
+        }
+        static void Log(string t,string s,LogType kind){if(kind==LogType.Error||kind==LogType.Exception||kind==LogType.Assert)error=t;}
+        static void Tick(){
+            if(!SessionState.GetBool(Key+"Active",false))return;
+            try {
+                Check(error=="",error);Check(EditorApplication.timeSinceStartup-SessionState.GetFloat(Key+"Started",0)<600,"Deadline: "+status);
+                if(EditorApplication.timeSinceStartup<next)return;next=EditorApplication.timeSinceStartup+.08;
+                int stage=SessionState.GetInt(Key+"Stage",0);
+                if(stage==900 && !EditorApplication.isPlayingOrWillChangePlaymode){
+                    string path=SessionState.GetString(Key+"Save","");Check(RunStateFileStore.TryLoad(path,out var final,out _),"Final save");
+                    Check(final.CombatProgress.Phase==CombatFlowPhase.Completed && final.HalfMonthIndex==final.CombatProgress.SourceHalfMonth+1,"Final cursor");
+                    Check(final.EventStates.IsCompleted("EV_CORE_C01") && final.SaveVersion==20,"Completion/version");
+                    File.WriteAllText(Path.Combine(Folder,"RESULT.txt"),"PASS | actual Title > Character > Prologue > Onboarding > 6 half-month plans > C01 > combat > aftermath > next half > ending > Play stop | Checks:"+SessionState.GetInt(Key+"Checks",0));
+                    Finish(true,"");return;
+                }
+                if(!EditorApplication.isPlaying)return;
+                Application.runInBackground=true;EditorApplication.QueuePlayerLoopUpdate();
+                File.WriteAllText(Path.Combine(Folder,"progress.txt"),status);
+                var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();if(flow==null||!flow.IsReady||FlowScreenFade.Get().IsBusy||flow.IsUiTransitioning)return;
+                status="stage="+stage+" screen="+flow.screen;
+                if(stage==0 && flow.screen==GameFlowScreen.Title){SessionState.SetInt(Key+"Stage",1);flow.NewGame();return;}
+                if(stage==1 && flow.screen==GameFlowScreen.Title){flow.NewGame();return;}
+                if(stage==1 && flow.screen==GameFlowScreen.CharacterCreation){flow.nameInput.text="데모동선검수";flow.ConfirmCharacter();SessionState.SetInt(Key+"Stage",2);return;}
+                // Expedite only typewriter wait. All page/reading transitions still use production commands.
+                var reader=UnityEngine.Object.FindObjectsByType<PrologueScreenView>(FindObjectsSortMode.None).FirstOrDefault(p=>p.isActiveAndEnabled&&p.PageCount>0);
+                if(reader!=null){Set(reader,"visible",100000f);reader.Advance();return;}
+                if(flow.screen!=GameFlowScreen.Life || flow.ActiveLife==null)return;
+                var life=flow.ActiveLife;Check(!life.IsSaveBlocked,"Life blocked: "+life.Feedback);
+                SessionState.SetString(Key+"Save",life.LifeSavePath);
+                status+=" half="+life.HalfMonthOffset+" plan="+life.CurrentScreen+" chief="+life.ChiefOnboardingNodeId;
+                var notice=UnityEngine.Object.FindAnyObjectByType<MemoryAcquisitionNotice>();if(notice!=null){notice.Dismiss();return;}
+                var combat=UnityEngine.Object.FindAnyObjectByType<DemoCombatFlow>();
+                if(life.LifeRunState.CombatProgress!=null && combat?.Battle!=null){
+                    var state=life.LifeRunState.CombatProgress;var battle=combat.Battle;
+                    if(state.Phase==CombatFlowPhase.Battle){
+                        if(battle.ShowingOutcome){combat.FinishBattle();return;}
+                        if(battle.ResultPending){battle.AdvanceTurn();return;}
+                        battle.ChooseAxis(CombatAxis.Execution);battle.CommitDecision(battle.Session,battle.Session.TurnIndex);return;
+                    }
+                    if(state.Phase==CombatFlowPhase.EndingThanks){
+                        if(combat.ContinuePresentation())SessionState.SetInt(Key+"Stage",900);return;
+                    }
+                    combat.ContinuePresentation();return;
+                }
+                Set(life,"revealCount",100000f);
+                if(life.IsChiefFirstGuidePopupOpen || life.IsChiefFreeGuidePopupOpen){life.AcknowledgeChiefFirstGuide();return;}
+                if(life.IsChiefOnboardingPending){
+                    if(life.ChiefOnboardingNodeId==null){life.OpenChiefOnboardingVisitPicker();life.StartChiefOnboarding();return;}
+                    if(life.IsChiefOnboardingChoosing)life.ChooseChiefOnboarding(0);else life.AdvanceChiefOnboarding();return;
+                }
+                var core=life.CoreHost;
+                if(core?.IsCoreActive==true){
+                    var view=core.ProductionCoreUi;var runner=core.CoreRunner;if(view==null)return;
+                    status+=" core="+runner.RunState.CurrentNodeId.Value;
+                    Set(view,"shownElements",100000f);
+                    if(view.IsChoicePopupReady){
+                        var node=runner.CoreEvent.FindNode(runner.RunState.CurrentNodeId.Value);
+                        if(node.NodeType.Value==CoreNodeTypeIds.ResponsibilityChoice)view.TrySelectResponsibility(runner.CoreEvent.FindResponsibilityChoiceSet(node.ChoiceSetId.Value).Options[0].BranchId);
+                        else if(node.NodeType.Value==CoreNodeTypeIds.StyleChoice)view.TrySelectStyle(true);
+                        else view.TryResolveStatGate(false);
+                    }else {
+                        view.TryAdvancePresentation();
+                        var node=runner.CoreEvent.FindNode(runner.RunState.CurrentNodeId.Value);
+                        if(node.NodeType.Value==CoreNodeTypeIds.Complete)
+                            foreach(var c in UnityEngine.Object.FindObjectsByType<SceneUiControl>(FindObjectsSortMode.None))
+                                if(c.gameObject.activeInHierarchy&&c.button!=null&&c.label?.text=="계속"&&c.button.IsInteractable())c.button.onClick.Invoke();
+                    }
+                    return;
+                }
+                if(life.IsScreenTransitioning)return;
+                if(life.CurrentScreen==PlanScreen.Home){life.OpenSchedule();return;}
+                if(life.CurrentScreen==PlanScreen.Calendar){
+                    if(life.CanExecutePlan){life.ExecuteSelectedPlan();return;}
+                    int index=life.IsChiefGuidedSelectionPending?life.ChiefGuideSlotIndex:Enumerable.Range(0,life.Plan.SlotCount).FirstOrDefault(i=>string.IsNullOrEmpty(life.Plan.GetSlot(i)));
+                    life.OpenSlotPicker(index);return;
+                }
+                if(life.CurrentScreen==PlanScreen.ActivityKinds){
+                    string mode=life.IsChiefGuidedSelectionPending?life.ChiefActiveGuideModeId:"REST_HOME";
+                    if(!life.IsActivityPopupOpen){life.ChooseActivityKind(mode);return;}
+                    foreach(var c in life.Catalog.Cards.Where(c=>c.ModeId.Value==mode))
+                        if(life.PickActivityAndReturn(c.ActivityId.Value))break;
+                    return;
+                }
+                if(life.CurrentScreen==PlanScreen.Results){
+                    if(life.IsVisitPurchaseOpen){life.CloseVisitPurchaseMenu();return;}
+                    if(life.HasPendingVisitPrelude){life.AdvanceVisitPrelude();return;}
+                    if(life.RoutineDialogue!=null&&!life.RoutineDialogue.IsComplete){
+                        if(life.RoutineDialogue.CurrentNode.Kind=="Choice")life.ChooseRoutineDialogueOption(life.RoutineDialogue.Choices[0].ChoiceId);
+                        else life.AdvanceRoutineDialogue();return;
+                    }
+                    if(life.HasPendingRoutineDialogue){life.FinishVisitPresentation();return;}
+                    if(life.CanAdvanceActivity){life.AdvanceActivity();return;}
+                    if(life.IsResultReviewComplete)life.ContinueAfterResults();
+                }
+            }catch(Exception e){Finish(false,e.ToString()+" | "+status);}
+        }
+        static void Finish(bool success,string why){SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;Application.logMessageReceived-=Log;if(!success)File.WriteAllText(Path.Combine(Folder,"RESULT.txt"),"FAIL | "+why);if(success)Debug.Log("[UDT3] FULL DEMO ROUTE AUDIT PASS");else Debug.LogError(why);EditorApplication.Exit(success?0:1);}
+    }
+}
+#endif

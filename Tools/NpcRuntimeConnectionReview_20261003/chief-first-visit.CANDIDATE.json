@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_CHIEF_FIRST_VISIT",
+  "npcId": "NPC_CHIEF",
+  "activityId": "ACT_VISIT_CHIEF",
+  "openingNodeId": "N_CHIEF_FIRST_VISIT_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": true,
+  "completionGlobalTagId": "TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED",
+  "nodes": [
+    {
+      "nodeId": "N_CHIEF_FIRST_VISIT_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "마을회관에 들어서자 한 주민이 이드로와 이야기를 마치고 자리에서 일어난다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "LOCAL:resident",
+          "speakerLabel": "주민",
+          "text": "그럼 말씀하신 대로 먼저 저쪽이랑 맞춰볼게요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "그래. 안 맞으면 다시 와. 억지로 맞추지는 말고."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "주민이 나가고, 이드로가 비어진 의자를 본다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "마침 하나 비었네."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "당신 쪽으로 의자를 살짝 밀어놓는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "급한 일 아니면 앉게."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "요즘 마을 돌아가는 건 어때 보이나?"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_CHIEF_FIRST_VISIT_CHOICE"
+    },
+    {
+      "nodeId": "N_CHIEF_FIRST_VISIT_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_CHIEF_FIRST_VISIT_VILLAGE_WORK",
+          "text": "다들 자기 할 일이 있는 것 같아요.",
+          "nextNodeId": "N_CHIEF_FIRST_VISIT_REPLY_01"
+        },
+        {
+          "choiceId": "CH_CHIEF_FIRST_VISIT_CHIEF_WORK",
+          "text": "촌장님은 평소에 무슨 일을 하세요?",
+          "nextNodeId": "N_CHIEF_FIRST_VISIT_REPLY_02"
+        },
+        {
+          "choiceId": "CH_CHIEF_FIRST_VISIT_LOOKING_AROUND",
+          "text": "아직 잘 모르겠어요. 그냥 여기저기 다녀보고 있어요.",
+          "nextNodeId": "N_CHIEF_FIRST_VISIT_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_CHIEF_FIRST_VISIT_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "다들 자기 할 일이 있는 것 같아요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "그렇게 보였나?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "그럼 잘 보고 있네."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "누가 하나부터 열까지 챙겨야 겨우 굴러가는 마을이면 좀 곤란하지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "각자 자기 일 하고, 필요할 때 손 보태는 게 제일 좋아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "조금 더 다녀봐."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "누가 뭘 하는지만 말고, 어떻게 하는지도 슬슬 보일 거야."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_CHIEF_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_CHIEF_FIRST_VISIT_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "촌장님은 평소에 무슨 일을 하세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "내 일?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "음."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "아무 일도 안 생기는 날에는 조금 한가해 보이는 일이지."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "이드로가 작게 웃는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "일이 겹치면 누가 뭘 맡을지 정하고."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "서로 필요한 게 부딪히면 어느 쪽부터 볼지도 정하고."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "끝난 다음엔 한 사람이 너무 많이 떠안은 건 없는지도 보고."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "여러 사람 일이 엉키지 않게 보는 편이야."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "생각보다 할 일이 많네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "그러니까 아무 일 없는 날이 좋다니까."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_CHIEF_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_CHIEF_FIRST_VISIT_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "아직 잘 모르겠어요. 그냥 여기저기 다녀보고 있어요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "그럼 아직 모르는 게 맞겠네."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "몇 번 돌아다녔다고 마을 다 알면 내가 제일 먼저 은퇴했지."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "웃음기가 살짝 섞이지만 곧 평소 말투로 돌아온다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "몇 번 더 다녀봐."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "사람마다 하루가 꽤 달라."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "다음에 오면 지금 안 보이는 게 하나쯤 보일지도 모르지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_CHIEF_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_CHIEF_FIRST_VISIT_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "궁금한 게 생기면 또 오고."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "뒤에서 다음 주민이 회관 쪽으로 걸어오는 모습이 보인다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "내 한가한 시간이 오래 가진 않는 모양이네."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "title": "첫 일반 방문",
+    "stableIdApprovalStatus": "CANDIDATE_ONLY_NOT_OWNER_ADOPTED_NOT_REGISTERED",
+    "contentApprovalStatus": "OWNER_APPROVED_CONTENT_LOCK_20260930",
+    "sourceLabel": "IDRO-1F",
+    "sourceIndexSha256": "0b7d7e930a20b79b4e33bbdbf5dbdb455c8fb925a1fb094cf29f9a14408d8021",
+    "sourceApprovalPages": [
+      401,
+      602
+    ],
+    "productionEnabled": false,
+    "requiresIndependentPromotionAfterOwnerIdAdoption": true,
+    "presentationLocalSpeakerKeys": [
+      "LOCAL:resident"
+    ],
+    "localSpeakerKeyContract": "LOCAL:resident is a scene-local display role, never an NPC registry, relation, memory or Save identity.",
+    "requiredContext": "Actual first general conversation after onboarding, Stage 0, NPC present/not urgent, authored setting true. No inferred past history.",
+    "saveVersionChange": false
+  }
+}

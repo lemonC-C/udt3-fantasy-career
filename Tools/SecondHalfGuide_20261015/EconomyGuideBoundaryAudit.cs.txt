@@ -1,0 +1,51 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+namespace UDT3.EditorTools
+{
+ public static class EconomyGuideBoundaryAudit
+ {
+  public static void Execute()
+  {
+   if(!Application.isBatchMode || Application.companyName!="UDT3_PrologueAudit" || Application.productName!="PrologueSegmentsAudit")throw new InvalidOperationException("Isolated audit only");
+   var catalog=AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");
+   var resources=AssetDatabase.LoadAssetAtPath<LifeResourceDefinition>("Assets/_UDT3/Data/System/LifeResources_Prototype.asset");catalog.Validate();resources.Validate(catalog);
+   string before=EditorJsonUtility.ToJson(catalog)+EditorJsonUtility.ToJson(resources);
+   int results=0;
+   foreach(var card in catalog.Cards.Where(c=>c.ModeId.Value=="WORK"))
+   {
+    if(ActivityAccessEvaluator.IsAvailable(card,PlayerState.CreateLifeInitialState(0),new MemoryState(),null,null,1))throw new Exception("Work without actual conversation");
+    for(int count=1;count<=4;count++)
+    {
+     string first=ActivityResultResolver.Resolve(card,1973,count,true,10,0);
+     if(string.IsNullOrEmpty(first) || first!=ActivityResultResolver.Resolve(card,1973,count,true,10,0) ||
+        !card.ResultDefinition.Bands[0].Texts.Contains(first))throw new Exception("Work result source/determinism");results++;
+    }
+   }
+   var player=PlayerState.CreateLifeInitialState(17);
+   var state=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00",player);
+   const string id="TAG_UI_LEARNING_TRIAL_60G_GRANTED";
+   if(!OneTimeGoldGrant.TryApply(state,id,60)||player.Gold!=77||!state.MemoryState.ContainsGlobalTag(id))throw new Exception("Grant failed");
+   string snapshot=JsonUtility.ToJson(state);
+   if(!OneTimeGoldGrant.TryApply(state,id,60)||snapshot!=JsonUtility.ToJson(state))throw new Exception("Duplicate grant");
+   if(OneTimeGoldGrant.TryApply(state,"bad id",60)||OneTimeGoldGrant.TryApply(state,"TAG_UI_INVALID_AMOUNT",-1)||snapshot!=JsonUtility.ToJson(state))throw new Exception("Invalid grant mutated state");
+   var overflow=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00",PlayerState.CreateLifeInitialState(int.MaxValue));
+   if(OneTimeGoldGrant.TryApply(overflow,id,60)||overflow.MemoryState.ContainsGlobalTag(id)||overflow.PlayerState.Gold!=int.MaxValue)throw new Exception("Overflow not atomic");
+   string directory=Path.Combine(Application.temporaryCachePath,"EconomyGrant_"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(directory);
+   string blocked=Path.Combine(directory,"blocked.json");Directory.CreateDirectory(blocked);
+   if(RunStateFileStore.TrySave(state,blocked,out _))throw new Exception("Expected blocked save succeeded");
+   if(snapshot!=JsonUtility.ToJson(state)||!OneTimeGoldGrant.TryApply(state,id,60)||snapshot!=JsonUtility.ToJson(state))throw new Exception("Failed save repaid grant");
+   string valid=Path.Combine(directory,"retry.json");
+   if(!RunStateFileStore.TrySave(state,valid,out _)||!RunStateFileStore.TryLoad(valid,out var loaded,out _)||
+      loaded.PlayerState.Gold!=77||!loaded.MemoryState.ContainsGlobalTag(id)||!OneTimeGoldGrant.TryApply(loaded,id,60)||loaded.PlayerState.Gold!=77)throw new Exception("Retry/load repaid grant");
+   if(before!=EditorJsonUtility.ToJson(catalog)+EditorJsonUtility.ToJson(resources))throw new Exception("Source mutated");
+   Debug.Log("ECONOMY BOUNDARY PASS | Work8Bindings | SourceDeterminism32 | NoVisitNoUnlock | GrantDuplicateInvalidOverflow | ExpectedSaveFailureThenRetryAndReload | Save18 | AssetsUnchanged");
+   EditorApplication.Exit(0);
+  }
+ }
+}

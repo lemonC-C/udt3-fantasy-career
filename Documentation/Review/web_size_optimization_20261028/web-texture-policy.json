@@ -1,0 +1,40 @@
+{
+  "scope": "Helper authoring and metadata/documentation verification only. No Unity execution, no owner or clone asset imports performed by this agent.",
+  "helper": "WebMediaImportOptimizer.cs",
+  "entrypoint": "UDT3.EditorTools.WebMediaImportOptimizer.Apply()",
+  "default_report": "D:/unity/project/UDT3/Review/web_size_optimization_20261028/import-optimization-report.json",
+  "run_after": "Demo-only media pruning, before BuildPipeline.BuildPlayer",
+  "source_findings": [
+    {"path":"Assets/_UDT3/Art/NPC/DemoPastelLine_20261011/Idro/Idro_01_Normal.png.meta","default_max":2048,"default_compression":0,"meaning":"Uncompressed"},
+    {"path":"Assets/_UDT3/Resources/ActivityIllustrations/Anonymous/ACT_TRAIN_SELF_STAMINA_BASIC.png.meta","default_max":1024,"default_compression":0,"web_max":2048,"web_override":false,"meaning":"Use effective default1024; inactive WebGL2048 must not upscale the current import"},
+    {"path":"Assets/_UDT3/Art/Title/title-logo-v122.png.meta","default_max":4096,"default_compression":0,"policy":"Protected from this candidate"},
+    {"path":"Assets/_UDT3/Resources/VisitMap/BaseWide.png.meta","default_max":4096,"source_size":[2245,941],"sprite_mode":2,"policy":"Protect sliced map and text clarity"}
+  ],
+  "candidate_policy": {
+    "platform": "WebGL only; default and other platform settings preserved",
+    "opaque_format": "DXT1Crunched",
+    "alpha_format": "DXT5Crunched",
+    "quality": 100,
+    "resolution": "Preserve existing imported width/height and effective platform maxTextureSize",
+    "alpha": "Preserve importer alpha source and transparency behavior; DXT5 when alpha channel or grayscale-generated alpha is used",
+    "npot": "Skip existing imported dimensions not divisible by4, avoiding Unity uncompressed fallback or forced rescale",
+    "protected": ["UI and font/SDF textures","Title logo","Memory-card lettering/art roots","Small icons/utility textures","Sliced sprites","VisitMap maps and labels by default"],
+    "optional_maps": "UDT3_WEB_TEXTURE_INCLUDE_MAPS=1 allows map candidates, but sliced and non-multiple-of4 textures stay protected",
+    "audio": "Unchanged; report current settings only. Unity Web imports audio as AAC, so changing Vorbis/streaming/sample rate is not a justified size change without a separate measured candidate."
+  },
+  "verified_local_apis": {
+    "assembly": "D:/Unity/6000.6.0f1/Editor/Data/Managed/UnityEngine/UnityEditor.CoreModule.dll",
+    "method": "Mono.Cecil metadata inspection without loading/running Unity Editor",
+    "present": ["TextureImporter.GetDefaultPlatformTextureSettings","TextureImporter.GetPlatformTextureSettings(string)","TextureImporter.SetPlatformTextureSettings(TextureImporterPlatformSettings)","TextureImporter.DoesSourceTextureHaveAlpha","TextureImporterPlatformSettings.crunchedCompression","AudioImporter.ContainsSampleSettingsOverride(string)","AudioImporter.GetOverrideSampleSettings(string)","AudioImporterSampleSettings.preloadAudioData"],
+    "avoided": "AudioImporter.preloadAudioData is obsolete with error=true in this installed6000.6 assembly; helper uses AudioImporterSampleSettings.preloadAudioData"
+  },
+  "compatibility": "Desktop WebGL supports DXT natively when the browser/GPU extension is available. Unsupported devices use Unity software fallback, increasing runtime memory; a separate ASTC mobile build is the preferred mobile optimization. No claim of mobile performance verification.",
+  "root_build_hint": "Set BuildPlayerOptions.subtarget=(int)WebGLTextureSubtarget.DXT for the desktop candidate; keep company/product save identity stable.",
+  "required_followup": ["Actual Unity compile/import/build","Before-after downloaded bytes","Visual checks of portrait alpha, fine outlines, backgrounds and activity illustrations","Actual browser WebGL load and save/consent behavior"],
+  "sources": [
+    "https://docs.unity.com/en-us/engine/6000.6/manual/platform-specific/webgl/develop/texture-compression",
+    "https://docs.unity.com/en-us/engine/6000.6/script-reference/unityeditor/textureimporterplatformsettings",
+    "https://docs.unity.com/en-us/engine/6000.6/manual/platform-specific/webgl/develop/audio",
+    "https://discussions.unity.com/t/optimising-unity-texture-import-settings/1631377"
+  ]
+}

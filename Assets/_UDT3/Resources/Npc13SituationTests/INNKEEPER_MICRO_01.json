@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_INNKEEPER_MICRO_01",
+  "npcId": "NPC_INNKEEPER",
+  "activityId": "ACT_VISIT_INNKEEPER",
+  "openingNodeId": "N_INNKEEPER_MICRO_01_BODY",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_INNKEEPER_FIRST_VISIT",
+  "situationTitle": "그 자리 괜찮니",
+  "situationText": "사용 조건\n같은 반달 두 번째 실제 만남. 좌석 여유 확인. Stage 0 이상.\n마르다가 창가와 벽 쪽 자리를 번갈아 가리킨다.\n밝은 쪽도 있고 조용한 쪽도 있어.\n오늘 편한 데 앉으렴.",
+  "requiredVisitOrdinal": 2,
+  "nodes": [
+    {
+      "nodeId": "N_INNKEEPER_MICRO_01_BODY",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "마르다가 창가와 벽 쪽 자리를 번갈아 가리킨다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "밝은 쪽도 있고 조용한 쪽도 있어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "오늘 편한 데 앉으렴."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "MARTHA-M01",
+    "sourceTextSha256": "a7618f39c129e14f988ac4a9069add26f8f6cac7b836ecc7982cabdddc3f8a0e",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

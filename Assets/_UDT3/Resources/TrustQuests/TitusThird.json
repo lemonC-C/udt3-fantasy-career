@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_TITUS_TRUST_03",
+  "npcId": "NPC_INSTRUCTOR",
+  "handoverSceneId": "DLG_INSTRUCTOR_TRUST_03_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "디도",
+          "text": "훈련 도구에 덧댄 가죽을 바꿀 때가 됐다. 그대로 쓰게 둘 순 없지."
+        },
+        {
+          "speaker": "디도",
+          "text": "남쪽 성 광장에서 내 몫으로 준비된 완충용 가죽 세 장을 받아다주겠나? 손보는 건 내가 한다."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "남쪽 성 광장 · 완충용 가죽 3장"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n완충용 가죽 3장이 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n완충용 가죽 3장"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "완충용 가죽 세 장입니다."
+        },
+        {
+          "speaker": "디도",
+          "text": "좋아. 여기 놓아라. 도구와 맞춰보지."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "디도가 받은 가죽을 확인하고, 사용을 멈춰둔 훈련 도구 곁에 놓는다."
+        },
+        {
+          "speaker": "디도",
+          "text": "보수가 끝나면 내가 먼저 시험하겠다. 그전엔 계속 빼둬야지."
+        },
+        {
+          "speaker": "디도",
+          "text": "내가 쓰는 도구도 불편하면 말해라. 네가 참을 일이 아니라 내가 다시 볼 일이다."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "다시 시작할 수 있는 장비",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v83_OWNER_APPROVED_v84",
+    "approvedSourceSha256": "a896e65c84dd09dab421fdbf777bcf77a6ecb04726a21eab89dc352a03a4a86d",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\third_trust_dialogue_integration_v84_20261024\\approved_third13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

@@ -1,0 +1,49 @@
+#if UNITY_EDITOR
+using System;using System.IO;using System.Reflection;using System.Collections.Generic;using UnityEditor;using UnityEngine;using UDT3.Core;using UDT3.State;using UDT3.Runtime;using UDT3.ExplorationPreview;
+public static class GaiusDropV52 {
+const string O="N:/개인/0게임개발/UDT3/output/quest_drops_v52_20261023/gaius/";
+const BindingFlags B=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
+[Serializable] public class Row {public int seed,moves,encounters,escapes,failedEscapes,camps,pickups,turns,roundtrips;public double hours;public bool materialGoalReached,homeReturned,fainted,timeExpired;public string phase,outcome;}
+[Serializable] public class Report {public bool pass;public string scope="Actual runtime calls in EditMode; declared pre-run start/seed only, actual W1 Begin; predeclared Gaius affinity30; nearest unvisited tile search until drygrass3 then return; perfect matching-axis policy without boost; no native input, rendered UI, settlement or physical play";public string error;public List<Row> runs=new List<Row>();}
+static void Require(bool ok,string why){if(!ok)throw new Exception(why);}
+static RunState Copy(RunState run){Require(RunStateJsonSerializer.TrySerialize(run,out var json),"Serialize");Require(RunStateJsonSerializer.TryDeserialize(json,out var copy),"Deserialize");return copy;}
+static Vector2Int Direction(PreviewMapId f,Vector2Int start,Vector2Int goal,int version){var q=new Queue<Vector2Int>();var prev=new Dictionary<Vector2Int,Vector2Int>();q.Enqueue(start);prev[start]=start;while(q.Count>0){var p=q.Dequeue();if(p==goal){while(prev[p]!=start)p=prev[p];return p-start;}foreach(var d in new[]{Vector2Int.right,Vector2Int.up,Vector2Int.down,Vector2Int.left}){var n=p+d;if(!prev.ContainsKey(n)&&ExplorationPreviewMap.IsWalkable(f,n.x,n.y,version)){prev[n]=p;q.Enqueue(n);}}}throw new Exception("No path");}
+static Vector2Int NearestNew(ExplorationMapState map,Vector2Int start){var q=new Queue<Vector2Int>();var seen=new HashSet<Vector2Int>();q.Enqueue(start);seen.Add(start);while(q.Count>0){var p=q.Dequeue();if(p!=start&&!System.Linq.Enumerable.Contains(map.SurveyedCells,ExplorationMapState.CellKey(map.FieldId,p.x,p.y)))return p;foreach(var d in new[]{Vector2Int.right,Vector2Int.up,Vector2Int.down,Vector2Int.left}){var n=p+d;if(ExplorationPreviewMap.IsWalkable(map.Field,n.x,n.y,map.LayoutVersion)&&seen.Add(n))q.Enqueue(n);}}return start;}
+public static void Execute(){var report=new Report();try{
+Require(Application.productName=="QuestDropsV52"&&Application.dataPath.Replace('\\','/').StartsWith("D:/Temp/UDT3TrustQuestAudit_20261020/"),"Clone identity");
+string fixture=File.ReadAllText("N:/개인/0게임개발/UDT3/output/remaining_maps_v42_20261022/visual_evidence_20261022_051551/initial_fixture_save.json");
+for(int seed=1;seed<=16;seed++){
+Require(RunStateJsonSerializer.TryDeserialize(fixture,out var run),"Fixture restore");
+typeof(RunState).GetField("explorationProgress",B).SetValue(run,new ExplorationProgressState());
+typeof(TrustQuestState).GetMethod("SetExplorationTarget",B).Invoke(run.TrustQuests,new object[]{run.HalfMonthIndex,0,"W1"});
+Require(TrustQuestService.TryRecordUnscheduledAffinity(run,TrustQuestService.GaiusNpcId,30,"DECLARED_INITIAL_QA_AFFINITY",out _,out var prepReason),prepReason);
+Require(ManualExplorationSession.Begin(run,0,72,out prepReason),prepReason);typeof(ExplorationProgressState).GetField("rngState",B).SetValue(run.ExplorationProgress,seed);
+var row=new Row{seed=seed};report.runs.Add(row);bool returning=false;
+for(int operation=0;operation<2500;operation++){
+var s=run.ExplorationProgress;Require(ExplorationProgressState.Validate(run),"Validate seed "+seed+" op "+operation);
+if(!s.IsActive)break;
+run=Copy(run);row.roundtrips++;s=run.ExplorationProgress;
+string why;
+if(s.EncounterPending){Require(ExplorationSlotSession.TryEscape(run,out bool escaped,out why),why);if(escaped)row.escapes++;else row.failedEscapes++;continue;}
+if(s.InCombat){Require(ExplorationSlotSession.RestoreCombat(run,out var battle,out why),why);
+if(battle.IsFinished){Require(ExplorationSlotSession.CompleteCombat(run,out why),why);continue;}
+if(battle.AwaitingAdvance){Require(ExplorationSlotSession.AdvanceCombatTurn(run,out why),why);continue;}
+Require(ExplorationSlotSession.DecideCombat(run,battle.TurnIndex,battle.CurrentAction.Axis,-1,out var receipt,out why),why);Require(receipt.IsMatchingAxis,"Matched axis");row.turns++;continue;}
+if(s.CurrentMargin<3 && s.TotalHours-s.ElapsedHours>6){Require(ExplorationSlotSession.Camp(run,out why),why);continue;}
+var map=s.MapState;if(run.TrustQuests.GetQuantity(TrustQuestDefinitions.SoftDryGrassId)>=3){row.materialGoalReached=true;returning=true;}
+var p=new Vector2Int(map.TileX,map.TileY);var gate=new Vector2Int(39,12);
+var target=returning?gate:NearestNew(map,p);
+if(target==p&&!returning){Require(ExplorationSlotSession.Camp(run,out why),why);continue;}
+var d=p==gate&&returning?Vector2Int.right:Direction(map.Field,p,target,map.LayoutVersion);
+if(ManualExplorationSession.IsVillageReturnStep(run,d.x,d.y)){Require(ManualExplorationSession.ReturnThroughVillageExit(run,d.x,d.y,out why),why);row.homeReturned=true;break;}
+var resumed=Copy(run);Require(ManualExplorationSession.Move(run,d.x,d.y,out why),why);Require(ManualExplorationSession.Move(resumed,d.x,d.y,out why),why);
+Require(RunStateJsonSerializer.TrySerialize(run,out var a)&&RunStateJsonSerializer.TrySerialize(resumed,out var b)&&a==b,"Save-resume next movement/RNG/material determinism");
+}
+var end=run.ExplorationProgress;Require(!end.IsActive,"Bounded outing finished");row.moves=end.MovedTiles;row.encounters=end.EncounterCount;row.hours=end.ElapsedHours;row.camps=end.CampCount;row.pickups=end.CollectedQuantity;row.phase=end.Phase.ToString();row.outcome=end.LastOutcome.ToString();row.fainted=end.LastOutcome==CombatOutcome.Faint;row.timeExpired=end.ElapsedHours>=end.TotalHours;
+foreach(var pickup in end.MapState.Pickups)Require(pickup.Quantity==1,"Single-unit pickup");
+Require(RunStateJsonSerializer.TrySerialize(run,out var final),"Final serialize");File.WriteAllText(O+"seed_"+seed+"_final.json",final);Require(RunStateJsonSerializer.TryDeserialize(File.ReadAllText(O+"seed_"+seed+"_final.json"),out _),"Saved file readback");
+}
+report.pass=true;
+}catch(Exception e){report.error=e.ToString();}File.WriteAllText(O+"result.json",JsonUtility.ToJson(report,true));EditorApplication.Exit(report.pass?0:1);}
+}
+#endif

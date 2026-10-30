@@ -1,0 +1,118 @@
+{
+  "status": "STATIC_EDITORIAL_CHECKS_PASS",
+  "scope": "MANUSCRIPT_DATA_ONLY_NO_UNITY_PLAYTEST",
+  "checks": [
+    {
+      "check": "28_unique_story_routes",
+      "pass": true,
+      "detail": "A12/B8/C4/D4. 역할·실제 완료 깊이·J/P·이름 상태 조합."
+    },
+    {
+      "check": "44_unique_stat_fixture_cases",
+      "pass": true,
+      "detail": "A24/B12/C4/D4. 정적 보유값 사례이며 정상 육성 도달 증거 아님."
+    },
+    {
+      "check": "44_declarative_choice_state_traces",
+      "pass": true,
+      "detail": "선택·요구치·직접 수행·성과 깊이 연결을44정적 사례에 대입. Unity 코드 실행 아님."
+    },
+    {
+      "check": "safety_guards_reject_unearned_use",
+      "pass": true,
+      "detail": "원래 안전 전제 없는 A28/B16 USE를 허용하지 않고 BASE 성과만 보존. 추가 성과 선취득 없음."
+    },
+    {
+      "check": "all_route_pages_exist_once",
+      "pass": true,
+      "detail": "한 정상 경로에서 같은 표시 페이지 중복 없음."
+    },
+    {
+      "check": "one_speaker_one_utterance",
+      "pass": true,
+      "detail": "페이지별 모드·화자·초상·창 숨김 계약 확인. 실제 표시 구현은 검사하지 않음."
+    },
+    {
+      "check": "four_responsibility_labels_preserved",
+      "pass": true,
+      "detail": "책임4·방법8 버튼과 축 참조 그대로."
+    },
+    {
+      "check": "three_ability_options_verbatim",
+      "pass": true,
+      "detail": "재주16/재주28/체력16, 마무리 대안 전문 보존."
+    },
+    {
+      "check": "existing_thresholds_and_locked_visibility",
+      "pass": true,
+      "detail": "기존 요구치 유지. 잠금 항목은 보이나 사용 불가, 마무리는 가능."
+    },
+    {
+      "check": "base_no_branch_removal_or_pin_alignment",
+      "pass": true,
+      "detail": "1차 미사용은 BASE. 2차 선택/가지 제거/핀 정렬 없음."
+    },
+    {
+      "check": "basic_keeps_first_actual_result",
+      "pass": true,
+      "detail": "1차 사용·2차 미사용은 BASIC 성과 보존."
+    },
+    {
+      "check": "deep_after_first_actual_result_once",
+      "pass": true,
+      "detail": "심화는 가지 제거 실제 완료 뒤 기존 수문 동작 확인만."
+    },
+    {
+      "check": "no_new_ability_stages_on_c_d",
+      "pass": true,
+      "detail": "C/D 능력 신설 없음, B에 없는 2차 없음."
+    },
+    {
+      "check": "name_state_no_reintroduction",
+      "pass": true,
+      "detail": "이미 아는 이름 재소개 없음. 모르는 경우 직접 이름 교환."
+    },
+    {
+      "check": "friend_joke_and_exit_kept",
+      "pass": true,
+      "detail": "농담과 친구 퇴장 보존. 사용자 원문 변경은 새 검토 후보로 표시."
+    },
+    {
+      "check": "onsite_handler_remains_without_extra_page",
+      "pass": true,
+      "detail": "현장 담당자가 남는 사실을 기존 마지막 나레이션 같은 화면에 확인. 전체 물길 복구·NPC 추가 작업 완료 선언 없음."
+    },
+    {
+      "check": "one_terminal_gaius_outcome_reaction",
+      "pass": true,
+      "detail": "이름 인지 반응은 별개. 능력 단계마다 중간 칭찬을 쌓지 않음."
+    },
+    {
+      "check": "callbacks_14_variants_verbatim",
+      "pass": true,
+      "detail": "현장 목격·후속 확인 구별한14개 전문 원문 보존."
+    },
+    {
+      "check": "comparisons_same_28_conditions",
+      "pass": true,
+      "detail": "동일 역할/방법/실제깊이/이름 조건, 동일 표시 분리 기준. 감축 목표 없이 결과만 계산."
+    },
+    {
+      "check": "new_rewards_and_runtime_ids_none",
+      "pass": true,
+      "detail": "신규 보상0·신규 영구 ID 등록0·Unity 적용0."
+    },
+    {
+      "check": "all_input_sources_preserved",
+      "pass": true,
+      "detail": "원본5파일 SHA256 대조. 부모/타 agent 파일·Unity·저장파일에 쓰지 않음."
+    }
+  ],
+  "checksPassed": 21,
+  "checksTotal": 21,
+  "normalStoryRoutes": 28,
+  "statFixtureCases": 44,
+  "psychologicalValidity": "UNVERIFIED",
+  "normalGrowthReachability": "UNVERIFIED",
+  "funAndOwnerTextApproval": "AWAITING_REVIEW"
+}

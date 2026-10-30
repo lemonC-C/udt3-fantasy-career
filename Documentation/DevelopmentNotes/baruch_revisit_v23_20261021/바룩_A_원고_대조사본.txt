@@ -1,0 +1,37 @@
+BARUCH-S0A | 날짜도 한 줄
+승인 원문과 현 Unity 원고의16개 발화·선택 문자열 및 기존10개ID를 대조했다. 아래는 표시 순서를 정리한 읽기용 사본이며 원본 수정이 아니다.
+
+[N_SCRIBE_STAGE0_ROUTINE_A_OPEN]
+연출 | 바룩이 짧은 글 아래에 날짜를 덧붙인다.
+바룩 | 내용보다 날짜 적는 데 시간이 더 드는 날도 있지.
+바룩 | 적을 때 확인해두는 편이 낫더군.
+다음 | N_SCRIBE_STAGE0_ROUTINE_A_CHOICE
+
+[N_SCRIBE_STAGE0_ROUTINE_A_CHOICE]
+CH_SCRIBE_STAGE0_ROUTINE_A_OPTION_01 | 나중에 찾을 때 도움이 되겠네요. -> N_SCRIBE_STAGE0_ROUTINE_A_REPLY_01
+CH_SCRIBE_STAGE0_ROUTINE_A_OPTION_02 | 날짜를 모르는 기록은 어떻게 해요? -> N_SCRIBE_STAGE0_ROUTINE_A_REPLY_02
+CH_SCRIBE_STAGE0_ROUTINE_A_OPTION_03 | 저도 오늘 본 일을 한 줄 적어보고 싶어요. -> N_SCRIBE_STAGE0_ROUTINE_A_REPLY_03
+다음 | 종료
+
+[N_SCRIBE_STAGE0_ROUTINE_A_REPLY_01]
+나 | 나중에 찾을 때 도움이 되겠네요.
+바룩 | 응. 같은 말이 여러 번 나와도 시점은 다르니까.
+바룩 | 그 차이를 남겨두는 거야.
+다음 | N_SCRIBE_STAGE0_ROUTINE_A_CLOSE
+
+[N_SCRIBE_STAGE0_ROUTINE_A_REPLY_02]
+나 | 날짜를 모르는 기록은 어떻게 해요?
+바룩 | 모른다고 적어.
+바룩 | 그럴듯한 날짜를 내가 붙이진 않아.
+다음 | N_SCRIBE_STAGE0_ROUTINE_A_CLOSE
+
+[N_SCRIBE_STAGE0_ROUTINE_A_REPLY_03]
+나 | 저도 오늘 본 일을 한 줄 적어보고 싶어요.
+바룩 | 좋지. 무슨 말부터 적고 싶은지 생각해봐.
+바룩 | 네 이야기는 네 문장으로 남겨도 돼.
+다음 | N_SCRIBE_STAGE0_ROUTINE_A_CLOSE
+
+[N_SCRIBE_STAGE0_ROUTINE_A_CLOSE]
+연출 | 바룩이 마른 종이를 따로 놓는다.
+다음 | 종료
+

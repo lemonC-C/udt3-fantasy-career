@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "kind": "Actual browser pointer/keyboard interaction plus screenshot review",
+  "freshBrowserContext": true,
+  "gameStateInjected": false,
+  "productionStatisticsUsed": false,
+  "statisticsNote": "The isolated local QA browser used the real settings UI to stop collection before Start. Production defaults are unchanged.",
+  "checks": [
+    "Title Music button is enabled and labelled 뮤직룸",
+    "First opening shows exactly1/33 heard and unheard rows blocked",
+    "Direct title song plays with3:13 duration; play/pause and seek labels update",
+    "Single/list mode, checkbox, repeat label, clear and back controls respond",
+    "Actual Korean name field and character confirmation enter the prologue without game API injection",
+    "After real prologue music and a page reload the room shows2/33 heard",
+    "Prologue music resolves from the existing remote group and plays with3:27 duration",
+    "Selecting the two heard tracks and seeking the final track to its end wraps to the title song under repeat all",
+    "Next returns to the prologue song; Escape closes the room to the title",
+    "Browser receipt reports0 runtime errors,0 failed commands and0 telemetry attempts"
+  ],
+  "screenshots": [
+    "02-room-title-only.png",
+    "03-locked-song-blocked.png",
+    "04-title-playing.png",
+    "06-still-paused.png",
+    "07-seek-resumed.png",
+    "09-cleared-stopped.png",
+    "13-heard-history-after-reload.png",
+    "14-remote-prologue-playing.png",
+    "15-playlist-wrapped-title.png",
+    "16-next-prologue.png",
+    "17-escape-title.png"
+  ]
+}

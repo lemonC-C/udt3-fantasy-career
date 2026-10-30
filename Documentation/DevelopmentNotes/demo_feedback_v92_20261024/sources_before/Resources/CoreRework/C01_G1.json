@@ -1,0 +1,5601 @@
+{
+  "version": "C01_REWORK_G1_v1",
+  "sourceSha256": "3027aabb5553a7b6219b74105df4d9ec68a0a763f88bbc3ba394b6dd99dfd09d",
+  "responsibilityPrompt": "어디에 손을 보탤까?",
+  "opening": [
+    {
+      "id": "O01",
+      "mode": "narration",
+      "speaker": "",
+      "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+      "visual": []
+    },
+    {
+      "id": "O02",
+      "mode": "dialogue",
+      "speaker": "디모데",
+      "text": "비는 그쳤는데 물은 아직 많네.",
+      "visual": []
+    },
+    {
+      "id": "O03",
+      "mode": "dialogue",
+      "speaker": "드보라",
+      "text": "그러니까 가장자리로 가지 마.",
+      "visual": []
+    },
+    {
+      "id": "O04",
+      "mode": "dialogue",
+      "speaker": "우리야",
+      "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+      "visual": []
+    },
+    {
+      "id": "O05",
+      "mode": "dialogue",
+      "speaker": "디모데",
+      "text": "나 아직 아무 데도 안 갔거든.",
+      "visual": []
+    },
+    {
+      "id": "O06",
+      "mode": "narration",
+      "speaker": "",
+      "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+      "visual": [
+        "CART_WAITING",
+        "HELPED_RESIDENT"
+      ]
+    },
+    {
+      "id": "O07",
+      "mode": "dialogue",
+      "speaker": "가이오",
+      "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+      "visual": []
+    },
+    {
+      "id": "O08",
+      "mode": "dialogue",
+      "speaker": "가이오",
+      "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+      "visual": [
+        "CART_WAITING"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "id": "A",
+      "jobId": "ARTISAN",
+      "button": "막힌 물길을 뚫는다",
+      "methodPrompt": "어떻게 시작할까?",
+      "setup": [
+        {
+          "id": "A_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자.",
+          "visual": []
+        }
+      ],
+      "methods": [
+        {
+          "id": "A_J",
+          "side": "J",
+          "button": "풀 순서를 정해 차례로 손본다",
+          "firstPerformanceBeatId": "A_J02",
+          "beats": [
+            {
+              "id": "A_J01",
+              "mode": "dialogue",
+              "speaker": "PLAYER",
+              "text": "잔가지부터 빼고, 물목을 넓힌 다음 수문을 보자.",
+              "visual": [
+                "PLAN_SEQUENCE"
+              ]
+            },
+            {
+              "id": "A_J02",
+              "mode": "narration",
+              "speaker": "",
+              "text": "나는 정해 둔 순서대로 막힌 곳을 열었다. 물이 제 물길로 돌아갔다.",
+              "visual": [
+                "WATER_FLOW"
+              ]
+            },
+            {
+              "id": "A_J03",
+              "mode": "dialogue",
+              "speaker": "디모데",
+              "text": "오, 네가 짚은 데로 하나씩 내려간다.",
+              "visual": []
+            }
+          ]
+        },
+        {
+          "id": "A_P",
+          "side": "P",
+          "button": "한 곳을 풀고 물을 보며 이어간다",
+          "firstPerformanceBeatId": "A_P02",
+          "beats": [
+            {
+              "id": "A_P01",
+              "mode": "dialogue",
+              "speaker": "PLAYER",
+              "text": "이걸 먼저 빼 볼게. 물이 빠지는 걸 보고 다음을 정하자.",
+              "visual": [
+                "ADAPT_SEQUENCE"
+              ]
+            },
+            {
+              "id": "A_P02",
+              "mode": "narration",
+              "speaker": "",
+              "text": "한 곳을 풀자 물이 다른 틈을 밀었다. 나는 그 흐름을 보며 막힌 곳을 이어 열었다.",
+              "visual": [
+                "WATER_FLOW"
+              ]
+            },
+            {
+              "id": "A_P03",
+              "mode": "dialogue",
+              "speaker": "디모데",
+              "text": "이쪽이 내려가니까 다음에 할 데가 보이네.",
+              "visual": []
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "depth": "BASE",
+          "craftMin": 0,
+          "staminaMin": 0,
+          "beats": [
+            {
+              "id": "A_BASE01",
+              "mode": "narration",
+              "speaker": "",
+              "text": "물이 빠졌다. 움직이지 않는 굵은 가지에는 표시를 남겼다.",
+              "visual": [
+                "BRANCH_MARKED"
+              ]
+            },
+            {
+              "id": "A_BASE02",
+              "mode": "dialogue",
+              "speaker": "가이오",
+              "text": "물이 제 길로 가네. 큰 가지는 사람 불러서 보자.",
+              "visual": []
+            }
+          ],
+          "actualActions": [
+            "CLEAR_LOOSE_TWIGS",
+            "CLEAR_SMALL_STONES",
+            "RESTORE_BASIC_WATER_FLOW",
+            "MARK_REMAINING_HEAVY_BRANCH"
+          ],
+          "callbackId": "CB_C01_A_BASE"
+        },
+        {
+          "depth": "BASIC",
+          "craftMin": 16,
+          "staminaMin": 0,
+          "beats": [
+            {
+              "id": "A_BASIC01",
+              "mode": "narration",
+              "speaker": "",
+              "text": "나는 받침에 지렛대를 대고 걸린 힘을 풀었다. 굵은 가지가 빠지며 물목이 시원하게 열렸다.",
+              "visual": [
+                "BRANCH_REMOVED"
+              ]
+            },
+            {
+              "id": "A_BASIC02",
+              "mode": "dialogue",
+              "speaker": "가이오",
+              "text": "저걸 그냥 잡아당겼으면 수문까지 상했겠네. 걸린 데만 풀었구나.",
+              "visual": []
+            }
+          ],
+          "actualActions": [
+            "CLEAR_LOOSE_TWIGS",
+            "CLEAR_SMALL_STONES",
+            "RESTORE_BASIC_WATER_FLOW",
+            "REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT"
+          ],
+          "callbackId": "CB_C01_A_BASIC"
+        },
+        {
+          "depth": "DEEP",
+          "craftMin": 28,
+          "staminaMin": 0,
+          "beats": [
+            {
+              "id": "A_DEEP01",
+              "mode": "narration",
+              "speaker": "",
+              "text": "가지를 빼고 기존 핀을 맞췄다. 수문을 열었다 닫자, 걸리던 손잡이가 부드럽게 돌아왔다.",
+              "visual": [
+                "BRANCH_REMOVED",
+                "GATE_WORKING"
+              ]
+            },
+            {
+              "id": "A_DEEP02",
+              "mode": "dialogue",
+              "speaker": "가이오",
+              "text": "손잡이까지 돌아오네. 다음에 물 조절할 사람이 한결 편하겠어.",
+              "visual": []
+            }
+          ],
+          "actualActions": [
+            "CLEAR_LOOSE_TWIGS",
+            "CLEAR_SMALL_STONES",
+            "RESTORE_BASIC_WATER_FLOW",
+            "REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT",
+            "ALIGN_EXISTING_GATE_PIN_GUIDE",
+            "TEST_ONE_GATE_OPEN_CLOSE"
+          ],
+          "callbackId": "CB_C01_A_DEEP"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "jobId": "GUARDIAN",
+      "button": "무너지는 길을 받친다",
+      "methodPrompt": "어떻게 시작할까?",
+      "setup": [
+        {
+          "id": "B_SETUP",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "사람들은 안쪽으로 돌렸어. 여기만 더 쓸리지 않게 받치자.",
+          "visual": []
+        }
+      ],
+      "methods": [
+        {
+          "id": "B_J",
+          "side": "J",
+          "button": "받칠 범위를 정해 차례로 놓는다",
+          "firstPerformanceBeatId": "B_J02",
+          "beats": [
+            {
+              "id": "B_J01",
+              "mode": "dialogue",
+              "speaker": "PLAYER",
+              "text": "이 선 바깥은 비워 두자. 받침은 이쪽부터 차례로 놓을게.",
+              "visual": [
+                "PLAN_SEQUENCE"
+              ]
+            },
+            {
+              "id": "B_J02",
+              "mode": "narration",
+              "speaker": "",
+              "text": "먼저 정한 선을 따라 받침과 표시를 놓았다. 길을 걷는 사람들이 안쪽으로 돌아갔다.",
+              "visual": [
+                "SUPPORT_SET",
+                "BANK_MARKED"
+              ]
+            },
+            {
+              "id": "B_J03",
+              "mode": "dialogue",
+              "speaker": "우리야",
+              "text": "끝까지 이어졌어. 어디로 가야 할지 바로 보이겠다.",
+              "visual": []
+            }
+          ]
+        },
+        {
+          "id": "B_P",
+          "side": "P",
+          "button": "한 곳을 받치고 상태를 보며 잇는다",
+          "firstPerformanceBeatId": "B_P02",
+          "beats": [
+            {
+              "id": "B_P01",
+              "mode": "dialogue",
+              "speaker": "PLAYER",
+              "text": "이 자리부터 받쳐 볼게. 흙 움직이는 걸 보고 옆도 이어가자.",
+              "visual": [
+                "ADAPT_SEQUENCE"
+              ]
+            },
+            {
+              "id": "B_P02",
+              "mode": "narration",
+              "speaker": "",
+              "text": "한 곳을 받친 뒤 옆으로 흐르는 흙을 살폈다. 받침을 조금 옮기며 표시를 이어 갔다.",
+              "visual": [
+                "SUPPORT_SET",
+                "BANK_MARKED"
+              ]
+            },
+            {
+              "id": "B_P03",
+              "mode": "dialogue",
+              "speaker": "우리야",
+              "text": "이쪽으로 옮기니까 멎네. 여기서 선을 마저 잇자.",
+              "visual": []
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "depth": "BASE",
+          "craftMin": 0,
+          "staminaMin": 0,
+          "beats": [
+            {
+              "id": "B_BASE01",
+              "mode": "narration",
+              "speaker": "",
+              "text": "길가의 흙이 더는 쓸려가지 않았다. 주민들은 표시 안쪽으로 짐을 들고 건넜다.",
+              "visual": []
+            },
+            {
+              "id": "B_BASE02",
+              "mode": "dialogue",
+              "speaker": "가이오",
+              "text": "사람들 발 디딜 곳은 지켰네. 수레는 여기서 기다릴게.",
+              "visual": []
+            }
+          ],
+          "actualActions": [
+            "TEMPORARY_SMALL_SUPPORTS",
+            "MARK_NO_STEP_RANGE",
+            "PRESERVE_INSIDE_FOOT_ROUTE"
+          ],
+          "callbackId": "CB_C01_B_BASE"
+        },
+        {
+          "depth": "BASIC",
+          "craftMin": 0,
+          "staminaMin": 16,
+          "beats": [
+            {
+              "id": "B_BASIC01",
+              "mode": "narration",
+              "speaker": "",
+              "text": "나는 들돌 하나를 옮겨 같은 밑부분을 더 받쳤다. 흙을 누르던 작은 받침도 제자리에 남았다.",
+              "visual": [
+                "SUPPORT_STONE"
+              ]
+            },
+            {
+              "id": "B_BASIC02",
+              "mode": "dialogue",
+              "speaker": "가이오",
+              "text": "밑에 돌도 하나 더 댔네. 오늘 수레는 저 선 넘지 않을게.",
+              "visual": []
+            }
+          ],
+          "actualActions": [
+            "TEMPORARY_SMALL_SUPPORTS",
+            "MARK_NO_STEP_RANGE",
+            "PRESERVE_INSIDE_FOOT_ROUTE",
+            "MOVE_LARGE_SUPPORT_STONE_TO_LOCAL_BASE"
+          ],
+          "callbackId": "CB_C01_B_BASIC"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "jobId": "TRADER",
+      "button": "필요한 짐을 나눠 보낸다",
+      "methodPrompt": "어떻게 시작할까?",
+      "setup": [
+        {
+          "id": "C_SETUP",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "저쪽엔 밧줄하고 널빤지. 아래 밭엔 씨앗. 들고 갈 만큼씩 나눠 줘.",
+          "visual": []
+        }
+      ],
+      "methods": [
+        {
+          "id": "C_J",
+          "side": "J",
+          "button": "보낼 묶음과 순서를 먼저 정한다",
+          "firstPerformanceBeatId": "C_J01",
+          "beats": [
+            {
+              "id": "C_J01",
+              "mode": "dialogue",
+              "speaker": "PLAYER",
+              "text": "밧줄, 널빤지, 씨앗 순서로 보낼게. 여기서 하나씩 받아 주세요.",
+              "visual": [
+                "PLAN_SEQUENCE"
+              ]
+            },
+            {
+              "id": "C_J02",
+              "mode": "narration",
+              "speaker": "",
+              "text": "묶음을 차례로 건네자, 기다리던 손이 하나씩 제 일을 찾아갔다.",
+              "visual": [
+                "CARGO_SENT"
+              ]
+            },
+            {
+              "id": "C_J03",
+              "mode": "dialogue",
+              "speaker": "주민",
+              "text": "밧줄 왔어요! 다음 분, 널빤지 받아 주세요.",
+              "visual": []
+            }
+          ]
+        },
+        {
+          "id": "C_P",
+          "side": "P",
+          "button": "첫 묶음을 보내고 다음 것을 맞춘다",
+          "firstPerformanceBeatId": "C_P01",
+          "beats": [
+            {
+              "id": "C_P01",
+              "mode": "dialogue",
+              "speaker": "PLAYER",
+              "text": "밧줄부터 보낼게요. 받아 보시고 다음에 필요한 걸 말해 주세요.",
+              "visual": [
+                "ADAPT_SEQUENCE",
+                "CARGO_FIRST_SENT"
+              ]
+            },
+            {
+              "id": "C_P02",
+              "mode": "dialogue",
+              "speaker": "주민",
+              "text": "이만하면 돼요. 널빤지는 이쪽으로, 씨앗은 옆 분께 주세요.",
+              "visual": []
+            },
+            {
+              "id": "C_P03",
+              "mode": "narration",
+              "speaker": "",
+              "text": "나는 물자를 받은 자리와 빈 손을 보며 다음 묶음을 맞춰 보냈다.",
+              "visual": [
+                "CARGO_SENT"
+              ]
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "depth": "BASE",
+          "craftMin": 0,
+          "staminaMin": 0,
+          "beats": [
+            {
+              "id": "C_BASE01",
+              "mode": "narration",
+              "speaker": "",
+              "text": "수레가 멈춘 자리에서 짐은 다시 움직였다. 씨앗 자루를 실은 작은 손수레가 밭 쪽으로 내려갔다.",
+              "visual": [
+                "CARGO_SENT"
+              ]
+            },
+            {
+              "id": "C_BASE02",
+              "mode": "dialogue",
+              "speaker": "가이오",
+              "text": "수레는 못 가도 짐은 갔네. 받는 사람들 오늘은 빈손으로 안 기다리겠어.",
+              "visual": []
+            }
+          ],
+          "actualActions": [
+            "DIVIDE_APPROVED_NEEDED_CARGO",
+            "DELIVER_WORK_ROPE_BOARDS",
+            "DELIVER_SEED_LIFE_CARGO_TO_HANDCART"
+          ],
+          "callbackId": "CB_C01_C_BASE"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "jobId": "MESSENGER",
+      "button": "들어오는 수레에 길을 알린다",
+      "methodPrompt": "어떻게 시작할까?",
+      "setup": [
+        {
+          "id": "D_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "안쪽으론 걸어갈 수 있어. 수레는 마른 데서 기다려야 해. 언제 열릴지는 아직 몰라.",
+          "visual": []
+        }
+      ],
+      "methods": [
+        {
+          "id": "D_J",
+          "side": "J",
+          "button": "알릴 순서와 대기 자리를 정한다",
+          "firstPerformanceBeatId": "D_J02",
+          "beats": [
+            {
+              "id": "D_J01",
+              "mode": "narration",
+              "speaker": "",
+              "text": "나는 대기할 자리와 전할 순서를 먼저 정하고 길목에 섰다.",
+              "visual": [
+                "PLAN_SEQUENCE",
+                "QUEUE_MARKED"
+              ]
+            },
+            {
+              "id": "D_J02",
+              "mode": "dialogue",
+              "speaker": "PLAYER",
+              "text": "수레는 저 마른 자리에서 기다려 주세요. 걸어가는 분은 안쪽으로요. 다시 열릴 시간은 아직 몰라요.",
+              "visual": [
+                "CART_WAITING"
+              ]
+            },
+            {
+              "id": "D_J03",
+              "mode": "dialogue",
+              "speaker": "마부",
+              "text": "알겠어요. 수레는 여기, 걸어갈 분은 안쪽! 뒤에도 전할게요.",
+              "visual": []
+            }
+          ]
+        },
+        {
+          "id": "D_P",
+          "side": "P",
+          "button": "첫 수레를 세우고 자리부터 맞춘다",
+          "firstPerformanceBeatId": "D_P01",
+          "beats": [
+            {
+              "id": "D_P01",
+              "mode": "dialogue",
+              "speaker": "PLAYER",
+              "text": "수레는 여기서 잠깐만요. 걸어가는 분은 안쪽 길로 갈 수 있어요. 다시 열릴 시간은 아직 몰라요.",
+              "visual": [
+                "ADAPT_SEQUENCE",
+                "CART_WAITING"
+              ]
+            },
+            {
+              "id": "D_P02",
+              "mode": "dialogue",
+              "speaker": "마부",
+              "text": "뒤 수레도 도착했네요. 같은 데서 기다리면 되죠?",
+              "visual": [
+                "SECOND_CART_ARRIVED"
+              ]
+            },
+            {
+              "id": "D_P03",
+              "mode": "dialogue",
+              "speaker": "PLAYER",
+              "text": "네, 저 마른 데에 이어 서면 돼요. 뒤에도 같은 말을 전해 주세요.",
+              "visual": [
+                "QUEUE_MARKED"
+              ]
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "depth": "BASE",
+          "craftMin": 0,
+          "staminaMin": 0,
+          "beats": [
+            {
+              "id": "D_BASE01",
+              "mode": "narration",
+              "speaker": "",
+              "text": "수레는 젖은 길 앞에서 멈췄다. 걷는 사람들은 안쪽으로 지나갔고, 같은 말이 다음 수레에도 전해졌다.",
+              "visual": [
+                "CART_WAITING",
+                "QUEUE_MARKED"
+              ]
+            },
+            {
+              "id": "D_BASE02",
+              "mode": "dialogue",
+              "speaker": "가이오",
+              "text": "뒤 수레도 멈췄네. 말들이 젖은 데로 안 들어와서 다행이야.",
+              "visual": []
+            }
+          ],
+          "actualActions": [
+            "DELIVER_CONFIRMED_FOOT_CART_UNKNOWN_FACTS",
+            "GUIDE_CART_WAITING_WITHIN_DRY_RANGE",
+            "CONFIRM_MESSAGE_RELAY"
+          ],
+          "callbackId": "CB_C01_D_BASE"
+        }
+      ]
+    }
+  ],
+  "handoff": [
+    {
+      "id": "H01",
+      "mode": "narration",
+      "speaker": "",
+      "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+      "visual": [
+        "WATER_FLOW",
+        "SUPPORT_SET",
+        "BANK_MARKED",
+        "CARGO_SENT",
+        "QUEUE_MARKED",
+        "CART_WAITING",
+        "HELPED_RESIDENT"
+      ]
+    }
+  ],
+  "knownName": [
+    {
+      "id": "NAME_K01",
+      "mode": "dialogue",
+      "speaker": "가이오",
+      "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.",
+      "visual": []
+    }
+  ],
+  "askName": [
+    {
+      "id": "NAME_A01",
+      "mode": "dialogue",
+      "speaker": "가이오",
+      "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?",
+      "visual": []
+    },
+    {
+      "id": "NAME_A02",
+      "mode": "dialogue",
+      "speaker": "PLAYER",
+      "text": "[PLAYER_NAME]요.",
+      "visual": []
+    },
+    {
+      "id": "NAME_A03",
+      "mode": "dialogue",
+      "speaker": "가이오",
+      "text": "[PLAYER_NAME]. 그래, 이제 기억할게.",
+      "visual": []
+    }
+  ],
+  "closing": [
+    {
+      "id": "END01",
+      "mode": "dialogue",
+      "speaker": "디모데",
+      "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+      "visual": []
+    },
+    {
+      "id": "END02",
+      "mode": "dialogue",
+      "speaker": "우리야",
+      "text": "그건 맞아.",
+      "visual": []
+    },
+    {
+      "id": "END03",
+      "mode": "narration",
+      "speaker": "",
+      "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+      "visual": []
+    }
+  ],
+  "namePrefix": [
+    {
+      "id": "CB_NAME",
+      "mode": "dialogue",
+      "speaker": "가이오",
+      "text": "왔네, [PLAYER_NAME].",
+      "visual": []
+    }
+  ],
+  "callbacks": [
+    {
+      "id": "CB_C01_A_BASE",
+      "roleId": "A",
+      "depth": "BASE",
+      "confirmed": [
+        {
+          "id": "CB_A_BASE_01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수문에 네가 남긴 표시 봤어. 남은 가지는 사람 불러서 뺐지. 물은 그 뒤로 제 길로 가고 있어.",
+          "visual": []
+        }
+      ],
+      "fallback": [
+        {
+          "id": "CB_A_BASE_F",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "지난번엔 물길에서 손을 보탰지. 오늘은 출발 전에 물목부터 보고 가려고.",
+          "visual": []
+        }
+      ],
+      "worldCondition": "FOLLOWUP_GATE_REMAINDER_REMOVED"
+    },
+    {
+      "id": "CB_C01_A_BASIC",
+      "roleId": "A",
+      "depth": "BASIC",
+      "confirmed": [
+        {
+          "id": "CB_A_BASIC_01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "지난번에 뺀 큰 가지 말이야. 다시 걸리지 않게 물목을 한 번 더 보고 왔어. 수문 점검도 맡겼고.",
+          "visual": []
+        }
+      ],
+      "fallback": [
+        {
+          "id": "CB_A_BASIC_F",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "지난번엔 물길에서 손을 보탰지. 오늘은 출발 전에 물목부터 보고 가려고.",
+          "visual": []
+        }
+      ],
+      "worldCondition": "FOLLOWUP_GATE_INSPECTED"
+    },
+    {
+      "id": "CB_C01_A_DEEP",
+      "roleId": "A",
+      "depth": "DEEP",
+      "confirmed": [
+        {
+          "id": "CB_A_DEEP_01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "네가 맞춘 수문 손잡이, 오늘도 잘 돌아가더라. 물 조절하러 가는 분이 한결 덜 힘들대.",
+          "visual": []
+        }
+      ],
+      "fallback": [
+        {
+          "id": "CB_A_DEEP_F",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "지난번엔 물길에서 손을 보탰지. 오늘은 출발 전에 물목부터 보고 가려고.",
+          "visual": []
+        }
+      ],
+      "worldCondition": "FOLLOWUP_GATE_USE_CONFIRMED"
+    },
+    {
+      "id": "CB_C01_B_BASE",
+      "roleId": "B",
+      "depth": "BASE",
+      "confirmed": [
+        {
+          "id": "CB_B_BASE_01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "네가 둘러 둔 선 덕에 수레는 밖에서 기다렸지. 내릴 짐부터 내려놓으니 서두를 일도 줄더라.",
+          "visual": []
+        }
+      ],
+      "fallback": [
+        {
+          "id": "CB_B_BASE_F",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "지난번엔 길가를 받쳤지. 오늘도 짐 싣기 전에 사람 설 곳부터 봤어.",
+          "visual": []
+        }
+      ],
+      "worldCondition": "FOLLOWUP_CART_CARGO_PREPARED"
+    },
+    {
+      "id": "CB_C01_B_BASIC",
+      "roleId": "B",
+      "depth": "BASIC",
+      "confirmed": [
+        {
+          "id": "CB_B_BASIC_01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "네가 받친 돌은 그대로 있어. 그래도 비 온 날엔 길부터 다시 보려고. 오늘도 짐 싣기 전에 보고 왔어.",
+          "visual": []
+        }
+      ],
+      "fallback": [
+        {
+          "id": "CB_B_BASIC_F",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "지난번엔 길가를 받쳤지. 오늘도 짐 싣기 전에 사람 설 곳부터 봤어.",
+          "visual": []
+        }
+      ],
+      "worldCondition": "FOLLOWUP_BANK_STONE_PRESENT"
+    },
+    {
+      "id": "CB_C01_C_BASE",
+      "roleId": "C",
+      "depth": "BASE",
+      "confirmed": [
+        {
+          "id": "CB_C_BASE_01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "지난번 씨앗 자루는 제때 갔대. 오늘은 들고 갈 묶음부터 나눴어. 수레가 멈춰도 짐은 보낼 수 있게.",
+          "visual": []
+        }
+      ],
+      "fallback": [
+        {
+          "id": "CB_C_BASE_F",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "지난번엔 짐을 나눠 보냈지. 오늘도 들고 갈 묶음부터 나눠 놨어.",
+          "visual": []
+        }
+      ],
+      "worldCondition": "FOLLOWUP_SEED_RECEIPT_CONFIRMED"
+    },
+    {
+      "id": "CB_C01_D_BASE",
+      "roleId": "D",
+      "depth": "BASE",
+      "confirmed": [
+        {
+          "id": "CB_D_BASE_01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "지난번 뒤 수레까지 말이 닿았지. 오늘은 내가 출발 전에 길 사정부터 전했어. 모퉁이에서 몰리지 않게.",
+          "visual": []
+        }
+      ],
+      "fallback": [
+        {
+          "id": "CB_D_BASE_F",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "지난번엔 오는 수레에 길을 알렸지. 오늘은 내가 출발 전에 전하려고.",
+          "visual": []
+        }
+      ],
+      "worldCondition": "FOLLOWUP_ROAD_NOTICE_SENT"
+    }
+  ],
+  "goldenRoutes": [
+    {
+      "id": "C01_A_J_BASE_KNOWN",
+      "roleId": "A",
+      "side": "J",
+      "depth": "BASE",
+      "nameKnown": true,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "A_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자.",
+          "visual": []
+        },
+        {
+          "id": "A_J01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "잔가지부터 빼고, 물목을 넓힌 다음 수문을 보자.",
+          "visual": [
+            "PLAN_SEQUENCE"
+          ]
+        },
+        {
+          "id": "A_J02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 정해 둔 순서대로 막힌 곳을 열었다. 물이 제 물길로 돌아갔다.",
+          "visual": [
+            "WATER_FLOW"
+          ]
+        },
+        {
+          "id": "A_J03",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "오, 네가 짚은 데로 하나씩 내려간다.",
+          "visual": []
+        },
+        {
+          "id": "A_BASE01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물이 빠졌다. 움직이지 않는 굵은 가지에는 표시를 남겼다.",
+          "visual": [
+            "BRANCH_MARKED"
+          ]
+        },
+        {
+          "id": "A_BASE02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "물이 제 길로 가네. 큰 가지는 사람 불러서 보자.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_K01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_A_J_BASE_ASK",
+      "roleId": "A",
+      "side": "J",
+      "depth": "BASE",
+      "nameKnown": false,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "A_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자.",
+          "visual": []
+        },
+        {
+          "id": "A_J01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "잔가지부터 빼고, 물목을 넓힌 다음 수문을 보자.",
+          "visual": [
+            "PLAN_SEQUENCE"
+          ]
+        },
+        {
+          "id": "A_J02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 정해 둔 순서대로 막힌 곳을 열었다. 물이 제 물길로 돌아갔다.",
+          "visual": [
+            "WATER_FLOW"
+          ]
+        },
+        {
+          "id": "A_J03",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "오, 네가 짚은 데로 하나씩 내려간다.",
+          "visual": []
+        },
+        {
+          "id": "A_BASE01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물이 빠졌다. 움직이지 않는 굵은 가지에는 표시를 남겼다.",
+          "visual": [
+            "BRANCH_MARKED"
+          ]
+        },
+        {
+          "id": "A_BASE02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "물이 제 길로 가네. 큰 가지는 사람 불러서 보자.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_A01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?",
+          "visual": []
+        },
+        {
+          "id": "NAME_A02",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "[PLAYER_NAME]요.",
+          "visual": []
+        },
+        {
+          "id": "NAME_A03",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "[PLAYER_NAME]. 그래, 이제 기억할게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_A_J_BASIC_KNOWN",
+      "roleId": "A",
+      "side": "J",
+      "depth": "BASIC",
+      "nameKnown": true,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "A_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자.",
+          "visual": []
+        },
+        {
+          "id": "A_J01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "잔가지부터 빼고, 물목을 넓힌 다음 수문을 보자.",
+          "visual": [
+            "PLAN_SEQUENCE"
+          ]
+        },
+        {
+          "id": "A_J02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 정해 둔 순서대로 막힌 곳을 열었다. 물이 제 물길로 돌아갔다.",
+          "visual": [
+            "WATER_FLOW"
+          ]
+        },
+        {
+          "id": "A_J03",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "오, 네가 짚은 데로 하나씩 내려간다.",
+          "visual": []
+        },
+        {
+          "id": "A_BASIC01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 받침에 지렛대를 대고 걸린 힘을 풀었다. 굵은 가지가 빠지며 물목이 시원하게 열렸다.",
+          "visual": [
+            "BRANCH_REMOVED"
+          ]
+        },
+        {
+          "id": "A_BASIC02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "저걸 그냥 잡아당겼으면 수문까지 상했겠네. 걸린 데만 풀었구나.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_K01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_A_J_BASIC_ASK",
+      "roleId": "A",
+      "side": "J",
+      "depth": "BASIC",
+      "nameKnown": false,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "A_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자.",
+          "visual": []
+        },
+        {
+          "id": "A_J01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "잔가지부터 빼고, 물목을 넓힌 다음 수문을 보자.",
+          "visual": [
+            "PLAN_SEQUENCE"
+          ]
+        },
+        {
+          "id": "A_J02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 정해 둔 순서대로 막힌 곳을 열었다. 물이 제 물길로 돌아갔다.",
+          "visual": [
+            "WATER_FLOW"
+          ]
+        },
+        {
+          "id": "A_J03",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "오, 네가 짚은 데로 하나씩 내려간다.",
+          "visual": []
+        },
+        {
+          "id": "A_BASIC01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 받침에 지렛대를 대고 걸린 힘을 풀었다. 굵은 가지가 빠지며 물목이 시원하게 열렸다.",
+          "visual": [
+            "BRANCH_REMOVED"
+          ]
+        },
+        {
+          "id": "A_BASIC02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "저걸 그냥 잡아당겼으면 수문까지 상했겠네. 걸린 데만 풀었구나.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_A01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?",
+          "visual": []
+        },
+        {
+          "id": "NAME_A02",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "[PLAYER_NAME]요.",
+          "visual": []
+        },
+        {
+          "id": "NAME_A03",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "[PLAYER_NAME]. 그래, 이제 기억할게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_A_J_DEEP_KNOWN",
+      "roleId": "A",
+      "side": "J",
+      "depth": "DEEP",
+      "nameKnown": true,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "A_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자.",
+          "visual": []
+        },
+        {
+          "id": "A_J01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "잔가지부터 빼고, 물목을 넓힌 다음 수문을 보자.",
+          "visual": [
+            "PLAN_SEQUENCE"
+          ]
+        },
+        {
+          "id": "A_J02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 정해 둔 순서대로 막힌 곳을 열었다. 물이 제 물길로 돌아갔다.",
+          "visual": [
+            "WATER_FLOW"
+          ]
+        },
+        {
+          "id": "A_J03",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "오, 네가 짚은 데로 하나씩 내려간다.",
+          "visual": []
+        },
+        {
+          "id": "A_DEEP01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가지를 빼고 기존 핀을 맞췄다. 수문을 열었다 닫자, 걸리던 손잡이가 부드럽게 돌아왔다.",
+          "visual": [
+            "BRANCH_REMOVED",
+            "GATE_WORKING"
+          ]
+        },
+        {
+          "id": "A_DEEP02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "손잡이까지 돌아오네. 다음에 물 조절할 사람이 한결 편하겠어.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_K01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_A_J_DEEP_ASK",
+      "roleId": "A",
+      "side": "J",
+      "depth": "DEEP",
+      "nameKnown": false,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "A_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자.",
+          "visual": []
+        },
+        {
+          "id": "A_J01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "잔가지부터 빼고, 물목을 넓힌 다음 수문을 보자.",
+          "visual": [
+            "PLAN_SEQUENCE"
+          ]
+        },
+        {
+          "id": "A_J02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 정해 둔 순서대로 막힌 곳을 열었다. 물이 제 물길로 돌아갔다.",
+          "visual": [
+            "WATER_FLOW"
+          ]
+        },
+        {
+          "id": "A_J03",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "오, 네가 짚은 데로 하나씩 내려간다.",
+          "visual": []
+        },
+        {
+          "id": "A_DEEP01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가지를 빼고 기존 핀을 맞췄다. 수문을 열었다 닫자, 걸리던 손잡이가 부드럽게 돌아왔다.",
+          "visual": [
+            "BRANCH_REMOVED",
+            "GATE_WORKING"
+          ]
+        },
+        {
+          "id": "A_DEEP02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "손잡이까지 돌아오네. 다음에 물 조절할 사람이 한결 편하겠어.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_A01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?",
+          "visual": []
+        },
+        {
+          "id": "NAME_A02",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "[PLAYER_NAME]요.",
+          "visual": []
+        },
+        {
+          "id": "NAME_A03",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "[PLAYER_NAME]. 그래, 이제 기억할게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_A_P_BASE_KNOWN",
+      "roleId": "A",
+      "side": "P",
+      "depth": "BASE",
+      "nameKnown": true,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "A_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자.",
+          "visual": []
+        },
+        {
+          "id": "A_P01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "이걸 먼저 빼 볼게. 물이 빠지는 걸 보고 다음을 정하자.",
+          "visual": [
+            "ADAPT_SEQUENCE"
+          ]
+        },
+        {
+          "id": "A_P02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "한 곳을 풀자 물이 다른 틈을 밀었다. 나는 그 흐름을 보며 막힌 곳을 이어 열었다.",
+          "visual": [
+            "WATER_FLOW"
+          ]
+        },
+        {
+          "id": "A_P03",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "이쪽이 내려가니까 다음에 할 데가 보이네.",
+          "visual": []
+        },
+        {
+          "id": "A_BASE01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물이 빠졌다. 움직이지 않는 굵은 가지에는 표시를 남겼다.",
+          "visual": [
+            "BRANCH_MARKED"
+          ]
+        },
+        {
+          "id": "A_BASE02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "물이 제 길로 가네. 큰 가지는 사람 불러서 보자.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_K01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_A_P_BASE_ASK",
+      "roleId": "A",
+      "side": "P",
+      "depth": "BASE",
+      "nameKnown": false,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "A_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자.",
+          "visual": []
+        },
+        {
+          "id": "A_P01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "이걸 먼저 빼 볼게. 물이 빠지는 걸 보고 다음을 정하자.",
+          "visual": [
+            "ADAPT_SEQUENCE"
+          ]
+        },
+        {
+          "id": "A_P02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "한 곳을 풀자 물이 다른 틈을 밀었다. 나는 그 흐름을 보며 막힌 곳을 이어 열었다.",
+          "visual": [
+            "WATER_FLOW"
+          ]
+        },
+        {
+          "id": "A_P03",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "이쪽이 내려가니까 다음에 할 데가 보이네.",
+          "visual": []
+        },
+        {
+          "id": "A_BASE01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물이 빠졌다. 움직이지 않는 굵은 가지에는 표시를 남겼다.",
+          "visual": [
+            "BRANCH_MARKED"
+          ]
+        },
+        {
+          "id": "A_BASE02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "물이 제 길로 가네. 큰 가지는 사람 불러서 보자.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_A01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?",
+          "visual": []
+        },
+        {
+          "id": "NAME_A02",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "[PLAYER_NAME]요.",
+          "visual": []
+        },
+        {
+          "id": "NAME_A03",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "[PLAYER_NAME]. 그래, 이제 기억할게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_A_P_BASIC_KNOWN",
+      "roleId": "A",
+      "side": "P",
+      "depth": "BASIC",
+      "nameKnown": true,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "A_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자.",
+          "visual": []
+        },
+        {
+          "id": "A_P01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "이걸 먼저 빼 볼게. 물이 빠지는 걸 보고 다음을 정하자.",
+          "visual": [
+            "ADAPT_SEQUENCE"
+          ]
+        },
+        {
+          "id": "A_P02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "한 곳을 풀자 물이 다른 틈을 밀었다. 나는 그 흐름을 보며 막힌 곳을 이어 열었다.",
+          "visual": [
+            "WATER_FLOW"
+          ]
+        },
+        {
+          "id": "A_P03",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "이쪽이 내려가니까 다음에 할 데가 보이네.",
+          "visual": []
+        },
+        {
+          "id": "A_BASIC01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 받침에 지렛대를 대고 걸린 힘을 풀었다. 굵은 가지가 빠지며 물목이 시원하게 열렸다.",
+          "visual": [
+            "BRANCH_REMOVED"
+          ]
+        },
+        {
+          "id": "A_BASIC02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "저걸 그냥 잡아당겼으면 수문까지 상했겠네. 걸린 데만 풀었구나.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_K01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_A_P_BASIC_ASK",
+      "roleId": "A",
+      "side": "P",
+      "depth": "BASIC",
+      "nameKnown": false,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "A_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자.",
+          "visual": []
+        },
+        {
+          "id": "A_P01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "이걸 먼저 빼 볼게. 물이 빠지는 걸 보고 다음을 정하자.",
+          "visual": [
+            "ADAPT_SEQUENCE"
+          ]
+        },
+        {
+          "id": "A_P02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "한 곳을 풀자 물이 다른 틈을 밀었다. 나는 그 흐름을 보며 막힌 곳을 이어 열었다.",
+          "visual": [
+            "WATER_FLOW"
+          ]
+        },
+        {
+          "id": "A_P03",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "이쪽이 내려가니까 다음에 할 데가 보이네.",
+          "visual": []
+        },
+        {
+          "id": "A_BASIC01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 받침에 지렛대를 대고 걸린 힘을 풀었다. 굵은 가지가 빠지며 물목이 시원하게 열렸다.",
+          "visual": [
+            "BRANCH_REMOVED"
+          ]
+        },
+        {
+          "id": "A_BASIC02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "저걸 그냥 잡아당겼으면 수문까지 상했겠네. 걸린 데만 풀었구나.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_A01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?",
+          "visual": []
+        },
+        {
+          "id": "NAME_A02",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "[PLAYER_NAME]요.",
+          "visual": []
+        },
+        {
+          "id": "NAME_A03",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "[PLAYER_NAME]. 그래, 이제 기억할게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_A_P_DEEP_KNOWN",
+      "roleId": "A",
+      "side": "P",
+      "depth": "DEEP",
+      "nameKnown": true,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "A_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자.",
+          "visual": []
+        },
+        {
+          "id": "A_P01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "이걸 먼저 빼 볼게. 물이 빠지는 걸 보고 다음을 정하자.",
+          "visual": [
+            "ADAPT_SEQUENCE"
+          ]
+        },
+        {
+          "id": "A_P02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "한 곳을 풀자 물이 다른 틈을 밀었다. 나는 그 흐름을 보며 막힌 곳을 이어 열었다.",
+          "visual": [
+            "WATER_FLOW"
+          ]
+        },
+        {
+          "id": "A_P03",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "이쪽이 내려가니까 다음에 할 데가 보이네.",
+          "visual": []
+        },
+        {
+          "id": "A_DEEP01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가지를 빼고 기존 핀을 맞췄다. 수문을 열었다 닫자, 걸리던 손잡이가 부드럽게 돌아왔다.",
+          "visual": [
+            "BRANCH_REMOVED",
+            "GATE_WORKING"
+          ]
+        },
+        {
+          "id": "A_DEEP02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "손잡이까지 돌아오네. 다음에 물 조절할 사람이 한결 편하겠어.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_K01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_A_P_DEEP_ASK",
+      "roleId": "A",
+      "side": "P",
+      "depth": "DEEP",
+      "nameKnown": false,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "A_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자.",
+          "visual": []
+        },
+        {
+          "id": "A_P01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "이걸 먼저 빼 볼게. 물이 빠지는 걸 보고 다음을 정하자.",
+          "visual": [
+            "ADAPT_SEQUENCE"
+          ]
+        },
+        {
+          "id": "A_P02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "한 곳을 풀자 물이 다른 틈을 밀었다. 나는 그 흐름을 보며 막힌 곳을 이어 열었다.",
+          "visual": [
+            "WATER_FLOW"
+          ]
+        },
+        {
+          "id": "A_P03",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "이쪽이 내려가니까 다음에 할 데가 보이네.",
+          "visual": []
+        },
+        {
+          "id": "A_DEEP01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가지를 빼고 기존 핀을 맞췄다. 수문을 열었다 닫자, 걸리던 손잡이가 부드럽게 돌아왔다.",
+          "visual": [
+            "BRANCH_REMOVED",
+            "GATE_WORKING"
+          ]
+        },
+        {
+          "id": "A_DEEP02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "손잡이까지 돌아오네. 다음에 물 조절할 사람이 한결 편하겠어.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_A01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?",
+          "visual": []
+        },
+        {
+          "id": "NAME_A02",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "[PLAYER_NAME]요.",
+          "visual": []
+        },
+        {
+          "id": "NAME_A03",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "[PLAYER_NAME]. 그래, 이제 기억할게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_B_J_BASE_KNOWN",
+      "roleId": "B",
+      "side": "J",
+      "depth": "BASE",
+      "nameKnown": true,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "B_SETUP",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "사람들은 안쪽으로 돌렸어. 여기만 더 쓸리지 않게 받치자.",
+          "visual": []
+        },
+        {
+          "id": "B_J01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "이 선 바깥은 비워 두자. 받침은 이쪽부터 차례로 놓을게.",
+          "visual": [
+            "PLAN_SEQUENCE"
+          ]
+        },
+        {
+          "id": "B_J02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "먼저 정한 선을 따라 받침과 표시를 놓았다. 길을 걷는 사람들이 안쪽으로 돌아갔다.",
+          "visual": [
+            "SUPPORT_SET",
+            "BANK_MARKED"
+          ]
+        },
+        {
+          "id": "B_J03",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "끝까지 이어졌어. 어디로 가야 할지 바로 보이겠다.",
+          "visual": []
+        },
+        {
+          "id": "B_BASE01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "길가의 흙이 더는 쓸려가지 않았다. 주민들은 표시 안쪽으로 짐을 들고 건넜다.",
+          "visual": []
+        },
+        {
+          "id": "B_BASE02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "사람들 발 디딜 곳은 지켰네. 수레는 여기서 기다릴게.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_K01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_B_J_BASE_ASK",
+      "roleId": "B",
+      "side": "J",
+      "depth": "BASE",
+      "nameKnown": false,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "B_SETUP",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "사람들은 안쪽으로 돌렸어. 여기만 더 쓸리지 않게 받치자.",
+          "visual": []
+        },
+        {
+          "id": "B_J01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "이 선 바깥은 비워 두자. 받침은 이쪽부터 차례로 놓을게.",
+          "visual": [
+            "PLAN_SEQUENCE"
+          ]
+        },
+        {
+          "id": "B_J02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "먼저 정한 선을 따라 받침과 표시를 놓았다. 길을 걷는 사람들이 안쪽으로 돌아갔다.",
+          "visual": [
+            "SUPPORT_SET",
+            "BANK_MARKED"
+          ]
+        },
+        {
+          "id": "B_J03",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "끝까지 이어졌어. 어디로 가야 할지 바로 보이겠다.",
+          "visual": []
+        },
+        {
+          "id": "B_BASE01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "길가의 흙이 더는 쓸려가지 않았다. 주민들은 표시 안쪽으로 짐을 들고 건넜다.",
+          "visual": []
+        },
+        {
+          "id": "B_BASE02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "사람들 발 디딜 곳은 지켰네. 수레는 여기서 기다릴게.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_A01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?",
+          "visual": []
+        },
+        {
+          "id": "NAME_A02",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "[PLAYER_NAME]요.",
+          "visual": []
+        },
+        {
+          "id": "NAME_A03",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "[PLAYER_NAME]. 그래, 이제 기억할게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_B_J_BASIC_KNOWN",
+      "roleId": "B",
+      "side": "J",
+      "depth": "BASIC",
+      "nameKnown": true,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "B_SETUP",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "사람들은 안쪽으로 돌렸어. 여기만 더 쓸리지 않게 받치자.",
+          "visual": []
+        },
+        {
+          "id": "B_J01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "이 선 바깥은 비워 두자. 받침은 이쪽부터 차례로 놓을게.",
+          "visual": [
+            "PLAN_SEQUENCE"
+          ]
+        },
+        {
+          "id": "B_J02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "먼저 정한 선을 따라 받침과 표시를 놓았다. 길을 걷는 사람들이 안쪽으로 돌아갔다.",
+          "visual": [
+            "SUPPORT_SET",
+            "BANK_MARKED"
+          ]
+        },
+        {
+          "id": "B_J03",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "끝까지 이어졌어. 어디로 가야 할지 바로 보이겠다.",
+          "visual": []
+        },
+        {
+          "id": "B_BASIC01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 들돌 하나를 옮겨 같은 밑부분을 더 받쳤다. 흙을 누르던 작은 받침도 제자리에 남았다.",
+          "visual": [
+            "SUPPORT_STONE"
+          ]
+        },
+        {
+          "id": "B_BASIC02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "밑에 돌도 하나 더 댔네. 오늘 수레는 저 선 넘지 않을게.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_K01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_B_J_BASIC_ASK",
+      "roleId": "B",
+      "side": "J",
+      "depth": "BASIC",
+      "nameKnown": false,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "B_SETUP",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "사람들은 안쪽으로 돌렸어. 여기만 더 쓸리지 않게 받치자.",
+          "visual": []
+        },
+        {
+          "id": "B_J01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "이 선 바깥은 비워 두자. 받침은 이쪽부터 차례로 놓을게.",
+          "visual": [
+            "PLAN_SEQUENCE"
+          ]
+        },
+        {
+          "id": "B_J02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "먼저 정한 선을 따라 받침과 표시를 놓았다. 길을 걷는 사람들이 안쪽으로 돌아갔다.",
+          "visual": [
+            "SUPPORT_SET",
+            "BANK_MARKED"
+          ]
+        },
+        {
+          "id": "B_J03",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "끝까지 이어졌어. 어디로 가야 할지 바로 보이겠다.",
+          "visual": []
+        },
+        {
+          "id": "B_BASIC01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 들돌 하나를 옮겨 같은 밑부분을 더 받쳤다. 흙을 누르던 작은 받침도 제자리에 남았다.",
+          "visual": [
+            "SUPPORT_STONE"
+          ]
+        },
+        {
+          "id": "B_BASIC02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "밑에 돌도 하나 더 댔네. 오늘 수레는 저 선 넘지 않을게.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_A01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?",
+          "visual": []
+        },
+        {
+          "id": "NAME_A02",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "[PLAYER_NAME]요.",
+          "visual": []
+        },
+        {
+          "id": "NAME_A03",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "[PLAYER_NAME]. 그래, 이제 기억할게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_B_P_BASE_KNOWN",
+      "roleId": "B",
+      "side": "P",
+      "depth": "BASE",
+      "nameKnown": true,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "B_SETUP",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "사람들은 안쪽으로 돌렸어. 여기만 더 쓸리지 않게 받치자.",
+          "visual": []
+        },
+        {
+          "id": "B_P01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "이 자리부터 받쳐 볼게. 흙 움직이는 걸 보고 옆도 이어가자.",
+          "visual": [
+            "ADAPT_SEQUENCE"
+          ]
+        },
+        {
+          "id": "B_P02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "한 곳을 받친 뒤 옆으로 흐르는 흙을 살폈다. 받침을 조금 옮기며 표시를 이어 갔다.",
+          "visual": [
+            "SUPPORT_SET",
+            "BANK_MARKED"
+          ]
+        },
+        {
+          "id": "B_P03",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "이쪽으로 옮기니까 멎네. 여기서 선을 마저 잇자.",
+          "visual": []
+        },
+        {
+          "id": "B_BASE01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "길가의 흙이 더는 쓸려가지 않았다. 주민들은 표시 안쪽으로 짐을 들고 건넜다.",
+          "visual": []
+        },
+        {
+          "id": "B_BASE02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "사람들 발 디딜 곳은 지켰네. 수레는 여기서 기다릴게.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_K01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_B_P_BASE_ASK",
+      "roleId": "B",
+      "side": "P",
+      "depth": "BASE",
+      "nameKnown": false,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "B_SETUP",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "사람들은 안쪽으로 돌렸어. 여기만 더 쓸리지 않게 받치자.",
+          "visual": []
+        },
+        {
+          "id": "B_P01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "이 자리부터 받쳐 볼게. 흙 움직이는 걸 보고 옆도 이어가자.",
+          "visual": [
+            "ADAPT_SEQUENCE"
+          ]
+        },
+        {
+          "id": "B_P02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "한 곳을 받친 뒤 옆으로 흐르는 흙을 살폈다. 받침을 조금 옮기며 표시를 이어 갔다.",
+          "visual": [
+            "SUPPORT_SET",
+            "BANK_MARKED"
+          ]
+        },
+        {
+          "id": "B_P03",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "이쪽으로 옮기니까 멎네. 여기서 선을 마저 잇자.",
+          "visual": []
+        },
+        {
+          "id": "B_BASE01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "길가의 흙이 더는 쓸려가지 않았다. 주민들은 표시 안쪽으로 짐을 들고 건넜다.",
+          "visual": []
+        },
+        {
+          "id": "B_BASE02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "사람들 발 디딜 곳은 지켰네. 수레는 여기서 기다릴게.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_A01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?",
+          "visual": []
+        },
+        {
+          "id": "NAME_A02",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "[PLAYER_NAME]요.",
+          "visual": []
+        },
+        {
+          "id": "NAME_A03",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "[PLAYER_NAME]. 그래, 이제 기억할게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_B_P_BASIC_KNOWN",
+      "roleId": "B",
+      "side": "P",
+      "depth": "BASIC",
+      "nameKnown": true,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "B_SETUP",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "사람들은 안쪽으로 돌렸어. 여기만 더 쓸리지 않게 받치자.",
+          "visual": []
+        },
+        {
+          "id": "B_P01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "이 자리부터 받쳐 볼게. 흙 움직이는 걸 보고 옆도 이어가자.",
+          "visual": [
+            "ADAPT_SEQUENCE"
+          ]
+        },
+        {
+          "id": "B_P02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "한 곳을 받친 뒤 옆으로 흐르는 흙을 살폈다. 받침을 조금 옮기며 표시를 이어 갔다.",
+          "visual": [
+            "SUPPORT_SET",
+            "BANK_MARKED"
+          ]
+        },
+        {
+          "id": "B_P03",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "이쪽으로 옮기니까 멎네. 여기서 선을 마저 잇자.",
+          "visual": []
+        },
+        {
+          "id": "B_BASIC01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 들돌 하나를 옮겨 같은 밑부분을 더 받쳤다. 흙을 누르던 작은 받침도 제자리에 남았다.",
+          "visual": [
+            "SUPPORT_STONE"
+          ]
+        },
+        {
+          "id": "B_BASIC02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "밑에 돌도 하나 더 댔네. 오늘 수레는 저 선 넘지 않을게.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_K01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_B_P_BASIC_ASK",
+      "roleId": "B",
+      "side": "P",
+      "depth": "BASIC",
+      "nameKnown": false,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "B_SETUP",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "사람들은 안쪽으로 돌렸어. 여기만 더 쓸리지 않게 받치자.",
+          "visual": []
+        },
+        {
+          "id": "B_P01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "이 자리부터 받쳐 볼게. 흙 움직이는 걸 보고 옆도 이어가자.",
+          "visual": [
+            "ADAPT_SEQUENCE"
+          ]
+        },
+        {
+          "id": "B_P02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "한 곳을 받친 뒤 옆으로 흐르는 흙을 살폈다. 받침을 조금 옮기며 표시를 이어 갔다.",
+          "visual": [
+            "SUPPORT_SET",
+            "BANK_MARKED"
+          ]
+        },
+        {
+          "id": "B_P03",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "이쪽으로 옮기니까 멎네. 여기서 선을 마저 잇자.",
+          "visual": []
+        },
+        {
+          "id": "B_BASIC01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 들돌 하나를 옮겨 같은 밑부분을 더 받쳤다. 흙을 누르던 작은 받침도 제자리에 남았다.",
+          "visual": [
+            "SUPPORT_STONE"
+          ]
+        },
+        {
+          "id": "B_BASIC02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "밑에 돌도 하나 더 댔네. 오늘 수레는 저 선 넘지 않을게.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_A01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?",
+          "visual": []
+        },
+        {
+          "id": "NAME_A02",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "[PLAYER_NAME]요.",
+          "visual": []
+        },
+        {
+          "id": "NAME_A03",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "[PLAYER_NAME]. 그래, 이제 기억할게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_C_J_BASE_KNOWN",
+      "roleId": "C",
+      "side": "J",
+      "depth": "BASE",
+      "nameKnown": true,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "C_SETUP",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "저쪽엔 밧줄하고 널빤지. 아래 밭엔 씨앗. 들고 갈 만큼씩 나눠 줘.",
+          "visual": []
+        },
+        {
+          "id": "C_J01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "밧줄, 널빤지, 씨앗 순서로 보낼게. 여기서 하나씩 받아 주세요.",
+          "visual": [
+            "PLAN_SEQUENCE"
+          ]
+        },
+        {
+          "id": "C_J02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "묶음을 차례로 건네자, 기다리던 손이 하나씩 제 일을 찾아갔다.",
+          "visual": [
+            "CARGO_SENT"
+          ]
+        },
+        {
+          "id": "C_J03",
+          "mode": "dialogue",
+          "speaker": "주민",
+          "text": "밧줄 왔어요! 다음 분, 널빤지 받아 주세요.",
+          "visual": []
+        },
+        {
+          "id": "C_BASE01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "수레가 멈춘 자리에서 짐은 다시 움직였다. 씨앗 자루를 실은 작은 손수레가 밭 쪽으로 내려갔다.",
+          "visual": [
+            "CARGO_SENT"
+          ]
+        },
+        {
+          "id": "C_BASE02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 못 가도 짐은 갔네. 받는 사람들 오늘은 빈손으로 안 기다리겠어.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_K01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_C_J_BASE_ASK",
+      "roleId": "C",
+      "side": "J",
+      "depth": "BASE",
+      "nameKnown": false,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "C_SETUP",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "저쪽엔 밧줄하고 널빤지. 아래 밭엔 씨앗. 들고 갈 만큼씩 나눠 줘.",
+          "visual": []
+        },
+        {
+          "id": "C_J01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "밧줄, 널빤지, 씨앗 순서로 보낼게. 여기서 하나씩 받아 주세요.",
+          "visual": [
+            "PLAN_SEQUENCE"
+          ]
+        },
+        {
+          "id": "C_J02",
+          "mode": "narration",
+          "speaker": "",
+          "text": "묶음을 차례로 건네자, 기다리던 손이 하나씩 제 일을 찾아갔다.",
+          "visual": [
+            "CARGO_SENT"
+          ]
+        },
+        {
+          "id": "C_J03",
+          "mode": "dialogue",
+          "speaker": "주민",
+          "text": "밧줄 왔어요! 다음 분, 널빤지 받아 주세요.",
+          "visual": []
+        },
+        {
+          "id": "C_BASE01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "수레가 멈춘 자리에서 짐은 다시 움직였다. 씨앗 자루를 실은 작은 손수레가 밭 쪽으로 내려갔다.",
+          "visual": [
+            "CARGO_SENT"
+          ]
+        },
+        {
+          "id": "C_BASE02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 못 가도 짐은 갔네. 받는 사람들 오늘은 빈손으로 안 기다리겠어.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_A01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?",
+          "visual": []
+        },
+        {
+          "id": "NAME_A02",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "[PLAYER_NAME]요.",
+          "visual": []
+        },
+        {
+          "id": "NAME_A03",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "[PLAYER_NAME]. 그래, 이제 기억할게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_C_P_BASE_KNOWN",
+      "roleId": "C",
+      "side": "P",
+      "depth": "BASE",
+      "nameKnown": true,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "C_SETUP",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "저쪽엔 밧줄하고 널빤지. 아래 밭엔 씨앗. 들고 갈 만큼씩 나눠 줘.",
+          "visual": []
+        },
+        {
+          "id": "C_P01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "밧줄부터 보낼게요. 받아 보시고 다음에 필요한 걸 말해 주세요.",
+          "visual": [
+            "ADAPT_SEQUENCE",
+            "CARGO_FIRST_SENT"
+          ]
+        },
+        {
+          "id": "C_P02",
+          "mode": "dialogue",
+          "speaker": "주민",
+          "text": "이만하면 돼요. 널빤지는 이쪽으로, 씨앗은 옆 분께 주세요.",
+          "visual": []
+        },
+        {
+          "id": "C_P03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 물자를 받은 자리와 빈 손을 보며 다음 묶음을 맞춰 보냈다.",
+          "visual": [
+            "CARGO_SENT"
+          ]
+        },
+        {
+          "id": "C_BASE01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "수레가 멈춘 자리에서 짐은 다시 움직였다. 씨앗 자루를 실은 작은 손수레가 밭 쪽으로 내려갔다.",
+          "visual": [
+            "CARGO_SENT"
+          ]
+        },
+        {
+          "id": "C_BASE02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 못 가도 짐은 갔네. 받는 사람들 오늘은 빈손으로 안 기다리겠어.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_K01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_C_P_BASE_ASK",
+      "roleId": "C",
+      "side": "P",
+      "depth": "BASE",
+      "nameKnown": false,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "C_SETUP",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "저쪽엔 밧줄하고 널빤지. 아래 밭엔 씨앗. 들고 갈 만큼씩 나눠 줘.",
+          "visual": []
+        },
+        {
+          "id": "C_P01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "밧줄부터 보낼게요. 받아 보시고 다음에 필요한 걸 말해 주세요.",
+          "visual": [
+            "ADAPT_SEQUENCE",
+            "CARGO_FIRST_SENT"
+          ]
+        },
+        {
+          "id": "C_P02",
+          "mode": "dialogue",
+          "speaker": "주민",
+          "text": "이만하면 돼요. 널빤지는 이쪽으로, 씨앗은 옆 분께 주세요.",
+          "visual": []
+        },
+        {
+          "id": "C_P03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 물자를 받은 자리와 빈 손을 보며 다음 묶음을 맞춰 보냈다.",
+          "visual": [
+            "CARGO_SENT"
+          ]
+        },
+        {
+          "id": "C_BASE01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "수레가 멈춘 자리에서 짐은 다시 움직였다. 씨앗 자루를 실은 작은 손수레가 밭 쪽으로 내려갔다.",
+          "visual": [
+            "CARGO_SENT"
+          ]
+        },
+        {
+          "id": "C_BASE02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 못 가도 짐은 갔네. 받는 사람들 오늘은 빈손으로 안 기다리겠어.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_A01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?",
+          "visual": []
+        },
+        {
+          "id": "NAME_A02",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "[PLAYER_NAME]요.",
+          "visual": []
+        },
+        {
+          "id": "NAME_A03",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "[PLAYER_NAME]. 그래, 이제 기억할게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_D_J_BASE_KNOWN",
+      "roleId": "D",
+      "side": "J",
+      "depth": "BASE",
+      "nameKnown": true,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "D_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "안쪽으론 걸어갈 수 있어. 수레는 마른 데서 기다려야 해. 언제 열릴지는 아직 몰라.",
+          "visual": []
+        },
+        {
+          "id": "D_J01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 대기할 자리와 전할 순서를 먼저 정하고 길목에 섰다.",
+          "visual": [
+            "PLAN_SEQUENCE",
+            "QUEUE_MARKED"
+          ]
+        },
+        {
+          "id": "D_J02",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "수레는 저 마른 자리에서 기다려 주세요. 걸어가는 분은 안쪽으로요. 다시 열릴 시간은 아직 몰라요.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "D_J03",
+          "mode": "dialogue",
+          "speaker": "마부",
+          "text": "알겠어요. 수레는 여기, 걸어갈 분은 안쪽! 뒤에도 전할게요.",
+          "visual": []
+        },
+        {
+          "id": "D_BASE01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "수레는 젖은 길 앞에서 멈췄다. 걷는 사람들은 안쪽으로 지나갔고, 같은 말이 다음 수레에도 전해졌다.",
+          "visual": [
+            "CART_WAITING",
+            "QUEUE_MARKED"
+          ]
+        },
+        {
+          "id": "D_BASE02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "뒤 수레도 멈췄네. 말들이 젖은 데로 안 들어와서 다행이야.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_K01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_D_J_BASE_ASK",
+      "roleId": "D",
+      "side": "J",
+      "depth": "BASE",
+      "nameKnown": false,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "D_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "안쪽으론 걸어갈 수 있어. 수레는 마른 데서 기다려야 해. 언제 열릴지는 아직 몰라.",
+          "visual": []
+        },
+        {
+          "id": "D_J01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "나는 대기할 자리와 전할 순서를 먼저 정하고 길목에 섰다.",
+          "visual": [
+            "PLAN_SEQUENCE",
+            "QUEUE_MARKED"
+          ]
+        },
+        {
+          "id": "D_J02",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "수레는 저 마른 자리에서 기다려 주세요. 걸어가는 분은 안쪽으로요. 다시 열릴 시간은 아직 몰라요.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "D_J03",
+          "mode": "dialogue",
+          "speaker": "마부",
+          "text": "알겠어요. 수레는 여기, 걸어갈 분은 안쪽! 뒤에도 전할게요.",
+          "visual": []
+        },
+        {
+          "id": "D_BASE01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "수레는 젖은 길 앞에서 멈췄다. 걷는 사람들은 안쪽으로 지나갔고, 같은 말이 다음 수레에도 전해졌다.",
+          "visual": [
+            "CART_WAITING",
+            "QUEUE_MARKED"
+          ]
+        },
+        {
+          "id": "D_BASE02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "뒤 수레도 멈췄네. 말들이 젖은 데로 안 들어와서 다행이야.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_A01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?",
+          "visual": []
+        },
+        {
+          "id": "NAME_A02",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "[PLAYER_NAME]요.",
+          "visual": []
+        },
+        {
+          "id": "NAME_A03",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "[PLAYER_NAME]. 그래, 이제 기억할게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_D_P_BASE_KNOWN",
+      "roleId": "D",
+      "side": "P",
+      "depth": "BASE",
+      "nameKnown": true,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "D_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "안쪽으론 걸어갈 수 있어. 수레는 마른 데서 기다려야 해. 언제 열릴지는 아직 몰라.",
+          "visual": []
+        },
+        {
+          "id": "D_P01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "수레는 여기서 잠깐만요. 걸어가는 분은 안쪽 길로 갈 수 있어요. 다시 열릴 시간은 아직 몰라요.",
+          "visual": [
+            "ADAPT_SEQUENCE",
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "D_P02",
+          "mode": "dialogue",
+          "speaker": "마부",
+          "text": "뒤 수레도 도착했네요. 같은 데서 기다리면 되죠?",
+          "visual": [
+            "SECOND_CART_ARRIVED"
+          ]
+        },
+        {
+          "id": "D_P03",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "네, 저 마른 데에 이어 서면 돼요. 뒤에도 같은 말을 전해 주세요.",
+          "visual": [
+            "QUEUE_MARKED"
+          ]
+        },
+        {
+          "id": "D_BASE01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "수레는 젖은 길 앞에서 멈췄다. 걷는 사람들은 안쪽으로 지나갔고, 같은 말이 다음 수레에도 전해졌다.",
+          "visual": [
+            "CART_WAITING",
+            "QUEUE_MARKED"
+          ]
+        },
+        {
+          "id": "D_BASE02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "뒤 수레도 멈췄네. 말들이 젖은 데로 안 들어와서 다행이야.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_K01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    },
+    {
+      "id": "C01_D_P_BASE_ASK",
+      "roleId": "D",
+      "side": "P",
+      "depth": "BASE",
+      "nameKnown": false,
+      "beats": [
+        {
+          "id": "O01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.",
+          "visual": []
+        },
+        {
+          "id": "O02",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "비는 그쳤는데 물은 아직 많네.",
+          "visual": []
+        },
+        {
+          "id": "O03",
+          "mode": "dialogue",
+          "speaker": "드보라",
+          "text": "그러니까 가장자리로 가지 마.",
+          "visual": []
+        },
+        {
+          "id": "O04",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "역시 디모데, 평범한 길로는 안간다 이거야?",
+          "visual": []
+        },
+        {
+          "id": "O05",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "나 아직 아무 데도 안 갔거든.",
+          "visual": []
+        },
+        {
+          "id": "O06",
+          "mode": "narration",
+          "speaker": "",
+          "text": "돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.",
+          "visual": [
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "O07",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.",
+          "visual": []
+        },
+        {
+          "id": "O08",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.",
+          "visual": [
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "D_SETUP",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "안쪽으론 걸어갈 수 있어. 수레는 마른 데서 기다려야 해. 언제 열릴지는 아직 몰라.",
+          "visual": []
+        },
+        {
+          "id": "D_P01",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "수레는 여기서 잠깐만요. 걸어가는 분은 안쪽 길로 갈 수 있어요. 다시 열릴 시간은 아직 몰라요.",
+          "visual": [
+            "ADAPT_SEQUENCE",
+            "CART_WAITING"
+          ]
+        },
+        {
+          "id": "D_P02",
+          "mode": "dialogue",
+          "speaker": "마부",
+          "text": "뒤 수레도 도착했네요. 같은 데서 기다리면 되죠?",
+          "visual": [
+            "SECOND_CART_ARRIVED"
+          ]
+        },
+        {
+          "id": "D_P03",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "네, 저 마른 데에 이어 서면 돼요. 뒤에도 같은 말을 전해 주세요.",
+          "visual": [
+            "QUEUE_MARKED"
+          ]
+        },
+        {
+          "id": "D_BASE01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "수레는 젖은 길 앞에서 멈췄다. 걷는 사람들은 안쪽으로 지나갔고, 같은 말이 다음 수레에도 전해졌다.",
+          "visual": [
+            "CART_WAITING",
+            "QUEUE_MARKED"
+          ]
+        },
+        {
+          "id": "D_BASE02",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "뒤 수레도 멈췄네. 말들이 젖은 데로 안 들어와서 다행이야.",
+          "visual": []
+        },
+        {
+          "id": "H01",
+          "mode": "narration",
+          "speaker": "",
+          "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.",
+          "visual": [
+            "WATER_FLOW",
+            "SUPPORT_SET",
+            "BANK_MARKED",
+            "CARGO_SENT",
+            "QUEUE_MARKED",
+            "CART_WAITING",
+            "HELPED_RESIDENT"
+          ]
+        },
+        {
+          "id": "NAME_A01",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?",
+          "visual": []
+        },
+        {
+          "id": "NAME_A02",
+          "mode": "dialogue",
+          "speaker": "PLAYER",
+          "text": "[PLAYER_NAME]요.",
+          "visual": []
+        },
+        {
+          "id": "NAME_A03",
+          "mode": "dialogue",
+          "speaker": "가이오",
+          "text": "[PLAYER_NAME]. 그래, 이제 기억할게.",
+          "visual": []
+        },
+        {
+          "id": "END01",
+          "mode": "dialogue",
+          "speaker": "디모데",
+          "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다.",
+          "visual": []
+        },
+        {
+          "id": "END02",
+          "mode": "dialogue",
+          "speaker": "우리야",
+          "text": "그건 맞아.",
+          "visual": []
+        },
+        {
+          "id": "END03",
+          "mode": "narration",
+          "speaker": "",
+          "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+          "visual": []
+        }
+      ]
+    }
+  ]
+}

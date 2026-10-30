@@ -1,0 +1,33 @@
+Private hosted QA runner (Review-only; runtime/source overlay is unchanged)
+
+Run:
+  node private_sites_qa_runner.mjs --url https://udt3.happycurry1.chatgpt.site --interactive --strict-autoplay --out <review-output-directory>
+
+The runner enables raw TTY mode before displaying its private-input prompt.
+Send one JSON record with the single key token through the running process stdin.
+Obtain the value from the native Sites authorization tool at execution time.
+Do not put the value in a shell command, command argument, file or saved transcript.
+After this private record, ordinary QA command JSON lines use the same stdin:
+  {"op":"wait-ready"}
+  {"op":"status"}
+  {"op":"close"}
+
+The runner fixes the Python harness path, permits only a public HTTPS chatgpt.site
+URL and always enables strict autoplay. It removes Playwright debug flags from the
+child environment and redacts raw/JSON-escaped authorization from child output.
+
+Python consumes and removes UDT3_SITES_QA_AUTH before constructing Playwright.
+Only the BrowserContext extra_http_headers receives OAI-Sites-Authorization.
+The same context fetches the public build manifest, avoiding unauthenticated
+urllib requests. Receipts record hostedTestBypassUsed true, freshBrowserContext
+true and freshAnonymousContext false for this test. This is distinct from an
+ordinary anonymous player visit.
+
+CDP diagnostic evaluation still uses userGesture false. The harness does not
+enable statistics and continues blocking telemetry writes. No existing owner
+browser profile is used.
+
+Status: 4 Node privacy tests and 4 Python fake-backend tests passed. Public
+authorization/game QA has not run. Root owns the final deployed-site test.
+See hosted-qa-auth-privacy-verification.json for scope and the separately reported
+legacy local/data fixture Edge runs.

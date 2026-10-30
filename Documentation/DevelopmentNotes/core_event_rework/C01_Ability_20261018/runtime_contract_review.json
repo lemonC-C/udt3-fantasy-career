@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "status": "DESIGN_REVIEW_PROPOSAL_NOT_IMPLEMENTED",
+  "reviewDate": "2026-10-18",
+  "scope": "기존 G1/Pacing 원고와 계약의 읽기 전용 검수. 자동 숙련/조건부 직접 사용 비교 HTML의 구현 전 계약 제안이며 Unity 상태·저장·보상이나 기존 산출물을 변경하지 않는다.",
+  "sourceBasis": [
+    {
+      "path": "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/C01_review_draft.json",
+      "sha256": "3027aabb5553a7b6219b74105df4d9ec68a0a763f88bbc3ba394b6dd99dfd09d",
+      "authority": "승인 원고의 상황·실제 수행·결과·이름·후속 계약"
+    },
+    {
+      "path": "N:/개인/0게임개발/UDT3/output/core_event_rework/C01_Pacing_20261018/presentation_candidate.json",
+      "sha256": "7e88ff81ac62e7e313124efa3dfaa188fc72e7e153bc9c9f38539bf546238c73",
+      "authority": "74개 원본 beat와 28개 완료 경로를 보존한 화면 묶음. 새 선택 계약이 이미 구현되어 있다는 뜻은 아니다."
+    }
+  ],
+  "criticalDistinctions": [
+    {
+      "name": "NONE과 BASE 구분",
+      "rule": "actualMastery NONE은 추가 숙련을 수행하지 않았다는 뜻이다. 기본 책임 수행의 성공은 baseResponsibilityCompleted로 별도 보존하며 기존 G1 결과 BASE에 대응한다."
+    },
+    {
+      "name": "능력 상한과 실제 수행 구분",
+      "rule": "capabilityCeiling은 저장된 능력 스냅샷의 자격이다. 실제 선택·안전 조건·행동 완료를 반영한 actualMastery와 같다고 가정하지 않는다."
+    },
+    {
+      "name": "자격 조건과 결과 경로 조건 구분",
+      "rule": "기존 G1 route.stat_condition은 정상 자동 장면에서의 자격 조건이다. 재주28인 사람이 건너뛰어 BASE가 되는 새 비교안을 이 원본 BASE 조건(max_exclusive16)으로 다시 거절하면 안 된다. 입력 자격과 실제 결과를 별도 판정한다. 원본 stat_condition은 출처 메타데이터로 보존한다."
+    },
+    {
+      "name": "선택과 근거 구분",
+      "rule": "숙련 사용 버튼은 의도만 확정한다. 책임/방법 근거는 기존 첫 실제 수행에서 각1회, 숙련 사실은 해당 행동을 완료한 뒤에만 기록한다. 추가 버튼이 책임/방법 근거를 늘리지 않는다."
+    }
+  ],
+  "recommendedStateContract": {
+    "scenarioIdentity": ["eventVersion", "sceneOccurrenceId", "responsibility", "selectedPole", "initialNameState"],
+    "comparisonPolicy": ["AUTOMATIC", "CONDITIONAL_ONE_CHOICE"],
+    "statSnapshot": "방법 선택 후 실행 진입 시 한 번 고정. 표시 중 수치 변경·뒤로 가기·복원으로 새 자격을 얻지 않는다.",
+    "baseResponsibilityCompleted": "실제 기본 책임 수행 완료 여부. NONE을 실패로 해석하지 않기 위한 별도 사실.",
+    "capabilityCeiling": ["NONE", "BASIC", "DEEP"],
+    "eligibleExecutionCeiling": "능력 상한 아래에서 같은 책임·발판·공구 사용 허용·현재 위험·기본 수행 완료 조건을 통과한 최대 계획. NONE/BASIC/DEEP 중 하나.",
+    "masteryDecision": ["NOT_APPLICABLE", "UNAVAILABLE", "AUTOMATIC", "ACCEPTED", "SKIPPED"],
+    "actualMastery": ["NONE", "BASIC", "DEEP"],
+    "actualActions": "실제 완료 행동의 중복 없는 집합. DEEP는 선행 BASIC 행동 완료를 포함한다.",
+    "sourceOutcomeDepth": {"NONE": "BASE", "BASIC": "BASIC", "DEEP": "DEEP"},
+    "sourceOutcomeRouteId": "책임 + 이미 선택한 J/P + 실제 sourceOutcomeDepth + 시작 이름 상태로 원본28경로 중 하나를 선택한다. capabilityCeiling으로 결과·칭찬·회상을 고르지 않는다.",
+    "idempotency": "scene/context/version + 사실 종류 + 실제 행동 ID로 중복 확정을 막는다. 미리보기 HTML에서는 이를 메모리상의 trace로만 모사하며 Unity RunState나 실제 NPC 기억을 쓰지 않는다."
+  },
+  "capabilityRules": [
+    {"responsibility": "A", "stat": "CRAFT", "range": "value < 16", "ceiling": "NONE"},
+    {"responsibility": "A", "stat": "CRAFT", "range": "16 <= value < 28", "ceiling": "BASIC"},
+    {"responsibility": "A", "stat": "CRAFT", "range": "28 <= value", "ceiling": "DEEP"},
+    {"responsibility": "B", "stat": "STAMINA", "range": "value < 16", "ceiling": "NONE"},
+    {"responsibility": "B", "stat": "STAMINA", "range": "16 <= value", "ceiling": "BASIC", "deepNeverAvailable": true},
+    {"responsibility": "C", "stat": null, "range": "all values", "ceiling": "NONE"},
+    {"responsibility": "D", "stat": null, "range": "all values", "ceiling": "NONE"}
+  ],
+  "executionPlans": {
+    "A_BASIC": {
+      "requires": ["base water flow restored", "stable inside foothold", "lever and stable support use allowed", "no gate structural modification"],
+      "completedActions": ["REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT"],
+      "actualMasteryAfterCompletion": "BASIC"
+    },
+    "A_DEEP": {
+      "requires": ["A_BASIC actually completed", "only existing pin/guide alignment needed", "one safe open-close test possible"],
+      "completedActions": ["REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT", "ALIGN_EXISTING_GATE_PIN_GUIDE", "TEST_ONE_GATE_OPEN_CLOSE"],
+      "actualMasteryAfterCompletion": "DEEP",
+      "oneDecisionPolicy": "한 번의 사용 선택으로 BASIC과 DEEP를 차례로 실행한다. DEEP의 추가 확인은 넣지 않는다. 새 책임이나 영구적인 개조는 포함하지 않는다."
+    },
+    "B_BASIC": {
+      "requires": ["small supports and foot-route markings maintained", "large stone already inside", "same local base reachable without entering water"],
+      "completedActions": ["MOVE_LARGE_SUPPORT_STONE_TO_LOCAL_BASE"],
+      "actualMasteryAfterCompletion": "BASIC"
+    }
+  },
+  "offerAndResolutionContract": {
+    "placement": "책임 선택 → 해당 setup → J/P 선택 → 기존 첫 실제 수행과 기본 흐름/안전선 형성 → 필요할 때만 숙련 사용 선택 → 실제 결과 → 합류 → 이름 → 퇴장.",
+    "automatic": "별도 숙련 선택을 표시하지 않는다. eligibleExecutionCeiling의 계획을 같은 책임 수행에 합치며 실제 완료한 수준만 결과로 확정한다.",
+    "conditionalChoiceVisibility": "comparisonPolicy가 CONDITIONAL_ONE_CHOICE이고 eligibleExecutionCeiling이 NONE이 아닐 때만 정확히1개의 사용/건너뛰기 결정 화면을 표시한다. NONE, C, D, 현장 조건 미충족에는 비활성 선택지나 불필요 질문을 만들지 않는다.",
+    "conditionalUse": "한 번의 사용 선택은 현재 최대 적격 계획을 승인한다. 정상 DEEP 적격에서는 같은 선택으로 가지 제거→핀/가이드 정렬→개폐 시험까지 수행하며 추가 숙련 질문은 없다.",
+    "conditionalSkip": "actualMastery NONE, sourceOutcomeDepth BASE. 이미 수행한 기본 책임·J/P 근거는 유지하고 원본 BASE 결과/칭찬/후속 계약으로 이어진다.",
+    "choiceInputCount": "AUTOMATIC은 모든 경로2회. CONDITIONAL_ONE_CHOICE는 NONE/미해당2회, 적격 사용/건너뛰기3회. 질문 자체를 별도 읽기 확인으로 추가하지 않는다.",
+    "noLateOffer": "한 scene occurrence에서 사용/건너뛰기를 고른 뒤 재진입·뒤로 가기로 다시 제안하거나 능력 스냅샷을 새로 읽지 않는다. 미리보기 재시작은 새 비교 실행으로 명확히 구분한다.",
+    "fallback": "고능력도 실제 실행 실패·현장 조건 변화가 있으면 완료한 가장 낮은 정직한 결과를 사용한다. BASIC 행동 완료 전 실패는 NONE, A BASIC 완료 뒤 DEEP만 미완료면 BASIC이다. 최대 숙련을 버튼 클릭만으로 보장하지 않는다.",
+    "renderingBoundary": "원본 여러 beat를 한 화면에 묶어도 실제 행동 완료와 NPC 반응의 순서를 뒤집지 않는다. 화면 그룹 첫 렌더만으로 그 그룹 전체의 숙련·기억을 선확정하지 않는다. 비교 HTML은 실행 trace 모사이며 실제 물리 수행 검증이 아니다."
+  },
+  "evidenceAndCallbackContract": {
+    "firstResponsibilityMethodEvidence": {
+      "A_J": "A_J02", "A_P": "A_P02", "B_J": "B_J02", "B_P": "B_P02",
+      "C_J": "C_J01", "C_P": "C_P01", "D_J": "D_J02", "D_P": "D_P01"
+    },
+    "counts": "위 첫 실제 수행에서 책임1·방법1. 숙련을 건너뛰거나 상위 숙련을 수행해도 추가 가산0. 방법 선택만 하고 중단했다면 근거0.",
+    "masteryEvidence": "actualMastery는 완료 행동에 대한 사실이며 능력 점수·능력 상한·사용 의도와 별개다. 버튼 클릭, 자동 모드 선택, 수치 주입은 숙련 수행 증거가 아니다.",
+    "name": "시작 시 실제 이름 인지 상태를 고정하고 KNOWN/ASK 중 하나를 사용한다. ASK에서는 NAME_A02의 실제 소개 뒤 해당 인지만 확정한다. 숙련 사용 여부로 이름 질문이나 기본 감사 접근을 빼앗지 않는다.",
+    "completion": "책임/방법 근거는 실제 수행 시작에서 확정하고 해당 숙련 사실은 실제 완료 시 확정한다. 마지막 이름/퇴장을 통과한 뒤 이벤트 완료 및 후속 자격을 확정한다. 완료 시 근거를 재가산하지 않는다.",
+    "callbacksByActualOutcome": {
+      "A_NONE": "CB_C01_A_BASE", "A_BASIC": "CB_C01_A_BASIC", "A_DEEP": "CB_C01_A_DEEP",
+      "B_NONE": "CB_C01_B_BASE", "B_BASIC": "CB_C01_B_BASIC", "C_NONE": "CB_C01_C_BASE", "D_NONE": "CB_C01_D_BASE"
+    },
+    "callbackEligibility": "기존 G1의 C01 완료·미소비·저장된 실제 책임/깊이 일치·실제 후속 확인 조건을 유지한다. 유효 대사를 재생한 뒤1회 소비한다.",
+    "callbackFallback": "후속 정비를 확인하지 못하면 G1의 if_followup_not_confirmed 문장을 쓴다. skip 또는 실행 미완료에 DEEP 가지 제거·수문 정렬·큰 돌 회상을 붙이지 않는다. 나중에 수치가 올라도 과거 수행을 승격하지 않는다.",
+    "rewards": "새 Gold/XP/Trust/Card 및 새 직업·성향 가중치0. 이 비교안이 실제 보상 정책을 확정하거나 기존 게임 저장을 변경하지 않는다."
+  },
+  "nominalDecisionTable": [
+    {"policy": "AUTOMATIC", "eligibleCeiling": "NONE", "offerCount": 0, "resolution": "NONE -> source BASE"},
+    {"policy": "AUTOMATIC", "eligibleCeiling": "BASIC", "offerCount": 0, "resolution": "completed BASIC -> source BASIC"},
+    {"policy": "AUTOMATIC", "eligibleCeiling": "DEEP", "offerCount": 0, "resolution": "completed BASIC+DEEP -> source DEEP"},
+    {"policy": "CONDITIONAL_ONE_CHOICE", "eligibleCeiling": "NONE", "offerCount": 0, "resolution": "NONE -> source BASE"},
+    {"policy": "CONDITIONAL_ONE_CHOICE", "eligibleCeiling": "BASIC", "decision": "USE", "offerCount": 1, "resolution": "completed BASIC -> source BASIC"},
+    {"policy": "CONDITIONAL_ONE_CHOICE", "eligibleCeiling": "BASIC", "decision": "SKIP", "offerCount": 1, "resolution": "NONE -> source BASE"},
+    {"policy": "CONDITIONAL_ONE_CHOICE", "eligibleCeiling": "DEEP", "decision": "USE", "offerCount": 1, "resolution": "completed BASIC+DEEP -> source DEEP; no second mastery question"},
+    {"policy": "CONDITIONAL_ONE_CHOICE", "eligibleCeiling": "DEEP", "decision": "SKIP", "offerCount": 1, "resolution": "NONE -> source BASE"}
+  ],
+  "testMatrix": {
+    "nominalCoverage": {
+      "sourceScenarioContexts": 28,
+      "automaticRuns": 28,
+      "conditionalEligibleContexts": 12,
+      "conditionalNoOfferContexts": 16,
+      "conditionalRuns": 40,
+      "combinedRuns": 68,
+      "formula": "자동28 + 조건부(적격12×사용/건너뛰기2 + 비적격16×선택없음1) = 68. 역할/방법/이름/능력 상한을 모두 포함한다.",
+      "byRoleConditional": {"A": 20, "B": 12, "C": 4, "D": 4},
+      "assertEveryRun": [
+        "자동2선택, 조건부적격3선택/나머지2선택",
+        "책임/방법/시작이름은 숙련 선택 전후 동일",
+        "선택前 숙련 actualMastery는 NONE",
+        "사용/자동은 최대 적격 실제 완료 수준, 건너뛰기는 NONE/원본 BASE",
+        "BASE에도 기본 책임 성공·이름 접근·퇴장 유지",
+        "원문 결과/가이오 반응/후속 ID가 실제 수행과 일치",
+        "숙련 선택 자체에 별도 읽기 확인 없음",
+        "C/D와NONE에는 숙련 선택 화면 없음",
+        "28개 원본 결과 경로는 유지되되 새 조건부 실행 수40을 원본 경로 수28과 혼동하지 않음"
+      ]
+    },
+    "boundaryCases": [
+      {"case": "A CRAFT15", "expected": "NONE; no mastery offer"},
+      {"case": "A CRAFT16", "expected": "BASIC; no DEEP plan"},
+      {"case": "A CRAFT27", "expected": "BASIC; no DEEP plan"},
+      {"case": "A CRAFT28", "expected": "DEEP; one offer, one use runs both tiers"},
+      {"case": "B STAMINA15", "expected": "NONE; no mastery offer"},
+      {"case": "B STAMINA16 and 28", "expected": "BASIC both; DEEP impossible"},
+      {"case": "C/D arbitrary high CRAFT/STAMINA", "expected": "NONE; no unrelated mastery offer"},
+      {"case": "A CRAFT28 SKIP", "expected": "BASE outcome allowed despite source BASE stat_condition.max_exclusive16"}
+    ],
+    "executionAndPersistenceCases": [
+      {"case": "A BASIC ceiling but tool permission/foothold missing", "expected": "eligible NONE, no offer, actual NONE, source BASE"},
+      {"case": "A DEEP stat ceiling but BASIC eligible and DEEP context blocked", "expected": "eligible BASIC; one offer for BASIC maximum; no false DEEP completion"},
+      {"case": "A DEEP accepted, BASIC physical action fails", "expected": "actual NONE; source BASE; no deep action or callback"},
+      {"case": "A DEEP accepted, BASIC completed, DEEP later stops", "expected": "actual BASIC; source BASIC; BASIC callback only"},
+      {"case": "B accepted but movement cannot complete", "expected": "actual NONE; original small supports maintained; source BASE"},
+      {"case": "interrupt after method before first actual performance", "expected": "responsibility/style evidence0; no mastery fact or completion callback"},
+      {"case": "interrupt after base first actual performance", "expected": "responsibility/style evidence each1; incomplete scene stays separate; no callback eligibility yet"},
+      {"case": "resume after SKIP or USE", "expected": "same decision and stat snapshot; no extra offer, no duplicate evidence"},
+      {"case": "stats change after snapshot or after C01", "expected": "no retroactive actualMastery/callback upgrade"},
+      {"case": "ASK name introduction interrupted", "expected": "only actual completed introduction can establish name knowledge; no fabricated known-name callback"},
+      {"case": "world follow-up unconfirmed", "expected": "G1 fallback line; no invented maintenance completion"},
+      {"case": "comparison mode switched", "expected": "explicit new preview run; source G1/Pacing and actual Unity state unchanged"}
+    ],
+    "browserVerification": "두 표시 방식에서 정상68실행을 따라가며 표시 선택 수·실제 결과 route ID·원문/화자·이름 순서·후속 후보를 대조한다. 1920×1080/1280×720에서 본문·선택지·하단 조작부를 검사한다. 대표 예시는 실제 버튼 클릭으로도 완료한다.",
+    "limits": "HTML 입력과 trace는 능력 도달성·Unity의 실제 행동 완료·저장 복원·NPC 기억 쓰기를 실행으로 증명하지 않는다."
+  },
+  "designCritique": [
+    {
+      "severity": "HIGH",
+      "issue": "건너뛰기 선택의 유인이 약함",
+      "reason": "현재 G1의 상위 숙련은 같은 책임 안에서 안전하고 비용·새 책임·새 보상이 없다. 사용이 명백히 더 넓은 성과라면 선택은 플레이 의사결정보다 항상 눌러야 하는 확인에 가까워질 수 있다.",
+      "recommendation": "비교안에서는 선택권의 체감이 추가1입력의 부담보다 큰지 확인한다. 차이를 만들려고 승인 없는 비용·실패·보상을 새로 넣지 않는다."
+    },
+    {
+      "severity": "HIGH",
+      "issue": "DEEP 사용/전부 건너뛰기의 거친 양자택일",
+      "reason": "재주28인 사용자는 가지 제거만 하고 핀 조정은 그만둘 수 없다. 이전의 BASIC까지만 수행하는 선택 자유가 없어지는 정책 변경이다.",
+      "recommendation": "'1회 결정으로 현재 최대 숙련을 묶어 수행'한다는 비교 규칙을 명시한다. 부분 수행 선택을 원하는 반응이 나오면1회 제한과 선택 폭을 다시 비교한다."
+    },
+    {
+      "severity": "HIGH",
+      "issue": "최대 수행 보장과 정직한 실패 복원이 충돌할 수 있음",
+      "reason": "능력 상한만 보고 DEEP를 약속하면 공구·발판·선행 수행 조건이 중간에 무너졌을 때 허위 결과/회상이 생긴다.",
+      "recommendation": "기본 비교 장면에서는 G1의 적격 조건을 충족하되 예외 계약은 실제 완료 깊이로 낮춘다. UI에서 능력 상한과 완료 사실을 같은 변수로 쓰지 않는다."
+    },
+    {
+      "severity": "MEDIUM",
+      "issue": "J/P 근거와 숙련 수락을 혼동할 위험",
+      "reason": "한 번 더 쓰겠다는 선택을 실행 조정 성향이나 책임 의지로 재가산하면 직전 J/P의 관찰 의미가 바뀐다.",
+      "recommendation": "수락/건너뛰기는 숙련 실행 의도만 바꾸고 직업/성향은 기존 실제 수행 각1회로 고정한다."
+    },
+    {
+      "severity": "MEDIUM",
+      "issue": "28경로의 stat condition을 실제 결과 필터로 재사용하면 고능력 SKIP가 막힘",
+      "reason": "원본 BASE의 max_exclusive16은 자동 선택을 전제로 한다. DEEP ceiling에서 SKIP한 BASE 결과를 거절하거나 DEEP 원고로 되돌리는 버그가 쉽게 생긴다.",
+      "recommendation": "capability input과 actual source outcome selector를 분리하고 고능력SKIP 전용 검사를 둔다."
+    },
+    {
+      "severity": "MEDIUM",
+      "issue": "육성 보람 검증과 주입 비교의 차이",
+      "reason": "재주28은 정상 초기조건에서의 도달성 검증이 미완료다. HTML에서28을 고를 수 있다는 사실은 실제 데모에서 육성 보람을 체험할 수 있다는 증거가 아니다.",
+      "recommendation": "비교 HTML은 능력 fixture임을 유지하고 정상 성장·해금·실제 총XP 검산을 별도 단계로 남긴다."
+    }
+  ],
+  "unverified": [
+    "새 비교 HTML의 실제 표시·입력·68실행 경로",
+    "사용자에게 숙련 수락이 의미 있는 선택으로 느껴지는지",
+    "정상 신회차에서 C01 이전 재주28에 도달 가능한지",
+    "Unity의 실제 action completion·중단 복원·중복 방지·NPC 후속 연결"
+  ]
+}

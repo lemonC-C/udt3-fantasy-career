@@ -1,0 +1,12 @@
+#if UNITY_EDITOR
+using System;using System.IO;using System.Linq;using UnityEditor;using UnityEditor.Build.Reporting;using UnityEngine;
+public static class WindowsV95Build {
+ public static void Qa(){Build(false);}public static void Release(){Build(true);}
+ static void Build(bool release){try{
+ if(!Application.isBatchMode||Path.GetFullPath(Application.dataPath).Replace((char)92,'/')!="D:/Temp/UDT3TrustQuestAudit_20261020/Assets")throw new Exception("Owned clone required");DialogueUiV95Audit.Run();PlayerSettings.companyName=release?"DefaultCompany":"UDT3_AutomatedAudit";PlayerSettings.productName=release?"UDT3_Demo_RC4":"UDT3_DialogueV95QA";PlayerSettings.bundleVersion="0.1.0-demo.rc4";
+ EditorUserBuildSettings.development=false;EditorUserBuildSettings.allowDebugging=false;EditorUserBuildSettings.connectProfiler=false;
+ string output=release?"D:/unity/project/UDT3/Builds/UDT3_Demo_RC4_v95_1/UDT3Demo_RC4.exe":"D:/Temp/UDT3WindowsV95Build2/UDT3Demo.exe";if(Directory.Exists(Path.GetDirectoryName(output)))throw new Exception("Fresh build path required");var scenes=EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).ToArray();var result=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=scenes,locationPathName=output,target=BuildTarget.StandaloneWindows64,options=BuildOptions.None});File.WriteAllText("D:/Temp/UDT3PrologueNarrationRestore_20261025/"+(release?"release":"qa")+"_build_report.json",JsonUtility.ToJson(new Receipt{status=result.summary.result.ToString(),errors=result.summary.totalErrors,warnings=result.summary.totalWarnings,output=output},true));EditorApplication.Exit(result.summary.result==BuildResult.Succeeded?0:1);
+ }catch(Exception e){File.WriteAllText("D:/Temp/UDT3PrologueNarrationRestore_20261025/build_failure.txt",e.ToString());EditorApplication.Exit(1);}}
+ [Serializable]class Receipt{public string status,output;public int errors,warnings;}
+}
+#endif

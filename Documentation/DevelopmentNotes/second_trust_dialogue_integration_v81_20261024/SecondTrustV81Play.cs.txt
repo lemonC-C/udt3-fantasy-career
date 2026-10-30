@@ -1,0 +1,414 @@
+﻿#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.EventSystems;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+using UDT3.DebugTools;
+
+// Owned QA only: declared affinity/material fixtures, actual host presentation and native buttons.
+[InitializeOnLoad]
+public static class SecondTrustV81Play
+{
+    const string Output = "N:/개인/0게임개발/UDT3/output/second_trust_dialogue_integration_v81_20261024";
+    const string Clone = "D:/Temp/UDT3TrustQuestAudit_20261020";
+    const string InGame = "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity";
+    const string Prefix = "UDT3.SecondTrustV81Play.";
+    const int Width = 1600, Height = 900;
+    const BindingFlags Instance = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+    static readonly string[] QuestIds = {
+        TrustQuestDefinitions.PhoebeSecondQuestId,
+        TrustQuestDefinitions.JoannaSecondQuestId,
+        TrustQuestDefinitions.EthanSecondQuestId
+    };
+
+    [Serializable] sealed class Report
+    {
+        public string status = "RUNNING", error;
+        public string scope = "Owned04_InGame1600x900; Phoebe/Joanna/Ethan second quests declared affinity60 and own first completion and material fixtures; guarded host text advance; native request/stock-check/commit/summary buttons; actual save reload. Not natural collection or all13 full UI play.";
+        public int assertions, completedQuestCount, nativeClicks;
+        public bool focusedOnEntry, userSavesAccessed, productionEditorUsed;
+        public List<string> captures = new List<string>();
+        public List<string> errors = new List<string>();
+        public List<string> observedFrames = new List<string>();
+    }
+
+    static Report report;
+    static EditorWindow gameView;
+    static Mouse pointerMouse;
+    static Vector2 pointerAt;
+    static string stage, afterClick, afterCapture;
+    static double since, started;
+    static int frame, questIndex;
+    static bool finishing, rewardChecked;
+    static string lifeSnapshot, playerSnapshot, requestRelations, requestMaterials;
+    static readonly HashSet<string> captured = new HashSet<string>();
+    static readonly HashSet<string> observed = new HashSet<string>();
+    static bool Active => SessionState.GetBool(Prefix + "Active", false);
+    static double Elapsed => EditorApplication.timeSinceStartup - since;
+    static bool Frames => Time.frameCount >= frame + 3;
+    static TrustQuestDefinition Quest => TrustQuestDefinitions.Find(QuestIds[questIndex]);
+
+    static SecondTrustV81Play() { if (Active) { Load(); Attach(); } }
+    static void Check(bool condition, string why) { report.assertions++; if (!condition) throw new Exception(why); }
+    static object Get(object o, string name) => o.GetType().GetField(name, Instance).GetValue(o);
+    static object Property(object o, string name) => o.GetType().GetProperty(name, Instance).GetValue(o);
+    static object Call(object o, string name) => o.GetType().GetMethod(name, Instance).Invoke(o, null);
+    static HalfMonthPlanPlayTest Host() => UnityEngine.Object.FindAnyObjectByType<LifeSceneView>()?.ActiveLife;
+    static string MaterialSnapshot(RunState run)
+    {
+        var parts = new List<string> { "revision:" + run.TrustQuests.InventoryRevision };
+        foreach (var material in run.TrustQuests.Materials) parts.Add(material.ResourceId + ":" + material.Quantity);
+        foreach (var pickup in run.TrustQuests.Pickups) parts.Add(pickup.OccurrenceId + ":" + pickup.ResourceId + ":" + pickup.Quantity);
+        return string.Join("|", parts);
+    }
+    static void Identity()
+    {
+        if (Application.companyName != "UDT3_AutomatedAudit" || Application.productName != "SecondTrustV81UIFinal" ||
+            Path.GetFullPath(Application.dataPath).Replace('\\', '/').TrimEnd('/') != Clone + "/Assets")
+            throw new InvalidOperationException("This QA may run only in its separately named owned clone.");
+    }
+    static void Save()
+    {
+        string json = JsonUtility.ToJson(report, true);
+        SessionState.SetString(Prefix + "Report", json);
+        File.WriteAllText(Output + "/ui_play_result.json", json);
+    }
+    static void Load() => report = JsonUtility.FromJson<Report>(SessionState.GetString(Prefix + "Report", "{}"));
+    static void Stage(string value) { stage = value; frame = Time.frameCount; since = EditorApplication.timeSinceStartup; Save(); }
+    static void Attach()
+    {
+        EditorApplication.update -= Tick; EditorApplication.update += Tick;
+        EditorApplication.playModeStateChanged -= OnPlay; EditorApplication.playModeStateChanged += OnPlay;
+        Application.logMessageReceived -= OnLog; Application.logMessageReceived += OnLog;
+    }
+
+    public static void Execute()
+    {
+        // A rejected identity never reaches Finish/Exit and never closes another editor.
+        Identity();
+        report = new Report();
+        try
+        {
+            Check(!EditorApplication.isPlayingOrWillChangePlaymode, "Fresh owned editor required.");
+            SessionState.SetString(Prefix + "PreviousStart", AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+            SessionState.SetBool(Prefix + "PreviousOptions", EditorSettings.enterPlayModeOptionsEnabled);
+            EditorSceneManager.OpenScene(InGame);
+            string fixture = File.ReadAllText("N:/개인/0게임개발/UDT3/output/second_trust_dialogue_integration_v81_20261024/prior_owned_v78_ui_returned.json");
+            Check(RunStateJsonSerializer.TryDeserialize(fixture, out var run), "Load prior owned v75 returned fixture.");
+            foreach (string questId in QuestIds)
+            {
+                var q = TrustQuestDefinitions.Find(questId);
+                var first=TrustQuestDefinitions.Find(q.PreviousQuestId);
+                int affinity=run.RelationStates.GetFamiliarityOrDefault(q.NpcId);
+                if(affinity<30) Check(TrustQuestService.TryRecordUnscheduledAffinity(run,q.NpcId,30-affinity,"v81:initial:"+questId,out _,out _),"First eligibility fixture");
+                Check(TrustQuestService.SynchronizeArrivals(run,"v81:prerequisite:"+questId,out _,out _),"Synchronize first arrivals");
+                if(run.TrustQuests.FindCompletion(first.QuestId)==null)
+                {
+                    Check(TrustQuestService.TryAcquireMaterial(run,first.ResourceId,first.Quantity,"v81:first-stock:"+questId,first.RegionId,out _,out _),"First stock fixture");
+                    var ctx=new TrustQuestHandoverContext(run.RunId,first.NpcId,first.HandoverSceneId,"v81:first:"+questId,true,true);
+                    Check(TrustQuestService.TryComplete(run,first.QuestId,ctx,run.TrustQuests.InventoryRevision,out _,out var firstReason),"Complete prerequisite via service: "+firstReason);
+                }
+                affinity=run.RelationStates.GetFamiliarityOrDefault(q.NpcId);
+                if(affinity<60) Check(TrustQuestService.TryRecordUnscheduledAffinity(run,q.NpcId,60-affinity,"v81:60:"+questId,out _,out _),"Second affinity60 fixture");
+                Check(run.TrustQuests.GetQuantity(q.ResourceId) == 0, "Request fixture starts without its material.");
+            }
+            Check(TrustQuestService.SynchronizeArrivals(run, "v78:declared-arrivals", out _, out _), "Create representative arrivals.");
+            foreach (var arrival in run.TrustQuests.Arrivals)
+                Check(TrustQuestService.TryAcknowledgeArrival(run, arrival.QuestId, out _), "Prior fixture arrival reviewed.");
+            foreach (var completion in run.TrustQuests.Completions)
+                Check(TrustQuestService.TryAcknowledgeCompletion(run, completion.QuestId, out _), "Prior fixture completion reviewed.");
+            foreach (var gain in run.TrustQuests.AffinityGains)
+                Check(TrustQuestService.TryAcknowledgeAffinity(run, gain.ReceiptId, out _), "Prior fixture affinity reviewed.");
+            string save = FlowSceneController.SavePath;
+            Check(save.Replace('\\', '/').StartsWith(Application.persistentDataPath.Replace('\\', '/') + "/"), "Owned product save path.");
+            Check(!File.Exists(save), "Never overwrite an existing QA slot.");
+            Check(RunStateFileStore.TrySave(run, save, out _), "Write declared owned fixture.");
+            File.Copy(save, Output + "/initial_ui_fixture_SecondTrustV81UIFinal.json", false);
+            EditorSettings.enterPlayModeOptionsEnabled = false;
+            SessionState.SetBool(Prefix + "Active", true);
+            Save(); Attach(); ShowGameView();
+            EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(InGame);
+            Stage("entering");
+            EditorApplication.delayCall += () => EditorApplication.EnterPlaymode();
+        }
+        catch (Exception error) { Finish(error); }
+    }
+
+    static void ShowGameView()
+    {
+        var assembly = typeof(Editor).Assembly;
+        var sizesType = assembly.GetType("UnityEditor.GameViewSizes");
+        Check(sizesType != null, "GameView size API.");
+        object sizes = typeof(ScriptableSingleton<>).MakeGenericType(sizesType).GetProperty("instance").GetValue(null);
+        object group = sizesType.GetMethod("GetGroup").Invoke(sizes, new object[] { 0 });
+        int count = (int)group.GetType().GetMethod("GetTotalCount").Invoke(group, null), selected = -1;
+        for (int i = 0; i < count; i++)
+        {
+            object size = group.GetType().GetMethod("GetGameViewSize").Invoke(group, new object[] { i });
+            if ((int)size.GetType().GetProperty("width").GetValue(size) == Width &&
+                (int)size.GetType().GetProperty("height").GetValue(size) == Height) { selected = i; break; }
+        }
+        if (selected < 0)
+        {
+            object size = Activator.CreateInstance(assembly.GetType("UnityEditor.GameViewSize"), new object[] {
+                Enum.ToObject(assembly.GetType("UnityEditor.GameViewSizeType"), 1), Width, Height, "First trust v78 UI 1600x900" });
+            group.GetType().GetMethod("AddCustomSize").Invoke(group, new[] { size }); selected = count;
+        }
+        gameView = EditorWindow.GetWindow(assembly.GetType("UnityEditor.GameView"));
+        gameView.GetType().GetProperty("selectedSizeIndex", Instance).SetValue(gameView, selected);
+        gameView.position = new Rect(50, 30, Width + 24, Height + 64);
+        gameView.Show(); gameView.Focus(); gameView.Repaint();
+    }
+    static void OnPlay(PlayModeStateChange change)
+    {
+        if (!Active) return;
+        if (change == PlayModeStateChange.EnteredPlayMode)
+        {
+            Load(); Application.runInBackground = true; started = EditorApplication.timeSinceStartup;
+            questIndex = 0; ShowGameView(); report.focusedOnEntry = Application.isFocused; Stage("wait-settled");
+        }
+        else if (change == PlayModeStateChange.EnteredEditMode && SessionState.GetBool(Prefix + "Finishing", false)) Exit();
+    }
+    static void OnLog(string text, string trace, LogType type)
+    {
+        if (Active && report != null && (type == LogType.Error || type == LogType.Exception || type == LogType.Assert))
+            report.errors.Add(text);
+    }
+    static void MouseAt(Vector2 position, bool down)
+    {
+        if (pointerMouse == null) pointerMouse = InputSystem.AddDevice<Mouse>("SecondTrustV81SyntheticPointer");
+        pointerAt = position;
+        var value = new MouseState { position = position };
+        InputSystem.QueueStateEvent(pointerMouse, down ? value.WithButton(MouseButton.Left) : value);
+    }
+    static Button TextButton(string text)
+    {
+        foreach (var t in UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None))
+            if (t.text == text && t.gameObject.activeInHierarchy)
+            {
+                var button = t.GetComponentInParent<Button>();
+                if (button != null && button.IsInteractable()) return button;
+            }
+        return null;
+    }
+    static void ClickText(string text, string after)
+    {
+        var button = TextButton(text); if (button == null) return;
+        Canvas.ForceUpdateCanvases();
+        var rect = button.GetComponent<RectTransform>();
+        var point = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center));
+        var hits = new List<RaycastResult>();
+        EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = point }, hits);
+        if (hits.Count == 0 || ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) != button.gameObject) return;
+        Check(true, "Native top raycast button " + text); report.nativeClicks++;
+        afterClick = after; MouseAt(point, false); Stage("pointer-position");
+    }
+    static void Capture(string name, string after)
+    {
+        if (Host().IsScreenTransitioning) return;
+        string file = Output + "/" + name + ".png";
+        ScreenCapture.CaptureScreenshot(file); report.captures.Add(file);
+        afterCapture = after; Stage("capture");
+    }
+    static bool CaptureLine(HalfMonthPlanPlayTest host, string after)
+    {
+        var line = (TrustQuestDialogueLine)Property(host, "CurrentTrustDialogueLine");
+        if (!host.IsVisitTextComplete || host.PresentedActivityResultText != line.Text) return false;
+        string node = (string)Get(host, "handoverNode");
+        int index = (int)Get(host, "handoverLine");
+        string observedKey = Quest.QuestId + ":" + node + ":" + index;
+        if (observed.Add(observedKey)) report.observedFrames.Add(observedKey + ":" + line.Speaker + ":" + line.Text);
+        string name = null;
+        if (Quest.QuestId == TrustQuestDefinitions.PhoebeSecondQuestId && node == "request_received")
+        {
+            if (index == 0) name = "01_phoebe_request_npc";
+            if (index == 1) name = "02_phoebe_request_destination_npc";
+        }
+        if (Quest.QuestId == TrustQuestDefinitions.JoannaSecondQuestId && node == "completed")
+        {
+            if (index == 0) name = "04_joanna_completed_narration_black";
+            if (index == 1) name = "05_joanna_completed_npc_short";
+            if (index == 2) name = "06_joanna_completed_npc";
+        }
+        if (Quest.QuestId == TrustQuestDefinitions.EthanSecondQuestId && node == "completed" && index == 1)
+            name = "08_ethan_single_word";
+        if (name == null || !captured.Add(name)) return false;
+        Capture(name, after); return true;
+    }
+    static void AdvanceShown(HalfMonthPlanPlayTest host)
+    {
+        var line = (TrustQuestDialogueLine)Property(host, "CurrentTrustDialogueLine");
+        if (host.IsVisitTextComplete && host.PresentedActivityResultText == line.Text)
+            Call(host, "AdvanceTrustHandoverDialogue");
+    }
+    static void RewardCheck(HalfMonthPlanPlayTest host)
+    {
+        if (rewardChecked) return;
+        var run = host.LifeRunState;
+        Check(run.TrustQuests.GetTrustStars(Quest.NpcId) == 2, "First quest star1.");
+        Check(run.TrustQuests.GetQuantity(Quest.ResourceId) == 1, "Exact quantity debit, spare1 retained.");
+        Check(run.RelationStates.GetFamiliarityOrDefault(Quest.NpcId) == 62, "Completion affinity+2 only.");
+        Check(playerSnapshot == JsonUtility.ToJson(run.PlayerState), "Player stats/gold/energy/fatigue unchanged.");
+        Check(lifeSnapshot == JsonUtility.ToJson(run.LifeProgress), "No extra activity/history/XP consumed.");
+        string before = JsonUtility.ToJson(run);
+        Check(!host.ConfirmTrustHandover() && before == JsonUtility.ToJson(run), "Duplicate UI confirmation rejected unchanged.");
+        Check(RunStateFileStore.TryLoad(FlowSceneController.SavePath, out var loaded, out _), "Reload actual owned save.");
+        Check(loaded.TrustQuests.GetTrustStars(Quest.NpcId) == 2 && loaded.TrustQuests.GetQuantity(Quest.ResourceId) == 1 &&
+            loaded.RelationStates.GetFamiliarityOrDefault(Quest.NpcId) == 62, "Saved first quest reward and exact debit.");
+        rewardChecked = true;
+    }
+
+    static void Tick()
+    {
+        if (!Active || finishing) return;
+        try
+        {
+            Identity(); if (!EditorApplication.isPlaying || stage == "entering") return;
+            if (EditorApplication.timeSinceStartup - started > 600 || Elapsed > 75) throw new TimeoutException(stage);
+            if (report.errors.Count > 0) throw new Exception(string.Join(" | ", report.errors));
+            EditorApplication.QueuePlayerLoopUpdate(); gameView?.Repaint();
+            var host = Host(); if (host == null) return;
+            Check(!host.IsSaveBlocked, "Owned host save healthy.");
+            if (stage == "capture")
+            {
+                if (Frames && File.Exists(report.captures[report.captures.Count - 1])) Stage(afterCapture);
+                return;
+            }
+            if (stage == "pointer-position" && Frames) { MouseAt(pointerAt, true); Stage("pointer-down"); return; }
+            if (stage == "pointer-down" && Frames) { MouseAt(pointerAt, false); Stage(afterClick); return; }
+            if (stage == "wait-return")
+            {
+                if (Elapsed < 4 || TextButton("귀환 결과 확인") == null) return;
+                Check(host.LifeRunState.ExplorationProgress.IsFinished && !host.LifeRunState.ExplorationProgress.IsSettled,
+                    "Fixture starts at real returned, unsettled exploration.");
+                ClickText("귀환 결과 확인", "wait-settled"); return;
+            }
+            if (stage == "wait-settled")
+            {
+                if (host.IsScreenTransitioning || !host.LifeRunState.ExplorationProgress.IsSettled) return;
+                Stage("open-request-detail"); return;
+            }
+            if (stage == "open-request-detail")
+            {
+                if (host.IsScreenTransitioning || !host.OpenTrustQuestMenu()) return;
+                Check(host.SelectTrustQuest(Quest.QuestId), "Select representative request detail.");
+                Check(!host.CanOpenTrustHandoverFromMenu(Quest.QuestId, out _), "Shortage blocks commit entry.");
+                requestRelations = JsonUtility.ToJson(host.LifeRunState.RelationStates);
+                requestMaterials = MaterialSnapshot(host.LifeRunState);
+                lifeSnapshot = JsonUtility.ToJson(host.LifeRunState.LifeProgress);
+                playerSnapshot = JsonUtility.ToJson(host.LifeRunState.PlayerState);
+                Stage("request-button"); return;
+            }
+            if (stage == "request-button") { ClickText("부탁 내용 듣기", "request-lines"); return; }
+            if (stage == "request-lines")
+            {
+                if (!host.IsTrustHandoverOpen || host.IsScreenTransitioning) return;
+                if (CaptureLine(host, "request-lines")) return;
+                if ((bool)Get(host, "handoverChoicesOpen")) { ClickText("알겠어요", "leave-lines"); return; }
+                AdvanceShown(host); return;
+            }
+            if (stage == "leave-lines")
+            {
+                if (!host.IsTrustHandoverOpen) return;
+                if ((bool)Get(host, "handoverChoicesOpen")) { ClickText("돌아가기", "request-closed"); return; }
+                AdvanceShown(host); return;
+            }
+            if (stage == "request-closed")
+            {
+                if (!host.IsTrustQuestDetailOpen || host.IsScreenTransitioning) return;
+                var run = host.LifeRunState;
+                Check(requestRelations == JsonUtility.ToJson(run.RelationStates) &&
+                      requestMaterials == MaterialSnapshot(run), "Request/cancel changes no relations/materials.");
+                Check(lifeSnapshot == JsonUtility.ToJson(run.LifeProgress) && playerSnapshot == JsonUtility.ToJson(run.PlayerState),
+                    "Request/cancel consumes no activity or player resources.");
+                Check(TrustQuestService.TryAcquireMaterial(run, Quest.ResourceId, Quest.Quantity + 1,
+                    "v78:declared-material:" + Quest.QuestId, Quest.RegionId, out _, out var reason), "Declare prepared material fixture: " + reason);
+                Check(host.CanOpenTrustHandoverFromMenu(Quest.QuestId, out _), "Ready handover enabled.");
+                lifeSnapshot = JsonUtility.ToJson(run.LifeProgress); playerSnapshot = JsonUtility.ToJson(run.PlayerState);
+                rewardChecked = false; Stage("ready-button"); return;
+            }
+            if (stage == "ready-button") { ClickText("인계하기", "before-lines"); return; }
+            if (stage == "before-lines")
+            {
+                if (!host.IsTrustHandoverOpen || host.IsScreenTransitioning) return;
+                if (CaptureLine(host, "before-lines")) return;
+                string node = (string)Get(host, "handoverNode");
+                if ((bool)Get(host, "handoverChoicesOpen"))
+                {
+                    if (node == "stock_ready") { ClickText("인계할 물품 확인", "before-lines"); return; }
+                    if (node == "before_handoff")
+                    {
+                        Check(host.LifeRunState.TrustQuests.FindCompletion(Quest.QuestId) == null &&
+                            host.LifeRunState.TrustQuests.GetQuantity(Quest.ResourceId) == Quest.Quantity + 1,
+                            "Approved pre-handover lines precede debit and reward.");
+                        ClickText("인계한다", "completed-lines"); return;
+                    }
+                }
+                AdvanceShown(host); return;
+            }
+            if (stage == "completed-lines")
+            {
+                if (!host.IsTrustHandoverOpen || host.LifeRunState.TrustQuests.FindCompletion(Quest.QuestId) == null) return;
+                RewardCheck(host);
+                string phase = Get(host, "handoverPhase").ToString();
+                if (phase == "CompletionSummary" && TextButton("확인") != null)
+                {
+                    Capture("summary_" + questIndex, "summary-close"); return;
+                }
+                if (phase == "Dialogue")
+                {
+                    if (CaptureLine(host, "completed-lines")) return;
+                    AdvanceShown(host);
+                }
+                // AwaitAffinity intentionally allows the production five-second toast to finish.
+                return;
+            }
+            if (stage == "summary-close") { ClickText("확인", "back-detail"); return; }
+            if (stage == "back-detail")
+            {
+                if (!host.IsTrustQuestDetailOpen || host.IsScreenTransitioning || Elapsed < .3) return;
+                Check(!host.IsTrustHandoverOpen && !host.CanOpenTrustHandoverFromMenu(Quest.QuestId, out _),
+                    "Completed quest detail returns with handover disabled.");
+                Check(lifeSnapshot == JsonUtility.ToJson(host.LifeRunState.LifeProgress) &&
+                    playerSnapshot == JsonUtility.ToJson(host.LifeRunState.PlayerState), "Return preserves plan and player.");
+                string prefix = Quest.QuestId + ":before_handoff:";
+                int beforeCount = 0; foreach (string key in observed) if (key.StartsWith(prefix, StringComparison.Ordinal)) beforeCount++;
+                Check(beforeCount == 2, "Approved two pre-handover frames were each observed.");
+                Check(host.LifeRunState.TrustQuests.NextPendingAffinityGain == null, "Affinity toast consumed before next quest.");
+                report.completedQuestCount++; questIndex++;
+                if (questIndex == QuestIds.Length) { Check(captured.Count == 6, "Representative capture coverage."); Finish(null); }
+                else Stage("open-request-detail");
+            }
+        }
+        catch (Exception error) { Finish(error); }
+    }
+
+    static void Finish(Exception error)
+    {
+        finishing = true; report.status = error == null ? "PASS" : "FAIL"; report.error = error?.ToString(); Save();
+        if (pointerMouse != null) { InputSystem.RemoveDevice(pointerMouse); pointerMouse = null; }
+        SessionState.SetBool(Prefix + "Finishing", true);
+        if (EditorApplication.isPlayingOrWillChangePlaymode) EditorApplication.ExitPlaymode(); else Exit();
+    }
+    static void Exit()
+    {
+        Identity(); Load();
+        string old = SessionState.GetString(Prefix + "PreviousStart", "");
+        EditorSceneManager.playModeStartScene = old == "" ? null : AssetDatabase.LoadAssetAtPath<SceneAsset>(old);
+        EditorSettings.enterPlayModeOptionsEnabled = SessionState.GetBool(Prefix + "PreviousOptions", false);
+        SessionState.SetBool(Prefix + "Active", false); SessionState.SetBool(Prefix + "Finishing", false);
+        EditorApplication.Exit(report.status == "PASS" ? 0 : 1);
+    }
+}
+#endif

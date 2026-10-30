@@ -1,0 +1,31 @@
+#if UNITY_EDITOR
+using System;using System.IO;using System.Collections.Generic;using System.Reflection;using UnityEngine;using UnityEditor;using UnityEditor.SceneManagement;using UDT3.ExplorationPreview;
+[InitializeOnLoad] public static class ExplorationCameraV59Audit {
+const string Key="UDT3.CameraV59",Out="N:/개인/0게임개발/UDT3/output/exploration_camera_v59_20261023/";
+static ExplorationTilemapPreview map;static Camera cam;static float start,lastTime,lastX;static int frame=-1,step;static int checks;static float peak;static bool finishing;
+static List<string> samples=new List<string>();
+static ExplorationCameraV59Audit(){if(SessionState.GetBool(Key,false))Attach();}
+static void Attach(){EditorApplication.update-=Tick;EditorApplication.update+=Tick;}
+public static void Execute(){if(Application.productName!="ExplorationCameraV59")throw new Exception("Wrong clone");SessionState.SetString(Key+"Scene",AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));SessionState.SetBool(Key+"Options",EditorSettings.enterPlayModeOptionsEnabled);EditorSettings.enterPlayModeOptionsEnabled=false;EditorSceneManager.playModeStartScene=null;EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);SessionState.SetBool(Key,true);Attach();EditorApplication.EnterPlaymode();}
+public static void Check(bool b,string why){checks++;if(!b)throw new Exception(why);}
+static void Tick(){if(finishing||!SessionState.GetBool(Key,false)||!EditorApplication.isPlaying)return;try{
+ if(map==null){var root=new GameObject("camera-only visual audit");map=root.AddComponent<ExplorationTilemapPreview>();map.InitializeEmbedded(null);map.SetEmbeddedPose(PreviewMapId.EastPasture,20,12);cam=map.GetComponentInChildren<Camera>();QualitySettings.vSyncCount=0;Application.targetFrameRate=60;root.AddComponent<ExplorationCameraV59Probe>().Setup(map,cam);return;}
+ }catch(Exception e){File.WriteAllText(Out+"result.txt","FAIL "+e);Finish(1);}}
+public static void Finish(int code){finishing=true;EditorApplication.update-=Tick;SessionState.SetBool(Key,false);EditorApplication.playModeStateChanged+=s=>{if(s!=PlayModeStateChange.EnteredEditMode)return;EditorSettings.enterPlayModeOptionsEnabled=SessionState.GetBool(Key+"Options",false);var scene=SessionState.GetString(Key+"Scene","");EditorSceneManager.playModeStartScene=string.IsNullOrEmpty(scene)?null:AssetDatabase.LoadAssetAtPath<SceneAsset>(scene);EditorApplication.Exit(code);};EditorApplication.ExitPlaymode();}
+}
+[DefaultExecutionOrder(10000)] public class ExplorationCameraV59Probe:MonoBehaviour {
+ExplorationTilemapPreview map;Camera cam;float start,lastTime,lastX,peak;int step,frames;bool done;System.Collections.Generic.List<string> rows=new System.Collections.Generic.List<string>();
+const string Out="N:/개인/0게임개발/UDT3/output/exploration_camera_v59_20261023/";
+public void Setup(ExplorationTilemapPreview m,Camera c){map=m;cam=c;start=lastTime=Time.unscaledTime;lastX=cam.transform.position.x;rows.Add("time,frame,cameraX,dt,speed,step");}
+void LateUpdate(){if(done||map==null)return;try{
+ float t=Time.unscaledTime,dt=t-lastTime,x=cam.transform.position.x;float speed=dt>0?Mathf.Abs(x-lastX)/dt:0;
+ rows.Add(t+","+Time.frameCount+","+x+","+dt+","+speed+","+step);
+ if(frames++>1){peak=Mathf.Max(peak,speed);ExplorationCameraV59Audit.Check(speed<map.walkingSpeed+1f,"Camera speed "+speed);}
+ lastTime=t;lastX=x;
+ if(step<6&&!map.IsVisualStepInFlight){step++;map.SetEmbeddedPose(PreviewMapId.EastPasture,20+step,12);}
+ var before=cam.transform.position;map.SetEmbeddedPose(PreviewMapId.EastPasture,20+step,12);map.SetEmbeddedPose(PreviewMapId.EastPasture,20+step,12);
+ ExplorationCameraV59Audit.Check(cam.transform.position==before,"Pose deliveries advanced camera outside LateUpdate");
+ if(t-start>3.5f){ExplorationCameraV59Audit.Check(step==6,"Six tiles");ExplorationCameraV59Audit.Check(x>26.3f,"Catches target");done=true;File.WriteAllLines(Out+"frame_samples.csv",rows);File.WriteAllText(Out+"result.txt","PASS: six continuous tiles; "+frames+" LateUpdate samples; peak camera speed="+peak+"; duplicate pose calls do not move camera; isolated renderer, not full disk-save path");ExplorationCameraV59Audit.Finish(0);}
+}catch(Exception e){done=true;File.WriteAllLines(Out+"frame_samples.csv",rows);File.WriteAllText(Out+"result.txt","FAIL "+e);ExplorationCameraV59Audit.Finish(1);}}
+}
+#endif

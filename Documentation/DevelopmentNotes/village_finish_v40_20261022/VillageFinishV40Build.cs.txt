@@ -1,0 +1,298 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using UnityEditor;
+using UnityEditor.U2D.Sprites;
+using UnityEngine;
+using UDT3.ExplorationPreview;
+
+namespace UDT3.EditorTools
+{
+    /// <summary>One-use builder for new V40 assets in the exact owned QA clone.</summary>
+    public static class VillageFinishV40Build
+    {
+        private const string VillageRoot="Assets/_UDT3/Art/Exploration/Village_v01/";
+        private const string Themes="Assets/_UDT3/Resources/Exploration/";
+        private const string Output="N:/개인/0게임개발/UDT3/output/village_finish_v40_20261022/";
+        private const string ThemePath=Themes+"VillageTheme.asset";
+        private const string PathMaterial=VillageRoot+"VillagePathBlend.mat";
+        private const string ShaderPath="Assets/_UDT3/Scripts/ExplorationPreview/ExplorationPasturePath.shader";
+        private static readonly Color GroundTint=new Color(.97f,.99f,.92f,1);
+        private static readonly Color BlockedTint=new Color(.54f,.63f,.47f,1);
+        private static readonly Color PathTint=new Color(.98f,.95f,.84f,1);
+        private static readonly Vector2 SignPivot=new Vector2(.50128866f,.12583272f);
+        private const float SignScale=.9f;
+        private static readonly string[] PropNames={"VillageCottage","VillageHedge","VillageFence","VillageFlowers"};
+        private static readonly string[] ExistingThemes={
+            "EastPastureTheme","WestPastureTheme","SouthPastureTheme","SouthwestPassageTheme",
+            "EastForestEasyTheme","SoutheastForestEasyTheme","SoutheastInnerForestEasyTheme",
+            "SoutheastPastureEasyTheme","SouthwestForestMediumTheme","SouthwestOuterForestMediumTheme",
+            "SouthwestInnerForestMediumTheme","SouthForestTheme","SoutheastOuterForestMediumTheme",
+            "WestWallForestMediumTheme","EastWallForestMediumTheme","WestCastleForestMediumTheme",
+            "EastCastleForestMediumTheme","LakeTheme","WildernessTheme","DividedSeaTheme","WallTheme","CastleSquareTheme",
+            "EveningStarPathTheme","GolgothaTheme","DeathPathTheme","LightSkyPathTheme"
+        };
+
+        [Serializable] private sealed class Cut
+        { public string name; public int x,y,width,height; public float pivotX,pivotY; }
+        [Serializable] private sealed class Manifest { public Cut[] village; }
+        [Serializable] private sealed class SourceRecord
+        { public string path,sha256;public int width,height,transparentPixels,nearOpaquePixels,opaquePixels; }
+        [Serializable] private sealed class ThemeRecord
+        {
+            public string path,map,difficulty,ground,pathSprite,blockedGround,tree,shrub,rock,flowers,pathMaterial,shorelineMaterial,returnSign;
+            public int playerFrames;
+            public Color groundTint,blockedTint,pathMaterialTint;
+            public float returnSignScale;
+        }
+        [Serializable] private sealed class Receipt
+        {
+            public string status,error;
+            public string[] createdThemes,createdMaterials,propSprites;
+            public int propsTextures,propSpritesCount,totalSprites,signWidth,signHeight,preservedThemeCount;
+            public float propsPixelsPerUnit,signPixelsPerUnit;
+            public bool existingThemesPreserved,auditChained;
+            public Vector2 signPixelPivot;
+            public Vector3 signBoundsSize,signBoundsCenter;
+            public SourceRecord[] sources;
+            public ThemeRecord[] bindings;
+        }
+
+        private static void Check(bool ok,string reason)
+        { if(!ok)throw new InvalidOperationException(reason); }
+        private static string ProjectPath(string path)
+        { return Path.GetFullPath(Path.Combine(Path.GetDirectoryName(Application.dataPath),path)); }
+        private static void RequireNewAsset(string path)
+        {
+            Check(!File.Exists(ProjectPath(path))&&!File.Exists(ProjectPath(path)+".meta")&&
+                AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(path)==null,"Refusing to overwrite an asset or its metadata: "+path);
+        }
+        private static string Hash(string path)
+        { using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(path))).Replace("-",""); }
+        private static Dictionary<string,string> CaptureExistingThemes()
+        {
+            var hashes=new Dictionary<string,string>();
+            foreach(string name in ExistingThemes)
+            {
+                string asset=ProjectPath(Themes+name+".asset");
+                Check(File.Exists(asset)&&File.Exists(asset+".meta"),"Missing preserved theme: "+name);
+                hashes.Add(asset,Hash(asset));hashes.Add(asset+".meta",Hash(asset+".meta"));
+            }
+            return hashes;
+        }
+        private static int[] ReadPngSize(string assetPath)
+        {
+            byte[] bytes=File.ReadAllBytes(ProjectPath(assetPath));
+            Check(bytes.Length>=24&&bytes[0]==137&&bytes[1]==80&&bytes[2]==78&&bytes[3]==71&&
+                bytes[12]==73&&bytes[13]==72&&bytes[14]==68&&bytes[15]==82,"PNG header missing: "+assetPath);
+            int width=(bytes[16]<<24)|(bytes[17]<<16)|(bytes[18]<<8)|bytes[19];
+            int height=(bytes[20]<<24)|(bytes[21]<<16)|(bytes[22]<<8)|bytes[23];
+            Check(width>0&&height>0&&width<=8192&&height<=8192,"Unsupported PNG dimensions: "+assetPath);
+            return new[]{width,height};
+        }
+        private static SourceRecord InspectSource(string path)
+        {
+            var size=ReadPngSize(path);
+            var record=new SourceRecord{path=path,sha256=Hash(ProjectPath(path)),width=size[0],height=size[1]};
+            // Decode existing source pixels only; this does not create or rewrite an image asset.
+            var decoded=new Texture2D(2,2,TextureFormat.RGBA32,false);
+            try
+            {
+                Check(ImageConversion.LoadImage(decoded,File.ReadAllBytes(ProjectPath(path)),false),"Cannot decode source PNG: "+path);
+                Check(decoded.width==record.width&&decoded.height==record.height,"Decoded dimensions differ from PNG header: "+path);
+                foreach(var pixel in decoded.GetPixels32())
+                {
+                    if(pixel.a==0)record.transparentPixels++;
+                    if(pixel.a>=250)record.nearOpaquePixels++;
+                    if(pixel.a==255)record.opaquePixels++;
+                }
+                Check(record.transparentPixels>0&&record.nearOpaquePixels>0,"A transparent cutout with visible artwork is required: "+path);
+                return record;
+            }
+            finally{UnityEngine.Object.DestroyImmediate(decoded);}
+        }
+        private static TextureImporter Importer(string path,float pixelsPerUnit,SpriteImportMode mode,int maxDimension,bool transparent)
+        {
+            AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);
+            var importer=AssetImporter.GetAtPath(path) as TextureImporter;
+            Check(importer!=null,"Texture importer missing: "+path);
+            importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=mode;
+            importer.spritePixelsPerUnit=pixelsPerUnit;
+            var settings=new TextureImporterSettings();importer.ReadTextureSettings(settings);
+            settings.spriteMeshType=SpriteMeshType.FullRect;settings.spriteAlignment=(int)SpriteAlignment.Center;
+            settings.spritePivot=new Vector2(.5f,.5f);importer.SetTextureSettings(settings);
+            importer.npotScale=TextureImporterNPOTScale.None;
+            importer.maxTextureSize=Mathf.Max(2048,Mathf.NextPowerOfTwo(maxDimension));
+            importer.mipmapEnabled=false;importer.isReadable=false;importer.filterMode=FilterMode.Bilinear;
+            importer.wrapMode=transparent?TextureWrapMode.Clamp:TextureWrapMode.Repeat;
+            importer.alphaSource=transparent?TextureImporterAlphaSource.FromInput:TextureImporterAlphaSource.None;
+            importer.alphaIsTransparency=transparent;importer.textureCompression=TextureImporterCompression.Uncompressed;
+            importer.SaveAndReimport();return importer;
+        }
+        private static Sprite ImportSign(string path,out int width,out int height)
+        {
+            var size=ReadPngSize(path);width=size[0];height=size[1];
+            var importer=Importer(path,width,SpriteImportMode.Single,Mathf.Max(width,height),true);
+            var settings=new TextureImporterSettings();importer.ReadTextureSettings(settings);
+            settings.spriteAlignment=(int)SpriteAlignment.Custom;settings.spritePivot=SignPivot;
+            settings.spriteMeshType=SpriteMeshType.FullRect;importer.SetTextureSettings(settings);importer.SaveAndReimport();
+            var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            Check(sprite!=null&&Mathf.Approximately(importer.spritePixelsPerUnit,width)&&
+                sprite.rect==new Rect(0,0,width,height)&&Mathf.Approximately(sprite.bounds.size.x,1)&&
+                Mathf.Approximately(sprite.bounds.size.y,(float)height/width)&&
+                Vector2.Distance(sprite.pivot,new Vector2(width*SignPivot.x,height*SignPivot.y))<.01f&&
+                AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().Count()==1,
+                "Return sign must retain its full rect, one-tile width and custom foot pivot: "+path);
+            return sprite;
+        }
+        private static Dictionary<string,Sprite> ImportProps(string path,Cut[] cuts,string[] names)
+        {
+            var size=ReadPngSize(path);
+            Check(cuts!=null&&cuts.Length==4&&cuts.All(cut=>cut!=null),"Exactly four custom sprite cuts are required: "+path);
+            Check(cuts.Select(x=>x.name).OrderBy(x=>x).SequenceEqual(names.OrderBy(x=>x)),"Prop names do not match the agreed four bindings: "+path);
+            foreach(var cut in cuts)
+                Check(cut.x>=0&&cut.y>=0&&cut.width>0&&cut.height>0&&cut.x+cut.width<=size[0]&&cut.y+cut.height<=size[1]&&
+                    !float.IsNaN(cut.pivotX)&&!float.IsNaN(cut.pivotY)&&cut.pivotX>=0&&cut.pivotX<=1&&cut.pivotY>=0&&cut.pivotY<=1,
+                    "Invalid bottom-left sprite rect or pivot: "+cut.name);
+            var importer=Importer(path,300,SpriteImportMode.Multiple,Mathf.Max(size[0],size[1]),true);
+            var factories=new SpriteDataProviderFactories();factories.Init();
+            var provider=factories.GetSpriteEditorDataProviderFromObject(importer);
+            Check(provider!=null,"Sprite editor provider missing: "+path);provider.InitSpriteEditorDataProvider();
+            var old=provider.GetSpriteRects().ToDictionary(x=>x.name,x=>x.spriteID);
+            var rects=cuts.Select(cut=>new SpriteRect{
+                name=cut.name,rect=new Rect(cut.x,cut.y,cut.width,cut.height),alignment=SpriteAlignment.Custom,
+                pivot=new Vector2(cut.pivotX,cut.pivotY),spriteID=old.TryGetValue(cut.name,out var id)?id:GUID.Generate()
+            }).ToArray();
+            provider.SetSpriteRects(rects);
+            provider.GetDataProvider<ISpriteNameFileIdDataProvider>()?.SetNameFileIdPairs(rects.Select(x=>new SpriteNameFileIdPair(x.name,x.spriteID)));
+            provider.Apply();importer.SaveAndReimport();
+            var sprites=AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToDictionary(x=>x.name);
+            Check(sprites.Count==4,"Four sprites must resolve after import: "+path);
+            foreach(var cut in cuts)
+            {
+                Check(sprites.TryGetValue(cut.name,out var sprite)&&sprite.rect==new Rect(cut.x,cut.y,cut.width,cut.height)&&
+                    Mathf.Approximately(sprite.pixelsPerUnit,300)&&
+                    Vector2.Distance(sprite.pivot,new Vector2(cut.width*cut.pivotX,cut.height*cut.pivotY))<.01f,
+                    "Imported custom sprite does not match its manifest: "+cut.name);
+            }
+            return sprites;
+        }
+        private static Material CreateMaterial(string path,Shader shader,Color tint,float blendWidth,List<string> created)
+        {
+            RequireNewAsset(path);
+            var material=new Material(shader){name=Path.GetFileNameWithoutExtension(path)};
+            Check(material.HasProperty("_BlendWidth")&&material.HasProperty("_Color"),"Blend shader properties are missing.");
+            material.SetFloat("_BlendWidth",blendWidth);material.SetColor("_Color",tint);
+            AssetDatabase.CreateAsset(material,path);EditorUtility.SetDirty(material);created.Add(path);return material;
+        }
+        private static void BindProps(ExplorationPreviewTheme theme,Dictionary<string,Sprite> props)
+        {
+            theme.tree=props[PropNames[0]];theme.shrub=props[PropNames[1]];theme.rock=props[PropNames[2]];theme.flowers=props[PropNames[3]];
+            theme.shrubTint=Color.white;theme.treeScale=.85f;theme.shrubScale=.40f;
+            theme.rockScale=.42f;theme.flowerScale=.25f;
+        }
+        private static string SpriteBinding(Sprite sprite)
+        {
+            Check(sprite!=null,"Theme sprite is missing.");
+            string path=AssetDatabase.GetAssetPath(sprite);
+            Check(!string.IsNullOrEmpty(path),"Theme sprite has no asset path: "+sprite.name);
+            Check(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(sprite,out string guid,out long localId)&&
+                !string.IsNullOrEmpty(guid)&&localId!=0,"Theme sprite has no persistent binding: "+sprite.name);
+            return path+"#"+sprite.name+" ("+guid+":"+localId+")";
+        }
+        private static ThemeRecord ValidateTheme(string path)
+        {
+            var theme=AssetDatabase.LoadAssetAtPath<ExplorationPreviewTheme>(path);
+            Check(theme!=null&&theme.useArtwork&&theme.playerFrames!=null&&theme.playerFrames.Length==12,"New theme is incomplete: "+path);
+            Check(theme.path!=null&&theme.pathBlendMaterial!=null,"Ground and path bindings must be valid: "+path);
+            foreach(var frame in theme.playerFrames)SpriteBinding(frame);
+            if(theme.groundVariants!=null)foreach(var variant in theme.groundVariants)SpriteBinding(variant);
+            return new ThemeRecord{
+                path=path,map=theme.artworkMap.ToString(),difficulty=ExplorationPreviewMap.Definition(theme.artworkMap).Difficulty,
+                ground=SpriteBinding(theme.ground),pathSprite=SpriteBinding(theme.path),blockedGround=SpriteBinding(theme.blockedGround),
+                tree=SpriteBinding(theme.tree),shrub=SpriteBinding(theme.shrub),rock=SpriteBinding(theme.rock),flowers=SpriteBinding(theme.flowers),
+                pathMaterial=AssetDatabase.GetAssetPath(theme.pathBlendMaterial),
+                groundTint=theme.groundTint,blockedTint=theme.blockedTint,pathMaterialTint=theme.pathBlendMaterial.GetColor("_Color"),
+                shorelineMaterial=theme.shorelineBlendMaterial!=null?AssetDatabase.GetAssetPath(theme.shorelineBlendMaterial):"",playerFrames=12,
+                returnSign=SpriteBinding(theme.villageReturnSign),returnSignScale=theme.villageReturnSignScale
+            };
+        }
+        private static Type AuditType()
+        {
+            return AppDomain.CurrentDomain.GetAssemblies().Select(assembly=>assembly.GetType("UDT3.EditorTools.VillageFinishV40Audit",false)).FirstOrDefault(type=>type!=null);
+        }
+        private static void WriteReceipt(Receipt result,List<string> created,List<string> materials)
+        {
+            result.createdThemes=created.ToArray();result.createdMaterials=materials.ToArray();
+            Directory.CreateDirectory(Output);File.WriteAllText(Output+"theme_build_result.json",JsonUtility.ToJson(result,true));
+        }
+        public static void Execute()
+        {
+            var result=new Receipt();var created=new List<string>();var materials=new List<string>();
+            bool chainAudit=Environment.GetCommandLineArgs().Contains("-udt3VillageFinishAudit")&&
+                Directory.GetFiles(Application.dataPath,"VillageFinishV40Audit.cs",SearchOption.AllDirectories).Length>0;
+            try
+            {
+                Check(Path.GetFullPath(Path.GetDirectoryName(Application.dataPath)).Replace('\\','/')=="D:/Temp/UDT3TrustQuestAudit_20261020"&&
+                    Application.companyName=="UDT3_AutomatedAudit"&&Application.productName=="VillageFinishV4020261022"&&
+                    Application.isBatchMode&&!Application.isPlaying,"Exact owned VillageFinish V40 QA clone required.");
+                if(chainAudit)Check(AuditType()?.GetMethod("Execute",BindingFlags.Public|BindingFlags.Static)!=null,"VillageFinishV40Audit.Execute is unavailable.");
+                RequireNewAsset(ThemePath);RequireNewAsset(PathMaterial);
+                var preserved=CaptureExistingThemes();
+                var pasture=AssetDatabase.LoadAssetAtPath<ExplorationPreviewTheme>(Themes+"EastPastureTheme.asset");
+                Check(pasture!=null&&pasture.useArtwork&&pasture.playerFrames!=null&&pasture.playerFrames.Length==12,
+                    "The preserved pasture source theme with twelve player frames is required.");
+                var square=AssetDatabase.LoadAssetAtPath<ExplorationPreviewTheme>(Themes+"CastleSquareTheme.asset");
+                Check(square!=null&&square.useArtwork&&square.ground!=null,"The preserved square paving sprite is required.");
+                Check(ExistingThemes.Length==26&&preserved.Count==52,"Exactly twenty-six existing themes and metadata must be preserved.");
+                var manifest=JsonUtility.FromJson<Manifest>(File.ReadAllText(Output+"atlas_manifest.json"));
+                Check(manifest!=null,"Village atlas manifest is missing.");
+                result.sources=new[]{InspectSource(VillageRoot+"props.png"),InspectSource(VillageRoot+"return_sign.png")};
+                var props=ImportProps(VillageRoot+"props.png",manifest.village,PropNames);
+                var sign=ImportSign(VillageRoot+"return_sign.png",out result.signWidth,out result.signHeight);
+                var shader=AssetDatabase.LoadAssetAtPath<Shader>(ShaderPath);Check(shader!=null,"Existing path blend shader is required.");
+                var pathMaterial=CreateMaterial(PathMaterial,shader,PathTint,.16f,materials);
+                var theme=UnityEngine.Object.Instantiate(pasture);
+                theme.name="VillageTheme";theme.useArtwork=true;theme.artworkMap=PreviewMapId.Village;theme.shorelineBlendMaterial=null;
+                theme.ground=pasture.ground;theme.groundVariants=new[]{pasture.ground};theme.groundTint=GroundTint;theme.pathTint=Color.white;
+                theme.path=square.ground;theme.blockedGround=pasture.ground;theme.blockedTint=BlockedTint;
+                theme.pathBlendMaterial=pathMaterial;BindProps(theme,props);
+                theme.villageReturnSign=sign;theme.villageReturnSignScale=SignScale;
+                RequireNewAsset(ThemePath);AssetDatabase.CreateAsset(theme,ThemePath);EditorUtility.SetDirty(theme);created.Add(ThemePath);
+                AssetDatabase.SaveAssets();AssetDatabase.Refresh();
+                Check(created.Count==1&&materials.Count==1,"Exactly one theme and one material must be created.");
+                result.bindings=created.Select(ValidateTheme).ToArray();
+                foreach(var old in preserved)Check(File.Exists(old.Key)&&Hash(old.Key)==old.Value,"A preserved theme changed: "+old.Key);
+                foreach(var source in result.sources)Check(Hash(ProjectPath(source.path))==source.sha256,"Source PNG bytes changed: "+source.path);
+                var saved=AssetDatabase.LoadAssetAtPath<ExplorationPreviewTheme>(ThemePath);
+                Check(saved.ground==pasture.ground&&saved.path==square.ground&&saved.blockedGround==pasture.ground&&saved.groundTint==GroundTint&&
+                    saved.groundVariants.Length==1&&saved.groundVariants[0]==pasture.ground&&saved.blockedTint==BlockedTint&&
+                    saved.pathBlendMaterial==pathMaterial&&saved.shorelineBlendMaterial==null,
+                    "Village grass, paving and material bindings do not match their contract.");
+                Check(saved.playerFrames.SequenceEqual(pasture.playerFrames),"Village must retain twelve original player frames in their original order.");
+                Check(saved.villageReturnSign==sign&&Mathf.Approximately(saved.villageReturnSignScale,SignScale),"Village return sign binding or scale changed.");
+                Check(pathMaterial.GetColor("_Color")==PathTint&&Mathf.Approximately(pathMaterial.GetFloat("_BlendWidth"),.16f),
+                    "Village path material tint or width does not match its contract.");
+                result.existingThemesPreserved=true;result.preservedThemeCount=ExistingThemes.Length;
+                result.propsTextures=2;result.propSpritesCount=props.Count;
+                result.propsPixelsPerUnit=300;result.signPixelsPerUnit=sign.pixelsPerUnit;result.totalSprites=props.Count+1;
+                result.propSprites=PropNames.Select(name=>SpriteBinding(props[name])).ToArray();
+                result.signPixelPivot=sign.pivot;result.signBoundsSize=sign.bounds.size;result.signBoundsCenter=sign.bounds.center;
+                result.auditChained=chainAudit;result.status="PASS";
+            }
+            catch(Exception error){result.status="FAIL";result.error=error.ToString();Debug.LogException(error);}
+            WriteReceipt(result,created,materials);
+            if(result.status=="PASS"&&chainAudit)
+            {
+                try{AuditType().GetMethod("Execute",BindingFlags.Public|BindingFlags.Static).Invoke(null,null);return;}
+                catch(Exception error){result.status="FAIL";result.error="Audit chain failed: "+error;WriteReceipt(result,created,materials);Debug.LogException(error);}
+            }
+            EditorApplication.Exit(result.status=="PASS"?0:1);
+        }
+    }
+}
+#endif

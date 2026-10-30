@@ -1,0 +1,175 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UDT3.Core;
+using UDT3.DebugTools;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+
+namespace UDT3.EditorTools
+{
+    // Disposable-project-only evidence. Does not add gameplay or edit production scenes.
+    [InitializeOnLoad]
+    public static class DialogueDim70PlayAudit
+    {
+        const string Key="UDT3.DialogueDim70Play.";
+        const string Folder="Tools/DialogueDim70_20261013/evidence";
+        const string InstanceName="Dialogue dim70 · isolated native UI";
+        static HalfMonthPlanPlayTest life;
+        static double next;
+        static int Phase { get=>SessionState.GetInt(Key+"Phase",0); set=>SessionState.SetInt(Key+"Phase",value); }
+        static bool Active=>SessionState.GetBool(Key+"Active",false);
+        static string Saved(string name)=>SessionState.GetString(Key+name,"");
+        static DialogueDim70PlayAudit() { if(Active) Attach(); }
+        public static void Execute()
+        {
+            RoutineDialogueAudit.RequireIsolated();
+            Check(!EditorApplication.isPlayingOrWillChangePlaymode && !Active,"Audit must start outside Play.");
+            Check(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null,"Actual graphics required.");
+            Check(RunState.CurrentSaveVersion==17,"This presentation change must preserve Save17.");
+            Directory.CreateDirectory(Folder);
+            Save("SourceSceneHash",Hash(FlowSceneController.ScenePath(GameFlowScreen.Life)));
+            Save("DefaultSaveHash",RoutineDialogueAudit.Fingerprint(RunStateFileStore.GetDebugSavePath()));
+            Save("FlowSaveHash",RoutineDialogueAudit.Fingerprint(FlowSceneController.SavePath));
+            Save("OwnerSaveHash",RoutineDialogueAudit.Fingerprint(Path.Combine(Application.persistentDataPath,
+                RunStateFileStore.DebugFolderName,"life_phase7_full18_owner.json")));
+            Save("CatalogHash",Hash("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset"));
+            Save("ChiefSourceHash",Hash("Assets/_UDT3/Resources/FlowOnboarding/ChiefOnboarding.json"));
+            Save("HelperHash",Hash("Assets/_UDT3/Scripts/UI/DialogueScenePresentation.cs"));
+            Save("StartScene",AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+            SessionState.SetBool(Key+"PlayOptions",EditorSettings.enterPlayModeOptionsEnabled);
+            EditorSettings.enterPlayModeOptionsEnabled=false;
+            var scene=EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life),OpenSceneMode.Single);
+            var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();
+            Check(flow!=null && flow.lifeTemplate!=null && flow.lifeTemplate.sceneUi!=null,"Native life template required.");
+            Save("MediaPath",AssetDatabase.GetAssetPath(flow.npcMedia));Save("MediaHash",Hash(Saved("MediaPath")));
+
+            flow.enabled=false;
+            foreach(var view in flow.GetComponentsInChildren<LifeSceneView>(true))view.enabled=false;
+            var presentation=flow.GetComponentInChildren<FlowScenePresentation>(true);
+            Check(presentation!=null && presentation.backgroundImage!=null,"Authored scene presentation required.");
+            presentation.backgroundImage.transform.parent.gameObject.SetActive(false);
+            if(flow.backgroundView!=null)flow.backgroundView.gameObject.SetActive(false);
+            var clone=UnityEngine.Object.Instantiate(flow.lifeTemplate,flow.lifeTemplate.transform.parent);
+            clone.name=InstanceName;
+            Check(!clone.gameObject.activeInHierarchy,"Clone must be inactive before configuration.");
+            var settings=new SerializedObject(clone);
+            settings.FindProperty("lifeSaveFileName").stringValue="dialogue_dim70_"+Guid.NewGuid().ToString("N")+".json";
+            settings.FindProperty("persistLifeProgress").boolValue=true;
+            settings.FindProperty("dialogueCharactersPerSecond").floatValue=100000;
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            clone.ConfigureFlowOnboarding();
+            Check(clone.ConfigureInitialIdentity("초상화 검수",3,5),"Audit identity failed.");
+            clone.gameObject.SetActive(true);
+            var detachedOwner=new SerializedObject(flow);
+            detachedOwner.FindProperty("activeLife").objectReferenceValue=clone;
+            detachedOwner.ApplyModifiedPropertiesWithoutUndo();
+            string path="Assets/_UDT3/Scenes/ChiefPortraitAudit_"+Guid.NewGuid().ToString("N")+".unity";
+            Check(EditorSceneManager.SaveScene(scene,path),"Detached scene save failed.");
+            EditorSceneManager.playModeStartScene=null;
+            SessionState.SetBool(Key+"Active",true);
+            SessionState.SetInt(Key+"Checks",0);
+            SessionState.SetFloat(Key+"Deadline",(float)EditorApplication.timeSinceStartup+300);
+            Phase=10;Attach();ShowGameView(911,512);EditorApplication.EnterPlaymode();
+        }
+        static void Save(string name,string value)=>SessionState.SetString(Key+name,value);
+        static void Attach() { EditorApplication.update-=Tick;EditorApplication.update+=Tick; }
+        static void Check(bool okay,string reason)
+        {
+            SessionState.SetInt(Key+"Checks",SessionState.GetInt(Key+"Checks",0)+1);
+            if(!okay)throw new InvalidOperationException(reason);
+        }
+        static SceneUiControl[] Nodes()=>life.sceneUi.GetComponentsInChildren<SceneUiControl>(false);
+        static void Click(string caption)
+        {
+            var control=Nodes().FirstOrDefault(x=>x.button!=null && x.button.IsInteractable() &&
+                x.GetComponentsInChildren<UnityEngine.UI.Text>().Any(t=>t.text==caption));
+            Check(control!=null,"Actual native button missing: "+caption);
+            var pointer=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left};
+            ExecuteEvents.Execute(control.gameObject,pointer,ExecuteEvents.pointerDownHandler);
+            ExecuteEvents.Execute(control.gameObject,pointer,ExecuteEvents.pointerUpHandler);
+            control.button.onClick.Invoke();
+        }
+        static string ResourceState()=>JsonUtility.ToJson(life.Player)+"|"+life.HalfMonthOffset+"|"+life.Plan.IsConfirmed;
+        static Rect ScreenRect(RectTransform rect)
+        {
+            var corners=new Vector3[4];rect.GetWorldCorners(corners);
+            var lo=RectTransformUtility.WorldToScreenPoint(null,corners[0]);
+            var hi=RectTransformUtility.WorldToScreenPoint(null,corners[2]);
+            return Rect.MinMaxRect(lo.x,lo.y,hi.x,hi.y);
+        }
+        static int walks;
+        static string beforeEffects;
+        static object Get(string n)=>typeof(HalfMonthPlanPlayTest).GetField(n,BindingFlags.Instance|BindingFlags.NonPublic).GetValue(life);
+        static void Set(string n,object v)=>typeof(HalfMonthPlanPlayTest).GetField(n,BindingFlags.Instance|BindingFlags.NonPublic).SetValue(life,v);
+        static object Invoke(string n,params object[] a)=>typeof(HalfMonthPlanPlayTest).GetMethod(n,BindingFlags.Instance|BindingFlags.NonPublic).Invoke(life,a);
+        static void CompleteText(){Invoke("SyncVisitTextReveal");Set("revealCount",(float)((int[])Get("revealElements")).Length);}
+        static void Ready(int phase,float wait=.04f){Phase=phase;SessionState.SetInt(Key+"Draw",life.DrawCount);next=EditorApplication.timeSinceStartup+wait;}
+        static void Tick()
+        {
+            try
+            {
+                if(!Active)return;EditorApplication.QueuePlayerLoopUpdate();SceneUiRenderer.CaptureHierarchy=false;
+                if(Phase==99 && !EditorApplication.isPlayingOrWillChangePlaymode){Finish();return;}
+                if(!EditorApplication.isPlaying)return;
+                Check(EditorApplication.timeSinceStartup<SessionState.GetFloat(Key+"Deadline",0),"Focused dim capture timeout.");
+                if(life==null)
+                {
+                    life=UnityEngine.Object.FindObjectsByType<HalfMonthPlanPlayTest>(FindObjectsInactive.Exclude).FirstOrDefault(x=>x.name==InstanceName);
+                    if(life==null || life.Plan==null || life.DrawCount==0)return;
+                    ShowGameView(800,450);walks=0;Ready(10,.2f);
+                }
+                var flow=life.GetComponentInParent<FlowSceneController>();flow.GetComponentInChildren<FlowScenePresentation>(true).Present(flow,FlowSession.Get());
+                Check(!life.IsSaveBlocked,"Focused dim save blocked.");if(life.DrawCount<SessionState.GetInt(Key+"Draw",0)+2 || EditorApplication.timeSinceStartup<next)return;
+                switch(Phase)
+                {
+                    case 10:
+                        Check(DialogueScenePresentation.BackgroundDimAlpha==.70f,"Requested shared dim is not .70.");
+                        Check(life.OpenChiefOnboardingVisitPicker() && life.StartChiefOnboarding(),"Chief focused capture start failed.");
+                        beforeEffects=ResourceState()+"|"+JsonUtility.ToJson(life.LifeRunState.MemoryState)+"|"+JsonUtility.ToJson(life.LifeRunState.RelationStates);
+                        Set("chiefEntryStart",Time.realtimeSinceStartupAsDouble-1);CompleteText();Ready(20);break;
+                    case 20:
+                        Check(!life.IsDialogueSceneTransitioning && life.PresentedDialogueContentAlpha==1 && life.PresentedDialogueBlackAlpha==0,"Chief ready state changed.");
+                        Check(Mathf.Abs(life.PresentedDialogueDimAlpha-.70f)<.0001f,"Actual scene dim is not .70.");
+                        if(!life.IsChiefNpcSpeaking)
+                        {Check(walks++<20 && life.AdvanceChiefOnboarding(),"No Chief NPC speech before choice boundary.");CompleteText();Ready(20);break;}
+                        var sprite=FlowNpcActor.Find("NPC_CHIEF").portrait;
+                        var portrait=Nodes().Single(x=>x.image!=null && x.image.sprite==sprite && x.key.Contains("/DrawChiefPortrait/"));
+                        Check(portrait.image.color.a==1 && portrait.image.preserveAspect,"Portrait inherited background dim or lost aspect.");
+                        var dim=Nodes().FirstOrDefault(x=>x.image!=null && x.image.sprite?.texture==Texture2D.whiteTexture && x.image.color.r==0 && Mathf.Abs(x.image.color.a-.70f)<.001f);
+                        Check(dim!=null && dim.transform.GetSiblingIndex()<portrait.transform.GetSiblingIndex(),"Dim overlay not behind opaque portrait.");
+                        string body=(string)Invoke("FullVisitText");var text=Nodes().Single(x=>x.label!=null && x.key.Contains("/ResultLabel/Label/") && x.label.text==body);
+                        Check(text.label.color.a==1 && text.label.preferredHeight<=text.label.rectTransform.rect.height+2,"Dialogue lost opacity or was clipped.");
+                        Check(beforeEffects==ResourceState()+"|"+JsonUtility.ToJson(life.LifeRunState.MemoryState)+"|"+JsonUtility.ToJson(life.LifeRunState.RelationStates),"Dim presentation changed gameplay state.");
+                        ScreenCapture.CaptureScreenshot(Folder+"/chief-dim70-800x450.png");Ready(30,.2f);break;
+                    case 30:
+                        if(!CapturedAtSize("chief-dim70-800x450",800,450))return;
+                        Phase=99;EditorApplication.ExitPlaymode();break;
+                }
+            }
+            catch(Exception e){SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;Debug.LogError("[UDT3] DIM70 FOCUSED CAPTURE FAIL | Phase:"+Phase+" | "+e);RestoreEditor();EditorApplication.Exit(1);}
+        }
+        static void Finish()
+        {
+            Check(Hash("Assets/_UDT3/Scripts/UI/DialogueScenePresentation.cs")==Saved("HelperHash") && Hash(FlowSceneController.ScenePath(GameFlowScreen.Life))==Saved("SourceSceneHash") && Hash(Saved("MediaPath"))==Saved("MediaHash") && Hash("Assets/_UDT3/Resources/FlowOnboarding/ChiefOnboarding.json")==Saved("ChiefSourceHash") && Hash("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset")==Saved("CatalogHash"),"Focused capture changed approved source/data.");
+            Check(RoutineDialogueAudit.Fingerprint(RunStateFileStore.GetDebugSavePath())==Saved("DefaultSaveHash") && RoutineDialogueAudit.Fingerprint(FlowSceneController.SavePath)==Saved("FlowSaveHash") && RoutineDialogueAudit.Fingerprint(Path.Combine(Application.persistentDataPath,RunStateFileStore.DebugFolderName,"life_phase7_full18_owner.json"))==Saved("OwnerSaveHash"),"Focused capture touched protected saves.");
+            int checks=SessionState.GetInt(Key+"Checks",0);File.WriteAllText(Folder+"/dim70-focused-report.json","{\"status\":\"PASS\",\"scope\":\"Chief first spoken frame only\",\"checks\":"+checks+",\"dimAlpha\":0.70,\"portraitAndDialogueAlpha\":1,\"dimBehindPortrait\":true,\"sourceAndGameplayUnchanged\":true,\"saveVersion\":17,\"profile\":\"800x450\",\"fullRoutesRepeated\":false}");
+            RestoreEditor();SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;Debug.Log("[UDT3] DIM70 FOCUSED CAPTURE PASS | Chief first speech only | Checks:"+checks);EditorApplication.Exit(0);
+        }
+        static void RestoreEditor()
+        {typeof(TrainingMultiStatPlayAudit).GetMethod("RestoreEditor",BindingFlags.Static|BindingFlags.NonPublic)?.Invoke(null,null);EditorSettings.enterPlayModeOptionsEnabled=SessionState.GetBool(Key+"PlayOptions",false);EditorSceneManager.playModeStartScene=string.IsNullOrEmpty(Saved("StartScene"))?null:AssetDatabase.LoadAssetAtPath<SceneAsset>(Saved("StartScene"));}
+        static string Hash(string path){using(var sha=SHA256.Create())return File.Exists(path)?Convert.ToBase64String(sha.ComputeHash(File.ReadAllBytes(path))):"ABSENT";}
+        static bool CapturedAtSize(string name,int width,int height)
+        {string path=Folder+"/"+name+".png";if(!File.Exists(path))return false;byte[] png=File.ReadAllBytes(path);if(png.Length<24)return false;int w=png[16]<<24|png[17]<<16|png[18]<<8|png[19],h=png[20]<<24|png[21]<<16|png[22]<<8|png[23];Check(w==width && h==height,"PNG profile differs.");return true;}
+        static void ShowGameView(int width,int height)=>typeof(TrainingMultiStatPlayAudit).GetMethod("ShowGameView",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{width,height});
+    }
+}
+#endif

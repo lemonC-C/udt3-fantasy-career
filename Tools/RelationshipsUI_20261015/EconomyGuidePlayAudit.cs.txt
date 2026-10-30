@@ -1,0 +1,263 @@
+﻿using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UDT3.DebugTools;
+using UDT3.UI;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+namespace UDT3.EditorTools
+{
+ [InitializeOnLoad] public static class EconomyGuidePlayAudit
+ {
+  const string Key="UDT3.EconomyGuideAudit";
+  const string Folder="Tools/RelationsEconomyNative_20261015";
+  const string Grant="TAG_UI_LEARNING_TRIAL_60G_GRANTED";
+  const BindingFlags Private=BindingFlags.NonPublic|BindingFlags.Instance;
+  static HalfMonthPlanPlayTest life, template;
+  static int phase, route, baselineGold, expectedWage, checks;
+  static string[] workIds;
+  static string work, visit, jobSnapshot, awardSnapshot, workSnapshot;
+  static double started, delay;
+  static int afterReload;
+  static bool grantCaptured;
+  static EconomyGuidePlayAudit(){if(SessionState.GetBool(Key,false))EditorApplication.update+=Tick;}
+  static void Check(bool ok,string message){checks++;if(!ok)throw new InvalidOperationException(message+" |route:"+route+" phase:"+phase);}
+  static void Set(object obj,string field,object value)=>obj.GetType().GetField(field,Private).SetValue(obj,value);
+  static void Call(string name)=>typeof(HalfMonthPlanPlayTest).GetMethod(name,Private).Invoke(life,null);
+  static SceneUiControl[] Controls()=>SceneUiRenderer.Find("Life").GetComponentsInChildren<SceneUiControl>(false);
+  static SceneUiControl Node(string key)=>Controls().FirstOrDefault(x=>x.key.Contains(key));
+  static bool Ready(SceneUiControl n)=>n!=null&&n.button!=null&&n.button.IsInteractable()&&n.image!=null&&n.image.depth>=0;
+  static bool Click(string key){var node=Node(key);if(!Ready(node))return false;typeof(VisitMapPlayAudit).GetMethod("Click",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,new object[]{node,route%2==1});return true;}
+  static void Capture(string name){ScreenCapture.CaptureScreenshot(Path.GetFullPath(Path.Combine(Folder,name+".png")));delay=EditorApplication.timeSinceStartup+.7;}
+  static void Tag(string id)=>life.LifeRunState.MemoryState.SetGlobalTag(new StableId(id),true,out _);
+  static void Reload(int next)
+  {
+   var old=life;old.gameObject.SetActive(false);life=UnityEngine.Object.Instantiate(old,old.transform.parent);
+   life.name="EconomyGuideAuditHost";life.gameObject.SetActive(true);UnityEngine.Object.Destroy(old.gameObject);
+   afterReload=next;phase=90;delay=EditorApplication.timeSinceStartup+.5;
+  }
+  public static void Execute()
+  {
+   Check(Application.companyName=="UDT3_PrologueAudit"&&Application.productName=="PrologueSegmentsAudit","Disposable project required");
+   Directory.CreateDirectory(Folder);ActivityPlanCatalogAudit.Execute();
+   EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life),OpenSceneMode.Single);
+   var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();flow.enabled=false;
+   foreach(var v in flow.GetComponentsInChildren<LifeSceneView>(true))v.enabled=false;
+   template=flow.lifeTemplate;
+   workIds=AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset").Cards.Where(x=>x.ModeId.Value=="WORK").Select(x=>x.ActivityId.Value).ToArray();
+   SessionState.SetBool(Key,true);EditorApplication.update+=Tick;EditorApplication.EnterPlaymode();
+  }
+  static void Spawn()
+  {
+   var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();template=flow.lifeTemplate;
+   if(life!=null){life.gameObject.SetActive(false);UnityEngine.Object.Destroy(life.gameObject);}
+   life=UnityEngine.Object.Instantiate(template,template.transform.parent);life.name="EconomyGuideAuditHost";
+   var so=new SerializedObject(life);so.FindProperty("lifeSaveFileName").stringValue="economy_"+Guid.NewGuid().ToString("N")+".json";
+   so.FindProperty("startingGold").intValue=route==1?20:0;so.FindProperty("dialogueCharactersPerSecond").floatValue=100000;
+   so.ApplyModifiedPropertiesWithoutUndo();life.ConfigureFlowOnboarding();Check(life.ConfigureInitialIdentity("경제 가이드 검수",3,5),"Identity");life.gameObject.SetActive(true);
+   // This fixture starts after the separately audited six real onboarding routes.
+   Tag(HalfMonthPlanPlayTest.ChiefOnboardingCompleteTag);Tag(HalfMonthPlanPlayTest.ChiefOnboardingV2CompleteTag);
+   Tag(HalfMonthPlanPlayTest.ChiefFirstGuideCompleteTag);Tag(HalfMonthPlanPlayTest.ChiefSecondGuideCompleteTag);
+   Tag(HalfMonthPlanPlayTest.ChiefFreeGuideAcknowledgedTag);
+   var presentation=flow.GetComponentInChildren<FlowScenePresentation>(true);presentation.Show(null,presentation.background,false);
+   if(flow.backgroundView!=null)flow.backgroundView.gameObject.SetActive(false);
+   Sprite bg=presentation.seasons?.ForMonth(life.CurrentDate.Month)??presentation.background;
+   if(bg!=null){life.SetPresentationBackground(bg.texture);life.SetPresentationBackgroundSprite(bg);}
+   if(workIds==null)workIds=life.Catalog.Cards.Where(x=>x.ModeId.Value=="WORK").Select(x=>x.ActivityId.Value).ToArray();
+   work=workIds[route];visit=life.Catalog.FindCard(work).RequiredEvidenceId.Value;
+   Check(!life.IsActivityAvailable(work),"Work without actual meeting");
+   Check(life.OpenSchedule(),"First calendar");
+   var ids=new[]{visit,"ACT_REST_HOME","ACT_REST_HOME","ACT_REST_HOME"};
+   for(int i=0;i<4;i++)Check(life.OpenSlotPicker(i)&&life.ChooseActivityKind(life.Catalog.FindCard(ids[i]).ModeId.Value)&&
+       (ids[i]=="ACT_REST_HOME"||life.PickActivityAndReturn(ids[i])),"First plan slot"+i);
+   Tag(HalfMonthPlanPlayTest.ChiefScheduleGuideStartedTag);
+   Check(life.ExecuteSelectedPlan(),"Actual first visit execution");
+   baselineGold=life.Player.Gold;started=EditorApplication.timeSinceStartup;phase=1;
+  }
+  static void Tick()
+  {
+   if(!EditorApplication.isPlaying)return;
+   try
+   {
+    Application.runInBackground=true;EditorApplication.QueuePlayerLoopUpdate();
+    var game=EditorWindow.GetWindow(typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView"));game.Focus();game.Repaint();
+    if(life!=null)foreach(var v in UnityEngine.Object.FindObjectsByType<LifeSceneView>(FindObjectsInactive.Include))Set(v,"activeLife",life);
+    if(EditorApplication.timeSinceStartup<delay)return;
+    if(phase==0){Spawn();return;}
+    Check(!life.IsSaveBlocked,"Save blocked: "+life.Feedback);
+    Check(EditorApplication.timeSinceStartup-started<210,"Route timeout");
+    if(phase==90){if(life.LifeRunState==null)return;phase=afterReload;return;}
+    Run();
+   }
+   catch(Exception ex){SessionState.SetBool(Key,false);Debug.LogException(ex);EditorApplication.Exit(1);}
+  }
+  static void Run()
+  {
+   if(phase==1)
+   {
+    Check(!life.IsActivityAvailable(work),"Work unlocked in same half-month");
+    if(life.IsVisitPresentation)
+    {
+     Call("SyncVisitTextReveal");Set(life,"revealCount",100000f);
+     if(life.IsVisitPurchaseOpen){life.CloseVisitPurchaseMenu();return;}
+     if(!life.IsVisitReady)return;
+     var d=life.RoutineDialogue;
+     if(d!=null&&!d.IsComplete&&d.CurrentNode.Kind=="Choice")life.ChooseRoutineDialogueOption(d.Choices[0].ChoiceId);
+     else life.FinishVisitPresentation();
+     return;
+    }
+    if(life.IsGrowthAnimationPlaying||life.IsScreenTransitioning)return;
+    if(!life.Settlement.IsComplete){Check(life.AdvanceActivity(),"Finish first-half rest");return;}
+    Check(life.ContinueAfterResults()&&life.HalfMonthOffset==1,"Second half begins");
+    Check(life.Player.Gold==baselineGold&&life.IsWorkGuidePending&&life.IsChiefFirstGuidePopupOpen,"Work guide missing");
+    Check(life.IsActivityAvailable(work)&&life.ActivityMenuEventCount("WORK")==1,"Wrong work provider unlocked");
+    Check(life.ChiefFirstGuideText=="일하기를 시작해보자.","Work toast");
+    Check(!life.OpenHomePanel(PlanScreen.Items)&&!life.OpenSchedule(),"Work popup bypass");
+    jobSnapshot=JsonUtility.ToJson(life.LifeRunState.JobEvidenceState);
+    Reload(2);return;
+   }
+   if(phase==2)
+   {
+    Check(life.IsWorkGuidePending&&life.IsChiefFirstGuidePopupOpen,"Work popup resume");
+    if(!Click("DrawChiefFirstGuidePopup/Button/"))return;phase=3;return;
+   }
+   if(phase==3)
+   {
+    if(life.IsChiefFirstGuidePopupOpen)return;
+    Check(life.ChiefActiveGuideModeId=="WORK"&&life.ChiefGuideSlotIndex==0,"Work guide target");
+    if(!Click("DrawHomeScreen/Button/0"))return;phase=4;return;
+   }
+   if(phase==4)
+   {
+    if(life.CurrentScreen!=PlanScreen.Calendar)return;
+    Check(!life.OpenSlotPicker(1)&&!life.CancelSchedule(),"Work guide calendar bypass");
+    if(!Click("DrawCalendarScreen/Button/0"))return;phase=5;return;
+   }
+   if(phase==5)
+   {
+    if(life.CurrentScreen!=PlanScreen.ActivityKinds||life.IsActivityPopupOpen)return;
+    Check(!life.ChooseActivityKind("LEARN")&&!life.ChooseActivityKind("VISIT"),"Work guide kind bypass");
+    if(route==0)Capture("work-kind-exclamation");
+    if(!Click("DrawActivityKindsScreen/Button/1"))return;phase=6;return;
+   }
+   if(phase==6)
+   {
+    if(!life.IsActivityPopupOpen||life.IsScreenTransitioning)return;
+    Check(life.ActivityCardTextFits&&life.RenderedPopupActivityCount==1,"Work card layout");
+    Check(Node("ActivityNewDot_"+work)!=null,"New work has no red dot");
+    Check(!life.HasUnreadActivityMenu("WORK"),"Viewed work alert persists");
+    if(route==0)Capture("new-work-card-dot");
+    if(!Click("DrawGrowthActivityCards/Button/0"))return;phase=7;return;
+   }
+   if(phase==7)
+   {
+    if(!life.IsLearnGuidePending)return;
+    Check(life.Plan.GetSlot(0)==work&&life.IsChiefGuidedSlotLocked(0)&&!life.OpenSlotPicker(0),"Work receipt/lock");
+    Check(life.Player.Gold==baselineGold&&!life.LifeRunState.MemoryState.ContainsGlobalTag(Grant),"Planning paid wages/grant early");
+    Check(life.ChiefFirstGuideText=="배우기를 시작해보자.","Learn toast");
+    if(!Click("DrawChiefFirstGuidePopup/Button/"))return;phase=8;return;
+   }
+   if(phase==8)
+   {
+    if(life.IsChiefFirstGuidePopupOpen)return;
+    if(!Click("DrawCalendarScreen/Button/1"))return;phase=9;return;
+   }
+   if(phase==9)
+   {
+    if(life.CurrentScreen!=PlanScreen.ActivityKinds||life.IsActivityPopupOpen)return;
+    Check(!life.ChooseActivityKind("WORK"),"Learn guide kind bypass");
+    if(!Click("DrawActivityKindsScreen/Button/2"))return;phase=10;return;
+   }
+   if(phase==10)
+   {
+    if(!life.IsActivityPopupOpen)return;
+    Check(life.Player.Gold==baselineGold+60&&life.IsLessonGrantPopupOpen,"60G grant/notice");
+    Check(life.ChiefFirstGuideText=="배우기 체험을 위한 60G가 지급되었습니다.","Exact grant text");
+    Check(!life.PickActivityAndReturn("ACT_LEARN_INSTRUCTOR_STAMINA_BASIC"),"Grant notice bypass");
+    Check(RunStateFileStore.TryLoad(life.LifeSavePath,out var saved,out _)&&saved.PlayerState.Gold==baselineGold+60&&
+       saved.MemoryState.ContainsGlobalTag(Grant)&&saved.SaveVersion==18,"Gold and receipt not atomic on disk");
+    awardSnapshot=JsonUtility.ToJson(life.Player);
+    Check(OneTimeGoldGrant.TryApply(life.LifeRunState,Grant,60)&&JsonUtility.ToJson(life.Player)==awardSnapshot,"Duplicate credit");
+    // Capture after the restored UI has rendered, rather than on the frame it is destroyed.
+    Reload(11);return;
+   }
+   if(phase==11)
+   {
+    Check(life.Player.Gold==baselineGold+60&&life.IsLessonGrantPopupOpen&&life.IsActivityPopupOpen,"Grant resume state");
+    Check(life.CurrentScreen==PlanScreen.ActivityKinds,"Grant resume wrong screen");
+    if(route==0 && !grantCaptured)
+    {
+     var toast=Node("ChiefGuideToastText/Label/"); if(toast?.label==null || !Ready(Node("DrawChiefFirstGuidePopup/Button/")))return;
+     Check(toast.label.text=="배우기 체험을 위한 60G가 지급되었습니다.","Native grant toast text");
+     Check(toast.transform.parent.name.Contains("ChiefGuideToast/Panel"),"Native grant text under invisible outside button");
+     Capture("learning-60g-toast");grantCaptured=true;return;
+    }
+    if(!Click("DrawChiefFirstGuidePopup/Button/"))return;phase=12;return;
+   }
+   if(phase==12)
+   {
+    if(life.IsChiefFirstGuidePopupOpen||life.IsScreenTransitioning)return;
+    Check(life.ActivityCardTextFits&&life.RenderedPopupActivityCount==1,"Lesson card layout");
+    Check(!life.ChooseActivity("ACT_WORK_BLACKSMITH_COLD_HORSESHOE_SORT"),"Wrong activity bypass");
+    if(route==0)Capture("trial-lesson-highlight");
+    if(!Click("DrawGrowthActivityCards/Button/0"))return;phase=13;return;
+   }
+   if(phase==13)
+   {
+    if(!life.IsChiefFreeGuidePopupOpen)return;
+    Check(life.Plan.GetSlot(1)=="ACT_LEARN_INSTRUCTOR_STAMINA_BASIC"&&life.IsChiefGuidedSlotLocked(1),"Learn receipt/lock");
+    Check(life.Player.Gold==baselineGold+60,"Lesson selected but charged early");
+    if(!Click("DrawChiefFirstGuidePopup/Button/"))return;phase=14;return;
+   }
+   if(phase==14)
+   {
+    if(life.IsChiefFreeGuidePopupOpen||life.IsScreenTransitioning)return;
+    Check(!life.IsChiefGuideInputLocked&&!life.OpenSlotPicker(0)&&!life.OpenSlotPicker(1),"Economy locks/freedom");
+    Check(life.OpenSlotPicker(2)&&life.ChooseActivityKind("WORK")&&life.PickActivityAndReturn(work)&&
+       life.OpenSlotPicker(3)&&life.ChooseActivityKind("REST_HOME"),"Free repeated work/rest slots");
+    int fam=life.LifeRunState.RelationStates.GetFamiliarityOrDefault(life.Catalog.FindCard(work).OwnerNpcId.Value);
+    Check(life.ExecuteSelectedPlan(),"Execute work/learn plan: "+life.Feedback);
+    var receipt=life.Settlement.Receipts[0];var policy=AssetDatabase.LoadAssetAtPath<LifeResourceDefinition>("Assets/_UDT3/Data/System/LifeResources_Prototype.asset");
+    int expected=expectedWage=policy.Resolve(life.Catalog,work).GoldDeltaBase;
+    Check(life.Player.Gold==baselineGold+60+expected&&receipt.AwardedXp==10,"Actual work wages/XP");
+    Check(life.LifeRunState.RelationStates.GetFamiliarityOrDefault(life.Catalog.FindCard(work).OwnerNpcId.Value)==fam+1,"Work familiarity");
+    Check(JsonUtility.ToJson(life.LifeRunState.JobEvidenceState)==jobSnapshot,"Routine work JobEvidence effect");
+    workSnapshot=JsonUtility.ToJson(life.Player)+JsonUtility.ToJson(life.LifeRunState.RelationStates);
+    Check(!life.ApplySlotXp(0)&&workSnapshot==JsonUtility.ToJson(life.Player)+JsonUtility.ToJson(life.LifeRunState.RelationStates),"Duplicate work settlement");
+    Reload(15);return;
+   }
+   if(phase==15)
+   {
+    Check(workSnapshot==JsonUtility.ToJson(life.Player)+JsonUtility.ToJson(life.LifeRunState.RelationStates),"Work resume paid twice");
+    Check(!life.ApplySlotXp(0),"Resume work duplicate");phase=16;return;
+   }
+   if(phase==16)
+   {
+    if(life.IsGrowthAnimationPlaying||life.IsScreenTransitioning)return;
+    if(!life.Settlement.IsComplete)
+    {
+     Check(life.AdvanceActivity(),"Economy result progression");
+     if(life.Settlement.Receipts.Count==2)
+      Check(life.Player.Gold==baselineGold+life.Settlement.Receipts[0].ResourceChange.GoldDelta&&life.Settlement.Receipts[1].AwardedXp==20,"Lesson charge/XP");
+     if(life.Settlement.Receipts.Count==3)
+       Check(life.Player.Gold==baselineGold+expectedWage*2&&life.Settlement.Receipts[2].AwardedXp==10,"Repeated work wage/XP");
+     return;
+    }
+    Check(life.ContinueAfterResults()&&life.HalfMonthOffset==2,"Third half-month");
+    Check(!life.IsChiefGuideInputLocked&&!life.IsChiefGuidedSlotLocked(0)&&!life.IsChiefGuidedSlotLocked(1),"Economy guide repeated/locks leaked");
+    Check(life.OpenSchedule()&&life.OpenSlotPicker(0)&&life.ChooseActivityKind("LEARN"),"Free later learning menu");
+    Check(life.Player.Gold==baselineGold+expectedWage*2,"Later menu repeated grant or changed Gold");
+    Check(!life.IsLessonGrantPopupOpen,"Later grant repeated");
+    Debug.Log("ECONOMY ROUTE PASS | "+work+" | VisitBeforeWork | 60GOnceDiskResume | NativeWorkLearn | RewardsOnce | Save18");
+    route++;if(route<workIds.Length){phase=0;return;}
+    File.WriteAllText(Path.Combine(Folder,"validation.txt"),"PASS | 8 providers actual visits -> next-half work -> guided lesson with 60G grant | native mouse/touch | disk resume at work popup, grant popup and actual work receipt | duplicate grant/work blocked | next half free | checks:"+checks);
+    SessionState.SetBool(Key,false);Debug.Log("ECONOMY GUIDE NATIVE PASS | 8Providers | Checks:"+checks);EditorApplication.Exit(0);
+   }
+  }
+ }
+}

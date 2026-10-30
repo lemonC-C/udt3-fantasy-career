@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_STOREKEEPER_STAGE0_ROUTINE_D",
+  "npcId": "NPC_STOREKEEPER",
+  "activityId": "ACT_VISIT_STOREKEEPER",
+  "openingNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_D_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_STOREKEEPER_FIRST_VISIT",
+  "situationTitle": "문 앞의 바람",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n요안나가 빈 포장을 접으며 문 앞에 앉는다.\n안쪽보다 여기가 덜 답답하네.\n잠깐 쉬었다가 들어가려고.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_D_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "요안나가 빈 포장을 접으며 문 앞에 앉는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "안쪽보다 여기가 덜 답답하네."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "잠깐 쉬었다가 들어가려고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_D_CHOICE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_D_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_STOREKEEPER_STAGE0_ROUTINE_D_OPTION_01",
+          "text": "저도 여기 앉아도 돼요?",
+          "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_D_REPLY_01"
+        },
+        {
+          "choiceId": "CH_STOREKEEPER_STAGE0_ROUTINE_D_OPTION_02",
+          "text": "쉬는 동안 물건을 받으러 오면 어떻게 해요?",
+          "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_D_REPLY_02"
+        },
+        {
+          "choiceId": "CH_STOREKEEPER_STAGE0_ROUTINE_D_OPTION_03",
+          "text": "쉬면서도 창고 쪽을 보시네요.",
+          "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_D_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_D_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "저도 여기 앉아도 돼요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "그럼. 저 상자 말고 의자에."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "상자는 바닥이 약해서 앉을 물건은 아니야."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_D_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "쉬는 동안 물건을 받으러 오면 어떻게 해요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "정한 출고 시간은 안내해뒀어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "급한 사정이면 여기서 먼저 듣고 맞춰봐야지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_D_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "쉬면서도 창고 쪽을 보시네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "눈이 익숙한가 봐."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "오늘은 표식 하나 틀어졌다고 바로 일어나진 말아야겠네."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_D_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "요안나가 접은 포장을 내려놓는다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "JOANNA-S0D",
+    "sourceTextSha256": "9e2adf4d81268239e7f5a14155ec2ce7ba7db6d2c301880c2bb1a454237cdb1c",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

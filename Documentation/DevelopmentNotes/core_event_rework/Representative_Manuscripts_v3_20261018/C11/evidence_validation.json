@@ -1,0 +1,767 @@
+{
+  "status": "STATIC_EDITORIAL_AND_ARITHMETIC_CHECK_ONLY_NOT_GAMEPLAY_VALIDATION",
+  "allPassed": true,
+  "checks": [
+    {
+      "name": "원자료A~E완성",
+      "passed": true,
+      "evidence": "각자료실제문면및한계포함"
+    },
+    {
+      "name": "초기수량",
+      "passed": true,
+      "evidence": "12+2=14"
+    },
+    {
+      "name": "본대지급합계",
+      "passed": true,
+      "evidence": "6+6=12"
+    },
+    {
+      "name": "총수량보존",
+      "passed": true,
+      "evidence": "6+6+2+0+0+0+0=14"
+    },
+    {
+      "name": "둘째날한몫차이",
+      "passed": true,
+      "evidence": "6몫−정정명부5줄=1몫. 실제섭취자수차이라고단정하지않음"
+    },
+    {
+      "name": "예비단위분리",
+      "passed": true,
+      "evidence": "2전량반납. 미기재예비/오기는여전히대안"
+    },
+    {
+      "name": "T_B<T_C독립계통기재",
+      "passed": true,
+      "evidence": "식량원장외현장운행접수원지의순서. 전체전달처정정반영은미확정"
+    },
+    {
+      "name": "실제일접수일구분",
+      "passed": true,
+      "evidence": "D3현장출발 / D5접수및미귀환처리. 실제사망일공란"
+    },
+    {
+      "name": "3역할JP총12경로",
+      "passed": true,
+      "evidence": {
+        "TRADER": 4,
+        "PROPHET": 6,
+        "MESSENGER": 2
+      }
+    },
+    {
+      "name": "J/P각역할있음",
+      "passed": true,
+      "evidence": "각경로동일핵심자료"
+    },
+    {
+      "name": "기본SKIP심화불가",
+      "passed": true,
+      "evidence": "능력기본SKIP는해당기본성과로마무리"
+    },
+    {
+      "name": "전체경로공통발견동일",
+      "passed": true,
+      "evidence": "요약판과기본불일치·한계모든경로동일"
+    },
+    {
+      "name": "단일화자·나레이션분리",
+      "passed": true,
+      "evidence": "유형별화면계약명시. 실제Unity표시검수아님"
+    },
+    {
+      "name": "핵심TODO없음",
+      "passed": true,
+      "evidence": "12경로의모든도입·수행·추가수행·결과·마무리전문있음"
+    },
+    {
+      "name": "능력추가실행실재",
+      "passed": true,
+      "evidence": "버튼복사아닌행동→새산물"
+    },
+    {
+      "name": "검토수치54선행40",
+      "passed": true,
+      "evidence": "지식54심화는40직접사용뒤만"
+    },
+    {
+      "name": "새지급미설계",
+      "passed": true,
+      "evidence": "정책영구0확정은아님"
+    },
+    {
+      "name": "출처원본보존",
+      "passed": true,
+      "evidence": "읽은4개원본SHA동일"
+    },
+    {
+      "name": "원자료·요약판숫자23곳모델일치",
+      "passed": true,
+      "evidence": [
+        {
+          "where": "A 변경전명부",
+          "pattern": "계 (\\d+)인",
+          "expected": 6,
+          "actual": 6,
+          "passed": true
+        },
+        {
+          "where": "B 정정명부",
+          "pattern": "계 (\\d+)인",
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        },
+        {
+          "where": "C 본대입고",
+          "pattern": "입고: 본대용 (\\d+)몫",
+          "expected": 12,
+          "actual": 12,
+          "passed": true
+        },
+        {
+          "where": "C 예비입고",
+          "pattern": "별도 예비 (\\d+)몫 / 합계",
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        {
+          "where": "C 합계입고",
+          "pattern": "합계 (\\d+)몫",
+          "expected": 14,
+          "actual": 14,
+          "passed": true
+        },
+        {
+          "where": "C 첫날인계",
+          "pattern": "첫날: 본대에 (\\d+)몫 인계",
+          "expected": 6,
+          "actual": 6,
+          "passed": true
+        },
+        {
+          "where": "C 둘째날인계",
+          "pattern": "둘째 날 첫 지급: 본대에 (\\d+)몫 인계",
+          "expected": 6,
+          "actual": 6,
+          "passed": true
+        },
+        {
+          "where": "C 기호의같은열직전참조행",
+          "pattern": "본대 인계 수량열: 둘째 날 \\| (\\d+) \\| 인계표 있음",
+          "expected": 6,
+          "actual": 6,
+          "passed": true
+        },
+        {
+          "where": "C 본대반납",
+          "pattern": "본대용 반납 (\\d+)몫",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "where": "C 예비사용",
+          "pattern": "별도 예비 사용 (\\d+)몫",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "where": "C 예비반납",
+          "pattern": "별도 예비 반납 (\\d+)몫",
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        {
+          "where": "C 외부지급",
+          "pattern": "외부인·다른 집단 지급 (\\d+)몫",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "where": "C 손실",
+          "pattern": "기록된 손실 (\\d+)몫",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "where": "C 마감잔량",
+          "pattern": "마감 집계칸: 본대용 잔량 (\\d+)몫",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "where": "D 출발인원",
+          "pattern": "출발 보고: 본대 (\\d+)인",
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        },
+        {
+          "where": "D 귀환인원",
+          "pattern": "귀환 보고: (\\d+)인",
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        },
+        {
+          "where": "D 미귀환처리",
+          "pattern": "미귀환 처리: (\\d+)인",
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        {
+          "where": "E 정정본합계",
+          "pattern": "표의 합계 (\\d+)인",
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        },
+        {
+          "where": "E 인계대응",
+          "pattern": "본대 식량 (\\d+)몫 인계표",
+          "expected": 6,
+          "actual": 6,
+          "passed": true
+        },
+        {
+          "where": "요약판 첫날명부",
+          "pattern": "첫날 본대 명부 (\\d+)줄",
+          "expected": 6,
+          "actual": 6,
+          "passed": true
+        },
+        {
+          "where": "요약판 정정명부",
+          "pattern": "정정 명부 (\\d+)줄",
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        },
+        {
+          "where": "요약판 첫날인계",
+          "pattern": "첫날 (\\d+)몫",
+          "expected": 6,
+          "actual": 6,
+          "passed": true
+        },
+        {
+          "where": "요약판 둘째날인계",
+          "pattern": "둘째 날 (\\d+)몫",
+          "expected": 6,
+          "actual": 6,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "기호참조열의물리배치",
+      "passed": true,
+      "evidence": "별도예비2·잔량0은이열밖의마감집계칸. 참조6은같은열의직전수량행으로고정"
+    },
+    {
+      "name": "실제대사한글숫자·핵심한계문면일치",
+      "passed": true,
+      "evidence": [
+        {
+          "where": "TRADER/J 요안나",
+          "text": "본대용 열두 몫은 이 두 인계표로 나갔어. 예비 두 몫은 따로 돌아왔고.",
+          "expectedPhrases": [
+            "본대용 열두 몫",
+            "두 인계표",
+            "예비 두 몫"
+          ],
+          "passed": true
+        },
+        {
+          "where": "TRADER/P 요안나",
+          "text": "예비는 따로 두 몫. 이 여섯 몫 안에 섞인 건 아니네.",
+          "expectedPhrases": [
+            "예비는 따로 두 몫",
+            "이 여섯 몫"
+          ],
+          "passed": true
+        },
+        {
+          "where": "공통발견 바룩",
+          "text": "정정본이 먼저 있었는데, 그 뒤에도 본대 여섯 몫이 적혀 있어. 이대로면 설명이 하나 부족해.",
+          "expectedPhrases": [
+            "정정본이 먼저",
+            "본대 여섯 몫"
+          ],
+          "passed": true
+        },
+        {
+          "where": "마무리 요안나",
+          "text": "여섯 몫을 건넸다고 여섯 사람이 먹었다는 뜻은 아니야. 새 명부를 늦게 받았을 수도 있고.",
+          "expectedPhrases": [
+            "여섯 몫",
+            "여섯 사람이 먹었다는 뜻은 아니야",
+            "명부를 늦게 받았을 수도"
+          ],
+          "passed": true
+        },
+        {
+          "where": "기본 지식 나",
+          "text": "여기는 영이 아니라 여섯을 되풀이한 칸이에요. 다만 이것만으로 새로 지급했다고 셀 수는 없어요.",
+          "expectedPhrases": [
+            "영이 아니라 여섯",
+            "새로 지급했다고 셀 수는 없어요"
+          ],
+          "passed": true
+        },
+        {
+          "where": "심화 지식 나",
+          "text": "이 여섯은 앞의 이틀에 한 번 더 보탤 수량이 아니에요. 다음 배분기의 실제 인계표부터 찾아야겠어요.",
+          "expectedPhrases": [
+            "한 번 더 보탤 수량이 아니에요",
+            "실제 인계표부터"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "잠금경계와현재상태마무리",
+      "passed": true,
+      "evidence": "검토용10/39/40/53/54/60. 실제육성도달검증아님"
+    },
+    {
+      "name": "분기TXT합류순서명시",
+      "passed": true,
+      "evidence": "각역할의방법수행후공통발견→역할산물→능력. 별도12경로연속읽기와같은순서"
+    },
+    {
+      "name": "선택문동일대사복창없음",
+      "passed": true,
+      "evidence": "책임버튼직후같은나발화삭제. 책임선택→방법선택→실제작업으로진행. 책임증거는후속첫실제수행에서만확정"
+    },
+    {
+      "name": "실제저장원고schema·12경로복구",
+      "passed": true,
+      "evidence": "저장직후가아닌전체출력후실제파일다시읽기. 원고JSON과메모리전체내용동일"
+    },
+    {
+      "name": "실제저장자료A~E와산술복구",
+      "passed": true,
+      "evidence": "자료JSON재독. 전체A~E전문·수치·순서·가설이원고내evidence와도일치"
+    },
+    {
+      "name": "별개JSON오염없음",
+      "passed": true,
+      "evidence": "독립파일3개의실제내용·schema·SHA가서로다름. 각파일고유임시명+flush/fsync+atomicreplace+readback"
+    },
+    {
+      "name": "실제연속TXT와저장12경로일치",
+      "passed": true,
+      "evidence": "실제TXT재독. 저장된JSON12경로의모든발화·나레이션·자료·선택이연속읽기에존재"
+    },
+    {
+      "name": "실제TXT2종전체예상문면일치",
+      "passed": true,
+      "evidence": "전문과12경로연속읽기는별개출력. 두파일모두고유임시명+flush/fsync+atomicreplace+byte/text재독"
+    },
+    {
+      "name": "실제전문제목·A~E·공통합류존재",
+      "passed": true,
+      "evidence": "전문첫제목·자료5종실제전문·분기합류3곳재독검사"
+    }
+  ],
+  "textNumberChecks": [
+    {
+      "where": "A 변경전명부",
+      "pattern": "계 (\\d+)인",
+      "expected": 6,
+      "actual": 6,
+      "passed": true
+    },
+    {
+      "where": "B 정정명부",
+      "pattern": "계 (\\d+)인",
+      "expected": 5,
+      "actual": 5,
+      "passed": true
+    },
+    {
+      "where": "C 본대입고",
+      "pattern": "입고: 본대용 (\\d+)몫",
+      "expected": 12,
+      "actual": 12,
+      "passed": true
+    },
+    {
+      "where": "C 예비입고",
+      "pattern": "별도 예비 (\\d+)몫 / 합계",
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "where": "C 합계입고",
+      "pattern": "합계 (\\d+)몫",
+      "expected": 14,
+      "actual": 14,
+      "passed": true
+    },
+    {
+      "where": "C 첫날인계",
+      "pattern": "첫날: 본대에 (\\d+)몫 인계",
+      "expected": 6,
+      "actual": 6,
+      "passed": true
+    },
+    {
+      "where": "C 둘째날인계",
+      "pattern": "둘째 날 첫 지급: 본대에 (\\d+)몫 인계",
+      "expected": 6,
+      "actual": 6,
+      "passed": true
+    },
+    {
+      "where": "C 기호의같은열직전참조행",
+      "pattern": "본대 인계 수량열: 둘째 날 \\| (\\d+) \\| 인계표 있음",
+      "expected": 6,
+      "actual": 6,
+      "passed": true
+    },
+    {
+      "where": "C 본대반납",
+      "pattern": "본대용 반납 (\\d+)몫",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "where": "C 예비사용",
+      "pattern": "별도 예비 사용 (\\d+)몫",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "where": "C 예비반납",
+      "pattern": "별도 예비 반납 (\\d+)몫",
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "where": "C 외부지급",
+      "pattern": "외부인·다른 집단 지급 (\\d+)몫",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "where": "C 손실",
+      "pattern": "기록된 손실 (\\d+)몫",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "where": "C 마감잔량",
+      "pattern": "마감 집계칸: 본대용 잔량 (\\d+)몫",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "where": "D 출발인원",
+      "pattern": "출발 보고: 본대 (\\d+)인",
+      "expected": 5,
+      "actual": 5,
+      "passed": true
+    },
+    {
+      "where": "D 귀환인원",
+      "pattern": "귀환 보고: (\\d+)인",
+      "expected": 5,
+      "actual": 5,
+      "passed": true
+    },
+    {
+      "where": "D 미귀환처리",
+      "pattern": "미귀환 처리: (\\d+)인",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "where": "E 정정본합계",
+      "pattern": "표의 합계 (\\d+)인",
+      "expected": 5,
+      "actual": 5,
+      "passed": true
+    },
+    {
+      "where": "E 인계대응",
+      "pattern": "본대 식량 (\\d+)몫 인계표",
+      "expected": 6,
+      "actual": 6,
+      "passed": true
+    },
+    {
+      "where": "요약판 첫날명부",
+      "pattern": "첫날 본대 명부 (\\d+)줄",
+      "expected": 6,
+      "actual": 6,
+      "passed": true
+    },
+    {
+      "where": "요약판 정정명부",
+      "pattern": "정정 명부 (\\d+)줄",
+      "expected": 5,
+      "actual": 5,
+      "passed": true
+    },
+    {
+      "where": "요약판 첫날인계",
+      "pattern": "첫날 (\\d+)몫",
+      "expected": 6,
+      "actual": 6,
+      "passed": true
+    },
+    {
+      "where": "요약판 둘째날인계",
+      "pattern": "둘째 날 (\\d+)몫",
+      "expected": 6,
+      "actual": 6,
+      "passed": true
+    }
+  ],
+  "spokenNumberChecks": [
+    {
+      "where": "TRADER/J 요안나",
+      "text": "본대용 열두 몫은 이 두 인계표로 나갔어. 예비 두 몫은 따로 돌아왔고.",
+      "expectedPhrases": [
+        "본대용 열두 몫",
+        "두 인계표",
+        "예비 두 몫"
+      ],
+      "passed": true
+    },
+    {
+      "where": "TRADER/P 요안나",
+      "text": "예비는 따로 두 몫. 이 여섯 몫 안에 섞인 건 아니네.",
+      "expectedPhrases": [
+        "예비는 따로 두 몫",
+        "이 여섯 몫"
+      ],
+      "passed": true
+    },
+    {
+      "where": "공통발견 바룩",
+      "text": "정정본이 먼저 있었는데, 그 뒤에도 본대 여섯 몫이 적혀 있어. 이대로면 설명이 하나 부족해.",
+      "expectedPhrases": [
+        "정정본이 먼저",
+        "본대 여섯 몫"
+      ],
+      "passed": true
+    },
+    {
+      "where": "마무리 요안나",
+      "text": "여섯 몫을 건넸다고 여섯 사람이 먹었다는 뜻은 아니야. 새 명부를 늦게 받았을 수도 있고.",
+      "expectedPhrases": [
+        "여섯 몫",
+        "여섯 사람이 먹었다는 뜻은 아니야",
+        "명부를 늦게 받았을 수도"
+      ],
+      "passed": true
+    },
+    {
+      "where": "기본 지식 나",
+      "text": "여기는 영이 아니라 여섯을 되풀이한 칸이에요. 다만 이것만으로 새로 지급했다고 셀 수는 없어요.",
+      "expectedPhrases": [
+        "영이 아니라 여섯",
+        "새로 지급했다고 셀 수는 없어요"
+      ],
+      "passed": true
+    },
+    {
+      "where": "심화 지식 나",
+      "text": "이 여섯은 앞의 이틀에 한 번 더 보탤 수량이 아니에요. 다음 배분기의 실제 인계표부터 찾아야겠어요.",
+      "expectedPhrases": [
+        "한 번 더 보탤 수량이 아니에요",
+        "실제 인계표부터"
+      ],
+      "passed": true
+    }
+  ],
+  "availabilityProfiles": [
+    {
+      "knowledgeProfile": 10,
+      "allowedProphetOutcomes": [
+        "SKIP"
+      ],
+      "deepRequiresExplicitBasicUse": true
+    },
+    {
+      "knowledgeProfile": 39,
+      "allowedProphetOutcomes": [
+        "SKIP"
+      ],
+      "deepRequiresExplicitBasicUse": true
+    },
+    {
+      "knowledgeProfile": 40,
+      "allowedProphetOutcomes": [
+        "SKIP",
+        "BASIC"
+      ],
+      "deepRequiresExplicitBasicUse": true
+    },
+    {
+      "knowledgeProfile": 53,
+      "allowedProphetOutcomes": [
+        "SKIP",
+        "BASIC"
+      ],
+      "deepRequiresExplicitBasicUse": true
+    },
+    {
+      "knowledgeProfile": 54,
+      "allowedProphetOutcomes": [
+        "SKIP",
+        "BASIC",
+        "DEEP"
+      ],
+      "deepRequiresExplicitBasicUse": true
+    },
+    {
+      "knowledgeProfile": 60,
+      "allowedProphetOutcomes": [
+        "SKIP",
+        "BASIC",
+        "DEEP"
+      ],
+      "deepRequiresExplicitBasicUse": true
+    }
+  ],
+  "routeSummary": [
+    {
+      "route": "TRADER/J/SKIP",
+      "readingPages": 13,
+      "pagesIncludingChoices": 16,
+      "minimumReviewProfile": {
+        "예측": 10,
+        "지식": 10
+      }
+    },
+    {
+      "route": "TRADER/J/BASIC",
+      "readingPages": 16,
+      "pagesIncludingChoices": 19,
+      "minimumReviewProfile": {
+        "예측": 40,
+        "지식": 10
+      }
+    },
+    {
+      "route": "TRADER/P/SKIP",
+      "readingPages": 13,
+      "pagesIncludingChoices": 16,
+      "minimumReviewProfile": {
+        "예측": 10,
+        "지식": 10
+      }
+    },
+    {
+      "route": "TRADER/P/BASIC",
+      "readingPages": 16,
+      "pagesIncludingChoices": 19,
+      "minimumReviewProfile": {
+        "예측": 40,
+        "지식": 10
+      }
+    },
+    {
+      "route": "PROPHET/J/SKIP",
+      "readingPages": 13,
+      "pagesIncludingChoices": 16,
+      "minimumReviewProfile": {
+        "예측": 10,
+        "지식": 10
+      }
+    },
+    {
+      "route": "PROPHET/J/BASIC",
+      "readingPages": 16,
+      "pagesIncludingChoices": 20,
+      "minimumReviewProfile": {
+        "예측": 10,
+        "지식": 40
+      }
+    },
+    {
+      "route": "PROPHET/J/DEEP",
+      "readingPages": 19,
+      "pagesIncludingChoices": 23,
+      "minimumReviewProfile": {
+        "예측": 10,
+        "지식": 54
+      }
+    },
+    {
+      "route": "PROPHET/P/SKIP",
+      "readingPages": 13,
+      "pagesIncludingChoices": 16,
+      "minimumReviewProfile": {
+        "예측": 10,
+        "지식": 10
+      }
+    },
+    {
+      "route": "PROPHET/P/BASIC",
+      "readingPages": 16,
+      "pagesIncludingChoices": 20,
+      "minimumReviewProfile": {
+        "예측": 10,
+        "지식": 40
+      }
+    },
+    {
+      "route": "PROPHET/P/DEEP",
+      "readingPages": 19,
+      "pagesIncludingChoices": 23,
+      "minimumReviewProfile": {
+        "예측": 10,
+        "지식": 54
+      }
+    },
+    {
+      "route": "MESSENGER/J/NONE",
+      "readingPages": 13,
+      "pagesIncludingChoices": 15,
+      "minimumReviewProfile": {
+        "예측": 10,
+        "지식": 10
+      }
+    },
+    {
+      "route": "MESSENGER/P/NONE",
+      "readingPages": 13,
+      "pagesIncludingChoices": 15,
+      "minimumReviewProfile": {
+        "예측": 10,
+        "지식": 10
+      }
+    }
+  ],
+  "unverified": [
+    "원자료·대사사용자채택",
+    "평균독해시간·실제재미",
+    "40/54정상육성도달",
+    "Unity자료보기·잠금입력·callback통합",
+    "기존저장버전별성향기록의구체적이관"
+  ]
+}

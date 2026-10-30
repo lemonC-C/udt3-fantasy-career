@@ -1,0 +1,43 @@
+{
+  "status": "FAIL_RETRY_SCENE_BINDING",
+  "package": "D:/CodexData/temp/UDT3-Sites-Web-20261019/PackageProgressive_20261029",
+  "manifestVersion": "f5ffa5478e156d0035d692cc",
+  "freshAnonymousContext": true,
+  "strictAutoplay": true,
+  "baselineEligible": false,
+  "gameStateInjected": false,
+  "browserAndOwnedServerClosed": true,
+  "passedObservations": [
+    "Prepared without user activation and without a LIFE request.",
+    "Trusted hidden-input probe did not open character creation; eventual visible screen remained the game title.",
+    "After actual Start, the exact manifest LIFE request was held; its body had not downloaded while the game title, character input and first prologue scene remained playable.",
+    "All 37 prologue pages advanced through normal held pointer input while LIFE failed.",
+    "Home initialization displayed a blocking retry gate instead of advancing into missing media.",
+    "After the fault rule was removed, an actual click on Retry requested LIFE successfully and progressed through 78% and 90%."
+  ],
+  "failure": {
+    "message": "Media scene child was not found: 05_Life · 생활과 C01~C18",
+    "exception": "System.InvalidOperationException",
+    "stack": "UDT3.UI.WebProgressiveMedia.FindTransform(UnityEngine.SceneManagement.Scene, WebProgressiveMediaManifest.SceneBinding)",
+    "symptom": "After successful LIFE transport/asset preparation, scene binding failed and returned to the retry gate. Home did not recover.",
+    "logCategory": "Unity console warning beginning [UDT3 Web media] life:",
+    "hypothesisNotConclusion": "The normal context loaded LIFE before Life scene entry and reached Home; this fault context loaded LIFE only after entering its Home preparation gate. A late-binding lifecycle difference is suspected."
+  },
+  "networkFaults": {"injectedHttp503Count": 2, "unexpectedTelemetryAttempts": 0},
+  "errorClassification": "Both console error entries are the deliberately injected HTTP503 responses. The additional FindTransform warning is an unexpected runtime failure and must not be dismissed as an expected fault.",
+  "screenshots": {
+    "prologueWhileLifeHeld": "03-prologue-with-life-held.png",
+    "initialRetryGate": "07-after-queued-prologue.png",
+    "retryAt78Percent": "08-after-retry.png",
+    "retryAt90Percent": "09-retry-completion-check.png",
+    "finalFailedRetryGate": "10-retry-completion-check.png"
+  },
+  "rawReceipt": "browser-verification.json",
+  "rawReceiptStatusLimit": "FAULT_EXPERIMENT_CAPTURED only means an injected-network experiment was recorded. It is not a gameplay PASS.",
+  "limits": [
+    "Hidden-input probe itself granted trusted user activation in this separate context. Its audio timing is not a first-gesture baseline.",
+    "Two simultaneous software WebGL processes caused severe memory pressure; fault-run loading duration is not a performance benchmark.",
+    "No activities or rewards were executed in this fault context; no private game or save state was inspected."
+  ],
+  "requiredFollowup": "Fix the late scene-binding failure and rerun actual delayed/failed LIFE plus UI Retry on a new packaged build before release."
+}

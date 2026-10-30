@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_CHIEF_STAGE0_ROUTINE_C",
+  "npcId": "NPC_CHIEF",
+  "activityId": "ACT_VISIT_CHIEF",
+  "openingNodeId": "N_CHIEF_STAGE0_ROUTINE_C_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_CHIEF_FIRST_VISIT",
+  "situationTitle": "마을의 일이 돌아가는 방식",
+  "situationText": "《마을의 일이 돌아가는 방식》\n회관 앞에서 두 사람이 동시에 이드로를 부른다.\n촌장님, 아까 말씀드린 건-\n이드로, 잠깐 이것도-\n잠깐, 잠깐.\n이드로가 손바닥을 한번 들어 두 사람의 말을 멈춘다.\n내가 귀가 둘이긴 한데 따로 듣는 재주는 없어.\n두 주민이 피식 웃는다.\n이쪽 얘기 먼저 끝내고, 다음에 들을게.\n잠시 후 이야기를 마친 두 사람이 각자의 방향으로 돌아간다.\n별일 없어 보여도 다들 계속 뭔가 하고 있지?",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_C_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "회관 앞에서 두 사람이 동시에 이드로를 부른다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "LOCAL:resident_a",
+          "speakerLabel": "주민 A",
+          "text": "촌장님, 아까 말씀드린 건-"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "LOCAL:resident_b",
+          "speakerLabel": "주민 B",
+          "text": "이드로, 잠깐 이것도-"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "잠깐, 잠깐."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "이드로가 손바닥을 한번 들어 두 사람의 말을 멈춘다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "내가 귀가 둘이긴 한데 따로 듣는 재주는 없어."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "두 주민이 피식 웃는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "이쪽 얘기 먼저 끝내고, 다음에 들을게."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "잠시 후 이야기를 마친 두 사람이 각자의 방향으로 돌아간다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "별일 없어 보여도 다들 계속 뭔가 하고 있지?"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_C_CHOICE"
+    },
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_C_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_CHIEF_STAGE0_ROUTINE_C_OPTION_01",
+          "text": "생각보다 해야 할 일이 계속 생기는 것 같아요.",
+          "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_C_REPLY_01"
+        },
+        {
+          "choiceId": "CH_CHIEF_STAGE0_ROUTINE_C_OPTION_02",
+          "text": "한 사람이 하는 일이 다른 사람한테 이어지는 게 신기해요.",
+          "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_C_REPLY_02"
+        },
+        {
+          "choiceId": "CH_CHIEF_STAGE0_ROUTINE_C_OPTION_03",
+          "text": "그런데 누가 뭘 해야 하는지는 어떻게 정해요?",
+          "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_C_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_C_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "맞아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "큰일보다 그런 작은 일이 훨씬 많지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "망가지기 전에 손보는 것도 있고, 내일 필요한 걸 오늘 챙기는 것도 있고."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "그래서 별일 없는 날이 사실은 꽤 잘 돌아가는 날이야."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_C_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "그게 마을이지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "한 사람이 끝냈다고 생각한 일이 다른 사람한텐 시작일 때도 많아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "물건도 그렇고, 사람도 그렇고."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "그 사이가 끊기지 않게 각자 자기 몫을 하는 거야."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_C_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "대부분은 내가 정할 일이 없어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "자기 일을 오래 한 사람은 자기 몫을 알고 있으니까."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "두 일이 겹치거나 아무도 안 잡은 일이 생길 때가 문제지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "그럴 땐 이야기를 듣고 누가 맡을지 정해야 하고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_C_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "일이 잘 돌아갈 땐 촌장이 별로 안 보이는 게 제일 좋아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "그럼 촌장님이 계속 보이면요?"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "이드로가 잠깐 생각한다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "…어딘가 일이 꽤 꼬였다는 뜻일 수도 있겠네."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "그런 날엔 반가워하지 마."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "IDRO-S0C",
+    "sourceTextSha256": "189d5f5e7fbb25145d2d13b10587a4de92adaa57611a5f6c9bacc173f8c1268b",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

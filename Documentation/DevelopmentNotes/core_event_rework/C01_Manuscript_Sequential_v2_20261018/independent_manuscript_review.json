@@ -1,0 +1,63 @@
+{
+  "version": "C01_SEQUENTIAL_V2_INDEPENDENT_MANUSCRIPT_REVIEW_1",
+  "reviewedOn": "2026-10-18 Asia/Seoul",
+  "status": "PASS_STATIC_MANUSCRIPT_REVIEW_NO_OPEN_REQUIRED_CORRECTIONS",
+  "scope": "제공된 TXT 전문과 REVIEW JSON의 독자 혼동·분기 인과·표기 누락·과한 중복·원문 표시 누락만 독립 검토. 읽기 수 재검사·Unity 조사·실행·코드 변경 없음.",
+  "inputs": [
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_Manuscript_Sequential_v2_20261018\\C01_원고개정_v2_전체검토본.txt",
+      "sha256": "f3f30213cabe0886981148229de959ec970020256af9d0557ab65b4ecec3f763"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_Manuscript_Sequential_v2_20261018\\C01_sequential_manuscript_v2_REVIEW.json",
+      "sha256": "1fe7a485b10d95ea7879895e86c5d87822c098e7c9354d36af5cea9c4ecd82c9"
+    }
+  ],
+  "conclusion": "지적한 B 능력 메뉴의 JSON 누락은 B_TIER1_V2 추가로 해결됐다. A 두 단계의 인과·BASIC 성과 보존·가지 제거 중복 방지를 포함해 이번 원고 범위에서 미해결 필수 정정은 없다.",
+  "findings": [
+    {
+      "id": "F01_B_ABILITY_MENU_MISSING_FROM_JSON",
+      "severity": "RESOLVED",
+      "category": "표기 누락",
+      "location": "C01_sequential_manuscript_v2_REVIEW.json /abilityChoices",
+      "observed": "abilityChoices에는 A_TIER1_V2와 A_TIER2_V2만 있다. TXT 2-B에는 [체력16] 들돌 추가 받침/기본 마무리 선택과 체력16 미만 잠금 규칙이 있다.",
+      "impact": "TXT는 전체 분기를 제공하지만 JSON만 읽으면 B 능력 메뉴의 원문·문턱·잠금 노출이 빠져 두 검토본의 완전성이 다르다. 런타임 오류를 뜻하지 않는다.",
+      "requestedCorrection": "JSON에도 B의 한 단계 메뉴 원문과 체력16·displayWhenLocked1·USE는 BASIC/마무리는 BASE·2차 없음 규칙을 기재한다. 새 문장이나 능력 단계는 추가하지 않는다.",
+      "reportedToParent": true,
+      "resolution": "B_TIER1_V2의 stage1·체력16·원래 안전조건·잠금 노출·USE BASIC·SKIP BASE를 재확인했다. prompt와 두 선택지 원문도 TXT에 일치한다.",
+      "resolutionStatus": "VERIFIED_RESOLVED_BY_TARGETED_STATIC_REREAD"
+    },
+    {
+      "id": "N01_REMAINING_BRANCH_CONTEXT",
+      "severity": "NON_BLOCKING_CLARITY_NOTE",
+      "category": "독자 혼동 가능성",
+      "location": "TXT 2-A 방법 J/P 결과 직후, 1차 능력 메뉴 직전",
+      "observed": "방법 결과는 막힌 곳을 열었다고 말한 뒤 메뉴에서 굵은 가지를 빼는 추가 작업을 처음 구체화한다. 기본 물길은 회복됐다는 구분은 제작 메모에 가장 명확하다.",
+      "impact": "일부 독자는 물길 회복과 큰 가지 제거의 차이를 메뉴에서 뒤늦게 파악할 수 있다. 가지가 남았다는 사실은 메뉴와 BASE 결과에 있어 인과 오류로 단정하지 않는다.",
+      "optionalCorrection": "문구를 더 다듬을 경우 기존 방법 결과 또는 같은 화면 선택 문맥에서 물은 빠지지만 굵은 가지는 남았다는 상태만 짧게 분명히 한다. 별도 읽기 화면이나 추가 Next는 만들지 않는다.",
+      "disposition": "부모 검토 방향에 따라 추가 대사를 만들지 않고 현재 선택문구로 독자 검토한다. 필수 수정으로 취급하지 않는다."
+    }
+  ],
+  "confirmed": [
+    "A 1차 마무리는 BASE로 공통 마무리에 합류하며 2차를 건너뛴다고 TXT에 명시되어 있다.",
+    "A 1차 실제 제거 완료 뒤에만 기존 핀·가이드 걸림 발견과 2차 선택이 이어진다. 새 고장 발생으로 서술하지 않는다.",
+    "재주16 미만 1차 잠금, 재주16~27 1차 완료 후 2차 잠금, 재주28도 1차 없이 2차 불가라는 규칙이 명시되어 있다.",
+    "2차 마무리 선택은 가지 제거 성과를 보존한다. DEEP 결과의 가지를 빼고 반복이 제거되어 제거 행동은 한 번으로 읽힌다.",
+    "B는 한 단계, C/D는 능력 메뉴가 없다는 TXT 규칙이 유지되어 있다.",
+    "KNOWN/ASK 이름 대사와 실제 이름 응답이 남아 있고, 후속은 실제 성과와 확인 여부별로 분리되어 있다.",
+    "A BASIC 새 짧은 반응은 REVIEW 후보로 구분되어 있으며 정본 승인 문구로 기록하지 않는다.",
+    "새 Gold/XP/Trust/카드 보상0이며 능력 선택을 직업·성향 근거 추가로 취급하지 않는다.",
+    "과한 대사 반복이나 새 필수 정독 단계를 발견하지 못했다. 반복되는 마무리 질문은 두 선택의 공통 형식으로 이해할 수 있다."
+  ],
+  "textParity": {
+    "check": "제공 JSON의 표시 fragments.text가 TXT 전문에 그대로 포함되는지만 확인",
+    "missingVisibleTexts": [],
+    "missingVisibleTextCount": 0,
+    "originalOmissions": "A_J01/A_J03·A_P01/A_P03 등은 JSON에 omittedBeatIds로 남아 있어 무표시 보존과 표시 누락을 혼동하지 않았다. 변경된 A_SETUP·A_BASE01·A_DEEP01·A_BASIC02는 개정 후보로 읽었다.",
+    "limitation": "추가 원본 검색 없이 제공 파일 및 앞선 확인 내용을 사용했다. 정본 전체와의 신규 독립 전수 대조나 Unity 표시 검수 결과가 아니다."
+  },
+  "readingCounts": "부모가 검토한 manuscript_route_recipes.json 정적44경로를 전제로 삼고 읽기 수는 재검사하지 않았다.",
+  "mutations": "이 independent_manuscript_review.json만 작성했다. 원고·코드·진척 원본은 변경하지 않았다.",
+  "followupScope": "수정된 B_TIER1_V2와 TXT 문구 일치를 대상으로 재조회했다. 원고 전체 신규 전수검사나 Unity 실행은 추가하지 않았다.",
+  "openRequiredCorrectionCount": 0
+}

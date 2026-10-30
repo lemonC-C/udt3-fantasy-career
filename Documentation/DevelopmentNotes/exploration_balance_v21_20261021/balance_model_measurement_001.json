@@ -1,0 +1,649 @@
+{
+  "status": "OFFLINE_MODEL_MEASURED_NOT_UNITY_TEST",
+  "seconds": 99.85260915756226,
+  "source_sha256": {
+    "Runtime\\ExplorationSlotSession.cs": "8b55a136e78f6e8388860626740bad4022f31660cfe8df134072b485a47e8aff",
+    "State\\ExplorationProgressState.cs": "8b44033f7631f093a5e284b41252836ed5b40ee5a1863839356a6a7cffaedc1f",
+    "Runtime\\MemoryCombatSession.cs": "48d978ab54e0d2806d7ed1623bfd410868c70fc6b407ed4f8fa0728d480c7df7"
+  },
+  "model_sha256": "5bebe7f1334060097e31a0f8978e7d296a12fe94911081eda6f066581e52eca0",
+  "seed_contract": "runSeed1..N, half0, slot0, rng=(runSeed*397)^0x13579BDF; xorshift32 as source",
+  "durations_include": "Walking dt, six-hour camps, battle1h, successful escape0.25h, failed escape1.25h, final1.25h encounter reserve and partial-final-tile/camp closure.",
+  "exclusions": "No quest inventory/host rendering/actual growth/UI save validation. Ideal scheduler rows explicitly suppress combat damage; no claim that novice all10 survives.",
+  "cases": [
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 72,
+      "all_nine_stats": 10,
+      "region": "W1",
+      "policy": "ideal_no_damage",
+      "camp_before_rounding_to_zero": false,
+      "encounter_probability_per_attempt": 0.056603773584905655,
+      "mean_encounters": 12.141,
+      "encounters_per_planned_24h": 4.047000000000001,
+      "encounters_per_actual_24h_ratio_of_sums": 4.047000000000001,
+      "mean_encounters_95ci_normal": [
+        12.095945045078613,
+        12.186054954921387
+      ],
+      "mean_elapsed_hours": 72.0,
+      "mean_tiles": 204.63725,
+      "mean_camps": 1.46375,
+      "mean_units_found": 2.5688,
+      "mean_battles": 12.141,
+      "mean_successful_escapes": 0.0,
+      "faint_fraction": 0.0,
+      "early_retreat_fraction": 0.0,
+      "encounter_min": 2,
+      "encounter_max": 25,
+      "outcomes": {
+        "TimedReturn": 20000
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    },
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 72,
+      "all_nine_stats": 10,
+      "region": "W1",
+      "policy": "match_no_card",
+      "camp_before_rounding_to_zero": false,
+      "encounter_probability_per_attempt": 0.056603773584905655,
+      "mean_encounters": 1.0,
+      "encounters_per_planned_24h": 0.3333333333333333,
+      "encounters_per_actual_24h_ratio_of_sums": 4.78704434318959,
+      "mean_encounters_95ci_normal": [
+        1.0,
+        1.0
+      ],
+      "mean_elapsed_hours": 5.013532000000001,
+      "mean_tiles": 16.65055,
+      "mean_camps": 0.0029,
+      "mean_units_found": 0.2131,
+      "mean_battles": 1.0,
+      "mean_successful_escapes": 0.0,
+      "faint_fraction": 0.0122,
+      "early_retreat_fraction": 0.9878,
+      "encounter_min": 1,
+      "encounter_max": 1,
+      "outcomes": {
+        "Retreat": 19756,
+        "Faint": 224,
+        "FaintAtEntry": 20
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    },
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 72,
+      "all_nine_stats": 10,
+      "region": "W1",
+      "policy": "escape_first",
+      "camp_before_rounding_to_zero": false,
+      "encounter_probability_per_attempt": 0.056603773584905655,
+      "mean_encounters": 1.24845,
+      "encounters_per_planned_24h": 0.41615,
+      "encounters_per_actual_24h_ratio_of_sums": 4.706703260116325,
+      "mean_encounters_95ci_normal": [
+        1.2406994671108496,
+        1.2562005328891506
+      ],
+      "mean_elapsed_hours": 6.3659845000000015,
+      "mean_tiles": 20.84155,
+      "mean_camps": 0.00865,
+      "mean_units_found": 0.26345,
+      "mean_battles": 1.0,
+      "mean_successful_escapes": 0.24845,
+      "faint_fraction": 0.02615,
+      "early_retreat_fraction": 0.97385,
+      "encounter_min": 1,
+      "encounter_max": 7,
+      "outcomes": {
+        "Retreat": 19477,
+        "Faint": 485,
+        "FaintAtEntry": 38
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    },
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 72,
+      "all_nine_stats": 10,
+      "region": "W1",
+      "policy": "first_turn_222",
+      "camp_before_rounding_to_zero": false,
+      "encounter_probability_per_attempt": 0.056603773584905655,
+      "mean_encounters": 1.0987,
+      "encounters_per_planned_24h": 0.36623333333333336,
+      "encounters_per_actual_24h_ratio_of_sums": 4.7854732770786255,
+      "mean_encounters_95ci_normal": [
+        1.0945639178509636,
+        1.1028360821490364
+      ],
+      "mean_elapsed_hours": 5.510176000000001,
+      "mean_tiles": 18.2874,
+      "mean_camps": 0.00375,
+      "mean_units_found": 0.2317,
+      "mean_battles": 1.0987,
+      "mean_successful_escapes": 0.0,
+      "faint_fraction": 0.01265,
+      "early_retreat_fraction": 0.98735,
+      "encounter_min": 1,
+      "encounter_max": 3,
+      "outcomes": {
+        "Retreat": 19747,
+        "Faint": 229,
+        "FaintAtEntry": 24
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    },
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 72,
+      "all_nine_stats": 10,
+      "region": "E2",
+      "policy": "match_no_card",
+      "camp_before_rounding_to_zero": false,
+      "encounter_probability_per_attempt": 0.056603773584905655,
+      "mean_encounters": 5.2197,
+      "encounters_per_planned_24h": 1.7398999999999998,
+      "encounters_per_actual_24h_ratio_of_sums": 4.627545407074527,
+      "mean_encounters_95ci_normal": [
+        5.190301120838073,
+        5.249098879161926
+      ],
+      "mean_elapsed_hours": 27.07111199999997,
+      "mean_tiles": 86.6688,
+      "mean_camps": 0.17515,
+      "mean_units_found": 0.20845,
+      "mean_battles": 5.2197,
+      "mean_successful_escapes": 0.0,
+      "faint_fraction": 0.63105,
+      "early_retreat_fraction": 0.36895,
+      "encounter_min": 1,
+      "encounter_max": 17,
+      "outcomes": {
+        "Faint": 11706,
+        "Retreat": 7379,
+        "FaintAtEntry": 915
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    },
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 72,
+      "all_nine_stats": 10,
+      "region": "S2",
+      "policy": "match_no_card",
+      "camp_before_rounding_to_zero": false,
+      "encounter_probability_per_attempt": 0.056603773584905655,
+      "mean_encounters": 1.0,
+      "encounters_per_planned_24h": 0.3333333333333333,
+      "encounters_per_actual_24h_ratio_of_sums": 4.803508482595686,
+      "mean_encounters_95ci_normal": [
+        1.0,
+        1.0
+      ],
+      "mean_elapsed_hours": 4.996348000000002,
+      "mean_tiles": 16.5752,
+      "mean_camps": 0.00305,
+      "mean_units_found": 0.00245,
+      "mean_battles": 1.0,
+      "mean_successful_escapes": 0.0,
+      "faint_fraction": 0.01205,
+      "early_retreat_fraction": 0.98795,
+      "encounter_min": 1,
+      "encounter_max": 1,
+      "outcomes": {
+        "Retreat": 19759,
+        "Faint": 227,
+        "FaintAtEntry": 14
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    },
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 72,
+      "all_nine_stats": 20,
+      "region": "W1",
+      "policy": "match_no_card",
+      "camp_before_rounding_to_zero": false,
+      "encounter_probability_per_attempt": 0.049586776859504134,
+      "mean_encounters": 12.509,
+      "encounters_per_planned_24h": 4.169666666666667,
+      "encounters_per_actual_24h_ratio_of_sums": 4.391359519694336,
+      "mean_encounters_95ci_normal": [
+        12.466392891839469,
+        12.551607108160532
+      ],
+      "mean_elapsed_hours": 68.36516086956523,
+      "mean_tiles": 243.79755,
+      "mean_camps": 0.8144,
+      "mean_units_found": 3.79595,
+      "mean_battles": 12.509,
+      "mean_successful_escapes": 0.0,
+      "faint_fraction": 0.1856,
+      "early_retreat_fraction": 0.0,
+      "encounter_min": 3,
+      "encounter_max": 25,
+      "outcomes": {
+        "FaintAtEntry": 3712,
+        "TimedReturn": 16288
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    },
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 72,
+      "all_nine_stats": 20,
+      "region": "W1",
+      "policy": "match_no_card",
+      "camp_before_rounding_to_zero": true,
+      "encounter_probability_per_attempt": 0.049586776859504134,
+      "mean_encounters": 12.96925,
+      "encounters_per_planned_24h": 4.323083333333333,
+      "encounters_per_actual_24h_ratio_of_sums": 4.323083333333333,
+      "mean_encounters_95ci_normal": [
+        12.928118605349,
+        13.010381394651
+      ],
+      "mean_elapsed_hours": 72.0,
+      "mean_tiles": 253.57715,
+      "mean_camps": 1.0,
+      "mean_units_found": 3.946,
+      "mean_battles": 12.96925,
+      "mean_successful_escapes": 0.0,
+      "faint_fraction": 0.0,
+      "early_retreat_fraction": 0.0,
+      "encounter_min": 3,
+      "encounter_max": 24,
+      "outcomes": {
+        "TimedReturn": 20000
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    },
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 72,
+      "all_nine_stats": 100,
+      "region": "W1",
+      "policy": "match_no_card",
+      "camp_before_rounding_to_zero": false,
+      "encounter_probability_per_attempt": 0.024896265560165973,
+      "mean_encounters": 14.1229,
+      "encounters_per_planned_24h": 4.707633333333333,
+      "encounters_per_actual_24h_ratio_of_sums": 4.707633333333333,
+      "mean_encounters_95ci_normal": [
+        14.080650154681955,
+        14.165149845318044
+      ],
+      "mean_elapsed_hours": 72.0,
+      "mean_tiles": 566.19375,
+      "mean_camps": 0.0,
+      "mean_units_found": 22.3909,
+      "mean_battles": 14.1229,
+      "mean_successful_escapes": 0.0,
+      "faint_fraction": 0.0,
+      "early_retreat_fraction": 0.0,
+      "encounter_min": 4,
+      "encounter_max": 28,
+      "outcomes": {
+        "TimedReturn": 20000
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    },
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 96,
+      "all_nine_stats": 10,
+      "region": "W1",
+      "policy": "ideal_no_damage",
+      "camp_before_rounding_to_zero": false,
+      "encounter_probability_per_attempt": 0.056603773584905655,
+      "mean_encounters": 16.55505,
+      "encounters_per_planned_24h": 4.1387625,
+      "encounters_per_actual_24h_ratio_of_sums": 4.138762500000003,
+      "mean_encounters_95ci_normal": [
+        16.508381341317058,
+        16.601718658682945
+      ],
+      "mean_elapsed_hours": 95.99999999999994,
+      "mean_tiles": 280.108,
+      "mean_camps": 2.0014,
+      "mean_units_found": 3.507,
+      "mean_battles": 16.55505,
+      "mean_successful_escapes": 0.0,
+      "faint_fraction": 0.0,
+      "early_retreat_fraction": 0.0,
+      "encounter_min": 5,
+      "encounter_max": 31,
+      "outcomes": {
+        "TimedReturn": 20000
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    },
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 96,
+      "all_nine_stats": 10,
+      "region": "W1",
+      "policy": "match_no_card",
+      "camp_before_rounding_to_zero": false,
+      "encounter_probability_per_attempt": 0.056603773584905655,
+      "mean_encounters": 1.0,
+      "encounters_per_planned_24h": 0.25,
+      "encounters_per_actual_24h_ratio_of_sums": 4.78704434318959,
+      "mean_encounters_95ci_normal": [
+        1.0,
+        1.0
+      ],
+      "mean_elapsed_hours": 5.013532000000001,
+      "mean_tiles": 16.65055,
+      "mean_camps": 0.0029,
+      "mean_units_found": 0.2131,
+      "mean_battles": 1.0,
+      "mean_successful_escapes": 0.0,
+      "faint_fraction": 0.0122,
+      "early_retreat_fraction": 0.9878,
+      "encounter_min": 1,
+      "encounter_max": 1,
+      "outcomes": {
+        "Retreat": 19756,
+        "Faint": 224,
+        "FaintAtEntry": 20
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    },
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 96,
+      "all_nine_stats": 10,
+      "region": "W1",
+      "policy": "escape_first",
+      "camp_before_rounding_to_zero": false,
+      "encounter_probability_per_attempt": 0.056603773584905655,
+      "mean_encounters": 1.24845,
+      "encounters_per_planned_24h": 0.3121125,
+      "encounters_per_actual_24h_ratio_of_sums": 4.706703260116325,
+      "mean_encounters_95ci_normal": [
+        1.2406994671108496,
+        1.2562005328891506
+      ],
+      "mean_elapsed_hours": 6.3659845000000015,
+      "mean_tiles": 20.84155,
+      "mean_camps": 0.00865,
+      "mean_units_found": 0.26345,
+      "mean_battles": 1.0,
+      "mean_successful_escapes": 0.24845,
+      "faint_fraction": 0.02615,
+      "early_retreat_fraction": 0.97385,
+      "encounter_min": 1,
+      "encounter_max": 7,
+      "outcomes": {
+        "Retreat": 19477,
+        "Faint": 485,
+        "FaintAtEntry": 38
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    },
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 96,
+      "all_nine_stats": 10,
+      "region": "W1",
+      "policy": "first_turn_222",
+      "camp_before_rounding_to_zero": false,
+      "encounter_probability_per_attempt": 0.056603773584905655,
+      "mean_encounters": 1.0987,
+      "encounters_per_planned_24h": 0.274675,
+      "encounters_per_actual_24h_ratio_of_sums": 4.7854732770786255,
+      "mean_encounters_95ci_normal": [
+        1.0945639178509636,
+        1.1028360821490364
+      ],
+      "mean_elapsed_hours": 5.510176000000001,
+      "mean_tiles": 18.2874,
+      "mean_camps": 0.00375,
+      "mean_units_found": 0.2317,
+      "mean_battles": 1.0987,
+      "mean_successful_escapes": 0.0,
+      "faint_fraction": 0.01265,
+      "early_retreat_fraction": 0.98735,
+      "encounter_min": 1,
+      "encounter_max": 3,
+      "outcomes": {
+        "Retreat": 19747,
+        "Faint": 229,
+        "FaintAtEntry": 24
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    },
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 96,
+      "all_nine_stats": 10,
+      "region": "E2",
+      "policy": "match_no_card",
+      "camp_before_rounding_to_zero": false,
+      "encounter_probability_per_attempt": 0.056603773584905655,
+      "mean_encounters": 5.2197,
+      "encounters_per_planned_24h": 1.304925,
+      "encounters_per_actual_24h_ratio_of_sums": 4.627545407074527,
+      "mean_encounters_95ci_normal": [
+        5.190301120838073,
+        5.249098879161926
+      ],
+      "mean_elapsed_hours": 27.07111199999997,
+      "mean_tiles": 86.6688,
+      "mean_camps": 0.17515,
+      "mean_units_found": 0.20845,
+      "mean_battles": 5.2197,
+      "mean_successful_escapes": 0.0,
+      "faint_fraction": 0.63105,
+      "early_retreat_fraction": 0.36895,
+      "encounter_min": 1,
+      "encounter_max": 17,
+      "outcomes": {
+        "Faint": 11706,
+        "Retreat": 7379,
+        "FaintAtEntry": 915
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    },
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 96,
+      "all_nine_stats": 10,
+      "region": "S2",
+      "policy": "match_no_card",
+      "camp_before_rounding_to_zero": false,
+      "encounter_probability_per_attempt": 0.056603773584905655,
+      "mean_encounters": 1.0,
+      "encounters_per_planned_24h": 0.25,
+      "encounters_per_actual_24h_ratio_of_sums": 4.803508482595686,
+      "mean_encounters_95ci_normal": [
+        1.0,
+        1.0
+      ],
+      "mean_elapsed_hours": 4.996348000000002,
+      "mean_tiles": 16.5752,
+      "mean_camps": 0.00305,
+      "mean_units_found": 0.00245,
+      "mean_battles": 1.0,
+      "mean_successful_escapes": 0.0,
+      "faint_fraction": 0.01205,
+      "early_retreat_fraction": 0.98795,
+      "encounter_min": 1,
+      "encounter_max": 1,
+      "outcomes": {
+        "Retreat": 19759,
+        "Faint": 227,
+        "FaintAtEntry": 14
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    },
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 96,
+      "all_nine_stats": 20,
+      "region": "W1",
+      "policy": "match_no_card",
+      "camp_before_rounding_to_zero": false,
+      "encounter_probability_per_attempt": 0.049586776859504134,
+      "mean_encounters": 16.41385,
+      "encounters_per_planned_24h": 4.1034625,
+      "encounters_per_actual_24h_ratio_of_sums": 4.481048691917074,
+      "mean_encounters_95ci_normal": [
+        16.355430710437357,
+        16.472269289562643
+      ],
+      "mean_elapsed_hours": 87.91076086956524,
+      "mean_tiles": 318.80615,
+      "mean_camps": 0.8144,
+      "mean_units_found": 4.94445,
+      "mean_battles": 16.41385,
+      "mean_successful_escapes": 0.0,
+      "faint_fraction": 0.1856,
+      "early_retreat_fraction": 0.0,
+      "encounter_min": 3,
+      "encounter_max": 31,
+      "outcomes": {
+        "FaintAtEntry": 3712,
+        "TimedReturn": 16288
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    },
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 96,
+      "all_nine_stats": 20,
+      "region": "W1",
+      "policy": "match_no_card",
+      "camp_before_rounding_to_zero": true,
+      "encounter_probability_per_attempt": 0.049586776859504134,
+      "mean_encounters": 17.7674,
+      "encounters_per_planned_24h": 4.44185,
+      "encounters_per_actual_24h_ratio_of_sums": 4.44185,
+      "mean_encounters_95ci_normal": [
+        17.719529244393666,
+        17.81527075560633
+      ],
+      "mean_elapsed_hours": 96.0,
+      "mean_tiles": 345.6607,
+      "mean_camps": 1.0,
+      "mean_units_found": 5.3626,
+      "mean_battles": 17.7674,
+      "mean_successful_escapes": 0.0,
+      "faint_fraction": 0.0,
+      "early_retreat_fraction": 0.0,
+      "encounter_min": 5,
+      "encounter_max": 31,
+      "outcomes": {
+        "TimedReturn": 20000
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    },
+    {
+      "seed_count": 20000,
+      "seeds_inclusive": [
+        1,
+        20000
+      ],
+      "planned_hours": 96,
+      "all_nine_stats": 100,
+      "region": "W1",
+      "policy": "match_no_card",
+      "camp_before_rounding_to_zero": false,
+      "encounter_probability_per_attempt": 0.024896265560165973,
+      "mean_encounters": 18.9382,
+      "encounters_per_planned_24h": 4.73455,
+      "encounters_per_actual_24h_ratio_of_sums": 4.734550000000001,
+      "mean_encounters_95ci_normal": [
+        18.88930516281205,
+        18.987094837187946
+      ],
+      "mean_elapsed_hours": 95.99999999999997,
+      "mean_tiles": 754.0496,
+      "mean_camps": 0.0,
+      "mean_units_found": 29.7919,
+      "mean_battles": 18.9382,
+      "mean_successful_escapes": 0.0,
+      "faint_fraction": 0.0,
+      "early_retreat_fraction": 0.0,
+      "encounter_min": 7,
+      "encounter_max": 33,
+      "outcomes": {
+        "TimedReturn": 20000
+      },
+      "limitation": "Independent Python reference; not Unity execution, not natural-growth reachability. Ideal rows suppress both turn damage and zero-entry faint solely to isolate the scheduler. first_turn_222 is a fresh use in each battle, because card use resets per encounter."
+    }
+  ]
+}

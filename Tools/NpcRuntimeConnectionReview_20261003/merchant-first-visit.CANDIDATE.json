@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_MERCHANT_FIRST_VISIT",
+  "npcId": "NPC_MERCHANT",
+  "activityId": "ACT_VISIT_MERCHANT",
+  "openingNodeId": "N_MERCHANT_FIRST_VISIT_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": true,
+  "completionGlobalTagId": "TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED",
+  "nodes": [
+    {
+      "nodeId": "N_MERCHANT_FIRST_VISIT_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "가게 앞에는 천 몇 장이 펼쳐져 있다. 루디아가 물건을 고른 주민에게 거스름돈을 건넨다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "LOCAL:resident",
+          "speakerLabel": "주민",
+          "text": "그럼 또 올게요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "네. 찾으시던 푸른 실도 들어오면 알려드릴게요."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "주민이 고개를 끄덕이고 떠난다. 당신이 가게 안으로 들어서며 인사한다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "안녕하세요."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "루디아가 고개를 들고 밝게 인사를 받는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "어서 와. 천천히 둘러봐."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "찾는 게 있으면 말해주고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_FIRST_VISIT_CHOICE"
+    },
+    {
+      "nodeId": "N_MERCHANT_FIRST_VISIT_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_MERCHANT_FIRST_VISIT_LOCAL_CLOTH",
+          "text": "저 천은 마을에서 만든 건가요?",
+          "nextNodeId": "N_MERCHANT_FIRST_VISIT_REPLY_01"
+        },
+        {
+          "choiceId": "CH_MERCHANT_FIRST_VISIT_BROWSE",
+          "text": "살 건 아직 못 정했어요. 조금 둘러볼게요.",
+          "nextNodeId": "N_MERCHANT_FIRST_VISIT_REPLY_02"
+        },
+        {
+          "choiceId": "CH_MERCHANT_FIRST_VISIT_REQUEST_ITEM",
+          "text": "지금 없는 물건도 부탁드릴 수 있어요?",
+          "nextNodeId": "N_MERCHANT_FIRST_VISIT_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_MERCHANT_FIRST_VISIT_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "저 천은 마을에서 만든 건가요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "응. 마을에서 짠 걸 맡아 팔고 있어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "가까이서 봐도 돼. 색이 잘 나왔더라."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_MERCHANT_FIRST_VISIT_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "살 건 아직 못 정했어요. 조금 둘러볼게요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "그래. 꼭 사야 하는 건 아니니까."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "궁금한 게 생기면 물어봐."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_MERCHANT_FIRST_VISIT_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "지금 없는 물건도 부탁드릴 수 있어요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "응. 어떤 걸 찾는지 말해주면 알아볼게."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "구할 수 있는지는 먼저 확인해봐야 하고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_MERCHANT_FIRST_VISIT_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "루디아는 더 말을 붙이지 않고, 당신이 가게를 둘러볼 시간을 준다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "title": "구경도 손님",
+    "stableIdApprovalStatus": "CANDIDATE_ONLY_NOT_OWNER_ADOPTED_NOT_REGISTERED",
+    "contentApprovalStatus": "OWNER_APPROVED_CONTENT_LOCK_20260930",
+    "sourceLabel": "LYDIA-F",
+    "sourceIndexSha256": "0b7d7e930a20b79b4e33bbdbf5dbdb455c8fb925a1fb094cf29f9a14408d8021",
+    "sourceApprovalPages": [
+      602
+    ],
+    "productionEnabled": false,
+    "requiresIndependentPromotionAfterOwnerIdAdoption": true,
+    "presentationLocalSpeakerKeys": [
+      "LOCAL:resident"
+    ],
+    "localSpeakerKeyContract": "LOCAL:resident is a scene-local display role, never an NPC registry, relation, memory or Save identity.",
+    "requiredContext": "Actual first general conversation after onboarding, Stage 0, NPC present/not urgent, authored setting true. No inferred past history.",
+    "saveVersionChange": false
+  }
+}

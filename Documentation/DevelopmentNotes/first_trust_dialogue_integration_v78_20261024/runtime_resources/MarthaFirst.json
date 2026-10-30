@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_MARTHA_TRUST_01",
+  "npcId": "NPC_INNKEEPER",
+  "handoverSceneId": "DLG_INNKEEPER_TRUST_01_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "마르다",
+          "text": "식탁에 산딸기를 조금 곁들이고 싶은데, 자꾸 부엌에서 손이 묶이네."
+        },
+        {
+          "speaker": "마르다",
+          "text": "동쪽 숲길에 가게 되면 작은 바구니 하나 분량만 모아다 줄래?"
+        },
+        {
+          "speaker": "마르다",
+          "text": "작은 접시에 나눠놓으려고. 먹고 싶은 사람들이 조금씩 집어 가게."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "동쪽 숲길 · 산딸기 1작은 바구니 분량"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n산딸기 1작은 바구니 분량이 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n산딸기 1작은 바구니 분량"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "산딸기, 작은 바구니 하나 분량만큼 모았어요."
+        },
+        {
+          "speaker": "마르다",
+          "text": "가져왔구나. 여기 그릇 옆에 놓아주렴."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "마르다가 받은 산딸기를 살펴, 손질할 그릇에 옮긴다."
+        },
+        {
+          "speaker": "마르다",
+          "text": "이만하면 작은 접시 몇 개는 내겠네."
+        },
+        {
+          "speaker": "마르다",
+          "text": "고마워. 덕분에 식탁에 하나 더 놓을 수 있겠다."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "마르다의 기본수업을 새 계획에 넣을 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "작은 접시 한 몫",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v77",
+    "approvedSourceSha256": "88718c347e9c2420bdcfb0348b1ba2aee538829185441b451376ef9bb4c6ab90",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\first_trust_dialogue_integration_v78_20261024\\approved_first12.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

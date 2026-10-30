@@ -1,0 +1,15 @@
+#if UNITY_EDITOR
+using System;using System.IO;using System.Reflection;using UnityEditor;using UnityEngine;using UDT3.State;using UDT3.Runtime;using UDT3.ExplorationPreview;
+public static class VillageEntryV50 {
+public static void Execute(){int checks=0;try{if(Application.productName!="VillageEntryV50"||!Application.dataPath.Replace('\\','/').StartsWith("D:/Temp/UDT3TrustQuestAudit_20261020/"))throw new Exception("Wrong clone");
+var ids=new[]{PreviewMapId.WestPasture,PreviewMapId.EastPasture,PreviewMapId.SouthPasture,PreviewMapId.EveningStarPath};var expected=new[]{new Vector2Int(37,12),new Vector2Int(2,12),new Vector2Int(20,21),new Vector2Int(20,2)};
+for(int n=0;n<ids.Length;n++){var tile=(Vector2Int)typeof(ManualExplorationSession).GetMethod("VillageEntryTile",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{ids[n]});if(tile!=expected[n]||!ExplorationPreviewMap.IsWalkable(ids[n],tile.x,tile.y,3))throw new Exception("Wrong entry "+ids[n]);checks++;}
+var fixture=File.ReadAllText("N:/개인/0게임개발/UDT3/output/remaining_maps_v42_20261022/visual_evidence_20261022_051551/initial_fixture_save.json");if(!RunStateJsonSerializer.TryDeserialize(fixture,out var run))throw new Exception("Fixture");
+var flags=BindingFlags.Instance|BindingFlags.NonPublic;typeof(RunState).GetField("explorationProgress",flags).SetValue(run,new ExplorationProgressState());
+if(!ManualExplorationSession.Begin(run,0,72,out var why))throw new Exception("Begin "+why);var map=run.ExplorationProgress.MapState;if(map.Field!=PreviewMapId.EastPasture||map.TileX!=2||map.TileY!=12||run.ExplorationProgress.ElapsedHours!=0||run.ExplorationProgress.MovedTiles!=0)throw new Exception("Actual Begin entry/time");checks++;
+if(!RunStateJsonSerializer.TrySerialize(run,out var json)||!RunStateJsonSerializer.TryDeserialize(json,out var resumed)||resumed.ExplorationProgress.MapState.TileX!=2)throw new Exception("Resume position");checks++;
+if(!RunStateJsonSerializer.TryDeserialize(fixture,out var old)||old.ExplorationProgress.MapState.TileX!=0)throw new Exception("Old saved position changed");checks++;
+File.WriteAllText("N:/개인/0게임개발/UDT3/output/village_entry_spawn_v50_20261023/result.json","{\"pass\":true,\"checks\":"+checks+",\"scope\":\"EditMode four-direction helper, actual E2 Begin, save roundtrip and old position; no rendered UI\"}");EditorApplication.Exit(0);
+}catch(Exception e){File.WriteAllText("N:/개인/0게임개발/UDT3/output/village_entry_spawn_v50_20261023/error.txt",e.ToString());EditorApplication.Exit(1);}}
+}
+#endif

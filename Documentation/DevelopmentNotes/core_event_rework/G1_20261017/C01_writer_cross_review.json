@@ -1,0 +1,294 @@
+{
+  "schemaVersion": "G1.C01_writer_cross_review.v1",
+  "date": "2026-10-17",
+  "status": "CROSS_REVIEW_COMPLETE_FOR_DRAFT_STRUCTURE_NOT_CANON_COMPLETION",
+  "sources": [
+    "C01_review_draft.json",
+    "story_cast_blueprint.json",
+    "game_blueprint.json"
+  ],
+  "perspective": "소설 작가: 인과·인물 욕구·실제 행동·자료의 결론 한계·주인공 내면을 검토. 게임 기획 문맥과의 접합도 대조.",
+  "mainVerdict": "G1은 C01 전체 원고와 사건·인물·판정·보상의 구조를 검토할 수 있는 제작본이다. 범행·C11 물증의 최종 인과가 닫힌 새 정본은 아니다. 구조 승인과 개별 사실·수치 승인을 구분하면 제출 가능하다.",
+  "appliedCorrections": [
+    {
+      "id": "FIX_END03",
+      "problem": "공통 흙투성이 손은 전령 경로의 미수행 손작업을 가정할 수 있다.",
+      "resolution": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.",
+      "scope": "closing 및 전체 28경로, 정적 글자검산 갱신"
+    },
+    {
+      "id": "FIX_COMMIT",
+      "problem": "C01 원고의 일괄 완료 commit과 게임 설계의 첫 실제 수행 commit이 달랐다.",
+      "resolution": "선택의도 저장→첫 실제 수행 때 책임/방법1회→실제 행동·이름 인지·장면 완료 별도 기록. 완료 경로의 record_on_scene_completion은 총 스냅샷이다.",
+      "scope": "C01 route_contract"
+    },
+    {
+      "id": "FIX_WORK_SCOPE",
+      "problem": "수문 Deep 핀·가이드 수행 범위가 제작 지시에만 있으면 추가 행동의 합의가 약하다.",
+      "resolution": "방법 선택 전 실제 대사에서 걸린 것 제거와 수문 움직임 회복을 작업 범위로 제시. 사전 허용 공구 사용/기존 위치 정렬만 포함.",
+      "scope": "A_SETUP 및 tool_and_material_permission"
+    },
+    {
+      "id": "FIX_D_P_FAIRNESS",
+      "problem": "여기 서면 뒤가 좁다는 대사가 P의 첫 정지를 잘못한 행동처럼 읽히게 했다.",
+      "resolution": "첫 수레가 안전하게 멈춘 뒤 두 번째 수레가 새로 도착한다. 운전자는 같은 대기 범위를 확인하고 플레이어가 늘어난 흐름에 맞춰 대기를 이어 잡는다.",
+      "scope": "D_P02·D_P03, 해당이름2경로, 전체28경로 자료와 정적 검산"
+    }
+  ],
+  "checks": [
+    {
+      "id": "C01_END_NO_UNPERFORMED_HANDWORK",
+      "result": "PASS",
+      "evidence": "전령의 미수행 손작업을 공통 마무리에 넣지 않는다. 모든 28경로에 새 끝문장을 적용했다."
+    },
+    {
+      "id": "C01_END_IN_ALL_ROUTES",
+      "result": "PASS",
+      "evidence": "재생 경로와 제작 블록이 같은 끝문장을 사용한다."
+    },
+    {
+      "id": "C01_COMMON_AXIS",
+      "result": "PASS",
+      "evidence": "C01 네 책임은 동일한 상황축 1회 후보 관찰. 원래 S/N·T/F 자료의 재라벨은 금지한다."
+    },
+    {
+      "id": "C01_ROUTE_COUNT",
+      "result": "PASS",
+      "evidence": "장인6·수호4·상인2·전령2 결과에 이름2상태."
+    },
+    {
+      "id": "SOURCE_EVENT_TRACEABILITY",
+      "result": "PASS",
+      "evidence": "두 설계안의 C01~C18 기능 인덱스가 일치한다. 18개를 실제 독립 이벤트수로 확정하지 않는다."
+    },
+    {
+      "id": "NONDAGNOSTIC_SCOPE",
+      "result": "PASS",
+      "evidence": "C09/C12/C18 비직업 점수와 C18 실제행동 성찰이 같은 신규 REVIEW 범위다."
+    },
+    {
+      "id": "C11_PENDING_IS_EXPLICIT",
+      "result": "PASS",
+      "evidence": "원자료 구성을 검토 후보로 명시한다. 실제 수량·단위·날짜·원본 출처가 확정된 것으로 판단하지 않는다."
+    },
+    {
+      "id": "C01_COMMIT_SCOPE",
+      "result": "PASS",
+      "evidence": "선택의도·첫 실제 수행의 관찰·실제 행동 완료·장면 완료·인지·후속 반환을 분리했다."
+    },
+    {
+      "id": "C01_DEFAULT_REWARD_COMPARISON",
+      "result": "PASS",
+      "evidence": "C01 비교본만 새 지급0. 전체 사건의 보상 NONE 원칙을 확정하는 뜻은 아니다."
+    },
+    {
+      "id": "C01_D_P_NO_MISTAKE_HIERARCHY",
+      "result": "PASS",
+      "evidence": "첫 수레는 안전하게 정지한 채 두 번째 수레의 새 도착이 추가 조정의 원인이다. P의 실수 수정이나 낮은 안전 등급으로 읽히게 하지 않는다."
+    }
+  ],
+  "c01StaticAfterCorrection": {
+    "scope": "원고·분기·표시 텍스트·기록의 정적 검산. 게임 실행·시간·사용자 재미 검증은 미수행.",
+    "opening_reading_units": 8,
+    "responsibility_text_characters": {
+      "A": 10,
+      "B": 11,
+      "C": 13,
+      "D": 15
+    },
+    "responsibility_combined_characters": 49,
+    "route_reading_range": [
+      19,
+      21
+    ],
+    "route_minimum_input_range": [
+      21,
+      23
+    ],
+    "route_characters_range": [
+      541,
+      652
+    ],
+    "comparison": {
+      "current_opening_static_units": 25,
+      "draft_opening_static_units": 8,
+      "current_responsibility_characters": 203,
+      "draft_responsibility_characters": 49,
+      "warning": "신구 수치는 모두 정적 추정이며 실측 속도나 재미 개선의 증거가 아니다. 기존 잘게 나뉜 확인 방식과 새 표시 계약은 다르므로 WF03에서 실제 입력과 이해를 검증한다."
+    },
+    "writer_review": [
+      {
+        "item": "가이오 욕구",
+        "judgement": "PASS_DRAFT",
+        "evidence": "수레를 잡고 급히 통행을 재개하지 않으며, 다음 생활에서 출발 전 길 확인으로 변한다."
+      },
+      {
+        "item": "친구 주도권",
+        "judgement": "PASS_DRAFT",
+        "evidence": "세 친구는 이미 자기 몫을 움직이고 플레이어는 하나를 더한다. 고숙련에서도 다른 사람의 몫이 필요하다."
+      },
+      {
+        "item": "선택 존중",
+        "judgement": "PASS_DRAFT",
+        "evidence": "결과·칭찬·회상은 실제 맡은 책임과 수행 수준을 따르며 전체 복구를 플레이어 혼자에게 귀속하지 않는다."
+      },
+      {
+        "item": "이름 주제",
+        "judgement": "PASS_DRAFT",
+        "evidence": "돌벽 해설 반복 대신 사건 뒤 이름을 실제로 불러 준다. 모든 이름 미인지 상태는 근거 있는 소개를 거친다."
+      }
+    ],
+    "designer_review": [
+      {
+        "item": "첫 결정 진입",
+        "judgement": "PASS_STATIC_TARGET",
+        "evidence": "8필수 읽기 단위, 4짧은 행동 버튼. 실제 UI의 표시·선택 이해는 미검증."
+      },
+      {
+        "item": "방법 장면 차이",
+        "judgement": "PASS_DRAFT_WITH_PLAYTEST_REQUIRED",
+        "evidence": "J는 범위·순서를 먼저 정하고 P는 첫 수행 이후 실제 상태에 맞춰 다음 작업을 조정한다. 같은 정보·안전·성과 접근을 유지한다."
+      },
+      {
+        "item": "능력 보람",
+        "judgement": "PASS_DRAFT_WITH_VISUAL_VERIFICATION_REQUIRED",
+        "evidence": "가지 제거·한번 개폐·받침 돌을 눈으로 구별한다. 별도 무료 추가 예/아니오를 없앤다."
+      },
+      {
+        "item": "후속 반환",
+        "judgement": "PASS_DRAFT_NOT_IMPLEMENTED",
+        "evidence": "7역할×실제깊이 콜백과 4미확인 대안을 직접 작성했다. 실제 생활 진입 연결은 WF03/WF05."
+      }
+    ],
+    "structural_checks": {
+      "full_routes": "PASS_28",
+      "role_method_outcomes": "PASS_14",
+      "opening_units": "PASS_8",
+      "method_pairs": "PASS_4",
+      "actual_action_disjoint": "PASS",
+      "callback_coverage": "PASS_7",
+      "user_text_preservation": "PASS_8_EXACT"
+    }
+  },
+  "approveableAtG1": [
+    {
+      "scope": "C01 원고와 표시 계약",
+      "canApprove": "8읽기 진입, 네 책임, 공통 JP 방법 장면, 같은 작업의 숙련 표현, 실제 성과와 이름 반응, 7후속 반응의 문안과 구조.",
+      "doesNotApprove": "재주16/28·체력16의 정상 성장 도달 가능성, Unity 실제 표시/재미, 전체 능력 자동화, 지급 신설"
+    },
+    {
+      "scope": "사건 구성 방향",
+      "canApprove": "C09/C12 관계·해석, C18 실제 행동 성찰로 분리하고 C10~C12는 계절을 지나는 한 조사 에피소드로 연결하는 방향.",
+      "doesNotApprove": "최종 발생수16·정확 반월 슬롯·활동차감·진단 자료 최종량·구버전 이주"
+    },
+    {
+      "scope": "인물과 정보",
+      "canApprove": "13NPC와 세 친구의 욕구·두려움·다른 압력 반응·직접 관찰과 출처 있는 전달의 인지 계약.",
+      "doesNotApprove": "아직 미작성 장면을 실제 경험한 것으로 회상하거나 모든 친구 성장 장면이 이미 접합되었다고 선언하는 것"
+    },
+    {
+      "scope": "조사 인과 제작 원칙",
+      "canApprove": "공식 기록과 실제 현장·해석·작가용 범행을 구별하고 대안 가설을 검사하는 방법.",
+      "doesNotApprove": "미정 actor·물증·날짜를 확정 정본으로 쓰거나 모든 훼손을 하타에게 귀속하는 것"
+    },
+    {
+      "scope": "분류·보상 구조",
+      "canApprove": "실제 책임·방법 관찰을 별도로 기록하고 자료 부족을 결과에서 표시하며, 사건 성과와 이후 생활 반환을 먼저 설계.",
+      "doesNotApprove": "56기회/13관찰의 최종 채택, 양극 문맥의 적합성, 강한4글자 판정 수치, 새로운 경제 총량"
+    }
+  ],
+  "mustRemainPendingInG1": [
+    {
+      "id": "P_C11_ARTIFACTS",
+      "severity": "P0_FOR_C11_PRODUCTION",
+      "missing": "동일 대상·단위·기간을 검증할 원자료, 한 사람 몫 수량, 정정/지급/분리/접수의 상대 순서와 독립 출처.",
+      "meaning": "현재 완료한 것은 최소자료 구성 제안과 검증 경계. 숫자 퍼즐과 확정 모순 대사 제작의 최종 인과 검수는 미완료.",
+      "nextConcreteOutput": "대표 C11 원고에서 A~E의 실제 내용을 짧은 물증으로 작성하고 추방·예비·오류 가설을 반박하거나 살아 있게 유지한다."
+    },
+    {
+      "id": "P_CASE_ACTORS",
+      "severity": "P0_FOR_MAIN_CAUSAL_CLOSURE",
+      "missing": "C05 라벨, C06/C07 과거 자료, C08 절단, C14 도난, C17 손실, C19 이름 삭제의 개별 행위자·동기·접근·시점·예방 우회.",
+      "meaning": "하타의 과거 삭제 관여와 현재 진실 억압 큰 줄기만으로 각 행위를 증명하지 않는다. 새 인과 후보는 NEW_DESIGN_DRAFT이며 승인 사실이 아니다.",
+      "nextConcreteOutput": "각 사건에 한 줄 작가용 실제 원인과 남는 공개 흔적을 먼저 작성. 이후 원고에서 해당 흔적의 생존과 등장 순서를 검증."
+    },
+    {
+      "id": "P_SCHEDULE",
+      "severity": "P1",
+      "missing": "C10~C12 세 장면의 해금·생활 복귀·최종 반월 슬롯과 C13/C17 이동 영향.",
+      "meaning": "에피소드 병합은 같은 날 세 장면으로 압축한다는 뜻이 아니다. 기존 슬롯의 활동/기억/자료를 단순합산하지 않는다.",
+      "nextConcreteOutput": "달력과 축제·NPC인지의 실제 배치표 검산"
+    },
+    {
+      "id": "P_C18_INTENT",
+      "severity": "P1",
+      "missing": "실제 행동 플래그와 C18 원고·C19 성찰 회수의 접합.",
+      "meaning": "높은 직업 점수로 보호의 진짜 이유를 발명하지 않는다. PROTECT_ONLY/BOTH/SELF_ONLY/ASK/NONE은 지금의 행위와 감각을 표현하는 후보다.",
+      "nextConcreteOutput": "C18 전체 분기에서 자동 연출과 명시 선택을 구별하고 각각의 실제 기억 selector를 붙인다."
+    },
+    {
+      "id": "P_C01_REACHABILITY",
+      "severity": "P1_FOR_PROTOTYPE_TARGETS",
+      "missing": "C01 전24활동에서16/28문턱의 정상 도달 가능성.",
+      "meaning": "28경로는 작성된 원고 조합이며 정상 플레이에서 전부 접근 가능하다는 주장이 아니다. 수치는 비교용 미승인 튜닝값.",
+      "nextConcreteOutput": "육성 검산 결과에 따라 낮은 문턱 또는 후속 재사용 Deep 등의 후보를 비교한다."
+    }
+  ],
+  "writerChallengesForNextManuscripts": [
+    {
+      "id": "CH_C03_EXTRA_JOB",
+      "priority": "P1",
+      "finding": "C03 연금술사의 새 신호 시제품은 음악 현장에 왜 새로운 물건이 꼭 필요한지 아직 약하다. 네 번째 직업 슬롯을 채우는 작업으로 읽힐 수 있다.",
+      "revisionTest": "로다의 기존 박자 신호로 해결할 수 없는 구체 사용 문제가 없으면 이 역할을 줄인다. 책임 수와 노출수는 새로 검산한다."
+    },
+    {
+      "id": "CH_TF_HUMANITY",
+      "priority": "P1",
+      "finding": "C02/C07/C13의 일관된 기준 대 사용자의 맥락은 여전히 사람을 안 보는 방식 대 배려하는 방식으로 읽힐 수 있다.",
+      "revisionTest": "양쪽이 같은 사람의 요구를 처음부터 알고 존중하는 실제 장면을 쓴다. 유저가 어느 쪽을 더 착하다고 읽으면 관찰을 제외하거나 문맥을 바꾼다."
+    },
+    {
+      "id": "CH_C11_VISIBLE_COMPLEXITY",
+      "priority": "P1",
+      "finding": "작가용 최소자료5종을 플레이어의 다섯 단계 제출 절차로 만들면 설명 과잉이 돌아온다.",
+      "revisionTest": "작가용 검증은 깊게 하되, 처음 화면에는 지금 비교할 두 자료와 같은 기간의 연결 근거만 보여 준다. 발견 후 다음 근거를 열어 요약을 반복하지 않는다. 자료 수 축소는 원자료 논리 검증을 생략하는 뜻이 아니다."
+    },
+    {
+      "id": "CH_FRIEND_JOIN",
+      "priority": "P1",
+      "finding": "story_cast의 FR_U1 우리야 부담 넘김 정확 대사는 현재 C01 완성 원고에 없다. B경로의 실제 협력은 있으나 가이오에게 부담을 넘기는 공통 장면은 미작성이다.",
+      "revisionTest": "FR_U1을 후속 접합 후보로 유지하고 현재 C01 memory에서 경험했다는 플래그를 쓰지 않는다. 필요하면 G1 수정에서 한 행동으로 접합하되 설명을 늘리지 않는다."
+    },
+    {
+      "id": "CH_LIFE_RETURN",
+      "priority": "P1",
+      "finding": "NPC가 지난 일을 감사 대사로만 말하면 현재의 생활 반환이 얇다.",
+      "revisionTest": "C01에서는 가이오가 출발 전 길 확인·소형 묶음 준비·오늘 정보 전달 행동을 실제로 하는 모습을 검증한다. 확인하지 않은 도착과 정비는 fallback을 쓴다."
+    },
+    {
+      "id": "CH_NPC_CONFLICT",
+      "priority": "P1",
+      "finding": "13NPC 욕구표의 차이는 충분하지만 후반 실제 비용과 충돌 대사는 아직 제작 전이다.",
+      "revisionTest": "같은 위기에서 한 명은 안전 범위, 한 명은 지연된 약속, 한 명은 사적 증언 보호를 요구하게 하되 주민 전체를 동일 비난 군중으로 만들지 않는다."
+    }
+  ],
+  "specificCompatibilityNotes": [
+    "C01 상인 원고는 작업 밧줄·널빤지와 기존 씨앗·생활물자의 목적지 운송을 함께 살렸다. game_blueprint의 작업물자 표현을 포함하는 구체화이며 성향별 총량/보상 차이는 없다.",
+    "C01 수호는 국소적인 받침과 표시이며 수레 길 재개를 보증하지 않는다. game_blueprint의 폭 안정화라는 표현도 한 지점의 지지 변화로 제한해야 한다.",
+    "C01 딥을 수행했더라도 타인이 하던 돌봄·통행·물자 작업의 성과는 그 사람의 몫이다. 이름 반응은 선택한 일을 직접 본 가이오만 쓴다.",
+    "C19/C20 비진단과 실제 지워진 사람의 생존, 익투스 정확2회, 이름 실명 비공개와 재각인 거절이 두 설계안에서 유지된다."
+  ],
+  "completionAccountingAdvice": {
+    "C01": "완성 원고·분기·기록의 정적 검수 완료로 제출 가능. G1 사용자 승인과 실제 플레이 검증은 별도.",
+    "WF01_03": "최소 인과자료 구성과 명시 미정의 구분을 제작본 완료로 기록할 수 있어도, 개별 범행·C11 물증의 정본 완료나 인과 전체 PASS로 표현하지 않는다.",
+    "approvalLabel": "전체 구조 승인 / C01 문안 승인 / 미정 사실·수치 유보를 나누어 기록해야 승인 범위를 정확히 유지할 수 있다."
+  },
+  "notClaimed": [
+    "전체 새 정본 완성",
+    "C11 정확 물증 확정",
+    "개별 범행 actor 확정",
+    "각 직업·성향 문맥의 최종 타당성",
+    "전28경로 정상 성장 접근",
+    "게임 실행·플레이 재미·저장/인지/보상 검증"
+  ]
+}

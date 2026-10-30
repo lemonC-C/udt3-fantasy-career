@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_SCRIBE_STAGE0_ROUTINE_D",
+  "npcId": "NPC_SCRIBE",
+  "activityId": "ACT_VISIT_SCRIBE",
+  "openingNodeId": "N_SCRIBE_STAGE0_ROUTINE_D_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_SCRIBE_FIRST_VISIT",
+  "situationTitle": "쓰지 않는 시간",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n바룩이 펜을 씻어 내려놓는다.\n오늘은 여기까지 쓰려고.\n손이 쉬어야 글씨도 덜 급해지네.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_SCRIBE_STAGE0_ROUTINE_D_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "바룩이 펜을 씻어 내려놓는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "오늘은 여기까지 쓰려고."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "손이 쉬어야 글씨도 덜 급해지네."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_D_CHOICE"
+    },
+    {
+      "nodeId": "N_SCRIBE_STAGE0_ROUTINE_D_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_SCRIBE_STAGE0_ROUTINE_D_OPTION_01",
+          "text": "지금은 기록 일을 마치신 건가요?",
+          "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_D_REPLY_01"
+        },
+        {
+          "choiceId": "CH_SCRIBE_STAGE0_ROUTINE_D_OPTION_02",
+          "text": "쉬면서는 뭘 보세요?",
+          "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_D_REPLY_02"
+        },
+        {
+          "choiceId": "CH_SCRIBE_STAGE0_ROUTINE_D_OPTION_03",
+          "text": "매일 기록할 일이 많아요?",
+          "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_D_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_SCRIBE_STAGE0_ROUTINE_D_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "지금은 기록 일을 마치신 건가요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "응. 오늘 옮기기로 한 글은 다 옮겼어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "남은 건 잉크가 마르면 묶어두면 되고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_SCRIBE_STAGE0_ROUTINE_D_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "쉬면서는 뭘 보세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "창밖을 보지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "창밖에는 페이지 번호가 없어서 좋군."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_SCRIBE_STAGE0_ROUTINE_D_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "매일 기록할 일이 많아요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "남길 만한 건 있어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "그렇다고 하루를 전부 글로 붙들지는 못해."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_SCRIBE_STAGE0_ROUTINE_D_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "바룩이 책 대신 창문 쪽으로 의자를 돌린다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "BARUCH-S0D",
+    "sourceTextSha256": "143d7f9c04c68ceb42c9e2f95259508b892b00c62d4a921b4040baa5d806137b",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

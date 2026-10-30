@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_TAILOR_STAGE0_ROUTINE_D",
+  "npcId": "NPC_TAILOR",
+  "activityId": "ACT_VISIT_TAILOR",
+  "openingNodeId": "N_TAILOR_STAGE0_ROUTINE_D_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_TAILOR_FIRST_VISIT",
+  "situationTitle": "실이 말을 안 들을 때",
+  "situationText": "사용 조건\nStage 0. Stage 0. 작업 구경·일상 질문. PC가 도구를 집거나 휴식을 지시하지 않는다.\n다비다가 꼬인 실을 손가락 사이에 느슨하게 펼쳐본다.\n오늘은 실이 제법 고집을 부리네.\n잡아당기면 더 엉키는 데가 있어.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_D_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "다비다가 꼬인 실을 손가락 사이에 느슨하게 펼쳐본다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "오늘은 실이 제법 고집을 부리네."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "잡아당기면 더 엉키는 데가 있어."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_D_CHOICE"
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_D_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_TAILOR_STAGE0_ROUTINE_D_OPTION_01",
+          "text": "엉킨 가운데부터 푸시는 거예요?",
+          "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_D_REPLY_01"
+        },
+        {
+          "choiceId": "CH_TAILOR_STAGE0_ROUTINE_D_OPTION_02",
+          "text": "자주 그러는 일이에요?",
+          "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_D_REPLY_02"
+        },
+        {
+          "choiceId": "CH_TAILOR_STAGE0_ROUTINE_D_OPTION_03",
+          "text": "저쪽 실들은 색이 정말 많네요.",
+          "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_D_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_D_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "엉킨 가운데부터 푸시는 거예요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "끝이 어디로 들어갔는지 먼저 찾아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "가운데부터 당기면 더 작게 뭉칠 때가 있거든."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_D_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "자주 그러는 일이에요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "가끔. 서두를 때 더 잘 꼬이는 것 같아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "실 탓만 할 수는 없겠네."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_D_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "저쪽 실들은 색이 정말 많네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "수선할 옷마다 조금씩 달라서 모였어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "비슷해 보여도 나란히 대면 차이가 나거든."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_D_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "다비다가 실 끝을 찾아 가볍게 풀고, 풀리지 않은 부분은 당기지 않은 채 내려놓는다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "TABITHA-S0D",
+    "sourceTextSha256": "51fc9ca65765de037308adbed8a1906c72eb7c0eebb1b28ed65cb4e38e086d2e",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

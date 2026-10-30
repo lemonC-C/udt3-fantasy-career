@@ -1,0 +1,246 @@
+﻿{
+  "version": "C01_DEMO_CONNECTION_MANUSCRIPT_REVIEW_V1",
+  "dateLocal": "2026-10-18 Asia/Seoul",
+  "status": "REVIEW_NOT_APPLIED_TO_UNITY",
+  "runtimeImportable": false,
+  "baseManuscript": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_Manuscript_Sequential_v2_20261018\\C01_sequential_manuscript_v2_REVIEW.json",
+  "baseManuscriptSha256": "1fe7a485b10d95ea7879895e86c5d87822c098e7c9354d36af5cea9c4ecd82c9",
+  "entryNarration": "집으로 돌아가는 길에 작은 새싹을 밟을 뻔했다.\n\n어? 그런데 새싹의 상태가?",
+  "entryPresentation": "기존 한 페이지 두 문단, 완독 후 다음1회",
+  "endingNarration": "아직 배울 게 많네...",
+  "endingThanks": "《우당탕원정대: 내 판타지 직업은?》\n데모를 플레이 해주셔서 감사합니다.\n정식버전을 위해 응원해주세요.",
+  "recoveryNarration": "기절 후 마을 사람에 의해 구조되어 여관에서 깨어났다.",
+  "recoveryLine": "깼구나. 마을 사람들이 데려다줬어. 더 돌아다니지 말고 푹 쉬어.",
+  "retreatNoticeHistorical": "후퇴 후 아무것도 할 수 없어 집으로 돌아왔다.",
+  "actions": [
+    {
+      "axis": 0,
+      "title": "낮게 들이받기",
+      "description": "새싹이 몸을 낮추고 달려든다."
+    },
+    {
+      "axis": 0,
+      "title": "뿌리 휘감기",
+      "description": "가느다란 뿌리가 발 앞으로 뻗어온다."
+    },
+    {
+      "axis": 1,
+      "title": "풀숲에 쏙 숨기",
+      "description": "새싹이 풀 사이로 숨어 움직임을 감춘다. 어디서 다시 튀어나올지 알기 어렵다."
+    },
+    {
+      "axis": 0,
+      "title": "몸통 밀어붙이기",
+      "description": "새싹이 온몸을 앞으로 기울이며 거리를 좁힌다."
+    },
+    {
+      "axis": 0,
+      "title": "뿌리 박고 버티기",
+      "description": "새싹이 뿌리를 단단히 박고 자리를 내주지 않는다."
+    },
+    {
+      "axis": 2,
+      "title": "잎을 바짝 세우기",
+      "description": "새싹이 잎을 세우고 씩씩거린다. 무언가를 지키려는 듯하지만 정확히는 알 수 없다."
+    },
+    {
+      "axis": 0,
+      "title": "낮게 들이받기",
+      "description": "새싹이 몸을 낮추고 달려든다."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "A_BASE",
+      "title": "물길 기본 회복",
+      "groups": [
+        "A_RESULT_BASE"
+      ],
+      "proof": "물의 정상 흐름과 남은 가지 표시. 가지 제거·수문 복구를 수행했다고 쓰지 않음."
+    },
+    {
+      "id": "A_BASIC",
+      "title": "굵은 가지 제거",
+      "groups": [
+        "A_FIRST_RESULT_AND_DISCOVERY",
+        "A_RESULT_BASIC"
+      ],
+      "proof": "큰 가지를 실제 제거함. 핀·가이드 정렬과 완전 개폐는 미수행."
+    },
+    {
+      "id": "A_DEEP",
+      "title": "같은 수문 움직임 회복",
+      "groups": [
+        "A_FIRST_RESULT_AND_DISCOVERY",
+        "A_RESULT_DEEP"
+      ],
+      "proof": "큰 가지 제거 후 기존 핀·가이드를 맞추고 한 번의 개폐를 실제 확인."
+    },
+    {
+      "id": "B_BASE",
+      "title": "기본 받침과 통행 표시",
+      "groups": [
+        "B_RESULT_BASE"
+      ],
+      "proof": "보행 구간을 받치고 표시. 수레 통행이 재개됐다고 쓰지 않음."
+    },
+    {
+      "id": "B_BASIC",
+      "title": "들돌로 추가 받침",
+      "groups": [
+        "B_RESULT_BASIC"
+      ],
+      "proof": "실제 들돌을 더 받침. 길 전체의 영구 안전이나 수레 통행을 보장하지 않음."
+    },
+    {
+      "id": "C_BASE",
+      "title": "필요한 짐 전달",
+      "groups": [
+        "C_RESULT_BASE"
+      ],
+      "proof": "짐을 나눠 보내는 성과. 큰 수레는 멈춘 채이며 작은 손수레로 전달."
+    },
+    {
+      "id": "D_BASE",
+      "title": "뒤 수레와 보행 안내",
+      "groups": [
+        "D_RESULT_BASE"
+      ],
+      "proof": "뒤 수레는 기다리고 사람은 안쪽으로 이동. 재개 시각은 미정."
+    }
+  ],
+  "changes": [
+    {
+      "target": "DemoFlow.endingNarration",
+      "old": "아직 준비가 부족해...",
+      "new": "아직 배울 게 많네...",
+      "reason": "7턴 공통 종료는 패배 판정과 같지 않음. 성적 단정 없이 다음 성장 동기를 남김.",
+      "status": "REVIEW_NOT_APPLIED"
+    },
+    {
+      "target": "DemoFirstEncounter.actions[0,6].title",
+      "old": "바구니 들이받기",
+      "new": "낮게 들이받기",
+      "reason": "주인공이 바구니를 가진 근거가 연결 원고에 없음.",
+      "status": "REVIEW_NOT_APPLIED"
+    },
+    {
+      "target": "DemoFirstEncounter.actions[0,6].description",
+      "old": "새싹이 몸을 낮추고 약초 바구니를 향해 달려든다.",
+      "new": "새싹이 몸을 낮추고 달려든다.",
+      "reason": "약초 심부름이나 보상 소품을 새로 만들지 않고 공격 동작만 남김.",
+      "status": "REVIEW_NOT_APPLIED"
+    },
+    {
+      "target": "DemoFirstEncounter.actions[1].description",
+      "old": "가느다란 뿌리가 바구니 손잡이 쪽으로 뻗어온다.",
+      "new": "가느다란 뿌리가 발 앞으로 뻗어온다.",
+      "reason": "근거 없는 바구니 손잡이 대신 현재 장면 안의 동작으로 표현.",
+      "status": "REVIEW_NOT_APPLIED"
+    },
+    {
+      "target": "DemoFlow.recoveryLines[0]",
+      "old": "깼구나. 마을 사람들이 데려다줬어. 더 돌아다니지 말고 푹 쉬러.",
+      "new": "깼구나. 마을 사람들이 데려다줬어. 더 돌아다니지 말고 푹 쉬어.",
+      "reason": "문장 끝 ‘쉬러’를 자연스러운 권유 ‘쉬어’로 다듬음. 의미와 분량은 유지.",
+      "status": "REVIEW_NOT_APPLIED"
+    }
+  ],
+  "rewardReview": {
+    "status": "DEMO_RECOMMENDATION_NOT_NEW_CANON",
+    "recommendation": "데모 C01은 새 직접 재화 지급을 추가하지 않고 실제 성과·짧은 반응·이름 기억을 즉시 보상으로 보인다.",
+    "newAutomaticDelta": {
+      "xp": 0,
+      "gold": 0,
+      "trust": 0,
+      "ownedCards": 0
+    },
+    "newFamiliarityPolicyIntroduced": false,
+    "notPermanentNoRewardPolicy": true,
+    "noRewardSelectionOrNewConfirmationPage": true,
+    "nameRecognition": "기본 완료와 능력 추가 수행 모두 보존. 고능력 보상으로 독점하지 않음.",
+    "cardOwnership": "첫 전투에 허용된 카드는 프롤로그 귀환의 날. C01 기억 기록을 소유 카드 지급으로 해석하지 않음.",
+    "callbackTiming": "가이오 후속14변형은 다음 관련 생활 만남용. 데모 종료 전에 즉시 재생하거나 이미 경험한 보상으로 세지 않음.",
+    "laterXpOption": "전 역할 동일 총량 완료XP/실제 기술 실습XP/무공통XP를 별도 비교할 수 있음. 지급량·분배·전투 영향은 아직 미확정.",
+    "laterGoldOption": "실제 지급자와 노동 약속이 있는 사건에서 품삯을 설계. C01 자발적 도움에 사후 임금 설정을 새로 붙이지 않음.",
+    "laterToolOption": "가까운 실제 사용처·대체 사용처와 제공자·대여/소유 조건을 먼저 마련. 즉시 종료하는 데모에 쓰지 못할 도구를 보상으로 추가하지 않음.",
+    "recoveryException": "기절 후 마르다와 실제 대화를 마치면 현재 시스템의 친밀도+1회는 유지. C01 보상이나 Trust와 구분."
+  },
+  "aftermathRoutes": [
+    {
+      "id": "SEVEN_TURNS_ANY_OUTCOME",
+      "condition": "완료 턴 수=7, 결과와 무관",
+      "sequence": [
+        "전투 화면 2초 블랙 페이드아웃",
+        "종료 연출 한 문장",
+        "다음 입력",
+        "감사 문구5초",
+        "감사 화면1초 페이드아웃",
+        "종료"
+      ],
+      "martha": false,
+      "calendarAdvance": false,
+      "status": "CURRENT_LATEST_DEMO_PRIORITY_RETAINED"
+    },
+    {
+      "id": "EARLY_FAINT",
+      "condition": "7턴 미만 기절",
+      "sequence": [
+        "구조·여관 알림",
+        "마르다 대사",
+        "실제 대화 완료 시 기존 친밀도+1회",
+        "다음 반달로 이동",
+        "종료 연출",
+        "감사 화면",
+        "종료"
+      ],
+      "martha": true,
+      "calendarAdvance": true,
+      "status": "CURRENT_BRANCH_RETAINED_NO_EXECUTION_CLAIM"
+    },
+    {
+      "id": "EARLY_NON_FAINT",
+      "condition": "7턴 미만의 기절 아닌 종료가 성립할 경우",
+      "sequence": [
+        "현재 전투 후처리",
+        "다음 반달로 이동",
+        "종료 연출",
+        "감사 화면",
+        "종료"
+      ],
+      "martha": false,
+      "calendarAdvance": true,
+      "status": "SOURCE_BRANCH_NOT_NORMAL_GROWTH_REACHABILITY_PROOF"
+    },
+    {
+      "id": "LEGACY_RETREAT_NOTICE",
+      "condition": "후퇴 알림으로 저장/상태가 들어온 경우",
+      "sequence": [
+        "기존 집 귀환 알림",
+        "다음 반달",
+        "종료 연출",
+        "감사 화면",
+        "종료"
+      ],
+      "martha": false,
+      "calendarAdvance": true,
+      "status": "HISTORICAL_RESTORE_BRANCH_NOT_NORMAL_NEW_DEMO_ROUTE"
+    }
+  ],
+  "invariants": {
+    "enemyValuesUnchanged": true,
+    "axisOrderUnchanged": true,
+    "maximumTurns": 7,
+    "specialActionsAdded": 0,
+    "newCardAdded": false,
+    "entryDialoguePagesAdded": 0,
+    "endingDialoguePagesAdded": 0,
+    "unityV2Started": false
+  },
+  "editorialDecision": {
+    "recommendedEnding": "아직 배울 게 많네...",
+    "reason": "승패 중립과 성취 보존을 함께 충족하는 짧은 성장 감상.",
+    "earlierReviewerProposal": "원정을 떠나기엔 아직 준비가 부족해...",
+    "earlierProposalStatus": "이력만 보존, 최종 추천 아님. 원정 전체 준비도 역시 한 전투로 단정하지 않음."
+  }
+}

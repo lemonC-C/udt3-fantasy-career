@@ -1,0 +1,487 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.DebugTools;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+
+namespace UDT3.EditorTools
+{
+    // Disposable audit slice. This file is not imported into the production Assets folder.
+    public static partial class DialogueChoicePopupPlayAudit
+    {
+        public static int CoreEventCount, CorePopupCount;
+        public static bool CoreResponsibility4Seen, CoreResponsibility5Seen,
+            CoreStyleSeen, CoreGateSeen, CoreCallbacksExactlyOnce;
+        public static readonly List<string> coreCaptureNames = new List<string>();
+        public static string CoreC05RetainedText;
+        public static bool CoreC05RetainedSpoken;
+
+        static readonly BindingFlags corePopupFlags = BindingFlags.Instance | BindingFlags.NonPublic;
+        static readonly string[] corePopupEvents = { "C01", "C05" };
+        static readonly HashSet<string> corePopupCapturedCategories = new HashSet<string>(StringComparer.Ordinal);
+        static readonly List<string> corePopupPendingCaptures = new List<string>();
+        static CoreEventRunner corePopupRunner;
+        static CorePresentationView corePopupView;
+        static SceneUiControl corePopupClickedControl;
+        static int corePopupEventIndex, corePopupCallbacks, corePopupCallbackCases, corePopupSteps;
+        static string corePopupLastConfirmed = "", corePopupExpectedRetained = "",
+            corePopupDecisionNode = "", corePopupDecisionType = "", corePopupExpectedTarget = "",
+            corePopupBeforeDecision = "", corePopupCompleted = "";
+        static bool corePopupExpectedSpoken, corePopupLastConfirmedSpoken, corePopupNarrationCaptured;
+        static double corePopupSelectionQueuedAt;
+
+        static object CorePopupGet(string field) => typeof(CorePresentationView)
+            .GetField(field, corePopupFlags).GetValue(corePopupView);
+        static void CorePopupSet(string field, object value) => typeof(CorePresentationView)
+            .GetField(field, corePopupFlags).SetValue(corePopupView, value);
+        static SceneUiControl[] CorePopupNodes() => SceneUiRenderer.Find("Core")
+            .GetComponentsInChildren<SceneUiControl>(false)
+            .Where(x => x.gameObject.activeInHierarchy).ToArray();
+
+        static void PrepareCore()
+        {
+            Check(life != null && life.Typography != null, "Core popup needs the existing Native life typography.");
+            life.enabled = false;
+            if (corePopupView != null) UnityEngine.Object.DestroyImmediate(corePopupView.gameObject);
+            if (corePopupEventIndex == 0)
+            {
+                CoreEventCount = CorePopupCount = corePopupCallbackCases = 0;
+                CoreResponsibility4Seen = CoreResponsibility5Seen = CoreStyleSeen = CoreGateSeen = false;
+                CoreCallbacksExactlyOnce = corePopupNarrationCaptured = false;
+                coreCaptureNames.Clear(); corePopupCapturedCategories.Clear();
+            }
+            var definition = AssetDatabase.LoadAssetAtPath<CoreEventDefinition>(
+                "Assets/_UDT3/Data/CoreEvents/" + corePopupEvents[corePopupEventIndex] + "_Phase7.asset");
+            Check(definition != null, "Approved Core popup definition missing.");
+            var go = new GameObject("Native choice popup " + definition.EventId.Value);
+            go.SetActive(false); go.hideFlags = HideFlags.DontSave;
+            corePopupRunner = go.AddComponent<CoreEventRunner>();
+            Check(corePopupRunner.TryInitializeMemorySession(definition, CorePopupInitialState(definition),
+                out string reason), "Core popup memory fixture failed: " + reason);
+            corePopupView = go.AddComponent<CorePresentationView>(); corePopupCallbacks = 0;
+            corePopupView.BindRunner(corePopupRunner, life.Typography, () => corePopupCallbacks++);
+            var flow = life.GetComponentInParent<FlowSceneController>();
+            var presentation = flow != null ? flow.GetComponentInChildren<FlowScenePresentation>(true) : null;
+            var background = presentation != null ? presentation.seasons?.ForMonth(life.CurrentDate.Month)
+                ?? presentation.background : null;
+            if (background != null)
+            { corePopupView.SetPresentationBackgroundSprite(background); corePopupView.SetPresentationBackground(background.texture); }
+            corePopupLastConfirmed = corePopupExpectedRetained = "";
+            corePopupLastConfirmedSpoken = false; corePopupSteps = 0;
+            corePopupPendingCaptures.Clear(); corePopupClickedControl = null;
+            CorePopupSet("charactersPerSecond", 1f);
+            go.SetActive(true);
+            Check(corePopupView.MayPresentInActiveScene,
+                "Standalone Core must run in the disposable clone scene outside the operating GameFlow folder.");
+            ShowGameView(911, 512); CorePopupReady(100, .15f);
+        }
+
+        static RunState CorePopupInitialState(CoreEventDefinition definition)
+        {
+            var player = PlayerState.CreateLifeInitialState(0); player.SetPlayerName("선택 팝업 검수");
+            return RunState.CreateDebugInitialState(definition.EventId.Value, definition.OpeningNodeId.Value, player);
+        }
+
+        static void CorePopupReady(int phase, float delay = .045f)
+        {
+            Phase = phase; SessionState.SetInt(Key + "CorePopupStableDraw", corePopupView.DrawCount);
+            next = EditorApplication.timeSinceStartup + delay;
+        }
+
+        static bool CorePopupFresh() => corePopupView != null &&
+            EditorApplication.timeSinceStartup >= next &&
+            corePopupView.DrawCount >= SessionState.GetInt(Key + "CorePopupStableDraw", 0) + 2;
+
+        static bool CorePopupDecision(CoreNode node) => node.NodeType.Value == CoreNodeTypeIds.ResponsibilityChoice ||
+            node.NodeType.Value == CoreNodeTypeIds.StyleChoice || CoreNodeTypeIds.RequiresStatResolution(node.NodeType.Value);
+
+        static string CorePopupSourceText()
+        {
+            var node = corePopupRunner.CoreEvent.FindNode(corePopupRunner.RunState.CurrentNodeId.Value);
+            if (corePopupView.CurrentLineCount == 0) return "";
+            Check(DialoguePresentationResolver.TryResolve(corePopupRunner.CoreEvent, corePopupRunner.RunState,
+                node, out _, out var variant), "Actual source variant did not resolve.");
+            return string.Join("\n", variant.Lines.Skip(corePopupView.CurrentLineIndex)
+                .Take(corePopupView.CurrentGroupEndIndex - corePopupView.CurrentLineIndex + 1)
+                .Select(x => DialogueTextTokenResolver.Resolve(x.Text, corePopupRunner.RunState)));
+        }
+
+        static bool CorePopupSourceSpoken()
+        {
+            var node = corePopupRunner.CoreEvent.FindNode(corePopupRunner.RunState.CurrentNodeId.Value);
+            Check(DialoguePresentationResolver.TryResolve(corePopupRunner.CoreEvent, corePopupRunner.RunState,
+                node, out _, out var variant) && corePopupView.CurrentLineCount > 0,
+                "Retained speaker role must have an actual authored source line.");
+            return CorePopupLineSpoken(variant.Lines[corePopupView.CurrentLineIndex]);
+        }
+
+        static bool CorePopupLineSpoken(DialoguePresentationLine line) => line != null &&
+            (line.DisplayRole == "NPC_DIALOGUE" || line.DisplayRole == "PLAYER_DIALOGUE" ||
+                line.DisplayRole == "SPOKEN_DIALOGUE" || string.IsNullOrEmpty(line.DisplayRole) &&
+                !string.IsNullOrEmpty(line.SpeakerId.Value));
+
+        static void CorePopupRejectDecisionInput()
+        {
+            var node = corePopupRunner.CoreEvent.FindNode(corePopupRunner.RunState.CurrentNodeId.Value);
+            string before = JsonUtility.ToJson(corePopupRunner.RunState);
+            string branch = node.NodeType.Value == CoreNodeTypeIds.ResponsibilityChoice
+                ? corePopupRunner.CoreEvent.FindResponsibilityChoiceSet(node.ChoiceSetId.Value).Options[0].BranchId : "";
+            Check(!corePopupView.TrySelectResponsibility(branch) && !corePopupView.TrySelectStyle(true) &&
+                !corePopupView.TryResolveStatGate(false), "A decision was accepted before popup confirmation/readiness.");
+            Check(before == JsonUtility.ToJson(corePopupRunner.RunState), "Rejected popup input changed saved Core effects.");
+        }
+
+        static void TickCore()
+        {
+            if (!CorePopupFresh()) return;
+            Check(corePopupSteps++ < 1500, "C01/C05 popup slice exceeded its bounded step count.");
+            switch (Phase)
+            {
+                case 100:
+                    if (!corePopupView.IsSceneInteractionReady) { CorePopupReady(100, .06f); return; }
+                    Check(SceneUiRenderer.Find("Core") != null, "Actual Native Core renderer missing.");
+                    CorePopupReady(101); return;
+                case 101:
+                    CorePopupDrive(); return;
+                case 120:
+                    // A final authored choice body is incomplete, so neither advance nor a choice may be accepted.
+                    Check(!corePopupView.IsChoicePopupOpen && !corePopupView.IsTextComplete,
+                        "The source choice body opened its popup while still incomplete.");
+                    Check(!corePopupView.TryAdvancePresentation(), "An incomplete choice body accepted Next.");
+                    CorePopupRejectDecisionInput();
+                    corePopupView.StepTextReveal(10000, false);
+                    Check(corePopupView.IsTextComplete && !corePopupView.IsChoicePopupOpen,
+                        "Completing typewriter text opened the choice popup without a fresh confirmation.");
+                    CorePopupReady(121, .1f); return;
+                case 121:
+                    Check(corePopupView.IsTextComplete && !corePopupView.IsChoicePopupOpen,
+                        "Core Update auto-opened a choice with an authored body.");
+                    Check(CorePopupNodes().Any(x => x.label != null && x.label.text == "다음"),
+                        "Completed authored choice body lacked its plain Next hint.");
+                    CorePopupRejectDecisionInput();
+                    corePopupExpectedRetained = CorePopupSourceText();
+                    corePopupExpectedSpoken = CorePopupSourceSpoken();
+                    corePopupLastConfirmed = corePopupExpectedRetained;
+                    corePopupLastConfirmedSpoken = corePopupExpectedSpoken;
+                    Check(corePopupView.TryAdvancePresentation() && corePopupView.IsChoicePopupOpen,
+                        "Fresh public Next did not open the authored choice popup.");
+                    Check(CorePopupGet("downIdentity") == null, "Opening a popup retained the previous pointer identity.");
+                    CorePopupRejectDecisionInput(); CorePopupReady(130, .3f); return;
+                case 122:
+                    Check(corePopupView.CurrentLineCount == 0 && corePopupView.IsChoicePopupOpen,
+                        "A silent choice did not open after its preceding source line was confirmed.");
+                    corePopupExpectedRetained = corePopupLastConfirmed;
+                    corePopupExpectedSpoken = corePopupLastConfirmedSpoken;
+                    if (corePopupExpectedRetained == "")
+                        corePopupExpectedRetained = CorePopupUniquePredecessorText(out corePopupExpectedSpoken);
+                    Check(corePopupExpectedRetained != "", "Silent choice lost its unique approved predecessor text.");
+                    CorePopupReady(130, .25f); return;
+                case 130:
+                    if (!CorePopupViewport(911, 512)) return;
+                    CorePopupVerifyNative();
+                    corePopupPendingCaptures.Clear();
+                    string category = CorePopupCategory();
+                    if (corePopupCapturedCategories.Add(category)) corePopupPendingCaptures.Add(category);
+                    if (!corePopupExpectedSpoken && !corePopupNarrationCaptured)
+                    { corePopupNarrationCaptured = true; }
+                    foreach (string name in corePopupPendingCaptures) CorePopupCapture(name + "-911x512");
+                    CorePopupReady(131, .18f); return;
+                case 131:
+                    foreach (string name in corePopupPendingCaptures)
+                        if (!CapturedAtSize(name + "-911x512", 911, 512)) return;
+                    ShowGameView(800, 450); CorePopupReady(132, .25f); return;
+                case 132:
+                    if (!CorePopupViewport(800, 450)) return;
+                    CorePopupVerifyNative();
+                    foreach (string name in corePopupPendingCaptures) CorePopupCapture(name + "-800x450");
+                    CorePopupReady(133, .18f); return;
+                case 133:
+                    foreach (string name in corePopupPendingCaptures)
+                        if (!CapturedAtSize(name + "-800x450", 800, 450)) return;
+                    ShowGameView(911, 512); CorePopupReady(134, .25f); return;
+                case 134:
+                    if (!CorePopupViewport(911, 512)) return;
+                    CorePopupVerifyNative(); CorePopupQueueNativeChoice(); CorePopupReady(135, .065f); return;
+                case 135:
+                    CorePopupVerifySelection(); CorePopupReady(136, .08f); return;
+                case 136:
+                    Check(CorePopupGet("downIdentity") == null, "A stale Native choice click rearmed dialogue input.");
+                    Check(corePopupView.CurrentLineCount == 0 || corePopupView.CurrentLineIndex == 0,
+                        "A Native choice's release skipped its new reply.");
+                    CorePopupReady(101); return;
+                case 160:
+                    Check(corePopupCallbacks == 0, "Core callback ran before the final Native Continue action.");
+                    var continueButton = CorePopupNodes().SingleOrDefault(x => x.button != null &&
+                        x.button.IsInteractable() && x.label != null && x.label.text == "계속");
+                    Check(continueButton != null, "Completed Core lacks its actual Native Continue button.");
+                    continueButton.button.onClick.Invoke(); CorePopupReady(161, .06f); return;
+                case 161:
+                    Check(!corePopupView.IsSceneInteractionReady && corePopupCallbacks <= 1 &&
+                        (corePopupView.IsExitTransitionActive || corePopupCallbacks == 1),
+                        "Final Native Continue did not queue one exclusive exit.");
+                    CorePopupReady(162, .15f); return;
+                case 162:
+                    if (corePopupCallbacks == 0) { CorePopupReady(162, .08f); return; }
+                    Check(corePopupCallbacks == 1 && corePopupView.PresentedSceneBlackAlpha >= .999f &&
+                        (bool)CorePopupGet("exitBlackFramePresented") &&
+                        JsonUtility.ToJson(corePopupRunner.RunState) == corePopupCompleted,
+                        "Core exit callback was duplicated or lacked its final black Repaint/canonical state.");
+                    CorePopupReady(163, .2f); return;
+                case 163:
+                    Check(corePopupCallbacks == 1 && !corePopupView.TryAdvancePresentation() &&
+                        JsonUtility.ToJson(corePopupRunner.RunState) == corePopupCompleted,
+                        "Post-exit input duplicated callback or changed canonical effects.");
+                    corePopupCallbackCases++; CoreEventCount++; corePopupEventIndex++;
+                    if (corePopupEventIndex < corePopupEvents.Length) { PrepareCore(); return; }
+                    CoreCallbacksExactlyOnce = corePopupCallbackCases == 2;
+                    Check(CoreEventCount == 2 && CorePopupCount >= 5 && CoreResponsibility4Seen &&
+                        CoreStyleSeen && CoreGateSeen && CoreCallbacksExactlyOnce,
+                        "Required Core popup coverage incomplete | events="+CoreEventCount+" | choices="+CorePopupCount+" | four="+CoreResponsibility4Seen+" | style="+CoreStyleSeen+" | gate="+CoreGateSeen+" | callbacks="+CoreCallbacksExactlyOnce);
+                    PreparePurePopupFive(); return;
+            }
+        }
+
+        static void CorePopupDrive()
+        {
+            if (!corePopupView.IsSceneInteractionReady) { CorePopupReady(101, .06f); return; }
+            corePopupView.StepTextReveal(0, false);
+            var node = corePopupRunner.CoreEvent.FindNode(corePopupRunner.RunState.CurrentNodeId.Value);
+            Check(node != null, "Core popup cursor lacks a source node.");
+            if (node.NodeType.Value == CoreNodeTypeIds.Complete)
+            {
+                Check(corePopupRunner.RunState.EventStates.IsCompleted(corePopupRunner.CoreEvent.EventId.Value),
+                    "Completed Core UI lacks event completion.");
+                CorePopupCompareCanonical(); corePopupCompleted = JsonUtility.ToJson(corePopupRunner.RunState);
+                CorePopupReady(160); return;
+            }
+            if (corePopupView.CurrentLineCount > 0)
+            {
+                Check(corePopupView.CurrentText == CorePopupSourceText(), "Core displayed body differs from approved source groups.");
+                if (CorePopupDecision(node) && corePopupView.CurrentGroupEndIndex + 1 == corePopupView.CurrentLineCount)
+                {
+                    Check(corePopupView.CurrentText.Length > 1, "Choice partial-text source is too short for this fixture.");
+                    corePopupDecisionNode = node.NodeId.Value; corePopupDecisionType = node.NodeType.Value;
+                    Check(!corePopupView.IsChoicePopupOpen, "A source choice body auto-opened its popup.");
+                    CorePopupSet("shownElements", 1f); CorePopupSet("charactersPerSecond", 1f);
+                    CorePopupReady(120, .06f); return;
+                }
+                corePopupView.StepTextReveal(10000, false);
+                Check(corePopupView.IsTextComplete, "Public reveal did not complete an ordinary source group.");
+                corePopupLastConfirmed = CorePopupSourceText();
+                corePopupLastConfirmedSpoken = CorePopupSourceSpoken();
+                Check(corePopupView.TryAdvancePresentation(), "Read Core source group did not advance.");
+                CorePopupReady(101); return;
+            }
+            if (CorePopupDecision(node))
+            {
+                corePopupDecisionNode = node.NodeId.Value; corePopupDecisionType = node.NodeType.Value;
+                CorePopupReady(122, .25f); return;
+            }
+            // Existing runtime Update owns silent cue timing; the audit does not advance or fabricate it.
+            CorePopupReady(101, .08f);
+        }
+
+        static string CorePopupUniquePredecessorText(out bool spoken)
+        {
+            spoken = false;
+            var definition = corePopupRunner.CoreEvent; string target = corePopupDecisionNode;
+            var seen = new HashSet<string>(StringComparer.Ordinal) { target };
+            while (seen.Count <= definition.Nodes.Count)
+            {
+                var incoming = definition.Nodes.Where(n => n.NextNodeId.Value == target).ToArray();
+                Check(incoming.Length == 1 && seen.Add(incoming[0].NodeId.Value),
+                    "Silent choice fallback must have one noncyclic approved incoming chain.");
+                var previous = incoming[0];
+                if (DialoguePresentationResolver.TryResolve(definition, corePopupRunner.RunState, previous,
+                    out _, out var variant) && variant.Lines.Count > 0)
+                {
+                    var line = variant.Lines[variant.Lines.Count - 1]; spoken = CorePopupLineSpoken(line);
+                    return DialogueTextTokenResolver.Resolve(line.Text, corePopupRunner.RunState);
+                }
+                target = previous.NodeId.Value;
+            }
+            return "";
+        }
+
+        static string[] CorePopupExpectedOptions()
+        {
+            var definition = corePopupRunner.CoreEvent; var node = definition.FindNode(corePopupDecisionNode);
+            if (corePopupDecisionType == CoreNodeTypeIds.ResponsibilityChoice)
+                return definition.FindResponsibilityChoiceSet(node.ChoiceSetId.Value).Options
+                    .Select(x => PresentationTextResolver.Resolve(definition, x.ChoiceId.Value)).ToArray();
+            if (corePopupDecisionType == CoreNodeTypeIds.StyleChoice)
+            {
+                var choices = definition.FindStyleChoiceSet(node.ChoiceSetId.Value);
+                return new[] { PresentationTextResolver.Resolve(definition, choices.OptionLeft.ChoiceId.Value),
+                    PresentationTextResolver.Resolve(definition, choices.OptionRight.ChoiceId.Value) };
+            }
+            Check(node.ConditionRoutes.Count == 1, "Stat popup lacks one approved gate.");
+            var gate = definition.FindStatGate(node.ConditionRoutes[0].Value);
+            return new[] { PresentationTextResolver.Resolve(definition, gate.GateId.Value),
+                PresentationTextResolver.Resolve(definition, gate.LockedNextNodeId.Value, "계속") };
+        }
+
+        static bool CorePopupViewport(int width, int height) => Math.Abs(Screen.width - width) <= 2 &&
+            Math.Abs(Screen.height - height) <= 2;
+
+        static void CorePopupVerifyNative()
+        {
+            Check(corePopupRunner.RunState.CurrentNodeId.Value == corePopupDecisionNode && corePopupView.IsChoicePopupReady,
+                "Native popup changed its canonical decision cursor or was not ready.");
+            Check(corePopupView.RetainedChoiceText == corePopupExpectedRetained && corePopupExpectedRetained != "",
+                "Popup retained body is not the exact last approved/read source text.");
+            Check((bool)CorePopupGet("retainedChoiceSpoken") == corePopupExpectedSpoken,
+                "Popup reclassified the last approved line's dialogue/narration role.");
+            if (corePopupEventIndex == 1 && corePopupDecisionType == CoreNodeTypeIds.ResponsibilityChoice)
+            { CoreC05RetainedText = corePopupExpectedRetained; CoreC05RetainedSpoken = corePopupExpectedSpoken; }
+            Check(!corePopupView.IsPortraitVisible && corePopupView.PresentedPortraitRect == Rect.zero,
+                "Opening a popup did not hide the NPC portrait.");
+            Check(corePopupView.AreChoicePopupTextsFitting && corePopupView.IsPresentedLayoutInsideSafeArea &&
+                corePopupView.ArePresentedTextsFitting, "Core popup clipping: " + corePopupView.PresentedLayoutFailure);
+            Rect popup = corePopupView.ChoicePopupRect, retained = corePopupView.PresentedRetainedPanelRect;
+            Check(popup.width > 0 && retained.width > 0 && !popup.Overlaps(retained),
+                "Popup overlaps its retained story/dialogue panel.");
+            var nodes = CorePopupNodes(); string[] options = CorePopupExpectedOptions();
+            var rows = nodes.Where(x => x.button != null && x.key.Contains("/ChoicePopupOption/Button/"))
+                .OrderBy(x => int.Parse(x.key.Substring(x.key.LastIndexOf('/') + 1))).ToArray();
+            int wanted = corePopupDecisionType == CoreNodeTypeIds.ResponsibilityChoice
+                ? corePopupRunner.CoreEvent.FindResponsibilityChoiceSet(
+                    corePopupRunner.CoreEvent.FindNode(corePopupDecisionNode).ChoiceSetId.Value).Options.Count : 2;
+            Check(rows.Length == wanted && rows.Length == options.Length, "Approved Native popup row count changed.");
+            Check(nodes.Count(x => x.button != null) == wanted && !nodes.Any(x => x.label != null &&
+                (x.label.text == "닫기" || x.label.text == "취소" || x.label.text == "다음")),
+                "Popup exposed a close/cancel/Next control outside its approved choices.");
+            Check(nodes.Any(x => x.label != null && x.label.text == corePopupExpectedRetained),
+                "Native popup removed or rewrote the retained source text.");
+            var portraits = UnityEngine.Object.FindObjectsByType<FlowNpcActor>(FindObjectsInactive.Include)
+                .Where(x => x.portrait != null).Select(x => x.portrait).ToArray();
+            Check(!nodes.Any(x => x.image != null && portraits.Contains(x.image.sprite)),
+                "Native popup left an actual NPC portrait active.");
+            var border = nodes.SingleOrDefault(x => x.key.Contains("/ChoicePopupBorder/Panel/"));
+            var retainedNative = nodes.SingleOrDefault(x => x.key.Contains("/DrawPanel/Panel/"));
+            Check(border != null && retainedNative != null, "Actual Native popup/retained panels missing.");
+            Check(!ScreenRect(border.GetComponent<RectTransform>()).Overlaps(
+                ScreenRect(retainedNative.GetComponent<RectTransform>())), "Actual Native panel transforms overlap.");
+            var renderer = SceneUiRenderer.Find("Core");
+            int fontSize = Mathf.Max(1, Mathf.RoundToInt(14 * corePopupView.PresentedScale / renderer.canvas.scaleFactor));
+            for (int i = 0; i < rows.Length; i++)
+            {
+                var row = rows[i];
+                Check(row.label != null && row.label.text == options[i] && row.label.font == life.Typography.ChoiceFont &&
+                    row.label.fontSize == fontSize, "Native popup row text/A2Z/14-point scale differs.");
+                Rect bounds = ScreenRect(row.GetComponent<RectTransform>());
+                Check(bounds.xMin >= -.75f && bounds.yMin >= -.75f && bounds.xMax <= Screen.width + .75f &&
+                    bounds.yMax <= Screen.height + .75f, "Native popup row escaped viewport.");
+                Check(row.label.preferredHeight <= row.label.rectTransform.rect.height + 1.1f,
+                    "Native popup text is clipped: " + row.label.text);
+                Check(row.label.color.a > .95f || !row.button.IsInteractable(), "Ready popup text retained partial fade alpha.");
+                if (i > 0) Check(!bounds.Overlaps(ScreenRect(rows[i - 1].GetComponent<RectTransform>())),
+                    "Native popup rows overlap.");
+            }
+            if (corePopupDecisionType == CoreNodeTypeIds.ResponsibilityChoice)
+            { if (wanted == 4) CoreResponsibility4Seen = true; else CoreResponsibility5Seen = true; }
+            else if (corePopupDecisionType == CoreNodeTypeIds.StyleChoice) CoreStyleSeen = true;
+            else
+            {
+                CoreGateSeen = true;
+                var node = corePopupRunner.CoreEvent.FindNode(corePopupDecisionNode);
+                var gate = corePopupRunner.CoreEvent.FindStatGate(node.ConditionRoutes[0].Value);
+                Check(corePopupRunner.RunState.PlayerState.TryGetStatValue(gate.StatId.Value, out int value), "Gate stat missing.");
+                Check(rows[0].button.IsInteractable() == (value >= gate.RequiredValue) && rows[1].button.IsInteractable(),
+                    "Native locked stat choice / continue eligibility changed.");
+            }
+            string before = JsonUtility.ToJson(corePopupRunner.RunState);
+            Check(!corePopupView.TryAdvancePresentation() && before == JsonUtility.ToJson(corePopupRunner.RunState),
+                "Outside-popup dialogue click advanced a pending choice.");
+        }
+
+        static string CorePopupCategory() => corePopupDecisionType == CoreNodeTypeIds.ResponsibilityChoice
+            ? "core-" + corePopupEvents[corePopupEventIndex] + "-responsibility" + CorePopupExpectedOptions().Length
+            : corePopupDecisionType == CoreNodeTypeIds.StyleChoice ? "core-style2" : "core-stat2";
+
+        static void CorePopupCapture(string name)
+        {
+            Check(Capture(name), "Could not schedule Native Core popup capture.");
+            if (!coreCaptureNames.Contains(name)) coreCaptureNames.Add(name);
+        }
+
+        static void CorePopupQueueNativeChoice()
+        {
+            var definition = corePopupRunner.CoreEvent; var node = definition.FindNode(corePopupDecisionNode);
+            int index = CoreNodeTypeIds.RequiresStatResolution(corePopupDecisionType) ? 1 : 0;
+            if (corePopupDecisionType == CoreNodeTypeIds.ResponsibilityChoice)
+                corePopupExpectedTarget = definition.FindResponsibilityChoiceSet(node.ChoiceSetId.Value).Options[0].NextNodeId.Value;
+            else if (corePopupDecisionType == CoreNodeTypeIds.StyleChoice)
+                corePopupExpectedTarget = definition.FindStyleChoiceSet(node.ChoiceSetId.Value).OptionLeft.NextNodeId.Value;
+            else corePopupExpectedTarget = definition.FindStatGate(node.ConditionRoutes[0].Value).LockedNextNodeId.Value;
+            var rows = CorePopupNodes().Where(x => x.button != null && x.key.Contains("/ChoicePopupOption/Button/"))
+                .OrderBy(x => int.Parse(x.key.Substring(x.key.LastIndexOf('/') + 1))).ToArray();
+            corePopupClickedControl = rows[index];
+            Check(corePopupClickedControl.button.IsInteractable(), "Canonical Native choice is disabled.");
+            corePopupBeforeDecision = JsonUtility.ToJson(corePopupRunner.RunState);
+            corePopupSelectionQueuedAt = EditorApplication.timeSinceStartup;
+            corePopupClickedControl.button.onClick.Invoke();
+        }
+
+        static void CorePopupVerifySelection()
+        {
+            Check(corePopupRunner.RunState.CurrentNodeId.Value != corePopupDecisionNode &&
+                corePopupBeforeDecision != JsonUtility.ToJson(corePopupRunner.RunState), "Native choice was not consumed.");
+            Check(CorePopupGet("downIdentity") == null, "Successful selection retained pointer input identity.");
+            var target = corePopupRunner.CoreEvent.FindNode(corePopupExpectedTarget);
+            bool hasReply = DialoguePresentationResolver.TryResolve(corePopupRunner.CoreEvent, corePopupRunner.RunState,
+                target, out _, out var reply) && reply.Lines.Count > 0;
+            if (hasReply)
+            {
+                Check(corePopupRunner.RunState.CurrentNodeId.Value == corePopupExpectedTarget &&
+                    !corePopupView.IsChoicePopupOpen && corePopupView.CurrentLineIndex == 0,
+                    "Selection did not close its popup and start the exact first authored reply.");
+                Check(corePopupView.CurrentText == CorePopupSourceText(), "New reply differs from approved source.");
+                if (corePopupView.CurrentText.Length > 1)
+                    Check(!corePopupView.IsTextComplete, "Choice click skipped or completed the new slow-typewriter reply.");
+            }
+            // Stale Native control release must not select a second branch or skip the reply.
+            corePopupClickedControl.button.onClick.Invoke(); CorePopupCount++;
+            Debug.Log("[UDT3] CORE POPUP CHOICE PASS | Event:" + corePopupRunner.CoreEvent.EventId.Value +
+                " | Node:" + corePopupDecisionNode + " | Target:" + corePopupExpectedTarget +
+                " | Actual:" + corePopupRunner.RunState.CurrentNodeId.Value + " | NativeQueueSeconds:" +
+                (EditorApplication.timeSinceStartup - corePopupSelectionQueuedAt).ToString("F3"));
+        }
+
+        static void CorePopupCompareCanonical()
+        {
+            var definition = corePopupRunner.CoreEvent;
+            var go = new GameObject("Pure popup comparison " + definition.EventId.Value); go.SetActive(false);
+            try
+            {
+                var expected = go.AddComponent<CoreEventRunner>(); var state = CorePopupInitialState(definition);
+                Check(expected.TryInitializeMemorySession(definition, state, out string reason), "Pure comparison failed: " + reason);
+                int steps = 0;
+                while (!state.EventStates.IsCompleted(definition.EventId.Value) && steps++ < 250)
+                {
+                    var node = definition.FindNode(state.CurrentNodeId.Value); string type = node.NodeType.Value; bool okay;
+                    if (type == CoreNodeTypeIds.ResponsibilityChoice)
+                        okay = expected.SelectResponsibilityBranch(definition.FindResponsibilityChoiceSet(node.ChoiceSetId.Value).Options[0].BranchId);
+                    else if (type == CoreNodeTypeIds.StyleChoice) okay = expected.SelectStyleOption(true);
+                    else if (CoreNodeTypeIds.RequiresStatResolution(type)) okay = expected.ContinueCurrentStatGate();
+                    else okay = expected.AdvanceToNextNode();
+                    Check(okay, "Pure canonical route rejected: " + node.NodeId.Value);
+                }
+                Check(steps < 250 && JsonUtility.ToJson(state) == JsonUtility.ToJson(corePopupRunner.RunState),
+                    "Choice popup changed canonical Core responsibility/evidence/style/stat/result/completion effects.");
+                Check(state.JobEvidenceState.PrimarySelections.Count == 1 && state.StyleState.Observations.Count == 1 &&
+                    state.MemoryState.EventMemoryRecords.Count == 1 && state.EventStates.CompletedEventIds.Count == 1,
+                    "Completed representative Core did not commit each canonical result once.");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(go); }
+        }
+    }
+}
+#endif

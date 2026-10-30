@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "finishedAt": "2026-10-18T09:43:30.7402153+09:00",
+  "scope": "Isolated Unity review implementation, not production gameplay integration or normal character growth. Original owner editor was left running. Existing G2 ten files and original G1 resource preserved.",
+  "session": {
+    "receipt": "D:\\CodexData\\temp\\C01DirectAbility_20261018\\session-audit-final\\session-audit.json",
+    "directRoutes": 40,
+    "sourceOutcomes": 28,
+    "callbackVariants": 14,
+    "callbacks": 92,
+    "partialCases": 7,
+    "thresholdCases": 31,
+    "negativeCases": 24,
+    "roundTrips": 3866,
+    "diskCases": 14
+  },
+  "gui": {
+    "receipt": "D:\\CodexData\\temp\\C01DirectAbility_20261018\\play-audit-final\\play-audit.json",
+    "sourceSnapshot": "D:\\CodexData\\temp\\C01DirectAbility_20261018\\gui-final-source-snapshot.json",
+    "viewSha256": "111e742b9e402a669c4c6be766e1c282910a9ecd167c6ccbbdd10cdf27fa0451",
+    "routes": 40,
+    "mainGroups": 504,
+    "callbackGroups": 80,
+    "layoutChecks": 2804,
+    "viewports": [
+      "1280x720",
+      "960x540",
+      "800x450"
+    ],
+    "guiDiskResumes": 6,
+    "virtualInputSystemDevices": true,
+    "physicalDeviceInputClaim": false,
+    "observedHoldRatio": 3.917548179626465,
+    "auditTiming": 20
+  },
+  "builtPlayer": {
+    "receipt": "D:\\CodexData\\temp\\C01DirectAbility_20261018\\player-smoke-final\\player-smoke.json",
+    "sourceSnapshot": "D:\\CodexData\\temp\\C01DirectAbility_20261018\\final-build-source-snapshot.json",
+    "viewSha256": "15f35c20cdf6f9a3f6fa258c9885b90e002209059ddf4b8eb833c5f30690513d",
+    "differenceAfterFullGui": "Only Next label style/color became white. Opt-in smoke helper lifecycle/capture guards corrected; session, story, eligibility and input behavior unchanged.",
+    "routes": 2,
+    "cases": [
+      "A/J/DEEP/ASK USE -> DEEP",
+      "A/P/DEEP-capacity/ASK SKIP -> BASE/NONE"
+    ],
+    "mainGroups": 26,
+    "callbackGroups": 4,
+    "diskResumes": 3,
+    "runtimeExceptions": 0,
+    "previousReviewSaveRestored": true,
+    "screenshots": 6,
+    "visualInspection": "All six PNGs viewed: portrait face clear, white Next readable, execution geometry visible, completed USE/SKIP outcomes and actual achievement callback visible.",
+    "rendering": "Actual Direct3D12 Windows player1280x720; hidden launch did not repaint, so only its owned window was shown, then traversal completed.",
+    "input": "Public view actions through real Update/render gates; no hardware input claim.",
+    "runtimeWarnings": [
+      "URP Bloom shader unsupported/stripped warning observed; no UI impact seen. No further source change."
+    ],
+    "exe": "D:\\CodexData\\temp\\C01DirectAbility_20261018\\player\\Windows\\UDT3_C01_DirectAbility.exe",
+    "exeSha256": "a4c71b1bfc3e42d02f2f129fe04adef3ebf2343a662884e4b99598e9dfc90e7d",
+    "assemblySha256": "3b47e60aa75f4495fee24628bc44d2ac56f09b9fbe1bc0c069e4ed0603f13b35",
+    "buildBytes": 801596153,
+    "buildErrors": 0,
+    "buildWarnings": 0
+  },
+  "preservation": {
+    "newSourceAndMeta10": "PASS",
+    "originalAndIsolatedG2TenFiles": "PASS",
+    "receipt": "D:\\CodexData\\temp\\C01DirectAbility_20261018\\g2-preservation-after.json",
+    "originalEditorPid47064StillRunning": true,
+    "ownedPlayerExited": true
+  },
+  "history": "Earlier projection failure, audit compile/environment/input-timing failures, old face-layout40 PASS and opt-in smoke Start helper failure retained as separate artifacts. Only final PASS receipts identify the delivered build."
+}

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_MUSICIAN_STAGE0_ROUTINE_C",
+  "npcId": "NPC_MUSICIAN",
+  "activityId": "ACT_VISIT_MUSICIAN",
+  "openingNodeId": "N_MUSICIAN_STAGE0_ROUTINE_C_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_MUSICIAN_FIRST_VISIT",
+  "situationTitle": "듣는 사람의 자리",
+  "situationText": "사용 조건\nStage 0. 현재 장소와 업무에 맞을 때. 과거 발화·행동은 실제 이력을 확인한다.\n로다가 연습 자리 앞의 의자 간격을 벌린다.\n가까이 오면 줄 튕기는 소리까지 들려.\n뒤에서는 좀 섞여 들리고.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_C_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "로다가 연습 자리 앞의 의자 간격을 벌린다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "가까이 오면 줄 튕기는 소리까지 들려."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "뒤에서는 좀 섞여 들리고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_C_CHOICE"
+    },
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_C_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_MUSICIAN_STAGE0_ROUTINE_C_OPTION_01",
+          "text": "가까운 쪽에서 들어볼게요.",
+          "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_C_REPLY_01"
+        },
+        {
+          "choiceId": "CH_MUSICIAN_STAGE0_ROUTINE_C_OPTION_02",
+          "text": "저는 뒤쪽에서 들어볼게요.",
+          "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_C_REPLY_02"
+        },
+        {
+          "choiceId": "CH_MUSICIAN_STAGE0_ROUTINE_C_OPTION_03",
+          "text": "연주할 때도 양쪽에서 들어보세요?",
+          "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_C_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_C_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "가까운 쪽에서 들어볼게요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "그래. 이 의자에서 들으면 돼."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "당신이 가까운 의자에 앉고 로다는 연주 자리로 돌아간다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_C_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "저는 뒤쪽에서 들어볼게요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "좋아. 길만 막지 않으면 어디든 괜찮아."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "당신이 뒤쪽 자리에 멈추자 로다는 작은 소리로 시작한다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_C_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "연주할 때도 양쪽에서 들어보세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "내가 연주하면서 저기까지 갈 수는 없잖아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "그래서 다른 사람한테 어떻게 들렸는지 물어봐."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_C_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "로다는 짧은 가락을 들려주되 가까이 모이라고 손짓하지 않는다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "RHODA-S0C",
+    "sourceTextSha256": "7b509daba8641650f7db6c61c8e3fb993e2bb5de94210ada07d1cec2fa3e3372",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

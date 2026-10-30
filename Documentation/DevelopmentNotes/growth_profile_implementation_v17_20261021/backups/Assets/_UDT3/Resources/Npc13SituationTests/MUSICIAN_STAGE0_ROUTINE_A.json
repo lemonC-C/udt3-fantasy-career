@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_MUSICIAN_STAGE0_ROUTINE_A",
+  "npcId": "NPC_MUSICIAN",
+  "activityId": "ACT_VISIT_MUSICIAN",
+  "openingNodeId": "N_MUSICIAN_STAGE0_ROUTINE_A_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_MUSICIAN_FIRST_VISIT",
+  "situationTitle": "아직 이름 없는 후렴",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n로다가 짧은 리듬을 손가락으로 두드린다.\n이건 오늘 떠오른 거야.\n옛 노래 아니고, 아직 이름도 없어.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_A_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "로다가 짧은 리듬을 손가락으로 두드린다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "이건 오늘 떠오른 거야."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "옛 노래 아니고, 아직 이름도 없어."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_A_CHOICE"
+    },
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_A_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_MUSICIAN_STAGE0_ROUTINE_A_OPTION_01",
+          "text": "이름 없이 들어도 재미있네요.",
+          "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_A_REPLY_01"
+        },
+        {
+          "choiceId": "CH_MUSICIAN_STAGE0_ROUTINE_A_OPTION_02",
+          "text": "어디서 떠오른 박자예요?",
+          "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_A_REPLY_02"
+        },
+        {
+          "choiceId": "CH_MUSICIAN_STAGE0_ROUTINE_A_OPTION_03",
+          "text": "지금은 조용히 듣고만 있을게요.",
+          "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_A_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_A_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "이름 없이 들어도 재미있네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "그렇지?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "꼭 다 정해야 들려줄 수 있는 건 아니더라."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_A_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "어디서 떠오른 박자예요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "시장 그릇 놓는 소리."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "따라 하다가 조금 달라졌어."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_A_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "지금은 조용히 듣고만 있을게요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "좋아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "같이 부르지 않아도 듣는 자리는 있어."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_A_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "로다는 짧은 후렴을 마치고 손을 뗀다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "RHODA-S0A",
+    "sourceTextSha256": "d7cac968a8cd0614424acb7c74630f5fff54eedc686163ce707c272a8a25e783",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

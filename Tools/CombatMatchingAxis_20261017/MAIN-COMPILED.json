@@ -1,0 +1,37 @@
+[
+  {
+    "method": "get_IsMatchingAxis",
+    "il": [
+      "IL_0000: ldarg.0",
+      "IL_0001: call UDT3.Core.CombatAxis UDT3.Runtime.CombatTurnReceipt::get_PlayerAxis()",
+      "IL_0006: ldarg.0",
+      "IL_0007: call UDT3.Core.CombatAxis UDT3.Runtime.CombatTurnReceipt::get_Axis()",
+      "IL_000c: ceq",
+      "IL_000e: ret"
+    ]
+  },
+  {
+    "method": "get_EffectiveResponseValue",
+    "il": [
+      "IL_0000: ldarg.0",
+      "IL_0001: call System.Boolean UDT3.Runtime.CombatTurnReceipt::get_IsMatchingAxis()",
+      "IL_0006: brtrue.s IL_000a",
+      "IL_0008: ldc.i4.0",
+      "IL_0009: ret",
+      "IL_000a: ldarg.0",
+      "IL_000b: call System.Int32 UDT3.Runtime.CombatTurnReceipt::get_CardAxisValue()",
+      "IL_0010: ret"
+    ]
+  },
+  {
+    "method": "get_Difference",
+    "il": [
+      "IL_0000: ldarg.0",
+      "IL_0001: call System.Int32 UDT3.Runtime.CombatTurnReceipt::get_EffectiveResponseValue()",
+      "IL_0006: ldarg.0",
+      "IL_0007: call System.Int32 UDT3.Runtime.CombatTurnReceipt::get_EnemyAxisValue()",
+      "IL_000c: sub",
+      "IL_000d: ret"
+    ]
+  }
+]

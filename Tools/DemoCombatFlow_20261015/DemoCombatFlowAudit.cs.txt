@@ -1,0 +1,143 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+namespace UDT3.EditorTools
+{
+    public static class DemoCombatFlowAudit
+    {
+        private static int checks,replays;
+        private static void Check(bool ok,string message){checks++;if(!ok)throw new InvalidOperationException(message);}
+        private static CombatStatConversionDefinition rules;
+        private static OrdinaryCombatBlueprint blueprint;
+        private static RunState NewRun(bool equipped,int stat)
+        {
+            var p=PlayerState.CreateLifeInitialState(60);
+            foreach(var map in rules.Axes)foreach(string id in map.StatIds)p.SetStatValueForDebug(id,stat);
+            var run=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00",p);
+            var c=MemoryCardLibrary.Find("CARD_PROLOGUE_RETURN_DAY");
+            run.MemoryCards.TryCapture(c,c.Routes[0].Id,"AUDIT_PROLOGUE","AUDIT_DONE",out _);
+            if(equipped)run.MemoryCards.TryToggle(c.Id);
+            Check(CombatRunSnapshotBuilder.TryCapture(run,rules,blueprint,3,MemoryCardLibrary.Find,out var snapshot,out _),"Capture");
+            Check(run.TryBeginCombat(RunCombatState.Create(snapshot,0)),"Start");
+            Check(!run.TryBeginCombat(RunCombatState.Create(snapshot,0)),"Duplicate encounter");
+            return run;
+        }
+        private static RunState Roundtrip(RunState run)
+        {
+            Check(RunStateJsonSerializer.TrySerialize(run,out string raw),"Serialize");
+            Check(RunStateJsonSerializer.TryDeserialize(raw,out var restored) && restored.TryUpgradeLegacyVersion(),"Restore");
+            Check(JsonUtility.ToJson(restored)==JsonUtility.ToJson(run),"Checkpoint drift");
+            replays++;return restored;
+        }
+        public static void Execute()
+        {
+            Check(Application.isBatchMode && Application.companyName=="UDT3_PrologueAudit" && Application.productName=="PrologueSegmentsAudit","Isolation");
+            rules=CombatStatConversionDefinition.FromJson(Resources.Load<TextAsset>("Combat/OwnerStatConversionV1").text);
+            blueprint=OrdinaryCombatBlueprint.FromJson(Resources.Load<TextAsset>("Combat/DemoFirstEncounter").text);
+            Check(RunState.CurrentSaveVersion==20,"Version");
+            var random=new System.Random(20261015);
+            int retreats=0,faints=0;
+            for(int n=0;n<256;n++)
+            {
+                bool equipped=n%2==0;var run=NewRun(equipped,10);
+                Check(run.CombatProgress.TryReplay(out var session),"Initial replay");
+                int timing=random.Next(-1,7);
+                for(int turn=0;turn<7 && !session.IsFinished;turn++)
+                {
+                    Check(session.TryDecide(turn,(CombatAxis)random.Next(3),equipped&&turn==timing?0:-1,out _,out _),"Decision");
+                    run.CombatProgress.Capture(session,false);run=Roundtrip(run);
+                    Check(run.CombatProgress.TryReplay(out var restored),"Decision restore");
+                    Check(restored.Composure==session.Composure && restored.EnemyVigor==session.EnemyVigor && restored.AwaitingAdvance,"Receipt restore");
+                    if(equipped)Check(restored.IsCardUsed(0)==session.IsCardUsed(0),"Card use restore");
+                    session=restored;
+                    if(!session.IsFinished) {Check(session.TryAdvanceTurn(out _),"Next turn");run.CombatProgress.Capture(session,false);run=Roundtrip(run);Check(run.CombatProgress.TryReplay(out session),"Next restore");}
+                }
+                run.CombatProgress.Capture(session,true);run=Roundtrip(run);
+                Check(run.CombatProgress.BeginAftermath(),"Aftermath");
+                if(session.Outcome==CombatOutcome.Retreat){retreats++;Check(run.CombatProgress.Phase==CombatFlowPhase.RetreatNotice,"Home route");}
+                else {faints++;Check(session.Outcome==CombatOutcome.Faint && run.CombatProgress.Phase==CombatFlowPhase.FaintNotice,"Inn route");}
+                run=Roundtrip(run);Check(run.CombatProgress.DismissNotice(),"Notice");run=Roundtrip(run);
+                if(session.Outcome==CombatOutcome.Faint)
+                {
+                    var relation=run.RelationStates.GetOrCreate("NPC_INNKEEPER");int before=relation.Familiarity;
+                    Check(run.CombatProgress.AdvanceRecoveryPage(2),"Recovery page1");run=Roundtrip(run);
+                    Check(run.CombatProgress.AdvanceRecoveryPage(2),"Recovery page2");
+                    relation=run.RelationStates.GetOrCreate("NPC_INNKEEPER");
+                    Check(run.CombatProgress.CompleteRecovery(relation,2) && relation.Familiarity==before+1,"Recovery familiarity");
+                    Check(!run.CombatProgress.CompleteRecovery(relation,2) && relation.Familiarity==before+1,"Duplicate familiarity");
+                    run=Roundtrip(run);
+                }
+                Check(run.PlayerState.Gold==60 && run.MemoryCards.Entries.Count==1,"Invented penalty/permanent card consumption");
+            }
+            Check(retreats>0 && faints>0,"Both loss paths");
+            Interruption(); MigrationAndMalformed(); DiskResume();
+            Debug.Log("[UDT3] DEMO COMBAT FLOW AUDIT PASS | Checks:"+checks+" | RoundtripReplays:"+replays+" | Sessions:256 | Retreat:"+retreats+" | Faint:"+faints+" | InterruptedSlots:1-4 | FutureRewards:NONE | RecoveryFamiliarity:ONCE | Save20Migration:PASS");
+        }
+        private static void Interruption()
+        {
+            var catalog=AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");
+            var cal=AssetDatabase.LoadAssetAtPath<LifeCalendarDefinition>("Assets/_UDT3/Data/System/LifeCalendar.asset").CreateCalendar();
+            var resources=AssetDatabase.LoadAssetAtPath<LifeResourceDefinition>("Assets/_UDT3/Data/System/LifeResources_Prototype.asset");
+            Func<string,ActivityGrowthInput> growth=id=>catalog.FindCard(id).CreateGrowthInput();
+            Func<string,ActivityResourceInput> cost=id=>resources.Resolve(catalog,id);
+            const string training="ACT_TRAIN_SELF_STAMINA_BASIC",rest="ACT_REST_HOME";
+            for(int completed=1;completed<=4;completed++)
+            {
+                var p=PlayerState.CreateLifeInitialState(60);
+                var life=new HalfMonthXpProgression(cal,p,catalog.IsKnownActivity,growth,StatXpOverflowPolicy.RequireDecision,resources.CreatePolicy(),cost);
+                for(int i=0;i<4;i++)Check(life.Plan.TrySetSlot(i,training,out _),"Select");
+                Check(life.TryConfirmPlan(out _),"Confirm");
+                for(int i=0;i<completed;i++)Check(life.TryApplySlot(life.Plan,i,out _,out _),"Apply completed slot");
+                var old=life.Plan;int gold=p.Gold,fatigue=p.Fatigue;
+                string stats=JsonUtility.ToJson(p.Stats[0]);
+                Check(life.TryInterruptAndStartNextPlan(old,out _),"Interrupt");
+                Check(life.HalfMonthOffset==1 && p.Gold==gold && p.Fatigue==fatigue && JsonUtility.ToJson(p.Stats[0])==stats,"Future rewards/costs applied");
+                var snapshot=life.CaptureState();Check(snapshot.ActivityHistory.SkippedSlots==4-completed,"Skipped count");
+                for(int i=0;i<4;i++)Check(i<completed?snapshot.PreviousPlanActivityIds[i]==training:string.IsNullOrEmpty(snapshot.PreviousPlanActivityIds[i]),"Previous calendar painted skipped activity as completed");
+                Check(HalfMonthXpProgression.TryRestore(cal,p,catalog.IsKnownActivity,growth,StatXpOverflowPolicy.RequireDecision,snapshot,resources.CreatePolicy(),cost,out life,out string reason),"Interrupted restore "+reason);
+                Check(!life.TryInterruptAndStartNextPlan(old,out _),"Duplicate interruption");
+                for(int i=0;i<4;i++)life.Plan.TrySetSlot(i,rest,out _);
+                Check(life.TryConfirmPlan(out _),"Next confirm");
+                for(int i=0;i<4;i++)Check(life.TryApplySlot(life.Plan,i,out _,out _),"Next apply");
+                Check(life.TryStartNextPlan(life.Plan,out _),"Normal advance after interrupted plan");
+                Check(life.CaptureState().ActivityHistory.SkippedSlots==4-completed,"Skip history drift");
+                Check(HalfMonthXpProgression.TryRestore(cal,p,catalog.IsKnownActivity,growth,StatXpOverflowPolicy.RequireDecision,life.CaptureState(),resources.CreatePolicy(),cost,out _,out _),"Later restore");
+            }
+        }
+        private static void MigrationAndMalformed()
+        {
+            var run=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00");
+            string before=JsonUtility.ToJson(run.MemoryCards);
+            JsonUtility.FromJsonOverwrite("{\"saveVersion\":19}",run);
+            Check(run.TryUpgradeLegacyVersion() && run.SaveVersion==20 && before==JsonUtility.ToJson(run.MemoryCards) && run.CombatProgress==null,"Save19 migration");
+            run=NewRun(true,10);run.CombatProgress.TryReplay(out var session);session.TryDecide(0,CombatAxis.Execution,0,out _,out _);run.CombatProgress.Capture(session,false);
+            string raw=JsonUtility.ToJson(run);
+            Check(!RunStateJsonSerializer.TryDeserialize(raw.Replace("\"hasCombatProgress\":true,",""),out _),"Missing presence accepted");
+            Check(!RunStateJsonSerializer.TryDeserialize(raw.Replace("\"cardIndex\":0","\"cardIndex\":8"),out _),"Invalid saved card accepted");
+            Check(!RunStateJsonSerializer.TryDeserialize(raw.Replace(",\"cardIndex\":0",""),out _),"Missing saved decision field accepted");
+            Check(!RunStateJsonSerializer.TryDeserialize(raw.Replace("\"phase\":0","\"phase\":2"),out _),"Unfinished aftermath accepted");
+            JsonUtility.FromJsonOverwrite("{\"saveVersion\":19}",run);
+            Check(!run.TryUpgradeLegacyVersion(),"Old save smuggled combat state");
+        }
+        private static void DiskResume()
+        {
+            string folder=Path.Combine(Application.temporaryCachePath,"UDT3_DemoCombatAudit",Guid.NewGuid().ToString("N"));Directory.CreateDirectory(folder);
+            string path=Path.Combine(folder,"resume.json");var run=NewRun(true,10);
+            Check(RunStateFileStore.TrySave(run,path,out _) && RunStateFileStore.TryLoad(path,out run,out _),"Disk roundtrip");
+            Check(run.CombatProgress.TryReplay(out var session) && session.InitialVigor==13 && session.Cards.Count==1,"Disk frozen input");
+            var old=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00");
+            JsonUtility.FromJsonOverwrite("{\"saveVersion\":19}",old);
+            string legacy=JsonUtility.ToJson(old),legacyPath=Path.Combine(folder,"legacy19.json");File.WriteAllText(legacyPath,legacy);
+            Check(RunStateFileStore.TryLoad(legacyPath,out var upgraded,out _) && upgraded.SaveVersion==20,"Legacy disk upgrade");
+            Check(RunStateFileStore.TrySave(upgraded,legacyPath,out _),"First upgraded save");
+            var snapshots=Directory.GetFiles(Path.Combine(folder,"LegacySnapshots"),"legacy19.json.v19.*.json");
+            Check(snapshots.Length==1 && File.ReadAllText(snapshots[0])==legacy,"Exact old file preservation");
+        }
+    }
+}
+#endif

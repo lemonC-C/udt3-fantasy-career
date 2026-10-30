@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_GUARD_FIRST_VISIT",
+  "npcId": "NPC_GUARD",
+  "activityId": "ACT_VISIT_GUARD",
+  "openingNodeId": "N_GUARD_FIRST_VISIT_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": true,
+  "completionGlobalTagId": "TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED",
+  "nodes": [
+    {
+      "nodeId": "N_GUARD_FIRST_VISIT_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "브나야가 통로에서 걷어낸 안내판을 초소 벽에 기대놓는다. 당신이 통로 밖에서 인사한다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "안녕하세요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "안녕. 이쪽 길은 다시 지나가도 된다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "초소에 볼일이 있으면 여기서 말해줘."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_GUARD_FIRST_VISIT_CHOICE"
+    },
+    {
+      "nodeId": "N_GUARD_FIRST_VISIT_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_GUARD_FIRST_VISIT_SIGN",
+          "text": "저 안내판은 언제 세우는 거예요?",
+          "nextNodeId": "N_GUARD_FIRST_VISIT_REPLY_01"
+        },
+        {
+          "choiceId": "CH_GUARD_FIRST_VISIT_REPORT",
+          "text": "길에서 이상한 걸 보면 여기에 말씀드리면 되나요?",
+          "nextNodeId": "N_GUARD_FIRST_VISIT_REPLY_02"
+        },
+        {
+          "choiceId": "CH_GUARD_FIRST_VISIT_PASSING",
+          "text": "지금은 지나가는 중이에요.",
+          "nextNodeId": "N_GUARD_FIRST_VISIT_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_GUARD_FIRST_VISIT_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "저 안내판은 언제 세우는 거예요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "잠깐 멈춰야 할 곳에 세운다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "확인이 끝나면 지금처럼 걷어내고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_GUARD_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_GUARD_FIRST_VISIT_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "길에서 이상한 걸 보면 여기에 말씀드리면 되나요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "그래. 어디서 무엇을 봤는지 알려줘."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "이유까지 알아내고 올 필요는 없어."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_GUARD_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_GUARD_FIRST_VISIT_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "지금은 지나가는 중이에요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "알겠다. 저쪽까지 열려 있어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "길 가운데 세워둔 짐만 돌아가면 된다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_GUARD_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_GUARD_FIRST_VISIT_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "브나야가 안내판을 통로에서 완전히 물리고, 지나가는 사람들이 길을 고를 수 있게 옆으로 선다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "title": "초소의 열린 쪽",
+    "stableIdApprovalStatus": "CANDIDATE_ONLY_NOT_OWNER_ADOPTED_NOT_REGISTERED",
+    "contentApprovalStatus": "OWNER_APPROVED_CONTENT_LOCK_20260930",
+    "sourceLabel": "BEN-F",
+    "sourceIndexSha256": "0b7d7e930a20b79b4e33bbdbf5dbdb455c8fb925a1fb094cf29f9a14408d8021",
+    "sourceApprovalPages": [
+      602
+    ],
+    "productionEnabled": false,
+    "requiresIndependentPromotionAfterOwnerIdAdoption": true,
+    "presentationLocalSpeakerKeys": [],
+    "localSpeakerKeyContract": "LOCAL:resident is a scene-local display role, never an NPC registry, relation, memory or Save identity.",
+    "requiredContext": "Actual first general conversation after onboarding, Stage 0, NPC present/not urgent, authored setting true. No inferred past history.",
+    "saveVersionChange": false
+  }
+}

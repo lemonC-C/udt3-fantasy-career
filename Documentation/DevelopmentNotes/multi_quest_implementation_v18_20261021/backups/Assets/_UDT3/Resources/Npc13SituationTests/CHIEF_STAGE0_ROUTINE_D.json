@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_CHIEF_STAGE0_ROUTINE_D",
+  "npcId": "NPC_CHIEF",
+  "activityId": "ACT_VISIT_CHIEF",
+  "openingNodeId": "N_CHIEF_STAGE0_ROUTINE_D_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_CHIEF_FIRST_VISIT",
+  "situationTitle": "익숙해지는 데는 시간이 걸린다",
+  "situationText": "《익숙해지는 데는 시간이 걸린다》\n잠시 쉬어갈 생각으로 회관에 들르자 이드로가 창가에서 광장 쪽을 보고 있다.\n요즘 꽤 돌아다니는 모양이더군.\n조금 익숙해졌나?",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_D_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "잠시 쉬어갈 생각으로 회관에 들르자 이드로가 창가에서 광장 쪽을 보고 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "요즘 꽤 돌아다니는 모양이더군."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "조금 익숙해졌나?"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_D_CHOICE"
+    },
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_D_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_CHIEF_STAGE0_ROUTINE_D_OPTION_01",
+          "text": "“네. 처음보다는 편해졌어요.”",
+          "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_D_REPLY_01"
+        },
+        {
+          "choiceId": "CH_CHIEF_STAGE0_ROUTINE_D_OPTION_02",
+          "text": "“익숙해졌다고 생각하면 또 모르는 게 보여요.”",
+          "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_D_REPLY_02"
+        },
+        {
+          "choiceId": "CH_CHIEF_STAGE0_ROUTINE_D_OPTION_03",
+          "text": "“아직은 어디를 가도 제가 끼어도 되나 싶을 때가 있어\n요.”",
+          "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_D_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_D_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“네. 처음보다는 편해졌어요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“다행이네.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“처음에는 문 하나 열고 들어가는 것도 괜히 신경 쓰일\n때가 있지.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“몇 번 다니다 보면 어느 집 문이 잘 열려 있고, 어디서\n는 먼저 불러야 하는지도 알게 되고.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“그런 것도 마을을 알아가는 거야.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_D_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“익숙해졌다고 생각하면 또 모르는 게 보여요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“그럼 제대로 보고 있는 모양인데.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“마을도 사람도 멀리서 볼 때보다 가까이 갈수록 복잡해\n지거든.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“모르는 게 생겼다고 다시 처음으로 돌아간 건 아니야.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“전에는 몰랐다는 사실조차 몰랐던 걸 수도 있으니까.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_D_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "아직은 어디를 가도 제가 끼어도 되나 싶을 때가 있어요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "그럴 땐 물어보면 돼."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "손 필요한데 말 못 하는 사람도 있고, 혼자 하는 게 편한 일도 있으니까."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "겉만 보고 다 맞힐 필요 없어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“도울까?” 한마디 하고, 아니면 지나가면 되는 거지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_D_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "급하게 마을을 다 아는 사람처럼 굴 필요는 없어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "오래 살아도 모르는 집안일 하나쯤은 계속 생기더라."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "이드로가 광장 쪽을 한번 본다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "나도 아직 모르는 게 있으니 너무 억울해하진 말고."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "당신이 자리에서 일어나자 이드로도 창가에서 몸을 돌린다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "다니다 보면 익숙해질 거야."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "IDRO-S0D",
+    "sourceTextSha256": "48690737b6e41778aae18866d6d4feb8c6fe150aa98d1406dae090a645bde361",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_MERCHANT_STAGE0_ROUTINE_C",
+  "npcId": "NPC_MERCHANT",
+  "activityId": "ACT_VISIT_MERCHANT",
+  "openingNodeId": "N_MERCHANT_STAGE0_ROUTINE_C_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_MERCHANT_FIRST_VISIT",
+  "situationTitle": "장터의 아침 소리",
+  "situationText": "사용 조건\nStage 0. 장이 열린 아침. 알려주는 가판과 진열품을 루디아가 실제로 확인한 상태.\n루디아가 건너편 상인과 손인사를 나눈다. 가게 앞에서 손님 하나가 걸음을 멈춘다.\n손님\n뚜껑 있는 바구니는 어디서 팔아요?\n저 건너 바구니 있는 데로 가보세요. 아침에 뚜껑 달린 것도 내놓더라고요.\n손님이 건너편으로 향한다. 루디아가 당신을 돌아본다.\n오늘은 물건보다 인사를 더 많이 주고받는 중이야.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_C_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "루디아가 건너편 상인과 손인사를 나눈다. 가게 앞에서 손님 하나가 걸음을 멈춘다.\n손님\n뚜껑 있는 바구니는 어디서 팔아요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "저 건너 바구니 있는 데로 가보세요. 아침에 뚜껑 달린 것도 내놓더라고요."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "손님이 건너편으로 향한다. 루디아가 당신을 돌아본다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "오늘은 물건보다 인사를 더 많이 주고받는 중이야."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_C_CHOICE"
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_C_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_MERCHANT_STAGE0_ROUTINE_C_OPTION_01",
+          "text": "다른 가게에 있는 것도 잘 아시네요.",
+          "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_C_REPLY_01"
+        },
+        {
+          "choiceId": "CH_MERCHANT_STAGE0_ROUTINE_C_OPTION_02",
+          "text": "여기에 없으면 다른 가게를 알려주시는군요.",
+          "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_C_REPLY_02"
+        },
+        {
+          "choiceId": "CH_MERCHANT_STAGE0_ROUTINE_C_OPTION_03",
+          "text": "장터가 꽤 활기차네요.",
+          "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_C_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_C_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "다른 가게에 있는 것도 잘 아시네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "아침에 오면서 한번씩 보거든."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "뭘 내놨는지 알아두면 찾는 사람한테 알려줄 수 있지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_C_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "여기에 없으면 다른 가게를 알려주시는군요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "그럼. 필요한 걸 못 찾고 그냥 돌아가면 아쉽잖아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "저쪽에서도 우리 가게에 있는 건 이리 보내주고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_C_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "장터가 꽤 활기차네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "나도 이런 날이 좋아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "내 가판만 바쁜 것보다 옆도 바쁜 날이 더 재미있지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_C_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "건너편에서 손님을 맞는 소리가 들린다. 루디아가 그쪽에 짧게 손을 들어 보인다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "LYDIA-S0C",
+    "sourceTextSha256": "bf5dd7a1e8d2e8c74e0d1714d60a404fb40d02e7f027a08e01cdc29a58162c1f",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

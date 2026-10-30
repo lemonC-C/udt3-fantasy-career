@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_INNKEEPER_FIRST_VISIT",
+  "npcId": "NPC_INNKEEPER",
+  "activityId": "ACT_VISIT_INNKEEPER",
+  "openingNodeId": "N_INNKEEPER_FIRST_VISIT_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": true,
+  "completionGlobalTagId": "TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED",
+  "nodes": [
+    {
+      "nodeId": "N_INNKEEPER_FIRST_VISIT_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "여관 문 안쪽으로 따뜻한 음식 냄새가 난다. 마르다가 빈 식탁의 그릇을 치우다 당신의 인사를 받는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "안녕하세요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "어서 와. 문 안쪽에 비어 있는 자리 있어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "필요한 게 있으면 말해주렴."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INNKEEPER_FIRST_VISIT_CHOICE"
+    },
+    {
+      "nodeId": "N_INNKEEPER_FIRST_VISIT_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_INNKEEPER_FIRST_VISIT_MEAL",
+          "text": "묵지 않아도 식사할 수 있나요?",
+          "nextNodeId": "N_INNKEEPER_FIRST_VISIT_REPLY_01"
+        },
+        {
+          "choiceId": "CH_INNKEEPER_FIRST_VISIT_SEAT",
+          "text": "잠깐 앉았다 가도 괜찮을까요?",
+          "nextNodeId": "N_INNKEEPER_FIRST_VISIT_REPLY_02"
+        },
+        {
+          "choiceId": "CH_INNKEEPER_FIRST_VISIT_TRAVELERS",
+          "text": "여행자들이 많이 머무는 곳인가요?",
+          "nextNodeId": "N_INNKEEPER_FIRST_VISIT_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_INNKEEPER_FIRST_VISIT_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "묵지 않아도 식사할 수 있나요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "그럼. 식사만 하고 가는 주민도 많단다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "오늘 준비한 건 저기에 적어뒀어."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INNKEEPER_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_INNKEEPER_FIRST_VISIT_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "잠깐 앉았다 가도 괜찮을까요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "지금은 자리가 넉넉하니 괜찮아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "창가하고 문 옆, 편한 쪽에 앉으렴."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INNKEEPER_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_INNKEEPER_FIRST_VISIT_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "여행자들이 많이 머무는 곳인가요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "지나가다 하루 묵는 분도 있고 며칠 쉬는 분도 있어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "주민들이 밥 먹으러 들르기도 하고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INNKEEPER_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_INNKEEPER_FIRST_VISIT_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "마르다는 비어 있는 공용 자리를 보여준 뒤 그릇을 내려놓는다. 플레이어 대신 의자를 골라 끌고 가지 않는다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "title": "문 안쪽의 자리",
+    "stableIdApprovalStatus": "CANDIDATE_ONLY_NOT_OWNER_ADOPTED_NOT_REGISTERED",
+    "contentApprovalStatus": "OWNER_APPROVED_CONTENT_LOCK_20260930",
+    "sourceLabel": "MARTHA-F",
+    "sourceIndexSha256": "0b7d7e930a20b79b4e33bbdbf5dbdb455c8fb925a1fb094cf29f9a14408d8021",
+    "sourceApprovalPages": [
+      602
+    ],
+    "productionEnabled": false,
+    "requiresIndependentPromotionAfterOwnerIdAdoption": true,
+    "presentationLocalSpeakerKeys": [],
+    "localSpeakerKeyContract": "LOCAL:resident is a scene-local display role, never an NPC registry, relation, memory or Save identity.",
+    "requiredContext": "Actual first general conversation after onboarding, Stage 0, NPC present/not urgent, authored setting true. No inferred past history.",
+    "saveVersionChange": false
+  }
+}

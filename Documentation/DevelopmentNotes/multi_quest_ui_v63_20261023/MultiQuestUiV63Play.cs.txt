@@ -1,0 +1,106 @@
+#if UNITY_EDITOR
+using System;using System.IO;using System.Collections.Generic;using System.Reflection;using UnityEditor;using UnityEditor.SceneManagement;using UnityEngine;using UnityEngine.UI;using UnityEngine.InputSystem;using UnityEngine.InputSystem.LowLevel;using UnityEngine.EventSystems;using UDT3.Core;using UDT3.Runtime;using UDT3.State;using UDT3.UI;using UDT3.DebugTools;using UDT3.ExplorationPreview;
+[InitializeOnLoad]public static class MultiQuestUiV63Play {
+const string Output="N:/개인/0게임개발/UDT3/output/multi_quest_ui_v63_20261023";const string InGame="Assets/_UDT3/Scenes/GameFlow/04_InGame.unity";const string Prefix="UDT3.MultiQuestV63.";const int Width=1600,Height=900;const BindingFlags Instance=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
+[Serializable]class Report{public string status="RUNNING",error,scope="Actual04_InGame at1600x900; declared thirteen affinity30 arrivals and three32-energy plan reservations; synthetic Mouse; notices,paging,tracking cap and insufficient-energy rejection; no natural upbringing claim";public int assertions,initialCampCount,nativeMoves;public bool focused,pickupCaptured,escapeAttempted,heldInputPaused,noAutoDismiss,keyboardDismiss,screenDismiss,padDismiss;public int fixtureSeed;public bool multiNotice,paging,trackingCap,energyRejectedWithoutFade;public string lastMovementGuard;public List<string> captures=new List<string>(),errors=new List<string>();}
+static Report report;static EditorWindow gameView;static Mouse pointerMouse;static Vector2 pointerAt;static string stage,afterClick,afterCapture;static double since,started;static int frame;static bool finishing;static string snapshot,freezeSnapshot;static int popupNumber;static Keyboard popupKeyboard;static double beforeHours;static int beforeSteps,moveChoice;
+static bool Active=>SessionState.GetBool(Prefix+"Active",false);static double Elapsed=>EditorApplication.timeSinceStartup-since;static bool Frames=>Time.frameCount>=frame+3;
+static MultiQuestUiV63Play(){if(Active){Load();Attach();}}
+static void Check(bool condition,string why){report.assertions++;if(!condition)throw new Exception(why);}
+static object Get(object o,string n)=>o.GetType().GetField(n,Instance).GetValue(o);
+static void Save(){var json=JsonUtility.ToJson(report,true);SessionState.SetString(Prefix+"Report",json);File.WriteAllText(Output+"/play_result.json",json);}
+static void Load(){report=JsonUtility.FromJson<Report>(SessionState.GetString(Prefix+"Report","{}"));}
+static void Stage(string value){stage=value;frame=Time.frameCount;since=EditorApplication.timeSinceStartup;Save();File.WriteAllText(Output+"/stage.txt",value);}
+static void Identity(){if(Application.productName!="MultiQuestUiV63Retry5"||!Application.dataPath.Replace('\\','/').StartsWith("D:/Temp/UDT3TrustQuestAudit_20261020/"))throw new Exception("Wrong clone");}
+static void Attach(){EditorApplication.update-=Tick;EditorApplication.update+=Tick;EditorApplication.playModeStateChanged-=OnPlay;EditorApplication.playModeStateChanged+=OnPlay;Application.logMessageReceived-=OnLog;Application.logMessageReceived+=OnLog;}
+public static void Execute(){report=new Report();try{Identity();Check(!EditorApplication.isPlayingOrWillChangePlaymode,"Fresh editor");SessionState.SetString(Prefix+"PreviousStart",AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));SessionState.SetBool(Prefix+"PreviousOptions",EditorSettings.enterPlayModeOptionsEnabled);
+EditorSceneManager.OpenScene(InGame);var fixture=File.ReadAllText("N:/개인/0게임개발/UDT3/output/remaining_maps_v42_20261022/visual_evidence_20261022_051551/initial_fixture_save.json");Check(RunStateJsonSerializer.TryDeserialize(fixture,out var run),"Load declared fixture");typeof(RunState).GetField("explorationProgress",Instance).SetValue(run,new ExplorationProgressState());
+var catalog=AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");
+var costs=AssetDatabase.LoadAssetAtPath<LifeResourceDefinition>("Assets/_UDT3/Data/System/LifeResources_Prototype.asset");
+var life=new HalfMonthXpProgression(new LifeCalendar(3,5,4),run.PlayerState,catalog.IsKnownActivity,
+ id=>ProgressionActivityRules.ResolveGrowth(catalog.FindCard(id),run.PlayerState.GrowthProfile),StatXpOverflowPolicy.Discard,costs.CreatePolicy(),id=>costs.Resolve(catalog,id));
+for(int i=0;i<3;i++)Check(life.Plan.TrySetSlot(i,ExplorationSlotSession.ActivityId,out _),"Declared three energy reservations");
+run.SetLifeProgress(life.CaptureState(),0,false);
+foreach(var q in TrustQuestDefinitions.All)if(q.Stage==1){var relation=run.RelationStates.GetOrCreate(q.NpcId);int delta=30-relation.Familiarity;if(delta>0)Check(relation.TryAddFamiliarity(delta,relation.LastMeaningfulInteractionIndex+1),"Declared affinity30");}
+Check(TrustQuestService.SynchronizeArrivals(run,"declared13",out _,out _),"Issue thirteen first quests");
+foreach(var arrival in run.TrustQuests.Arrivals)if(arrival.QuestId!=TrustQuestDefinitions.BenaiahFirstQuestId&&arrival.QuestId!=TrustQuestDefinitions.TitusFirstQuestId)Check(TrustQuestService.TryAcknowledgeArrival(run,arrival.QuestId,out _),"Fixture acknowledgements");
+string save=FlowSceneController.SavePath;Check(save.Replace('\\','/').StartsWith(Application.persistentDataPath.Replace('\\','/')+"/"),"Owned save path");Check(!File.Exists(save),"Never overwrite QA slot");Check(RunStateFileStore.TrySave(run,save,out _),"Write declared checkpoint");File.Copy(save,Output+"/initial_ui_fixture_"+Application.productName+".json");
+EditorSettings.enterPlayModeOptionsEnabled=false;SessionState.SetBool(Prefix+"Active",true);Save();Attach();ShowGameView();EditorSceneManager.playModeStartScene=AssetDatabase.LoadAssetAtPath<SceneAsset>(InGame);Stage("entering");EditorApplication.delayCall+=()=>EditorApplication.EnterPlaymode();}catch(Exception e){Finish(e);}}
+        static void ShowGameView()
+        {
+            var assembly = typeof(Editor).Assembly; var sizesType = assembly.GetType("UnityEditor.GameViewSizes");
+            Check(sizesType != null, "GameView sizes API must exist.");
+            object sizes = typeof(ScriptableSingleton<>).MakeGenericType(sizesType).GetProperty("instance").GetValue(null);
+            object group = sizesType.GetMethod("GetGroup").Invoke(sizes, new object[] { 0 });
+            int count = (int)group.GetType().GetMethod("GetTotalCount").Invoke(group, null), selected = -1;
+            for (int i = 0; i < count; i++)
+            { object size = group.GetType().GetMethod("GetGameViewSize").Invoke(group, new object[] { i }); if ((int)size.GetType().GetProperty("width").GetValue(size) == Width && (int)size.GetType().GetProperty("height").GetValue(size) == Height) { selected = i; break; } }
+            if (selected < 0)
+            {
+                object size = Activator.CreateInstance(assembly.GetType("UnityEditor.GameViewSize"), new object[] {
+                    Enum.ToObject(assembly.GetType("UnityEditor.GameViewSizeType"), 1), Width, Height, "Grid exploration audit 1600x900" });
+                group.GetType().GetMethod("AddCustomSize").Invoke(group, new[] { size }); selected = count;
+            }
+            gameView = EditorWindow.GetWindow(assembly.GetType("UnityEditor.GameView"));
+            gameView.GetType().GetProperty("selectedSizeIndex", Instance).SetValue(gameView, selected);
+            gameView.position = new Rect(50, 30, Width + 24, Height + 64); gameView.Show(); gameView.Focus(); gameView.Repaint();
+        }
+
+
+static void OnPlay(PlayModeStateChange c){if(!Active)return;if(c==PlayModeStateChange.EnteredPlayMode){Load();Application.runInBackground=true;started=EditorApplication.timeSinceStartup;ShowGameView();Stage("wait");}else if(c==PlayModeStateChange.EnteredEditMode&&SessionState.GetBool(Prefix+"Finishing",false))Exit();}
+static HalfMonthPlanPlayTest Host()=>UnityEngine.Object.FindAnyObjectByType<LifeSceneView>()?.ActiveLife;
+static void MouseAt(Vector2 pos,bool down){if(pointerMouse==null)pointerMouse=InputSystem.AddDevice<Mouse>("HudV53SyntheticNativePointer");pointerAt=pos;var state=new MouseState{position=pos};InputSystem.QueueStateEvent(pointerMouse,down?state.WithButton(MouseButton.Left):state);}
+static void ClickPoint(Vector2 point,string after){afterClick=after;MouseAt(point,false);Stage("position");}
+static void ClickRect(Rect rect,string after)=>ClickPoint(new Vector2(rect.center.x,Screen.height-rect.center.y),after);
+static Button TextButton(string text){foreach(var t in UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None))if(t.text==text&&t.gameObject.activeInHierarchy){var b=t.GetComponentInParent<Button>();if(b!=null&&b.IsInteractable())return b;}return null;}
+static void ClickText(string text,string after){var b=TextButton(text);if(b==null)return;Canvas.ForceUpdateCanvases();var t=b.GetComponent<RectTransform>();var point=RectTransformUtility.WorldToScreenPoint(null,t.TransformPoint(t.rect.center));var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=point},hits);if(hits.Count==0||ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject)!=b.gameObject)return;Check(true,"Native top raycast button: "+text);ClickPoint(point,after);}
+static void Capture(string name,string after){if(Host().IsScreenTransitioning)return;string f=Output+"/"+name+".png";ScreenCapture.CaptureScreenshot(f);report.captures.Add(f);afterCapture=after;Stage("capture");}
+static void OnLog(string m,string st,LogType type){if(Active&&report!=null&&(type==LogType.Error||type==LogType.Exception||type==LogType.Assert))report.errors.Add(m);}
+static Vector2Int NextDirection(ExplorationMapState map,int choice)
+{
+ var start=new Vector2Int(map.TileX,map.TileY);var q=new Queue<Vector2Int>();var previous=new Dictionary<Vector2Int,Vector2Int>();q.Enqueue(start);previous[start]=start;
+ while(q.Count>0){var point=q.Dequeue();if(point!=start&&!System.Linq.Enumerable.Contains(map.SurveyedCells,ExplorationMapState.CellKey(map.FieldId,point.x,point.y))){while(previous[point]!=start)point=previous[point];return point-start;}
+ foreach(var d in new[]{Vector2Int.right,Vector2Int.up,Vector2Int.down,Vector2Int.left}){var next=point+d;if(!previous.ContainsKey(next)&&ExplorationPreviewMap.IsWalkable(map.Field,next.x,next.y,map.LayoutVersion)){previous[next]=point;q.Enqueue(next);}}}
+ throw new Exception("No unvisited route");
+}
+static Vector2 KeycapPoint(HalfMonthPlanPlayTest host,Vector2Int direction){var view=Get(host,"manualExplorationView") as ManualExplorationMapView;foreach(var key in view.GetComponentsInChildren<ExplorationDirectionKey>(true))if(key.Direction==direction){Canvas.ForceUpdateCanvases();var t=key.GetComponent<RectTransform>();return RectTransformUtility.WorldToScreenPoint(null,t.TransformPoint(t.rect.center));}throw new Exception("Keycap");}
+static Button ListRow(int index){var list=new List<SceneUiControl>();foreach(var node in UnityEngine.Object.FindObjectsByType<SceneUiControl>(FindObjectsSortMode.None))if(node.button!=null&&node.key.Contains("DrawTrustQuestList"))list.Add(node);if(list.Count==0&&Elapsed>1){if(!File.Exists(Output+"/stalled_list.png"))ScreenCapture.CaptureScreenshot(Output+"/stalled_list.png");var keys=new List<string>();foreach(var n in UnityEngine.Object.FindObjectsByType<SceneUiControl>(FindObjectsSortMode.None))if(n.button!=null)keys.Add(n.key);File.WriteAllLines(Output+"/row_keys.txt",keys);}
+list.Sort((a,b)=>b.transform.position.y.CompareTo(a.transform.position.y));return index<list.Count?list[index].button:null;}
+static void ClickButton(Button button,string after){if(button==null||!button.IsInteractable())return;Canvas.ForceUpdateCanvases();var t=button.GetComponent<RectTransform>();ClickPoint(RectTransformUtility.WorldToScreenPoint(null,t.TransformPoint(t.rect.center)),after);}
+static int Tracked(){int n=0;foreach(var a in Host().LifeRunState.TrustQuests.Arrivals)if(a.Tracked)n++;return n;}
+static void Tick(){if(!Active||finishing)return;try{Identity();if(!EditorApplication.isPlaying||stage=="entering")return;if(EditorApplication.timeSinceStartup-started>240||Elapsed>40)throw new TimeoutException(stage);if(report.errors.Count>0)throw new Exception(string.Join(" | ",report.errors));EditorApplication.QueuePlayerLoopUpdate();gameView?.Repaint();var h=Host();if(h==null)return;if(!Application.isFocused){gameView?.Focus();return;}Check(!h.IsSaveBlocked,"Host save healthy");
+if(stage=="capture"){if(Frames&&File.Exists(report.captures[report.captures.Count-1]))Stage(afterCapture);return;}
+if(stage=="position"&&Frames){MouseAt(pointerAt,true);Stage("down");return;}if(stage=="down"&&Frames){if(afterClick=="moved"&&popupNumber==0&&Elapsed<.5)return;if(afterClick=="moved"&&h.IsManualPickupPopupOpen&&popupNumber==0){freezeSnapshot=JsonUtility.ToJson(h.LifeRunState);popupNumber=1;Stage("pickup-held");return;}MouseAt(pointerAt,false);Stage(afterClick);return;}
+if(stage=="wait"){if(h.DrawCount<4||TextButton("나중에")==null)return;Check(h.LifeRunState.TrustQuests.Arrivals.Count==13,"Thirteen arrivals");Capture("01_notice","notice-later");return;}
+if(stage=="notice-later"){ClickText("나중에","notice-next");return;}
+if(stage=="notice-next"){if(TextButton("의뢰 확인")==null)return;report.multiNotice=true;ClickText("의뢰 확인","notice-detail");return;}
+if(stage=="notice-detail"){if(h.CurrentScreen!=PlanScreen.Quests||TextButton("추적하기")==null)return;Check(h.SelectedTrustQuestId==TrustQuestDefinitions.TitusFirstQuestId,"Second notice opens correct detail");Capture("02_detail","track-first");return;}
+if(stage=="track-first"){ClickText("추적하기","tracked-first");return;}
+if(stage=="tracked-first"){if(Tracked()!=1)return;ClickText("의뢰 목록","list-first");return;}
+if(stage=="list-first"){if(ListRow(0)==null)return;Capture("03_list","page-next");return;}
+if(stage=="page-next"){ClickText("다음","page-two");return;}
+if(stage=="page-two"){if((int)Get(h,"trustQuestListPage")!=1)return;Capture("04_page_two","page-next-third");return;}
+if(stage=="page-next-third"){ClickText("다음","page-three");return;}
+if(stage=="page-three"){if((int)Get(h,"trustQuestListPage")!=2||h.IsScreenTransitioning)return;Check(ListRow(0)!=null,"Last page has remaining contracts");Capture("08_page_three","page-back-two");return;}
+if(stage=="page-back-two"){ClickText("이전","back-on-two");return;}
+if(stage=="back-on-two"){if((int)Get(h,"trustQuestListPage")!=1)return;ClickText("이전","page-one");return;}
+if(stage=="page-one"){if((int)Get(h,"trustQuestListPage")!=0)return;report.paging=true;ClickButton(ListRow(0),"detail-zero");return;}
+if(stage=="detail-zero"){if(TextButton("추적하기")==null)return;ClickText("추적하기","tracked-second");return;}
+if(stage=="tracked-second"){if(Tracked()!=2)return;ClickText("의뢰 목록","list-third");return;}
+if(stage=="list-third"){ClickButton(ListRow(2),"detail-third");return;}
+if(stage=="detail-third"){if(TextButton("추적하기")==null)return;ClickText("추적하기","tracked-third");return;}
+if(stage=="tracked-third"){if(Tracked()!=3)return;ClickText("의뢰 목록","list-fourth");return;}
+if(stage=="list-fourth"){ClickButton(ListRow(3),"detail-fourth");return;}
+if(stage=="detail-fourth"){if(TextButton("추적하기")==null)return;snapshot=JsonUtility.ToJson(h.LifeRunState.TrustQuests);ClickText("추적하기","tracking-refused");return;}
+if(stage=="tracking-refused"){if(!Frames)return;Check(Tracked()==3&&snapshot==JsonUtility.ToJson(h.LifeRunState.TrustQuests),"Fourth tracking rejected without mutation");report.trackingCap=true;Capture("05_tracking_cap","plan-open");return;}
+if(stage=="plan-open"){ClickText("계획에 넣기","slot-open");return;}
+if(stage=="slot-open"){if(TextButton("4번 · 빈칸")==null)return;snapshot=JsonUtility.ToJson(h.LifeRunState);ClickText("4번 · 빈칸","energy-refused");return;}
+if(stage=="energy-refused"){Check(h.CurrentScreen==PlanScreen.Quests&&!h.IsScreenTransitioning,"Shortage stays on quest screen without fade");Check(h.IsEnergyShortageFeedbackActive,"Energy shortage feedback");Check(h.Plan.GetSlot(3)==null||h.Plan.GetSlot(3)=="","Rejected slot remains empty");Check(snapshot==JsonUtility.ToJson(h.LifeRunState),"No target/tracking/save mutation on rejection");report.energyRejectedWithoutFade=true;Capture("06_energy_refused","finish");return;}
+if(stage=="finish"){ClickText("1번 · 동쪽 탐방","assignment-done");return;}
+if(stage=="assignment-done"){if(h.IsScreenTransitioning||h.CurrentScreen!=PlanScreen.Calendar)return;Check(h.LifeRunState.TrustQuests.GetExplorationRegion(h.HalfMonthOffset,0)=="E2","Successful quest assignment preserves actual destination");Check(Tracked()==3,"Successful assignment respects tracking cap");Check(RunStateFileStore.TryLoad(FlowSceneController.SavePath,out var loaded,out _),"Actual saved plan reload");Check(loaded.TrustQuests.GetExplorationRegion(h.HalfMonthOffset,0)=="E2","Saved destination");Capture("07_assigned_plan","done");return;}
+if(stage=="done"){report.status="PASS";Finish(null);return;}
+}catch(Exception e){Finish(e);}}
+static void Finish(Exception e){finishing=true;report.status=e==null?"PASS":"FAIL";report.error=e?.ToString();Save();if(pointerMouse!=null){InputSystem.RemoveDevice(pointerMouse);pointerMouse=null;}if(popupKeyboard!=null){InputSystem.RemoveDevice(popupKeyboard);popupKeyboard=null;}SessionState.SetBool(Prefix+"Finishing",true);if(EditorApplication.isPlayingOrWillChangePlaymode)EditorApplication.ExitPlaymode();else Exit();}
+static void Exit(){Load();var old=SessionState.GetString(Prefix+"PreviousStart","");EditorSceneManager.playModeStartScene=old==""?null:AssetDatabase.LoadAssetAtPath<SceneAsset>(old);EditorSettings.enterPlayModeOptionsEnabled=SessionState.GetBool(Prefix+"PreviousOptions",false);SessionState.SetBool(Prefix+"Active",false);SessionState.SetBool(Prefix+"Finishing",false);EditorApplication.Exit(report.status=="PASS"?0:1);}
+}
+#endif

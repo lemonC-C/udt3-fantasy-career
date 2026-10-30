@@ -1,0 +1,26 @@
+from pathlib import Path
+import json,hashlib
+P=Path(__file__).parent
+def write(n,x):(P/n).write_text(json.dumps(x,ensure_ascii=False,indent=2),encoding='utf8')
+write('location-adoption.json',{'id':'LOC_PLAZA_CHOIR_PRACTICE','displayName':'광장 합창 연습 자리','status':'OWNER_ADOPTED_NOT_LIVE_IMPORTED','ownerReplyExact':'좋아. 승인할게 진행하자.'})
+p=P/'c03-default-candidate.json';d=json.loads(p.read_text(encoding='utf8'));d['locationId']={'value':'LOC_PLAZA_CHOIR_PRACTICE'};write(p.name,d)
+write('full-pack-manifest.json',{'saveVersion':16,'liveImportAccepted':False,'files':{p.name:hashlib.sha256(p.read_bytes()).hexdigest()}})
+s=(P.parent/'C05CanonAssembly_20261007/C05FullPackAudit.cs').read_text(encoding='utf8')
+s=s.replace('C05FullPackAudit','C03FullPackAudit').replace('Tools/C05CanonAssembly_20261007','Tools/C03BindingReview_20261007').replace('c05-default-candidate','c03-default-candidate')
+s=s.replace('var bonus=Load("Tools/C03BindingReview_20261007/c05-bonus-audit-candidate.json");','var bonus=ordinary;')
+s=s.replace(' && bonus.ResponsibilityChoiceSets[0].Options.Count==5','')
+s=s.replace('new[]{ordinary,bonus}','new[]{ordinary}').replace('if(definition==bonus && option.BranchId!="GUARDIAN_BONUS")continue;','')
+s=s.replace('option.BranchId=="TRADER"?2:option.BranchId=="PROPHET"?1:0','option.BranchId=="BARD"||option.BranchId=="MESSENGER"?1:0')
+s=s.replace('report.routes.Count==16','report.routes.Count==12').replace('view.CurrentLineCount==6','view.CurrentLineCount==7')
+s=s.replace('new[]{29,30,41,42}','new[]{15,16,28}').replace('Run(ordinary,"TRADER",side,value>=42?2:value>=30?1:0,value);','Run(ordinary,"BARD",side,value>=16?1:0,value);').replace('Run(ordinary,"PROPHET",side,value>=30?1:0,value);','Run(ordinary,"MESSENGER",side,value>=16?1:0,value);')
+s=s.replace('UnityEngine.Object.DestroyImmediate(bonus);','').replace('EV_CORE_C05','EV_CORE_C03').replace('REVEAL_C05_CURRENT_ERASURE_CONFIRMED','REVEAL_C03_PATH_GLYPH').replace('RES_C05_','RES_C03_')
+s=s.replace('C05 FULL PACK RUNTIME AUDIT','C03 FULL PACK RUNTIME AUDIT').replace('Routes: 16','Routes: 12')
+(P/'C03FullPackAudit.cs').write_text(s,encoding='utf8')
+menu=(P.parents[1]/'Assets/_UDT3/Scripts/Editor/CoreCandidateRehearsalMenu.cs').read_text(encoding='utf8')
+menu=menu.replace('CoreCandidateRehearsal','C03CandidateRehearsal').replace('C05','C03').replace('c05','c03').replace('Tools/C03CanonAssembly_20261007/','Tools/C03BindingReview_20261007/').replace('Checked Core Rehearsal','Checked C03 Rehearsal')
+menu=menu.replace('기본 4책임 새 검수','4책임 새 검수')
+menu=menu.replace('string file=bonus?"c03-bonus-audit-candidate.json":"c03-default-candidate.json";','string file="c03-default-candidate.json";')
+menu=menu.replace('bonus?"c03_bonus.json":"c03_default.json"','"c03_default.json"')
+lines=menu.splitlines();lines=[x for x in lines if '수호자 포함' not in x]
+(P/'C03CandidateRehearsalMenu.cs').write_text('\n'.join(lines),encoding='utf8')
+print('C03 pack sealed; audit and Owner menus prepared')

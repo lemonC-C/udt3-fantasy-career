@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_BLACKSMITH_MICRO_01",
+  "npcId": "NPC_BLACKSMITH",
+  "activityId": "ACT_VISIT_BLACKSMITH",
+  "openingNodeId": "N_BLACKSMITH_MICRO_01_BODY",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_BLACKSMITH_FIRST_VISIT",
+  "situationTitle": "불에서 떨어진 자리",
+  "situationText": "사용 조건\n같은 반달 두 번째 실제 만남. 화덕 작업 중지/안전한 손님구역. Stage 0 이상.\n후람이 작업대와 떨어진 걸상을 닦는다.\n손님 자리는 이쪽이다.\n뜨거운 쇠 옆에 세워놓고 이야기하진 않지.",
+  "requiredVisitOrdinal": 2,
+  "nodes": [
+    {
+      "nodeId": "N_BLACKSMITH_MICRO_01_BODY",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "후람이 작업대와 떨어진 걸상을 닦는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "손님 자리는 이쪽이다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "뜨거운 쇠 옆에 세워놓고 이야기하진 않지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "HURAM-M01",
+    "sourceTextSha256": "ed2e2f845acb67b7d7eb6e84bc04f7e2930402e92efcc63a41e66d94fe01e6d5",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

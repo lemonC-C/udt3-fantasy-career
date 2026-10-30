@@ -1,0 +1,55 @@
+{
+  "scope": "Normal input browser route for the compact v122 candidate. No source, state, save or PlayerPrefs injection.",
+  "launch": "python -u validate_optimized_web.py --build-root D:/CodexData/temp/UDT3-Sites-Web-20261019/WebBuildV122CompactC_20261029 --interactive --out D:/unity/project/UDT3/Review/web_size_optimization_20261028/browser-final-demo",
+  "input": {
+    "viewport": [1280, 720],
+    "holdMilliseconds": 200,
+    "rule": "Use screenshots to identify the current controls. A text-reveal click and an advance click are separate. Repeated clicks are allowed only after confirming the scene has no choices. Let transitions finish before the next click.",
+    "privacy": "Fresh browser context; statistics default OFF; never click participation; telemetry routes blocked and attempts counted. Do not open owner saves."
+  },
+  "route": [
+    {
+      "stage": "Host and title",
+      "actions": ["Start from landing button; wait for playing state", "Capture completed title logo and menu; click new game"],
+      "evidence": ["Initial compressed transfer and load time", "Logo alpha/shaders/background", "No unexpected consent or telemetry attempts"]
+    },
+    {
+      "stage": "Character and complete prologue",
+      "actions": ["Focus visible name field and enter Korean test name through its native browser input", "Confirm birthday/name", "Advance every prologue reading segment through normal held pointer input", "Dismiss memory-card acquisition; allow black hold then home fade"],
+      "evidence": ["Korean glyphs and accepted native input", "Winter village art and prologue portraits", "Narration and dialogue panels", "Return-day card art", "Original prologue audio references preserved"]
+    },
+    {
+      "stage": "Chief onboarding",
+      "actions": ["Dismiss visit guide; select highlighted visit card", "Click village-square image then Yes in confirmation", "Advance chief dialogue and choose explicit visible choices", "Choose meeting villagers first to fix guided order VISIT then TRAIN_SELF"],
+      "evidence": ["World map background and hotspot", "Popup locks background selection", "Chief portrait and spring village background", "Choice blur and hover colors"]
+    },
+    {
+      "stage": "March first half",
+      "actions": ["Open schedule as highlighted", "Slot 1 guided VISIT: choose available work-provider location, preferably smithy/Huram", "Slot 2 guided TRAIN_SELF: select a current training card", "Fill remaining slots with solo rest and another available activity within energy budget", "Execute plan; wait for each day animation; use newly visible Next/Continue controls", "Advance visit dialogue normally; capture visit and training results"],
+      "evidence": ["Actual visited NPC portrait/place", "One training result image, XP and fatigue", "Visit result affinity bar", "Next buttons hidden during day progression"]
+    },
+    {
+      "stage": "March second half",
+      "actions": ["Follow work guide in first slot using unlocked work provider", "Follow learn guide in second slot and acknowledge trial gold", "Fill two remaining slots with rest and visit/friend rest", "Execute and finish all four activities"],
+      "evidence": ["Work image/background and XP/reward", "Learn image/background and XP", "Trial grant", "Rest fatigue reduction"]
+    },
+    {
+      "stage": "April first half and free plans",
+      "actions": ["Acknowledge memory guide; open Memory Cards; select retained return-day card; Save; Back", "Confirm June teaser appears in center after returning home", "Continue normal four-slot half-month plans through April and May", "Use solo rest to control energy; include friend rest and other unlocked visits to sample retained images", "Finish all 24 life activities before C01; do not bypass animations through state changes"],
+      "evidence": ["Card gallery artwork", "Free planning and fatigue guide", "Friend rest image and fatigue/XP", "At least two additional NPC/background combinations", "May 31 star"]
+    },
+    {
+      "stage": "C01 and battle",
+      "actions": ["Continue after May second-half results to enter scheduled C01", "Read narration/dialogue and select an enabled visible route; capture profession/MBTI/primary or deeper-ability decision screens", "Complete C01 and advance battle-entry narration", "Dismiss each of four combat guide pages through normal input", "Select a combat axis and Confirm, then Next Turn; repeat until seven-turn demo end", "If explicitly testing retained summer recovery media, choose normal retreat and follow recovery instead of the seven-turn route"],
+      "evidence": ["C01 c01.png and any actor portrait", "Pasture battle 01.png and enemy sprite", "Combat guide geometry, axes and memory card", "Ending MBTI and thanks; automatic return to title", "Optional retreat/faint path reaches June and uses preserved summer media"]
+    }
+  ],
+  "media_strategy": {
+    "static": "Reconcile parent prune report and independent runtime-media verification: complete 380 manuscript bytes, all fourteen scenes, all NPC portraits/expressions, all spring and summer life fields, prologue winter references, C01 and combat backgrounds, pastureBattle clip. Import changes may only alter encoding/size policy.",
+    "runtime": "Capture screenshots at each stage and review Unity console for missing resource, missing shader and decode errors. Packed .data assets do not expose separate PNG/MP3 URLs, so network success alone does not prove individual asset reachability.",
+    "audio_limit": "Preserved clip/GUID lookup proves availability, not audible equivalence. Full audible BGM equivalence requires an actual audio-output check or an explicitly approved capture. Browser console silence alone is not proof that music played.",
+    "coverage_limit": "One normal route samples representative media; it cannot claim every NPC expression, work card, lesson card and summer recovery combination was visually played. Record precise stages actually reached."
+  },
+  "checkpoints": ["title", "korean-name", "prologue-winter", "prologue-dialogue", "memory-acquired", "onboarding-map", "chief", "first-calendar", "first-visit-result", "training-result", "work-result", "learn-result", "memory-guide", "friend-rest-result", "may-last-calendar", "c01", "battle-guide", "battle", "ending", "returned-title"],
+  "sources": ["CharacterCreationView.cs", "PrologueScreenView.cs:364-425", "HalfMonthPlanPlayTest.ChiefGuide.cs", "HalfMonthPlanPlayTest.EconomyGuide.cs", "HalfMonthPlanPlayTest.MemoryCards.cs", "HalfMonthPlanPlayTest.VisitMap.cs", "HalfMonthPlanPlayTest.cs:1261-1308", "HalfMonthPlanPlayTest.cs:2087-2142", "DemoCombatFlow.cs"]
+}

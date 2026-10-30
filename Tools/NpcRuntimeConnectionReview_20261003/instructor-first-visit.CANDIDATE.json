@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_INSTRUCTOR_FIRST_VISIT",
+  "npcId": "NPC_INSTRUCTOR",
+  "activityId": "ACT_VISIT_INSTRUCTOR",
+  "openingNodeId": "N_INSTRUCTOR_FIRST_VISIT_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": true,
+  "completionGlobalTagId": "TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED",
+  "nodes": [
+    {
+      "nodeId": "N_INSTRUCTOR_FIRST_VISIT_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "훈련장 가장자리. 디도가 마지막 연습을 마친 사람에게 손을 내려 보인다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "여기까지. 도구는 저쪽에 놓고 쉬어."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "도구가 제자리에 놓인 뒤, 당신이 훈련선 밖에서 인사한다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "안녕하세요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "어서 와. 연습하는 곳은 이 안쪽이야."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "구경하려면 선 밖에서 보면 된다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_FIRST_VISIT_CHOICE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_FIRST_VISIT_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_INSTRUCTOR_FIRST_VISIT_LESSONS",
+          "text": "여기서는 어떤 걸 배우나요?",
+          "nextNodeId": "N_INSTRUCTOR_FIRST_VISIT_REPLY_01"
+        },
+        {
+          "choiceId": "CH_INSTRUCTOR_FIRST_VISIT_WATCH",
+          "text": "잠깐 구경하고 가도 될까요?",
+          "nextNodeId": "N_INSTRUCTOR_FIRST_VISIT_REPLY_02"
+        },
+        {
+          "choiceId": "CH_INSTRUCTOR_FIRST_VISIT_ASK_TRAINING",
+          "text": "연습하려면 먼저 말씀드리면 되나요?",
+          "nextNodeId": "N_INSTRUCTOR_FIRST_VISIT_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_FIRST_VISIT_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "여기서는 어떤 걸 배우나요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "움직이는 법, 도구 잡는 법. 여럿이 짐을 옮길 때 맞추는 순서도 배우고."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "처음 하는 건 작게 나눠서 시작한다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_FIRST_VISIT_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "잠깐 구경하고 가도 될까요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "그래. 저쪽이면 움직이는 사람과 부딪히지 않아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "궁금한 건 연습이 멈췄을 때 물어봐."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_FIRST_VISIT_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "연습하려면 먼저 말씀드리면 되나요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "응. 무엇을 해봤는지부터 듣고 맞는 연습을 정한다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "오늘 바로 할 수 있는지는 일정도 봐야 하고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_FIRST_VISIT_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "디도는 연습에 들어오라고 재촉하지 않고 도구를 정리한다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "title": "연습하지 않는 방문",
+    "stableIdApprovalStatus": "CANDIDATE_ONLY_NOT_OWNER_ADOPTED_NOT_REGISTERED",
+    "contentApprovalStatus": "OWNER_APPROVED_CONTENT_LOCK_20260930",
+    "sourceLabel": "TITUS-F",
+    "sourceIndexSha256": "0b7d7e930a20b79b4e33bbdbf5dbdb455c8fb925a1fb094cf29f9a14408d8021",
+    "sourceApprovalPages": [
+      602
+    ],
+    "productionEnabled": false,
+    "requiresIndependentPromotionAfterOwnerIdAdoption": true,
+    "presentationLocalSpeakerKeys": [],
+    "localSpeakerKeyContract": "LOCAL:resident is a scene-local display role, never an NPC registry, relation, memory or Save identity.",
+    "requiredContext": "Actual first general conversation after onboarding, Stage 0, NPC present/not urgent, authored setting true. No inferred past history.",
+    "saveVersionChange": false
+  }
+}

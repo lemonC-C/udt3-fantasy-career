@@ -1,0 +1,95 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.DebugTools;
+namespace UDT3.EditorTools
+{
+    public static class W5W6Build
+    {
+        public const string CatalogPath="Assets/_UDT3/Data/CoreEvents/CoreEventCatalog_Full18.asset";
+        public const string SchedulePath="Assets/_UDT3/Data/System/LifeCoreSchedule_Full18.asset";
+        public const string ScenePath="Assets/_UDT3/Scenes/HalfMonthFull18PlayTest.unity";
+        public static void Execute()
+        {
+            if(!Application.isBatchMode||Application.companyName!="UDT3_C05_Audit")throw new Exception("Isolated build required");
+            var definitions=new CoreEventDefinition[18];
+            definitions[0]=AssetDatabase.LoadAssetAtPath<CoreEventDefinition>(CoreProductionImport.C01Path);
+            definitions[1]=AssetDatabase.LoadAssetAtPath<CoreEventDefinition>(CoreProductionImport.C02Path);
+            for(int i=3;i<=18;i++)
+            {
+                string e="C"+i.ToString("00");
+                string source=i==3?"Tools/C03BindingReview_20261007/c03-default-candidate.json":i==4?"Tools/C04BindingReview_20261007/c04-default-candidate.json":i==5?"Tools/C05CanonAssembly_20261007/c05-default-candidate.json":"Tools/W5W6Production_20261007/"+e+"/"+e.ToLowerInvariant()+"-candidate.json";
+                var candidate=ScriptableObject.CreateInstance<CoreEventDefinition>();JsonUtility.FromJsonOverwrite(File.ReadAllText(source),candidate);
+                if(candidate.EventId.Value!="EV_CORE_"+e||candidate.ResponsibilityChoiceSets[0].Options.Count!=4)throw new Exception("Wrong source "+e);
+                string path="Assets/_UDT3/Data/CoreEvents/"+e+"_Phase7.asset";
+                var destination=AssetDatabase.LoadAssetAtPath<CoreEventDefinition>(path);
+                if(destination==null){destination=ScriptableObject.CreateInstance<CoreEventDefinition>();AssetDatabase.CreateAsset(destination,path);}
+                EditorUtility.CopySerialized(candidate,destination);destination.name=e+"_Phase7";EditorUtility.SetDirty(destination);definitions[i-1]=destination;UnityEngine.Object.DestroyImmediate(candidate);
+            }
+            // Presentation metadata only; important Reveal beats and choices are never grouped.
+            foreach (var definition in definitions)
+            {
+                var ds = new SerializedObject(definition);
+                var blocks = ds.FindProperty("dialoguePresentationBlocks");
+                for(int b=0;b<blocks.arraySize;b++)
+                {
+                    var block=blocks.GetArrayElementAtIndex(b);
+                    string source=block.FindPropertyRelative("sourceNodeId").FindPropertyRelative("value").stringValue;
+                    var node=definition.FindNode(source);
+                    block.FindPropertyRelative("allowNarrationGrouping").boolValue=node!=null && !source.Contains("REVEAL") && node.SceneCueIds.Count==0 && node.NodeType.Value!="RESPONSIBILITY_CHOICE" && node.NodeType.Value!="STYLE_CHOICE" && !node.NodeType.Value.StartsWith("STAT_GATE_");
+                }
+                var choices = ds.FindProperty("nodes");
+                for(int n=0;n<choices.arraySize;n++)
+                {
+                    var row=choices.GetArrayElementAtIndex(n);
+                    string type=row.FindPropertyRelative("nodeType").FindPropertyRelative("value").stringValue;
+                    row.FindPropertyRelative("presentationMode").stringValue=type=="STYLE_CHOICE" ? "TOOL_OR_APPROACH" :
+                        type=="RESPONSIBILITY_CHOICE" && definition.EventId.Value=="EV_CORE_C01" ? "TARGET" :
+                        type=="RESPONSIBILITY_CHOICE" && definition.EventId.Value=="EV_CORE_C02" ? "PRIORITY" : "ACTION_CARD";
+                }
+                ds.ApplyModifiedPropertiesWithoutUndo();EditorUtility.SetDirty(definition);
+            }
+            var catalog=AssetDatabase.LoadAssetAtPath<CoreEventCatalog>(CatalogPath);
+            if(catalog==null){catalog=ScriptableObject.CreateInstance<CoreEventCatalog>();AssetDatabase.CreateAsset(catalog,CatalogPath);}
+            var so=new SerializedObject(catalog);so.FindProperty("defaultEventId").FindPropertyRelative("value").stringValue="EV_CORE_C01";
+            var events=so.FindProperty("coreEvents");events.arraySize=18;for(int i=0;i<18;i++)events.GetArrayElementAtIndex(i).objectReferenceValue=definitions[i];
+            var retired=so.FindProperty("retiredJobIds");retired.arraySize=1;retired.GetArrayElementAtIndex(0).FindPropertyRelative("value").stringValue="JOB_INVENTOR";so.ApplyModifiedPropertiesWithoutUndo();EditorUtility.SetDirty(catalog);
+            var schedule=AssetDatabase.LoadAssetAtPath<LifeCoreScheduleDefinition>(SchedulePath);
+            if(schedule==null){schedule=ScriptableObject.CreateInstance<LifeCoreScheduleDefinition>();AssetDatabase.CreateAsset(schedule,SchedulePath);}
+            var plan=JsonUtility.FromJson<CalendarAuthoring>(File.ReadAllText("Tools/W5W6Production_20261007/calendar-authoring.json"));
+            var ss=new SerializedObject(schedule);var entries=ss.FindProperty("entries");entries.arraySize=18;
+            for(int i=0;i<18;i++)
+            {
+                var row=plan.events[i];var entry=entries.GetArrayElementAtIndex(i);
+                entry.FindPropertyRelative("coreEvent").objectReferenceValue=definitions[i];entry.FindPropertyRelative("windowId").FindPropertyRelative("value").stringValue=row.windowId;
+                entry.FindPropertyRelative("year").intValue=row.year;entry.FindPropertyRelative("month").intValue=row.month;entry.FindPropertyRelative("half").intValue=row.half;
+                entry.FindPropertyRelative("repeatGroupId").stringValue=row.repeatGroupId;
+                var flags=entry.FindPropertyRelative("requiredFlagIds");flags.arraySize=i==0?1:0;if(i==0)flags.GetArrayElementAtIndex(0).FindPropertyRelative("value").stringValue="FLAG_PROLOGUE_COMPLETE";
+                var required=entry.FindPropertyRelative("requiredEventIds");required.arraySize=i==0?0:1;if(i>0)required.GetArrayElementAtIndex(0).FindPropertyRelative("value").stringValue=definitions[i-1].EventId.Value;
+                var candidates=entry.FindPropertyRelative("candidateDates");candidates.arraySize=row.dates.Length;
+                for(int j=0;j<row.dates.Length;j++){var date=candidates.GetArrayElementAtIndex(j);date.FindPropertyRelative("year").intValue=row.year;date.FindPropertyRelative("month").intValue=row.dates[j].month;date.FindPropertyRelative("half").intValue=row.dates[j].half;date.FindPropertyRelative("weight").intValue=row.dates[j].weight;}
+            }
+            ss.ApplyModifiedPropertiesWithoutUndo();EditorUtility.SetDirty(schedule);schedule.Validate(new UDT3.Runtime.LifeCalendar(3,5,4));
+            var scene=EditorSceneManager.OpenScene(CoreProductionImport.SeedLifeScenePath,OpenSceneMode.Single);
+            foreach(var ui in UnityEngine.Object.FindObjectsByType<HalfMonthPlanPlayTest>(FindObjectsInactive.Include,FindObjectsSortMode.None))
+            {
+                var serialized=new SerializedObject(ui);serialized.FindProperty("lifeSaveFileName").stringValue="life_phase7_full18_owner.json";serialized.ApplyModifiedPropertiesWithoutUndo();
+            }
+            foreach(var host in UnityEngine.Object.FindObjectsByType<LifeCorePlayTest>(FindObjectsInactive.Include,FindObjectsSortMode.None))
+            {
+                var serialized=new SerializedObject(host);serialized.FindProperty("eventCatalog").objectReferenceValue=catalog;serialized.FindProperty("scheduleDefinition").objectReferenceValue=schedule;serialized.FindProperty("coreDefinition").objectReferenceValue=definitions[0];serialized.ApplyModifiedPropertiesWithoutUndo();
+            }
+            EditorSceneManager.SaveScene(scene,ScenePath);AssetDatabase.SaveAssets();
+            Debug.Log("[UDT3] FULL18 ASSET BUILD PASS | Core18 | Final4 preserved | Save16 | Separate owner slot");
+        }
+        [Serializable] public class CalendarAuthoring{public EventRow[] events;}
+        [Serializable] public class EventRow{public string windowId,repeatGroupId;public int year,month,half;public DateRow[] dates;}
+        [Serializable] public class DateRow{public int month,half,weight;}
+    }
+}
+#endif

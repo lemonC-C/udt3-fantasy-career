@@ -1,0 +1,155 @@
+{
+  "status": "PASS_SCOPED_STAGE0_TEST_AND_EXISTING_REGRESSIONS",
+  "date": "2026-10-03",
+  "ownerAuthorization": "Explicit situation test approved; implementation, review and test delegated.",
+  "scope": {
+    "newScenes": 4,
+    "newBranches": 12,
+    "existingApprovedStableIds": 40,
+    "newStableIds": 0,
+    "sourceRowsCompared": 83,
+    "saveVersion": 10,
+    "automaticProductionSituationSelection": false,
+    "newRelationshipRewards": false,
+    "notionModified": false
+  },
+  "stage0": {
+    "diskResumes": 123,
+    "playEntries": 7,
+    "actualRestarts": 3,
+    "injectedSaveFailuresAndRetries": 3,
+    "screenshots": 20,
+    "renderedSourceLines": 41,
+    "nextCalendars": 4,
+    "save9Migration": "PASS"
+  },
+  "firstVisitRegression": {
+    "npcs": 13,
+    "branches": 39,
+    "diskResumes": 454,
+    "playEntries": 13,
+    "screenshots": 39,
+    "renderedSourceLines": 138,
+    "nextCalendars": 13
+  },
+  "executions": [
+    {
+      "phase": "stage0-foundation",
+      "exitCode": 0,
+      "log": "stage0-foundation.log",
+      "sha256": "c13e47e1fcd9e823641fdeee27539abb8ef7b956d52c840415b8390bd6d6179b",
+      "csharpErrors": 0,
+      "csharpWarnings": 0,
+      "passMarkers": [
+        "[UDT3] ROUTINE SITUATION AUDIT PASS | Scenes:4 | Branches:12 | DiskResumes:123 | RepeatAcrossVisits:PASS | DuplicateCompletion:REJECTED | SituationSnapshot:PASS | Save9Migration:PASS | ResourcesRelationsMemory:UNCHANGED | SaveVersion:10"
+      ],
+      "originalEvidence": "D:\\CodexData\\temp\\UDT3-STAGE0-20261003\\stage0-01\\stage0-foundation.log"
+    },
+    {
+      "phase": "stage0-play",
+      "exitCode": 0,
+      "log": "stage0-play.log",
+      "sha256": "7dd7a0dc609df966d1d323cd9696941c3dfc280432f5f19983cecd82366a34c8",
+      "csharpErrors": 0,
+      "csharpWarnings": 0,
+      "passMarkers": [
+        "[UDT3] ROUTINE SITUATION PLAY AUDIT PASS | Situations:4 | PlayEntries:7 | Restarts:3 | Screenshots:20 | RenderedLines:41 | SaveFailureRetries:3 | FinalCalendars:4 | Saves:RESTORED | SaveVersion:10"
+      ],
+      "originalEvidence": "D:\\CodexData\\temp\\UDT3-STAGE0-20261003\\play-02\\stage0-play.log"
+    },
+    {
+      "phase": "npc-foundation",
+      "exitCode": 0,
+      "log": "npc-foundation.log",
+      "sha256": "c7341105d86c5f8932f4e8633b1f1a3c467a38e579884c1aaa61fcb59b7080ea",
+      "csharpErrors": 0,
+      "csharpWarnings": 0,
+      "passMarkers": [
+        "[UDT3] ROUTINE DIALOGUE AUDIT PASS | Source:VERBATIM | Branches:3/3 | ConditionalGreeting:PASS | Eligibility:PASS | CursorDiskResume:PASS | Completion:EXACTLY_ONCE | StaleInput:REJECTED | LegacyV8:UNKNOWN_IN_MEMORY_ONLY | SaveVersion:10 | DefaultSave:UNCHANGED",
+        "[UDT3] NPC FIRST VISIT AUDIT PASS | NPCs:13 | Branches:39/39 | ApprovedIDs:130 | DiskResumes:454 | EachCursor:PASS | Completion:EXACTLY_ONCE | RepeatVisit:REJECTED | InvalidOwnerContent:REJECTED | CoreResourcesRelationsJobStyle:UNCHANGED | GaiusRegression:PASS | SaveVersion:10 | DefaultSave:UNCHANGED"
+      ],
+      "originalEvidence": "D:\\CodexData\\temp\\UDT3-STAGE0-20261003\\final-npc-foundation\\npc-foundation.log"
+    },
+    {
+      "phase": "regression",
+      "exitCode": 0,
+      "log": "regression.log",
+      "sha256": "e181f296ed176b5d8f0adf13aeceeacf556f51b3cafd9226ac3f36c382b138a9",
+      "csharpErrors": 0,
+      "csharpWarnings": 0,
+      "passMarkers": [
+        "[UDT3] LIFE CORE VISIT AUDIT PASS | C01MemoryRoutes:7/7 | RealCompletion:PASS | LifeGrowth:13/7_TO_16/10 | NaturalStaminaGate:PASS | PlayerIdentity:SHARED | PrematureOrStaleEntry:REJECTED | DuplicateEntryAndReturn:REJECTED | ReturnContext:GUARDED | CompletionPair:REQUIRED | BootAndReset:MEMORY_ONLY | SaveVersion:10 | DiskWrites:NONE | ExistingDiskFixture:PRESENT | ContentAssets:UNCHANGED | Errors:0",
+        "[UDT3] HALF MONTH XP PROGRESSION AUDIT PASS | UnsettledAdvance:REJECTED | ExplicitAdvance:ONCE | StalePlanCommands:REJECTED | Growth:13/7_TO_16/10 | HalfMonths:120 | LastOffset:119 | SixthYear:ABSENT | MarchYearBoundary:PASS | AlternateCalendar:24_HALVES_48_SLOTS | CapAndExternalStateFailure:DATE_UNCHANGED | FailedCommands:UNCHANGED | PlayerAndCalendar:RETAINED | UnrelatedRunState:UNCHANGED | SaveVersion:10 | RunStateTimeIntegration:NONE | DiskWrites:NONE",
+        "[UDT3] PLAN XP SETTLEMENT AUDIT PASS | ResidualXp:PASS | SequentialPlans:PASS | CurrentPlayerPreview:PASS | PreviewProgressReads:ONCE_PER_STAT | CapPending:BLOCKED_WITHOUT_MUTATION | ExplicitCapBranches:TECHNICAL_FIXTURES | InvalidInputsAndStates:REJECTED | FullPreflight:ATOMIC | SlotOrderAndDuplicates:GUARDED | FrozenContent:PASS | ExternalTargetChanges:REJECTED | Receipts:READ_ONLY | NonzeroXpJsonRoundTrip:PASS | UnrelatedState:UNCHANGED | SaveVersion:10 | SerializedLayout:V10_EXPECTED | Scope:MEMORY_XP_API | CursorPersistence:SEPARATE_LIFE_AUDIT | DiskWrites:NONE",
+        "[UDT3] STAT GROWTH AUDIT PASS | StartingValue:10 | MaximumValue:100 | LockedAnchors:10 | AnchorBoundaries:PASS | InitialSteps:PASS | InvalidInputs:REJECTED | CapNeighborhood:201 | LongMaxValue:NO_OVERFLOW | Repeatability:PASS | FromCurrentProgress:PASS | PreviewStepsAndTotals:PASS | NoGrowth:PASS | PreviewReadOnlyAndIndependent:PASS | InvalidPreviewInputs:REJECTED | ApprovedThreeCardProjection:PASS | AssetPlayerStateAndSaveWrites:NONE",
+        "[UDT3] ACTIVITY PLAN CATALOG AUDIT PASS | Modes:8 | Cards:21 | ExactApprovedBindings:PASS | PreviewPrimaryXp:TRAINING8_REST0 | MalformedCatalogs:REJECTED | ReadOnlyViews:PASS | EmptyModes:ALLOWED | PlanLink:PASS | CatalogRevalidation:PASS | AssetAndSaveWrites:NONE",
+        "[UDT3] PLAN FOUNDATION AUDIT PASS | PartialPlans:REJECTED | RepeatedActivities:ALLOWED | InvalidEdits:UNCHANGED | Confirmation:LOCKED | Snapshots:READ_ONLY_AND_INDEPENDENT | CatalogRevalidation:PASS | AlternateSlotCounts:PASS | FreshInstance:EMPTY | AssetAndSaveWrites:NONE",
+        "[UDT3] LIFE CALENDAR AUDIT PASS | HalfMonths:120 | ActivitySlots:480 | RoundTrip:120/120 | MarchYearBoundaries:PASS | LastOffset:119 | EndDoesNotAdvance:PASS | InvalidInput:REJECTED | AlternateConfigurations:2/2 | CalendarSpan:1225-03_to_1230-02 | DaysPerYear:365 | AnnualWeekdayShift:+1 | LeapDay:REJECTED | Anchor:1225-01-01_Sunday | SavedOffsets:UNCHANGED",
+        "[UDT3] C02-03 C01 REGRESSION PASS | RES_C01_A_STYLE_ONLY",
+        "[UDT3] C02-03 C01 REGRESSION PASS | RES_C01_A_BASIC",
+        "[UDT3] C02-03 C01 REGRESSION PASS | RES_C01_A_DEEP",
+        "[UDT3] C02-03 C01 REGRESSION PASS | RES_C01_B_STYLE_ONLY",
+        "[UDT3] C02-03 C01 REGRESSION PASS | RES_C01_B_BASIC",
+        "[UDT3] C02-03 C01 REGRESSION PASS | RES_C01_C_BASE",
+        "[UDT3] C02-03 C01 REGRESSION PASS | RES_C01_D_BASE",
+        "[UDT3] C02-03 RESPONSIBILITY AUDIT PASS | BuilderRoundTrip:PASS | C01Routes:7/7 | C02Branches:4/4 | ResponsibilityCheckpoint:ENTER | JobEvidencePerC02:1 | TotalJobEvidence:2 | DuplicateReplay:UNCHANGED | ResumeNodeOperations:NO_REPLAY | StyleAnchor:NO_AUTOSAVE | C01Preserved:PASS | C02Style:0 | C02Completed:False | DiscoveryWrites:ABSENT | SaveVersion:10 | Errors:0",
+        "[UDT3] PLAN FOUNDATION REGRESSION PASS | Plan:PASS | Calendar:PASS | C01/C02:PASS",
+        "[UDT3] PLAN PLAY FOUNDATION AUDIT PASS",
+        "[UDT3] GROWTH PREVIEW FOUNDATION AUDIT PASS",
+        "[UDT3] XP SETTLEMENT FOUNDATION AUDIT PASS",
+        "[UDT3] PLAN CALENDAR FOUNDATION AUDIT PASS",
+        "[UDT3] LIFE CORE FOUNDATION AUDIT PASS",
+        "[UDT3] LIFE PERSISTENCE AUDIT PASS | Draft:PASS | Confirmed:PASS | SlotResume:4/4 | NoDuplicateXP:PASS | FrozenInputs:PASS | DetachedSnapshot:PASS | CorruptState:REJECTED | LegacyV3Migration:IN_MEMORY_ONLY | UnknownVersion:REJECTED | C01CoreResume:PASS | SaveVersion:10 | DefaultSave:UNCHANGED | Errors:0",
+        "[UDT3] LIFE PERSISTENCE FOUNDATION AUDIT PASS",
+        "[UDT3] CRAFT ACTIVITY HANDOFF AUDIT PASS | DiskResume:0/1/2/3/4 | Craft:13+7XP | OtherStats:UNCHANGED | Gold:60 | Fatigue:16 | Energy:28 | Duplicate:REJECTED | CalendarHistory:4",
+        "[UDT3] ALL TRAINING ACCESS AUDIT PASS | Training:7 | InitiallyLocked:3 | GateBypass:REJECTED | SavedEvidenceAndResume:7/7 | Duplicate:REJECTED | MenuGrant:NONE | SaveVersion:10",
+        "[UDT3] VISIT FOUNDATION AUDIT PASS | Cards:13 | DiskResume:52/52 | Duplicate:REJECTED | PeriodReset:13/13 | DialogueGrant:NONE | SaveVersion:10",
+        "[UDT3] LIFE RESOURCE AUDIT PASS | WholePlanAtomic:PASS | GoldOrdering:PASS | WageRounding:PASS | ConfirmedFrozen:PASS | V09Costs:8/8 | OldCostsFrozen:0/1/4 | DraftAndNextPlan:NEW_COSTS | EditBeforeApply:PASS | ResourceSlotResume:4/4 | LegacyV4Cases:6/6 | NextPlanEnergy:ONCE | InvalidStatesRejected:27 | SaveVersion:10 | SourceAssetsAndSaves:UNCHANGED | Errors:0",
+        "[UDT3] LIFE RESOURCE FOUNDATION AUDIT PASS",
+        "[UDT3] LIFE CORE SCHEDULE AUDIT PASS | Due:Y1_M05_H2 | Offset:5 | Activities:24 | PendingSlots:4/4 | EarlyAndMissingPrerequisite:REJECTED | Overdue:BLOCKED | Prerequisite:TEST_CONTEXT_ONLY | RealC01Completion:PASS | ReturnDate:5 | NextDate:6 | C02:NOT_SCHEDULED | Duplicates:REJECTED | SaveAndData:UNCHANGED | Errors:0",
+        "[UDT3] LIFE CORE SCHEDULE FOUNDATION AUDIT PASS",
+        "[UDT3] TYPOGRAPHY AUDIT PASS | Fonts:4 | EmbeddedFontData:PASS | Title:KERISKEDU_B | Interface:KERISKEDU_R | Story:Allimjang_R | Outline:AVAILABLE | BootstrapUi:1 | SceneDependencies:PASS | GameplayAndSave:UNCHANGED",
+        "[UDT3] FATIGUE POLICY AUDIT PASS | Thresholds:30/60/80 | BoundaryCases:8 | CurrentSlotResume:4/4 | LegacyV5CursorCases:5/5 | FrozenOldPolicy:PRESERVED | NextPlanNewPolicy:ONCE | MissingAndSpoofedSchema:REJECTED | SaveVersion:10 | DiskWrites:NONE",
+        "[UDT3] CALENDAR ACTIVITY HISTORY AUDIT PASS | Order:STABLE_IDS | Save10Resume:EXACT | Save7Migration:PRESERVED_UNKNOWN_ORDER | InvalidIds:REJECTED | DayGroups:28/30/31",
+        "[UDT3] ACTIVITY HISTORY AUDIT PASS | ReceiptPrefix:EXACT | LedgerCommit:ONCE | SaveResume:UNCHANGED | LegacyV4V5V6CursorCases:15 | LegacyEarlierHistory:UNKNOWN | FullCalendar:480 | InvalidHistory:REJECTED | SaveVersion:10 | DiskWrites:NONE",
+        "[UDT3] ACTIVITY RESULT AUDIT PASS | SourceDescriptions:8/8 | SourceResults:52/52 | PracticeBoundaries:PASS | StatPromotion:23/24 | SeedVectors:PASS | IncompleteHistory:PASS | RestBeforeFatigue:PASS | GenericDataRules:PASS | InvalidData:REJECTED | AssetAndSaveWrites:NONE",
+        "[UDT3] LIFE PRESENTATION FOUNDATION AUDIT PASS"
+      ],
+      "originalEvidence": "D:\\CodexData\\temp\\UDT3-STAGE0-20261003\\final-regression\\regression.log"
+    },
+    {
+      "phase": "npc-play",
+      "exitCode": 0,
+      "log": "npc-play.log",
+      "sha256": "7744ad8bef53fdaabce495277b3e00dfeef3c0c04126a261b4284a71588274d6",
+      "csharpErrors": 0,
+      "csharpWarnings": 0,
+      "passMarkers": [
+        "[UDT3] NPC FIRST VISIT PLAY AUDIT PASS | NPCs:13 | PlayEntries:13 | SelectedBranches:13 | Viewports:1100x799,800x480 | Screenshots:39 | RenderedSourceLines:138 | FinalCalendars:13 | Completion:ONCE | SaveVersion:10 | CoreLifeGaiusNpcSaves:RESTORED"
+      ],
+      "originalEvidence": "D:\\CodexData\\temp\\UDT3-STAGE0-20261003\\final-npc-play\\npc-play.log"
+    }
+  ],
+  "verifiedSourceSha256": {
+    "Assets/_UDT3/Scripts/Core/RoutineDialogueDefinition.cs": "eb61d834aae91b5067da3d8d7398c30e2ce74f8565208fab0ba38356468347b1",
+    "Assets/_UDT3/Scripts/State/RunState.cs": "3bb0c61432c9cc947a6b1bf52a2e6f5e7431d203be065881f90f8d8109e20f4a",
+    "Assets/_UDT3/Scripts/State/RoutineDialogueState.cs": "f6f33bcab0cb920f12725d473666db21af35e5c4fdcfb7e34c47c75951632e66",
+    "Assets/_UDT3/Scripts/Runtime/RoutineDialogueSession.cs": "c0d975167ec47f582b5a62aa14e428c210635af3c6650a8fed8160fff54a817e",
+    "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs": "b0f8ca5fb12e7d0ffcc3ea92fe1b420837f6278c8d5fab4b95b3cdebef9ede5c",
+    "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.RoutineDialogue.cs": "b20aeb8c12111fb3d0576f2817cfd1ec50a036ef551245ae3760c941c463f4da",
+    "Assets/_UDT3/Scripts/Editor/RoutineSituationAudit.cs": "8eb66a922bb5613e45071e77272e0902dfec05e967f1218c46b8e711ca886b09",
+    "Assets/_UDT3/Scripts/Editor/RoutineSituationPlayModeAudit.cs": "759314a501ca3ae7bc1d50e0edddf288f471d0519948f3f831913575478fa65b",
+    "Assets/_UDT3/Scripts/Editor/RoutineSituationPlayTestMenu.cs": "368ea23841a8e09d957a807a6b91f8820ae060906b7db58b22607aa73021c2e2",
+    "Assets/_UDT3/Scenes/RoutineSituationPlayTest.unity": "8a85c9d9a6f7a33e9990e9d9533d8b5609c08afb3956bab4307a29f111e22135",
+    "Assets/_UDT3/Resources/RoutineSituationTests/GaiusStage0A.json": "cee3b5d0beac1b23d2bd3cb963bba1dcd5398f831d7a2679a51607911530befd",
+    "Assets/_UDT3/Resources/RoutineSituationTests/GaiusStage0B.json": "ee5fc4acbec8c91b754cd3dcd74076a92b8e08e3e27b8821fde769d7c7a22fb4",
+    "Assets/_UDT3/Resources/RoutineSituationTests/GaiusStage0C.json": "1ae9e71482cdff6cc3839a6dacede4b4446aa0ab715e027feaed32fa12934f98",
+    "Assets/_UDT3/Resources/RoutineSituationTests/GaiusStage0D.json": "a66519ea74dc240ae115dfb200bd733bf201b1a44187d48fbfb8f00d53971a49"
+  },
+  "priorFailedAttemptsPreservedAt": [
+    "D:\\CodexData\\temp\\UDT3-STAGE0-20261003\\compile-foundation-01",
+    "D:\\CodexData\\temp\\UDT3-STAGE0-20261003\\foundation-02",
+    "D:\\CodexData\\temp\\UDT3-STAGE0-20261003\\play-01"
+  ],
+  "ownerPlayGuide": "../GAIUS-STAGE0-IMPLEMENTATION-20261003.md"
+}

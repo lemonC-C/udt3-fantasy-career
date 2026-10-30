@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_SCRIBE_MICRO_01",
+  "npcId": "NPC_SCRIBE",
+  "activityId": "ACT_VISIT_SCRIBE",
+  "openingNodeId": "N_SCRIBE_MICRO_01_BODY",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_SCRIBE_FIRST_VISIT",
+  "situationTitle": "마침표에서 고개를 들고",
+  "situationText": "사용 조건\n같은 반달 두 번째 실제 방문. Stage 0 이상. 같은 날 두 번째라고 가정하지 않는다. 읽던 문단을 중단해도 되는 공개 자료. 초기부터 반가운 단골\n로 전제하지 않는다.\n바룩이 읽던 문장의 끝에 손가락을 짚고 고개를 든다.\n안녕하세요.\n어서 와. 이 문단만 마저 읽었어.\n바룩이 책갈피를 끼운다.\n찾는 게 있으면 말해보렴.",
+  "requiredVisitOrdinal": 2,
+  "nodes": [
+    {
+      "nodeId": "N_SCRIBE_MICRO_01_BODY",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "바룩이 읽던 문장의 끝에 손가락을 짚고 고개를 든다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "안녕하세요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "어서 와. 이 문단만 마저 읽었어."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "바룩이 책갈피를 끼운다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "찾는 게 있으면 말해보렴."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "BARUCH-M01",
+    "sourceTextSha256": "db8ef42855e9f7fb9e06832fb543b56bc60caec3584cde7ed803703ca46ceb2a",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

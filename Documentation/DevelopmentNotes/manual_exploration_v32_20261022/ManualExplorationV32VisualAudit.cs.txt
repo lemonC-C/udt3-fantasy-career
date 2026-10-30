@@ -1,0 +1,522 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.Rendering;
+using UnityEngine.UI;
+using UDT3.Core;
+using UDT3.DebugTools;
+using UDT3.ExplorationPreview;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+
+namespace UDT3.EditorTools
+{
+    /// <summary>
+    /// Graphics-enabled owned-clone batch Play-mode audit. Invoke Execute without -quit or -nographics.
+    /// The pre-Play fixture is declared in fixture_receipt.json. Play uses real Input System Mouse
+    /// events and the actual production host/UI; there is no live state, clock, RNG or command injection.
+    /// Simulated pointer input is deliberately not described as physical-device testing.
+    /// </summary>
+    [InitializeOnLoad]
+    public static class ManualExplorationV32VisualAudit
+    {
+        const string Clone = "D:/Temp/UDT3TrustQuestAudit_20261020";
+        const string Company = "UDT3_AutomatedAudit";
+        const string Product = "ManualExplorationV3220261022";
+        const string Output = "N:/개인/0게임개발/UDT3/output/manual_exploration_v32_20261022";
+        const string InGame = "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity";
+        const string Prefix = "UDT3.ManualExplorationV32Visual.";
+        const int Width = 1600, Height = 900;
+        const BindingFlags Instance = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        static Report report;
+        static EditorWindow gameView;
+        static Mouse pointerMouse;
+        static string stage, pendingCapture, clickAfter, stableState;
+        static Vector2 pointerAt;
+        static int stageFrame, beforeSteps;
+        static double stageSince, started;
+        static bool finishing;
+        static bool Active => SessionState.GetBool(Prefix + "Active", false);
+        static string Folder => SessionState.GetString(Prefix + "Folder", "");
+        static double Elapsed => EditorApplication.timeSinceStartup - stageSince;
+        static bool Frames(int count = 3) => Time.frameCount >= stageFrame + count;
+
+        [Serializable] sealed class Capture { public string path, role; public int width, height, distinctSampleColors; }
+        [Serializable] sealed class MenuSample
+        {
+            public string stage;
+            public int frame;
+            public bool menuEnabled, buttonEnabled, buttonActive, buttonInteractable, buttonEffectiveInteractable;
+            public bool sameHost, canMove, chiefLocked, onboardingPending, firstGuidePending, secondGuidePending;
+            public bool memoryGuidePending, workGuidePending, learnGuidePending, scheduleGuideBlocking, screenTransitioning;
+            public bool inBattle, combatReady, flowFadeBusy;
+            public List<string> parentCanvasGroups = new List<string>();
+        }
+        [Serializable] sealed class Report
+        {
+            public string status = "RUNNING", error, folder, savePath, fixtureScope;
+            public string inputMethod = "InputSystem.QueueStateEvent on a synthetic Mouse; native InputSystemUIInputModule/EventSystem dispatch";
+            public bool unityExecuted = true, userSaveAccess = false, physicalDeviceInputTested = false;
+            public bool renderTextureVerified, actualHostRenderVerified, nativeJoystickMoveVerified, joystickReleaseVerified;
+            public bool worldMapPauseVerified, menuPauseVerified, modalResumeVerified, applicationFocused;
+            public int assertions, previewMaps, previewDirectedGates, fixtureSeed, joystickSteps, hostDrawCount;
+            public int width = Width, height = Height;
+            public List<Capture> captures = new List<Capture>();
+            public List<MenuSample> menuSamples = new List<MenuSample>();
+            public List<string> errors = new List<string>();
+        }
+        [Serializable] sealed class Receipt
+        {
+            public string scope, company, product, savePath, createdUtc, entryScene;
+            public int seed, tileX, tileY, movedTiles, collectedQuantity;
+            public string field, firstInput, seedSelection;
+        }
+
+        static ManualExplorationV32VisualAudit() { if (Active) { LoadReport(); Attach(); } }
+        static void Check(bool condition, string message)
+        { report.assertions++; if (!condition) throw new InvalidOperationException(message); }
+        static void Field(object owner, string name, object value) =>
+            (owner.GetType().GetField(name, Instance) ?? throw new MissingFieldException(name)).SetValue(owner, value);
+        static object Get(object owner, string name) =>
+            (owner.GetType().GetField(name, Instance) ?? throw new MissingFieldException(name)).GetValue(owner);
+        static string Normal(string path) => Path.GetFullPath(path).Replace('\\', '/').TrimEnd('/');
+        static void RequireClone()
+        {
+            if (!Normal(Path.GetDirectoryName(Application.dataPath)).Equals(Clone, StringComparison.OrdinalIgnoreCase) ||
+                Application.companyName != Company || Application.productName != Product ||
+                !Normal(Application.persistentDataPath).EndsWith("/" + Company + "/" + Product, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("This audit requires its exact owned clone/company/product; no save access is permitted elsewhere.");
+        }
+        static void Attach()
+        {
+            EditorApplication.update -= Tick; EditorApplication.update += Tick;
+            EditorApplication.playModeStateChanged -= OnPlay; EditorApplication.playModeStateChanged += OnPlay;
+            Application.logMessageReceived -= OnLog; Application.logMessageReceived += OnLog;
+        }
+        static void SaveReport()
+        {
+            if (report == null) return;
+            string json = JsonUtility.ToJson(report, true);
+            SessionState.SetString(Prefix + "Report", json);
+            if (!string.IsNullOrEmpty(Folder)) File.WriteAllText(Path.Combine(Folder, "visual_result.json"), json);
+            File.WriteAllText(Path.Combine(Output, "visual_runner_result.json"), json);
+        }
+        static void LoadReport()
+        { report = JsonUtility.FromJson<Report>(SessionState.GetString(Prefix + "Report", "{}")); }
+        static void Stage(string value)
+        {
+            stage = value; stageFrame = Time.frameCount; stageSince = EditorApplication.timeSinceStartup;
+            SessionState.SetString(Prefix + "Stage", value); SaveReport();
+        }
+
+        public static void Execute()
+        {
+            Directory.CreateDirectory(Output);
+            report = new Report();
+            try
+            {
+                RequireClone();
+                Check(Application.isBatchMode && !EditorApplication.isPlayingOrWillChangePlaymode && !Active,
+                    "A fresh batch Editor in edit mode is required.");
+                Check(SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null, "Graphics are required. Omit -nographics.");
+                string folder = Path.Combine(Output, "visual_evidence_" + DateTime.UtcNow.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture));
+                Check(!Directory.Exists(folder), "Preserve existing evidence."); Directory.CreateDirectory(folder);
+                SessionState.SetString(Prefix + "Folder", folder); report.folder = folder;
+                SessionState.SetString(Prefix + "PreviousStart", AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+                SessionState.SetBool(Prefix + "PreviousPlayOptions", EditorSettings.enterPlayModeOptionsEnabled);
+                DetachedPreviewRegression();
+                PrepareInitialFixture();
+                EditorSettings.enterPlayModeOptionsEnabled = false;
+                SessionState.SetBool(Prefix + "Active", true); SaveReport(); Attach(); ShowGameView();
+                EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(InGame);
+                Check(EditorSceneManager.playModeStartScene != null, "Actual InGame entry scene missing.");
+                Stage("entering-play");
+                EditorApplication.delayCall += () => { if (Active) EditorApplication.EnterPlaymode(); };
+            }
+            catch (Exception error) { Finish(error); }
+        }
+
+        static void DetachedPreviewRegression()
+        {
+            var owner = new GameObject("@owned/v32-detached-regression"); owner.SetActive(false);
+            try
+            {
+                var view = owner.AddComponent<ExplorationTilemapPreview>(); view.InitializePreview();
+                var load = typeof(ExplorationTilemapPreview).GetMethod("LoadMap", Instance);
+                Check(load != null && view.Initialized, "Detached preview initialization.");
+                foreach (PreviewMapId id in Enum.GetValues(typeof(PreviewMapId)))
+                {
+                    report.previewMaps++;
+                    var seen = new HashSet<Vector2Int> { new Vector2Int(20, 12) };
+                    var queue = new Queue<Vector2Int>(); queue.Enqueue(new Vector2Int(20, 12));
+                    while (queue.Count > 0)
+                    {
+                        var at = queue.Dequeue();
+                        foreach (var delta in new[] { Vector2Int.up, Vector2Int.right, Vector2Int.down, Vector2Int.left })
+                        { var next = at + delta; if (!seen.Contains(next) && ExplorationPreviewMap.IsWalkable(id, next.x, next.y)) { seen.Add(next); queue.Enqueue(next); } }
+                    }
+                    for (int y = 0; y < ExplorationPreviewMap.Height; y++)
+                        for (int x = 0; x < ExplorationPreviewMap.Width; x++)
+                            if (ExplorationPreviewMap.IsWalkable(id, x, y))
+                                Check(seen.Contains(new Vector2Int(x, y)), "Detached walkable cell disconnected: " + id);
+                    foreach (PreviewExit exit in Enum.GetValues(typeof(PreviewExit)))
+                    {
+                        if (!ExplorationPreviewMap.TryExit(id, exit, out var target)) continue;
+                        report.previewDirectedGates++;
+                        Check(ExplorationPreviewMap.TryExit(target, ExplorationTilemapPreview.Opposite(exit), out var back) && back == id,
+                            "Detached gate must be reciprocal.");
+                        var spawn = ExplorationPreviewMap.SpawnForEntry(id, exit); load.Invoke(view, new object[] { id, spawn });
+                        Check(view.CanOccupy(spawn), "Detached gate spawn must be free.");
+                        var motion = exit == PreviewExit.North ? Vector2.up : exit == PreviewExit.South ? Vector2.down : exit == PreviewExit.East ? Vector2.right : Vector2.left;
+                        for (int i = 0; i < 60 && view.CurrentMap == id; i++) view.MoveForReview(motion, .1f);
+                        Check(view.CurrentMap == target && view.CanOccupy(view.Position), "Detached gate traversal failed: " + id + " / " + exit);
+                    }
+                }
+                Check(report.previewMaps == 27 && report.previewDirectedGates == 76, "Detached regression must visit all 27 fields and 76 directed gates.");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(owner); }
+        }
+
+        static RunState Fresh(ActivityPlanCatalog cards, LifeCalendarDefinition dates, LifeResourceDefinition costs, LifeCorePlayTest core, int seed)
+        {
+            var run = RunState.CreateDebugInitialState("EV_CORE_C01", "N_C01_OPEN_00");
+            Check(run.TryInitializeProgressionProfile(ProgressionProfiles.Current), "Current fixture profile.");
+            Field(run, "runId", "OWNED_V32_VISUAL_" + seed.ToString(CultureInfo.InvariantCulture)); Field(run, "runSeed", seed);
+            Check(run.TryRegisterFreshCoreContent(core.Definition, out var contentReason), "Register actual clean Core opening: " + contentReason);
+            // Seeded calendar capture accepts a genuinely fresh run with LifeProgress == null.
+            // Capture once before declaring/confirming the life plan or beginning its outing.
+            core.PrepareCalendar(run, dates.CreateCalendar(), true);
+            var life = new HalfMonthXpProgression(dates.CreateCalendar(), run.PlayerState, cards.IsKnownActivity,
+                id => ProgressionActivityRules.ResolveGrowth(cards.FindCard(id), run.PlayerState.GrowthProfile),
+                StatXpOverflowPolicy.Discard, costs.CreatePolicy(), id => costs.Resolve(cards, id));
+            for (int slot = 0; slot < 4; slot++)
+                Check(life.Plan.TrySetSlot(slot, slot == 0 ? ExplorationSlotSession.ActivityId : "ACT_REST_HOME", out _), "Declared initial plan.");
+            run.SetLifeProgress(life.CaptureState(), 0, false);
+            Check(TrustQuestService.TrySetExplorationTarget(run, 0, "W1", out _), "Declared western target.");
+            Check(life.TryConfirmPlan(out _), "Confirm initial plan."); run.SetLifeProgress(life.CaptureState(), 0, false);
+            Check(ManualExplorationSession.Begin(run, 0, 72, out _), "Start declared manual outing.");
+            return run;
+        }
+        static void PrepareInitialFixture()
+        {
+            RequireClone(); Check(!Application.isPlaying, "Fixture changes are pre-Play only.");
+            var cards = AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");
+            var dates = AssetDatabase.LoadAssetAtPath<LifeCalendarDefinition>("Assets/_UDT3/Data/System/LifeCalendar.asset");
+            var costs = AssetDatabase.LoadAssetAtPath<LifeResourceDefinition>("Assets/_UDT3/Data/System/LifeResources_Prototype.asset");
+            Check(cards != null && dates != null && costs != null, "Actual fixture assets.");
+            EditorSceneManager.OpenScene(InGame);
+            var core = UnityEngine.Object.FindAnyObjectByType<LifeCorePlayTest>(FindObjectsInactive.Include);
+            Check(core != null, "Actual core template.");
+            string save = FlowSceneController.SavePath;
+            Check(Normal(save).StartsWith(Normal(Application.persistentDataPath) + "/", StringComparison.OrdinalIgnoreCase), "Owned save namespace.");
+            foreach (string suffix in new[] { "", ".bak", ".tmp" })
+                Check(!File.Exists(save + suffix) && !Directory.Exists(save + suffix), "Preserve existing owned visual save: " + save + suffix);
+            RunState initial = null;
+            for (int seed = 1; seed <= 100 && initial == null; seed++)
+            {
+                var candidate = Fresh(cards, dates, costs, core, seed);
+                Check(RunStateJsonSerializer.TrySerialize(candidate, out var json), "Serialize pre-Play seed probe.");
+                Check(RunStateJsonSerializer.TryDeserialize(json, out var probe), "Deserialize pre-Play seed probe copy.");
+                bool safe = true;
+                for (int step = 0; step < 8; step++)
+                    if (!ManualExplorationSession.Move(probe, 1, 0, out _) || probe.ExplorationProgress.Phase != ExplorationPhase.Moving ||
+                        probe.ExplorationProgress.MovedTiles != step + 1) { safe = false; break; }
+                if (safe) { initial = candidate; report.fixtureSeed = seed; }
+            }
+            Check(initial != null, "Find a declared seed with eight initial unobstructed rightward steps, without encounter.");
+            var tags = new[] { "FLAG_PROLOGUE_COMPLETE", HalfMonthPlanPlayTest.ChiefOnboardingRequiredTag,
+                HalfMonthPlanPlayTest.ChiefOnboardingCompleteTag, HalfMonthPlanPlayTest.ChiefOnboardingFamiliarityTag,
+                HalfMonthPlanPlayTest.ChiefOnboardingV2CompleteTag, HalfMonthPlanPlayTest.ChiefVisitGuideAcknowledgedTag,
+                HalfMonthPlanPlayTest.ChiefFirstGuideAcknowledgedTag, HalfMonthPlanPlayTest.ChiefFirstGuideCompleteTag,
+                HalfMonthPlanPlayTest.ChiefSecondGuideAcknowledgedTag, HalfMonthPlanPlayTest.ChiefSecondGuideCompleteTag,
+                HalfMonthPlanPlayTest.ChiefFreeGuideAcknowledgedTag, HalfMonthPlanPlayTest.MemoryGuideCompleteTag,
+                HalfMonthPlanPlayTest.WorkGuideAcknowledgedTag, HalfMonthPlanPlayTest.WorkGuideCompletedTag,
+                HalfMonthPlanPlayTest.LearnGuideAcknowledgedTag, HalfMonthPlanPlayTest.LearnGuideCompletedTag,
+                HalfMonthPlanPlayTest.EconomyFreeAcknowledgedTag, HalfMonthPlanPlayTest.LessonGrantAcknowledgedTag };
+            foreach (var tag in tags) initial.MemoryState.SetGlobalTag(new StableId(tag), true, out _);
+            core.PrepareCalendar(initial, dates.CreateCalendar(), false);
+            Check(core.TryPrepareSavedState(initial, out var reason), "Actual core fixture validation: " + reason);
+            Check(ExplorationProgressState.Validate(initial), "Declared manual state validation.");
+            Check(RunStateFileStore.TrySave(initial, save, out _), "Write isolated initial checkpoint.");
+            File.Copy(save, Path.Combine(Folder, "initial_fixture_save.json"), false);
+            report.savePath = save;
+            report.fixtureScope = "Declared pre-Play Current profile, complete-guide tags, confirmed EXPLORE/rest/rest/rest plan, W1 manual outing at its normal 20,12 start. No live host, movement, time, RNG, reward or map-state injection.";
+            File.WriteAllText(Path.Combine(Folder, "fixture_receipt.json"), JsonUtility.ToJson(new Receipt {
+                scope = report.fixtureScope, company = Company, product = Product, savePath = save,
+                createdUtc = DateTime.UtcNow.ToString("o"), entryScene = InGame, seed = report.fixtureSeed,
+                field = initial.ExplorationProgress.MapState.Field.ToString(), tileX = 20, tileY = 12,
+                firstInput = "Synthetic native Mouse drag right on the actual joystick",
+                seedSelection = "First initial seed from 1..100 whose disposable in-memory copy safely walks right eight times. Candidate state itself stays at zero steps." }, true));
+        }
+
+        static void OnPlay(PlayModeStateChange change)
+        {
+            if (!Active) return;
+            if (change == PlayModeStateChange.EnteredPlayMode)
+            { LoadReport(); Application.runInBackground = true; started = EditorApplication.timeSinceStartup; ShowGameView(); Stage("wait-host"); }
+            else if (change == PlayModeStateChange.EnteredEditMode && SessionState.GetBool(Prefix + "Finishing", false)) ExitEditor();
+        }
+        static HalfMonthPlanPlayTest Host()
+        {
+            var life = UnityEngine.Object.FindAnyObjectByType<LifeSceneView>();
+            return life != null ? life.ActiveLife : null;
+        }
+        static ManualExplorationMapView View(HalfMonthPlanPlayTest host) => Get(host, "manualExplorationView") as ManualExplorationMapView;
+        static string Snapshot(HalfMonthPlanPlayTest host) => JsonUtility.ToJson(host.LifeRunState.ExplorationProgress);
+        static bool MapOpen(HalfMonthPlanPlayTest host) => (bool)Get(host, "manualWorldMapOpen");
+        static ExplorationPreviewJoystick Joystick(HalfMonthPlanPlayTest host) => View(host).GetComponentInChildren<ExplorationPreviewJoystick>(true);
+        static Vector2 JoystickPoint(HalfMonthPlanPlayTest host)
+        {
+            Canvas.ForceUpdateCanvases(); var joystick = Joystick(host);
+            var canvas = joystick.GetComponentInParent<Canvas>(true);
+            return RectTransformUtility.WorldToScreenPoint(null, joystick.transform.position) + Vector2.right * (55 * canvas.scaleFactor);
+        }
+        static void MouseAt(Vector2 position, bool down)
+        {
+            if (pointerMouse == null) pointerMouse = InputSystem.AddDevice<Mouse>("ManualExplorationV32SyntheticPointer");
+            pointerAt = position;
+            var state = new MouseState { position = position };
+            InputSystem.QueueStateEvent(pointerMouse, down ? state.WithButton(MouseButton.Left) : state);
+        }
+        static void BeginClick(Button button, string after)
+        {
+            Check(button != null && button.gameObject.activeInHierarchy && button.IsInteractable(), "Actual visible button must be interactable.");
+            Canvas.ForceUpdateCanvases(); var rect = button.GetComponent<RectTransform>();
+            var position = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center));
+            var data = new PointerEventData(EventSystem.current) { position = position };
+            var hits = new List<RaycastResult>(); EventSystem.current.RaycastAll(data, hits);
+            Check(hits.Count > 0 && ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) == button.gameObject,
+                "Actual button must be the native pointer raycast target: " + button.name);
+            clickAfter = after; MouseAt(position, false); Stage("click-position");
+        }
+        static Button TextButton(string exact)
+        {
+            foreach (var text in UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None))
+                if (text.text == exact && text.gameObject.activeInHierarchy)
+                { var button = text.GetComponentInParent<Button>(); if (button != null && button.IsInteractable()) return button; }
+            return null;
+        }
+        static MenuSample ObserveMenu(HalfMonthPlanPlayTest host, LifeMenuView menu)
+        {
+            var button = menu.menuButton;
+            var combat = menu.life.GetComponent<DemoCombatFlow>();
+            bool demo = combat?.Battle != null && combat.Battle.enabled && combat.Presenting;
+            var battle = demo ? combat.Battle : menu.life.ActiveLife?.ExplorationCombatView;
+            bool inBattle = battle != null && battle.isActiveAndEnabled && (demo || battle.IsExplorationPresentation);
+            var sample = new MenuSample {
+                stage = stage, frame = Time.frameCount, menuEnabled = menu.isActiveAndEnabled,
+                buttonEnabled = button != null && button.enabled, buttonActive = button != null && button.gameObject.activeInHierarchy,
+                buttonInteractable = button != null && button.interactable, buttonEffectiveInteractable = button != null && button.IsInteractable(),
+                sameHost = menu.life.ActiveLife == host, canMove = host.CanMoveManualExploration,
+                chiefLocked = host.IsChiefGuideInputLocked, onboardingPending = host.IsChiefOnboardingPending,
+                firstGuidePending = host.IsChiefFirstGuidePending, secondGuidePending = host.IsChiefSecondGuidePending,
+                memoryGuidePending = host.IsMemoryGuidePending, workGuidePending = host.IsWorkGuidePending,
+                learnGuidePending = host.IsLearnGuidePending, scheduleGuideBlocking = host.IsChiefScheduleGuideBlocking,
+                screenTransitioning = host.IsScreenTransitioning, inBattle = inBattle,
+                combatReady = demo ? combat.IsBattleMenuReady : inBattle && !battle.IsCombatInputBlocked && !host.IsSaveBlocked,
+                flowFadeBusy = UnityEngine.Object.FindAnyObjectByType<FlowScreenFade>()?.IsBusy == true };
+            if (button != null) foreach (var group in button.GetComponentsInParent<CanvasGroup>(true))
+                sample.parentCanvasGroups.Add(group.name + " alpha=" + group.alpha + " interactable=" + group.interactable +
+                    " blocksRaycasts=" + group.blocksRaycasts + " ignoreParentGroups=" + group.ignoreParentGroups);
+            if (report.menuSamples == null) report.menuSamples = new List<MenuSample>();
+            if (report.menuSamples.Count < 20) report.menuSamples.Add(sample);
+            return sample;
+        }
+        static void CaptureHost(string name, string role, string next)
+        {
+            Check(Screen.width == Width && Screen.height == Height, "Actual rendered viewport must be 1600x900.");
+            pendingCapture = Path.Combine(Folder, name); ScreenCapture.CaptureScreenshot(pendingCapture);
+            clickAfter = next; report.captures.Add(new Capture { path = pendingCapture, role = role }); Stage("wait-capture");
+        }
+        static int VerifyImage(Texture2D texture)
+        {
+            Check(texture.width == Width && texture.height == Height, "Capture dimensions must match the actual target.");
+            var colors = new HashSet<Color32>();
+            for (int y = 0; y < Height; y += 17) for (int x = 0; x < Width; x += 17) colors.Add(texture.GetPixel(x, y));
+            Check(colors.Count >= 8, "Capture must contain meaningful map/UI pixels, rather than a blank render."); return colors.Count;
+        }
+        static void CaptureMap(HalfMonthPlanPlayTest host)
+        {
+            var view = View(host); var texture = view.MapTexture as RenderTexture;
+            Check(texture != null && texture.IsCreated(), "Actual embedded RenderTexture must exist.");
+            var camera = view.GetComponentInChildren<Camera>(); Check(camera != null && camera.targetTexture == texture, "Actual map camera target.");
+            camera.Render(); var old = RenderTexture.active; var pixels = new Texture2D(Width, Height, TextureFormat.RGB24, false);
+            try
+            {
+                RenderTexture.active = texture; pixels.ReadPixels(new Rect(0, 0, Width, Height), 0, 0); pixels.Apply();
+                var capture = new Capture { path = Path.Combine(Folder, "01_actual_map_rendertexture.png"), role = "Actual embedded map camera RenderTexture", width = Width, height = Height };
+                capture.distinctSampleColors = VerifyImage(pixels); File.WriteAllBytes(capture.path, pixels.EncodeToPNG()); report.captures.Add(capture);
+            }
+            finally { RenderTexture.active = old; UnityEngine.Object.DestroyImmediate(pixels); }
+            bool displayed = false;
+            foreach (var raw in UnityEngine.Object.FindObjectsByType<RawImage>(FindObjectsSortMode.None))
+                if (raw.gameObject.activeInHierarchy && raw.texture == texture) { displayed = true; Check(!raw.raycastTarget, "Map output must not intercept native input."); }
+            Check(displayed, "The actual SceneUiRenderer must display this RenderTexture through RawImage."); report.renderTextureVerified = true;
+        }
+        static void Tick()
+        {
+            if (!Active || finishing) return;
+            try
+            {
+                RequireClone();
+                if (stage == "entering-play" || !EditorApplication.isPlaying) return;
+                Check(EditorApplication.timeSinceStartup - started < 180, "Visual audit exceeded its total timeout.");
+                if (report.errors.Count > 0) throw new InvalidOperationException("Runtime errors were logged: " + string.Join(" | ", report.errors));
+                EditorApplication.QueuePlayerLoopUpdate(); gameView?.Repaint();
+                Check(Elapsed < 35, "Stage timed out: " + stage);
+                var host = Host();
+                if (stage == "wait-host")
+                {
+                    if (host == null || View(host) == null || host.DrawCount < 4 || Screen.width != Width || Screen.height != Height || !Application.isFocused || !host.CanMoveManualExploration) return;
+                    Check(host.sceneUi != null && host.IsManualExplorationMapVisible && !host.IsSaveBlocked, "Actual production exploration host must be visible and healthy.");
+                    Check(host.LifeRunState.ExplorationProgress.MovedTiles == 0, "Idle loaded host must not auto-walk.");
+                    report.applicationFocused = Application.isFocused; report.hostDrawCount = host.DrawCount;
+                    CaptureMap(host); CaptureHost("02_actual_host_1600x900.png", "Actual production host and joystick, before input", "start-joystick"); return;
+                }
+                Check(host != null && View(host) != null && !host.IsSaveBlocked, "Actual host/map must remain active.");
+                if (stage == "wait-capture")
+                {
+                    if (!Frames() || !File.Exists(pendingCapture)) return;
+                    var bytes = File.ReadAllBytes(pendingCapture);
+                    if (bytes.Length < 32 || bytes[bytes.Length - 8] != 73 || bytes[bytes.Length - 7] != 69 || bytes[bytes.Length - 6] != 78 || bytes[bytes.Length - 5] != 68) return;
+                    var pixels = new Texture2D(2, 2);
+                    try { Check(ImageConversion.LoadImage(pixels, bytes), "Actual screenshot must decode."); var capture = report.captures[report.captures.Count - 1]; capture.distinctSampleColors = VerifyImage(pixels); capture.width = pixels.width; capture.height = pixels.height; }
+                    finally { UnityEngine.Object.DestroyImmediate(pixels); }
+                    report.actualHostRenderVerified = true; Stage(clickAfter); return;
+                }
+                if (stage == "start-joystick")
+                { beforeSteps = host.LifeRunState.ExplorationProgress.MovedTiles; MouseAt(JoystickPoint(host), false); Stage("joystick-position"); return; }
+                if (stage == "joystick-position" && Frames()) { MouseAt(pointerAt, true); Stage("joystick-down"); return; }
+                if (stage == "joystick-down")
+                {
+                    if (!Frames(2) || host.LifeRunState.ExplorationProgress.MovedTiles <= beforeSteps) return;
+                    Check(Joystick(host).Direction.x > .5f, "Native Mouse events must drive actual joystick Direction.");
+                    Check(host.LifeRunState.ExplorationProgress.Phase == ExplorationPhase.Moving, "Declared safe drag must stay in movement.");
+                    report.nativeJoystickMoveVerified = true; report.joystickSteps = host.LifeRunState.ExplorationProgress.MovedTiles - beforeSteps;
+                    MouseAt(pointerAt, false); Stage("joystick-release"); return;
+                }
+                if (stage == "joystick-release" && Frames())
+                { Check(Joystick(host).Direction == Vector2.zero && Joystick(host).handle.anchoredPosition == Vector2.zero, "Native release must reset both direction and handle."); stableState = Snapshot(host); Stage("release-idle"); return; }
+                if (stage == "release-idle" && Frames() && Elapsed >= .65)
+                { Check(Snapshot(host) == stableState, "Joystick release must stop movement, costs, RNG and rewards."); report.joystickReleaseVerified = true; BeginClick(TextButton("전체 지도 · M"), "wait-map"); return; }
+                if (stage == "click-position" && Frames()) { MouseAt(pointerAt, true); Stage("click-down"); return; }
+                if (stage == "click-down" && Frames()) { MouseAt(pointerAt, false); Stage(clickAfter); return; }
+                if (stage == "wait-map")
+                {
+                    if (!Frames() || !MapOpen(host)) return;
+                    Check(!host.CanMoveManualExploration && Joystick(host).Direction == Vector2.zero && !Joystick(host).gameObject.activeInHierarchy, "World map must disable native movement and clear its joystick.");
+                    stableState = Snapshot(host); MouseAt(JoystickPoint(host), true); Stage("map-pause"); return;
+                }
+                if (stage == "map-pause" && Frames() && Elapsed >= .65)
+                {
+                    Check(Snapshot(host) == stableState, "World-map modal must pause exploration even while a pointer is pressed at the joystick location.");
+                    report.worldMapPauseVerified = true; MouseAt(pointerAt, false);
+                    CaptureHost("03_actual_world_map_modal_1600x900.png", "Actual world-map modal; exploration accounting frozen during pointer input", "close-map"); return;
+                }
+                if (stage == "close-map") { BeginClick(TextButton("닫기 · M"), "wait-map-close"); return; }
+                if (stage == "wait-map-close")
+                {
+                    if (!Frames() || MapOpen(host) || !host.CanMoveManualExploration) return;
+                    Check(Joystick(host).Direction == Vector2.zero, "Modal close must leave the joystick released.");
+                    var menu = UnityEngine.Object.FindAnyObjectByType<LifeMenuView>(); Check(menu != null, "Production life menu must exist.");
+                    ObserveMenu(host, menu); Stage("wait-menu-ready"); return;
+                }
+                if (stage == "wait-menu-ready")
+                {
+                    // LifeMenuView.Update owns its Button state. Allow a completed player loop
+                    // after the map-close Layout command before judging that native UI state.
+                    if (!Frames() || Elapsed < .12) return;
+                    var menu = UnityEngine.Object.FindAnyObjectByType<LifeMenuView>();
+                    var sample = ObserveMenu(host, menu); SaveReport();
+                    if (!sample.buttonActive || !sample.buttonEffectiveInteractable)
+                    { Check(Elapsed < 3, "Actual menu did not become interactable: " + JsonUtility.ToJson(sample)); return; }
+                    Check(!sample.chiefLocked && !sample.screenTransitioning && !sample.inBattle && sample.sameHost,
+                        "Declared complete-guide exploration fixture must bind its healthy actual menu owner.");
+                    BeginClick(menu.menuButton, "wait-menu"); return;
+                }
+                if (stage == "wait-menu")
+                {
+                    var menu = UnityEngine.Object.FindAnyObjectByType<LifeMenuView>();
+                    if (!Frames() || menu == null || !menu.IsOpen || Elapsed < .6) return;
+                    Check(!host.CanMoveManualExploration && Joystick(host).Direction == Vector2.zero && !Joystick(host).gameObject.activeInHierarchy, "Actual menu modal must disable and release the joystick.");
+                    stableState = Snapshot(host); MouseAt(JoystickPoint(host), true); Stage("menu-pause"); return;
+                }
+                if (stage == "menu-pause" && Frames() && Elapsed >= .65)
+                {
+                    Check(Snapshot(host) == stableState, "Actual menu must freeze exploration during pointer input.");
+                    report.menuPauseVerified = true;
+                    // Cancel the outside-button click by releasing over the menu itself. A release
+                    // at the hidden joystick would legitimately activate the menu's outside button.
+                    var menu = UnityEngine.Object.FindAnyObjectByType<LifeMenuView>();
+                    var panel = menu.menuPanel.GetComponent<RectTransform>();
+                    MouseAt(RectTransformUtility.WorldToScreenPoint(null, panel.TransformPoint(panel.rect.center)), false);
+                    Stage("menu-release"); return;
+                }
+                if (stage == "menu-release" && Frames())
+                { var menu = UnityEngine.Object.FindAnyObjectByType<LifeMenuView>(); BeginClick(menu.resumeButton, "wait-resume"); return; }
+                if (stage == "wait-resume")
+                {
+                    var menu = UnityEngine.Object.FindAnyObjectByType<LifeMenuView>();
+                    if (!Frames() || menu.IsOpen || !host.CanMoveManualExploration) return;
+                    Check(Joystick(host).Direction == Vector2.zero && Snapshot(host) == stableState, "Closing modals must restore input without leaked movement.");
+                    Check(RunStateFileStore.TryLoad(host.LifeSavePath, out var loaded, out _) &&
+                        JsonUtility.ToJson(loaded.ExplorationProgress) == Snapshot(host), "Actual pointer movement checkpoint must equal the isolated disk save.");
+                    report.modalResumeVerified = true; Finish(null);
+                }
+            }
+            catch (Exception error) { Finish(error); }
+        }
+        static void OnLog(string message, string stack, LogType kind)
+        {
+            if (Active && report != null && (kind == LogType.Error || kind == LogType.Exception || kind == LogType.Assert))
+            { if (report.errors.Count < 20) report.errors.Add(message); }
+        }
+        static void Finish(Exception error)
+        {
+            finishing = true;
+            report.status = error == null ? "PASS" : "FAIL"; report.error = error?.ToString(); SaveReport();
+            if (pointerMouse != null) { InputSystem.RemoveDevice(pointerMouse); pointerMouse = null; }
+            SessionState.SetBool(Prefix + "Finishing", true);
+            if (EditorApplication.isPlayingOrWillChangePlaymode) EditorApplication.ExitPlaymode(); else ExitEditor();
+        }
+        static void ExitEditor()
+        {
+            LoadReport();
+            string previous = SessionState.GetString(Prefix + "PreviousStart", "");
+            EditorSceneManager.playModeStartScene = string.IsNullOrEmpty(previous) ? null : AssetDatabase.LoadAssetAtPath<SceneAsset>(previous);
+            EditorSettings.enterPlayModeOptionsEnabled = SessionState.GetBool(Prefix + "PreviousPlayOptions", false);
+            SessionState.SetBool(Prefix + "Active", false); SessionState.SetBool(Prefix + "Finishing", false);
+            EditorApplication.Exit(report != null && report.status == "PASS" ? 0 : 1);
+        }
+        static void ShowGameView()
+        {
+            var assembly = typeof(Editor).Assembly; var sizesType = assembly.GetType("UnityEditor.GameViewSizes");
+            Check(sizesType != null, "GameView sizes API must exist.");
+            object sizes = typeof(ScriptableSingleton<>).MakeGenericType(sizesType).GetProperty("instance").GetValue(null);
+            object group = sizesType.GetMethod("GetGroup").Invoke(sizes, new object[] { 0 });
+            int count = (int)group.GetType().GetMethod("GetTotalCount").Invoke(group, null), selected = -1;
+            for (int i = 0; i < count; i++)
+            { object size = group.GetType().GetMethod("GetGameViewSize").Invoke(group, new object[] { i }); if ((int)size.GetType().GetProperty("width").GetValue(size) == Width && (int)size.GetType().GetProperty("height").GetValue(size) == Height) { selected = i; break; } }
+            if (selected < 0)
+            {
+                object size = Activator.CreateInstance(assembly.GetType("UnityEditor.GameViewSize"), new object[] {
+                    Enum.ToObject(assembly.GetType("UnityEditor.GameViewSizeType"), 1), Width, Height, "Manual exploration audit 1600x900" });
+                group.GetType().GetMethod("AddCustomSize").Invoke(group, new[] { size }); selected = count;
+            }
+            gameView = EditorWindow.GetWindow(assembly.GetType("UnityEditor.GameView"));
+            gameView.GetType().GetProperty("selectedSizeIndex", Instance).SetValue(gameView, selected);
+            gameView.position = new Rect(50, 30, Width + 24, Height + 64); gameView.Show(); gameView.Focus(); gameView.Repaint();
+        }
+    }
+}
+#endif

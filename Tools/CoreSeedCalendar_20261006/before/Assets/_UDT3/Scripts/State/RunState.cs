@@ -1,0 +1,354 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UDT3.Core;
+
+namespace UDT3.State
+{
+    [Serializable]
+    public class RunState
+    {
+        public const int CurrentSaveVersion = 15;
+        [SerializeField] private VisitPreludeProgress visitPrelude;
+        public VisitPreludeProgress VisitPrelude => visitPrelude!=null && visitPrelude.HasPayload ? visitPrelude : null;
+        internal void SetVisitPrelude(VisitPreludeProgress progress) => visitPrelude=progress;
+        [SerializeField] private List<VisitOutcomeState> visitAbsences = new List<VisitOutcomeState>();
+        public IReadOnlyList<VisitOutcomeState> VisitAbsences => visitAbsences?.AsReadOnly();
+        public VisitOutcomeState FindVisitAbsence(int offset, int slot, string activity) =>
+            visitAbsences?.Find(x => x != null && x.Matches(offset,slot,activity));
+        internal void AddVisitAbsence(VisitOutcomeState outcome) => visitAbsences.Add(outcome);
+        private bool ValidateVisitAbsences()
+        {
+            if(visitAbsences==null)return false;
+            var keys=new HashSet<string>();
+            foreach(var entry in visitAbsences)
+            {
+                if(entry==null || !entry.IsValid || entry.HalfMonthOffset>halfMonthIndex ||
+                    !keys.Add(entry.HalfMonthOffset+":"+entry.Receipt.SlotIndex))return false;
+                if(routineDialogue!=null && (routineDialogue.HasCompletedOwner(entry.HalfMonthOffset,entry.Receipt.SlotIndex,entry.Receipt.ActivityId) ||
+                    (routineDialogue.HasActive && routineDialogue.Active.MatchesOwner(entry.HalfMonthOffset,entry.Receipt.SlotIndex,entry.Receipt.ActivityId))))return false;
+                if(entry.HalfMonthOffset==halfMonthIndex)
+                {
+                    if(!RoutineDialogueState.ReceiptMatches(LifeProgress,halfMonthIndex,entry.Receipt.SlotIndex,entry.Receipt.ActivityId) ||
+                        JsonUtility.ToJson(entry.Receipt)!=JsonUtility.ToJson(LifeProgress.Settlement.Receipts[entry.Receipt.SlotIndex]))return false;
+                    if(LifeProgress.Settlement.Purchases!=null)
+                        foreach(var purchase in LifeProgress.Settlement.Purchases)
+                            if(purchase!=null && purchase.BoundarySlotCount==entry.Receipt.SlotIndex+1)return false;
+                }
+            }
+            return true;
+        }
+
+        [Header("Technical")]
+        [SerializeField] private int saveVersion;
+        [SerializeField] private string runId;
+        [SerializeField] private int runSeed;
+
+        [Header("Calendar")]
+        [SerializeField] private int halfMonthIndex;
+
+        [Header("Life Progress")]
+        [SerializeField] private bool hasLifeProgress;
+        [SerializeField] private LifeProgressState lifeProgress;
+        [SerializeField] private bool lifeCoreVisitActive;
+
+        [Header("General Life Dialogue - Save9")]
+        [SerializeField] private RoutineDialogueState routineDialogue;
+
+        [Header("Current Core Position")]
+        [SerializeField] private StableId currentEventId;
+        [SerializeField] private StableId currentNodeId;
+
+        [Header("Active Core Progress - U2 Staging")]
+        [SerializeField] private ActiveCoreEventState activeCoreEventState;
+
+        [Header("Core Content History - Save15")]
+        [SerializeField] private List<CoreContentMigrationReceipt> coreMigrationReceipts =
+            new List<CoreContentMigrationReceipt>();
+        public IReadOnlyList<CoreContentMigrationReceipt> CoreMigrationReceipts => coreMigrationReceipts;
+        public CoreContentMigrationReceipt FindCoreMigrationReceipt(string eventId, int targetContentVersion) =>
+            coreMigrationReceipts?.Find(item => item != null && item.EventId.Value == eventId &&
+                item.TargetContentVersion == targetContentVersion);
+
+        internal void AddCoreMigrationReceipt(CoreContentMigrationReceipt receipt) => coreMigrationReceipts.Add(receipt);
+
+        internal void ReplaceCorePosition(string nodeId, ActiveCoreEventState active)
+        {
+            if (active == null || active.EventId.Value != currentEventId.Value)
+                throw new ArgumentException("The active Core snapshot must belong to the current event.", nameof(active));
+            currentNodeId = new StableId(nodeId);
+            activeCoreEventState = active;
+        }
+
+        internal bool ValidateCoreHistoryEnvelope()
+        {
+            if (coreMigrationReceipts == null || jobEvidenceState == null || styleState == null ||
+                !jobEvidenceState.ValidateHistoryEnvelope() || !styleState.ValidateHistoryEnvelope()) return false;
+            var keys = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var receipt in coreMigrationReceipts)
+                if (receipt == null || !receipt.IsValid ||
+                    !keys.Add(receipt.EventId.Value + ":" + receipt.TargetContentVersion)) return false;
+            return true;
+        }
+
+        // Called when a current definition is bound to a genuinely fresh event, never to bless an old saved position.
+        public bool TryRegisterFreshCoreContent(CoreEventDefinition definition, out string reason)
+        {
+            reason = "";
+            if (definition == null || !CoreEventContentSchema.IsSupported(definition.ContentSchemaVersion))
+            { reason = "Fresh current-content registration requires a supported definition."; return false; }
+            if (definition.ContentSchemaVersion == CoreEventContentSchema.LegacyVersion) return true;
+            if (definition.ContentVersion <= 0 || saveVersion != CurrentSaveVersion || !ValidateCoreHistoryEnvelope() ||
+                definition.EventId.Value != currentEventId.Value || currentNodeId.Value != definition.OpeningNodeId.Value ||
+                activeCoreEventState == null || activeCoreEventState.EventId.Value != currentEventId.Value ||
+                eventStates == null || memoryState == null || eventStates.IsCompleted(currentEventId.Value) ||
+                memoryState.FindEventMemoryRecord(currentEventId.Value) != null ||
+                !IsCleanCoreProgress(activeCoreEventState))
+            { reason = "Fresh current-content registration requires a clean opening for the same uncompleted event."; return false; }
+            foreach (var record in jobEvidenceState.PrimarySelections)
+                if (record.EventId.Value == currentEventId.Value)
+                { reason = "A fresh opening already has current job evidence."; return false; }
+            foreach (var record in styleState.Observations)
+                if (record.EventId.Value == currentEventId.Value)
+                { reason = "A fresh opening already has current style evidence."; return false; }
+            if (FindCoreMigrationReceipt(currentEventId.Value, definition.ContentVersion) == null)
+                AddCoreMigrationReceipt(new CoreContentMigrationReceipt(currentEventId.Value, definition.ContentVersion,
+                    currentNodeId.Value, activeCoreEventState, CoreContentMigrationStrategy.CurrentFreshOpening));
+            return true;
+        }
+
+        internal static bool IsCleanCoreProgress(ActiveCoreEventState active) => active != null &&
+            string.IsNullOrEmpty(active.ChosenResponsibilityId.Value) && string.IsNullOrEmpty(active.PrimaryJobId.Value) &&
+            string.IsNullOrEmpty(active.ChosenStyleChoiceId.Value) && string.IsNullOrEmpty(active.StyleAxis.Value) &&
+            string.IsNullOrEmpty(active.StyleSide.Value) && active.StatDepthReached.Value == "NONE" &&
+            string.IsNullOrEmpty(active.StatIdUsed.Value) && string.IsNullOrEmpty(active.ResultNodeId.Value);
+
+        [Header("Events")]
+        [SerializeField] private EventStateStore eventStates;
+
+        [Header("Player / Memory")]
+        [SerializeField] private PlayerState playerState;
+        [SerializeField] private MemoryState memoryState;
+
+        [Header("NPC Relations - U5")]
+        [SerializeField] private RelationStateStore relationStates;
+
+        [Header("Evidence")]
+        [SerializeField] private JobEvidenceState jobEvidenceState;
+        [SerializeField] private StyleState styleState;
+
+        public int SaveVersion => saveVersion;
+        public string RunId => runId;
+        public int RunSeed => runSeed;
+        public int HalfMonthIndex => halfMonthIndex;
+        public LifeProgressState LifeProgress => hasLifeProgress ? lifeProgress : null;
+        public bool LifeCoreVisitActive => lifeCoreVisitActive;
+        public RoutineDialogueState RoutineDialogue => routineDialogue;
+
+        public void SetLifeProgress(LifeProgressState progress, int offset, bool coreActive)
+        {
+            if (progress == null) throw new ArgumentNullException(nameof(progress));
+            if (offset < 0 || progress.HalfMonthOffset != offset) throw new ArgumentOutOfRangeException(nameof(offset));
+            lifeProgress = progress;
+            hasLifeProgress = true;
+            halfMonthIndex = offset;
+            lifeCoreVisitActive = coreActive;
+        }
+
+        // Version 3 had no life cursor. Version 4 had XP-only life plans. Version 5 used uniform fatigue steps.
+        // Versions through 6 had no previous-plan activity ledger. Preserve all old effects and mark earlier history unknown.
+        public bool TryUpgradeLegacyVersion()
+        {
+            // A file declaring an older format cannot smuggle Save15 archives or migration receipts.
+            if (saveVersion >= 3 && saveVersion < CurrentSaveVersion &&
+                ((coreMigrationReceipts != null && coreMigrationReceipts.Count != 0) ||
+                 (jobEvidenceState != null && jobEvidenceState.HasHistoricalPayload) ||
+                 (styleState != null && styleState.HasHistoricalPayload))) return false;
+            // Save14 persists purchases between frozen activity receipts. Never invent old purchases.
+            if (saveVersion >= 3 && saveVersion <= 13 && lifeProgress?.Settlement != null &&
+                lifeProgress.Settlement.HasPurchasePayload) return false;
+            if ((saveVersion == 14 || saveVersion == CurrentSaveVersion) && lifeProgress?.Settlement != null &&
+                (lifeProgress.Settlement.PurchaseSchemaVersion != 1 || lifeProgress.Settlement.Purchases == null)) return false;
+            // Old completions did not retain their opening variant; never infer past event order.
+            if(saveVersion<13)routineDialogue?.ClearLegacyOpeningProvenance();
+            if(saveVersion<12 && visitPrelude!=null && visitPrelude.HasPayload)return false;
+            if(saveVersion<11)
+            {
+                if(visitAbsences!=null && visitAbsences.Count>0)return false;
+                visitAbsences=new List<VisitOutcomeState>(); // No historical presence is inferred.
+            }
+            if (saveVersion == CurrentSaveVersion)
+                return ValidateCoreHistoryEnvelope() && (VisitPrelude==null || VisitPrelude.Validate(this)) && ValidateVisitAbsences() && ValidateLifePolicyEnvelope(false) && (!hasLifeProgress ||
+                    (lifeProgress.IsActivityHistoryValid() && lifeProgress.IsPreviousPlanValid())) &&
+                    routineDialogue != null && routineDialogue.ValidateEnvelope(LifeProgress, lifeCoreVisitActive, memoryState);
+            if(saveVersion==10 || saveVersion==11 || saveVersion==12 || saveVersion==13 || saveVersion==14)
+            {
+                if((VisitPrelude!=null && !VisitPrelude.Validate(this)) || !ValidateVisitAbsences() || !ValidateLifePolicyEnvelope(false) || (hasLifeProgress &&
+                    (!lifeProgress.IsActivityHistoryValid() || !lifeProgress.IsPreviousPlanValid())) ||
+                    routineDialogue==null || !routineDialogue.ValidateEnvelope(LifeProgress,lifeCoreVisitActive,memoryState))return false;
+                UpgradeValidatedLegacyPurchases();
+                saveVersion=CurrentSaveVersion; return true;
+            }
+            if (saveVersion == 9)
+            {
+                if (!ValidateLifePolicyEnvelope(false) || (hasLifeProgress &&
+                    (!lifeProgress.IsActivityHistoryValid() || !lifeProgress.IsPreviousPlanValid())) ||
+                    routineDialogue == null || !routineDialogue.TryUpgradeSave9(LifeProgress, lifeCoreVisitActive, memoryState)) return false;
+                UpgradeValidatedLegacyPurchases();
+                saveVersion = CurrentSaveVersion;
+                return true;
+            }
+            // Legacy previews never established dialogue completion or a player's actual choice.
+            if (saveVersion >= 3 && saveVersion <= 8 && routineDialogue != null && routineDialogue.HasPayload) return false;
+            if (saveVersion == 8)
+            {
+                if (!ValidateLifePolicyEnvelope(false) || (hasLifeProgress &&
+                    (!lifeProgress.IsActivityHistoryValid() || !lifeProgress.IsPreviousPlanValid()))) return false;
+                return CompleteLegacyUpgrade();
+            }
+            if (saveVersion == 7)
+            {
+                if (!ValidateLifePolicyEnvelope(false) || (hasLifeProgress && !lifeProgress.IsActivityHistoryValid())) return false;
+                if (hasLifeProgress)
+                {
+                    if (lifeProgress.PreviousPlanActivityIds != null && lifeProgress.PreviousPlanActivityIds.Count != 0) return false;
+                    lifeProgress.MarkLegacyCalendar();
+                }
+                return CompleteLegacyUpgrade();
+            }
+            if (saveVersion >= 4 && saveVersion <= 6 && hasLifeProgress &&
+                (lifeProgress == null || !lifeProgress.CanMarkLegacyActivityHistory)) return false;
+            if (saveVersion == 6)
+            {
+                if (!ValidateLifePolicyEnvelope(false)) return false;
+                if (hasLifeProgress) lifeProgress.MarkLegacyActivityHistory();
+                return CompleteLegacyUpgrade();
+            }
+            if (saveVersion == 5)
+            {
+                if (!ValidateLifePolicyEnvelope(true)) return false;
+                if (hasLifeProgress) lifeProgress.MarkLegacyActivityHistory();
+                return CompleteLegacyUpgrade();
+            }
+            if (saveVersion == 4)
+            {
+                if (hasLifeProgress && (lifeProgress == null || !lifeProgress.TryMarkLegacyResources())) return false;
+                if (!hasLifeProgress && lifeCoreVisitActive) return false;
+                if (hasLifeProgress) lifeProgress.MarkLegacyActivityHistory();
+                return CompleteLegacyUpgrade();
+            }
+            if (saveVersion != 3 || hasLifeProgress || lifeCoreVisitActive) return false;
+            lifeProgress = null;
+            return CompleteLegacyUpgrade();
+        }
+
+        private bool CompleteLegacyUpgrade()
+        {
+            routineDialogue = RoutineDialogueState.Create(false);
+            UpgradeValidatedLegacyPurchases();
+            saveVersion = CurrentSaveVersion;
+            return true;
+        }
+
+        private void UpgradeValidatedLegacyPurchases()
+        {
+            // Called only after the old envelope passed all checks; a failed load keeps its schema untouched.
+            if (lifeProgress?.Settlement != null) lifeProgress.Settlement.UpgradeLegacyPurchases();
+            // Meaning reconciliation needs the current Catalog and is performed separately before Core binding.
+            coreMigrationReceipts = new List<CoreContentMigrationReceipt>();
+            jobEvidenceState?.InitializeLegacyHistory();
+            styleState?.InitializeLegacyHistory();
+        }
+
+        private bool ValidateLifePolicyEnvelope(bool upgradeLegacyPolicy)
+        {
+            if (!hasLifeProgress) return !lifeCoreVisitActive;
+            if (lifeProgress == null || lifeProgress.HasUndeclaredResourceData) return false;
+            if (lifeProgress.ResourceMode == LifeResourceMode.LegacyXpOnly)
+                return lifeProgress.Settlement == null || !lifeProgress.Settlement.HasResourcePayload;
+            if (lifeProgress.ResourceMode != LifeResourceMode.Resources || lifeProgress.Resources == null) return false;
+            return upgradeLegacyPolicy ? lifeProgress.Resources.TryUpgradeLegacyPolicy() : lifeProgress.Resources.IsCurrentPolicyValid();
+        }
+
+        public StableId CurrentEventId => currentEventId;
+        public StableId CurrentNodeId => currentNodeId;
+        public ActiveCoreEventState ActiveCoreEventState => activeCoreEventState;
+        public EventStateStore EventStates => eventStates;
+
+        public PlayerState PlayerState => playerState;
+        public MemoryState MemoryState => memoryState;
+        public RelationStateStore RelationStates => relationStates;
+        public JobEvidenceState JobEvidenceState => jobEvidenceState;
+        public StyleState StyleState => styleState;
+
+        public static RunState CreateDebugInitialState(
+            string eventId,
+            string nodeId)
+        {
+            return CreateDebugInitialState(
+                eventId,
+                nodeId,
+                PlayerState.CreateDebugInitialState());
+        }
+
+        // A caller-owned Player can be shared with an isolated in-memory life session.
+        // This changes no serialized field or save representation.
+        public static RunState CreateDebugInitialState(
+            string eventId,
+            string nodeId,
+            PlayerState sharedPlayer)
+        {
+            if (sharedPlayer == null)
+                throw new ArgumentNullException(nameof(sharedPlayer));
+
+            return new RunState
+            {
+                saveVersion = CurrentSaveVersion,
+                runId = "DEBUG_U2",
+                runSeed = 0,
+
+                // Technical debug placeholder until calendar runtime is wired.
+                // The field itself is canonical RunState v2.
+                halfMonthIndex = 0,
+                routineDialogue = RoutineDialogueState.Create(true),
+
+                currentEventId = new StableId(eventId),
+                currentNodeId = new StableId(nodeId),
+                activeCoreEventState =
+                    ActiveCoreEventState.Create(eventId),
+                eventStates =
+                    EventStateStore.CreateEmpty(),
+
+                playerState = sharedPlayer,
+                memoryState = MemoryState.CreateEmpty(),
+                relationStates = RelationStateStore.CreateEmpty(),
+                jobEvidenceState = JobEvidenceState.CreateEmpty(),
+                styleState = StyleState.CreateEmpty()
+            };
+        }
+
+        public void BeginCoreEvent(
+            string eventId,
+            string openingNodeId)
+        {
+            currentEventId =
+                new StableId(
+                    eventId);
+
+            currentNodeId =
+                new StableId(
+                    openingNodeId);
+
+            activeCoreEventState =
+                ActiveCoreEventState.Create(
+                    eventId);
+        }
+
+        public void SetCurrentNodeId(
+            string nodeId)
+        {
+            currentNodeId =
+                new StableId(nodeId);
+        }
+    }
+}

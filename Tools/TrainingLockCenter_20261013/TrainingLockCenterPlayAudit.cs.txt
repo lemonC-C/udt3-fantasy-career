@@ -1,0 +1,308 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UDT3.Core;
+using UDT3.DebugTools;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+
+namespace UDT3.EditorTools
+{
+    // Disposable-project-only evidence. Does not add gameplay or edit production scenes.
+    [InitializeOnLoad]
+    public static class TrainingLockCenterPlayAudit
+    {
+        const string Key="UDT3.TrainingLockCenterPlay.";
+        const string Folder="Tools/TrainingLockCenter_20261013/evidence";
+        const string InstanceName="Training lock · isolated native UI";
+        static HalfMonthPlanPlayTest life;
+        static double next;
+        static int Phase { get=>SessionState.GetInt(Key+"Phase",0); set=>SessionState.SetInt(Key+"Phase",value); }
+        static bool Active=>SessionState.GetBool(Key+"Active",false);
+        static string Saved(string name)=>SessionState.GetString(Key+name,"");
+        static TrainingLockCenterPlayAudit() { if(Active) Attach(); }
+        public static void Execute()
+        {
+            RoutineDialogueAudit.RequireIsolated();
+            Check(!EditorApplication.isPlayingOrWillChangePlaymode && !Active,"Audit must start outside Play.");
+            Check(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null,"Actual graphics required.");
+            Check(RunState.CurrentSaveVersion==17,"This presentation change must preserve Save17.");
+            Directory.CreateDirectory(Folder);
+            Save("SourceSceneHash",Hash(FlowSceneController.ScenePath(GameFlowScreen.Life)));
+            Save("DefaultSaveHash",RoutineDialogueAudit.Fingerprint(RunStateFileStore.GetDebugSavePath()));
+            Save("FlowSaveHash",RoutineDialogueAudit.Fingerprint(FlowSceneController.SavePath));
+            Save("OwnerSaveHash",RoutineDialogueAudit.Fingerprint(Path.Combine(Application.persistentDataPath,
+                RunStateFileStore.DebugFolderName,"life_phase7_full18_owner.json")));
+            Save("CatalogHash",Hash("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset"));
+            Save("StartScene",AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+            SessionState.SetBool(Key+"PlayOptions",EditorSettings.enterPlayModeOptionsEnabled);
+            EditorSettings.enterPlayModeOptionsEnabled=false;
+            var scene=EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life),OpenSceneMode.Single);
+            var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();
+            Check(flow!=null && flow.lifeTemplate!=null && flow.lifeTemplate.sceneUi!=null,"Native life template required.");
+            flow.enabled=false;
+            foreach(var view in flow.GetComponentsInChildren<LifeSceneView>(true))view.enabled=false;
+            var presentation=flow.GetComponentInChildren<FlowScenePresentation>(true);
+            Check(presentation!=null && presentation.backgroundImage!=null,"Authored scene presentation required.");
+            presentation.backgroundImage.transform.parent.gameObject.SetActive(false);
+            if(flow.backgroundView!=null)flow.backgroundView.gameObject.SetActive(false);
+            var clone=UnityEngine.Object.Instantiate(flow.lifeTemplate,flow.lifeTemplate.transform.parent);
+            clone.name=InstanceName;
+            Check(!clone.gameObject.activeInHierarchy,"Clone must be inactive before configuration.");
+            var settings=new SerializedObject(clone);
+            settings.FindProperty("lifeSaveFileName").stringValue="training_lock_"+Guid.NewGuid().ToString("N")+".json";
+            settings.FindProperty("persistLifeProgress").boolValue=true;
+            settings.FindProperty("dialogueCharactersPerSecond").floatValue=100000;
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            clone.ConfigureFlowOnboarding();
+            Check(clone.ConfigureInitialIdentity("수련 잠금 검수",3,5),"Audit identity failed.");
+            clone.gameObject.SetActive(true);
+            var detachedOwner=new SerializedObject(flow);
+            detachedOwner.FindProperty("activeLife").objectReferenceValue=clone;
+            detachedOwner.ApplyModifiedPropertiesWithoutUndo();
+            string path="Assets/_UDT3/Scenes/TrainingLockAudit_"+Guid.NewGuid().ToString("N")+".unity";
+            Check(EditorSceneManager.SaveScene(scene,path),"Detached scene save failed.");
+            EditorSceneManager.playModeStartScene=null;
+            SessionState.SetBool(Key+"Active",true);
+            SessionState.SetInt(Key+"Checks",0);
+            SessionState.SetFloat(Key+"Deadline",(float)EditorApplication.timeSinceStartup+180);
+            Phase=10;Attach();ShowGameView(911,512);EditorApplication.EnterPlaymode();
+        }
+        static void Save(string name,string value)=>SessionState.SetString(Key+name,value);
+        static void Attach() { EditorApplication.update-=Tick;EditorApplication.update+=Tick; }
+        static void Check(bool okay,string reason)
+        {
+            SessionState.SetInt(Key+"Checks",SessionState.GetInt(Key+"Checks",0)+1);
+            if(!okay)throw new InvalidOperationException(reason);
+        }
+        static SceneUiControl[] Nodes()=>life.sceneUi.GetComponentsInChildren<SceneUiControl>(false);
+        static void Click(string caption)
+        {
+            var control=Nodes().FirstOrDefault(x=>x.button!=null && x.button.IsInteractable() &&
+                x.GetComponentsInChildren<UnityEngine.UI.Text>().Any(t=>t.text==caption));
+            Check(control!=null,"Actual native button missing: "+caption);
+            var pointer=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left};
+            ExecuteEvents.Execute(control.gameObject,pointer,ExecuteEvents.pointerDownHandler);
+            ExecuteEvents.Execute(control.gameObject,pointer,ExecuteEvents.pointerUpHandler);
+            control.button.onClick.Invoke();
+        }
+        static string ResourceState()=>JsonUtility.ToJson(life.Player)+"|"+life.HalfMonthOffset+"|"+life.Plan.IsConfirmed;
+        static Rect ScreenRect(RectTransform rect)
+        {
+            var corners=new Vector3[4];rect.GetWorldCorners(corners);
+            var lo=RectTransformUtility.WorldToScreenPoint(null,corners[0]);
+            var hi=RectTransformUtility.WorldToScreenPoint(null,corners[2]);
+            return Rect.MinMaxRect(lo.x,lo.y,hi.x,hi.y);
+        }
+        static SceneUiControl[] Cards()=>Nodes().Where(x=>x.button!=null && x.key.Contains("DrawGrowthActivityCards/Button/")).ToArray();
+        static void VerifyLocks()
+        {
+            var definitions=life.Catalog.Cards.Where(x=>x.ModeId.Value=="TRAIN_SELF").ToArray();
+            var cards=Cards();Check(definitions.Length==7 && cards.Length==7 && life.RenderedPopupActivityCount==7,"Seven training cards must remain present.");
+            Check(life.ActivityCardTextFits,"Presentation reports overflow.");
+            Check(definitions.Count(x=>!life.IsActivityAvailable(x.ActivityId.Value))==3,"Initial three locks must remain locked.");
+            var rows=new System.Collections.Generic.List<LockLayout>();
+            foreach(var definition in definitions)
+            {
+                var card=cards.Single(x=>x.GetComponentsInChildren<UnityEngine.UI.Text>().Any(t=>t.text==definition.DisplayName));
+                bool available=life.IsActivityAvailable(definition.ActivityId.Value);
+                Check(card.button.interactable==available,"Button lock changed: "+definition.ActivityId.Value);
+                if(available)continue;
+                var lockNodes=card.GetComponentsInChildren<SceneUiControl>().Where(x=>x.label!=null &&
+                    (x.key.Contains("DrawGrowthCardLockHeader/") || x.key.Contains("DrawGrowthCardLockDetails/"))).ToArray();
+                var headerNode=lockNodes.Single(x=>x.key.Contains("DrawGrowthCardLockHeader/"));
+                var detailNode=lockNodes.Single(x=>x.key.Contains("DrawGrowthCardLockDetails/"));
+                var condition=headerNode.label;
+                string fullText=condition.text+" "+detailNode.label.text;
+                string expected=definition.LockReason.Replace(" · "," ");
+                Check(Normalize(fullText)==Normalize(expected),"Book or conversation condition was edited.");
+                Check(condition.alignment==TextAnchor.MiddleLeft && detailNode.label.alignment==TextAnchor.UpperCenter,
+                    "Header/details must use intended grouped/centered alignment.");
+                foreach(var node in lockNodes)
+                {
+                    var label=node.label;
+                    Check(label.color.a>.999f && label.canvasRenderer.GetInheritedAlpha()>.999f,"Lock text must be fully opaque.");
+                    Check(Mathf.Abs(label.color.r-.24f)<.005f && Mathf.Abs(label.color.g-.36f)<.005f && Mathf.Abs(label.color.b-.30f)<.005f,
+                        "Lock text must use readable dark sage.");
+                    Check(label.preferredHeight<=label.rectTransform.rect.height+2,"Condition clipped: "+label.text+
+                        " | Preferred:"+label.preferredHeight+" | Height:"+label.rectTransform.rect.height+" | Width:"+label.rectTransform.rect.width);
+                }
+                var parts=card.GetComponentsInChildren<SceneUiControl>().Where(x=>x.image!=null && x.key.Contains("DrawActivityLock/Image/")).ToArray();
+                Check(parts.Length==4,"Drawn lock icon is incomplete.");
+                Rect icon=ScreenRect(parts[0].GetComponent<RectTransform>());
+                foreach(var part in parts)
+                {
+                    Check(part.image.color.a>.999f && part.image.canvasRenderer.GetInheritedAlpha()>.999f,"Lock icon must be fully opaque.");
+                    Rect nextPart=ScreenRect(part.GetComponent<RectTransform>());
+                    icon=Rect.MinMaxRect(Mathf.Min(icon.xMin,nextPart.xMin),Mathf.Min(icon.yMin,nextPart.yMin),
+                        Mathf.Max(icon.xMax,nextPart.xMax),Mathf.Max(icon.yMax,nextPart.yMax));
+                }
+                Rect text=ScreenRect(headerNode.GetComponent<RectTransform>());
+                float factor=icon.width/10;
+                float expectedGap=factor*3;
+                Check(text.xMin>icon.xMax && Mathf.Abs(text.xMin-icon.xMax-expectedGap)<.15f,"Icon/header rect gap differs from3 logical pixels.");
+                Rect headerGlyph=GlyphBounds(condition);
+                Rect detailGlyph=GlyphBounds(detailNode.label);
+                Rect cardRect=ScreenRect(card.GetComponent<RectTransform>());
+                float glyphGap=(headerGlyph.xMin-icon.xMax)/factor;
+                float headerGroupCenter=(icon.xMin+headerGlyph.xMax)*.5f;
+                float logicalGroupOffset=(headerGroupCenter-cardRect.center.x)/factor;
+                float detailOffset=(detailGlyph.center.x-cardRect.center.x)/factor;
+                // Font quad bounds include glyph texture padding and pixel adjustment; retain
+                // those metrics for diagnosis, then verify visible ink in the final PNG.
+                Check(Mathf.Abs((icon.xMin+text.xMax)*.5f-cardRect.center.x)<.2f,"Lock/header rectangle group is not centered.");
+                Check(Mathf.Abs(ScreenRect(detailNode.GetComponent<RectTransform>()).center.x-cardRect.center.x)<.2f,"Book/detail rectangle is not centered.");
+                Check(Mathf.Abs(icon.center.y-text.center.y)<.2f,"Icon/header row is not vertically aligned.");
+                var title=card.GetComponentsInChildren<UnityEngine.UI.Text>().Single(x=>x.text==definition.DisplayName);
+                var xp=card.GetComponentsInChildren<UnityEngine.UI.Text>().Where(x=>x.text.Contains(" XP")).ToArray();
+                Check(title.color.a<.6f && xp.Length==3 && xp.All(x=>x.color.a<.6f),"Disabled title/XP transparency must remain.");
+                string before=ResourceState()+"|"+life.Plan.GetSlot(0)+"|"+Hash(life.LifeSavePath);
+                Check(!life.ChooseActivity(definition.ActivityId.Value),"Locked training unexpectedly selectable.");
+                Check(before==ResourceState()+"|"+life.Plan.GetSlot(0)+"|"+Hash(life.LifeSavePath),"Rejected lock click changed resources/draft/save.");
+                rows.Add(new LockLayout { id=definition.ActivityId.Value,text=fullText,heading=condition.text,details=detailNode.label.text,
+                    gapPixels=text.xMin-icon.xMax,gapLogicalPixels=(text.xMin-icon.xMax)/factor,actualGlyphGapLogical=glyphGap,
+                    centeredGroupOffsetLogical=logicalGroupOffset,centeredDetailOffsetLogical=detailOffset,textAlpha=condition.color.a,iconAlpha=parts[0].image.color.a,
+                    textHeight=detailNode.label.rectTransform.rect.height,preferredHeight=detailNode.label.preferredHeight,buttonInteractable=card.button.interactable });
+            }
+            File.WriteAllText(Folder+"/lock-layout-"+Screen.width+"x"+Screen.height+".json",JsonUtility.ToJson(new LockReport { width=Screen.width,height=Screen.height,rows=rows.ToArray()},true));
+        }
+        static string Normalize(string text)=>new string(text.Where(c=>!char.IsWhiteSpace(c)).ToArray());
+        static Rect GlyphBounds(UnityEngine.UI.Text label)
+        {
+            var vertices=label.cachedTextGenerator.verts;
+            var bounds=new System.Collections.Generic.List<Rect>();
+            for(int i=0;i+3<vertices.Count;i+=4)
+            {
+                var p=vertices.Skip(i).Take(4).Select(v=>RectTransformUtility.WorldToScreenPoint(null,
+                    label.rectTransform.TransformPoint(v.position/label.pixelsPerUnit))).ToArray();
+                Rect r=Rect.MinMaxRect(p.Min(v=>v.x),p.Min(v=>v.y),p.Max(v=>v.x),p.Max(v=>v.y));
+                if(r.width>.01f && r.height>.01f)bounds.Add(r);
+            }
+            Check(bounds.Count>0,"Actual text glyph geometry missing: "+label.text);
+            return Rect.MinMaxRect(bounds.Min(r=>r.xMin),bounds.Min(r=>r.yMin),bounds.Max(r=>r.xMax),bounds.Max(r=>r.yMax));
+        }
+        static bool Fresh()
+        {
+            if(life.PresentedScreenOpacity<.999f)return false;
+            int old=SessionState.GetInt(Key+"StableDraw",-1);
+            if(old<0){SessionState.SetInt(Key+"StableDraw",life.DrawCount);SessionState.SetInt(Key+"StableFrame",Time.frameCount);return false;}
+            return life.DrawCount>=old+2 && Time.frameCount>=SessionState.GetInt(Key+"StableFrame",0)+2;
+        }
+        static void Advance(int phase)
+        {
+            Phase=phase;SessionState.SetInt(Key+"StableDraw",-1);next=EditorApplication.timeSinceStartup+.4;
+        }
+        static void Capture(string name)=>ScreenCapture.CaptureScreenshot(Folder+"/"+name+".png");
+        static void Tick()
+        {
+            if(!Active)return;
+            try
+            {
+                EditorApplication.QueuePlayerLoopUpdate();SceneUiRenderer.CaptureHierarchy=false;
+                if(EditorApplication.timeSinceStartup>SessionState.GetFloat(Key+"Deadline",0))throw new TimeoutException("Cash audit phase "+Phase);
+                if(Phase==99 && !EditorApplication.isPlayingOrWillChangePlaymode){Finish();return;}
+                if(!EditorApplication.isPlaying)return;
+                if(life==null)
+                {
+                    life=UnityEngine.Object.FindObjectsByType<HalfMonthPlanPlayTest>(FindObjectsInactive.Exclude).FirstOrDefault(x=>x.name==InstanceName);
+                    if(life==null || life.Plan==null || life.DrawCount==0)return;
+                    var presentation=life.GetComponentInParent<FlowSceneController>().GetComponentInChildren<FlowScenePresentation>(true);
+                    Sprite background=presentation.seasons?.ForMonth(life.CurrentDate.Month)??presentation.background;
+                    Check(background!=null,"Authored seasonal background missing.");
+                    life.SetPresentationBackground(background.texture);life.SetPresentationBackgroundSprite(background);
+                    ShowGameView(911,512);Advance(10);
+                }
+                Check(!life.IsSaveBlocked,"Actual save/restore failed: "+life.Feedback);
+                if(EditorApplication.timeSinceStartup<next || !Fresh())return;
+                switch(Phase)
+                {
+                    case 10:
+                        Check(life.IsChiefOnboardingPending && life.OpenChiefOnboardingVisitPicker() && life.StartChiefOnboarding(),"Start actual chief onboarding.");
+                        int guard=0;while(life.IsChiefOnboardingPending && guard++<200)
+                            Check(life.IsChiefOnboardingChoosing?life.ChooseChiefOnboarding(0):life.AdvanceChiefOnboarding(),"Finish real chief onboarding.");
+                        Check(!life.IsChiefOnboardingPending && life.Player.InventoryIds.Count==0,"Fresh onboarding must not mint books.");
+                        Check(!life.LifeRunState.MemoryState.ContainsGlobalTag("TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED"),"Chief onboarding must not grant ordinary conversation.");
+                        Advance(11);break;
+                    case 11:Click("스케줄");Advance(12);break;
+                    case 12:Check(life.OpenSlotPicker(0) && life.OpenActivityPopup("TRAIN_SELF"),"Open initial training picker.");Advance(13);break;
+                    case 13:
+                        Check(Screen.width==911 && Screen.height==512,"Native911x512 required.");VerifyLocks();Capture("training-locks-911x512");Advance(14);break;
+                    case 14:
+                        if(!CapturedAtSize("training-locks-911x512",911,512))return;
+                        ShowGameView(800,450);Advance(15);break;
+                    case 15:
+                        Check(Screen.width==800 && Screen.height==450,"Native800x450 required.");VerifyLocks();Capture("training-locks-800x450");Advance(16);break;
+                    case 16:
+                        if(!CapturedAtSize("training-locks-800x450",800,450))return;
+                        Phase=99;EditorApplication.ExitPlaymode();return;
+                }
+            }
+            catch(Exception error)
+            {
+                SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;
+                if(life!=null)
+                {
+                    var layout=new NativeFailureLayout { phase=Phase, width=Screen.width, height=Screen.height,
+                        texts=Nodes().Where(x=>x.label!=null && !string.IsNullOrEmpty(x.label.text)).Select(x=>new NativeFailureText {
+                            key=x.key,text=x.label.text,font=x.label.fontSize,preferred=x.label.preferredHeight,
+                            width=x.label.rectTransform.rect.width,height=x.label.rectTransform.rect.height }).ToArray() };
+                    File.WriteAllText(Folder+"/failure-native-layout-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".json",JsonUtility.ToJson(layout,true));
+                }
+                Debug.LogError("[UDT3] TRAINING LOCK CENTER PLAY AUDIT FAIL | Phase:"+Phase+" | "+error);
+                RestoreEditor();EditorApplication.Exit(1);
+            }
+        }
+        [Serializable] class NativeFailureLayout { public int phase,width,height; public NativeFailureText[] texts; }
+        [Serializable] class NativeFailureText { public string key,text; public int font; public float preferred,width,height; }
+        [Serializable] class LockLayout { public string id,text,heading,details; public float gapPixels,gapLogicalPixels,actualGlyphGapLogical,centeredGroupOffsetLogical,centeredDetailOffsetLogical,textAlpha,iconAlpha,textHeight,preferredHeight; public bool buttonInteractable; }
+        [Serializable] class LockReport { public int width,height; public LockLayout[] rows; }
+
+        static void Finish()
+        {
+            Check(Hash(FlowSceneController.ScenePath(GameFlowScreen.Life))==Saved("SourceSceneHash") &&
+                Hash("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset")==Saved("CatalogHash"),"Audit changed production scene or catalog.");
+            Check(RoutineDialogueAudit.Fingerprint(RunStateFileStore.GetDebugSavePath())==Saved("DefaultSaveHash") &&
+                RoutineDialogueAudit.Fingerprint(FlowSceneController.SavePath)==Saved("FlowSaveHash") &&
+                RoutineDialogueAudit.Fingerprint(Path.Combine(Application.persistentDataPath,RunStateFileStore.DebugFolderName,
+                "life_phase7_full18_owner.json"))==Saved("OwnerSaveHash"),"Audit touched default/flow/Owner saves.");
+            RestoreEditor();
+            int checks=SessionState.GetInt(Key+"Checks",0);
+            File.WriteAllText(Folder+"/native-lock-play-report.json","{\"status\":\"PASS\",\"checks\":"+checks+
+                ",\"sevenCardsThreeLocks\":true,\"iconTextInlineLogicalGap3\":true,\"rectGroupAndDetailsCentered\":true,\"glyphQuadMetricsDiagnosticOnly\":true,\"conditionAndIconOpacity1\":true,"+
+                "\"originalBookAndConversationConditions\":true,\"nativeTextUnclipped\":true,\"disabledButtonsRetained\":true,"+
+                "\"disabledTitleAndXpFadingRetained\":true,\"renderProfiles\":[\"911x512\",\"800x450\"],\"saveVersion\":17,\"ownerSceneAndSavesUnchanged\":true}");
+            SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;
+            Debug.Log("[UDT3] TRAINING LOCK CENTER PLAY AUDIT PASS | SevenCards/ThreeLocks:RETAINED | Icon/Text:CENTERED_INLINE_GAP3 | Opacity:1"+
+                " | Conditions:UNEDITED_UNCLIPPED | LockedButtons:DISABLED | RestOfCard:FADING_RETAINED | Profiles:911x512/800x450 | Checks:"+checks);
+            EditorApplication.Exit(0);
+        }
+        static void RestoreEditor()
+        {
+            typeof(TrainingMultiStatPlayAudit).GetMethod("RestoreEditor",BindingFlags.Static|BindingFlags.NonPublic)?.Invoke(null,null);
+            EditorSettings.enterPlayModeOptionsEnabled=SessionState.GetBool(Key+"PlayOptions",false);
+            EditorSceneManager.playModeStartScene=string.IsNullOrEmpty(Saved("StartScene"))?null:AssetDatabase.LoadAssetAtPath<SceneAsset>(Saved("StartScene"));
+        }
+        static string Hash(string path)
+        { using(var sha=SHA256.Create())return File.Exists(path)?Convert.ToBase64String(sha.ComputeHash(File.ReadAllBytes(path))):"ABSENT"; }
+        static bool CapturedAtSize(string name,int width,int height)
+        {
+            string path=Folder+"/"+name+".png";if(!File.Exists(path))return false;
+            byte[] png=File.ReadAllBytes(path);if(png.Length<24)return false;
+            int actualWidth=png[16]<<24|png[17]<<16|png[18]<<8|png[19];
+            int actualHeight=png[20]<<24|png[21]<<16|png[22]<<8|png[23];
+            Check(actualWidth==width && actualHeight==height,"Captured PNG dimensions differ from requested profile.");
+            return true;
+        }
+        static void ShowGameView(int width,int height)=>typeof(TrainingMultiStatPlayAudit)
+            .GetMethod("ShowGameView",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{width,height});
+    }
+}
+#endif

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-18",
+  "reviewer": "/root/framework_contract_review",
+  "status": "CONTRACT_REVIEW_PASSED_WITH_TWO_CLARIFICATIONS_APPLIED",
+  "scope": "writing_contract.json와 editorial_overview.json의 집필·승인·공개정보·표현·진척 계약. 상세18사건표 및 원고 전문은 별도 검사 대상이다.",
+  "sourcesInspected": [
+    "writing_contract.json",
+    "editorial_overview.json",
+    "../G1_20261017/game_blueprint.json",
+    "../workflow_state.json",
+    "../C08_Manuscript_v1_20261018/review_package.json",
+    "../Deep_Design_Review_20261018/choice_audit.json"
+  ],
+  "checks": [
+    {"id":"approval_scope","passed":true,"evidence":"현재 사용자 발언은 개편 실행·순서의 채택이며 새 세부 문구·수치·전문·캐스트 변경의 소급 승인이 아니라고 명시했다."},
+    {"id":"source_layers","passed":true,"evidence":"최초 승인 원고의 산물과 후속 적용 요약, G1 방향, 최신 C01/C08 원고를 구별한다. 최초 수행 자체가 없었다는 오판을 하지 않는다."},
+    {"id":"direct_two_stage_ability","passed":true,"evidence":"G1 자동 실행을 되살리지 않는다. 유지한 1차/2차 능력은 직접 선택하며 요구치 표시와 실제 수행·성과를 연결한다. 모든 역할에 두 단계를 새로 강제하지 않는다."},
+    {"id":"skip_boundaries","passed":true,"evidence":"검수 후 BASE/BASIC/DEEP 경계가 명시되었다. 1차 미사용은 능력 추가작업 없는 정상완료, 2차 미사용은 1차 사용 성과를 보존한다."},
+    {"id":"presentation_isolation","passed":true,"evidence":"기존 배경과 중앙 나레이션만 표시하고 캐릭터·대사창은 함께 표시하지 않는다. 대사는 한 화면 한 명 한 대사. 자료 그림은 새 구현 완료가 아니라 분리된 표시 요구다."},
+    {"id":"non_scoring_scenes","passed":true,"evidence":"G1의 C09/C12/C18 직업 비분류와 C09/C12/C16/C17/C18 성향 관찰 제외를 보존한다. 서사적 행위와 선택 자체를 없애지는 않는다."},
+    {"id":"C11_data_pending","passed":true,"evidence":"실제 단위·기간·정정 선후·수치·날짜는 아직 설계할 자료다. 기존 원자료에서 값을 복원했다고 주장하지 않는다."},
+    {"id":"C15_independent_witness","passed":true,"evidence":"독립 답변 보존과 답변 수집 후 비교를 명시한다. 다른 지역의 답변 내용을 질문지·그림으로 미리 알려주지 않는다."},
+    {"id":"C08_review_status","passed":true,"evidence":"검수 후 기존 승인 인용과 현재14경로 전문의 검토 대기가 명시적으로 분리되었다."},
+    {"id":"reward_and_growth","passed":true,"evidence":"기존 요구치의 존재를 정상 육성 도달 증거로 삼지 않는다. 현 검토본 지급0을 정식판 영구 무보상으로 확대하지 않으며 새 지급 수치를 확정하지 않는다."},
+    {"id":"scope_no_Unity_expansion","passed":true,"evidence":"그림은 원고 자료 요구이며 새 증거창·미니게임 구현 지시가 아니다. Unity·저장·원고 에셋은 이번 계약 검수에서 수정하지 않았다."},
+    {"id":"progress_preserved","passed":true,"evidence":"WF01의 집필 구체화를 중복 배점하지 않으며 제작34/승인22를 올리지 않는다고 명시한다. 기존 WF02 55/WF03 40과 모순되는 새 진척을 만들지 않았다."},
+    {"id":"18_events_present","passed":true,"evidence":"editorial_overview.eventOverview에 C01~C18 18개 사건이 있다. 개요가 있다는 사실을 전문·분기·게임 완성으로 기록하지 않는다."}
+  ],
+  "findings": [
+    {
+      "id":"FR_CONTRACT_C08_APPROVAL_AMBIGUITY",
+      "severity":"clarification",
+      "file":"editorial_overview.json",
+      "location":"openEditorialDependencies[C08].needed",
+      "originalIssue":"현재 승인 원문이라는 표현이 C08 14경로 전문까지 승인된 것으로 읽힐 수 있었다.",
+      "resolution":"편지·봉투·가사의 기존 승인 인용과 C08 14경로 전문의 검토 대기를 분리하도록 수정됨.",
+      "resolved":true
+    },
+    {
+      "id":"FR_CONTRACT_BASE_BASIC_TERMINOLOGY",
+      "severity":"clarification",
+      "file":"writing_contract.json",
+      "location":"decisionContract.abilityDeep[2]",
+      "originalIssue":"기본이라는 말이 능력 미사용 정상완료 BASE와 1차 능력 사용 BASIC에 동시에 쓰여 집필 단계가 혼동될 수 있었다.",
+      "resolution":"1차 미사용 BASE, 1차 사용·2차 미사용 BASIC, 둘 다 실제 사용 DEEP으로 명시됨.",
+      "resolved":true
+    }
+  ],
+  "unresolvedBlockingFindings": 0,
+  "limits": "계약·개요의 정합성 검사다. 상세 사건표, 새 전문의 재미·플레이 흐름·정상 육성·분류 타당성·사용자 승인·Unity 검증을 완료한 결과가 아니다.",
+  "progressAdded": 0,
+  "unityModified": false,
+  "sourceManuscriptsModified": false
+}

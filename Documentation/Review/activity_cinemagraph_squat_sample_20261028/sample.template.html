@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스쿼트 · 활동 애니메이션 샘플</title>
+<style>
+:root{font-family:system-ui,'Malgun Gothic',sans-serif;color:#192a51;background:#f4f2ed;font-synthesis:none}*{box-sizing:border-box}body{margin:0;padding:42px 26px}main{max-width:1180px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.16em;color:#1098f7;font-weight:700}h1{font-size:29px;margin:10px 0 12px}p{font-size:14px;line-height:1.8;color:#566176}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:28px 0}.card{background:white;border:1px solid #192a5119;border-radius:20px;overflow:hidden;box-shadow:0 8px 26px #192a5108}.card h2{font-size:15px;padding:19px 22px;margin:0;border-bottom:1px solid #192a5110;display:flex;justify-content:space-between}.tag{font-size:11px;font-weight:500;color:#738096}.stage{aspect-ratio:16/9;position:relative;background:radial-gradient(ellipse at 50% 42%,#fff 0%,#f1eadf 85%);overflow:hidden}.stage img,.stage canvas{display:block;width:100%;height:100%;object-fit:contain}.stage img{transform:scale(.87)}.stage.dark{background:radial-gradient(ellipse at 50% 42%,#344775,#192a51)}.caption{padding:14px 22px;margin:0;font-size:12px;min-height:56px}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button{border:1px solid #192a5122;border-radius:10px;padding:11px 18px;background:#fff;color:#192a51;cursor:pointer;font:inherit;font-size:13px}button:hover{background:#1098f7;color:white;border-color:#1098f7}.note{font-size:12px;margin-top:19px;color:#6c7480}canvas#gpu{display:none}@media(max-width:720px){body{padding:26px 16px}.grid{grid-template-columns:1fr}h1{font-size:24px}}
+</style>
+<main><div class="eyebrow">ACTIVITY MOTION STUDY · 02</div><h1>개인수련 · 체력 훈련</h1><p>앉았다 올라오는 동작이 분명하게 보이도록 만든 스쿼트 반복 샘플입니다.</p>
+<div class="grid"><section class="card"><h2>기존 이미지 <span class="tag">정지</span></h2><div class="stage"><img id="original" alt="매트 위에서 스쿼트하는 익명 인물의 기존 결과 그림"></div><p class="caption">승인한 원본 일러스트</p></section>
+<section class="card"><h2>움직임 샘플 <span class="tag">6초 반복 · 투명 배경 유지</span></h2><div class="stage"><canvas id="scene" width="1280" height="720" aria-label="발과 매트를 고정하고 상체가 올라갔다 내려오는 스쿼트 애니메이션"></canvas></div><p class="caption">3초에 한 번 앉았다 올라오기 · 팔과 상체 연동 · 발과 매트 고정</p></section></div>
+<div class="controls"><button id="toggle">일시 정지</button><button id="backdrop">어두운 배경에서 보기</button><button id="restart">처음부터 보기</button></div>
+<p class="note">검토용 샘플입니다. 게임 결과창에는 적용하지 않았습니다. 인물의 얼굴·머리카락·의상은 추가하지 않았습니다.</p></main><canvas id="gpu" width="1280" height="720"></canvas>
+<script>
+const SOURCE='__SOURCE_DATA_URI__';
+const LOOP=6,W=1672,H=940;
+const original=document.querySelector('#original'),gpu=document.querySelector('#gpu'),scene=document.querySelector('#scene');
+const gl=gpu.getContext('webgl',{alpha:true,premultipliedAlpha:false,preserveDrawingBuffer:true,antialias:true});
+if(!gl)throw new Error('이 샘플은 WebGL을 지원하는 브라우저가 필요합니다.');
+const ctx=scene.getContext('2d');
+function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+const program=gl.createProgram();
+gl.attachShader(program,shader(gl.VERTEX_SHADER,'attribute vec2 pos;varying vec2 uv;void main(){uv=pos*.5+.5;gl_Position=vec4(pos,0.,1.);}'));
+gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`
+precision highp float;varying vec2 uv;uniform sampler2D art;uniform float phase;
+float upperWeight(float y){return 1.-smoothstep(550.,724.,y);}
+void main(){
+vec2 size=vec2(1672.,940.);
+vec2 p=vec2(uv.x,1.-uv.y)*size;
+// Keep the head clear of the frame while allowing a visible 66px rise.
+p=(p-size*.5)/.87+size*.5;
+float lift=(1.-cos(phase*2.))*.5;
+vec2 s=p;
+// Invert the vertical deformation, preserving the head shape and planted feet.
+for(int i=0;i<12;i++){s.y=p.y+66.*lift*upperWeight(s.y);}
+float w=upperWeight(s.y);
+s.x=p.x+sin(phase*2.)*4.*w;
+// Add a small forward tilt at the bottom of the squat; the neck blends out.
+float head=1.-smoothstep(414.,478.,s.y);
+float angle=sin(phase*2.)*.014*head;
+vec2 q=s-vec2(820.,472.);
+s+=vec2(q.y,-q.x)*angle;
+vec2 t=vec2(s.x/size.x,1.-s.y/size.y);
+if(t.x<0.||t.y<0.||t.x>1.||t.y>1.)gl_FragColor=vec4(0.);else gl_FragColor=texture2D(art,t);
+}`));
+gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+const pos=gl.getAttribLocation(program,'pos');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);const phaseLoc=gl.getUniformLocation(program,'phase');
+const img=new Image();let isReady=false,playing=true,elapsed=0,last=null,raf;
+function render(t){if(!isReady)return;const phase=(t%LOOP)/LOOP*Math.PI*2;gl.uniform1f(phaseLoc,phase);gl.viewport(0,0,gpu.width,gpu.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,6);ctx.clearRect(0,0,scene.width,scene.height);ctx.drawImage(gpu,0,0);}
+function tick(now){if(last!==null&&playing)elapsed+=(now-last)/1000;last=now;render(elapsed);raf=requestAnimationFrame(tick);}
+img.onload=()=>{const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);isReady=true;render(0);raf=requestAnimationFrame(tick);};
+img.src=SOURCE;original.src=SOURCE;
+window.sampleReady=()=>isReady;window.setSceneTime=t=>{playing=false;elapsed=t;render(t);};window.samplePng=()=>scene.toDataURL('image/png');
+document.querySelector('#toggle').onclick=e=>{playing=!playing;e.target.textContent=playing?'일시 정지':'다시 재생';};document.querySelector('#restart').onclick=()=>{elapsed=0;playing=true;document.querySelector('#toggle').textContent='일시 정지';};
+document.querySelector('#backdrop').onclick=e=>{const dark=document.querySelector('.stage').classList.toggle('dark');document.querySelectorAll('.stage')[1].classList.toggle('dark',dark);e.target.textContent=dark?'밝은 배경에서 보기':'어두운 배경에서 보기';};
+</script></html>

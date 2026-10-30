@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_COACHMAN_STAGE1_ENTRY",
+  "npcId": "NPC_COACHMAN",
+  "activityId": "ACT_VISIT_COACHMAN",
+  "openingNodeId": "N_COACHMAN_STAGE1_ENTRY_OPEN",
+  "requiredStage": 1,
+  "requiresActualPlayerName": true,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": false,
+  "requiredCompletedSceneId": "DLG_COACHMAN_FIRST_VISIT",
+  "requiredVisitOrdinal": 1,
+  "situationTitle": "먼저 부르는 이름",
+  "situationText": "가이오와 낯익은 사이가 된 뒤, 그 변화를 처음 보여주는 일반 방문.\n운행과 하역을 마쳤고 빈 수레에는 고임목이 받쳐져 있다.\n가이오는 플레이어 이름을 알고 있다. C01에서 이미 이름을 들었다면 다시 묻지 않는다. [3]\n관계 단계가 오르는 정확한 수치나 시점을 이 장면으로 새로 결정하지 않는다.",
+  "nodes": [
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ENTRY_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "수레장 입구에 다다르자, 밧줄을 정리하던 가이오가 먼저 손을 든다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“[플레이어 이름], 이쪽!”"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오는 낮은 걸상 위의 접힌 덮개를 수레 안으로 옮긴다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“아이고, 앉을 데까지 짐을 놨네.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“됐어. 여기 앉아.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ENTRY_CHOICE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ENTRY_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_COACHMAN_STAGE1_ENTRY_HERE_COMFORT",
+          "text": "“이젠 저도 여기 오면 좀 편해요.”",
+          "nextNodeId": "N_COACHMAN_STAGE1_ENTRY_REPLY_01"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE1_ENTRY_RECOGNITION",
+          "text": "“제가 오는 걸 먼저 알아보셨네요.”",
+          "nextNodeId": "N_COACHMAN_STAGE1_ENTRY_REPLY_02"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE1_ENTRY_WORK_FINISHED",
+          "text": "“오늘은 운행 다 끝나셨어요?”",
+          "nextNodeId": "N_COACHMAN_STAGE1_ENTRY_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ENTRY_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“이젠 저도 여기 오면 좀 편해요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그럼 됐지.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“올 때마다 어디 가느냐고 물으면 나도 할 말이 떨어지잖아.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“수레 안 타고 앉아 있어도 괜찮은 자리야.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ENTRY_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ENTRY_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“제가 오는 걸 먼저 알아보셨네요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그럼. 얼굴 보고 불렀지.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“처음엔 짐 맡기러 온 건가 했는데, 가까이 오니 너더라고.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“오늘은 손님보다 말동무가 먼저 왔네.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ENTRY_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ENTRY_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“오늘은 운행 다 끝나셨어요?”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“응. 말 물도 챙겼고, 짐도 다 내렸어.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“이 줄만 정리하면 나도 끝이야.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“오늘은 앉아서 먼 데 얘기나 하지 뭐.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ENTRY_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ENTRY_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 남은 밧줄을 걸어두고 맞은편에 앉아 다리를 편다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“하아. 오늘은 이 자리까지가 내 목적지네.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceFile": "Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+    "sourceSha256": "391910f88ba6cd900846b623a9558033d0f33eab6dd5203f742b50fc890fab1a",
+    "sourceLines": [
+      45,
+      46,
+      47,
+      48,
+      49,
+      54,
+      55,
+      56,
+      61,
+      62,
+      63,
+      64,
+      69,
+      70,
+      71,
+      72,
+      77,
+      78,
+      79,
+      80,
+      85,
+      86
+    ],
+    "scope": "Explicit test after recorded first general visit; Stage1 is externally set, no progression rewards",
+    "excluded": "C01-before-first-general-visit alternate, Routine A memory variants, natural relationship progression"
+  }
+}

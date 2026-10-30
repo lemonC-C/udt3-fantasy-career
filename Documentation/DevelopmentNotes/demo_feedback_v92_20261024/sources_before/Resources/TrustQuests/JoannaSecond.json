@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_JOANNA_TRUST_02",
+  "npcId": "NPC_STOREKEEPER",
+  "handoverSceneId": "DLG_STOREKEEPER_TRUST_02_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "요안나",
+          "text": "상자 안에 짚을 채워둬도, 밑에서 습기가 차면 다시 풀어봐야 하네."
+        },
+        {
+          "speaker": "요안나",
+          "text": "동쪽 호수에서 곧은 갈대 네 대만 구해다줄래? 깔개를 새로 엮을 재료로 쓰려고."
+        },
+        {
+          "speaker": "요안나",
+          "text": "상자는 먼저 마른 자리에 옮겨둘게."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "동쪽 호수 · 곧은 갈대 4대"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n곧은 갈대 4대가 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n곧은 갈대 4대"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "곧은 갈대 네 대 가져왔어요."
+        },
+        {
+          "speaker": "요안나",
+          "text": "깔개 옆에 놓아줘. 길이부터 볼게."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "요안나가 받은 갈대를 펼쳐놓고, 손볼 깔개의 폭과 나란히 대본다."
+        },
+        {
+          "speaker": "요안나",
+          "text": "이제 깔개 틀부터 맞춰볼 수 있겠다."
+        },
+        {
+          "speaker": "요안나",
+          "text": "고마워. 아래쪽도 손봐두면 상자를 자꾸 꺼냈다 넣었다 할 일은 줄겠어."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "바닥에서 띄워둘 것",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v79_OWNER_APPROVED_v80",
+    "approvedSourceSha256": "0410ab10625243c88b085d897bddba1096a9b888bf0cba9b882f8461af53d75a",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\second_trust_dialogue_approval_v80_20261024\\approved_second13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

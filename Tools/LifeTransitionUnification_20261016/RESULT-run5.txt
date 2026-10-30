@@ -1,0 +1,12 @@
+FAIL | Checks:83
+System.Exception: MissingReferenceException: The object of type 'UDT3.DebugTools.HalfMonthPlanPlayTest' has been destroyed but you are still trying to access it.
+Your script should either check if it is null or you should not destroy the object.
+UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) (at <d5ea965f39d74501b56f4006ef80da34>:0)
+UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) (at <d5ea965f39d74501b56f4006ef80da34>:0)
+UnityEngine.Component.GetComponentFastPath (System.Type type) (at <d5ea965f39d74501b56f4006ef80da34>:0)
+UnityEngine.Component.GetComponent[T] () (at <d5ea965f39d74501b56f4006ef80da34>:0)
+UDT3.DebugTools.HalfMonthPlanPlayTest.get_CoreHost () (at Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs:78)
+UDT3.UI.LifeMenuView.Update () (at Assets/_UDT3/Scripts/UI/LifeMenuView.cs:50)
+UnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)
+
+  at UDT3.EditorTools.LifeTransitionPlayAudit.Tick () [0x0009a] in D:\CodexData\temp\UDT3-Prologue-20261014\Assets\_UDT3\Scripts\Editor\LifeTransitionPlayAudit.cs:69 

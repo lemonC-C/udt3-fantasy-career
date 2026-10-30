@@ -1,0 +1,5266 @@
+{
+  "status": "PASS",
+  "dateKst": "2026-10-13",
+  "method": "Exhaustive dynamic programming over all 16 ordered T/R plans for each of 120 half-months, retaining the maximal training count at each reachable end-fatigue state.",
+  "optimalityProof": "Every feasible 4-slot T/R plan is enumerated; fatigue is sufficient to determine future feasibility. By induction each layer stores the maximal training count per state. Final maximum is an upper bound and the replayed witness achieves it.",
+  "assumptions": {
+    "startingFatigue": 0,
+    "allRequiredTrainingCardsUnlocked": true,
+    "slotCount": 480,
+    "trainingEnergy": 18,
+    "trainingFatigue": 4,
+    "restEnergy": 0,
+    "restFatigue": -50,
+    "fatigueClamps": [
+      0,
+      100
+    ],
+    "fatigueEnergyThresholds": [
+      30,
+      60,
+      80
+    ],
+    "energyRefreshedOnlyBetweenPlans": true,
+    "trainingGoldCost": 0,
+    "eventXpAndOtherActivities": "excluded",
+    "proposalXpSplitImplemented": false
+  },
+  "maxTrainingCount": 447,
+  "restCount": 33,
+  "endingFatigue": 76,
+  "evaluatedTransitionCount": 87420,
+  "reachableStateCountByLayer": [
+    1,
+    5,
+    9,
+    13,
+    20,
+    28,
+    35,
+    39,
+    43,
+    47,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48
+  ],
+  "growthThresholds": {
+    "20": 100,
+    "30": 250,
+    "40": 450,
+    "50": 700,
+    "60": 1000,
+    "70": 1350,
+    "80": 1750,
+    "90": 2200,
+    "100": 2700
+  },
+  "targetedMainStat": {
+    "split2_1_1": {
+      "xp": 894,
+      "value": 56,
+      "remainingXp": 20
+    },
+    "split4_2_2": {
+      "xp": 1788,
+      "value": 80,
+      "remainingXp": 38
+    }
+  },
+  "learning135Sessions": {
+    "xp": 2700,
+    "costGold": 8100,
+    "result": {
+      "value": 100,
+      "remainingXp": 0
+    }
+  },
+  "wageUpperBound": {
+    "maximumBase": 14,
+    "maximumYearPercent": 132,
+    "maximumEfficiencyPercent": 120,
+    "maximumWage": 22,
+    "inequality": "60 * N <= startingGold + 22 * (480 - N), hence 82 * N <= startingGold + 10560",
+    "learningLimits": [
+      {
+        "startingGold": 0,
+        "necessaryUpperBoundLearnCount": 128,
+        "necessaryUpperBoundLearnXp": 2560,
+        "resultIgnoringOtherXp": {
+          "value": 97,
+          "remainingXp": 15
+        },
+        "isAchievableSchedule": false,
+        "interpretation": "Necessary generous upper bound only; ignores rest, unlocks, wage years, cap blocks, and spending."
+      },
+      {
+        "startingGold": 60,
+        "necessaryUpperBoundLearnCount": 129,
+        "necessaryUpperBoundLearnXp": 2580,
+        "resultIgnoringOtherXp": {
+          "value": 97,
+          "remainingXp": 35
+        },
+        "isAchievableSchedule": false,
+        "interpretation": "Necessary generous upper bound only; ignores rest, unlocks, wage years, cap blocks, and spending."
+      }
+    ]
+  },
+  "schedule": [
+    {
+      "halfMonthOffset": 0,
+      "plan": "TTTT",
+      "beforeFatigue": 0,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 16,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 0,
+          "afterFatigue": 4,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 4,
+          "afterFatigue": 8,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 8,
+          "afterFatigue": 12,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 12,
+          "afterFatigue": 16,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 1,
+      "plan": "TTTT",
+      "beforeFatigue": 16,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 32,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 16,
+          "afterFatigue": 20,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 20,
+          "afterFatigue": 24,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 24,
+          "afterFatigue": 28,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 28,
+          "afterFatigue": 32,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 2,
+      "plan": "TTTT",
+      "beforeFatigue": 32,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 48,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 32,
+          "afterFatigue": 36,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 36,
+          "afterFatigue": 40,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 40,
+          "afterFatigue": 44,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 44,
+          "afterFatigue": 48,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 3,
+      "plan": "TTTR",
+      "beforeFatigue": 48,
+      "energyBudget": 90,
+      "energyUsed": 54,
+      "afterFatigue": 10,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 48,
+          "afterFatigue": 52,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 52,
+          "afterFatigue": 56,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 56,
+          "afterFatigue": 60,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 60,
+          "afterFatigue": 10,
+          "energyCost": 0,
+          "remainingEnergy": 36
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 4,
+      "plan": "TTTT",
+      "beforeFatigue": 10,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 26,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 10,
+          "afterFatigue": 14,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 14,
+          "afterFatigue": 18,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 18,
+          "afterFatigue": 22,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 22,
+          "afterFatigue": 26,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 5,
+      "plan": "TTTT",
+      "beforeFatigue": 26,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 42,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 26,
+          "afterFatigue": 30,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 30,
+          "afterFatigue": 34,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 34,
+          "afterFatigue": 38,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 38,
+          "afterFatigue": 42,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 6,
+      "plan": "TTTT",
+      "beforeFatigue": 42,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 58,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 42,
+          "afterFatigue": 46,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 46,
+          "afterFatigue": 50,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 50,
+          "afterFatigue": 54,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 54,
+          "afterFatigue": 58,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 7,
+      "plan": "TTTT",
+      "beforeFatigue": 58,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 74,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 58,
+          "afterFatigue": 62,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 62,
+          "afterFatigue": 66,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 66,
+          "afterFatigue": 70,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 70,
+          "afterFatigue": 74,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 8,
+      "plan": "TTTT",
+      "beforeFatigue": 74,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 90,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 74,
+          "afterFatigue": 78,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 78,
+          "afterFatigue": 82,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 82,
+          "afterFatigue": 86,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 86,
+          "afterFatigue": 90,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 9,
+      "plan": "TTTR",
+      "beforeFatigue": 90,
+      "energyBudget": 70,
+      "energyUsed": 54,
+      "afterFatigue": 50,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 90,
+          "afterFatigue": 94,
+          "energyCost": 18,
+          "remainingEnergy": 52
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 94,
+          "afterFatigue": 98,
+          "energyCost": 18,
+          "remainingEnergy": 34
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 98,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 16
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 100,
+          "afterFatigue": 50,
+          "energyCost": 0,
+          "remainingEnergy": 16
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 10,
+      "plan": "TTTR",
+      "beforeFatigue": 50,
+      "energyBudget": 90,
+      "energyUsed": 54,
+      "afterFatigue": 12,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 50,
+          "afterFatigue": 54,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 54,
+          "afterFatigue": 58,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 58,
+          "afterFatigue": 62,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 62,
+          "afterFatigue": 12,
+          "energyCost": 0,
+          "remainingEnergy": 36
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 11,
+      "plan": "TTTT",
+      "beforeFatigue": 12,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 28,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 12,
+          "afterFatigue": 16,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 16,
+          "afterFatigue": 20,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 20,
+          "afterFatigue": 24,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 24,
+          "afterFatigue": 28,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 12,
+      "plan": "TTTT",
+      "beforeFatigue": 28,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 44,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 28,
+          "afterFatigue": 32,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 32,
+          "afterFatigue": 36,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 36,
+          "afterFatigue": 40,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 40,
+          "afterFatigue": 44,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 13,
+      "plan": "TTTT",
+      "beforeFatigue": 44,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 60,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 44,
+          "afterFatigue": 48,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 48,
+          "afterFatigue": 52,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 52,
+          "afterFatigue": 56,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 56,
+          "afterFatigue": 60,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 14,
+      "plan": "TTTT",
+      "beforeFatigue": 60,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 76,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 60,
+          "afterFatigue": 64,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 64,
+          "afterFatigue": 68,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 68,
+          "afterFatigue": 72,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 72,
+          "afterFatigue": 76,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 15,
+      "plan": "TTTT",
+      "beforeFatigue": 76,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 92,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 76,
+          "afterFatigue": 80,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 80,
+          "afterFatigue": 84,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 84,
+          "afterFatigue": 88,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 88,
+          "afterFatigue": 92,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 16,
+      "plan": "TTTR",
+      "beforeFatigue": 92,
+      "energyBudget": 70,
+      "energyUsed": 54,
+      "afterFatigue": 50,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 92,
+          "afterFatigue": 96,
+          "energyCost": 18,
+          "remainingEnergy": 52
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 96,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 34
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 100,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 16
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 100,
+          "afterFatigue": 50,
+          "energyCost": 0,
+          "remainingEnergy": 16
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 17,
+      "plan": "TTTR",
+      "beforeFatigue": 50,
+      "energyBudget": 90,
+      "energyUsed": 54,
+      "afterFatigue": 12,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 50,
+          "afterFatigue": 54,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 54,
+          "afterFatigue": 58,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 58,
+          "afterFatigue": 62,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 62,
+          "afterFatigue": 12,
+          "energyCost": 0,
+          "remainingEnergy": 36
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 18,
+      "plan": "TTTT",
+      "beforeFatigue": 12,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 28,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 12,
+          "afterFatigue": 16,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 16,
+          "afterFatigue": 20,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 20,
+          "afterFatigue": 24,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 24,
+          "afterFatigue": 28,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 19,
+      "plan": "TTTT",
+      "beforeFatigue": 28,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 44,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 28,
+          "afterFatigue": 32,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 32,
+          "afterFatigue": 36,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 36,
+          "afterFatigue": 40,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 40,
+          "afterFatigue": 44,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 20,
+      "plan": "TTTT",
+      "beforeFatigue": 44,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 60,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 44,
+          "afterFatigue": 48,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 48,
+          "afterFatigue": 52,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 52,
+          "afterFatigue": 56,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 56,
+          "afterFatigue": 60,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 21,
+      "plan": "TTTT",
+      "beforeFatigue": 60,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 76,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 60,
+          "afterFatigue": 64,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 64,
+          "afterFatigue": 68,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 68,
+          "afterFatigue": 72,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 72,
+          "afterFatigue": 76,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 22,
+      "plan": "TTTT",
+      "beforeFatigue": 76,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 92,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 76,
+          "afterFatigue": 80,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 80,
+          "afterFatigue": 84,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 84,
+          "afterFatigue": 88,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 88,
+          "afterFatigue": 92,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 23,
+      "plan": "TTTR",
+      "beforeFatigue": 92,
+      "energyBudget": 70,
+      "energyUsed": 54,
+      "afterFatigue": 50,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 92,
+          "afterFatigue": 96,
+          "energyCost": 18,
+          "remainingEnergy": 52
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 96,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 34
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 100,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 16
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 100,
+          "afterFatigue": 50,
+          "energyCost": 0,
+          "remainingEnergy": 16
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 24,
+      "plan": "TTTR",
+      "beforeFatigue": 50,
+      "energyBudget": 90,
+      "energyUsed": 54,
+      "afterFatigue": 12,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 50,
+          "afterFatigue": 54,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 54,
+          "afterFatigue": 58,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 58,
+          "afterFatigue": 62,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 62,
+          "afterFatigue": 12,
+          "energyCost": 0,
+          "remainingEnergy": 36
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 25,
+      "plan": "TTTT",
+      "beforeFatigue": 12,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 28,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 12,
+          "afterFatigue": 16,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 16,
+          "afterFatigue": 20,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 20,
+          "afterFatigue": 24,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 24,
+          "afterFatigue": 28,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 26,
+      "plan": "TTTT",
+      "beforeFatigue": 28,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 44,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 28,
+          "afterFatigue": 32,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 32,
+          "afterFatigue": 36,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 36,
+          "afterFatigue": 40,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 40,
+          "afterFatigue": 44,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 27,
+      "plan": "TTTT",
+      "beforeFatigue": 44,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 60,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 44,
+          "afterFatigue": 48,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 48,
+          "afterFatigue": 52,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 52,
+          "afterFatigue": 56,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 56,
+          "afterFatigue": 60,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 28,
+      "plan": "TTTT",
+      "beforeFatigue": 60,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 76,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 60,
+          "afterFatigue": 64,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 64,
+          "afterFatigue": 68,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 68,
+          "afterFatigue": 72,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 72,
+          "afterFatigue": 76,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 29,
+      "plan": "TTTT",
+      "beforeFatigue": 76,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 92,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 76,
+          "afterFatigue": 80,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 80,
+          "afterFatigue": 84,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 84,
+          "afterFatigue": 88,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 88,
+          "afterFatigue": 92,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 30,
+      "plan": "TTTR",
+      "beforeFatigue": 92,
+      "energyBudget": 70,
+      "energyUsed": 54,
+      "afterFatigue": 50,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 92,
+          "afterFatigue": 96,
+          "energyCost": 18,
+          "remainingEnergy": 52
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 96,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 34
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 100,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 16
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 100,
+          "afterFatigue": 50,
+          "energyCost": 0,
+          "remainingEnergy": 16
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 31,
+      "plan": "TTTR",
+      "beforeFatigue": 50,
+      "energyBudget": 90,
+      "energyUsed": 54,
+      "afterFatigue": 12,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 50,
+          "afterFatigue": 54,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 54,
+          "afterFatigue": 58,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 58,
+          "afterFatigue": 62,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 62,
+          "afterFatigue": 12,
+          "energyCost": 0,
+          "remainingEnergy": 36
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 32,
+      "plan": "TTTT",
+      "beforeFatigue": 12,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 28,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 12,
+          "afterFatigue": 16,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 16,
+          "afterFatigue": 20,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 20,
+          "afterFatigue": 24,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 24,
+          "afterFatigue": 28,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 33,
+      "plan": "TTTT",
+      "beforeFatigue": 28,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 44,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 28,
+          "afterFatigue": 32,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 32,
+          "afterFatigue": 36,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 36,
+          "afterFatigue": 40,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 40,
+          "afterFatigue": 44,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 34,
+      "plan": "TTTT",
+      "beforeFatigue": 44,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 60,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 44,
+          "afterFatigue": 48,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 48,
+          "afterFatigue": 52,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 52,
+          "afterFatigue": 56,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 56,
+          "afterFatigue": 60,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 35,
+      "plan": "TTTT",
+      "beforeFatigue": 60,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 76,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 60,
+          "afterFatigue": 64,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 64,
+          "afterFatigue": 68,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 68,
+          "afterFatigue": 72,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 72,
+          "afterFatigue": 76,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 36,
+      "plan": "TTTT",
+      "beforeFatigue": 76,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 92,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 76,
+          "afterFatigue": 80,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 80,
+          "afterFatigue": 84,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 84,
+          "afterFatigue": 88,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 88,
+          "afterFatigue": 92,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 37,
+      "plan": "TTTR",
+      "beforeFatigue": 92,
+      "energyBudget": 70,
+      "energyUsed": 54,
+      "afterFatigue": 50,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 92,
+          "afterFatigue": 96,
+          "energyCost": 18,
+          "remainingEnergy": 52
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 96,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 34
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 100,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 16
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 100,
+          "afterFatigue": 50,
+          "energyCost": 0,
+          "remainingEnergy": 16
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 38,
+      "plan": "TTTR",
+      "beforeFatigue": 50,
+      "energyBudget": 90,
+      "energyUsed": 54,
+      "afterFatigue": 12,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 50,
+          "afterFatigue": 54,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 54,
+          "afterFatigue": 58,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 58,
+          "afterFatigue": 62,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 62,
+          "afterFatigue": 12,
+          "energyCost": 0,
+          "remainingEnergy": 36
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 39,
+      "plan": "TTTT",
+      "beforeFatigue": 12,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 28,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 12,
+          "afterFatigue": 16,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 16,
+          "afterFatigue": 20,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 20,
+          "afterFatigue": 24,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 24,
+          "afterFatigue": 28,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 40,
+      "plan": "TTTT",
+      "beforeFatigue": 28,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 44,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 28,
+          "afterFatigue": 32,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 32,
+          "afterFatigue": 36,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 36,
+          "afterFatigue": 40,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 40,
+          "afterFatigue": 44,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 41,
+      "plan": "TTTT",
+      "beforeFatigue": 44,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 60,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 44,
+          "afterFatigue": 48,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 48,
+          "afterFatigue": 52,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 52,
+          "afterFatigue": 56,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 56,
+          "afterFatigue": 60,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 42,
+      "plan": "TTTT",
+      "beforeFatigue": 60,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 76,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 60,
+          "afterFatigue": 64,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 64,
+          "afterFatigue": 68,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 68,
+          "afterFatigue": 72,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 72,
+          "afterFatigue": 76,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 43,
+      "plan": "TTTT",
+      "beforeFatigue": 76,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 92,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 76,
+          "afterFatigue": 80,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 80,
+          "afterFatigue": 84,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 84,
+          "afterFatigue": 88,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 88,
+          "afterFatigue": 92,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 44,
+      "plan": "TTTR",
+      "beforeFatigue": 92,
+      "energyBudget": 70,
+      "energyUsed": 54,
+      "afterFatigue": 50,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 92,
+          "afterFatigue": 96,
+          "energyCost": 18,
+          "remainingEnergy": 52
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 96,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 34
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 100,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 16
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 100,
+          "afterFatigue": 50,
+          "energyCost": 0,
+          "remainingEnergy": 16
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 45,
+      "plan": "TTTR",
+      "beforeFatigue": 50,
+      "energyBudget": 90,
+      "energyUsed": 54,
+      "afterFatigue": 12,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 50,
+          "afterFatigue": 54,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 54,
+          "afterFatigue": 58,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 58,
+          "afterFatigue": 62,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 62,
+          "afterFatigue": 12,
+          "energyCost": 0,
+          "remainingEnergy": 36
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 46,
+      "plan": "TTTT",
+      "beforeFatigue": 12,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 28,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 12,
+          "afterFatigue": 16,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 16,
+          "afterFatigue": 20,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 20,
+          "afterFatigue": 24,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 24,
+          "afterFatigue": 28,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 47,
+      "plan": "TTTT",
+      "beforeFatigue": 28,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 44,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 28,
+          "afterFatigue": 32,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 32,
+          "afterFatigue": 36,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 36,
+          "afterFatigue": 40,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 40,
+          "afterFatigue": 44,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 48,
+      "plan": "TTTT",
+      "beforeFatigue": 44,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 60,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 44,
+          "afterFatigue": 48,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 48,
+          "afterFatigue": 52,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 52,
+          "afterFatigue": 56,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 56,
+          "afterFatigue": 60,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 49,
+      "plan": "TTTT",
+      "beforeFatigue": 60,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 76,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 60,
+          "afterFatigue": 64,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 64,
+          "afterFatigue": 68,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 68,
+          "afterFatigue": 72,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 72,
+          "afterFatigue": 76,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 50,
+      "plan": "TTTT",
+      "beforeFatigue": 76,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 92,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 76,
+          "afterFatigue": 80,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 80,
+          "afterFatigue": 84,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 84,
+          "afterFatigue": 88,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 88,
+          "afterFatigue": 92,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 51,
+      "plan": "TTTR",
+      "beforeFatigue": 92,
+      "energyBudget": 70,
+      "energyUsed": 54,
+      "afterFatigue": 50,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 92,
+          "afterFatigue": 96,
+          "energyCost": 18,
+          "remainingEnergy": 52
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 96,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 34
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 100,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 16
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 100,
+          "afterFatigue": 50,
+          "energyCost": 0,
+          "remainingEnergy": 16
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 52,
+      "plan": "TTTR",
+      "beforeFatigue": 50,
+      "energyBudget": 90,
+      "energyUsed": 54,
+      "afterFatigue": 12,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 50,
+          "afterFatigue": 54,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 54,
+          "afterFatigue": 58,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 58,
+          "afterFatigue": 62,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 62,
+          "afterFatigue": 12,
+          "energyCost": 0,
+          "remainingEnergy": 36
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 53,
+      "plan": "TTTT",
+      "beforeFatigue": 12,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 28,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 12,
+          "afterFatigue": 16,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 16,
+          "afterFatigue": 20,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 20,
+          "afterFatigue": 24,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 24,
+          "afterFatigue": 28,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 54,
+      "plan": "TTTT",
+      "beforeFatigue": 28,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 44,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 28,
+          "afterFatigue": 32,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 32,
+          "afterFatigue": 36,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 36,
+          "afterFatigue": 40,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 40,
+          "afterFatigue": 44,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 55,
+      "plan": "TTTT",
+      "beforeFatigue": 44,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 60,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 44,
+          "afterFatigue": 48,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 48,
+          "afterFatigue": 52,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 52,
+          "afterFatigue": 56,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 56,
+          "afterFatigue": 60,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 56,
+      "plan": "TTTT",
+      "beforeFatigue": 60,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 76,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 60,
+          "afterFatigue": 64,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 64,
+          "afterFatigue": 68,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 68,
+          "afterFatigue": 72,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 72,
+          "afterFatigue": 76,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 57,
+      "plan": "TTTT",
+      "beforeFatigue": 76,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 92,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 76,
+          "afterFatigue": 80,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 80,
+          "afterFatigue": 84,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 84,
+          "afterFatigue": 88,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 88,
+          "afterFatigue": 92,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 58,
+      "plan": "TTTR",
+      "beforeFatigue": 92,
+      "energyBudget": 70,
+      "energyUsed": 54,
+      "afterFatigue": 50,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 92,
+          "afterFatigue": 96,
+          "energyCost": 18,
+          "remainingEnergy": 52
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 96,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 34
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 100,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 16
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 100,
+          "afterFatigue": 50,
+          "energyCost": 0,
+          "remainingEnergy": 16
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 59,
+      "plan": "TTTR",
+      "beforeFatigue": 50,
+      "energyBudget": 90,
+      "energyUsed": 54,
+      "afterFatigue": 12,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 50,
+          "afterFatigue": 54,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 54,
+          "afterFatigue": 58,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 58,
+          "afterFatigue": 62,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 62,
+          "afterFatigue": 12,
+          "energyCost": 0,
+          "remainingEnergy": 36
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 60,
+      "plan": "TTTT",
+      "beforeFatigue": 12,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 28,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 12,
+          "afterFatigue": 16,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 16,
+          "afterFatigue": 20,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 20,
+          "afterFatigue": 24,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 24,
+          "afterFatigue": 28,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 61,
+      "plan": "TTTT",
+      "beforeFatigue": 28,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 44,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 28,
+          "afterFatigue": 32,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 32,
+          "afterFatigue": 36,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 36,
+          "afterFatigue": 40,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 40,
+          "afterFatigue": 44,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 62,
+      "plan": "TTTT",
+      "beforeFatigue": 44,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 60,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 44,
+          "afterFatigue": 48,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 48,
+          "afterFatigue": 52,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 52,
+          "afterFatigue": 56,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 56,
+          "afterFatigue": 60,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 63,
+      "plan": "TTTT",
+      "beforeFatigue": 60,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 76,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 60,
+          "afterFatigue": 64,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 64,
+          "afterFatigue": 68,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 68,
+          "afterFatigue": 72,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 72,
+          "afterFatigue": 76,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 64,
+      "plan": "TTTT",
+      "beforeFatigue": 76,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 92,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 76,
+          "afterFatigue": 80,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 80,
+          "afterFatigue": 84,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 84,
+          "afterFatigue": 88,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 88,
+          "afterFatigue": 92,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 65,
+      "plan": "TTTR",
+      "beforeFatigue": 92,
+      "energyBudget": 70,
+      "energyUsed": 54,
+      "afterFatigue": 50,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 92,
+          "afterFatigue": 96,
+          "energyCost": 18,
+          "remainingEnergy": 52
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 96,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 34
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 100,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 16
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 100,
+          "afterFatigue": 50,
+          "energyCost": 0,
+          "remainingEnergy": 16
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 66,
+      "plan": "TTTR",
+      "beforeFatigue": 50,
+      "energyBudget": 90,
+      "energyUsed": 54,
+      "afterFatigue": 12,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 50,
+          "afterFatigue": 54,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 54,
+          "afterFatigue": 58,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 58,
+          "afterFatigue": 62,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 62,
+          "afterFatigue": 12,
+          "energyCost": 0,
+          "remainingEnergy": 36
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 67,
+      "plan": "TTTT",
+      "beforeFatigue": 12,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 28,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 12,
+          "afterFatigue": 16,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 16,
+          "afterFatigue": 20,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 20,
+          "afterFatigue": 24,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 24,
+          "afterFatigue": 28,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 68,
+      "plan": "TTTT",
+      "beforeFatigue": 28,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 44,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 28,
+          "afterFatigue": 32,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 32,
+          "afterFatigue": 36,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 36,
+          "afterFatigue": 40,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 40,
+          "afterFatigue": 44,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 69,
+      "plan": "TTTT",
+      "beforeFatigue": 44,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 60,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 44,
+          "afterFatigue": 48,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 48,
+          "afterFatigue": 52,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 52,
+          "afterFatigue": 56,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 56,
+          "afterFatigue": 60,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 70,
+      "plan": "TTTT",
+      "beforeFatigue": 60,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 76,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 60,
+          "afterFatigue": 64,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 64,
+          "afterFatigue": 68,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 68,
+          "afterFatigue": 72,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 72,
+          "afterFatigue": 76,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 71,
+      "plan": "TTTT",
+      "beforeFatigue": 76,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 92,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 76,
+          "afterFatigue": 80,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 80,
+          "afterFatigue": 84,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 84,
+          "afterFatigue": 88,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 88,
+          "afterFatigue": 92,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 72,
+      "plan": "TTTR",
+      "beforeFatigue": 92,
+      "energyBudget": 70,
+      "energyUsed": 54,
+      "afterFatigue": 50,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 92,
+          "afterFatigue": 96,
+          "energyCost": 18,
+          "remainingEnergy": 52
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 96,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 34
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 100,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 16
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 100,
+          "afterFatigue": 50,
+          "energyCost": 0,
+          "remainingEnergy": 16
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 73,
+      "plan": "TTTR",
+      "beforeFatigue": 50,
+      "energyBudget": 90,
+      "energyUsed": 54,
+      "afterFatigue": 12,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 50,
+          "afterFatigue": 54,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 54,
+          "afterFatigue": 58,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 58,
+          "afterFatigue": 62,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 62,
+          "afterFatigue": 12,
+          "energyCost": 0,
+          "remainingEnergy": 36
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 74,
+      "plan": "TTTT",
+      "beforeFatigue": 12,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 28,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 12,
+          "afterFatigue": 16,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 16,
+          "afterFatigue": 20,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 20,
+          "afterFatigue": 24,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 24,
+          "afterFatigue": 28,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 75,
+      "plan": "TTTT",
+      "beforeFatigue": 28,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 44,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 28,
+          "afterFatigue": 32,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 32,
+          "afterFatigue": 36,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 36,
+          "afterFatigue": 40,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 40,
+          "afterFatigue": 44,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 76,
+      "plan": "TTTT",
+      "beforeFatigue": 44,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 60,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 44,
+          "afterFatigue": 48,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 48,
+          "afterFatigue": 52,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 52,
+          "afterFatigue": 56,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 56,
+          "afterFatigue": 60,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 77,
+      "plan": "TTTT",
+      "beforeFatigue": 60,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 76,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 60,
+          "afterFatigue": 64,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 64,
+          "afterFatigue": 68,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 68,
+          "afterFatigue": 72,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 72,
+          "afterFatigue": 76,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 78,
+      "plan": "TTTT",
+      "beforeFatigue": 76,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 92,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 76,
+          "afterFatigue": 80,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 80,
+          "afterFatigue": 84,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 84,
+          "afterFatigue": 88,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 88,
+          "afterFatigue": 92,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 79,
+      "plan": "TTTR",
+      "beforeFatigue": 92,
+      "energyBudget": 70,
+      "energyUsed": 54,
+      "afterFatigue": 50,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 92,
+          "afterFatigue": 96,
+          "energyCost": 18,
+          "remainingEnergy": 52
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 96,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 34
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 100,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 16
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 100,
+          "afterFatigue": 50,
+          "energyCost": 0,
+          "remainingEnergy": 16
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 80,
+      "plan": "TTTR",
+      "beforeFatigue": 50,
+      "energyBudget": 90,
+      "energyUsed": 54,
+      "afterFatigue": 12,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 50,
+          "afterFatigue": 54,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 54,
+          "afterFatigue": 58,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 58,
+          "afterFatigue": 62,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 62,
+          "afterFatigue": 12,
+          "energyCost": 0,
+          "remainingEnergy": 36
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 81,
+      "plan": "TTTT",
+      "beforeFatigue": 12,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 28,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 12,
+          "afterFatigue": 16,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 16,
+          "afterFatigue": 20,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 20,
+          "afterFatigue": 24,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 24,
+          "afterFatigue": 28,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 82,
+      "plan": "TTTT",
+      "beforeFatigue": 28,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 44,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 28,
+          "afterFatigue": 32,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 32,
+          "afterFatigue": 36,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 36,
+          "afterFatigue": 40,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 40,
+          "afterFatigue": 44,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 83,
+      "plan": "TTTT",
+      "beforeFatigue": 44,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 60,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 44,
+          "afterFatigue": 48,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 48,
+          "afterFatigue": 52,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 52,
+          "afterFatigue": 56,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 56,
+          "afterFatigue": 60,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 84,
+      "plan": "TTTT",
+      "beforeFatigue": 60,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 76,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 60,
+          "afterFatigue": 64,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 64,
+          "afterFatigue": 68,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 68,
+          "afterFatigue": 72,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 72,
+          "afterFatigue": 76,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 85,
+      "plan": "TTTT",
+      "beforeFatigue": 76,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 92,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 76,
+          "afterFatigue": 80,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 80,
+          "afterFatigue": 84,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 84,
+          "afterFatigue": 88,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 88,
+          "afterFatigue": 92,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 86,
+      "plan": "TTTR",
+      "beforeFatigue": 92,
+      "energyBudget": 70,
+      "energyUsed": 54,
+      "afterFatigue": 50,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 92,
+          "afterFatigue": 96,
+          "energyCost": 18,
+          "remainingEnergy": 52
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 96,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 34
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 100,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 16
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 100,
+          "afterFatigue": 50,
+          "energyCost": 0,
+          "remainingEnergy": 16
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 87,
+      "plan": "TTTR",
+      "beforeFatigue": 50,
+      "energyBudget": 90,
+      "energyUsed": 54,
+      "afterFatigue": 12,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 50,
+          "afterFatigue": 54,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 54,
+          "afterFatigue": 58,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 58,
+          "afterFatigue": 62,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 62,
+          "afterFatigue": 12,
+          "energyCost": 0,
+          "remainingEnergy": 36
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 88,
+      "plan": "TTTT",
+      "beforeFatigue": 12,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 28,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 12,
+          "afterFatigue": 16,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 16,
+          "afterFatigue": 20,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 20,
+          "afterFatigue": 24,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 24,
+          "afterFatigue": 28,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 89,
+      "plan": "TTTT",
+      "beforeFatigue": 28,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 44,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 28,
+          "afterFatigue": 32,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 32,
+          "afterFatigue": 36,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 36,
+          "afterFatigue": 40,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 40,
+          "afterFatigue": 44,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 90,
+      "plan": "TTTT",
+      "beforeFatigue": 44,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 60,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 44,
+          "afterFatigue": 48,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 48,
+          "afterFatigue": 52,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 52,
+          "afterFatigue": 56,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 56,
+          "afterFatigue": 60,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 91,
+      "plan": "TTTT",
+      "beforeFatigue": 60,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 76,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 60,
+          "afterFatigue": 64,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 64,
+          "afterFatigue": 68,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 68,
+          "afterFatigue": 72,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 72,
+          "afterFatigue": 76,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 92,
+      "plan": "TTTT",
+      "beforeFatigue": 76,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 92,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 76,
+          "afterFatigue": 80,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 80,
+          "afterFatigue": 84,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 84,
+          "afterFatigue": 88,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 88,
+          "afterFatigue": 92,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 93,
+      "plan": "TTTR",
+      "beforeFatigue": 92,
+      "energyBudget": 70,
+      "energyUsed": 54,
+      "afterFatigue": 50,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 92,
+          "afterFatigue": 96,
+          "energyCost": 18,
+          "remainingEnergy": 52
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 96,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 34
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 100,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 16
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 100,
+          "afterFatigue": 50,
+          "energyCost": 0,
+          "remainingEnergy": 16
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 94,
+      "plan": "TTTR",
+      "beforeFatigue": 50,
+      "energyBudget": 90,
+      "energyUsed": 54,
+      "afterFatigue": 12,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 50,
+          "afterFatigue": 54,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 54,
+          "afterFatigue": 58,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 58,
+          "afterFatigue": 62,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 62,
+          "afterFatigue": 12,
+          "energyCost": 0,
+          "remainingEnergy": 36
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 95,
+      "plan": "TTTT",
+      "beforeFatigue": 12,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 28,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 12,
+          "afterFatigue": 16,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 16,
+          "afterFatigue": 20,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 20,
+          "afterFatigue": 24,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 24,
+          "afterFatigue": 28,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 96,
+      "plan": "TTTT",
+      "beforeFatigue": 28,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 44,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 28,
+          "afterFatigue": 32,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 32,
+          "afterFatigue": 36,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 36,
+          "afterFatigue": 40,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 40,
+          "afterFatigue": 44,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 97,
+      "plan": "TTTT",
+      "beforeFatigue": 44,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 60,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 44,
+          "afterFatigue": 48,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 48,
+          "afterFatigue": 52,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 52,
+          "afterFatigue": 56,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 56,
+          "afterFatigue": 60,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 98,
+      "plan": "TTTT",
+      "beforeFatigue": 60,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 76,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 60,
+          "afterFatigue": 64,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 64,
+          "afterFatigue": 68,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 68,
+          "afterFatigue": 72,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 72,
+          "afterFatigue": 76,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 99,
+      "plan": "TTTT",
+      "beforeFatigue": 76,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 92,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 76,
+          "afterFatigue": 80,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 80,
+          "afterFatigue": 84,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 84,
+          "afterFatigue": 88,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 88,
+          "afterFatigue": 92,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 100,
+      "plan": "TTTR",
+      "beforeFatigue": 92,
+      "energyBudget": 70,
+      "energyUsed": 54,
+      "afterFatigue": 50,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 92,
+          "afterFatigue": 96,
+          "energyCost": 18,
+          "remainingEnergy": 52
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 96,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 34
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 100,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 16
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 100,
+          "afterFatigue": 50,
+          "energyCost": 0,
+          "remainingEnergy": 16
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 101,
+      "plan": "TTTR",
+      "beforeFatigue": 50,
+      "energyBudget": 90,
+      "energyUsed": 54,
+      "afterFatigue": 12,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 50,
+          "afterFatigue": 54,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 54,
+          "afterFatigue": 58,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 58,
+          "afterFatigue": 62,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 62,
+          "afterFatigue": 12,
+          "energyCost": 0,
+          "remainingEnergy": 36
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 102,
+      "plan": "TTTT",
+      "beforeFatigue": 12,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 28,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 12,
+          "afterFatigue": 16,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 16,
+          "afterFatigue": 20,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 20,
+          "afterFatigue": 24,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 24,
+          "afterFatigue": 28,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 103,
+      "plan": "TTTT",
+      "beforeFatigue": 28,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 44,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 28,
+          "afterFatigue": 32,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 32,
+          "afterFatigue": 36,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 36,
+          "afterFatigue": 40,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 40,
+          "afterFatigue": 44,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 104,
+      "plan": "TTTT",
+      "beforeFatigue": 44,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 60,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 44,
+          "afterFatigue": 48,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 48,
+          "afterFatigue": 52,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 52,
+          "afterFatigue": 56,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 56,
+          "afterFatigue": 60,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 105,
+      "plan": "TTTT",
+      "beforeFatigue": 60,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 76,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 60,
+          "afterFatigue": 64,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 64,
+          "afterFatigue": 68,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 68,
+          "afterFatigue": 72,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 72,
+          "afterFatigue": 76,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 106,
+      "plan": "TTTT",
+      "beforeFatigue": 76,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 92,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 76,
+          "afterFatigue": 80,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 80,
+          "afterFatigue": 84,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 84,
+          "afterFatigue": 88,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 88,
+          "afterFatigue": 92,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 107,
+      "plan": "TTTR",
+      "beforeFatigue": 92,
+      "energyBudget": 70,
+      "energyUsed": 54,
+      "afterFatigue": 50,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 92,
+          "afterFatigue": 96,
+          "energyCost": 18,
+          "remainingEnergy": 52
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 96,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 34
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 100,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 16
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 100,
+          "afterFatigue": 50,
+          "energyCost": 0,
+          "remainingEnergy": 16
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 108,
+      "plan": "TTTR",
+      "beforeFatigue": 50,
+      "energyBudget": 90,
+      "energyUsed": 54,
+      "afterFatigue": 12,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 50,
+          "afterFatigue": 54,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 54,
+          "afterFatigue": 58,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 58,
+          "afterFatigue": 62,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 62,
+          "afterFatigue": 12,
+          "energyCost": 0,
+          "remainingEnergy": 36
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 109,
+      "plan": "TTTT",
+      "beforeFatigue": 12,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 28,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 12,
+          "afterFatigue": 16,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 16,
+          "afterFatigue": 20,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 20,
+          "afterFatigue": 24,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 24,
+          "afterFatigue": 28,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 110,
+      "plan": "TTTT",
+      "beforeFatigue": 28,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 44,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 28,
+          "afterFatigue": 32,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 32,
+          "afterFatigue": 36,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 36,
+          "afterFatigue": 40,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 40,
+          "afterFatigue": 44,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 111,
+      "plan": "TTTT",
+      "beforeFatigue": 44,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 60,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 44,
+          "afterFatigue": 48,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 48,
+          "afterFatigue": 52,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 52,
+          "afterFatigue": 56,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 56,
+          "afterFatigue": 60,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 112,
+      "plan": "TTTT",
+      "beforeFatigue": 60,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 76,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 60,
+          "afterFatigue": 64,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 64,
+          "afterFatigue": 68,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 68,
+          "afterFatigue": 72,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 72,
+          "afterFatigue": 76,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 113,
+      "plan": "TTTT",
+      "beforeFatigue": 76,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 92,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 76,
+          "afterFatigue": 80,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 80,
+          "afterFatigue": 84,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 84,
+          "afterFatigue": 88,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 88,
+          "afterFatigue": 92,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 114,
+      "plan": "TTTR",
+      "beforeFatigue": 92,
+      "energyBudget": 70,
+      "energyUsed": 54,
+      "afterFatigue": 50,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 92,
+          "afterFatigue": 96,
+          "energyCost": 18,
+          "remainingEnergy": 52
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 96,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 34
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 100,
+          "afterFatigue": 100,
+          "energyCost": 18,
+          "remainingEnergy": 16
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 100,
+          "afterFatigue": 50,
+          "energyCost": 0,
+          "remainingEnergy": 16
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 115,
+      "plan": "TTTR",
+      "beforeFatigue": 50,
+      "energyBudget": 90,
+      "energyUsed": 54,
+      "afterFatigue": 12,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 50,
+          "afterFatigue": 54,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 54,
+          "afterFatigue": 58,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 58,
+          "afterFatigue": 62,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "R",
+          "beforeFatigue": 62,
+          "afterFatigue": 12,
+          "energyCost": 0,
+          "remainingEnergy": 36
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 116,
+      "plan": "TTTT",
+      "beforeFatigue": 12,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 28,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 12,
+          "afterFatigue": 16,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 16,
+          "afterFatigue": 20,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 20,
+          "afterFatigue": 24,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 24,
+          "afterFatigue": 28,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 117,
+      "plan": "TTTT",
+      "beforeFatigue": 28,
+      "energyBudget": 100,
+      "energyUsed": 72,
+      "afterFatigue": 44,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 28,
+          "afterFatigue": 32,
+          "energyCost": 18,
+          "remainingEnergy": 82
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 32,
+          "afterFatigue": 36,
+          "energyCost": 18,
+          "remainingEnergy": 64
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 36,
+          "afterFatigue": 40,
+          "energyCost": 18,
+          "remainingEnergy": 46
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 40,
+          "afterFatigue": 44,
+          "energyCost": 18,
+          "remainingEnergy": 28
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 118,
+      "plan": "TTTT",
+      "beforeFatigue": 44,
+      "energyBudget": 90,
+      "energyUsed": 72,
+      "afterFatigue": 60,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 44,
+          "afterFatigue": 48,
+          "energyCost": 18,
+          "remainingEnergy": 72
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 48,
+          "afterFatigue": 52,
+          "energyCost": 18,
+          "remainingEnergy": 54
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 52,
+          "afterFatigue": 56,
+          "energyCost": 18,
+          "remainingEnergy": 36
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 56,
+          "afterFatigue": 60,
+          "energyCost": 18,
+          "remainingEnergy": 18
+        }
+      ]
+    },
+    {
+      "halfMonthOffset": 119,
+      "plan": "TTTT",
+      "beforeFatigue": 60,
+      "energyBudget": 80,
+      "energyUsed": 72,
+      "afterFatigue": 76,
+      "slots": [
+        {
+          "slot": 1,
+          "activity": "T",
+          "beforeFatigue": 60,
+          "afterFatigue": 64,
+          "energyCost": 18,
+          "remainingEnergy": 62
+        },
+        {
+          "slot": 2,
+          "activity": "T",
+          "beforeFatigue": 64,
+          "afterFatigue": 68,
+          "energyCost": 18,
+          "remainingEnergy": 44
+        },
+        {
+          "slot": 3,
+          "activity": "T",
+          "beforeFatigue": 68,
+          "afterFatigue": 72,
+          "energyCost": 18,
+          "remainingEnergy": 26
+        },
+        {
+          "slot": 4,
+          "activity": "T",
+          "beforeFatigue": 72,
+          "afterFatigue": 76,
+          "energyCost": 18,
+          "remainingEnergy": 8
+        }
+      ]
+    }
+  ],
+  "sourcePaths": {
+    "resources": "Assets/_UDT3/Data/System/LifeResources_Prototype.asset",
+    "growth": "Assets/_UDT3/Scripts/Runtime/StatGrowthCalculator.cs",
+    "resourceRules": "Assets/_UDT3/Scripts/Runtime/ActivityResourceRules.cs",
+    "halfMonthRefresh": "Assets/_UDT3/Scripts/Runtime/HalfMonthXpProgression.cs"
+  },
+  "mutations": "Only this Tools script and evidence JSON. No Assets or save files changed."
+}

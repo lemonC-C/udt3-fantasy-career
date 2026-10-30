@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_TABITHA_TRUST_02",
+  "npcId": "NPC_TAILOR",
+  "handoverSceneId": "DLG_TAILOR_TRUST_02_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "다비다",
+          "text": "단추 견본이 죄다 비슷한 색이네. 골라보라면서 내가 좋아하는 것만 올려놨나 봐."
+        },
+        {
+          "speaker": "다비다",
+          "text": "서쪽 갈라진 바다에서 온전한 빈 조개껍데기 네 개만 가져다줄래?"
+        },
+        {
+          "speaker": "다비다",
+          "text": "가공해볼 수 있는지 보고, 단추 견본을 좀 더 놓아보려고."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "서쪽 갈라진 바다 · 온전한 빈 조개껍데기 4개"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n온전한 빈 조개껍데기 4개가 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n온전한 빈 조개껍데기 4개"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "빈 조개껍데기 네 개예요."
+        },
+        {
+          "speaker": "다비다",
+          "text": "응. 견본판 옆에 놓아줘."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "다비다가 받은 껍데기의 모양을 살피고, 기존 단추 옆에 늘어놓는다."
+        },
+        {
+          "speaker": "다비다",
+          "text": "가공할 수 있는 건 견본으로 만들어둘게. 고르는 건 쓸 사람 몫이지."
+        },
+        {
+          "speaker": "다비다",
+          "text": "고마워. 늘 같은 것만 보여주진 않아도 되겠네."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "고를 수 있게 놓아둘 것",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v79_OWNER_APPROVED_v80",
+    "approvedSourceSha256": "0410ab10625243c88b085d897bddba1096a9b888bf0cba9b882f8461af53d75a",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\second_trust_dialogue_approval_v80_20261024\\approved_second13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

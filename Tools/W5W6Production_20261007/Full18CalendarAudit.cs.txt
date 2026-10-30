@@ -1,0 +1,53 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+namespace UDT3.EditorTools
+{
+    public static class Full18CalendarAudit
+    {
+        static int checks;
+        static void Check(bool ok,string message){checks++;if(!ok)throw new Exception(message);}
+        public static void Execute()
+        {
+            if(!Application.isBatchMode||Application.companyName!="UDT3_C05_Audit")throw new Exception("Isolated audit required");
+            var schedule=AssetDatabase.LoadAssetAtPath<LifeCoreScheduleDefinition>(W5W6Build.SchedulePath);
+            var catalog=AssetDatabase.LoadAssetAtPath<CoreEventCatalog>(W5W6Build.CatalogPath);var calendar=new LifeCalendar(3,5,4);
+            Check(schedule!=null&&schedule.Entries.Count==18&&catalog.CoreEvents.Count==18,"Missing Full18 assets");schedule.Validate(calendar);
+            Check(catalog.CoreEvents.Sum(x=>x.CompletionPayloads.Count)==121,"Canonical Result121 count");
+            Check(catalog.CoreEvents.Sum(x=>x.StatGates.Count(g=>g.Stage.Value=="BASIC"))==37,"Basic37 count");
+            Check(catalog.CoreEvents.Sum(x=>x.StatGates.Count(g=>g.Stage.Value=="DEEP"))==12,"Deep12 count");
+            for(int seed=-512;seed<512;seed++)
+            {
+                var state=RunState.CreateDebugInitialState("EV_CORE_C01",catalog.CoreEvents[0].OpeningNodeId.Value);
+                Set(state,"runSeed",seed);Set(state.PlayerState,"birthday",seed%2==0?"04-20":"07-16");
+                var plan=SeededCoreCalendarResolver.Create(schedule,calendar,state);var twin=SeededCoreCalendarResolver.Create(schedule,calendar,state);
+                Check(JsonUtility.ToJson(plan)==JsonUtility.ToJson(twin),"Seed rerolled");Check(plan.Placements.Count==18,"Placement count");Check(plan.Find("EV_CORE_C01").HalfMonthOffset==5,"C01 shifted");
+                int previous=-1;
+                foreach(var entry in schedule.Entries)
+                {
+                    var placement=plan.Find(entry.CoreEvent.EventId.Value);int offset=placement.HalfMonthOffset;var date=calendar.GetDate(offset);
+                    Check(offset>previous,"Chronological Core order");Check(!(date.Month==4&&date.Half==2),"Festival collision");previous=offset;
+                    if(seed%128==0)
+                    {
+                        Check(LifeCoreScheduleResolver.Evaluate(schedule,calendar,offset,true,id=>id!=entry.CoreEvent.EventId.Value,_=>true,newState(state,plan)).Status==LifeCoreScheduleStatus.Due,"Scheduled Core not due");
+                        if(entry.RequiredEventIds.Count>0){var blocked=LifeCoreScheduleResolver.Evaluate(schedule,calendar,offset,true,id=>id!=entry.CoreEvent.EventId.Value&&id!=entry.RequiredEventIds[0].Value,_=>true,newState(state,plan)).Status;Check(blocked==LifeCoreScheduleStatus.MissingPrerequisite||blocked==LifeCoreScheduleStatus.Overdue,"Skipped predecessor accepted");}
+                    }
+                }
+                state.CaptureCalendarPlacements(plan);Check(RunStateJsonSerializer.TrySerialize(state,out string json),"Serialize placement");Check(RunStateJsonSerializer.TryDeserialize(json,out var restored),"Restore placement");
+                SeededCoreCalendarResolver.Validate(schedule,calendar,restored);Check(JsonUtility.ToJson(restored.CalendarPlacements)==JsonUtility.ToJson(plan),"Saved dates changed");
+            }
+            int legacyChecks=CoreSeedCalendarAudit.Verify();
+            Directory.CreateDirectory("Tools/W5W6Production_20261007/evidence");File.WriteAllText("Tools/W5W6Production_20261007/evidence/calendar-pass.json","{\"status\":\"PASS\",\"seeds\":1024,\"checks\":"+checks+",\"legacyChecks\":"+legacyChecks+",\"saveVersion\":16}");
+            Debug.Log("[UDT3] FULL18 CALENDAR PASS | Checks:"+checks+" | Existing two-event calendar regression:"+legacyChecks);
+        }
+        static RunState newState(RunState source,CalendarPlacementState plan){var state=JsonUtility.FromJson<RunState>(JsonUtility.ToJson(source));state.CaptureCalendarPlacements(plan);return state;}
+        static void Set(object target,string name,object value){target.GetType().GetField(name,System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(target,value);}
+    }
+}
+#endif

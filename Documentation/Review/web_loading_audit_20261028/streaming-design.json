@@ -1,0 +1,189 @@
+{
+  "date": "2026-10-28",
+  "status": "READ_ONLY_DESIGN_NOT_IMPLEMENTED",
+  "source_project": "D:/unity/project/UDT3/UDT3",
+  "web_clone": "D:/CodexData/temp/UDT3-Sites-Web-20261019/Project",
+  "findings": [
+    {
+      "fact": "Build settings include all 14 scenes in source and web clone, including demo-disabled exploration, quests, seasons, and return events.",
+      "evidence": [
+        "ProjectSettings/EditorBuildSettings.asset:7",
+        "ProjectSettings/EditorBuildSettings.asset:49"
+      ]
+    },
+    {
+      "fact": "Boot, Title, CharacterCreation, Prologue and InGame directly reference the full GameFlowBgm and NpcPresentationMedia assets. Removing only future scenes cannot break this dependency chain.",
+      "evidence": [
+        "Assets/_UDT3/Scenes/GameFlow/00_Boot.unity:883",
+        "Assets/_UDT3/Scenes/GameFlow/00_Boot.unity:1285",
+        "Assets/_UDT3/Scenes/GameFlow/01_Title.unity:3378",
+        "Assets/_UDT3/Scenes/GameFlow/01_Title.unity:3382",
+        "Assets/_UDT3/Scenes/GameFlow/02_CharacterCreation.unity:5529",
+        "Assets/_UDT3/Scenes/GameFlow/02_CharacterCreation.unity:5533"
+      ]
+    },
+    {
+      "fact": "SeasonalBackgrounds holds four direct Sprite references. NpcMediaCatalog holds every NPC's default/background texture, background sprite, portrait, expression sprites, seasonal sprites and BGM. FlowMusicPalette holds title, prologue, life, boot and all four seasonal audio clips.",
+      "evidence": [
+        "Assets/_UDT3/Scripts/UI/SeasonalBackgrounds.cs:7",
+        "Assets/_UDT3/Scripts/UI/NpcMediaCatalog.cs:6",
+        "Assets/_UDT3/Scripts/UI/NpcMediaCatalog.cs:13",
+        "Assets/_UDT3/Scripts/UI/FlowMusicPalette.cs:8"
+      ]
+    },
+    {
+      "fact": "Resources-based media catalogs and images are part of the packaged data even when runtime lookup is deferred. Existing on-demand Resources.Load is not network streaming.",
+      "evidence": [
+        "Assets/_UDT3/Scripts/UI/ActivityIllustrationMedia.cs:46",
+        "Assets/_UDT3/Scripts/UI/FlowScenePresentation.cs:61",
+        "Assets/_UDT3/Scripts/UI/FlowScenePresentation.cs:78",
+        "Assets/_UDT3/Scripts/UI/EncounterBackgroundCatalog.cs:9",
+        "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.VisitMap.cs:161"
+      ]
+    },
+    {
+      "fact": "InGameSceneHost.Prepare eagerly loads every InGameScreenKind additive scene on first life entry. RestoreLoadedScreens expects all enum entries and ParentFor throws for unloaded presentation scenes.",
+      "evidence": [
+        "Assets/_UDT3/Scripts/UI/InGameSceneHost.cs:25",
+        "Assets/_UDT3/Scripts/UI/InGameSceneHost.cs:59",
+        "Assets/_UDT3/Scripts/UI/InGameSceneHost.cs:106"
+      ]
+    },
+    {
+      "fact": "No Addressables package is present in Packages/manifest.json. Built-in AssetBundle and UnityWebRequest modules are present.",
+      "evidence": [
+        "Packages/manifest.json"
+      ]
+    }
+  ],
+  "initial_package_must_keep": [
+    "Runtime code/wasm and Unity UI shaders actually used by the bootstrap.",
+    "Boot/title scene UI, title logo, title background, UI font and button/advance SFX needed before later bundles.",
+    "Profile input, save identity and minimum metadata required to resolve stage manifests.",
+    "Small canonical gameplay data/text may stay in base; heavy media references from those assets must be removed or split.",
+    "Title music may stay in initial package or be loaded separately with a fade, but must preserve seamless continuation through CharacterCreation."
+  ],
+  "required_runtime_changes": [
+    {
+      "area": "Shared media identity",
+      "change": "Introduce a media key/manifest resolver with async group acquisition, failure/retry and reference-counted leases. Preserve editor/Windows direct-resource path; first prove in the isolated web clone."
+    },
+    {
+      "area": "Serialized references",
+      "change": "Build-only web transform must remove/replace heavy Sprite/Texture2D/AudioClip references from every retained scene, Resources asset and prefab. Bundling assets while leaving old direct references duplicates data or keeps the full initial payload."
+    },
+    {
+      "area": "FlowSceneController",
+      "change": "Acquire next-stage dependencies before navigation; keep the black/fade transition and save flow stable. SceneManager.LoadScene by build index needs path-based/loaded-bundle routing if non-bootstrap scenes move into bundles.",
+      "evidence": "Assets/_UDT3/Scripts/UI/FlowSceneController.cs:230"
+    },
+    {
+      "area": "Prologue",
+      "change": "Separate small text/timing manuscript from heavy per-background/portrait/audio references. Load first section before prologue entry, prefetch only the next section while the current text is read. All six Sprite/background and SoundCue/MusicCue AudioClip references currently keep all prologue media reachable.",
+      "evidence": "Assets/_UDT3/Scripts/UI/PrologueScreenView.cs:149"
+    },
+    {
+      "area": "Life host",
+      "change": "Either keep cheap additive UI shells locally and externalize only their heavy media, or change Prepare/RestoreLoadedScreens/ParentFor together for lazy scene registration. Do not remove single scenes without resolving host invariants."
+    },
+    {
+      "area": "NPC visit/work/learn",
+      "change": "Split NPC media by NPC and relevant season, share identical GUID assets across groups. Acquire NPC portrait/background/music at confirmed visit/activity entry; do not prefetch all NPCs on world-map hover."
+    },
+    {
+      "area": "Activity illustration",
+      "change": "Replace network-backed path under ActivityIllustrationMedia with async acquisition before result presentation. Existing synchronous ForActivity returns Texture2D and caches in Dictionary; cannot simply await from the draw callback.",
+      "evidence": "Assets/_UDT3/Scripts/UI/ActivityIllustrationMedia.cs:40"
+    },
+    {
+      "area": "World map",
+      "change": "Externalize map foreground/location overlay textures and acquire map group before presenting it. Existing VisitMap Resource lookups are synchronous."
+    },
+    {
+      "area": "Core/combat",
+      "change": "Split C01 assets and demo combat media from generic EncounterBackgroundCatalog / ExplorationMusic catalogs. Prefetch as the story reaches entry narration, before showing enemy and Fight/Run menu. Demo combat currently reads pastureBattle from the complete exploration music palette.",
+      "evidence": "Assets/_UDT3/Scripts/UI/DemoCombatFlow.cs:351"
+    }
+  ],
+  "suggested_remote_groups": [
+    {
+      "group": "prologue-section-N",
+      "assets": "Current section background, required portraits/expressions, relevant sound/music cues only."
+    },
+    {
+      "group": "home-spring",
+      "assets": "Home background and spring life music; demo UI shells and current schedule metadata."
+    },
+    {
+      "group": "village-map",
+      "assets": "Map foreground and selected/location overlays; NPC imagery kept separate."
+    },
+    {
+      "group": "npc-ID-spring",
+      "assets": "That NPC's demo-reachable portrait/expression/background/music; shared assets referenced through a common bundle."
+    },
+    {
+      "group": "activity-ID",
+      "assets": "One static result illustration plus dependencies not already in NPC/common groups."
+    },
+    {
+      "group": "memory-card-ID",
+      "assets": "Card art needed on acquisition/open-deck, not every future memory card."
+    },
+    {
+      "group": "core-C01",
+      "assets": "C01 backgrounds/portraits/scene media."
+    },
+    {
+      "group": "combat-demo",
+      "assets": "First enemy, battle background, battle/ending music and effect data."
+    }
+  ],
+  "memory_lifetime_risks": [
+    {
+      "risk": "Dialogue log retains full Sprite references for up to 400 history rows and has static sharedPortraits. Unload(true) after leaving an NPC can break past log portraits.",
+      "evidence": "Assets/_UDT3/Scripts/UI/DialogueReaderUI.cs:10",
+      "remedy": "Keep explicit portrait leases while referenced by History or use separately cached small face thumbnails; clear/release on title/reset."
+    },
+    {
+      "risk": "FlowSession survives scenes and holds entranceBackground/entranceMusic plus two AudioSource.clip values. Stop/Pause alone does not clear clip references.",
+      "evidence": "Assets/_UDT3/Scripts/UI/FlowSession.cs:11",
+      "remedy": "Release old bundle leases only after fade completes and both source clips and entrance refs no longer point into that bundle."
+    },
+    {
+      "risk": "ActivityIllustrationMedia.Dispose clears references without unloading because current Resources imports are shared.",
+      "evidence": "Assets/_UDT3/Scripts/UI/ActivityIllustrationMedia.cs:52",
+      "remedy": "Remote loader must own ref-counted unload policy rather than adding Destroy calls to shared imported textures."
+    },
+    {
+      "risk": "SceneUiRenderer caches Texture2D-to-Sprite wrappers until renderer destruction.",
+      "evidence": "Assets/_UDT3/Scripts/UI/SceneUiRenderer.cs:43",
+      "remedy": "Clear affected generated sprite/cache entries before releasing their backing media lease."
+    }
+  ],
+  "short_term_web_only_reduction": [
+    "Measure current build dependency report first; source PNG/MP3 file size alone is not the shipped compressed byte count.",
+    "Prune disabled/future scene/media references in the isolated demo build and check all catalog references, including Boot and Title.",
+    "Prune irrelevant summer/autumn/winter life media only after confirming demo dependencies; winter prologue artwork must remain even though playable life is spring.",
+    "Review Web texture/audio import settings separately from network streaming. This can reduce total payload but is not the same as conditional stage downloads.",
+    "Do not add a progress animation as the main fix, and do not claim an initial MB target until a rebuilt package and cold network trace prove it."
+  ],
+  "delivery_constraints": [
+    "Versioned immutable bundle URLs, explicit dependency hashes, correct MIME/CORS and retry paths on the existing asset host.",
+    "Do not mix old/new bundle manifests. Keep product/company/persistent save identity stable.",
+    "Keep service worker behavior unchanged unless tested; browser/HTTP caching must be measured on cold and warm sessions.",
+    "UI preparing a stage must not mutate activity rewards, day index, MBTI observations or save state; retries must not duplicate completions."
+  ],
+  "verification": [
+    "Cold isolated browser network capture proves bootstrap/title has no requests for unrelated NPC/activity/combat groups.",
+    "Title -> character input -> prologue progression downloads only required/next section groups.",
+    "Home -> map -> confirmed NPC -> activity result loads correct group and preserves background, portrait, music and result layout.",
+    "Shared media GUIDs appear once across bundles; no duplicated copy remains in main .data or Resources.",
+    "Warm replay and restored save reuse cache and load the current-stage dependencies successfully.",
+    "Offline/missing bundle and cancelled navigation show recoverable loading state without advancing gameplay.",
+    "Open dialogue log after leaving multiple NPCs; old portrait thumbnails remain valid and no destroyed-object errors.",
+    "BGM fade/title continuity, memory deck art, C01 -> combat -> ending -> title behavior remain unchanged.",
+    "Repeat activity rewards/MBTI counts/save fixtures against baseline run; no difference from presentation downloads.",
+    "Measure memory across repeated NPC visits and release media only after UI, audio and log consumers release references."
+  ]
+}

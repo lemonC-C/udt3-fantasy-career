@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_LYDIA_TRUST_02",
+  "npcId": "NPC_MERCHANT",
+  "handoverSceneId": "DLG_MERCHANT_TRUST_02_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "루디아",
+          "text": "소금을 들여놔볼까 하는데, 말로 들은 것만으론 고르기가 어렵네."
+        },
+        {
+          "speaker": "루디아",
+          "text": "서쪽 갈라진 바다에서 굵은 소금 결정 다섯 덩이만 구해다줄래? 거래 견본으로 보려고."
+        },
+        {
+          "speaker": "루디아",
+          "text": "많이 들여오는 건 그 뒤에 정하고."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "서쪽 갈라진 바다 · 거래 견본용 굵은 소금 결정 5덩이"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n거래 견본용 굵은 소금 결정 5덩이가 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n거래 견본용 굵은 소금 결정 5덩이"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "견본으로 쓸 소금 결정 다섯 덩이예요."
+        },
+        {
+          "speaker": "루디아",
+          "text": "좋아. 저 마른 자리에서 같이 보자."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "루디아가 받은 결정을 나누어 놓고 크기와 묻어 있는 것을 살펴 적는다."
+        },
+        {
+          "speaker": "루디아",
+          "text": "나란히 보니까 먼저 확인할 게 보이네."
+        },
+        {
+          "speaker": "루디아",
+          "text": "들여올 양은 보관할 자리까지 보고 정해야겠어. 견본 챙겨줘서 고마워."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "팔기 전에 먼저 보고",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v79_OWNER_APPROVED_v80",
+    "approvedSourceSha256": "0410ab10625243c88b085d897bddba1096a9b888bf0cba9b882f8461af53d75a",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\second_trust_dialogue_approval_v80_20261024\\approved_second13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

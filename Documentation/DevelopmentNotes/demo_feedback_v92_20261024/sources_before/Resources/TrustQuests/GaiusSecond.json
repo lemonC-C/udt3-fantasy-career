@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_GAIUS_TRUST_02",
+  "npcId": "NPC_COACHMAN",
+  "handoverSceneId": "DLG_COACHMAN_TRUST_02_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "가이오가 감아둔 줄에서 보풀이 일어난 부분을 엄지로 짚는다."
+        },
+        {
+          "speaker": "가이오",
+          "text": "이거 봐. 매듭은 그대로인데 줄이 먼저 닳네."
+        },
+        {
+          "speaker": "가이오",
+          "text": "서쪽 광야에서 두꺼운 섬유줄기 네 묶음만 챙겨다줄래? 새 줄 만들 재료로 쓰게."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "서쪽 광야 · 두꺼운 섬유줄기 4묶음"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n두꺼운 섬유줄기 4묶음이 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n두꺼운 섬유줄기 4묶음"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "두꺼운 섬유줄기 네 묶음 가져왔어요."
+        },
+        {
+          "speaker": "가이오",
+          "text": "어디 보자. 쓰던 줄 옆에 놓아줘."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "가이오가 받은 줄기 한 묶음의 끝을 풀어, 닳은 줄과 나란히 놓는다."
+        },
+        {
+          "speaker": "가이오",
+          "text": "이제 새로 꼬아볼 재료는 갖췄네."
+        },
+        {
+          "speaker": "가이오",
+          "text": "고맙다. 짐 싣기 전에 줄부터 다시 맞춰봐야겠어."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "묶는 줄도 닳으니까",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v79_OWNER_APPROVED_v80",
+    "approvedSourceSha256": "0410ab10625243c88b085d897bddba1096a9b888bf0cba9b882f8461af53d75a",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\second_trust_dialogue_approval_v80_20261024\\approved_second13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

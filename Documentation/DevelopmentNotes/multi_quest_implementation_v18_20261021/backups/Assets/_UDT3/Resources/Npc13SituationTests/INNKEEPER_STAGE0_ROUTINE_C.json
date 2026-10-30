@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_INNKEEPER_STAGE0_ROUTINE_C",
+  "npcId": "NPC_INNKEEPER",
+  "activityId": "ACT_VISIT_INNKEEPER",
+  "openingNodeId": "N_INNKEEPER_STAGE0_ROUTINE_C_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_INNKEEPER_FIRST_VISIT",
+  "situationTitle": "냄비 뚜껑을 덮고",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n마르다가 음식 준비를 마치고 뚜껑을 덮는다.\n됐다. 지금은 손이 좀 비었어.\n냄비만 쳐다본다고 더 빨리 되는 건 아니니.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_C_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "마르다가 음식 준비를 마치고 뚜껑을 덮는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "됐다. 지금은 손이 좀 비었어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "냄비만 쳐다본다고 더 빨리 되는 건 아니니."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_C_CHOICE"
+    },
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_C_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_INNKEEPER_STAGE0_ROUTINE_C_OPTION_01",
+          "text": "음식은 언제부터 드실 수 있어요?",
+          "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_C_REPLY_01"
+        },
+        {
+          "choiceId": "CH_INNKEEPER_STAGE0_ROUTINE_C_OPTION_02",
+          "text": "음식 준비는 매일 달라요?",
+          "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_C_REPLY_02"
+        },
+        {
+          "choiceId": "CH_INNKEEPER_STAGE0_ROUTINE_C_OPTION_03",
+          "text": "따뜻한 냄새가 나서 좋아요.",
+          "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_C_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_C_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "음식은 언제부터 드실 수 있어요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "조금 더 뜸 들이면 곧 내놓을 수 있어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "준비되면 식탁 쪽에 알려줄게."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_C_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "음식 준비는 매일 달라요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "들어온 재료하고 머무는 사람이 다르니까."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "먹을 수 있는 건 먼저 물어보고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_C_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "따뜻한 냄새가 나서 좋아요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "그 말 들으니 나도 배가 고프네."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "내 몫까지 잊어버리면 안 되겠어."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_C_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "마르다가 자기 의자를 당긴다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "MARTHA-S0C",
+    "sourceTextSha256": "50fe236eaec7831e74f11a4bf3237ea2b98c6624e8cefdaed985ffe81cc617ef",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

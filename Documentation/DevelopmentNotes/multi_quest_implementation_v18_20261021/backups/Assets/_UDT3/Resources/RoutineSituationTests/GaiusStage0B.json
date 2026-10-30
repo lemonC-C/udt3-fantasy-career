@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_COACHMAN_STAGE0_ROUTINE_B",
+  "npcId": "NPC_COACHMAN",
+  "activityId": "ACT_VISIT_COACHMAN",
+  "openingNodeId": "N_COACHMAN_STAGE0_ROUTINE_B_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "requiredCompletedSceneId": "DLG_COACHMAN_FIRST_VISIT",
+  "situationTitle": "남겨둔 빈칸",
+  "situationText": "짐을 싣기 전, 가이오가 기본 운행 물품과 운송할 짐을 구분하는 날.\n플레이어는 작업을 맡는 사람이 아니라 잠깐 구경하며 이야기를 나누는 사람이다.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_B_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "수레 앞에 여분 밧줄과 물주머니, 덮개가 놓여 있다. 짐칸 한쪽은 비어 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“구경 왔어? 그럼 이쪽에서 봐.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“이건 싣고 갈 짐이고, 저건 내가 늘 챙기는 거야.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_B_CHOICE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_B_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_COACHMAN_STAGE0_ROUTINE_B_SUPPLIES",
+          "text": "“보기보다 챙길 게 많네요.”",
+          "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_01"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE0_ROUTINE_B_HEAVY_FIRST",
+          "text": "“짐은 무거운 것부터 싣는 거예요?”",
+          "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_02"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE0_ROUTINE_B_EMPTY_SPACE",
+          "text": "“저 빈칸은 일부러 남겨둔 거예요?”",
+          "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“보기보다 챙길 게 많네요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“길에선 하나 빠졌다고 금방 가지러 올 수 없으니까.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“특히 줄. 안 쓸 줄 알고 놓고 가면 꼭 필요해.”"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 여분 밧줄을 들어 보인다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그래서 이건 아예 여기 묶어두지.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“짐은 무거운 것부터 싣는 거예요?”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“무게만 보면 안 돼.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“한쪽으로 쏠리지 않아야 하고, 먼저 내릴 것도 꺼낼 수 있어야지.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“맨 아래 넣고 나서 ‘그거부터 내려주세요’ 하면 일이 커져.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“저 빈칸은 일부러 남겨둔 거예요?”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“응. 돌아올 때 받을 짐 자리야.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“여기서 나가는 짐만 있는 건 아니거든.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“꽉 채워 떠나면 오는 길엔 짐한테 내 자리 내줘야 할지도 몰라.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_B_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오는 비워둔 칸은 그대로 두고 옆의 짐끈만 정돈한다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“됐어. 이만하면 돌아오는 짐도 앉을 자리는 있겠네.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "context": "Owner-approved explicit situation test only",
+    "sourceSha256": "160dbed286d2c6b4c6f24bdcdd3ed8b01ff6f8c86326bc1c6ffc607bc62f047a",
+    "newStableIds": 0,
+    "sceneSelection": "Manual; no automatic order or probability",
+    "rewardPolicy": "No new relation/Trust/Job/Style/economic effects; ordinary activity settlement only",
+    "visitPolicy": "Routine only on first visit of the half-month; second-visit Micro remains separate"
+  }
+}

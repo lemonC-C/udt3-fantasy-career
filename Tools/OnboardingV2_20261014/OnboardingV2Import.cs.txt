@@ -1,0 +1,42 @@
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+using UDT3.UI;
+namespace UDT3.EditorTools {
+public static class OnboardingV2Import {
+ [Serializable] public class Data {public Node[] nodes;}
+ [Serializable] public class Node {public string id;public string[] lines,options,targets;}
+ static void CopyPresentation(DialogueSequenceManuscript from,DialogueSequenceManuscript to){
+  to.pages=from.pages;to.backgrounds=from.backgrounds;to.font=from.font;to.portraits=from.portraits;to.letterboxHeight=from.letterboxHeight;to.omitted=from.omitted;
+ }
+ public static void Execute(){
+  if(Application.companyName!="UDT3_PrologueAudit")throw new Exception("Clone only");
+  DialogueSequenceManuscript.Reload();
+  var source=Resources.Load<TextAsset>("FlowOnboarding/ChiefOnboarding");
+  var next=JsonUtility.FromJson<Data>(source.text);var old=JsonUtility.FromJson<Data>(File.ReadAllText("Tools/OnboardingV2_20261014/ChiefOnboarding.before.json"));
+  var oldClose=Array.Find(old.nodes,n=>n.id=="CLOSE");
+  var saved=new DialogueSequenceManuscript[oldClose.lines.Length];
+  for(int i=0;i<saved.Length;i++) {var asset=DialogueSequenceManuscript.Find("chief:CLOSE:"+i,null);if(asset!=null){saved[i]=ScriptableObject.CreateInstance<DialogueSequenceManuscript>();EditorJsonUtility.FromJsonOverwrite(EditorJsonUtility.ToJson(asset),saved[i]);}}
+  foreach(var node in next.nodes)for(int i=0;i<node.lines.Length;i++){
+   string path="/nodes["+Array.IndexOf(next.nodes,node)+"]/lines["+i+"]";
+   DialogueSequenceAuthoring.Open(source,path,node.lines[i]);var asset=(DialogueSequenceManuscript)Selection.activeObject;
+   if(node.id=="R12"||node.id=="R22"||node.id=="R32"||node.id=="CLOSE"){
+    if(asset.sourceText==node.lines[i])continue;
+    bool preserve=false;
+    if(node.id=="CLOSE"){
+     int prior=Array.IndexOf(oldClose.lines,node.lines[i]);
+     if(prior>=0&&saved[prior]!=null){CopyPresentation(saved[prior],asset);preserve=true;}
+    }
+    if(!preserve){
+     string key=DialogueSequenceAuthoring.Target(source,path,out string speaker,out string npc,out bool spoken);string text=node.lines[i];int split=text.IndexOf(" | ",StringComparison.Ordinal);if(split>=0)text=text.Substring(split+3);
+     asset.pages=new[]{new PrologueScreenView.Page{section=1,background=0,text=text,speaker=spoken?speaker:"",npcId=npc,dialogue=spoken}};asset.omitted=false;
+    }
+    asset.sourceText=node.lines[i];EditorUtility.SetDirty(asset);AssetDatabase.SaveAssetIfDirty(asset);
+   }
+  }
+  DialogueBookAuthoring.Open(source);AssetDatabase.SaveAssets();
+  foreach(var snap in saved)if(snap!=null)UnityEngine.Object.DestroyImmediate(snap);
+  Debug.Log("ONBOARDING V2 IMPORT PASS | Owner OPEN preserved | People preserved | Close edits mapped | Approved self replies imported");EditorApplication.Exit(0);
+ }
+}}

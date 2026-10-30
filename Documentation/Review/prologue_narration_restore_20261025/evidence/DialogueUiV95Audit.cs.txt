@@ -1,0 +1,12 @@
+#if UNITY_EDITOR
+using System;using System.IO;using System.Reflection;using UnityEditor;using UnityEngine;using UnityEngine.UI;using UDT3.UI;
+public static class DialogueUiV95Audit {
+ public static void Run(){int count=0;Action<bool,string> check=(ok,msg)=>{if(!ok)throw new Exception(msg);count++;};
+ foreach(var size in new[]{new Vector2(1120,630),new Vector2(1280,720),new Vector2(1920,1080)}){var p=DialogueVisuals.Panel(size,false);check(Mathf.Abs(p.y/size.y-.71f)<.001f,"Dialogue top moved");check(p.yMax<=size.y*.88f+.01f,"Dialogue enters bottom letterbox");check(Mathf.Abs(p.width/size.x-.48f)<.001f,"Dialogue width differs from prologue");check(p.height<size.y*.24f,"Dialogue height was not shortened");}
+ check(GameUiPalette.Cream==(Color)new Color32(255,246,230,255),"Wrong cream palette");
+ var go=new GameObject("Owned contrast audit",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(Button));Texture2D texture=null;Sprite sprite=null;
+ try{var image=go.GetComponent<Image>();go.GetComponent<Button>().targetGraphic=image;var text=new GameObject("Text",typeof(RectTransform),typeof(CanvasRenderer),typeof(Text)).GetComponent<Text>();text.transform.SetParent(go.transform,false);text.color=GameUiPalette.Black;var icon=new GameObject("Icon",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image)).GetComponent<Image>();icon.transform.SetParent(go.transform,false);icon.color=GameUiPalette.Navy;var logic=go.AddComponent<BlueBackgroundForeground>();var step=typeof(BlueBackgroundForeground).GetMethod("LateUpdate",BindingFlags.Instance|BindingFlags.NonPublic);image.color=GameUiPalette.Blue;step.Invoke(logic,null);check(text.color==GameUiPalette.Cream&&icon.color==GameUiPalette.Cream,"Blue tint foreground contrast broken");image.color=GameUiPalette.Cream;step.Invoke(logic,null);check(text.color==GameUiPalette.Black&&icon.color==GameUiPalette.Navy,"Normal foreground was not restored");texture=GameGuiTheme.CreateTexture(GameUiPalette.Blue);sprite=Sprite.Create(texture,new Rect(0,0,64,64),Vector2.one*.5f);image.sprite=sprite;image.color=Color.white;step.Invoke(logic,null);check(text.color==GameUiPalette.Cream,"Blue sprite foreground contrast broken");}finally{UnityEngine.Object.DestroyImmediate(go);if(sprite!=null)UnityEngine.Object.DestroyImmediate(sprite);if(texture!=null)UnityEngine.Object.DestroyImmediate(texture);}
+ File.WriteAllText("D:/Temp/UDT3DialogueV95Evidence/logic_audit.json","{\"pass\":true,\"checks\":"+count+"}");
+ }
+}
+#endif

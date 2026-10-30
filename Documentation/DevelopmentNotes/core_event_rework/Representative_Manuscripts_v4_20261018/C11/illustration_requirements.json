@@ -1,0 +1,40 @@
+{
+  "status": "AUTHORING_REQUIREMENTS_NOT_IMPLEMENTED",
+  "sharedPresentation": {
+    "narration": "현재배경+중앙나레이션만. 초상·대사·자료그림 없음.",
+    "speech": "한 화면 한명 한대사. 같은NPC연속발화도다음입력으로분리.",
+    "evidence": "자료보기 전용. 초상·대사·나레이션없음. 필수요약1장을확인하고장부A~E전문은별도탭으로원할때열람. 5장강제낭독하지않음.",
+    "art": "손상질감·인장외형은이미지가능하나한국어·숫자·표식내용은편집가능텍스트별도. 생성이미지의가짜글자금지."
+  },
+  "assets": [
+    {
+      "name": "한 줄 차이 요약판",
+      "required": true,
+      "contains": [
+        "명부 첫날6→둘째날5",
+        "본대 인계6/6",
+        "예비2반납",
+        "정정본확인→6몫인계→5인출발",
+        "실제섭취자·이탈/사망일미확정"
+      ],
+      "spoilerGuard": "정정주체·숨은이름·장면밖범인표시금지"
+    },
+    {
+      "name": "A~E 원자료 보기",
+      "required": "원고검토용전문모두제공. 게임필수열람은요약판뿐.",
+      "contains": "fullText를원문대로배치. 숫자영역을종이그림에구워넣지않음."
+    },
+    {
+      "name": "역할별 성과판",
+      "required": true,
+      "contains": [
+        "TRADER 본대/예비흐름",
+        "PROPHET 확인/미확인 및선택시기호·마감선",
+        "MESSENGER 출처/현장일/이관일/전달범위"
+      ],
+      "extraComplexity": "단순자료보기의상태차이. 드래그퍼즐·정답버튼·추가점수없음."
+    }
+  ],
+  "coreTruthDoesNotRequireStats": true,
+  "futureInputGuard": "자료닫기클릭이동시에다음대사·능력선택을누르지않도록독립입력소비필요"
+}

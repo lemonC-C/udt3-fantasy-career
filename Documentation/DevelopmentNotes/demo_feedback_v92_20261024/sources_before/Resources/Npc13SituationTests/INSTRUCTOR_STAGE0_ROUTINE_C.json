@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_INSTRUCTOR_STAGE0_ROUTINE_C",
+  "npcId": "NPC_INSTRUCTOR",
+  "activityId": "ACT_VISIT_INSTRUCTOR",
+  "openingNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_C_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_INSTRUCTOR_FIRST_VISIT",
+  "situationTitle": "빈 연습장",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n연습장이 비어 있다.\n오늘 순서는 끝났어.\n사람 없는 연습장도 볼 만한가?",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_C_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "연습장이 비어 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "오늘 순서는 끝났어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "사람 없는 연습장도 볼 만한가?"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_C_CHOICE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_C_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_INSTRUCTOR_STAGE0_ROUTINE_C_OPTION_01",
+          "text": "네. 조용해서 좋아요.",
+          "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_C_REPLY_01"
+        },
+        {
+          "choiceId": "CH_INSTRUCTOR_STAGE0_ROUTINE_C_OPTION_02",
+          "text": "다음 연습을 생각하고 계세요?",
+          "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_C_REPLY_02"
+        },
+        {
+          "choiceId": "CH_INSTRUCTOR_STAGE0_ROUTINE_C_OPTION_03",
+          "text": "이제 쉬실 거예요?",
+          "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_C_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_C_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "네. 조용해서 좋아요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "그렇군."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "나도 정리 끝난 뒤 이 시간이 싫진 않아."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_C_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "다음 연습을 생각하고 계세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "다시 볼 도구는 따로 놓아둬."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "그렇다고 지금 당장 다 풀고 갈 필요는 없고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_C_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "이제 쉬실 거예요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "응. 정리까지 끝냈으니까."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INSTRUCTOR",
+          "speakerLabel": "디도",
+          "text": "끝내는 연습도 해야지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_C_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "디도가 마지막 표식을 세워둔다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "TITUS-S0C",
+    "sourceTextSha256": "aaab6bb36e17b22e7524c87b1174aa1cfb0ac69ce53f0a3f115dc3aaca7dd144",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

@@ -1,0 +1,26 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEditor.SceneManagement;
+using UDT3.UI;
+namespace UDT3.EditorTools {
+    public static class BootTimingSetup {
+        public static void Execute(){
+            if(Application.companyName!="UDT3_PrologueAudit")throw new Exception("Isolation");
+            var scene=EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Boot));
+            var plan=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<SceneFlowDirector>(true)).Single();
+            if(plan.entrance.Length<5)throw new Exception("Unexpected Boot source");
+            var steps=plan.entrance.Take(5).ToList();float[] seconds={1,2,1,2,2};
+            string[] labels={"검정 화면 · 1초","흰 배경 페이드 인 · 2초","로고 페이드 인 · 1초","로고 유지 · 2초","전체 화면 페이드 아웃 · 2초"};
+            for(int i=0;i<5;i++){steps[i].seconds=seconds[i];steps[i].label=labels[i];}
+            steps.Add(new SceneFlowDirector.Step{label="검정 화면 유지 · 1초 후 다음 씬",effect=SceneFlowDirector.Effect.Wait,seconds=1});
+            plan.entrance=steps.ToArray();plan.startBlack=true;plan.advanceAfterEntrance=true;plan.entranceDestination=GameFlowScreen.Title;
+            if(plan.ValidationError()!=null)throw new Exception(plan.ValidationError());EditorSceneManager.SaveScene(scene);
+            scene=EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Title));
+            plan=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<SceneFlowDirector>(true)).Single();plan.startBlack=true;
+            if(plan.ValidationError()!=null)throw new Exception(plan.ValidationError());EditorSceneManager.SaveScene(scene);
+            Debug.Log("[UDT3] BOOT TIMING SETUP PASS | 1/2/1/2/2/1 | Next:BlackStart | Save20");
+        }
+    }
+}

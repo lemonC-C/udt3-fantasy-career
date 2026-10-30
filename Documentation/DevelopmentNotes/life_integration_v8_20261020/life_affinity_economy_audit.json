@@ -1,0 +1,2280 @@
+{
+  "date": "2026-10-20",
+  "status": "V8_INPUT_AUDIT_AND_OPERATING_PROPOSALS_NOT_UNITY_IMPLEMENTATION",
+  "scope": "생활경제·피로/기력·NPC친밀·이벤트 입력 감사. 독립 성장/관계/탐방 시산이 한 경로에서 동시에 성립했는지 확인.",
+  "authority_order": [
+    "이 대화의 최신 사용자 결정",
+    "현재 사용자 결정과 충돌하지 않는 현행 정본",
+    "실제 Unity 자원/해금 데이터의 관측값",
+    "이전 독립 계산 가정",
+    "이번 root 통합운영 제안"
+  ],
+  "user_confirmed": {
+    "stats": {
+      "count": 9,
+      "start": 10,
+      "cap": 100
+    },
+    "trust_thresholds": [
+      30,
+      60,
+      90
+    ],
+    "trust_sequence": "이전 의뢰를 실제 완료해야 다음 의뢰 노출; 도착/열람/편성은 신뢰 획득이 아님",
+    "all_present_interactions": "마을NPC는 모든 함께 있는 상호작용/장면 참여자 각각 친밀 상승; 실제 동석하지 않은 주민 자동 지급 금지",
+    "memory_card": "NPC 친밀100 도달 시 대표 기억카드 방향; 이 감사는 카드별 성능/벡터를 새로 정의하지 않음",
+    "fetch_catalogue": {
+      "npcs": 13,
+      "quests_per_npc": 3,
+      "quests": 39,
+      "catalogue_size_not_required_completions_per_run": true
+    },
+    "exploration_slot": "활동계획1칸,3일/4일 탐방 운영; 조우 시 싸운다/도망친다"
+  },
+  "current_source_rules": {
+    "calendar": {
+      "years": 5,
+      "months": 60,
+      "halves": 120,
+      "slots_per_half": 4,
+      "slots_per_year": 96,
+      "total_slots": 480,
+      "start": "1225년3월",
+      "end": "1230년2월말",
+      "date_calendar_common_year_days": 365
+    },
+    "day_length_caution": "현행 LifeCalendar는 월별31/28/...일과 반달4칸을 관리하나 칸별 시작/종료일을 배분하지 않는다. 탐방3/4일은 사용자 운영규칙으로 사용하되 모든 반달을15일로 환산한1800일을 실제5년1825일과 동일시하지 않는다.",
+    "life_resources": {
+      "base_half_energy": 100,
+      "fatigue_range": [
+        0,
+        100
+      ],
+      "fatigue_thresholds": [
+        30,
+        60,
+        80
+      ],
+      "energy_budgets_by_threshold": [
+        100,
+        90,
+        80,
+        70
+      ],
+      "half_start_budget_then_action_costs": true,
+      "life_energy_is_not_field_composure": true,
+      "camping_only_field_composure_no_life_energy_refund_assumed": true
+    },
+    "activity_resource_table": [
+      {
+        "mode": "train",
+        "title": "개인수련",
+        "current_gold_delta": 0,
+        "current_energy_cost": 18,
+        "current_fatigue_delta": 4,
+        "proposed_total_xp": 16,
+        "status": "Current resource tuning; content availability and proposed XP are separate",
+        "v8_handling": "Unchanged resource cost"
+      },
+      {
+        "mode": "work",
+        "title": "일하기",
+        "current_gold_delta": null,
+        "current_energy_cost": 23,
+        "current_fatigue_delta": null,
+        "proposed_total_xp": 14,
+        "status": "Current resource tuning; content availability and proposed XP are separate",
+        "v8_handling": "Unchanged resource cost"
+      },
+      {
+        "mode": "learn",
+        "title": "배우기",
+        "current_gold_delta": -60,
+        "current_energy_cost": 24,
+        "current_fatigue_delta": 6,
+        "proposed_total_xp": 40,
+        "status": "Current resource tuning; content availability and proposed XP are separate",
+        "v8_handling": "Unchanged resource cost"
+      },
+      {
+        "mode": "visit",
+        "title": "방문",
+        "current_gold_delta": 0,
+        "current_energy_cost": 10,
+        "current_fatigue_delta": 2,
+        "proposed_total_xp": 0,
+        "status": "Current resource tuning; content availability and proposed XP are separate",
+        "v8_handling": "Unchanged resource cost"
+      },
+      {
+        "mode": "home",
+        "title": "혼자쉬기",
+        "current_gold_delta": 0,
+        "current_energy_cost": 0,
+        "current_fatigue_delta": -50,
+        "proposed_total_xp": 0,
+        "status": "Current resource tuning; content availability and proposed XP are separate",
+        "v8_handling": "Unchanged resource cost"
+      },
+      {
+        "mode": "friend",
+        "title": "친구와쉬기",
+        "current_gold_delta": -5,
+        "current_energy_cost": 8,
+        "current_fatigue_delta": -20,
+        "proposed_total_xp": 8,
+        "status": "Current resource tuning; content availability and proposed XP are separate",
+        "v8_handling": "Unchanged resource cost"
+      },
+      {
+        "mode": "explore",
+        "title": "탐방",
+        "current_gold_delta": 0,
+        "current_energy_cost": 32,
+        "current_fatigue_delta": 9,
+        "proposed_total_xp": 24,
+        "status": "Current resource tuning; content availability and proposed XP are separate",
+        "v8_handling": "Unchanged resource cost"
+      },
+      {
+        "mode": "request",
+        "title": "구 의뢰·공동작업",
+        "current_gold_delta": null,
+        "current_energy_cost": 24,
+        "current_fatigue_delta": 6,
+        "proposed_total_xp": 24,
+        "status": "Current resource tuning; content availability and proposed XP are separate",
+        "v8_handling": "Merge old fetch request slot into explore; no extra hand-in slot or XP (root operating proposal)"
+      }
+    ],
+    "work_income": {
+      "source": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Data/System/LifeResources_Prototype.asset",
+      "npc_base_gold_and_fatigue": {
+        "후람": {
+          "base_gold": 14,
+          "fatigue_delta": 8
+        },
+        "바룩": {
+          "base_gold": 11,
+          "fatigue_delta": 4
+        },
+        "다비다": {
+          "base_gold": 12,
+          "fatigue_delta": 5
+        },
+        "뵈뵈": {
+          "base_gold": 12,
+          "fatigue_delta": 6
+        },
+        "요안나": {
+          "base_gold": 13,
+          "fatigue_delta": 7
+        },
+        "루디아": {
+          "base_gold": 13,
+          "fatigue_delta": 6
+        },
+        "마르다": {
+          "base_gold": 12,
+          "fatigue_delta": 6
+        },
+        "로다": {
+          "base_gold": 11,
+          "fatigue_delta": 4
+        }
+      },
+      "year_percents": [
+        100,
+        108,
+        116,
+        124,
+        132
+      ],
+      "efficiency_thresholds": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "efficiency_bonus_per_tier_percent": 5,
+      "rounding": "기본임금×연차비율×효율비율을 합쳐 양수0.5올림; 중간 이중 반올림 금지",
+      "efficiency_omitted_in_old_and_support_calculations": true
+    },
+    "production_catalogue": {
+      "cards": 41,
+      "mode_counts": {
+        "WORK": 8,
+        "TRAIN_SELF": 7,
+        "REST_HOME": 1,
+        "VISIT": 13,
+        "LEARN": 12
+      },
+      "current_friend_explore_fetch_card_count": 0,
+      "note": "자원 모드8종의 존재가 해당 콘텐츠의5년 실행 구현 완료를 뜻하지 않는다."
+    },
+    "provider_eligibility": {
+      "visit": [
+        "이드로",
+        "가이오",
+        "뵈뵈",
+        "브나야",
+        "바룩",
+        "요안나",
+        "루디아",
+        "마르다",
+        "후람",
+        "다비다",
+        "디도",
+        "에단",
+        "로다"
+      ],
+      "work": [
+        "뵈뵈",
+        "다비다",
+        "요안나",
+        "루디아",
+        "마르다",
+        "로다",
+        "바룩",
+        "후람"
+      ],
+      "learn": [
+        "뵈뵈",
+        "후람",
+        "다비다",
+        "브나야",
+        "요안나",
+        "가이오",
+        "루디아",
+        "디도",
+        "에단",
+        "마르다",
+        "로다",
+        "바룩"
+      ],
+      "work_gate": "8종 모두 실제 완료 방문이 이른 반달에 있어야 다음 반달부터 가능; 온보딩/예약/부재는 방문 증거 아님",
+      "learn_gate": "디도(NPC_INSTRUCTOR) 기초체력은None; 나머지11종은Stage>=2 AND Stage<=3 AND 유효 TrustEvidenceIds최소1개",
+      "lesson_usage_count_gate": "이번 실제12개 배우기 카드/evaluator에서 수업 횟수 선행조건은 관측되지 않음. 별도 고급수업 정본까지 검증한 의미는 아님",
+      "stage_mapping": "친밀만으로 Stage/Trust 자동 상승하지 않는다. 새 신뢰별과 구 Stage2 대응은 미정이며 자동 동일시 금지",
+      "npc_identity_source": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Data/System/NpcPresentationMedia.asset",
+      "npc_ids_and_names": {
+        "NPC_CHIEF": "이드로",
+        "NPC_GUARD": "브나야",
+        "NPC_SCRIBE": "바룩",
+        "NPC_STOREKEEPER": "요안나",
+        "NPC_MERCHANT": "루디아",
+        "NPC_HERBALIST": "뵈뵈",
+        "NPC_INNKEEPER": "마르다",
+        "NPC_BLACKSMITH": "후람",
+        "NPC_TAILOR": "다비다",
+        "NPC_INSTRUCTOR": "디도",
+        "NPC_HUNTER": "에단",
+        "NPC_MUSICIAN": "로다",
+        "NPC_COACHMAN": "가이오"
+      },
+      "npc_identity_corrected": "초기 감사의 교관/경비/마부 인물 대응 추측을 실제 characterName으로 바로잡음: 디도INSTRUCTOR/브나야GUARD/가이오COACHMAN",
+      "legacy_visit_limit": "현행 VISIT카드의 effectiveVisitsPerHalfMonth=2가있음. 최신모든상호작용친밀상승원칙의새단가/반복정책과구현을동일시하지않으며새하드상한으로자동이식하지않음."
+    },
+    "current_affinity_observation": "일/배우기 카드 familiarityGain은1로기재되고 방문은별도 TryRecordInteraction 경로가+1을처리한다. NPCRelationState는상한int/생성0을사용한다. 새4/2/4단가·100모형클립·모든동석NPC개별지급·NPC대표카드는현행구현완료주장이아님.",
+    "npc_activity_cards": [
+      {
+        "activity_id": "ACT_WORK_HERBALIST_DRY_HERBS",
+        "mode": "WORK",
+        "owner_id": "NPC_HERBALIST",
+        "npc": "뵈뵈",
+        "title": "약초 말리기",
+        "current_primary_xp": 10,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 4,
+        "required_relation_stage": 0,
+        "required_evidence_id": "ACT_VISIT_HERBALIST",
+        "lock_reason": "뵈뵈와 실제 만남 이후 다음 반달부터 가능",
+        "current_primary_stat_id": "STAT_OBSERVATION",
+        "current_primary_stat_label": "관찰"
+      },
+      {
+        "activity_id": "ACT_WORK_TAILOR_MENDING_ASSIST",
+        "mode": "WORK",
+        "owner_id": "NPC_TAILOR",
+        "npc": "다비다",
+        "title": "수선 보조",
+        "current_primary_xp": 10,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 4,
+        "required_relation_stage": 0,
+        "required_evidence_id": "ACT_VISIT_TAILOR",
+        "lock_reason": "다비다와 실제 만남 이후 다음 반달부터 가능",
+        "current_primary_stat_id": "STAT_CRAFT",
+        "current_primary_stat_label": "재주"
+      },
+      {
+        "activity_id": "ACT_WORK_STOREKEEPER_DELIVERY_SORT",
+        "mode": "WORK",
+        "owner_id": "NPC_STOREKEEPER",
+        "npc": "요안나",
+        "title": "배송물자 분류",
+        "current_primary_xp": 10,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 4,
+        "required_relation_stage": 0,
+        "required_evidence_id": "ACT_VISIT_STOREKEEPER",
+        "lock_reason": "요안나와 실제 만남 이후 다음 반달부터 가능",
+        "current_primary_stat_id": "STAT_INTUITION",
+        "current_primary_stat_label": "예측"
+      },
+      {
+        "activity_id": "ACT_WORK_MERCHANT_STALL_ASSIST",
+        "mode": "WORK",
+        "owner_id": "NPC_MERCHANT",
+        "npc": "루디아",
+        "title": "가판 정리·판매 보조",
+        "current_primary_xp": 10,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 4,
+        "required_relation_stage": 0,
+        "required_evidence_id": "ACT_VISIT_MERCHANT",
+        "lock_reason": "루디아와 실제 만남 이후 다음 반달부터 가능",
+        "current_primary_stat_id": "STAT_INTUITION",
+        "current_primary_stat_label": "예측"
+      },
+      {
+        "activity_id": "ACT_WORK_INNKEEPER_ROOM_TABLE_PREP",
+        "mode": "WORK",
+        "owner_id": "NPC_INNKEEPER",
+        "npc": "마르다",
+        "title": "객실·식탁 준비",
+        "current_primary_xp": 10,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 4,
+        "required_relation_stage": 0,
+        "required_evidence_id": "ACT_VISIT_INNKEEPER",
+        "lock_reason": "마르다와 실제 만남 이후 다음 반달부터 가능",
+        "current_primary_stat_id": "STAT_EMPATHY",
+        "current_primary_stat_label": "공감"
+      },
+      {
+        "activity_id": "ACT_WORK_MUSICIAN_PERFORMANCE_PREP",
+        "mode": "WORK",
+        "owner_id": "NPC_MUSICIAN",
+        "npc": "로다",
+        "title": "공연 준비 보조",
+        "current_primary_xp": 10,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 4,
+        "required_relation_stage": 0,
+        "required_evidence_id": "ACT_VISIT_MUSICIAN",
+        "lock_reason": "로다와 실제 만남 이후 다음 반달부터 가능",
+        "current_primary_stat_id": "STAT_CREATIVITY",
+        "current_primary_stat_label": "창의"
+      },
+      {
+        "activity_id": "ACT_WORK_SCRIBE_DOCUMENT_COPY",
+        "mode": "WORK",
+        "owner_id": "NPC_SCRIBE",
+        "npc": "바룩",
+        "title": "문서 분류·필사 보조",
+        "current_primary_xp": 10,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 4,
+        "required_relation_stage": 0,
+        "required_evidence_id": "ACT_VISIT_SCRIBE",
+        "lock_reason": "바룩와 실제 만남 이후 다음 반달부터 가능",
+        "current_primary_stat_id": "STAT_KNOWLEDGE",
+        "current_primary_stat_label": "지식"
+      },
+      {
+        "activity_id": "ACT_WORK_BLACKSMITH_COLD_HORSESHOE_SORT",
+        "mode": "WORK",
+        "owner_id": "NPC_BLACKSMITH",
+        "npc": "후람",
+        "title": "말굽 고치기 보조",
+        "current_primary_xp": 10,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 4,
+        "required_relation_stage": 0,
+        "required_evidence_id": "ACT_VISIT_BLACKSMITH",
+        "lock_reason": "후람과 실제 만남 이후 다음 반달부터 가능",
+        "current_primary_stat_id": "STAT_CRAFT",
+        "current_primary_stat_label": "재주"
+      },
+      {
+        "activity_id": "ACT_TRAIN_SELF_STAMINA_BASIC",
+        "mode": "TRAIN_SELF",
+        "owner_id": null,
+        "npc": null,
+        "title": "맨몸 기초 단련",
+        "current_primary_xp": 4,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": "STAT_STAMINA",
+        "current_primary_stat_label": "체력"
+      },
+      {
+        "activity_id": "ACT_TRAIN_SELF_KNOWLEDGE_BASIC",
+        "mode": "TRAIN_SELF",
+        "owner_id": null,
+        "npc": null,
+        "title": "읽고 요약하기",
+        "current_primary_xp": 4,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 1,
+        "required_relation_stage": 0,
+        "required_evidence_id": "BOOK_KNOWLEDGE_PRIMER",
+        "lock_reason": "책 필요 · 《기초 학문 입문서》",
+        "current_primary_stat_id": "STAT_KNOWLEDGE",
+        "current_primary_stat_label": "지식"
+      },
+      {
+        "activity_id": "ACT_TRAIN_SELF_AGILITY_BASIC",
+        "mode": "TRAIN_SELF",
+        "owner_id": null,
+        "npc": null,
+        "title": "발놀림·균형 연습",
+        "current_primary_xp": 4,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": "STAT_AGILITY",
+        "current_primary_stat_label": "기민"
+      },
+      {
+        "activity_id": "ACT_TRAIN_SELF_CRAFT_BASIC",
+        "mode": "TRAIN_SELF",
+        "owner_id": null,
+        "npc": null,
+        "title": "매듭·손기술 연습",
+        "current_primary_xp": 4,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": "STAT_CRAFT",
+        "current_primary_stat_label": "재주"
+      },
+      {
+        "activity_id": "ACT_TRAIN_SELF_OBSERVATION_BASIC",
+        "mode": "TRAIN_SELF",
+        "owner_id": null,
+        "npc": null,
+        "title": "관찰기록법 따라하기",
+        "current_primary_xp": 4,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 1,
+        "required_relation_stage": 0,
+        "required_evidence_id": "BOOK_OBSERVATION_METHOD",
+        "lock_reason": "책 필요 · 《관찰 기록법》",
+        "current_primary_stat_id": "STAT_OBSERVATION",
+        "current_primary_stat_label": "관찰"
+      },
+      {
+        "activity_id": "ACT_TRAIN_SELF_EMPATHY_BASIC",
+        "mode": "TRAIN_SELF",
+        "owner_id": null,
+        "npc": null,
+        "title": "대화 되짚어보기",
+        "current_primary_xp": 4,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 2,
+        "required_relation_stage": 0,
+        "required_evidence_id": "TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED",
+        "lock_reason": "대화 경험 필요",
+        "current_primary_stat_id": "STAT_EMPATHY",
+        "current_primary_stat_label": "공감"
+      },
+      {
+        "activity_id": "ACT_TRAIN_SELF_CREATIVITY_BASIC",
+        "mode": "TRAIN_SELF",
+        "owner_id": null,
+        "npc": null,
+        "title": "짧은 이야기·도안 만들기",
+        "current_primary_xp": 4,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": "STAT_CREATIVITY",
+        "current_primary_stat_label": "창의"
+      },
+      {
+        "activity_id": "ACT_REST_HOME",
+        "mode": "REST_HOME",
+        "owner_id": null,
+        "npc": null,
+        "title": "집에서 푹 쉬기",
+        "current_primary_xp": 0,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": null,
+        "current_primary_stat_label": ""
+      },
+      {
+        "activity_id": "ACT_VISIT_CHIEF",
+        "mode": "VISIT",
+        "owner_id": "NPC_CHIEF",
+        "npc": "이드로",
+        "title": "촌장",
+        "current_primary_xp": 0,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": null,
+        "current_primary_stat_label": ""
+      },
+      {
+        "activity_id": "ACT_VISIT_GUARD",
+        "mode": "VISIT",
+        "owner_id": "NPC_GUARD",
+        "npc": "브나야",
+        "title": "마을 경비",
+        "current_primary_xp": 0,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": null,
+        "current_primary_stat_label": ""
+      },
+      {
+        "activity_id": "ACT_VISIT_SCRIBE",
+        "mode": "VISIT",
+        "owner_id": "NPC_SCRIBE",
+        "npc": "바룩",
+        "title": "서기관",
+        "current_primary_xp": 0,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": null,
+        "current_primary_stat_label": ""
+      },
+      {
+        "activity_id": "ACT_VISIT_STOREKEEPER",
+        "mode": "VISIT",
+        "owner_id": "NPC_STOREKEEPER",
+        "npc": "요안나",
+        "title": "창고지기",
+        "current_primary_xp": 0,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": null,
+        "current_primary_stat_label": ""
+      },
+      {
+        "activity_id": "ACT_VISIT_MERCHANT",
+        "mode": "VISIT",
+        "owner_id": "NPC_MERCHANT",
+        "npc": "루디아",
+        "title": "시장 상인",
+        "current_primary_xp": 0,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": null,
+        "current_primary_stat_label": ""
+      },
+      {
+        "activity_id": "ACT_VISIT_HERBALIST",
+        "mode": "VISIT",
+        "owner_id": "NPC_HERBALIST",
+        "npc": "뵈뵈",
+        "title": "약초사",
+        "current_primary_xp": 0,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": null,
+        "current_primary_stat_label": ""
+      },
+      {
+        "activity_id": "ACT_VISIT_INNKEEPER",
+        "mode": "VISIT",
+        "owner_id": "NPC_INNKEEPER",
+        "npc": "마르다",
+        "title": "여관주인",
+        "current_primary_xp": 0,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": null,
+        "current_primary_stat_label": ""
+      },
+      {
+        "activity_id": "ACT_VISIT_BLACKSMITH",
+        "mode": "VISIT",
+        "owner_id": "NPC_BLACKSMITH",
+        "npc": "후람",
+        "title": "대장장이",
+        "current_primary_xp": 0,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": null,
+        "current_primary_stat_label": ""
+      },
+      {
+        "activity_id": "ACT_VISIT_TAILOR",
+        "mode": "VISIT",
+        "owner_id": "NPC_TAILOR",
+        "npc": "다비다",
+        "title": "재봉사",
+        "current_primary_xp": 0,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": null,
+        "current_primary_stat_label": ""
+      },
+      {
+        "activity_id": "ACT_VISIT_INSTRUCTOR",
+        "mode": "VISIT",
+        "owner_id": "NPC_INSTRUCTOR",
+        "npc": "디도",
+        "title": "교관",
+        "current_primary_xp": 0,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": null,
+        "current_primary_stat_label": ""
+      },
+      {
+        "activity_id": "ACT_VISIT_HUNTER",
+        "mode": "VISIT",
+        "owner_id": "NPC_HUNTER",
+        "npc": "에단",
+        "title": "사냥꾼",
+        "current_primary_xp": 0,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": null,
+        "current_primary_stat_label": ""
+      },
+      {
+        "activity_id": "ACT_VISIT_MUSICIAN",
+        "mode": "VISIT",
+        "owner_id": "NPC_MUSICIAN",
+        "npc": "로다",
+        "title": "악사",
+        "current_primary_xp": 0,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": null,
+        "current_primary_stat_label": ""
+      },
+      {
+        "activity_id": "ACT_VISIT_COACHMAN",
+        "mode": "VISIT",
+        "owner_id": "NPC_COACHMAN",
+        "npc": "가이오",
+        "title": "마부",
+        "current_primary_xp": 0,
+        "current_familiarity_gain_field": 0,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": null,
+        "current_primary_stat_id": null,
+        "current_primary_stat_label": ""
+      },
+      {
+        "activity_id": "ACT_LEARN_HERBALIST_IDENTIFY_HERBS",
+        "mode": "LEARN",
+        "owner_id": "NPC_HERBALIST",
+        "npc": "뵈뵈",
+        "title": "약재 판별 배우기",
+        "current_primary_xp": 20,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 3,
+        "required_relation_stage": 2,
+        "required_evidence_id": null,
+        "lock_reason": "믿고 맡기는 사이 이상 필요",
+        "current_primary_stat_id": "STAT_OBSERVATION",
+        "current_primary_stat_label": "관찰"
+      },
+      {
+        "activity_id": "ACT_LEARN_BLACKSMITH_FORGE_RING",
+        "mode": "LEARN",
+        "owner_id": "NPC_BLACKSMITH",
+        "npc": "후람",
+        "title": "철제 고리 제작 배우기",
+        "current_primary_xp": 20,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 3,
+        "required_relation_stage": 2,
+        "required_evidence_id": null,
+        "lock_reason": "믿고 맡기는 사이 이상 필요",
+        "current_primary_stat_id": "STAT_CRAFT",
+        "current_primary_stat_label": "재주"
+      },
+      {
+        "activity_id": "ACT_LEARN_TAILOR_MAKE_TRAVEL_BAG",
+        "mode": "LEARN",
+        "owner_id": "NPC_TAILOR",
+        "npc": "다비다",
+        "title": "여행용 가방 제작 배우기",
+        "current_primary_xp": 20,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 3,
+        "required_relation_stage": 2,
+        "required_evidence_id": null,
+        "lock_reason": "믿고 맡기는 사이 이상 필요",
+        "current_primary_stat_id": "STAT_CREATIVITY",
+        "current_primary_stat_label": "창의"
+      },
+      {
+        "activity_id": "ACT_LEARN_GUARD_PATROL_ROUTE",
+        "mode": "LEARN",
+        "owner_id": "NPC_GUARD",
+        "npc": "브나야",
+        "title": "경계·순찰 동선 배우기",
+        "current_primary_xp": 20,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 3,
+        "required_relation_stage": 2,
+        "required_evidence_id": null,
+        "lock_reason": "믿고 맡기는 사이 이상 필요",
+        "current_primary_stat_id": "STAT_AGILITY",
+        "current_primary_stat_label": "기민"
+      },
+      {
+        "activity_id": "ACT_LEARN_STOREKEEPER_LOGISTICS",
+        "mode": "LEARN",
+        "owner_id": "NPC_STOREKEEPER",
+        "npc": "요안나",
+        "title": "물류·장부 흐름 배우기",
+        "current_primary_xp": 20,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 3,
+        "required_relation_stage": 2,
+        "required_evidence_id": null,
+        "lock_reason": "믿고 맡기는 사이 이상 필요",
+        "current_primary_stat_id": "STAT_INTUITION",
+        "current_primary_stat_label": "예측"
+      },
+      {
+        "activity_id": "ACT_LEARN_COACHMAN_CART_ROUTE",
+        "mode": "LEARN",
+        "owner_id": "NPC_COACHMAN",
+        "npc": "가이오",
+        "title": "수레·길 판단 배우기",
+        "current_primary_xp": 20,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 3,
+        "required_relation_stage": 2,
+        "required_evidence_id": null,
+        "lock_reason": "믿고 맡기는 사이 이상 필요",
+        "current_primary_stat_id": "STAT_AGILITY",
+        "current_primary_stat_label": "기민"
+      },
+      {
+        "activity_id": "ACT_LEARN_MERCHANT_TRADE_JUDGMENT",
+        "mode": "LEARN",
+        "owner_id": "NPC_MERCHANT",
+        "npc": "루디아",
+        "title": "가격·교역 판단 배우기",
+        "current_primary_xp": 20,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 3,
+        "required_relation_stage": 2,
+        "required_evidence_id": null,
+        "lock_reason": "믿고 맡기는 사이 이상 필요",
+        "current_primary_stat_id": "STAT_INTUITION",
+        "current_primary_stat_label": "예측"
+      },
+      {
+        "activity_id": "ACT_LEARN_INSTRUCTOR_STAMINA_BASIC",
+        "mode": "LEARN",
+        "owner_id": "NPC_INSTRUCTOR",
+        "npc": "디도",
+        "title": "기초 체력훈련 배우기",
+        "current_primary_xp": 20,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 0,
+        "required_relation_stage": 0,
+        "required_evidence_id": null,
+        "lock_reason": "",
+        "current_primary_stat_id": "STAT_STAMINA",
+        "current_primary_stat_label": "체력"
+      },
+      {
+        "activity_id": "ACT_LEARN_HUNTER_READ_TRACKS",
+        "mode": "LEARN",
+        "owner_id": "NPC_HUNTER",
+        "npc": "에단",
+        "title": "흔적 읽기 배우기",
+        "current_primary_xp": 20,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 3,
+        "required_relation_stage": 2,
+        "required_evidence_id": null,
+        "lock_reason": "믿고 맡기는 사이 이상 필요",
+        "current_primary_stat_id": "STAT_OBSERVATION",
+        "current_primary_stat_label": "관찰"
+      },
+      {
+        "activity_id": "ACT_LEARN_INNKEEPER_GUEST_OPERATIONS",
+        "mode": "LEARN",
+        "owner_id": "NPC_INNKEEPER",
+        "npc": "마르다",
+        "title": "손님 응대·운영 배우기",
+        "current_primary_xp": 20,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 3,
+        "required_relation_stage": 2,
+        "required_evidence_id": null,
+        "lock_reason": "믿고 맡기는 사이 이상 필요",
+        "current_primary_stat_id": "STAT_EMPATHY",
+        "current_primary_stat_label": "공감"
+      },
+      {
+        "activity_id": "ACT_LEARN_MUSICIAN_COMPOSE_PERFORMANCE",
+        "mode": "LEARN",
+        "owner_id": "NPC_MUSICIAN",
+        "npc": "로다",
+        "title": "연주·이야기 구성 배우기",
+        "current_primary_xp": 20,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 3,
+        "required_relation_stage": 2,
+        "required_evidence_id": null,
+        "lock_reason": "믿고 맡기는 사이 이상 필요",
+        "current_primary_stat_id": "STAT_CREATIVITY",
+        "current_primary_stat_label": "창의"
+      },
+      {
+        "activity_id": "ACT_LEARN_SCRIBE_COMPARE_RECORDS",
+        "mode": "LEARN",
+        "owner_id": "NPC_SCRIBE",
+        "npc": "바룩",
+        "title": "기록 대조 배우기",
+        "current_primary_xp": 20,
+        "current_familiarity_gain_field": 1,
+        "requirement_kind": 3,
+        "required_relation_stage": 2,
+        "required_evidence_id": null,
+        "lock_reason": "믿고 맡기는 사이 이상 필요",
+        "current_primary_stat_id": "STAT_KNOWLEDGE",
+        "current_primary_stat_label": "지식"
+      }
+    ],
+    "friends": {
+      "names": [
+        "우리야",
+        "드보라",
+        "디모데"
+      ],
+      "canon_destinations": [
+        "수호자",
+        "치유자",
+        "개척자"
+      ],
+      "numerical_npc_affinity_excluded": true,
+      "tracking": [
+        "memoryTags",
+        "growthFlags"
+      ],
+      "rest_slots_cannot_be_added_to_13npc_direct_budget": true
+    }
+  },
+  "latest_root_operating_assumptions_not_user_adoption": {
+    "request_merge": "구 request칸을1:1로탐방칸에합침; 요청24XP와탐방24XP이중지급안함",
+    "handin": "귀환후/방문시추가슬롯0·별도XP0, 순차인계친밀2/3/4. 중간에제시됐던일괄+3은폐기.",
+    "basic_mentoring_fallback": "모든 실제 멘토의 초회방문 다음 반달부터40XP기초수업 신설은 계산용 개편 가정. 기존 Stage2수업/고급해금 완료를 의미하지 않음.",
+    "start_gold": 0,
+    "lesson_gold": 60,
+    "friend_rest_gold": 5,
+    "book_reserve_gold": 50,
+    "book_reserve_scope": "혼합 구매 예약비용. 실제 구매 장소·접근·계획 기회는 미검증.",
+    "affinity_rates": {
+      "visit": 4,
+      "work": 2,
+      "learn": 4,
+      "handin": [
+        2,
+        3,
+        4
+      ],
+      "scene_main": 2,
+      "birthday_or_return_main": 1,
+      "actual_coparticipant": 0.5
+    },
+    "proposed_curriculum_mapping": "신규40XP 커리큘럼의 주/보조스탯 분배는 개편 가정이며 현행 카드 주스탯을 그대로 복제한 표가 아님. current_primary_stat_id/label을 별도 보존."
+  },
+  "route_slot_audit": [
+    {
+      "file": "output/growth_redesign_20261020/routes/A_heavywork_numeric_schedule.csv",
+      "version": "A",
+      "profile": "heavywork",
+      "half_rows": 120,
+      "total_slots": 480,
+      "annual_slots": [
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "all_halves_four_actions": true,
+      "mode_counts": {
+        "work": 225,
+        "explore": 40,
+        "home": 75,
+        "train": 40,
+        "friend": 30,
+        "visit": 30,
+        "request": 30,
+        "learn": 10
+      },
+      "year_end_gold": [
+        352,
+        798,
+        1290,
+        1825,
+        2408
+      ],
+      "max_stored_energy_excess": -3,
+      "status": "CURRENT proposal resource witness with60G lessons"
+    },
+    {
+      "file": "output/growth_redesign_20261020/routes/A_life_numeric_schedule.csv",
+      "version": "A",
+      "profile": "life",
+      "half_rows": 120,
+      "total_slots": 480,
+      "annual_slots": [
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "all_halves_four_actions": true,
+      "mode_counts": {
+        "work": 110,
+        "train": 60,
+        "explore": 50,
+        "home": 90,
+        "visit": 60,
+        "friend": 60,
+        "request": 30,
+        "learn": 20
+      },
+      "year_end_gold": [
+        41,
+        91,
+        105,
+        80,
+        19
+      ],
+      "max_stored_energy_excess": -3,
+      "status": "CURRENT proposal resource witness with60G lessons"
+    },
+    {
+      "file": "output/growth_redesign_20261020/routes/A_normal_numeric_schedule.csv",
+      "version": "A",
+      "profile": "normal",
+      "half_rows": 120,
+      "total_slots": 480,
+      "annual_slots": [
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "all_halves_four_actions": true,
+      "mode_counts": {
+        "work": 125,
+        "train": 90,
+        "explore": 40,
+        "home": 80,
+        "visit": 50,
+        "friend": 40,
+        "request": 35,
+        "learn": 20
+      },
+      "year_end_gold": [
+        38,
+        88,
+        164,
+        265,
+        332
+      ],
+      "max_stored_energy_excess": -3,
+      "status": "CURRENT proposal resource witness with60G lessons"
+    },
+    {
+      "file": "output/growth_redesign_20261020/routes/A_story_numeric_schedule.csv",
+      "version": "A",
+      "profile": "story",
+      "half_rows": 120,
+      "total_slots": 480,
+      "annual_slots": [
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "all_halves_four_actions": true,
+      "mode_counts": {
+        "work": 100,
+        "visit": 80,
+        "friend": 80,
+        "home": 100,
+        "train": 40,
+        "explore": 40,
+        "request": 25,
+        "learn": 15
+      },
+      "year_end_gold": [
+        55,
+        120,
+        145,
+        130,
+        75
+      ],
+      "max_stored_energy_excess": -3,
+      "status": "CURRENT proposal resource witness with60G lessons"
+    },
+    {
+      "file": "output/growth_redesign_20261020/routes/A_tight_numeric_schedule.csv",
+      "version": "A",
+      "profile": "tight",
+      "half_rows": 120,
+      "total_slots": 480,
+      "annual_slots": [
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "all_halves_four_actions": true,
+      "mode_counts": {
+        "work": 100,
+        "train": 175,
+        "request": 65,
+        "home": 50,
+        "explore": 40,
+        "friend": 20,
+        "visit": 10,
+        "learn": 20
+      },
+      "year_end_gold": [
+        44,
+        77,
+        101,
+        115,
+        55
+      ],
+      "max_stored_energy_excess": -2,
+      "status": "CURRENT proposal resource witness with60G lessons"
+    },
+    {
+      "file": "output/growth_redesign_20261020/routes/B_heavywork_numeric_schedule.csv",
+      "version": "B",
+      "profile": "heavywork",
+      "half_rows": 120,
+      "total_slots": 480,
+      "annual_slots": [
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "all_halves_four_actions": true,
+      "mode_counts": {
+        "work": 225,
+        "explore": 40,
+        "home": 75,
+        "train": 40,
+        "visit": 30,
+        "request": 30,
+        "friend": 30,
+        "learn": 10
+      },
+      "year_end_gold": [
+        412,
+        918,
+        1470,
+        2065,
+        2708
+      ],
+      "max_stored_energy_excess": -3,
+      "status": "HISTORICAL alternative CSV; not a current60G witness; fee not self-described in CSV"
+    },
+    {
+      "file": "output/growth_redesign_20261020/routes/B_life_numeric_schedule.csv",
+      "version": "B",
+      "profile": "life",
+      "half_rows": 120,
+      "total_slots": 480,
+      "annual_slots": [
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "all_halves_four_actions": true,
+      "mode_counts": {
+        "work": 110,
+        "train": 60,
+        "explore": 50,
+        "home": 90,
+        "visit": 60,
+        "friend": 60,
+        "learn": 20,
+        "request": 30
+      },
+      "year_end_gold": [
+        41,
+        151,
+        285,
+        440,
+        619
+      ],
+      "max_stored_energy_excess": -3,
+      "status": "HISTORICAL alternative CSV; not a current60G witness; fee not self-described in CSV"
+    },
+    {
+      "file": "output/growth_redesign_20261020/routes/B_normal_numeric_schedule.csv",
+      "version": "B",
+      "profile": "normal",
+      "half_rows": 120,
+      "total_slots": 480,
+      "annual_slots": [
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "all_halves_four_actions": true,
+      "mode_counts": {
+        "work": 125,
+        "train": 90,
+        "explore": 40,
+        "home": 80,
+        "visit": 50,
+        "request": 35,
+        "friend": 40,
+        "learn": 20
+      },
+      "year_end_gold": [
+        98,
+        268,
+        464,
+        685,
+        932
+      ],
+      "max_stored_energy_excess": -3,
+      "status": "HISTORICAL alternative CSV; not a current60G witness; fee not self-described in CSV"
+    },
+    {
+      "file": "output/growth_redesign_20261020/routes/B_story_numeric_schedule.csv",
+      "version": "B",
+      "profile": "story",
+      "half_rows": 120,
+      "total_slots": 480,
+      "annual_slots": [
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "all_halves_four_actions": true,
+      "mode_counts": {
+        "work": 90,
+        "visit": 90,
+        "friend": 80,
+        "home": 100,
+        "train": 40,
+        "explore": 40,
+        "request": 25,
+        "learn": 15
+      },
+      "year_end_gold": [
+        1,
+        69,
+        157,
+        260,
+        383
+      ],
+      "max_stored_energy_excess": -13,
+      "status": "HISTORICAL alternative CSV; not a current60G witness; fee not self-described in CSV"
+    },
+    {
+      "file": "output/growth_redesign_20261020/routes/B_tight_numeric_schedule.csv",
+      "version": "B",
+      "profile": "tight",
+      "half_rows": 120,
+      "total_slots": 480,
+      "annual_slots": [
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "all_halves_four_actions": true,
+      "mode_counts": {
+        "work": 123,
+        "train": 165,
+        "home": 50,
+        "visit": 17,
+        "explore": 40,
+        "friend": 20,
+        "learn": 50,
+        "request": 15
+      },
+      "year_end_gold": [
+        69,
+        153,
+        190,
+        176,
+        93
+      ],
+      "max_stored_energy_excess": -3,
+      "status": "HISTORICAL alternative CSV; not a current60G witness; fee not self-described in CSV"
+    }
+  ],
+  "route_A_B_interpretation": {
+    "A": "현재 route_calculations.json의60G·고정XP안과 일치하는 모드 자원 예시",
+    "B": "현재 generator는A만생성한다. B CSV는구대안 잔존물. normal의마지막Gold+600은20수업×30G차와일치하고수업료30G안이최종제외됐다는문서는있으나CSV자체단가는기재되지않았다. B로현재60G안현금안전을증명하지않는다."
+  },
+  "resource_merge_support": {
+    "file": "resource_schedule_support.json",
+    "fixed_order_energy_violations": {
+      "normal": {
+        "invalid_halves": 3,
+        "max_excess": 5
+      },
+      "life": {
+        "invalid_halves": 2,
+        "max_excess": 5
+      },
+      "tight": {
+        "invalid_halves": 11,
+        "max_excess": 14
+      }
+    },
+    "resource_only_reschedule": {
+      "normal": {
+        "numeric_resource_example_found": true,
+        "year_end_gold": [
+          38,
+          88,
+          164,
+          265,
+          332
+        ],
+        "year_end_fatigue": [
+          0,
+          0,
+          0,
+          0,
+          22
+        ],
+        "max_fatigue": 43,
+        "prerequisite_book_budget_spent": true
+      },
+      "life": {
+        "numeric_resource_example_found": true,
+        "year_end_gold": [
+          41,
+          91,
+          105,
+          80,
+          19
+        ],
+        "year_end_fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_fatigue": 40,
+        "prerequisite_book_budget_spent": true
+      },
+      "tight": {
+        "numeric_resource_example_found": true,
+        "year_end_gold": [
+          44,
+          77,
+          101,
+          115,
+          55
+        ],
+        "year_end_fatigue": [
+          46,
+          23,
+          48,
+          23,
+          25
+        ],
+        "max_fatigue": 67,
+        "prerequisite_book_budget_spent": true
+      }
+    },
+    "original_named_affinity_replay": {
+      "resource_feasible_in_this_fixed_order": false,
+      "invalid_energy_half_count": 3,
+      "invalid_energy_halves": [
+        {
+          "year": 1,
+          "half": 23,
+          "energy_budget": 100,
+          "energy_used": 105,
+          "excess": 5
+        },
+        {
+          "year": 2,
+          "half": 2,
+          "energy_budget": 100,
+          "energy_used": 105,
+          "excess": 5
+        },
+        {
+          "year": 4,
+          "half": 6,
+          "energy_budget": 100,
+          "energy_used": 105,
+          "excess": 5
+        }
+      ],
+      "maximum_energy_excess": 5,
+      "negative_gold_action_count": 4,
+      "first_negative_gold_actions": [
+        {
+          "action": 60,
+          "year": 1,
+          "half": 15,
+          "mode": "learn",
+          "gold": -3
+        },
+        {
+          "action": 82,
+          "year": 1,
+          "half": 21,
+          "mode": "learn",
+          "gold": -3
+        },
+        {
+          "action": 83,
+          "year": 1,
+          "half": 21,
+          "mode": "visit",
+          "gold": -3
+        },
+        {
+          "action": 84,
+          "year": 1,
+          "half": 21,
+          "mode": "home",
+          "gold": -3
+        }
+      ],
+      "minimum_gold": -3,
+      "max_fatigue_including_each_action": 41,
+      "year_end_gold": [
+        28,
+        73,
+        142,
+        232,
+        288
+      ],
+      "year_end_fatigue": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "joint_verification": false
+  },
+  "affinity_previous_independent_model": {
+    "status": "PROPOSED affinity arithmetic, not applied",
+    "gain_options": {
+      "slow_integer": {
+        "visit": 3,
+        "work": 1,
+        "learn": 2,
+        "friend": 3
+      },
+      "middle_fractional": {
+        "visit": 3,
+        "work": 1.5,
+        "learn": 3,
+        "friend": 3
+      },
+      "six_target_integer": {
+        "visit": 4,
+        "work": 2,
+        "learn": 4,
+        "friend": 4
+      }
+    },
+    "initial_affinity": 0,
+    "initial_affinity_status": "모형초기0;런타임생성도0이지만온보딩+실제상호작용을반영한시작값은별도",
+    "mode_counts": {
+      "normal": {
+        "work": 125,
+        "train": 90,
+        "explore": 40,
+        "home": 80,
+        "visit": 50,
+        "friend": 40,
+        "request": 35,
+        "learn": 20
+      },
+      "tight": {
+        "work": 100,
+        "train": 175,
+        "request": 65,
+        "home": 50,
+        "explore": 40,
+        "friend": 20,
+        "visit": 10,
+        "learn": 20
+      },
+      "relation_plus10_visits": {
+        "work": 125,
+        "train": 80,
+        "explore": 40,
+        "home": 80,
+        "visit": 60,
+        "friend": 40,
+        "request": 35,
+        "learn": 20
+      }
+    },
+    "scene_occurrences": {
+      "festival": 5,
+      "season": 20,
+      "core": 18,
+      "birthday": 5,
+      "return": 6
+    },
+    "scene_rows": 54,
+    "scene_affinity_by_npc": {
+      "이드로": 10.5,
+      "가이오": 8.0,
+      "뵈뵈": 8.0,
+      "브나야": 8.5,
+      "바룩": 11.0,
+      "요안나": 7.0,
+      "루디아": 6.0,
+      "마르다": 5.5,
+      "후람": 8.0,
+      "다비다": 5.5,
+      "디도": 3.5,
+      "에단": 6.0,
+      "로다": 6.0
+    },
+    "normal_chronological_witness": {
+      "cards": [
+        "뵈뵈",
+        "바룩",
+        "요안나",
+        "브나야",
+        "가이오",
+        "이드로"
+      ],
+      "card_count": 6,
+      "expected_target_cards": [
+        "가이오",
+        "바룩",
+        "뵈뵈",
+        "브나야",
+        "요안나",
+        "이드로"
+      ],
+      "all_target_cards_reached": true,
+      "final_affinities": {
+        "이드로": 100,
+        "가이오": 100,
+        "뵈뵈": 100,
+        "브나야": 100,
+        "바룩": 100,
+        "요안나": 100,
+        "루디아": 6.0,
+        "마르다": 5.5,
+        "후람": 8.0,
+        "다비다": 5.5,
+        "디도": 3.5,
+        "에단": 6.0,
+        "로다": 6.0
+      },
+      "final_stars": {
+        "이드로": 3,
+        "가이오": 3,
+        "뵈뵈": 3,
+        "브나야": 3,
+        "바룩": 3,
+        "요안나": 3,
+        "루디아": 0,
+        "마르다": 0,
+        "후람": 0,
+        "다비다": 0,
+        "디도": 0,
+        "에단": 0,
+        "로다": 0
+      },
+      "first_gate_arrivals": [
+        {
+          "action": 130,
+          "npc": "브나야",
+          "gate": 30
+        },
+        {
+          "action": 144,
+          "npc": "요안나",
+          "gate": 30
+        },
+        {
+          "action": 145,
+          "npc": "바룩",
+          "gate": 30
+        },
+        {
+          "action": 146,
+          "npc": "뵈뵈",
+          "gate": 30
+        },
+        {
+          "action": 150,
+          "npc": "가이오",
+          "gate": 30
+        },
+        {
+          "action": 158,
+          "npc": "이드로",
+          "gate": 30
+        },
+        {
+          "action": 278,
+          "npc": "브나야",
+          "gate": 60
+        },
+        {
+          "action": 285,
+          "npc": "요안나",
+          "gate": 60
+        },
+        {
+          "action": 289,
+          "npc": "뵈뵈",
+          "gate": 60
+        },
+        {
+          "action": 293,
+          "npc": "바룩",
+          "gate": 60
+        },
+        {
+          "action": 294,
+          "npc": "이드로",
+          "gate": 60
+        },
+        {
+          "action": 303,
+          "npc": "가이오",
+          "gate": 60
+        },
+        {
+          "action": 401,
+          "npc": "뵈뵈",
+          "gate": 90
+        },
+        {
+          "action": 405,
+          "npc": "바룩",
+          "gate": 90
+        },
+        {
+          "action": 426,
+          "npc": "이드로",
+          "gate": 90
+        },
+        {
+          "action": 434,
+          "npc": "요안나",
+          "gate": 90
+        },
+        {
+          "action": 435,
+          "npc": "가이오",
+          "gate": 90
+        },
+        {
+          "action": 445,
+          "npc": "브나야",
+          "gate": 90
+        }
+      ],
+      "quest_handins": [
+        {
+          "action": 131,
+          "npc": "브나야",
+          "stage": 1,
+          "affinity_before": 31.0,
+          "affinity_after": 33.0
+        },
+        {
+          "action": 151,
+          "npc": "뵈뵈",
+          "stage": 1,
+          "affinity_before": 30.5,
+          "affinity_after": 32.5
+        },
+        {
+          "action": 151,
+          "npc": "바룩",
+          "stage": 1,
+          "affinity_before": 30.0,
+          "affinity_after": 32.0
+        },
+        {
+          "action": 151,
+          "npc": "요안나",
+          "stage": 1,
+          "affinity_before": 31.5,
+          "affinity_after": 33.5
+        },
+        {
+          "action": 159,
+          "npc": "이드로",
+          "stage": 1,
+          "affinity_before": 33.5,
+          "affinity_after": 35.5
+        },
+        {
+          "action": 163,
+          "npc": "가이오",
+          "stage": 1,
+          "affinity_before": 31.5,
+          "affinity_after": 33.5
+        },
+        {
+          "action": 284,
+          "npc": "브나야",
+          "stage": 2,
+          "affinity_before": 62.5,
+          "affinity_after": 65.5
+        },
+        {
+          "action": 291,
+          "npc": "요안나",
+          "stage": 2,
+          "affinity_before": 60.5,
+          "affinity_after": 63.5
+        },
+        {
+          "action": 295,
+          "npc": "뵈뵈",
+          "stage": 2,
+          "affinity_before": 61.0,
+          "affinity_after": 64.0
+        },
+        {
+          "action": 312,
+          "npc": "가이오",
+          "stage": 2,
+          "affinity_before": 63.5,
+          "affinity_after": 66.5
+        },
+        {
+          "action": 320,
+          "npc": "이드로",
+          "stage": 2,
+          "affinity_before": 65.5,
+          "affinity_after": 68.5
+        },
+        {
+          "action": 327,
+          "npc": "바룩",
+          "stage": 2,
+          "affinity_before": 70.5,
+          "affinity_after": 73.5
+        },
+        {
+          "action": 403,
+          "npc": "뵈뵈",
+          "stage": 3,
+          "affinity_before": 91.0,
+          "affinity_after": 95.0
+        },
+        {
+          "action": 415,
+          "npc": "바룩",
+          "stage": 3,
+          "affinity_before": 93.5,
+          "affinity_after": 97.5
+        },
+        {
+          "action": 427,
+          "npc": "이드로",
+          "stage": 3,
+          "affinity_before": 91.5,
+          "affinity_after": 95.5
+        },
+        {
+          "action": 440,
+          "npc": "가이오",
+          "stage": 3,
+          "affinity_before": 93.0,
+          "affinity_after": 97.0
+        },
+        {
+          "action": 446,
+          "npc": "브나야",
+          "stage": 3,
+          "affinity_before": 93.5,
+          "affinity_after": 97.5
+        },
+        {
+          "action": 447,
+          "npc": "요안나",
+          "stage": 3,
+          "affinity_before": 91.5,
+          "affinity_after": 95.5
+        }
+      ]
+    },
+    "normal_allocation": [
+      {
+        "npc": "이드로",
+        "visit": 21,
+        "work": 0,
+        "learn": 0,
+        "event_affinity": 10.5,
+        "direct_affinity": 84,
+        "quest_stages_completed": [
+          1,
+          2,
+          3
+        ],
+        "final_affinity": 100,
+        "card": true
+      },
+      {
+        "npc": "가이오",
+        "visit": 21,
+        "work": 0,
+        "learn": 0,
+        "event_affinity": 8.0,
+        "direct_affinity": 84,
+        "quest_stages_completed": [
+          1,
+          2,
+          3
+        ],
+        "final_affinity": 100,
+        "card": true
+      },
+      {
+        "npc": "뵈뵈",
+        "visit": 0,
+        "work": 57,
+        "learn": 0,
+        "event_affinity": 8.0,
+        "direct_affinity": 114,
+        "quest_stages_completed": [
+          1,
+          2,
+          3
+        ],
+        "final_affinity": 100,
+        "card": true
+      },
+      {
+        "npc": "브나야",
+        "visit": 8,
+        "work": 0,
+        "learn": 13,
+        "event_affinity": 8.5,
+        "direct_affinity": 84,
+        "quest_stages_completed": [
+          1,
+          2,
+          3
+        ],
+        "final_affinity": 100,
+        "card": true
+      },
+      {
+        "npc": "바룩",
+        "visit": 0,
+        "work": 40,
+        "learn": 0,
+        "event_affinity": 11.0,
+        "direct_affinity": 80,
+        "quest_stages_completed": [
+          1,
+          2,
+          3
+        ],
+        "final_affinity": 100,
+        "card": true
+      },
+      {
+        "npc": "요안나",
+        "visit": 0,
+        "work": 28,
+        "learn": 7,
+        "event_affinity": 7.0,
+        "direct_affinity": 84,
+        "quest_stages_completed": [
+          1,
+          2,
+          3
+        ],
+        "final_affinity": 100,
+        "card": true
+      },
+      {
+        "npc": "루디아",
+        "visit": 0,
+        "work": 0,
+        "learn": 0,
+        "event_affinity": 6.0,
+        "direct_affinity": 0,
+        "quest_stages_completed": [],
+        "final_affinity": 6.0,
+        "card": false
+      },
+      {
+        "npc": "마르다",
+        "visit": 0,
+        "work": 0,
+        "learn": 0,
+        "event_affinity": 5.5,
+        "direct_affinity": 0,
+        "quest_stages_completed": [],
+        "final_affinity": 5.5,
+        "card": false
+      },
+      {
+        "npc": "후람",
+        "visit": 0,
+        "work": 0,
+        "learn": 0,
+        "event_affinity": 8.0,
+        "direct_affinity": 0,
+        "quest_stages_completed": [],
+        "final_affinity": 8.0,
+        "card": false
+      },
+      {
+        "npc": "다비다",
+        "visit": 0,
+        "work": 0,
+        "learn": 0,
+        "event_affinity": 5.5,
+        "direct_affinity": 0,
+        "quest_stages_completed": [],
+        "final_affinity": 5.5,
+        "card": false
+      },
+      {
+        "npc": "디도",
+        "visit": 0,
+        "work": 0,
+        "learn": 0,
+        "event_affinity": 3.5,
+        "direct_affinity": 0,
+        "quest_stages_completed": [],
+        "final_affinity": 3.5,
+        "card": false
+      },
+      {
+        "npc": "에단",
+        "visit": 0,
+        "work": 0,
+        "learn": 0,
+        "event_affinity": 6.0,
+        "direct_affinity": 0,
+        "quest_stages_completed": [],
+        "final_affinity": 6.0,
+        "card": false
+      },
+      {
+        "npc": "로다",
+        "visit": 0,
+        "work": 0,
+        "learn": 0,
+        "event_affinity": 6.0,
+        "direct_affinity": 0,
+        "quest_stages_completed": [],
+        "final_affinity": 6.0,
+        "card": false
+      }
+    ],
+    "soft_target_not_cap": true,
+    "normal_7th_card_extra_visits": 14,
+    "tight_6_cards_extra_visits": 45,
+    "tight_7_cards_extra_visits": 66,
+    "extra_visit_stat_xp_opportunity_cost_each": 16,
+    "limitations": [
+      "Initial affinity0 is a proposal;5/10 are sensitivity cases, not source facts.",
+      "Scene casts and every gain are new assumptions. Actual18core/20season/fivefestivals/fivebirthdays/sixreturns are occurrence budgets; exact actor exposure is not yet locked.",
+      "Every relationship NPC participating in the shared scene receives points, including non-speaking participants. Offscene residents do not. Casts are explicit assumptions, not a restriction on quiet NPCs.",
+      "One scene awards once per participating NPC; do not duplicate it because multiple UI labels refer to the same interaction.",
+      "The aggregate MILP is a final-budget upper-bound model. The chronological witness separately tests actual gate-before-hand-in ordering on one resource-mode sequence.",
+      "Quest gathering uses normalized fixed-route demands and assumes successful exploration. Six optional NPC-personal events are not prepaid in the base scene catalog; the six Return scenes are included explicitly.",
+      "Visit all13/work existing8/learn existing12 provider eligibility is enforced, but unlock dates, energy/fatigue after new exploration costs, combat interruption and actual NPC wages are unvalidated.",
+      "Extra visits replace self-training one for one: each costs16statXP plus the changed action-resource effects. They are not free additional activities.",
+      "No hard six-person cap is imposed. A maximum from one allocation/gain/exposure scenario does not prove a global six-person limit.",
+      "All thirteen at100 requires distribution per NPC, not simply1300total points; likewise600total never by itself proves six cards."
+    ]
+  },
+  "six_npc_path_with_all13_first_visits_proposal": {
+    "status": "新규 정적 배분 후보. 기존 단가·기존54장면 샘플만 재사용. 실제 경제/해금/의뢰수집/시간순서/성장 동시 경로 미검증.",
+    "target_rows": [
+      {
+        "npc": "이드로",
+        "visit": 21,
+        "work": 0,
+        "learn": 0,
+        "direct_affinity": 84,
+        "sample_scene_affinity": 10.5,
+        "conditional_quest_handin_affinity": 9,
+        "raw_sum": 103.5,
+        "model_clipped_final": 100
+      },
+      {
+        "npc": "가이오",
+        "visit": 18,
+        "work": 0,
+        "learn": 3,
+        "direct_affinity": 84,
+        "sample_scene_affinity": 8.0,
+        "conditional_quest_handin_affinity": 9,
+        "raw_sum": 101.0,
+        "model_clipped_final": 100
+      },
+      {
+        "npc": "뵈뵈",
+        "visit": 1,
+        "work": 40,
+        "learn": 0,
+        "direct_affinity": 84,
+        "sample_scene_affinity": 8.0,
+        "conditional_quest_handin_affinity": 9,
+        "raw_sum": 101.0,
+        "model_clipped_final": 100
+      },
+      {
+        "npc": "바룩",
+        "visit": 1,
+        "work": 38,
+        "learn": 0,
+        "direct_affinity": 80,
+        "sample_scene_affinity": 11.0,
+        "conditional_quest_handin_affinity": 9,
+        "raw_sum": 100.0,
+        "model_clipped_final": 100
+      },
+      {
+        "npc": "요안나",
+        "visit": 1,
+        "work": 22,
+        "learn": 9,
+        "direct_affinity": 84,
+        "sample_scene_affinity": 7.0,
+        "conditional_quest_handin_affinity": 9,
+        "raw_sum": 100.0,
+        "model_clipped_final": 100
+      },
+      {
+        "npc": "루디아",
+        "visit": 1,
+        "work": 25,
+        "learn": 8,
+        "direct_affinity": 86,
+        "sample_scene_affinity": 6.0,
+        "conditional_quest_handin_affinity": 9,
+        "raw_sum": 101.0,
+        "model_clipped_final": 100
+      }
+    ],
+    "other_first_visits": [
+      "브나야",
+      "마르다",
+      "후람",
+      "다비다",
+      "디도",
+      "에단",
+      "로다"
+    ],
+    "other_first_visit_count_each": 1,
+    "totals": {
+      "visit": 50,
+      "work": 125,
+      "learn": 20,
+      "direct_activity_slots": 195
+    },
+    "planned_complete_quests_for_six": 18,
+    "all39_completed_claim": false,
+    "chronological_conditions": [
+      "각 NPC 실제 초회 방문을 해당 일/수업보다 앞선 반달에 배치",
+      "현재Stage2수업을 그대로쓴다면유효Trust증거까지충족;기초수업신설안은별도태그",
+      "30/60/90도달후에만의뢰수집을시작하고이전단계물품인계를완료",
+      "신규탐방지역도달·전투·잔여반달기절스킵반영",
+      "실제캐스트딕셔너리에없는추가NPC동석친밀을만들지않음"
+    ],
+    "no_hard_six_cap": true
+  },
+  "event_inputs": {
+    "current_occurrences": {
+      "core": 20,
+      "seasonal": 20,
+      "festival": 5,
+      "birthday": 5,
+      "return_range": [
+        6,
+        8
+      ],
+      "calendar_combat_range": [
+        6,
+        10
+      ]
+    },
+    "return_starts_year": 2,
+    "calendar_combat_starts_year": 3,
+    "calendar_combat_not_a_limit_on_exploration_battles": true,
+    "occurrence_source": "14-1 / 14-14 현행 정본",
+    "old_affinity_sample_core_count": 18,
+    "core19_20_affinity": "실제함께있는마을NPC는사용자원칙에따라대상.0XP와0친밀을동일시하지않음.",
+    "full_occurrence_sum_with6return_excludingcalendarcombat": 56,
+    "full_occurrence_sum_with8return_excludingcalendarcombat": 58,
+    "counts_are_not_distinct_reward_scenes_if_events_merged": true,
+    "fixed_event_casts_status": "기존54샘플은새로운장면배역가정;원고정본cast아님.딕셔너리에등재한직접참여자외추가동석보상금지.",
+    "calendar_rules": [
+      "Core는계절당1회·C01첫해5월후반약24활동후",
+      "생일월일고정·FullScene추가슬롯없음",
+      "새봄대축제와생일병합가능·동일장면친밀중복지급금지",
+      "Core→Season→Return→CalendarCombat배치;실제날짜·생일예약충돌을무시한선지급금지"
+    ],
+    "event_xp_proposal": {
+      "core_C01_C18": {
+        "count": 18,
+        "xp_each": 30,
+        "total": 540
+      },
+      "core_C19_C20": {
+        "count": 2,
+        "xp_each": 0,
+        "total": 0
+      },
+      "seasonal": {
+        "count": 20,
+        "xp_each": 12,
+        "total": 240
+      },
+      "festival": {
+        "count": 5,
+        "xp_each": 12,
+        "total": 60,
+        "one_award_for_whole_festival": true,
+        "no_rank_bonus": true
+      },
+      "return": {
+        "count": 6,
+        "xp_each": 15,
+        "total": 90,
+        "extra_two_return_scenes_max": 30
+      },
+      "friend_growth": {
+        "count": 9,
+        "xp_each": 20,
+        "total": 180
+      },
+      "npc_relationship_action": {
+        "count": 6,
+        "xp_each": 15,
+        "total": 90
+      },
+      "birthday": {
+        "count": 5,
+        "xp_each": 0,
+        "total": 0
+      },
+      "total_assuming_listed_events": 1200,
+      "baseline_listed_event_budget": 930,
+      "conditional_friend_and_npc_budget": 270,
+      "maximum_with_8_returns": 1230,
+      "example_annual_counts": {
+        "core_C01_C18": [
+          4,
+          4,
+          4,
+          4,
+          2
+        ],
+        "seasonal": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "festival": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "return": [
+          0,
+          2,
+          1,
+          2,
+          1
+        ],
+        "friend_growth": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "npc_relationship": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "baseline_annual_xp": [
+        180,
+        210,
+        195,
+        210,
+        135
+      ],
+      "conditional_annual_xp": [
+        70,
+        55,
+        55,
+        55,
+        35
+      ],
+      "example_annual_xp": [
+        250,
+        265,
+        250,
+        265,
+        170
+      ],
+      "no_extra_activity_slots": true,
+      "first_festival_pre_event_xp_test": 0
+    },
+    "event_xp_current_implementation": "기존 growth_review 캐시는Core18개의RewardPolicy NONE을기록한다. 이번 감사는20개Core의최신실행보상전체를재실사하지않았으므로그캐시를모든현재런타임의증명으로확대하지않는다. 신규930/1200예산은개편제안이며일괄연초자동XP지급이아님.",
+    "duplicate_90xp_watch": "1,200의NPC관계6×15=90이같은fetch인계라면0별도XP정책과중복.별개실제행동사건6개가없으면유지하지않음.기본930+친구180=1,110은그조건의예산참조."
+  },
+  "notion_sources": [
+    {
+      "title": "14-1 Macro Calendar v0.4 LOCKED",
+      "url": "https://app.notion.com/p/3d75072731a78112825ff35ff732240c",
+      "fetch_requested_date": "2026-10-20",
+      "source_as_of": "2026-10-05T13:47:30.582Z"
+    },
+    {
+      "title": "07 우리야·드보라·디모데 성장서사",
+      "url": "https://app.notion.com/p/3d65072731a7810fb5bde8abc58cb8b2",
+      "fetch_requested_date": "2026-10-20",
+      "source_as_of": "2026-09-09T12:14:16.061Z"
+    },
+    {
+      "title": "14-14 CURRENT World Integration OWNER APPROVED",
+      "url": "https://app.notion.com/p/3f05072731a78175968ccaf02fcc69d7",
+      "fetch_requested_date": "2026-10-20",
+      "source_as_of": "2026-10-05T14:00:36.633Z"
+    },
+    {
+      "title": "탐방·친밀계산 기록",
+      "url": "https://app.notion.com/p/3ff5072731a78198ac9ed76ef9a72595",
+      "evidence": "local notion_receipt explicitly says4/2/4 and event gains not adopted tuning"
+    },
+    {
+      "title": "39개물품조달 신뢰의뢰",
+      "url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de",
+      "evidence": "local notion_receipt; old encounter probabilities superseded byv5-v7 and not reused"
+    }
+  ],
+  "source_sha256": {
+    "N:/개인/0게임개발/UDT3/output/growth_redesign_20261020/routes/calculate_routes.py": "7ad20812be023152be2c64e3b8d3163a6ee6ea5f7c571f73fa6156539b2dee69",
+    "N:/개인/0게임개발/UDT3/output/growth_redesign_20261020/routes/route_calculations.json": "0417221c11a0f330deea49502a57e5ad1340e1e796d6c35541338295d1f51432",
+    "N:/개인/0게임개발/UDT3/output/exploration_affinity_v2_20261020/affinity_calculations.json": "2750610e9a0b2a674d915eeb6297f04af1fd0852b6eb2c73ffba5460ac3be99f",
+    "N:/개인/0게임개발/UDT3/output/exploration_affinity_v2_20261020/affinity_normal_witness.csv": "2e53d5d6bcc89a4e43401889f3287aba000d18b9e21fc32f40d6cb275626de62",
+    "N:/개인/0게임개발/UDT3/output/exploration_affinity_v2_20261020/notion_receipt.json": "0e3b8066f7d0e7789c38ae0911f7296a5286e34751989eeca1ad998532a9faf4",
+    "N:/개인/0게임개발/UDT3/output/trust_quests_20261020/trust_rules.json": "c78d6848bc3c64ae4217b6b0e88b0486530aa3c1ded12dfe7aba04eb79afd1b4",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Data/System/ActivityPlanCatalog.asset": "3f73d2c8d1c62f3a8d765465c650c79e6195ec830af7a245f4541b8c87f30c3d",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Data/System/LifeResources_Prototype.asset": "09f86ad0f68f89904ec21162d911291d408e1f0de6422c76394c4d802fd394a5",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/ActivityAccessEvaluator.cs": "217a7a3fdf2d2fb329a8ac08eb9096c8ee862d94e5107deef7f83d4343914713",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/ActivityResourceRules.cs": "7f9009cb070b2f720822966b2553eea70b85c98ae71352fdb861ac23475d552e",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/State/NPCRelationState.cs": "0012baedf60633951b3901309ffbf2b69ffeaee28f7f11442bef12ae492b0459",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/LifeCalendar.cs": "dee8e4000022833bd0ba19f0495f24d87b0e6479ccea6667d832eafb87f1010a",
+    "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Data/System/NpcPresentationMedia.asset": "186b3b785560706528cbb080da8138bd57c412e2ba4e4d104576d4d6389ab0c5"
+  },
+  "remaining_joint_verification": [
+    "모드·NPC/작업/수업·캐스트·의뢰단계·지역·실제날짜가붙은동일480행재생",
+    "실제NPC임금·피로·초기접근·초회방문다음반달해금·수업Stage/신규기초수업표시",
+    "정확한이벤트동석·30/60/90순차인계·친밀100시점과카드획득을최종능력분포와동시에검증",
+    "탐방시간·도달·자동획득·전투후퇴/기절이예정활동과인계시점을바꾸는효과",
+    "능력상한XP폐기·사건XP중복방지·소모품과선택구매를포함한현금흐름"
+  ],
+  "files_modified_scope": [
+    "life_affinity_economy_audit.json",
+    "life_affinity_economy_notes.md",
+    "resource_schedule_support.py",
+    "resource_schedule_support.json"
+  ],
+  "unity_modified": false,
+  "notion_modified": false
+}

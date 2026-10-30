@@ -1,0 +1,58 @@
+{
+  "status": "PLAN_NOT_VISUAL_PASS",
+  "secondCandidateEligibility": {
+    "manifestFile": "background-import-manifest.json",
+    "exactFiles": 35,
+    "root": "Assets/_UDT3/Art/BG/",
+    "importedBefore": [
+      1672,
+      941
+    ],
+    "requiredAfter": [
+      1024,
+      576
+    ],
+    "pathSourceHashGuidPinned": true,
+    "allOtherAssetsUntouched": true
+  },
+  "changedAspectRatioPercent": 0.05316321105792721,
+  "memoryIllustration": {
+    "warning": "Theoretical GPU block payload only; not download size and not a measured browser budget",
+    "oneRGBA32_1672x941_bytes": 6293408,
+    "oneDXT1_1024x576_bytes": 294912,
+    "oneDXT5_1024x576_bytes": 589824,
+    "backgroundCount": 35
+  },
+  "visualVerification": {
+    "compare": "Published baseline screenshot versus actual optimized browser-rendered scene at same1280x720 viewport; original source PNG alone cannot show importer loss",
+    "mustInspect": [
+      "Title logo and menu Korean letters",
+      "Worldmap Foreground and location labels: protected source/.meta identical",
+      "Prologue winter background and portrait alpha on dark and light areas",
+      "Spring home background at display size, thin book/wood/curtain edges",
+      "Huram and Idro portraits: thin outline and transparent hair edges",
+      "Anonymous activity illustrations: thin navy contours, highcontrast details",
+      "Dialogue/TMP Korean font legibility, glyphs and UNDERLAY after WebGL material keyword serialization"
+    ],
+    "failExamples": [
+      "Transparent black/dark halo around portrait",
+      "Missing or boxed Hangul glyph",
+      "Unexpected aspect ratio or cropping",
+      "Visible 4x4 block artifacts at normal play scale",
+      "Softness that obscures scene detail important for selecting UI objects"
+    ],
+    "doesNotVerify": [
+      "Actual network size or transfer timing",
+      "Mobile fallback/performance",
+      "Scene transition behavior",
+      "Fonts solely from PNG/meta equality"
+    ]
+  },
+  "fontAudit": {
+    "filesChecked": 157,
+    "byteIdenticalFiles": 140,
+    "embeddedAtlasFilesChecked": 36,
+    "allEmbeddedTextureBlocksEqual": true,
+    "knownDifference": "17 SDF.asset serialized differences include unsigned glyph-ID u suffix and material UNDERLAY keyword valid/invalid list migration; optimizer does not modify SDF assets"
+  }
+}

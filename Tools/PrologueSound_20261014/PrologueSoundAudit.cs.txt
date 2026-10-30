@@ -1,0 +1,43 @@
+using System;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UDT3.UI;
+namespace UDT3.EditorTools {
+[InitializeOnLoad] public static class PrologueSoundAudit {
+ const string Key="UDT3.SoundAudit";
+ static PrologueSoundAudit(){if(SessionState.GetBool(Key,false))EditorApplication.update+=Tick;}
+ static void Check(bool ok,string s){if(!ok)throw new Exception(s);}
+ static FieldInfo F(string s)=>typeof(PrologueScreenView).GetField(s,BindingFlags.NonPublic|BindingFlags.Instance);
+ public static void Execute(){
+  Check(Application.companyName=="UDT3_PrologueAudit","Clone only");
+  var ids=AssetDatabase.FindAssets("t:AudioClip",new[]{"Assets/_UDT3"});Check(ids.Length>0,"Need test clip");
+  var clip=AssetDatabase.LoadAssetAtPath<AudioClip>(AssetDatabase.GUIDToAssetPath(ids[0]));
+  var book=Resources.Load<PrologueManuscript>("Prologue/ReturnDayContent");
+  book.pages[0].continuations=new[]{"추가 문장"};book.pages[0].sounds=new[]{new PrologueScreenView.SoundCue{clip=clip,volume=.4f,delay=.1f},new PrologueScreenView.SoundCue{clip=clip,volume=.2f,delay=30}};
+  var so=new SerializedObject(book);var page=so.FindProperty("pages").GetArrayElementAtIndex(0);
+  var swap=typeof(PrologueManuscriptEditor).GetMethod("SwapReading",BindingFlags.NonPublic|BindingFlags.Static);
+  swap.Invoke(null,new object[]{page,0,1});so.ApplyModifiedProperties();Check(book.pages[0].sounds[0].delay==30,"Sound did not follow text");
+  so.Update();swap.Invoke(null,new object[]{so.FindProperty("pages").GetArrayElementAtIndex(0),0,1});so.ApplyModifiedProperties();
+  book.pages[0].sounds[0].delay=-1;Check(book.ValidationError()!=null,"Negative delay accepted");book.pages[0].sounds[0].delay=.1f;
+  EditorUtility.SetDirty(book);AssetDatabase.SaveAssets();
+  SessionState.SetBool(Key,true);SessionState.SetInt(Key+"stage",0);SessionState.SetFloat(Key+"time",(float)EditorApplication.timeSinceStartup);
+  EditorSceneManager.playModeStartScene=AssetDatabase.LoadAssetAtPath<SceneAsset>(FlowSceneController.ScenePath(GameFlowScreen.Prologue));EditorApplication.update+=Tick;EditorApplication.EnterPlaymode();
+ }
+ static void Tick(){try{
+  if(EditorApplication.timeSinceStartup-SessionState.GetFloat(Key+"time",0)>120)throw new Exception("Timeout");
+  if(!EditorApplication.isPlaying)return;
+  var v=UnityEngine.Object.FindAnyObjectByType<PrologueScreenView>();if(v==null||v.PageCount==0)return;
+  var source=(AudioSource)F("soundSource").GetValue(v);
+  if(SessionState.GetInt(Key+"stage",0)==0){Check(!source.playOnAwake&&!source.loop&&source.spatialBlend==0,"Source settings");SessionState.SetInt(Key+"stage",1);return;}
+  if(F("pendingSound").GetValue(v)!=null)return;
+  Check(source.clip!=null,"Scheduled clip not assigned");Check(Mathf.Approximately(source.volume,.4f*FlowSession.Get().effectsVolume),"Volume setting ignored");
+  for(int i=0;i<5;i++)typeof(PrologueScreenView).GetMethod("PaintText",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(v,null);
+  Check(F("pendingSound").GetValue(v)==null,"Text paint rescheduled audio");
+  F("visible").SetValue(v,10000f);v.Advance();Check(F("pendingSound").GetValue(v)!=null,"Second cue not scheduled");
+  F("visible").SetValue(v,10000f);v.Advance();Check(v.PageIndex==1,"Page transition");Check(F("pendingSound").GetValue(v)==null,"Stale delayed sound survived page");
+  v.enabled=false;Check(F("pendingSound").GetValue(v)==null,"Disable left pending sound");
+  SessionState.SetBool(Key,false);Debug.Log("PROLOGUE SOUND PASS | ClipLoad | Delay | Volume | NoPaintReplay | CancelOnAdvance | DisableCleanup | SoundFollowsReorder | InvalidDelayGuard");EditorApplication.Exit(0);
+ }catch(Exception e){SessionState.SetBool(Key,false);Debug.LogException(e);EditorApplication.Exit(1);}}
+}}

@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_HUNTER_STAGE0_ROUTINE_C",
+  "npcId": "NPC_HUNTER",
+  "activityId": "ACT_VISIT_HUNTER",
+  "openingNodeId": "N_HUNTER_STAGE0_ROUTINE_C_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_HUNTER_FIRST_VISIT",
+  "situationTitle": "필요한 것만",
+  "situationText": "[사용 조건]\n현재 목적지에 맞는 야외 장비를 준비하는 평상시. 필요한 귀환 장비는 제외하지 않는다.\n에단이 펼친 장비 중 오늘 가져갈 것을 골라놓는다.\n이것만.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_C_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "에단이 펼친 장비 중 오늘 가져갈 것을 골라놓는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HUNTER",
+          "speakerLabel": "에단",
+          "text": "이것만."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_C_CHOICE"
+    },
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_C_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_HUNTER_STAGE0_ROUTINE_C_OPTION_01",
+          "text": "가벼워야 오래 걸을 수 있겠어요.",
+          "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_C_REPLY_01"
+        },
+        {
+          "choiceId": "CH_HUNTER_STAGE0_ROUTINE_C_OPTION_02",
+          "text": "안 쓰고 돌아오는 물건도 있죠?",
+          "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_C_REPLY_02"
+        },
+        {
+          "choiceId": "CH_HUNTER_STAGE0_ROUTINE_C_OPTION_03",
+          "text": "정리하는 손이 익숙해 보여요.",
+          "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_C_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_C_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "가벼워야 오래 걸을 수 있겠어요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HUNTER",
+          "speakerLabel": "에단",
+          "text": "돌아올 것도."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "귀환에 필요한 장비는 빼지 않는다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_C_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "안 쓰고 돌아오는 물건도 있죠?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HUNTER",
+          "speakerLabel": "에단",
+          "text": "예비."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_C_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "정리하는 손이 익숙해 보여요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HUNTER",
+          "speakerLabel": "에단",
+          "text": "익숙해서."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "그러면서도 도구 수를 다시 짚는다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_C_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "에단이 고른 장비를 제자리에 넣는다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "ETHAN-S0C",
+    "sourceTextSha256": "534aa46d65df5e830ee095e382f4fd4319a2133291a12bce2b60edd14d8d1b8e",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

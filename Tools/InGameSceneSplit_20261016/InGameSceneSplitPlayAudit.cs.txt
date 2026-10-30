@@ -1,0 +1,358 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UDT3.Core;
+using UDT3.DebugTools;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+
+namespace UDT3.EditorTools
+{
+    // Copy this file only into the disposable project's Scripts/Editor.
+    // This covers the actual additive scene bridge and a real Play restart.
+    // Run SceneFlowFullRouteAudit separately for the complete C01/demo route.
+    [InitializeOnLoad]
+    public static class InGameSceneSplitPlayAudit
+    {
+        private const string Key = "UDT3.InGameSceneSplitPlay.";
+        private const string Folder = "D:/unity/project/UDT3/UDT3/Tools/InGameSceneSplit_20261016/";
+        private const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+        private static readonly string[] Protected = {
+            "Assets/_UDT3/Scenes/GameFlow/03_Prologue.unity",
+            "Assets/_UDT3/Resources/Prologue/ReturnDayContent.asset",
+            "Assets/_UDT3/Resources/FlowOnboarding/ChiefOnboarding.json"
+        };
+        private static readonly Stack<IEnumerator> steps = new Stack<IEnumerator>();
+        private static string error;
+        private static bool Active => SessionState.GetBool(Key + "Active", false);
+        private static int Stage { get => SessionState.GetInt(Key + "Stage", 0); set => SessionState.SetInt(Key + "Stage", value); }
+        private static double Now => Time.realtimeSinceStartupAsDouble;
+        private static string SavePath => FlowSceneController.SavePath;
+        private static string[] PresentationPaths => Enum.GetValues(typeof(InGameScreenScene).GetField("kind").FieldType)
+            .Cast<object>().Select(ScenePath).ToArray();
+        private static string ScenePath(object kind) => (string)typeof(InGameScreenScene)
+            .GetMethod("ScenePath", BindingFlags.Public | BindingFlags.Static).Invoke(null, new[] { kind });
+        private static string TargetPath(string channel, string group) => ScenePath(typeof(InGameScreenScene)
+            .GetMethod("Resolve", BindingFlags.Public | BindingFlags.Static).Invoke(null, new object[] { channel, group }));
+
+        static InGameSceneSplitPlayAudit() { if (Active) Attach(); }
+        public static void Execute()
+        {
+            if (Application.companyName != "UDT3_PrologueAudit" || Application.productName != "PrologueSegmentsAudit")
+                throw new InvalidOperationException("Disposable PrologueAudit project required.");
+            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required.");
+            Directory.CreateDirectory(Folder);
+            SessionState.SetString(Key + "PriorStart", AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+            for (int i = 0; i < Protected.Length; i++) SessionState.SetString(Key + "Protected" + i, Digest(Protected[i]));
+            for (int i = 0; i < 3; i++)
+            {
+                string file = SavePath + new[] { "", ".bak", ".tmp" }[i];
+                SessionState.SetBool(Key + "HadSave" + i, File.Exists(file));
+                if (File.Exists(file)) File.Copy(file, Folder + "isolated-save-before-" + i, true);
+                if (File.Exists(file)) File.Delete(file);
+            }
+            File.WriteAllText(Folder + "PLAY-EVIDENCE.txt", "Actual additive scene Play audit; isolated saves backed up.\n");
+            SessionState.SetBool(Key + "Active", true); Stage = 0;
+            SessionState.SetInt(Key + "Checks", 0); SessionState.SetBool(Key + "Success", false);
+            SessionState.SetFloat(Key + "Deadline", (float)EditorApplication.timeSinceStartup + 360);
+            Attach(); StartPlay();
+        }
+        private static void StartPlay()
+        {
+            EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life), OpenSceneMode.Single);
+            EditorSceneManager.playModeStartScene = null;
+            EditorApplication.EnterPlaymode();
+        }
+        private static void Attach()
+        {
+            EditorApplication.update -= Tick; EditorApplication.update += Tick;
+            Application.logMessageReceived -= Log; Application.logMessageReceived += Log;
+        }
+        private static void Log(string message, string trace, LogType type)
+        { if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) error = message + "\n" + trace; }
+        private static void Tick()
+        {
+            if (!Active) return;
+            try
+            {
+                if (Stage == 90)
+                {
+                    if (!EditorApplication.isPlayingOrWillChangePlaymode) Finish();
+                    return;
+                }
+                if (error != null) throw new Exception(error);
+                if (EditorApplication.timeSinceStartup > SessionState.GetFloat(Key + "Deadline", 0)) throw new TimeoutException("Scene split audit deadline.");
+                if (Stage == 1)
+                {
+                    if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+                    steps.Clear(); Stage = 2; StartPlay(); return;
+                }
+                if (!EditorApplication.isPlaying) return;
+                Application.runInBackground = true;
+                EditorApplication.QueuePlayerLoopUpdate();
+                var game = EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView"));
+                game.Focus(); game.Repaint();
+                if (steps.Count == 0) steps.Push(Stage == 0 ? FirstPlay() : RestoredPlay());
+                if (!Step())
+                {
+                    if (Stage == 0) { Stage = 1; EditorApplication.ExitPlaymode(); }
+                    else Complete(true, "");
+                }
+            }
+            catch (Exception exception) { Complete(false, exception.ToString()); }
+        }
+        private static bool Step()
+        {
+            while (steps.Count > 0)
+            {
+                var top = steps.Peek();
+                if (!top.MoveNext()) { steps.Pop(); continue; }
+                if (top.Current is IEnumerator child) { steps.Push(child); continue; }
+                return true;
+            }
+            return false;
+        }
+        private static void Complete(bool success, string failure)
+        {
+            if (Stage == 90) return;
+            SessionState.SetBool(Key + "Success", success); SessionState.SetString(Key + "Failure", failure);
+            Stage = 90; steps.Clear();
+            if (EditorApplication.isPlayingOrWillChangePlaymode) EditorApplication.ExitPlaymode();
+            else Finish();
+        }
+        private static void Finish()
+        {
+            bool success = SessionState.GetBool(Key + "Success", false);
+            try
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    string file = SavePath + new[] { "", ".bak", ".tmp" }[i];
+                    if (File.Exists(file)) File.Delete(file);
+                    if (SessionState.GetBool(Key + "HadSave" + i, false)) File.Copy(Folder + "isolated-save-before-" + i, file, true);
+                }
+                string start = SessionState.GetString(Key + "PriorStart", "");
+                EditorSceneManager.playModeStartScene = string.IsNullOrEmpty(start) ? null : AssetDatabase.LoadAssetAtPath<SceneAsset>(start);
+                for (int i = 0; i < Protected.Length; i++) Check(Digest(Protected[i]) == SessionState.GetString(Key + "Protected" + i, ""), "Protected content changed: " + Protected[i]);
+            }
+            catch (Exception exception) { success = false; SessionState.SetString(Key + "Failure", exception.ToString()); }
+            File.WriteAllText(Folder + "PLAY-RESULT.txt", (success ? "PASS" : "FAIL") + " | Checks:" + SessionState.GetInt(Key + "Checks", 0) +
+                " | Actual Play entries:2 | Additive presentation scenes:9 | Active scene:04_InGame\n" + SessionState.GetString(Key + "Failure", ""));
+            SessionState.SetBool(Key + "Active", false); EditorApplication.update -= Tick;
+            Application.logMessageReceived -= Log;
+            EditorApplication.Exit(success ? 0 : 1);
+        }
+        private static void Check(bool value, string why)
+        { if (!value) throw new InvalidOperationException(why); SessionState.SetInt(Key + "Checks", SessionState.GetInt(Key + "Checks", 0) + 1); }
+        private static void Evidence(string value) => File.AppendAllText(Folder + "PLAY-EVIDENCE.txt", value + "\n");
+        private static string Digest(string path)
+        { using (var sha = SHA256.Create()) return File.Exists(path) ? Convert.ToBase64String(sha.ComputeHash(File.ReadAllBytes(path))) : "ABSENT"; }
+        private static object Get(object owner, string field) => owner.GetType().GetField(field, Hidden)?.GetValue(owner);
+        private static void Set(object owner, string field, object value)
+        { var member = owner.GetType().GetField(field, Hidden); if (member != null) member.SetValue(owner, value); }
+        private static object Call(object owner, string method, params object[] args) => owner.GetType().GetMethods(Hidden)
+            .Single(x => x.Name == method && x.GetParameters().Length == args.Length).Invoke(owner, args);
+        private static IEnumerator Wait(float seconds) { double until = Now + seconds; while (Now < until) yield return null; }
+        private static IEnumerator Until(Func<bool> predicate, float seconds, string why)
+        { double deadline = Now + seconds; while (!predicate()) { if (Now > deadline) throw new TimeoutException(why); yield return null; } }
+        private static IEnumerator Idle(HalfMonthPlanPlayTest life)
+        {
+            yield return null; yield return null;
+            yield return Until(() => !life.IsScreenTransitioning && Get(life, "pendingUiAction") == null, 18, "Life presentation did not become idle.");
+            yield return null; yield return null;
+        }
+        private static FlowSceneController Flow => UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();
+        private static HalfMonthPlanPlayTest Life => Flow?.ActiveLife;
+        private static SceneUiControl[] Controls => UnityEngine.Object.FindObjectsByType<SceneUiControl>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        private static InGameSceneHost Host => UnityEngine.Object.FindAnyObjectByType<InGameSceneHost>();
+        private static void Tag(HalfMonthPlanPlayTest life, string tag) => life.LifeRunState.MemoryState.SetGlobalTag(new StableId(tag), true, out _);
+        private static void CompleteGuides(HalfMonthPlanPlayTest life)
+        {
+            foreach (string tag in new[] {
+                HalfMonthPlanPlayTest.ChiefOnboardingCompleteTag, HalfMonthPlanPlayTest.ChiefOnboardingV2CompleteTag,
+                HalfMonthPlanPlayTest.ChiefFirstGuideCompleteTag,
+                HalfMonthPlanPlayTest.ChiefSecondGuideCompleteTag, HalfMonthPlanPlayTest.ChiefFreeGuideAcknowledgedTag,
+                HalfMonthPlanPlayTest.WorkGuideCompletedTag, HalfMonthPlanPlayTest.LearnGuideCompletedTag,
+                HalfMonthPlanPlayTest.EconomyFreeAcknowledgedTag, HalfMonthPlanPlayTest.MemoryGuideCompleteTag }) Tag(life, tag);
+        }
+        private static void Structure(string context)
+        {
+            Check(Host != null && Host.IsReady, context + ": scene host is not ready.");
+            Check(PresentationPaths.Length == 9, "Expected nine presentation kinds.");
+            Check(SceneManager.GetActiveScene().path == FlowSceneController.ScenePath(GameFlowScreen.Life), "Active state-owner scene changed.");
+            foreach (string path in PresentationPaths) Check(SceneManager.GetSceneByPath(path).isLoaded, "Missing additive scene " + path);
+            Check(Enumerable.Range(0, SceneManager.sceneCount).Select(SceneManager.GetSceneAt).Count(s => PresentationPaths.Contains(s.path)) == 9,
+                "Duplicate or missing presentation scene instances.");
+            Check(UnityEngine.Object.FindObjectsByType<HalfMonthPlanPlayTest>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .Count(x => x.gameObject.activeInHierarchy) == 1, "More than one active life session.");
+            Check(Camera.allCamerasCount == 1, "Duplicate cameras.");
+            Check(UnityEngine.Object.FindObjectsByType<EventSystem>(FindObjectsSortMode.None).Length == 1, "Duplicate EventSystems.");
+            Check(UnityEngine.Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length == 1, "Duplicate AudioListeners.");
+            foreach (var scene in PresentationPaths.Select(SceneManager.GetSceneByPath))
+            {
+                Check(!scene.GetRootGameObjects().SelectMany(x => x.GetComponentsInChildren<FlowSceneController>(true)).Any(), "Presentation scene created a Flow owner.");
+                Check(!scene.GetRootGameObjects().SelectMany(x => x.GetComponentsInChildren<HalfMonthPlanPlayTest>(true)).Any(), "Presentation scene owns a duplicate RunState/session.");
+            }
+            var nodes = Controls;
+            Check(nodes.Length > 100, "Authored native controls were not retained.");
+            foreach (var node in nodes)
+            {
+                if (string.IsNullOrEmpty(node.group)) continue;
+                var renderer = node.GetComponentInParent<SceneUiRenderer>();
+                if (renderer == null) continue;
+                string channel = renderer.channel;
+                Check(node.gameObject.scene.path == TargetPath(channel, node.group), "Native control routed to wrong scene: " + channel + "/" + node.group + " @ " + node.gameObject.scene.path);
+            }
+            Check(Life.LifeRunState.SaveVersion == 20, "Presentation split changed SaveVersion.");
+            Evidence(context + " | Scenes=" + SceneManager.sceneCount + " | NativeControls=" + nodes.Length + " | Camera/EventSystem/AudioListener=1 | LifeSession=1");
+        }
+        private static IEnumerator VisibleGroup(string group, string channel = "Life")
+        {
+            yield return Until(() => Controls.Any(x => x.group == group && x.gameObject.activeInHierarchy), 10, "No visible native group " + group);
+            var shown = Controls.Where(x => x.group == group && x.gameObject.activeInHierarchy).ToArray();
+            Check(shown.All(x => x.gameObject.scene.path == TargetPath(channel, group)), "Visible controls bypass their presentation scene: " + group);
+            Evidence("VISIBLE | " + group + " | " + TargetPath(channel, group) + " | Controls=" + shown.Length);
+        }
+        private static IEnumerator FirstPlay()
+        {
+            yield return Until(() => Flow != null && Flow.IsReady && Life != null && Host != null && Host.IsReady, 35, "Actual direct InGame Play did not initialize.");
+            var life = Life; Check(!life.IsSaveBlocked, life.Feedback);
+            yield return Idle(life); Structure("fresh-direct-Play");
+            Check(life.IsChiefOnboardingPending, "Fresh direct Play lost the onboarding guide.");
+            var id = life.GetEntityId();
+            var view = UnityEngine.Object.FindAnyObjectByType<LifeSceneView>();
+            yield return Host.Prepare(view);
+            Check(Life.GetEntityId() == id, "Repeated Prepare replaced the active life session.");
+            Structure("idempotent-Prepare");
+            // Disposable runtime fixture skips only narrative progress, never authored content.
+            CompleteGuides(life); Check((bool)Call(life, "TryRecordChiefOnboardingFamiliarity"), "Fixture onboarding interaction receipt"); Call(life, "ShowScreen", PlanScreen.Home);
+            yield return Idle(life); yield return VisibleGroup("Life · Home");
+            var native = Controls.First(x => x.group == "Life · Home" && x.kind == "Button" && x.key.EndsWith("/DrawHomeScreen/Button/1", StringComparison.Ordinal));
+            var nativeId = native.GetEntityId(); var oldPosition = native.positionOffset;
+            native.positionOffset = oldPosition + new Vector2(3, 4);
+            Check(native.button != null && native.button.IsInteractable(), "Native Stats button is not interactable.");
+            native.button.onClick.Invoke(); yield return Idle(life);
+            Check(life.CurrentScreen == PlanScreen.Stats, "An external native button did not reach the master click dispatcher.");
+            yield return VisibleGroup("Life · Stats");
+            Check(life.ReturnHome(), "Stats return failed."); yield return Idle(life); yield return VisibleGroup("Life · Home");
+            Check(native.GetEntityId() == nativeId && native.positionOffset == oldPosition + new Vector2(3, 4), "Authored native control/override replaced during screen change.");
+            native.positionOffset = oldPosition;
+            foreach (var screen in new[] { PlanScreen.Items, PlanScreen.Relations, PlanScreen.MemoryCards })
+            {
+                Check(life.OpenHomePanel(screen), "Home panel failed: " + screen); yield return Idle(life);
+                yield return VisibleGroup("Life · " + screen);
+                Check(life.ReturnHome(), "Return Home failed: " + screen); yield return Idle(life);
+            }
+            Check(life.OpenSchedule(), "Calendar failed."); yield return Idle(life); yield return VisibleGroup("Life · Calendar");
+            Check(life.OpenSlotPicker(0), "First activity failed."); yield return Idle(life); yield return VisibleGroup("Life · ActivityKinds");
+            Check(life.ChooseActivityKind("VISIT"), "Visit map selection failed."); yield return Idle(life); yield return VisibleGroup("Activity Cards · VISIT");
+            var visit = life.Catalog.Cards.First(x => x.ModeId.Value == "VISIT" && x.OwnerNpcId.Value != "NPC_CHIEF" && life.IsActivityAvailable(x.ActivityId.Value));
+            SessionState.SetString(Key + "Visit", visit.ActivityId.Value);
+            Check(life.PickActivityAndReturn(visit.ActivityId.Value), "Visit map choice failed."); yield return Idle(life);
+            for (int slot = 1; slot < 4; slot++)
+            {
+                Check(life.OpenSlotPicker(slot) && life.ChooseActivityKind("TRAIN_SELF"), "Training menu failed.");
+                yield return Idle(life); yield return VisibleGroup("Activity Cards · TRAIN_SELF");
+                Check(life.PickActivityAndReturn("ACT_TRAIN_SELF_STAMINA_BASIC"), "Training choice failed."); yield return Idle(life);
+            }
+            Check(life.ExecuteSelectedPlan(), "Real visit-first plan commit failed."); yield return Idle(life);
+            yield return Until(() => life.IsVisitPresentation, 12, "Visit activity did not enter its independent presentation.");
+            yield return VisibleGroup("Visit Dialogue");
+            Structure("actual-visit"); ScreenCapture.CaptureScreenshot(Folder + "split-visit.png");
+            Check(life.Settlement.Receipts.Count == 1, "Visit applied multiple activity receipts.");
+            Check(life.SaveLifeProgress("SCENE_SPLIT_AUDIT_MID_VISIT"), "Mid-visit save failed.");
+            SessionState.SetString(Key + "Player", JsonUtility.ToJson(life.Player));
+            SessionState.SetInt(Key + "Half", life.HalfMonthOffset);
+            SessionState.SetString(Key + "Relations", JsonUtility.ToJson(life.LifeRunState.RelationStates));
+            Evidence("CHECKPOINT | mid-visit | ReceiptCount=1 | SaveVersion=20 | Next step: actual Play stop/restart");
+            yield return Wait(.15f);
+        }
+        private static IEnumerator RestoredPlay()
+        {
+            yield return Until(() => Flow != null && Flow.IsReady && Life != null && Host != null && Host.IsReady, 35, "Second actual Play entry failed.");
+            var life = Life; Check(!life.IsSaveBlocked, life.Feedback); yield return Idle(life);
+            Structure("restored-actual-Play");
+            Check(!life.IsChiefOnboardingPending && !life.IsChiefScheduleGuideBlocking, "Saved guide completion did not resume.");
+            Check(life.HalfMonthOffset == SessionState.GetInt(Key + "Half", -1) && life.Settlement.Receipts.Count == 1, "Mid-visit plan/receipt cursor lost on restart.");
+            Check(life.Plan.GetSlot(0) == SessionState.GetString(Key + "Visit", ""), "Saved visit activity changed.");
+            Check(JsonUtility.ToJson(life.Player) == SessionState.GetString(Key + "Player", ""), "Restart reapplied visit costs/XP.");
+            Check(JsonUtility.ToJson(life.LifeRunState.RelationStates) == SessionState.GetString(Key + "Relations", ""), "Restart reapplied NPC familiarity.");
+            yield return VisibleGroup("Visit Dialogue");
+            double until = Now + 100;
+            while (life.HasPendingRoutineDialogue || life.IsVisitPresentation && !life.CanAdvanceActivity)
+            {
+                if (Now > until) throw new TimeoutException("Visit narrative did not finish.");
+                if (life.IsSaveBlocked) throw new InvalidOperationException(life.Feedback);
+                Set(life, "revealCount", 100000f);
+                if (!life.IsScreenTransitioning)
+                {
+                    var authored = Get(life, "authoredDialogue") as CommonDialoguePlayback;
+                    if (authored != null && authored.Active)
+                    {
+                        Set(authored.Presentation, "visible", 100000f);
+                        authored.Presentation.Advance();
+                    }
+                    else if (life.IsVisitPurchaseOpen) life.CloseVisitPurchaseMenu();
+                    else if (life.HasPendingVisitPrelude) life.AdvanceVisitPrelude();
+                    else if (life.RoutineDialogue != null && !life.RoutineDialogue.IsComplete)
+                    {
+                        if (life.RoutineDialogue.CurrentNode.Kind == "Choice") life.ChooseRoutineDialogueOption(life.RoutineDialogue.Choices[0].ChoiceId);
+                        else life.AdvanceRoutineDialogue();
+                    }
+                    else life.FinishVisitPresentation();
+                }
+                yield return Wait(.08f);
+            }
+            yield return Until(() => life.CanAdvanceActivity, 12, "Visit exit did not release next activity.");
+            Check(life.AdvanceActivity(), "Visit to training result failed."); yield return Idle(life);
+            yield return VisibleGroup("Life · Results"); Structure("visit-to-result");
+            Check(life.Settlement.Receipts.Count == 2, "Result transition applied an incorrect number of slots.");
+            ScreenCapture.CaptureScreenshot(Folder + "split-results.png");
+            while (!life.IsResultReviewComplete)
+            {
+                yield return Until(() => life.CanAdvanceActivity || life.IsResultReviewComplete, 12, "Activity growth did not finish.");
+                if (life.CanAdvanceActivity) { Check(life.AdvanceActivity(), "Next training result failed."); yield return Idle(life); }
+            }
+            Check(life.Settlement.Receipts.Count == 4, "Final settlement did not contain four receipts.");
+            string playerBefore = JsonUtility.ToJson(life.Player);
+            // Display-only combat uses the same snapshot builder, with no RunState.CombatProgress write.
+            var content = JsonUtility.FromJson<DemoCombatContent>(Resources.Load<TextAsset>("Combat/DemoFlow").text);
+            var rules = CombatStatConversionDefinition.FromJson(Resources.Load<TextAsset>(content.statRulesResource).text);
+            var blueprint = OrdinaryCombatBlueprint.FromJson(Resources.Load<TextAsset>(content.blueprintResource).text);
+            Check(CombatRunSnapshotBuilder.TryCapture(life.LifeRunState, rules, blueprint, blueprint.MinimumVigorBonus,
+                MemoryCardLibrary.Find, out var input, out string failure), "Combat display snapshot failed: " + failure);
+            var saved = RunCombatState.Create(input, life.HalfMonthOffset);
+            life.enabled = false;
+            var root = new GameObject("Disposable scene-split combat presentation"); root.SetActive(false);
+            var battle = root.AddComponent<MemoryCombatPlayTest>();
+            battle.ConfigureForRun(saved, life.Typography, life.sceneUi, () => { }, () => { }); root.SetActive(true);
+            yield return Until(() => Controls.Any(x => x.gameObject.activeInHierarchy && IsCombatGroup(x.group)), 12, "Combat native presentation did not draw.");
+            foreach (var node in Controls.Where(x => x.gameObject.activeInHierarchy && IsCombatGroup(x.group)))
+                Check(node.gameObject.scene.path == TargetPath("Life", node.group), "Combat dynamic control remained in hub.");
+            Check(JsonUtility.ToJson(life.Player) == playerBefore && life.LifeRunState.CombatProgress == null, "Display-only combat changed living state.");
+            ScreenCapture.CaptureScreenshot(Folder + "split-combat.png");
+            Evidence("COMBAT DISPLAY | real snapshot builder | native dynamic controls routed to Combat scene | no life effects");
+            root.SetActive(false); UnityEngine.Object.Destroy(root); life.enabled = true;
+            yield return Idle(life); Structure("final");
+            Check(life.SaveLifeProgress("SCENE_SPLIT_AUDIT_COMPLETE"), "Final life checkpoint failed.");
+            Check(RunStateFileStore.TryLoad(life.LifeSavePath, out var disk, out _), "Final save unreadable.");
+            Check(disk.SaveVersion == 20 && JsonUtility.ToJson(disk.PlayerState) == JsonUtility.ToJson(life.Player), "Final persisted player differs.");
+            Evidence("Coverage: fresh/direct scene Play, nine additive views, native master dispatch, editable control preservation, one owner/input/camera, actual visit-plan execution, Play restart mid-visit, no duplicated XP/cost/familiarity, results and dynamic combat routing. Complete C01 and demo aftermath are covered by the separate full-route audit.");
+            yield return Wait(.2f);
+        }
+        private static bool IsCombatGroup(string group) => group != null &&
+            (group.StartsWith("Combat", StringComparison.Ordinal) || group.StartsWith("Memory Combat", StringComparison.Ordinal));
+    }
+}
+#endif

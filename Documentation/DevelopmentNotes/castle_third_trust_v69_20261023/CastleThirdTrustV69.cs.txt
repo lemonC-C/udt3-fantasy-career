@@ -1,0 +1,192 @@
+#if UNITY_EDITOR
+using System;using System.IO;using System.Reflection;using UnityEditor;using UnityEngine;using UDT3.Core;using UDT3.Runtime;using UDT3.State;using UDT3.ExplorationPreview;
+public static class CastleThirdTrustV69Runtime {
+const string O="N:/개인/0게임개발/UDT3/output/castle_third_trust_v69_20261023/";const BindingFlags B=BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public;
+[Serializable]class Report{public bool pass;public int assertions,successes,failures,nextTurnAttempts,oldSaves;public string error,scope="EditMode actual encounter/turn-escape and serialization; no rendered UI";}
+static Report report=new Report();static void Check(bool ok,string text){report.assertions++;if(!ok)throw new Exception(text);}
+static RunState Copy(RunState run){Check(RunStateJsonSerializer.TrySerialize(run,out var json),"Serialize");Check(RunStateJsonSerializer.TryDeserialize(json,out var copy),"Deserialize");return copy;}
+public static void Execute(){try{Check(Application.productName=="CastleThirdTrustV69","Owned identity");var fixture=File.ReadAllText("N:/개인/0게임개발/UDT3/output/remaining_maps_v42_20261022/visual_evidence_20261022_051551/initial_fixture_save.json");
+for(int seed=1;seed<=40;seed++){Check(RunStateJsonSerializer.TryDeserialize(fixture,out var run),"Fixture");typeof(ExplorationProgressState).GetMethod("InitializeManual",B).Invoke(run.ExplorationProgress,new object[]{PreviewMapId.EastPasture,2,12});typeof(ExplorationProgressState).GetField("rngState",B).SetValue(run.ExplorationProgress,seed);Check(Math.Abs(run.ExplorationProgress.TilesPerDay-60)<1e-9&&Math.Abs(24/run.ExplorationProgress.TilesPerDay-.4)<1e-9,"Manual baseline2.5tiles/hour");
+for(int step=0;step<400&&!run.ExplorationProgress.EncounterPending;step++){var s=run.ExplorationProgress;if(s.IsFinished)break;if(s.CurrentMargin<1){Check(ExplorationSlotSession.Camp(run,out _),"Camp");continue;}var map=s.MapState;var dirs=new[]{Vector2Int.right,Vector2Int.up,Vector2Int.left,Vector2Int.down};bool moved=false;for(int j=0;j<4;j++){var d=dirs[(step+j)%4];if(!ExplorationPreviewMap.IsWalkable(map.Field,map.TileX+d.x,map.TileY+d.y,map.LayoutVersion))continue;Check(ManualExplorationSession.Move(run,d.x,d.y,out _),"Move");moved=true;break;}Check(moved,"Walkable neighbor");}
+Check(run.ExplorationProgress.EncounterPending,"Reach actual encounter");var original=JsonUtility.ToJson(run);var preview=Copy(run);Check(ExplorationSlotSession.BeginCombat(preview,out var shown,out var why),why);Check(shown!=null,"Preview battle");Check(JsonUtility.ToJson(run)==original,"Encounter visual preview does not mutate owner");Check(ExplorationSlotSession.BeginCombat(run,out var battle,out why),why);Check(run.ExplorationProgress.EnemyThreat==preview.ExplorationProgress.EnemyThreat&&battle.InitialVigor==shown.InitialVigor,"Preview and fight match");
+int beforeMargin=(int)(run.ExplorationProgress.CurrentMargin*10);int turn=battle.TurnIndex;
+Check(ExplorationSlotSession.TryEscapeCombat(run,turn,out bool escaped,out why),why);
+if(escaped){report.successes++;Check(run.ExplorationProgress.Phase==ExplorationPhase.Moving,"Success resumes field");Check((int)(run.ExplorationProgress.CurrentMargin*10)==beforeMargin,"Success preserves current margin");Check(run.ExplorationProgress.TryReplayCombat(out var saved)&&saved.Outcome==CombatOutcome.Retreat,"Successful escape replay");}
+else{report.failures++;Check(ExplorationSlotSession.RestoreCombat(run,out battle,out why),why);Check(battle.AwaitingAdvance&&battle.LastReceipt.EffectiveResponseValue==0,"Failed escape consumes action without defense");Check(battle.LastReceipt.ComposureLost==Math.Min(battle.InitialComposure,battle.LastReceipt.EnemyAxisValue),"Full enemy axis damage on failure");string before=JsonUtility.ToJson(run);Check(!ExplorationSlotSession.TryEscapeCombat(run,turn,out _,out _),"No repeated same-turn escape");Check(before==JsonUtility.ToJson(run),"Rejected double attempt has no RNG/time mutation");
+if(!battle.IsFinished){Check(ExplorationSlotSession.AdvanceCombatTurn(run,out why),why);Check(ExplorationSlotSession.TryEscapeCombat(run,turn+1,out _,out why),why);report.nextTurnAttempts++;}}
+var restored=Copy(run);Check(JsonUtility.ToJson(restored.ExplorationProgress)==JsonUtility.ToJson(run.ExplorationProgress),"Escape phase/margin/turn state restores exactly");}
+Check(report.successes>0&&report.failures>0,"Both probabilistic outcomes tested");foreach(var f in Directory.GetFiles("N:/개인/0게임개발/UDT3/output/quest_drops_v52_20261023/","seed_*_final.json")){Check(RunStateJsonSerializer.TryDeserialize(File.ReadAllText(f),out var old),"Old save remains valid");Copy(old);report.oldSaves++;}
+string[] regions={"E2","W1","S1","N1"};
+var fields=new[]{PreviewMapId.EastPasture,PreviewMapId.WestPasture,PreviewMapId.SouthPasture,PreviewMapId.EveningStarPath};
+for(int k=0;k<4;k++){
+ Check(RunStateJsonSerializer.TryDeserialize(fixture,out var entry),"Direction fixture");var state=entry.ExplorationProgress;
+ Check(ExplorationSlotSession.TryGetRegion(regions[k],out var region),"Registered direction");
+ typeof(TrustQuestState).GetMethod("SetExplorationTarget",B).Invoke(entry.TrustQuests,new object[]{state.HalfMonthOffset,state.SlotIndex,regions[k]});
+ foreach(string name in new[]{"regionId","resourceId","resourceName","unit"}){
+ object value=name=="regionId"?region.Id:name=="resourceId"?region.ResourceId:name=="resourceName"?region.ResourceName:region.Unit;
+ typeof(ExplorationProgressState).GetField(name,B).SetValue(state,value);}
+ var spawn=(Vector2Int)typeof(ManualExplorationSession).GetMethod("VillageEntryTile",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{fields[k]});
+ typeof(ExplorationProgressState).GetMethod("InitializeManual",B).Invoke(state,new object[]{fields[k],spawn.x,spawn.y});
+ Check(ExplorationProgressState.Validate(entry),"Direction state valid "+regions[k]);
+ var restored=Copy(entry);Check(restored.ExplorationProgress.MapState.Field==fields[k],"Direction restores "+regions[k]);
+}
+Check(Math.Abs(ExplorationMaterialDrops.Probability(10)-.4/(18.4/1.5))<1e-9,"Time based discovery baseline");
+Check(Math.Abs(ExplorationSlotSession.EncounterProbabilityForStep(.4)-.4/18.8)<1e-9,"Reduced per-step encounter probability");var labelObject=new GameObject("v58 label-only audit");labelObject.SetActive(false);
+try{var host=labelObject.AddComponent<UDT3.DebugTools.HalfMonthPlanPlayTest>();
+ var nameMethod=typeof(UDT3.DebugTools.HalfMonthPlanPlayTest).GetMethod("ExplorationRegionName",B);
+ string[] names={"동쪽","서쪽","남쪽","북쪽"};
+ for(int k=0;k<4;k++)Check((string)nameMethod.Invoke(host,new object[]{regions[k]})==names[k],"Calendar direction label "+regions[k]);
+}finally{UnityEngine.Object.DestroyImmediate(labelObject);}
+for(int i=10;i<=100;i+=10){double hours=24/(60+.9*(i-10));
+ Check(Math.Abs(ExplorationMaterialDrops.Probability(10,hours)/hours-1/ExplorationMaterialDrops.MeanMovingHoursBetweenDiscoveries)<1e-9,"Discovery rate independent of movement execution");}
+var catalog=UnityEditor.AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");
+string[] questIds={TrustQuestDefinitions.PhoebeFirstQuestId,TrustQuestDefinitions.BaruchFirstQuestId,TrustQuestDefinitions.JoannaFirstQuestId,TrustQuestDefinitions.LydiaFirstQuestId,TrustQuestDefinitions.MarthaFirstQuestId,TrustQuestDefinitions.TabithaFirstQuestId,TrustQuestDefinitions.EthanFirstQuestId,TrustQuestDefinitions.RhodaFirstQuestId,TrustQuestDefinitions.BenaiahFirstQuestId,TrustQuestDefinitions.TitusFirstQuestId};
+foreach(var id in questIds){var q=TrustQuestDefinitions.Find(id);var owner=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00");
+var relation=owner.RelationStates.GetOrCreate(q.NpcId);Check(relation.TryAddFamiliarity(29,0),"Affinity fixture29");
+Check(TrustQuestService.SynchronizeArrivals(owner,"audit29",out _,out _),"Sync29");Check(!owner.TrustQuests.IsAvailable(id),"No early quest");
+Check(relation.TryAddFamiliarity(1,1),"Affinity30");Check(TrustQuestService.SynchronizeArrivals(owner,"audit30",out _,out _),"Sync30");Check(owner.TrustQuests.IsAvailable(id),"Issue at30 "+id);
+Check(TrustQuestDialogueDefinition.CreateSystem(q).FindNode("request_received")!=null,"Factual fallback");
+if(q.Quantity>1)Check(TrustQuestService.TryAcquireMaterial(owner,q.ResourceId,q.Quantity-1,"stock-before","E2",out _,out _),"Preserved old source stock");
+var context=new TrustQuestHandoverContext(owner.RunId,q.NpcId,q.HandoverSceneId,"receiver",true,true);
+Check(!TrustQuestService.CanHandOver(owner,id,context,out _),"Reject insufficient");
+Check(TrustQuestService.TryMarkRead(owner,id,out _),"Read");
+Check(TrustQuestService.TryAcquireMaterial(owner,q.ResourceId,1,"last-item","E1",out _,out _),"One item");
+Check(TrustQuestService.CanHandOver(owner,id,context,out _),"Exact stock");
+Check(TrustQuestService.TryComplete(owner,id,context,owner.TrustQuests.InventoryRevision,out var receipt,out var why),why);
+Check(owner.TrustQuests.GetQuantity(q.ResourceId)==0&&owner.TrustQuests.GetTrustStars(q.NpcId)==1&&relation.Familiarity==32,"Exact debit/star/affinity");
+int revision=owner.TrustQuests.InventoryRevision;TrustQuestService.TryComplete(owner,id,context,revision,out _,out _);
+Check(revision==owner.TrustQuests.InventoryRevision&&relation.Familiarity==32,"No duplicate reward");Copy(owner);
+PlanActivityCard lesson=null;foreach(var a in catalog.Cards)if(a.ModeId.Value=="LEARN"&&a.OwnerNpcId.Value==q.NpcId)lesson=a;
+Check(lesson!=null&&ActivityAccessEvaluator.IsAvailable(lesson,owner.PlayerState,owner.MemoryState,owner.RelationStates,owner.RoutineDialogue,0,owner.TrustQuests),"Existing lesson unlock "+id);
+Check(ExplorationMaterialDrops.Find(q.ResourceId)!=null,"Discoverable resource");
+var missing=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00");var rel=missing.RelationStates.GetOrCreate(q.NpcId);Check(rel.TryAddFamiliarity(30,0),"Priority fixture");Check(TrustQuestService.SynchronizeArrivals(missing,"priority",out _,out _),"Priority arrival");
+var field=q.RegionId=="E1"?PreviewMapId.EastPasture:q.RegionId=="E3"?PreviewMapId.Lake:q.RegionId=="W2"?PreviewMapId.SouthwestForestMedium:PreviewMapId.EastForestEasy;
+Check(ExplorationMaterialDrops.Select(missing,field,0,.5).Id==q.ResourceId,"Missing material selected in actual field "+id);}
+Check(TrustQuestState.IsRegisteredExplorationRegion("E1")&&ExplorationSlotSession.TryGetRegion("E1",out _),"East target registration");
+var pool=ExplorationMaterialDrops.Pool(PreviewMapId.EastForestEasy);Check(pool.Count==6,"Forest pool6 with existing resin");
+Check(ExplorationMaterialDrops.Pool(PreviewMapId.EastPasture).Count==3,"Pasture unchanged");
+foreach(var field in new[]{PreviewMapId.SoutheastForestEasy,PreviewMapId.SoutheastInnerForestEasy})Check(ExplorationMaterialDrops.Pool(field).Count==6,"Connected easy forests share resource pool");
+Check(ExplorationMaterialDrops.Pool(PreviewMapId.Lake).Count==3,"Lake pickup pool");
+Check(ExplorationMaterialDrops.Pool(PreviewMapId.SouthwestForestMedium).Count==1,"West forest pickup pool");
+Check(ExplorationPreviewMap.TryExit(PreviewMapId.EastPasture,PreviewExit.East,out var eastForest)&&eastForest==PreviewMapId.EastForestEasy,"Pasture to forest");
+Check(ExplorationPreviewMap.TryExit(eastForest,PreviewExit.East,out var lake)&&lake==PreviewMapId.Lake,"Forest to lake");
+Check(ExplorationPreviewMap.TryExit(PreviewMapId.WestPasture,PreviewExit.South,out var passage)&&passage==PreviewMapId.SouthwestPassage,"West pasture to southern passage");
+Check(ExplorationPreviewMap.TryExit(passage,PreviewExit.West,out var forest)&&forest==PreviewMapId.SouthwestForestMedium,"Passage to west forest");
+var npcs=new System.Collections.Generic.HashSet<string>();foreach(var q in TrustQuestDefinitions.All)if(q.Stage==1)npcs.Add(q.NpcId);Check(npcs.Count==13,"All thirteen first contracts registered");
+foreach(string target in new[]{"E3","W2"}){
+ Check(TrustQuestState.IsRegisteredExplorationRegion(target)&&ExplorationSlotSession.TryGetRegion(target,out _),"Registered target "+target);
+ Check(RunStateJsonSerializer.TryDeserialize(fixture,out var entry),"Target fixture");var state=entry.ExplorationProgress;
+ ExplorationSlotSession.TryGetRegion(target,out var region);
+ typeof(TrustQuestState).GetMethod("SetExplorationTarget",B).Invoke(entry.TrustQuests,new object[]{state.HalfMonthOffset,state.SlotIndex,target});
+ foreach(string name in new[]{"regionId","resourceId","resourceName","unit"})typeof(ExplorationProgressState).GetField(name,B).SetValue(state,name=="regionId"?region.Id:name=="resourceId"?region.ResourceId:name=="resourceName"?region.ResourceName:region.Unit);
+ var startField=target=="E3"?PreviewMapId.EastPasture:PreviewMapId.WestPasture;
+ var spawn=(Vector2Int)typeof(ManualExplorationSession).GetMethod("VillageEntryTile",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,new object[]{startField});
+ typeof(ExplorationProgressState).GetMethod("InitializeManual",B).Invoke(state,new object[]{startField,spawn.x,spawn.y});
+ Check(ExplorationProgressState.Validate(entry),"Target starts at village boundary "+target);Copy(entry);
+}
+foreach(string secondId in new[]{TrustQuestDefinitions.PhoebeSecondQuestId,TrustQuestDefinitions.JoannaSecondQuestId,TrustQuestDefinitions.HuramSecondQuestId,TrustQuestDefinitions.TitusSecondQuestId,TrustQuestDefinitions.EthanSecondQuestId,TrustQuestDefinitions.LydiaSecondQuestId,TrustQuestDefinitions.TabithaSecondQuestId,TrustQuestDefinitions.RhodaSecondQuestId}){
+ var second=TrustQuestDefinitions.Find(secondId);var first=TrustQuestDefinitions.Find(second.PreviousQuestId);
+ var blocked=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00");var br=blocked.RelationStates.GetOrCreate(second.NpcId);Check(br.TryAddFamiliarity(60,0),"High affinity fixture");
+ Check(TrustQuestService.SynchronizeArrivals(blocked,"high-without-first",out _,out _),"Sync high affinity");Check(!blocked.TrustQuests.IsAvailable(secondId),"Cannot skip first quest");
+ Check(TrustQuestService.TryAcquireMaterial(blocked,second.ResourceId,second.Quantity,"pre-stock",second.RegionId,out _,out _),"Precollected stock");
+ var denied=new TrustQuestHandoverContext(blocked.RunId,second.NpcId,second.HandoverSceneId,"before-first",true,true);Check(!TrustQuestService.CanHandOver(blocked,secondId,denied,out _),"Stock cannot bypass predecessor");Copy(blocked);
+ var owner=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00");var rel=owner.RelationStates.GetOrCreate(second.NpcId);Check(rel.TryAddFamiliarity(30,0),"First eligibility");Check(TrustQuestService.SynchronizeArrivals(owner,"first-ready",out _,out _),"Issue first");
+ Check(TrustQuestService.TryAcquireMaterial(owner,first.ResourceId,first.Quantity,"first-stock",first.RegionId,out _,out _),"First supplies");var c1=new TrustQuestHandoverContext(owner.RunId,first.NpcId,first.HandoverSceneId,"first-receiver",true,true);
+ Check(TrustQuestService.TryComplete(owner,first.QuestId,c1,owner.TrustQuests.InventoryRevision,out _,out var why),why);Check(rel.Familiarity==32&&owner.TrustQuests.GetTrustStars(second.NpcId)==1,"First actual completion");
+ Check(rel.TryAddFamiliarity(27,1),"Affinity59");Check(TrustQuestService.SynchronizeArrivals(owner,"below-second",out _,out _),"Sync59");Check(!owner.TrustQuests.IsAvailable(secondId),"Second not issued59");
+ Check(rel.TryAddFamiliarity(1,2),"Affinity60");Check(TrustQuestService.SynchronizeArrivals(owner,"second-ready",out _,out _),"Sync60");Check(owner.TrustQuests.IsAvailable(secondId),"Second issued at60 after first");
+ Check(TrustQuestDialogueDefinition.CreateSystem(second).FindNode("completed")!=null,"Stage2 system presentation");
+ Check(TrustQuestService.TryAcquireMaterial(owner,second.ResourceId,second.Quantity-1,"second-short",second.RegionId,out _,out _),"Short stock");
+ var c2=new TrustQuestHandoverContext(owner.RunId,second.NpcId,second.HandoverSceneId,"second-receiver",true,true);Check(!TrustQuestService.CanHandOver(owner,secondId,c2,out _),"Quantity minus1 rejected");
+ Check(ExplorationMaterialDrops.Select(owner,second.RegionId=="S2"?PreviewMapId.Wilderness:second.RegionId=="S3"?PreviewMapId.DividedSea:PreviewMapId.Lake,0,.5).Id==second.ResourceId,"Regional shortage priority");Copy(owner);
+ Check(TrustQuestService.TryAcquireMaterial(owner,second.ResourceId,1,"second-last",second.RegionId,out _,out _),"One final pickup");
+ var wrong=new TrustQuestHandoverContext(owner.RunId,"NPC_COACHMAN",second.HandoverSceneId,"wrong-receiver",true,true);Check(!TrustQuestService.CanHandOver(owner,secondId,wrong,out _),"Wrong NPC rejected");
+ Check(TrustQuestService.TryComplete(owner,secondId,c2,owner.TrustQuests.InventoryRevision,out _,out why),why);
+ Check(owner.TrustQuests.GetQuantity(second.ResourceId)==0&&owner.TrustQuests.GetTrustStars(second.NpcId)==2&&rel.Familiarity==62,"Second debit/star2/affinity62");
+ int revision=owner.TrustQuests.InventoryRevision;Check(TrustQuestService.TryComplete(owner,secondId,c2,revision,out _,out _),"Idempotent second completion");Check(revision==owner.TrustQuests.InventoryRevision&&rel.Familiarity==62,"No duplicate second reward");Copy(owner);
+ Check(second.LessonDescription==null&&owner.PlayerState.Gold==0&&owner.MemoryCards.Entries.Count==0,"No invented stage2 lesson/gold/card reward");
+}
+Check(ExplorationMaterialDrops.Pool(PreviewMapId.Wilderness).Count==4,"Wilderness four materials including old fiber");
+Check(ExplorationSlotSession.TryGetRegion("S2",out var wilderness)&&wilderness.Name=="서쪽 광야","Correct current west geography without changing S2 identity");
+Check(ExplorationPreviewMap.TryExit(PreviewMapId.WestPasture,PreviewExit.West,out var nextField)&&nextField==PreviewMapId.Wilderness,"West pasture to wilderness");
+var shared=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00");
+foreach(string id in new[]{TrustQuestDefinitions.TabithaSecondQuestId,TrustQuestDefinitions.RhodaSecondQuestId}){
+ var q=TrustQuestDefinitions.Find(id);var first=TrustQuestDefinitions.Find(q.PreviousQuestId);var rel=shared.RelationStates.GetOrCreate(q.NpcId);Check(rel.TryAddFamiliarity(60,0),"Shared eligibility");Check(TrustQuestService.SynchronizeArrivals(shared,"shared-first-"+id,out _,out _),"Shared first arrival");
+ Check(TrustQuestService.TryAcquireMaterial(shared,first.ResourceId,first.Quantity,"shared-stock-"+id,first.RegionId,out _,out _),"First supplies");var c1=new TrustQuestHandoverContext(shared.RunId,first.NpcId,first.HandoverSceneId,"first-"+id,true,true);
+ Check(TrustQuestService.TryComplete(shared,first.QuestId,c1,shared.TrustQuests.InventoryRevision,out _,out _),"Shared first complete");}
+Check(TrustQuestService.SynchronizeArrivals(shared,"shared-seconds",out _,out _),"Both seconds issued");
+var tq=TrustQuestDefinitions.Find(TrustQuestDefinitions.TabithaSecondQuestId);var rq=TrustQuestDefinitions.Find(TrustQuestDefinitions.RhodaSecondQuestId);
+Check(tq.ResourceId==rq.ResourceId,"One shared shell identity");Check(ExplorationMaterialDrops.Missing(shared,tq.ResourceId)==10,"Total unmet requirement4+6");
+Check(TrustQuestService.TryAcquireMaterial(shared,tq.ResourceId,6,"shared-six","S3",out _,out _),"Six shared shells");
+var tc=new TrustQuestHandoverContext(shared.RunId,tq.NpcId,tq.HandoverSceneId,"tabitha",true,true);var rc=new TrustQuestHandoverContext(shared.RunId,rq.NpcId,rq.HandoverSceneId,"rhoda",true,true);
+Check(TrustQuestService.CanHandOver(shared,rq.QuestId,rc,out _),"Six sufficient for Rhoda before other handover");int stale=shared.TrustQuests.InventoryRevision;
+Check(TrustQuestService.TryComplete(shared,tq.QuestId,tc,stale,out _,out _),"Consume four for Tabitha");
+Check(shared.TrustQuests.GetQuantity(tq.ResourceId)==2&&!TrustQuestService.CanHandOver(shared,rq.QuestId,rc,out _),"Only two left; cannot double spend");
+string frozen=JsonUtility.ToJson(shared);Check(!TrustQuestService.TryComplete(shared,rq.QuestId,rc,stale,out _,out _),"Old button cannot consume missing six");Check(frozen==JsonUtility.ToJson(shared),"Rejected stale handover unchanged");
+Check(ExplorationMaterialDrops.Missing(shared,tq.ResourceId)==4,"Only remaining shortage counted");Copy(shared);
+Check(TrustQuestService.TryAcquireMaterial(shared,tq.ResourceId,4,"shared-more","S3",out _,out _),"Collect remaining four");Check(TrustQuestService.TryComplete(shared,rq.QuestId,rc,shared.TrustQuests.InventoryRevision,out _,out _),"Rhoda finishes after replenishment");
+Check(shared.TrustQuests.GetQuantity(tq.ResourceId)==0&&shared.TrustQuests.GetTrustStars(tq.NpcId)==2&&shared.TrustQuests.GetTrustStars(rq.NpcId)==2,"Ten shells consumed exactly once for both");Copy(shared);
+Check(ExplorationMaterialDrops.Pool(PreviewMapId.DividedSea).Count==3,"Sea salt and shared shells");
+Check(TrustQuestState.IsRegisteredExplorationRegion("S3")&&ExplorationSlotSession.TryGetRegion("S3",out _),"Sea registered");
+Check(ExplorationPreviewMap.TryExit(PreviewMapId.Wilderness,PreviewExit.West,out var sea)&&sea==PreviewMapId.DividedSea,"Wilderness west to sea");
+foreach(var station in PreparedQuestCollection.All){
+ var q=TrustQuestDefinitions.Find(station.QuestId);
+ foreach(int layout in new[]{1,2,3}){var tile=PreparedQuestCollection.Tile(station,layout);Check(ExplorationPreviewMap.IsWalkable(station.Field,tile.x,tile.y,layout),"Reachable station layout"+layout);}
+ foreach(PreviewMapId field in Enum.GetValues(typeof(PreviewMapId)))foreach(var drop in ExplorationMaterialDrops.Pool(field))Check(drop.Id!=q.ResourceId,"Designated item excluded from random pools");
+ Check(RunStateJsonSerializer.TryDeserialize(fixture,out var owner),"Prepared fixture");string storedOuting=JsonUtility.ToJson(owner.ExplorationProgress);typeof(RunState).GetField("explorationProgress",B).SetValue(owner,new ExplorationProgressState());var relation=owner.RelationStates.GetOrCreate(q.NpcId);int initial=q.Stage==3?85:57;int delta=initial-relation.Familiarity;Check(delta>0&&relation.TryAddFamiliarity(delta,relation.LastMeaningfulInteractionIndex+1),"Prepared affinity fixture");
+ Check(TrustQuestService.SynchronizeArrivals(owner,"prepared-before-prior",out _,out _),"Predecessor arrival");Check(!owner.TrustQuests.IsAvailable(q.QuestId),"Cannot skip prior");
+ var priors=new System.Collections.Generic.List<TrustQuestDefinition>();var prior=TrustQuestDefinitions.Find(q.PreviousQuestId);while(prior!=null){priors.Insert(0,prior);prior=TrustQuestDefinitions.Find(prior.PreviousQuestId);}
+ foreach(var p in priors){Check(TrustQuestService.SynchronizeArrivals(owner,"prior-arrive:"+p.QuestId,out _,out _),"Prior sync");
+ for(int unit=1;unit<=p.Quantity;unit++)Check(TrustQuestService.TryAcquireMaterial(owner,p.ResourceId,1,PreparedQuestCollection.IsPrepared(p.QuestId)?"prepared:"+owner.RunId+":"+p.QuestId+":"+unit:"prior-stock:"+p.QuestId+":"+unit,p.RegionId,out _,out _),"Prior supplies");
+ var pc=new TrustQuestHandoverContext(owner.RunId,p.NpcId,p.HandoverSceneId,"prior:"+p.QuestId,true,true);Check(TrustQuestService.TryComplete(owner,p.QuestId,pc,owner.TrustQuests.InventoryRevision,out _,out var priorWhy),priorWhy);}
+ Check(relation.Familiarity==q.MinimumAffinity-1,"Below threshold after prior rewards");Check(TrustQuestService.SynchronizeArrivals(owner,"below-threshold",out _,out _),"Below sync");Check(!owner.TrustQuests.IsAvailable(q.QuestId),"Not yet eligible");Check(relation.TryAddFamiliarity(1,relation.LastMeaningfulInteractionIndex+1),"Reach threshold");Check(TrustQuestService.SynchronizeArrivals(owner,"prepared-ready",out _,out _),"Prepared arrival");Check(owner.TrustQuests.IsAvailable(q.QuestId),"Prepared issued");
+ typeof(RunState).GetField("explorationProgress",B).SetValue(owner,JsonUtility.FromJson<ExplorationProgressState>(storedOuting));
+ ExplorationSlotSession.TryGetRegion(q.RegionId,out var region);var state=owner.ExplorationProgress;
+ typeof(TrustQuestState).GetMethod("SetExplorationTarget",B).Invoke(owner.TrustQuests,new object[]{state.HalfMonthOffset,state.SlotIndex,q.RegionId});
+ foreach(string name in new[]{"regionId","resourceId","resourceName","unit"})typeof(ExplorationProgressState).GetField(name,B).SetValue(state,name=="regionId"?region.Id:name=="resourceId"?region.ResourceId:name=="resourceName"?region.ResourceName:region.Unit);
+ var at=PreparedQuestCollection.Tile(station,3);typeof(ExplorationProgressState).GetMethod("InitializeManual",B).Invoke(state,new object[]{station.Field,at.x,at.y});
+ Check(!PreparedQuestCollection.TryCollect(owner,q.QuestId,out _,out _),"Unread designated quest cannot collect");Check(TrustQuestService.TryMarkRead(owner,q.QuestId,out _),"Read prepared request");
+ var invented=Copy(owner);Check(TrustQuestService.TryAcquireMaterial(invented,q.ResourceId,q.Quantity,"non-designated-stock",q.RegionId,out _,out _),"Unverified inventory fixture");typeof(RunState).GetField("explorationProgress",B).SetValue(invented,new ExplorationProgressState());var badContext=new TrustQuestHandoverContext(invented.RunId,q.NpcId,q.HandoverSceneId,"unverified",true,true);Check(!TrustQuestService.CanHandOver(invented,q.QuestId,badContext,out var unverifiedReason)&&unverifiedReason.Contains("지정"),"Generic inventory cannot replace designated receipts");
+ var wrongMap=Copy(owner);typeof(ExplorationProgressState).GetMethod("InitializeManual",B).Invoke(wrongMap.ExplorationProgress,new object[]{PreviewMapId.EastPasture,2,12});string unchanged=JsonUtility.ToJson(wrongMap);Check(!PreparedQuestCollection.TryCollect(wrongMap,q.QuestId,out _,out _),"Wrong map denied");Check(unchanged==JsonUtility.ToJson(wrongMap),"Denied collection unchanged");
+ foreach(var arrival in owner.TrustQuests.Arrivals)Check(TrustQuestService.TryAcknowledgeArrival(owner,arrival.QuestId,out _),"Fixture acknowledge notice");
+ Check(RunStateJsonSerializer.TrySerialize(owner,out var stationFixture),"Station checkpoint");File.WriteAllText(O+q.QuestId+"_station_fixture.json",stationFixture);
+ double time=state.ElapsedHours;int rng=(int)typeof(ExplorationProgressState).GetField("rngState",B).GetValue(state);
+ for(int i=1;i<=q.Quantity;i++){
+  Check(PreparedQuestCollection.TryCollect(owner,q.QuestId,out _,out var why),why);Check(PreparedQuestCollection.Collected(owner,q.QuestId)==i&&owner.TrustQuests.GetQuantity(q.ResourceId)==i,"Exactly one designated unit");
+  owner=Copy(owner);state=owner.ExplorationProgress;
+ }
+ Check(state.ElapsedHours==time&&(int)typeof(ExplorationProgressState).GetField("rngState",B).GetValue(state)==rng,"Collection does not reroll encounters or spend hidden hours");
+ string done=JsonUtility.ToJson(owner);Check(!PreparedQuestCollection.TryCollect(owner,q.QuestId,out _,out _),"Quota prevents repeat after reconnect");Check(done==JsonUtility.ToJson(owner),"Duplicate denial unchanged");
+ typeof(RunState).GetField("explorationProgress",B).SetValue(owner,new ExplorationProgressState());
+ var context=new TrustQuestHandoverContext(owner.RunId,q.NpcId,q.HandoverSceneId,"prepared-receiver",true,true);Check(TrustQuestService.TryComplete(owner,q.QuestId,context,owner.TrustQuests.InventoryRevision,out _,out _),"Prepared handover");Check(owner.TrustQuests.GetQuantity(q.ResourceId)==0&&owner.TrustQuests.GetTrustStars(q.NpcId)==q.Stage,"Prepared debit and correct stars");Copy(owner);
+}
+var firstIds=new System.Collections.Generic.HashSet<string>();int seconds=0;foreach(var q in TrustQuestDefinitions.All){if(q.Stage==1)firstIds.Add(q.NpcId);if(q.Stage==2)seconds++;}Check(firstIds.Count==13&&seconds==13,"All first and second contracts registered");
+Check(ExplorationPreviewMap.TryExit(PreviewMapId.SouthForest,PreviewExit.South,out var wall)&&wall==PreviewMapId.Wall,"South forest to wall");Check(ExplorationPreviewMap.TryExit(wall,PreviewExit.South,out var castle)&&castle==PreviewMapId.CastleSquare,"Wall to castle square");
+
+foreach(var id in new[]{TrustQuestDefinitions.BaruchThirdQuestId,TrustQuestDefinitions.HuramThirdQuestId}){
+ var q=TrustQuestDefinitions.Find(id);var owner=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00");var rel=owner.RelationStates.GetOrCreate(q.NpcId);
+ Check(rel.TryAddFamiliarity(85,0),"Affinity85 before prerequisite rewards");Check(TrustQuestService.SynchronizeArrivals(owner,"third-no-predecessors",out _,out _),"Sync89");Check(!owner.TrustQuests.IsAvailable(id),"Cannot bypass predecessors");
+ var second=TrustQuestDefinitions.Find(q.PreviousQuestId);var first=TrustQuestDefinitions.Find(second.PreviousQuestId);
+ foreach(var prior in new[]{first,second}){
+ Check(TrustQuestService.SynchronizeArrivals(owner,"prior-"+prior.QuestId,out _,out _),"Prior arrival");
+ for(int n=1;n<=prior.Quantity;n++)Check(TrustQuestService.TryAcquireMaterial(owner,prior.ResourceId,1,PreparedQuestCollection.IsPrepared(prior.QuestId)?"prepared:"+owner.RunId+":"+prior.QuestId+":"+n:"prior:"+prior.QuestId+":"+n,prior.RegionId,out _,out _),"Prior stock");
+ var ctx=new TrustQuestHandoverContext(owner.RunId,prior.NpcId,prior.HandoverSceneId,"prior-done"+prior.QuestId,true,true);Check(TrustQuestService.TryComplete(owner,prior.QuestId,ctx,owner.TrustQuests.InventoryRevision,out _,out var why),why);
+ }
+ Check(rel.Familiarity==89,"Both prerequisite rewards reach89");Check(TrustQuestService.SynchronizeArrivals(owner,"third-at89",out _,out _),"Sync89 with prerequisites");Check(!owner.TrustQuests.IsAvailable(id),"Third blocked89");Check(rel.TryAddFamiliarity(1,10),"Reach90");
+ Check(TrustQuestService.SynchronizeArrivals(owner,"third-ready",out _,out _),"Third sync");Check(owner.TrustQuests.IsAvailable(id),"Third at90 and predecessor complete");
+ var noPrior=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00");Check(noPrior.RelationStates.GetOrCreate(q.NpcId).TryAddFamiliarity(90,0),"High90");Check(TrustQuestService.SynchronizeArrivals(noPrior,"no-prior90",out _,out _),"Sync90 no prior");Check(!noPrior.TrustQuests.IsAvailable(id),"90 cannot skip prerequisites");
+ var field=id==TrustQuestDefinitions.BaruchThirdQuestId?PreviewMapId.EveningStarPath:PreviewMapId.DividedSea;
+ Check(ExplorationMaterialDrops.Select(owner,field,0,0).Id==q.ResourceId,"Third shortage priority");
+ var c=new TrustQuestHandoverContext(owner.RunId,q.NpcId,q.HandoverSceneId,"third-handover",true,true);
+ for(int n=1;n<=q.Quantity;n++){Check(TrustQuestService.TryAcquireMaterial(owner,q.ResourceId,1,"third-unit-"+n,q.RegionId,out _,out _),"One unit");owner=Copy(owner);if(n<q.Quantity)Check(!TrustQuestService.CanHandOver(owner,id,c,out _),"Short rejected");}
+ Check(TrustQuestService.TryComplete(owner,id,c,owner.TrustQuests.InventoryRevision,out _,out _),"Third complete");Check(owner.TrustQuests.GetQuantity(q.ResourceId)==0&&owner.TrustQuests.GetTrustStars(q.NpcId)==3&&owner.RelationStates.GetOrCreate(q.NpcId).Familiarity==92,"Exact debit star3 affinity92");var snap=JsonUtility.ToJson(owner);Check(TrustQuestService.TryComplete(owner,id,c,owner.TrustQuests.InventoryRevision,out _,out _),"Retry idempotent");Check(snap==JsonUtility.ToJson(owner),"No duplicate reward");Copy(owner);
+}
+
+
+for(int layout=1;layout<=3;layout++){
+ var positions=new System.Collections.Generic.HashSet<Vector2Int>();foreach(var station in PreparedQuestCollection.All)if(station.Field==PreviewMapId.CastleSquare)Check(positions.Add(PreparedQuestCollection.Tile(station,layout)),"Castle stations distinct layout"+layout);
+}
+Check(TrustQuestDefinitions.All.Count==36,"36 registered contracts");
+report.pass=true;}catch(Exception e){report.error=e.ToString();}File.WriteAllText(O+"runtime_result.json",JsonUtility.ToJson(report,true));EditorApplication.Exit(report.pass?0:1);}
+}
+#endif

@@ -1,0 +1,14 @@
+{
+  "status": "IMPLEMENTED_COMPILE_AND_HIERARCHY_REGRESSION_PASS_REBUILD_BROWSER_PENDING",
+  "runtimeBeforeSha256": "002a64ddc4e8484dd4808d66971b462489a9fd7ecaa1fc4ec21e67c4fceb483e",
+  "runtimeAfterSha256": "97d99e5610d297afcac66d032bd5cd2b52c0ef7f6d0efed1353435fd94780917",
+  "failure": "LIFE failed, Life screen loaded and waited, then Retry could not find 05_Life after Canvas children were wrapped.",
+  "rootCause": "GameAspectRatio.LateUpdate reparents authored Canvas children. Resolving scene paths only when media arrives fails after that layout mutation.",
+  "fix": "Capture exact component owners for all scene bindings in sceneLoaded before layout, including unresolved media. Apply delayed media to those owners; clear each scene cache on unload and clear all on runtime destroy.",
+  "compileReceiptSha256": "1334ea77bf391f43922b83088a8ab19b03d9c162238204340c101d6ff1286dd4",
+  "regressionReceiptSha256": "e63cc157855ea96152335da66bc69c3e91d8010ed6b3c3c0f184d1006bf4ef94",
+  "hierarchyScenariosPassed": 6,
+  "actualBrowserRetry": "PENDING new player build",
+  "helperAndTransformDataChanged": false,
+  "mainSourceWritten": false
+}

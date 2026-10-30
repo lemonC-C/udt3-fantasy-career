@@ -1,0 +1,148 @@
+{
+    "status": "FAIL",
+    "unityVersion": "6000.6.0f1",
+    "project": "D:\\Temp\\UDT3TrustQuestAudit_20261020",
+    "product": "AffinitySaveLifecycle20261021",
+    "evidencePath": "C:/Users/미디어사역자/AppData/LocalLow/UDT3_AutomatedAudit/AffinitySaveLifecycle20261021\\V19SelectedSaveAudit\\0ab316038b0f408d8a0eeade8eb667c5",
+    "fixtureScope": "Disposable Legacy/Current fresh runs with actual catalog/calendar/resource life snapshots. Real file-store and FlowSaveSlots APIs; no user save, native UI, natural upbringing or Editor lifecycle claim.",
+    "fatal": "",
+    "saveVersion": 23,
+    "passed": 5,
+    "failed": 4,
+    "assertions": 175,
+    "expectedErrorLogs": 4,
+    "unexpectedErrorLogs": 3,
+    "userSaveAccess": false,
+    "productionEditorUsed": false,
+    "rendererTest": false,
+    "productSettingsChanged": false,
+    "flowInputsCleaned": true,
+    "cases": [
+        {
+            "name": "ordinary_cross_run_rejected_exact_bytes_preserved",
+            "failure": "",
+            "passed": true,
+            "assertions": 17
+        },
+        {
+            "name": "ordinary_same_run_other_profile_rejected_exact_bytes_preserved",
+            "failure": "",
+            "passed": true,
+            "assertions": 17
+        },
+        {
+            "name": "selected_cross_run_and_profile_replacement_archives_exact_target",
+            "failure": "System.InvalidOperationException: Explicit cross-run/profile replacement failed.\r\n  at UDT3.EditorTools.SelectedSnapshotSaveAudit.Check (System.Boolean okay, System.String reason) [0x00016] in D:\\Temp\\UDT3TrustQuestAudit_20261020\\Assets\\_UDT3\\Scripts\\Editor\\SelectedSnapshotSaveAudit.cs:140 \r\n  at UDT3.EditorTools.SelectedSnapshotSaveAudit.SelectedCrossProfile () [0x0003f] in D:\\Temp\\UDT3TrustQuestAudit_20261020\\Assets\\_UDT3\\Scripts\\Editor\\SelectedSnapshotSaveAudit.cs:211 \r\n  at UDT3.EditorTools.SelectedSnapshotSaveAudit.Case (System.String name, System.Action body) [0x0001f] in D:\\Temp\\UDT3TrustQuestAudit_20261020\\Assets\\_UDT3\\Scripts\\Editor\\SelectedSnapshotSaveAudit.cs:135 ",
+            "passed": false,
+            "assertions": 14
+        },
+        {
+            "name": "selected_corrupt_bom_and_empty_target_archive_raw_bytes",
+            "failure": "System.InvalidOperationException: Explicit replacement of preserved corrupt target failed.\r\n  at UDT3.EditorTools.SelectedSnapshotSaveAudit.Check (System.Boolean okay, System.String reason) [0x00016] in D:\\Temp\\UDT3TrustQuestAudit_20261020\\Assets\\_UDT3\\Scripts\\Editor\\SelectedSnapshotSaveAudit.cs:140 \r\n  at UDT3.EditorTools.SelectedSnapshotSaveAudit.CorruptTargets () [0x0007a] in D:\\Temp\\UDT3TrustQuestAudit_20261020\\Assets\\_UDT3\\Scripts\\Editor\\SelectedSnapshotSaveAudit.cs:222 \r\n  at UDT3.EditorTools.SelectedSnapshotSaveAudit.Case (System.String name, System.Action body) [0x0001f] in D:\\Temp\\UDT3TrustQuestAudit_20261020\\Assets\\_UDT3\\Scripts\\Editor\\SelectedSnapshotSaveAudit.cs:135 ",
+            "passed": false,
+            "assertions": 11
+        },
+        {
+            "name": "selected_invalid_candidate_rejected_before_target_or_archive_mutation",
+            "failure": "",
+            "passed": true,
+            "assertions": 18
+        },
+        {
+            "name": "selected_archive_directory_file_collision_preserves_target",
+            "failure": "",
+            "passed": true,
+            "assertions": 19
+        },
+        {
+            "name": "selected_existing_digest_snapshot_corruption_preserves_target",
+            "failure": "System.IO.DirectoryNotFoundException: Could not find a part of the path \"C:\\Users\\미디어사역자\\AppData\\LocalLow\\UDT3_AutomatedAudit\\AffinitySaveLifecycle20261021\\V19SelectedSaveAudit\\0ab316038b0f408d8a0eeade8eb667c5\\corrupt-digest-archive_4d441c57531844d9ad2add16984dd6f6\\SelectedSaveSnapshots\\owner.json.7e3223c77e77e26f23a4245b8bf7ffdc6e11ab61bc2442e8f3531119db5eed77.json\"\r\n  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.Boolean anonymous, System.IO.FileOptions options) [0x0019e] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 \r\n  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 \r\n  at (wrapper remoting-invoke-with-check) System.IO.FileStream..ctor(string,System.IO.FileMode,System.IO.FileAccess,System.IO.FileShare)\r\n  at UDT3.EditorTools.SelectedSnapshotSaveAudit.Put (System.String path, System.Byte[] bytes) [0x00030] in D:\\Temp\\UDT3TrustQuestAudit_20261020\\Assets\\_UDT3\\Scripts\\Editor\\SelectedSnapshotSaveAudit.cs:172 \r\n  at UDT3.EditorTools.SelectedSnapshotSaveAudit.CorruptExistingArchive () [0x0005b] in D:\\Temp\\UDT3TrustQuestAudit_20261020\\Assets\\_UDT3\\Scripts\\Editor\\SelectedSnapshotSaveAudit.cs:243 \r\n  at UDT3.EditorTools.SelectedSnapshotSaveAudit.Case (System.String name, System.Action body) [0x0001f] in D:\\Temp\\UDT3TrustQuestAudit_20261020\\Assets\\_UDT3\\Scripts\\Editor\\SelectedSnapshotSaveAudit.cs:135 ",
+            "passed": false,
+            "assertions": 14
+        },
+        {
+            "name": "selected_identical_archive_reuse_and_missing_target",
+            "failure": "System.InvalidOperationException: Same run explicit replacement failed.\r\n  at UDT3.EditorTools.SelectedSnapshotSaveAudit.Check (System.Boolean okay, System.String reason) [0x00016] in D:\\Temp\\UDT3TrustQuestAudit_20261020\\Assets\\_UDT3\\Scripts\\Editor\\SelectedSnapshotSaveAudit.cs:140 \r\n  at UDT3.EditorTools.SelectedSnapshotSaveAudit.ArchiveReuseAndFresh () [0x00020] in D:\\Temp\\UDT3TrustQuestAudit_20261020\\Assets\\_UDT3\\Scripts\\Editor\\SelectedSnapshotSaveAudit.cs:250 \r\n  at UDT3.EditorTools.SelectedSnapshotSaveAudit.Case (System.String name, System.Action body) [0x0001f] in D:\\Temp\\UDT3TrustQuestAudit_20261020\\Assets\\_UDT3\\Scripts\\Editor\\SelectedSnapshotSaveAudit.cs:135 ",
+            "passed": false,
+            "assertions": 9
+        },
+        {
+            "name": "actual_manual_restore_auto_backup_profile_binding_followup_checkpoint",
+            "failure": "",
+            "passed": true,
+            "assertions": 37
+        }
+    ],
+    "logs": [
+        {
+            "caseName": "ordinary_cross_run_rejected_exact_bytes_preserved",
+            "type": "Error",
+            "message": "[UDT3] Disk Save 실패 | Path: C:/Users/미디어사역자/AppData/LocalLow/UDT3_AutomatedAudit/AffinitySaveLifecycle20261021\\V19SelectedSaveAudit\\0ab316038b0f408d8a0eeade8eb667c5\\ordinary-run_ff70edc1a3074e85a3339e3b49a344ee\\owner.json | IOException: An ordinary checkpoint cannot replace another run or change its progression rules.",
+            "stack": "UnityEngine.Debug:LogError (object)\nUDT3.Runtime.RunStateFileStore:TrySaveCore (UDT3.State.RunState,string,bool,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:173)\nUDT3.Runtime.RunStateFileStore:TrySave (UDT3.State.RunState,string,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:41)\nUDT3.EditorTools.SelectedSnapshotSaveAudit/<>c__DisplayClass43_0:<OrdinaryCrossRun>b__0 () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:197)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:ExpectRejected (System.Func`1<bool>) (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:142)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:OrdinaryCrossRun () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:197)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Case (string,System.Action) (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:135)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Run () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:71)\nUDT3.EditorTools.LifecycleVisualControl:Execute () (at Assets/_UDT3/Scripts/Editor/LifecycleVisualControl.cs:165)\n",
+            "expected": true
+        },
+        {
+            "caseName": "ordinary_same_run_other_profile_rejected_exact_bytes_preserved",
+            "type": "Error",
+            "message": "[UDT3] Disk Save 실패 | Path: C:/Users/미디어사역자/AppData/LocalLow/UDT3_AutomatedAudit/AffinitySaveLifecycle20261021\\V19SelectedSaveAudit\\0ab316038b0f408d8a0eeade8eb667c5\\ordinary-profile_a8524987dc344f3c91c70494e500b55b\\owner.json | IOException: An ordinary checkpoint cannot replace another run or change its progression rules.",
+            "stack": "UnityEngine.Debug:LogError (object)\nUDT3.Runtime.RunStateFileStore:TrySaveCore (UDT3.State.RunState,string,bool,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:173)\nUDT3.Runtime.RunStateFileStore:TrySave (UDT3.State.RunState,string,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:41)\nUDT3.EditorTools.SelectedSnapshotSaveAudit/<>c__DisplayClass44_0:<OrdinaryCrossProfile>b__0 () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:204)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:ExpectRejected (System.Func`1<bool>) (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:142)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:OrdinaryCrossProfile () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:204)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Case (string,System.Action) (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:135)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Run () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:72)\nUDT3.EditorTools.LifecycleVisualControl:Execute () (at Assets/_UDT3/Scripts/Editor/LifecycleVisualControl.cs:165)\n",
+            "expected": true
+        },
+        {
+            "caseName": "selected_cross_run_and_profile_replacement_archives_exact_target",
+            "type": "Error",
+            "message": "[UDT3] Disk Save 실패 | Path: C:/Users/미디어사역자/AppData/LocalLow/UDT3_AutomatedAudit/AffinitySaveLifecycle20261021\\V19SelectedSaveAudit\\0ab316038b0f408d8a0eeade8eb667c5\\selected-profile_82e6fb3b452d48ef85172c9aaf426158\\owner.json | DirectoryNotFoundException: Could not find a part of the path \"C:\\Users\\미디어사역자\\AppData\\LocalLow\\UDT3_AutomatedAudit\\AffinitySaveLifecycle20261021\\V19SelectedSaveAudit\\0ab316038b0f408d8a0eeade8eb667c5\\selected-profile_82e6fb3b452d48ef85172c9aaf426158\\SelectedSaveSnapshots\\owner.json.f0c5a62c0ebaa25ba076186d4ae48cdff88cb8dd6cf508e75838f3c161f7af08.json\"",
+            "stack": "UnityEngine.Debug:LogError (object)\nUDT3.Runtime.RunStateFileStore:TrySaveCore (UDT3.State.RunState,string,bool,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:173)\nUDT3.Runtime.RunStateFileStore:TrySaveSelectedSnapshot (UDT3.State.RunState,string,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:52)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:SelectedCrossProfile () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:211)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Case (string,System.Action) (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:135)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Run () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:73)\nUDT3.EditorTools.LifecycleVisualControl:Execute () (at Assets/_UDT3/Scripts/Editor/LifecycleVisualControl.cs:165)\n",
+            "expected": false
+        },
+        {
+            "caseName": "selected_corrupt_bom_and_empty_target_archive_raw_bytes",
+            "type": "Warning",
+            "message": "[UDT3] RunState JSON is malformed.",
+            "stack": "UnityEngine.Debug:LogWarning (object)\nUDT3.Runtime.RunStateJsonSerializer:TryDeserialize (string,UDT3.State.RunState&) (at Assets/_UDT3/Scripts/Runtime/RunStateJsonSerializer.cs:78)\nUDT3.Runtime.RunStateFileStore:PreservePreviousSaveFormat (UDT3.State.RunState,string,string) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:352)\nUDT3.Runtime.RunStateFileStore:TrySaveCore (UDT3.State.RunState,string,bool,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:125)\nUDT3.Runtime.RunStateFileStore:TrySave (UDT3.State.RunState,string,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:41)\nUDT3.EditorTools.SelectedSnapshotSaveAudit/<>c__DisplayClass46_0:<CorruptTargets>b__0 () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:221)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:ExpectRejected (System.Func`1<bool>) (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:142)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:CorruptTargets () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:221)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Case (string,System.Action) (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:135)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Run () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:74)\nUDT3.EditorTools.LifecycleVisualControl:Execute () (at Assets/_UDT3/Scripts/Editor/LifecycleVisualControl.cs:165)\n",
+            "expected": true
+        },
+        {
+            "caseName": "selected_corrupt_bom_and_empty_target_archive_raw_bytes",
+            "type": "Error",
+            "message": "[UDT3] Disk Save 실패 | Path: C:/Users/미디어사역자/AppData/LocalLow/UDT3_AutomatedAudit/AffinitySaveLifecycle20261021\\V19SelectedSaveAudit\\0ab316038b0f408d8a0eeade8eb667c5\\raw-corrupt-target_c28609e22d74471988a91bfaf81cc473\\owner.json | IOException: The existing owner save is invalid or uses unsupported rules; it was preserved.",
+            "stack": "UnityEngine.Debug:LogError (object)\nUDT3.Runtime.RunStateFileStore:TrySaveCore (UDT3.State.RunState,string,bool,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:173)\nUDT3.Runtime.RunStateFileStore:TrySave (UDT3.State.RunState,string,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:41)\nUDT3.EditorTools.SelectedSnapshotSaveAudit/<>c__DisplayClass46_0:<CorruptTargets>b__0 () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:221)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:ExpectRejected (System.Func`1<bool>) (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:142)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:CorruptTargets () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:221)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Case (string,System.Action) (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:135)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Run () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:74)\nUDT3.EditorTools.LifecycleVisualControl:Execute () (at Assets/_UDT3/Scripts/Editor/LifecycleVisualControl.cs:165)\n",
+            "expected": true
+        },
+        {
+            "caseName": "selected_corrupt_bom_and_empty_target_archive_raw_bytes",
+            "type": "Error",
+            "message": "[UDT3] Disk Save 실패 | Path: C:/Users/미디어사역자/AppData/LocalLow/UDT3_AutomatedAudit/AffinitySaveLifecycle20261021\\V19SelectedSaveAudit\\0ab316038b0f408d8a0eeade8eb667c5\\raw-corrupt-target_c28609e22d74471988a91bfaf81cc473\\owner.json | DirectoryNotFoundException: Could not find a part of the path \"C:\\Users\\미디어사역자\\AppData\\LocalLow\\UDT3_AutomatedAudit\\AffinitySaveLifecycle20261021\\V19SelectedSaveAudit\\0ab316038b0f408d8a0eeade8eb667c5\\raw-corrupt-target_c28609e22d74471988a91bfaf81cc473\\SelectedSaveSnapshots\\owner.json.06f1f623f44b4e520af34f5feb0399cf66fd3c3d0d1fe552182d021ca3c95d04.json\"",
+            "stack": "UnityEngine.Debug:LogError (object)\nUDT3.Runtime.RunStateFileStore:TrySaveCore (UDT3.State.RunState,string,bool,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:173)\nUDT3.Runtime.RunStateFileStore:TrySaveSelectedSnapshot (UDT3.State.RunState,string,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:52)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:CorruptTargets () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:222)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Case (string,System.Action) (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:135)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Run () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:74)\nUDT3.EditorTools.LifecycleVisualControl:Execute () (at Assets/_UDT3/Scripts/Editor/LifecycleVisualControl.cs:165)\n",
+            "expected": false
+        },
+        {
+            "caseName": "selected_invalid_candidate_rejected_before_target_or_archive_mutation",
+            "type": "Warning",
+            "message": "[UDT3] Progression profile is missing, unregistered or differs from the player binding.",
+            "stack": "UnityEngine.Debug:LogWarning (object)\nUDT3.Runtime.RunStateJsonSerializer:TrySerialize (UDT3.State.RunState,string&,bool) (at Assets/_UDT3/Scripts/Runtime/RunStateJsonSerializer.cs:32)\nUDT3.Runtime.RunStateFileStore:TrySaveCore (UDT3.State.RunState,string,bool,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:79)\nUDT3.Runtime.RunStateFileStore:TrySaveSelectedSnapshot (UDT3.State.RunState,string,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:52)\nUDT3.EditorTools.SelectedSnapshotSaveAudit/<>c__DisplayClass47_0:<InvalidCandidate>b__0 () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:230)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:ExpectRejected (System.Func`1<bool>) (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:142)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:InvalidCandidate () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:230)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Case (string,System.Action) (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:135)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Run () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:75)\nUDT3.EditorTools.LifecycleVisualControl:Execute () (at Assets/_UDT3/Scripts/Editor/LifecycleVisualControl.cs:165)\n",
+            "expected": true
+        },
+        {
+            "caseName": "selected_archive_directory_file_collision_preserves_target",
+            "type": "Error",
+            "message": "[UDT3] Disk Save 실패 | Path: C:/Users/미디어사역자/AppData/LocalLow/UDT3_AutomatedAudit/AffinitySaveLifecycle20261021\\V19SelectedSaveAudit\\0ab316038b0f408d8a0eeade8eb667c5\\archive-path-collision_f5d3a3063934464b9aff070de2e071d9\\owner.json | IOException: Cannot create 'C:\\Users\\미디어사역자\\AppData\\LocalLow\\UDT3_AutomatedAudit\\AffinitySaveLifecycle20261021\\V19SelectedSaveAudit\\0ab316038b0f408d8a0eeade8eb667c5\\archive-path-collision_f5d3a3063934464b9aff070de2e071d9\\SelectedSaveSnapshots' because a file or directory with the same name already exists.",
+            "stack": "UnityEngine.Debug:LogError (object)\nUDT3.Runtime.RunStateFileStore:TrySaveCore (UDT3.State.RunState,string,bool,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:173)\nUDT3.Runtime.RunStateFileStore:TrySaveSelectedSnapshot (UDT3.State.RunState,string,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:52)\nUDT3.EditorTools.SelectedSnapshotSaveAudit/<>c__DisplayClass48_0:<ArchiveDirectoryCollision>b__0 () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:237)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:ExpectRejected (System.Func`1<bool>) (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:142)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:ArchiveDirectoryCollision () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:237)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Case (string,System.Action) (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:135)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Run () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:76)\nUDT3.EditorTools.LifecycleVisualControl:Execute () (at Assets/_UDT3/Scripts/Editor/LifecycleVisualControl.cs:165)\n",
+            "expected": true
+        },
+        {
+            "caseName": "selected_identical_archive_reuse_and_missing_target",
+            "type": "Error",
+            "message": "[UDT3] Disk Save 실패 | Path: C:/Users/미디어사역자/AppData/LocalLow/UDT3_AutomatedAudit/AffinitySaveLifecycle20261021\\V19SelectedSaveAudit\\0ab316038b0f408d8a0eeade8eb667c5\\archive-reuse_a63b1bc8f19244b382cf2f0b4fcd2061\\owner.json | DirectoryNotFoundException: Could not find a part of the path \"C:\\Users\\미디어사역자\\AppData\\LocalLow\\UDT3_AutomatedAudit\\AffinitySaveLifecycle20261021\\V19SelectedSaveAudit\\0ab316038b0f408d8a0eeade8eb667c5\\archive-reuse_a63b1bc8f19244b382cf2f0b4fcd2061\\SelectedSaveSnapshots\\owner.json.44532ee25ef74bf963d43d2124d4e1ff2dfe4e5f4b3755e81c0f4ac9f86fad1d.json\"",
+            "stack": "UnityEngine.Debug:LogError (object)\nUDT3.Runtime.RunStateFileStore:TrySaveCore (UDT3.State.RunState,string,bool,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:173)\nUDT3.Runtime.RunStateFileStore:TrySaveSelectedSnapshot (UDT3.State.RunState,string,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:52)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:ArchiveReuseAndFresh () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:250)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Case (string,System.Action) (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:135)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Run () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:78)\nUDT3.EditorTools.LifecycleVisualControl:Execute () (at Assets/_UDT3/Scripts/Editor/LifecycleVisualControl.cs:165)\n",
+            "expected": false
+        },
+        {
+            "caseName": "actual_manual_restore_auto_backup_profile_binding_followup_checkpoint",
+            "type": "Warning",
+            "message": "[UDT3] RunState JSON is malformed.",
+            "stack": "UnityEngine.Debug:LogWarning (object)\nUDT3.Runtime.RunStateJsonSerializer:TryDeserialize (string,UDT3.State.RunState&) (at Assets/_UDT3/Scripts/Runtime/RunStateJsonSerializer.cs:78)\nUDT3.Runtime.RunStateFileStore:TryLoad (string,UDT3.State.RunState&,long&) (at Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs:219)\nUDT3.UI.FlowSaveSlots:Read (int,UDT3.State.RunState&) (at Assets/_UDT3/Scripts/UI/FlowSaveSlots.cs:13)\nUDT3.UI.FlowSaveSlots:Restore (int) (at Assets/_UDT3/Scripts/UI/FlowSaveSlots.cs:23)\nUDT3.EditorTools.SelectedSnapshotSaveAudit/<>c:<ActualFlowRestore>b__51_0 () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:270)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:ExpectRejected (System.Func`1<bool>) (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:142)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:ActualFlowRestore () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:270)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Case (string,System.Action) (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:135)\nUDT3.EditorTools.SelectedSnapshotSaveAudit:Run () (at Assets/_UDT3/Scripts/Editor/SelectedSnapshotSaveAudit.cs:79)\nUDT3.EditorTools.LifecycleVisualControl:Execute () (at Assets/_UDT3/Scripts/Editor/LifecycleVisualControl.cs:165)\n",
+            "expected": true
+        }
+    ]
+}

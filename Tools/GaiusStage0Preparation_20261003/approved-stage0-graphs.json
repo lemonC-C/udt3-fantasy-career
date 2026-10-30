@@ -1,0 +1,988 @@
+{
+  "status": "APPROVED_EXPLICIT_SITUATION_TEST",
+  "productionReady": false,
+  "sourceSha256": "160dbed286d2c6b4c6f24bdcdd3ed8b01ff6f8c86326bc1c6ffc607bc62f047a",
+  "existingApprovedIds": [
+    "DLG_COACHMAN_STAGE0_ROUTINE_A",
+    "N_COACHMAN_STAGE0_ROUTINE_A_OPEN",
+    "N_COACHMAN_STAGE0_ROUTINE_A_CHOICE",
+    "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_01",
+    "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_02",
+    "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_03",
+    "N_COACHMAN_STAGE0_ROUTINE_A_CLOSE",
+    "CH_COACHMAN_STAGE0_ROUTINE_A_SAFE_RETURN",
+    "CH_COACHMAN_STAGE0_ROUTINE_A_DETOUR_REASON",
+    "CH_COACHMAN_STAGE0_ROUTINE_A_DETOUR_SIGHTS",
+    "DLG_COACHMAN_STAGE0_ROUTINE_B",
+    "N_COACHMAN_STAGE0_ROUTINE_B_OPEN",
+    "N_COACHMAN_STAGE0_ROUTINE_B_CHOICE",
+    "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_01",
+    "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_02",
+    "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_03",
+    "N_COACHMAN_STAGE0_ROUTINE_B_CLOSE",
+    "CH_COACHMAN_STAGE0_ROUTINE_B_SUPPLIES",
+    "CH_COACHMAN_STAGE0_ROUTINE_B_HEAVY_FIRST",
+    "CH_COACHMAN_STAGE0_ROUTINE_B_EMPTY_SPACE",
+    "DLG_COACHMAN_STAGE0_ROUTINE_C",
+    "N_COACHMAN_STAGE0_ROUTINE_C_OPEN",
+    "N_COACHMAN_STAGE0_ROUTINE_C_CHOICE",
+    "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_01",
+    "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_02",
+    "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_03",
+    "N_COACHMAN_STAGE0_ROUTINE_C_CLOSE",
+    "CH_COACHMAN_STAGE0_ROUTINE_C_WAIT",
+    "CH_COACHMAN_STAGE0_ROUTINE_C_HORSE_FAMILIARITY",
+    "CH_COACHMAN_STAGE0_ROUTINE_C_NONTRAVEL_DAY",
+    "DLG_COACHMAN_STAGE0_ROUTINE_D",
+    "N_COACHMAN_STAGE0_ROUTINE_D_OPEN",
+    "N_COACHMAN_STAGE0_ROUTINE_D_CHOICE",
+    "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_01",
+    "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_02",
+    "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_03",
+    "N_COACHMAN_STAGE0_ROUTINE_D_CLOSE",
+    "CH_COACHMAN_STAGE0_ROUTINE_D_REST_TOGETHER",
+    "CH_COACHMAN_STAGE0_ROUTINE_D_WATCHING_CART",
+    "CH_COACHMAN_STAGE0_ROUTINE_D_ROAD_MEAL"
+  ],
+  "newStableIds": [],
+  "requiredExistingFirstVisit": "DLG_COACHMAN_FIRST_VISIT",
+  "requiredStage": 0,
+  "contextProviderDecision": "OWNER_APPROVED_EXPLICIT_TEST_SITUATION_20261003",
+  "automaticSceneOrder": null,
+  "reuseInterval": null,
+  "relationshipRewards": null,
+  "scenes": [
+    {
+      "sceneId": "DLG_COACHMAN_STAGE0_ROUTINE_A",
+      "title": "오늘은 돌아서 왔어",
+      "group": "첫 방문·Stage 0",
+      "conditions": "일반 방문을 마친 뒤의 재방문. 가이오가 운행을 마치고 돌아온 상황.\n이 장면은 비 뒤 진흙이 남은 길을 피해 돌아온 날에 사용한다. 결빙·폭설 상황에는 사용하지 않는다.",
+      "productionReady": false,
+      "takes": [
+        {
+          "label": "기본 원문",
+          "openingNodeId": "N_COACHMAN_STAGE0_ROUTINE_A_OPEN",
+          "nodes": [
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_A_OPEN",
+              "lines": [
+                {
+                  "speaker": "연출",
+                  "text": "가이오가 수레 옆에서 신발에 묻은 흙을 털고 있다.",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 93,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“왔어? 오늘은 좀 돌아서 왔네.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 94,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“늘 가던 길에 진흙이 깊더라고.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 95,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_A_CHOICE",
+              "choices": [],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_A_CHOICE",
+              "lines": [],
+              "nextNodeId": "",
+              "choices": [
+                {
+                  "id": "CH_COACHMAN_STAGE0_ROUTINE_A_SAFE_RETURN",
+                  "text": "“돌아오는 길은 괜찮았어요?”",
+                  "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_01",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 100,
+                  "preview": "",
+                  "reviewControl": false
+                },
+                {
+                  "id": "CH_COACHMAN_STAGE0_ROUTINE_A_DETOUR_REASON",
+                  "text": "“어느 길로 돌아올지 금방 생각나세요?”",
+                  "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_02",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 101,
+                  "preview": "",
+                  "reviewControl": false
+                },
+                {
+                  "id": "CH_COACHMAN_STAGE0_ROUTINE_A_DETOUR_SIGHTS",
+                  "text": "“돌아가는 길에도 볼 게 있겠네요.”",
+                  "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_03",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 102,
+                  "preview": "",
+                  "reviewControl": false
+                }
+              ],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_01",
+              "lines": [
+                {
+                  "speaker": "나",
+                  "text": "“돌아오는 길은 괜찮았어요?”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 107,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“응. 단단한 쪽으로 골라 왔지.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 108,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“조금 늦었어도 말도 수레도 멀쩡하잖아.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 109,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“난 그거면 돼.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 110,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_A_CLOSE",
+              "choices": [],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_02",
+              "lines": [
+                {
+                  "speaker": "나",
+                  "text": "“어느 길로 돌아올지 금방 생각나세요?”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 115,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“익숙한 길은 몇 개 떠오르지.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 116,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“그래도 오늘 지나갈 만한지는 가서 봐야 알아.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 117,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“길까지 내 기억대로 있어주진 않더라고.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 118,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_A_CLOSE",
+              "choices": [],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_03",
+              "lines": [
+                {
+                  "speaker": "나",
+                  "text": "“돌아가는 길에도 볼 게 있겠네요.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 123,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“있지. 큰길에서 못 보던 것도 보이고.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 124,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“나는 냇가 쪽을 봤는데, 얘는 자꾸 풀밭 쪽으로 가려더군.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 125,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“구경하고 싶은 게 서로 달랐어.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 126,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_A_CLOSE",
+              "choices": [],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_A_CLOSE",
+              "lines": [
+                {
+                  "speaker": "연출",
+                  "text": "가이오가 흙 묻은 신발을 내려다본다.",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 131,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“아이고. 나는 돌아왔는데 흙은 아직 안 내려가네.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 132,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "",
+              "choices": [],
+              "notice": ""
+            }
+          ],
+          "notice": ""
+        }
+      ]
+    },
+    {
+      "sceneId": "DLG_COACHMAN_STAGE0_ROUTINE_B",
+      "title": "남겨둔 빈칸",
+      "group": "첫 방문·Stage 0",
+      "conditions": "짐을 싣기 전, 가이오가 기본 운행 물품과 운송할 짐을 구분하는 날.\n플레이어는 작업을 맡는 사람이 아니라 잠깐 구경하며 이야기를 나누는 사람이다.",
+      "productionReady": false,
+      "takes": [
+        {
+          "label": "기본 원문",
+          "openingNodeId": "N_COACHMAN_STAGE0_ROUTINE_B_OPEN",
+          "nodes": [
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_B_OPEN",
+              "lines": [
+                {
+                  "speaker": "연출",
+                  "text": "수레 앞에 여분 밧줄과 물주머니, 덮개가 놓여 있다. 짐칸 한쪽은 비어 있다.",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 149,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“구경 왔어? 그럼 이쪽에서 봐.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 150,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“이건 싣고 갈 짐이고, 저건 내가 늘 챙기는 거야.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 151,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_B_CHOICE",
+              "choices": [],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_B_CHOICE",
+              "lines": [],
+              "nextNodeId": "",
+              "choices": [
+                {
+                  "id": "CH_COACHMAN_STAGE0_ROUTINE_B_SUPPLIES",
+                  "text": "“보기보다 챙길 게 많네요.”",
+                  "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_01",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 156,
+                  "preview": "",
+                  "reviewControl": false
+                },
+                {
+                  "id": "CH_COACHMAN_STAGE0_ROUTINE_B_HEAVY_FIRST",
+                  "text": "“짐은 무거운 것부터 싣는 거예요?”",
+                  "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_02",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 157,
+                  "preview": "",
+                  "reviewControl": false
+                },
+                {
+                  "id": "CH_COACHMAN_STAGE0_ROUTINE_B_EMPTY_SPACE",
+                  "text": "“저 빈칸은 일부러 남겨둔 거예요?”",
+                  "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_03",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 158,
+                  "preview": "",
+                  "reviewControl": false
+                }
+              ],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_01",
+              "lines": [
+                {
+                  "speaker": "나",
+                  "text": "“보기보다 챙길 게 많네요.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 163,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“길에선 하나 빠졌다고 금방 가지러 올 수 없으니까.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 164,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“특히 줄. 안 쓸 줄 알고 놓고 가면 꼭 필요해.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 165,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "연출",
+                  "text": "가이오가 여분 밧줄을 들어 보인다.",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 166,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“그래서 이건 아예 여기 묶어두지.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 167,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_B_CLOSE",
+              "choices": [],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_02",
+              "lines": [
+                {
+                  "speaker": "나",
+                  "text": "“짐은 무거운 것부터 싣는 거예요?”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 172,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“무게만 보면 안 돼.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 173,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“한쪽으로 쏠리지 않아야 하고, 먼저 내릴 것도 꺼낼 수 있어야지.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 174,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“맨 아래 넣고 나서 ‘그거부터 내려주세요’ 하면 일이 커져.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 175,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_B_CLOSE",
+              "choices": [],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_03",
+              "lines": [
+                {
+                  "speaker": "나",
+                  "text": "“저 빈칸은 일부러 남겨둔 거예요?”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 180,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“응. 돌아올 때 받을 짐 자리야.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 181,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“여기서 나가는 짐만 있는 건 아니거든.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 182,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“꽉 채워 떠나면 오는 길엔 짐한테 내 자리 내줘야 할지도 몰라.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 183,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_B_CLOSE",
+              "choices": [],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_B_CLOSE",
+              "lines": [
+                {
+                  "speaker": "연출",
+                  "text": "가이오는 비워둔 칸은 그대로 두고 옆의 짐끈만 정돈한다.",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 188,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“됐어. 이만하면 돌아오는 짐도 앉을 자리는 있겠네.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 189,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "",
+              "choices": [],
+              "notice": ""
+            }
+          ],
+          "notice": ""
+        }
+      ]
+    },
+    {
+      "sceneId": "DLG_COACHMAN_STAGE0_ROUTINE_C",
+      "title": "이쪽은 아직 식사 중",
+      "group": "첫 방문·Stage 0",
+      "conditions": "마구간에서 말이 먹이를 먹고 있으며, 급한 운행이나 이상 징후가 없는 때.\n말의 이름·소유 관계·특별한 과거는 새로 정하지 않는다.",
+      "productionReady": false,
+      "takes": [
+        {
+          "label": "기본 원문",
+          "openingNodeId": "N_COACHMAN_STAGE0_ROUTINE_C_OPEN",
+          "nodes": [
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_C_OPEN",
+              "lines": [
+                {
+                  "speaker": "연출",
+                  "text": "울타리 밖에서 가이오와 마주친다. 말은 먹이통 앞에 서 있다.",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 206,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“왔구나. 난 다 챙겼는데, 이쪽은 아직 식사 중이네.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 207,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "연출",
+                  "text": "가이오가 서두르지 않고 울타리 옆에 선다.",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 208,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_C_CHOICE",
+              "choices": [],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_C_CHOICE",
+              "lines": [],
+              "nextNodeId": "",
+              "choices": [
+                {
+                  "id": "CH_COACHMAN_STAGE0_ROUTINE_C_WAIT",
+                  "text": "“천천히 먹게 둬요. 저도 급한 일 없어요.”",
+                  "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_01",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 213,
+                  "preview": "",
+                  "reviewControl": false
+                },
+                {
+                  "id": "CH_COACHMAN_STAGE0_ROUTINE_C_HORSE_FAMILIARITY",
+                  "text": "“오래 같이 다니면 말이랑도 서로 익숙해져요?”",
+                  "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_02",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 214,
+                  "preview": "",
+                  "reviewControl": false
+                },
+                {
+                  "id": "CH_COACHMAN_STAGE0_ROUTINE_C_NONTRAVEL_DAY",
+                  "text": "“운행 안 하는 날에도 여기 오세요?”",
+                  "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_03",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 215,
+                  "preview": "",
+                  "reviewControl": false
+                }
+              ],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_01",
+              "lines": [
+                {
+                  "speaker": "나",
+                  "text": "“천천히 먹게 둬요. 저도 급한 일 없어요.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 220,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“그럼 잘됐네. 나도 잠깐 쉬지 뭐.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 221,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“먹는 사람 앞에서 출발 얘기만 하면 싫잖아.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 222,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "연출",
+                  "text": "가이오가 말을 한번 바라본다.",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 223,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“이쪽도 비슷한 것 같더라고.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 224,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_C_CLOSE",
+              "choices": [],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_02",
+              "lines": [
+                {
+                  "speaker": "나",
+                  "text": "“오래 같이 다니면 말이랑도 서로 익숙해져요?”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 229,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“그럼. 오늘 걸음이 평소랑 다른지는 눈에 들어와.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 230,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“그렇다고 무슨 생각인지 다 아는 건 아니고.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 231,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“가끔은 얘가 나를 더 잘 아나 싶긴 해.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 232,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_C_CLOSE",
+              "choices": [],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_03",
+              "lines": [
+                {
+                  "speaker": "나",
+                  "text": "“운행 안 하는 날에도 여기 오세요?”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 237,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“와야지. 수레는 세워두면 되지만 얘는 밥을 먹잖아.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 238,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“물도 보고, 불편한 데는 없는지도 보고.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 239,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“그래도 짐 안 싣는 날엔 나도 발걸음이 좀 가볍지.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 240,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_C_CLOSE",
+              "choices": [],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_C_CLOSE",
+              "lines": [
+                {
+                  "speaker": "연출",
+                  "text": "먹이를 씹던 말이 잠깐 고개를 든다. 가이오가 그쪽을 보며 웃는다.",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 245,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“알았어. 네 얘기는 여기까지.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 246,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "",
+              "choices": [],
+              "notice": ""
+            }
+          ],
+          "notice": ""
+        }
+      ]
+    },
+    {
+      "sceneId": "DLG_COACHMAN_STAGE0_ROUTINE_D",
+      "title": "마부도 쉬는 시간",
+      "group": "첫 방문·Stage 0",
+      "conditions": "운행과 기본 정리를 마친 뒤의 짧은 휴식. 수레는 고임목으로 고정되어 있다.\n깊은 개인사나 특별한 고민이 없는 평범한 날의 재방문이다.",
+      "productionReady": false,
+      "takes": [
+        {
+          "label": "기본 원문",
+          "openingNodeId": "N_COACHMAN_STAGE0_ROUTINE_D_OPEN",
+          "nodes": [
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_D_OPEN",
+              "lines": [
+                {
+                  "speaker": "연출",
+                  "text": "가이오가 수레장 그늘에 앉아 있다. 당신을 보자 옆의 빈자리를 가리킨다.",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 263,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“이번엔 앉아 있는 걸 들켰네.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 264,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“말이 쉬니까 나도 좀 쉬려고.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 265,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_D_CHOICE",
+              "choices": [],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_D_CHOICE",
+              "lines": [],
+              "nextNodeId": "",
+              "choices": [
+                {
+                  "id": "CH_COACHMAN_STAGE0_ROUTINE_D_REST_TOGETHER",
+                  "text": "“그럼 저도 잠깐 쉬다 갈게요.”",
+                  "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_01",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 270,
+                  "preview": "",
+                  "reviewControl": false
+                },
+                {
+                  "id": "CH_COACHMAN_STAGE0_ROUTINE_D_WATCHING_CART",
+                  "text": "“쉬는 동안에도 수레 쪽을 보시네요.”",
+                  "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_02",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 271,
+                  "preview": "",
+                  "reviewControl": false
+                },
+                {
+                  "id": "CH_COACHMAN_STAGE0_ROUTINE_D_ROAD_MEAL",
+                  "text": "“길에서 밥 먹을 땐 어디 앉아요?”",
+                  "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_03",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 272,
+                  "preview": "",
+                  "reviewControl": false
+                }
+              ],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_01",
+              "lines": [
+                {
+                  "speaker": "나",
+                  "text": "“그럼 저도 잠깐 쉬다 갈게요.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 277,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“좋지. 저쪽에 앉아.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 278,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“거기가 그늘이 더 깊어.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 279,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "연출",
+                  "text": "가이오가 자기 발치의 작은 짐을 옆으로 옮겨 자리를 넓힌다.",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 280,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“여긴 자리값 안 받아.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 281,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_D_CLOSE",
+              "choices": [],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_02",
+              "lines": [
+                {
+                  "speaker": "나",
+                  "text": "“쉬는 동안에도 수레 쪽을 보시네요.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 286,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“그러게. 그냥 눈이 가.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 287,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“길에서는 저쪽에서 소리 나면 바로 봐야 하거든.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 288,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“쉬는 중인데 눈만 아직 일하나 보네.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 289,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_D_CLOSE",
+              "choices": [],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_03",
+              "lines": [
+                {
+                  "speaker": "나",
+                  "text": "“길에서 밥 먹을 땐 어디 앉아요?”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 294,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“말 쉬고 수레 세워둘 자리부터 찾지.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 295,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“그러고 나면 내 자리는 돌 위든 풀 위든 있더라고.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 296,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“빵에 흙만 안 묻으면 제법 괜찮은 식탁이야.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 297,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_D_CLOSE",
+              "choices": [],
+              "notice": ""
+            },
+            {
+              "id": "N_COACHMAN_STAGE0_ROUTINE_D_CLOSE",
+              "lines": [
+                {
+                  "speaker": "연출",
+                  "text": "마구간 쪽에서 들려오는 작은 소리를 들으며 잠깐 함께 앉아 있는다.",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 302,
+                  "partId": "",
+                  "whenChoiceId": ""
+                },
+                {
+                  "speaker": "가이오",
+                  "text": "“오늘은 여기서 쉬는 것도 괜찮네.”",
+                  "sourceFile": "Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+                  "sourceLine": 303,
+                  "partId": "",
+                  "whenChoiceId": ""
+                }
+              ],
+              "nextNodeId": "",
+              "choices": [],
+              "notice": ""
+            }
+          ],
+          "notice": ""
+        }
+      ]
+    }
+  ]
+}

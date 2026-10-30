@@ -1,0 +1,141 @@
+{
+  "status": "IMPLEMENTED_STATIC_CHECKS_ONLY_UNITY_VALIDATION_PENDING",
+  "productionCatalog": "Combat/ExplorationSproutActions",
+  "reason": "Exploration previously loaded locked PrototypeV05 test prose containing herb baskets and guarded herbs, which could imply quest targets. Enemy text is now a separate quest-neutral production resource.",
+  "changedExistingFile": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scripts\\Runtime\\ExplorationSlotSession.cs",
+  "existingBeforeSha256": "c7168f378383cc50518e7d2579c2220e0f6db85aef9f58b2dce191ea7aa7e47f",
+  "existingAfterSha256": "42bd0f595fc225b71d8954fddf8c7c335271c9fc52dcadd2b5acb205d8f0c775",
+  "backup": "N:\\개인\\0게임개발\\UDT3\\output\\first_trust_dialogue_integration_v78_20261024\\baseline\\Assets\\_UDT3\\Scripts\\Runtime\\ExplorationSlotSession.cs",
+  "newFiles": [
+    "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\Combat\\ExplorationSproutActions.json",
+    "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\Combat\\ExplorationSproutActions.json.meta",
+    "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scripts\\UI\\ExplorationCombatActionText.cs",
+    "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scripts\\UI\\ExplorationCombatActionText.cs.meta"
+  ],
+  "prototypePreservedSha256": "a5cf9371be9ff4843753bbbb0cd97c2016311208f9591550f8bd3dd718aff28d",
+  "sourceActionCount": 12,
+  "runtimeActionCount": 12,
+  "sameAxesAndIndexOrder": true,
+  "noQuestVocabularyInNewActions": true,
+  "runtimeSelectionRngLinesUnchanged": true,
+  "changes": [
+    {
+      "index": 0,
+      "axis": 0,
+      "before": {
+        "axis": 0,
+        "title": "바구니 들이받기",
+        "description": "새싹이 몸을 낮추고 약초 바구니를 향해 달려든다."
+      },
+      "after": {
+        "axis": 0,
+        "title": "낮게 들이받기",
+        "description": "새싹이 몸을 낮추고 달려든다."
+      }
+    },
+    {
+      "index": 1,
+      "axis": 0,
+      "before": {
+        "axis": 0,
+        "title": "뿌리 휘감기",
+        "description": "가느다란 뿌리가 바구니 손잡이 쪽으로 뻗어온다."
+      },
+      "after": {
+        "axis": 0,
+        "title": "뿌리 휘감기",
+        "description": "가느다란 뿌리가 발 앞으로 뻗어온다."
+      }
+    },
+    {
+      "index": 7,
+      "axis": 1,
+      "before": {
+        "axis": 1,
+        "title": "주변을 빙글 돌기",
+        "description": "새싹이 약초 주변을 빙글 돌며 움직임을 읽기 어렵게 만든다."
+      },
+      "after": {
+        "axis": 1,
+        "title": "주변을 빙글 돌기",
+        "description": "새싹이 이쪽 주위를 빙글 돌며 움직임을 읽기 어렵게 만든다."
+      }
+    },
+    {
+      "index": 8,
+      "axis": 2,
+      "before": {
+        "axis": 2,
+        "title": "잎을 바짝 세우기",
+        "description": "새싹이 잎을 세우고 씩씩거린다. 무언가를 지키려는 듯하지만 정확히는 알 수 없다."
+      },
+      "after": {
+        "axis": 2,
+        "title": "잎을 바짝 세우기",
+        "description": "새싹이 잎을 세우고 씩씩거린다. 이쪽의 움직임을 경계하는 듯하다."
+      }
+    },
+    {
+      "index": 9,
+      "axis": 2,
+      "before": {
+        "axis": 2,
+        "title": "약초 앞을 맴돌기",
+        "description": "새싹이 약초 주변을 맴돌며 좀처럼 자리를 내주지 않는다."
+      },
+      "after": {
+        "axis": 2,
+        "title": "한 자리를 맴돌기",
+        "description": "새싹이 같은 자리를 맴돌며 이쪽을 향해 잎을 바짝 세운다."
+      }
+    },
+    {
+      "index": 10,
+      "axis": 2,
+      "before": {
+        "axis": 2,
+        "title": "작은 잎을 감싸기",
+        "description": "새싹이 몸을 낮춰 뒤쪽의 어린 잎을 감싸듯 움직인다."
+      },
+      "after": {
+        "axis": 2,
+        "title": "작은 잎을 감싸기",
+        "description": "새싹이 작은 잎을 몸쪽으로 모으고 이쪽을 가만히 살핀다."
+      }
+    }
+  ],
+  "evidence": [
+    "ExplorationSlotSession.BeginCombat previously loaded CombatTests/PrototypeV05 directly.",
+    "The action selection loop and all stat, difficulty, encounter, escape and reward code are unchanged.",
+    "MemoryCombatPlayTest draws session.CurrentAction.Title and Description; it does not append quest text.",
+    "The locked prototype fixture remains unchanged for the independent review scene and exact-source tests."
+  ],
+  "limits": [
+    "No Unity editor, player save, runtime play or user process was touched by this subtask.",
+    "MemoryCombatPlayTest still loads prototype for shared outcome labels/art; this change removes the action prose dependency only.",
+    "Older saved action tuples are presentation-aliased only when both the old and neutral catalogs are available and valid; unknown custom text is intentionally preserved."
+  ],
+  "presenterChanges": [
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scripts\\Debug\\MemoryCombatPlayTest.cs",
+      "backup": "N:\\개인\\0게임개발\\UDT3\\output\\first_trust_dialogue_integration_v78_20261024\\baseline\\Assets\\_UDT3\\Scripts\\Debug\\MemoryCombatPlayTest.cs",
+      "beforeSha256": "1ef224936e3ac207e337e4e6da58d0681783be60eed08cdc8760e54c3904cf90",
+      "afterSha256": "912379195efb7ea66bb1b1c1b983dd1ed1df6ccf9652628dc9a0ec0f37d5a8d8"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scripts\\Debug\\MemoryCombatPlayTest.FourMenus.cs",
+      "backup": "N:\\개인\\0게임개발\\UDT3\\output\\first_trust_dialogue_integration_v78_20261024\\baseline\\Assets\\_UDT3\\Scripts\\Debug\\MemoryCombatPlayTest.FourMenus.cs",
+      "beforeSha256": "0648749204bb5b784780fb546758e5266c01347260fb1101b35dc216cc582cd5",
+      "afterSha256": "5e16490d1c9272ddd63cba212f078fee6a621d4b3be338e86cff3dddcf60dd5c"
+    }
+  ],
+  "legacySavedActionDisplay": {
+    "scope": "Exploration presentation only; normal demo/C01/test presentations unchanged",
+    "match": "Exact full tuple of axis/title/description against locked12 fixture, paired with the same index+axis in neutral12 runtime catalog",
+    "unknownAction": "Unchanged",
+    "missingOrInvalidCatalog": "Unchanged; display helper catches JSON/Unity resource exceptions and does not block gameplay",
+    "saveDefinitionJson": "Unchanged",
+    "rngDamageAndAxis": "Original session remains authoritative; no copy returned by alias is used for battle decisions",
+    "testApi": "UDT3.UI.ExplorationCombatActionText.TryGetKnownLegacyDisplay(action, oldActions, newActions, out display)"
+  }
+}

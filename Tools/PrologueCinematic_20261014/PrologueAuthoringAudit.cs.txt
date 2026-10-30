@@ -1,0 +1,79 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+using UDT3.UI;
+namespace UDT3.EditorTools {
+[InitializeOnLoad] public static class PrologueCinematicAudit {
+const string Key="UDT3.PrologueCinematicAudit";
+static PrologueCinematicAudit(){ if(SessionState.GetBool(Key,false)) EditorApplication.update+=Tick; }
+public static void Execute(){
+ if(Application.companyName!="UDT3_PrologueAudit") throw new Exception("Isolated project required");
+ var book=Resources.Load<PrologueManuscript>("Prologue/ReturnDayContent");
+ Check(book!=null && book.ValidationError()==null,"Authored asset invalid");
+ var original=JsonUtility.FromJson<PrologueScreenView.Manuscript>(Resources.Load<TextAsset>("Prologue/ReturnDay").text);
+ Check(book.pages.Length==original.pages.Length,"Migration count");
+ for(int i=0;i<book.pages.Length;i++){
+ var x=book.pages[i];var y=original.pages[i];
+ Check(x.text==y.text&&x.speaker==y.speaker&&x.npcId==y.npcId&&x.dialogue==y.dialogue&&x.background==y.background&&x.section==y.section,"Migration changed page "+i);
+ }
+ var copy=UnityEngine.Object.Instantiate(book);AssetDatabase.CreateAsset(copy,"Assets/PrologueEditorAuditCopy.asset");
+ string first=copy.pages[0].text;
+ Undo.IncrementCurrentGroup();Undo.RegisterCompleteObjectUndo(copy,"Edit prologue test");
+ copy.pages[0].text="편집 검증 문장";EditorUtility.SetDirty(copy);Undo.FlushUndoRecordObjects();Undo.PerformUndo();
+ Check(copy.pages[0].text==first,"Undo failed");
+ var serialized=new SerializedObject(copy);serialized.FindProperty("pages").GetArrayElementAtIndex(0).FindPropertyRelative("text").stringValue="저장 검증 문장";serialized.ApplyModifiedProperties();
+ AssetDatabase.SaveAssetIfDirty(copy);AssetDatabase.ImportAsset("Assets/PrologueEditorAuditCopy.asset",ImportAssetOptions.ForceUpdate);
+ Check(AssetDatabase.LoadAssetAtPath<PrologueManuscript>("Assets/PrologueEditorAuditCopy.asset").pages[0].text=="저장 검증 문장","Editor save failed");
+ copy.pages[0].text="";Check(copy.ValidationError()!=null,"Empty text accepted");
+ AssetDatabase.DeleteAsset("Assets/PrologueEditorAuditCopy.asset");
+ Debug.Log("PROLOGUE AUTHORING AUDIT PASS | Migration39 | InspectorSerializedEdit | Undo | Save | Validation");
+ SessionState.SetBool(Key,true);SessionState.SetInt(Key+"stage",0);SessionState.SetFloat(Key+"time",(float)EditorApplication.timeSinceStartup);
+ EditorSceneManager.playModeStartScene=AssetDatabase.LoadAssetAtPath<SceneAsset>(FlowSceneController.ScenePath(GameFlowScreen.Prologue));
+ EditorApplication.update-=Tick;EditorApplication.update+=Tick;EditorApplication.EnterPlaymode();
+}
+static void Check(bool v,string m){if(!v)throw new Exception(m);}
+static FieldInfo F(string n)=>typeof(PrologueScreenView).GetField(n,BindingFlags.Instance|BindingFlags.NonPublic);
+static void Tick(){
+ if(!SessionState.GetBool(Key,false))return;
+ try {
+ if(EditorApplication.timeSinceStartup-SessionState.GetFloat(Key+"time",0)>160)throw new Exception("Timeout");
+ if(!EditorApplication.isPlaying)return;
+ int stage=SessionState.GetInt(Key+"stage",0);
+ if(stage==0){
+ var v=UnityEngine.Object.FindAnyObjectByType<PrologueScreenView>();if(v==null||v.PageCount==0)return;
+ Check(!File.Exists(FlowSceneController.SavePath),"Save written before completion");
+ var session=FlowSession.Get();session.playerName="프롤로그검수";session.month=1;session.day=1;session.profileConfirmed=true;
+ Check(v.PageCount==39,"Page count");Check(v.cinematicFont!=null&&v.cinematicFont.name.Contains("에이투지"),"Font");Check(v.backgrounds.Length==5&&v.backgrounds.All(x=>x==null),"Blank slots");
+ v.BeginLife();Check(!session.startFresh,"Early bypass");v.Advance();Check(v.PageIndex==0,"Incomplete text skipped");
+ int portraitPages=0;
+ for(int i=0;i<v.PageCount;i++){
+ Check(v.PageIndex==i,"Cursor");F("visible").SetValue(v,10000f);
+ typeof(PrologueScreenView).GetMethod("PaintText",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(v,null);
+ typeof(PrologueScreenView).GetMethod("SetContentVisible",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(v,new object[]{true}); Canvas.ForceUpdateCanvases();
+ foreach(string name in new[]{"narration","dialogue"}){var label=(Text)F(name).GetValue(v);if(label.gameObject.activeInHierarchy)Check(label.preferredHeight<=label.rectTransform.rect.height+1,"Text overflow "+i);}
+ var p=(Image)F("portrait").GetValue(v);if(p.sprite!=null)portraitPages++;
+ Check(!File.Exists(FlowSceneController.SavePath),"Premature save "+i);
+ if(i<v.PageCount-1)v.Advance();
+ }
+ Check(portraitPages==4,"Expected Idro x2, Baruch, Martha portraits");
+ var root=(GameObject)F("stage").GetValue(v);
+ var top=root.transform.Find("Letterbox Top").GetComponent<RectTransform>();var bottom=root.transform.Find("Letterbox Bottom").GetComponent<RectTransform>();
+ Check(Mathf.Approximately(top.anchorMin.y,.9f)&&Mathf.Approximately(bottom.anchorMax.y,.1f),"Letterbox");
+ v.Advance();v.Advance();SessionState.SetInt(Key+"stage",1);
+ }
+ else {
+ var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();if(flow==null||flow.screen!=GameFlowScreen.Life||flow.ActiveLife==null)return;
+ Check(!flow.ActiveLife.IsSaveBlocked,"Life blocked");Check(File.Exists(FlowSceneController.SavePath),"First save missing");Check(flow.ActiveLife.Player.PlayerName=="프롤로그검수","Identity lost");
+ File.WriteAllText("prologue-audit.json","{\"status\":\"PASS\",\"pages\":39,\"blankBackgroundSlots\":5,\"letterbox\":0.1,\"textBounds\":true,\"earlyAdvanceBlocked\":true,\"earlySaveAbsent\":true,\"lifeHandoff\":true,\"firstSave\":true}");
+ SessionState.SetBool(Key,false);Debug.Log("PROLOGUE CINEMATIC AUDIT PASS");EditorApplication.Exit(0);
+ }
+ }catch(Exception e){SessionState.SetBool(Key,false);Debug.LogException(e);EditorApplication.Exit(1);}
+}
+}}
+#endif

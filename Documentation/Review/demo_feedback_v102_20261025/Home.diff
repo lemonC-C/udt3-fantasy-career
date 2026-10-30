@@ -1,0 +1,40 @@
+--- 
++++ 
+@@ -101,27 +101,31 @@
+             if(!CombatStatConverter.TryCapture(player,homeStatRules,out var snapshot,out _))return;
+             var headingStyle=new GUIStyle(centeredSection){name="UDT3.StatHeading",fontSize=20};
+             var xpStyle=new GUIStyle(centeredSmall){name="UDT3.StatXp",fontSize=10,alignment=TextAnchor.MiddleCenter,padding=new RectOffset()};
+-            var statNameStyle=new GUIStyle(body){name="UDT3.StatDetail",fontSize=19,wordWrap=false,padding=new RectOffset()};
+-            var statValueStyle=new GUIStyle(statNameStyle){alignment=TextAnchor.MiddleLeft};
++            var statNameStyle=new GUIStyle(body){name="UDT3.StatDetail",fontSize=19,alignment=TextAnchor.MiddleRight,wordWrap=false,padding=new RectOffset()};
++            var statValueStyle=new GUIStyle(statNameStyle){alignment=TextAnchor.MiddleCenter};
+             GameGuiTheme.SetTextColors(headingStyle,GameUiPalette.Navy);
+             GameGuiTheme.SetTextColors(xpStyle,Color.white);
++            var axisHeadingStyle=new GUIStyle(headingStyle){fontStyle=FontStyle.Bold};
++            float valueWidth=0;
++            foreach(var stat in player.Stats)valueWidth=Mathf.Max(valueWidth,statValueStyle.CalcSize(new GUIContent(stat.Value.ToString())).x);
++            const float detailGap=6,barOffset=104;
++            float nameWidth=barOffset-valueWidth-detailGap*2;
+             string[] names={"실행","통찰","연결"};
+             const float gap=24,rowHeight=50;
+             float columnWidth=(inner.width-gap*2)/3;
+             for(int column=0;column<3;column++){
+                 var axis=(CombatAxis)column;
+                 float x=inner.x+column*(columnWidth+gap);
+-                Label(new Rect(x,inner.y,columnWidth,32),names[column]+" "+snapshot.BaseValues.Get(axis),headingStyle,"HomeStatAxis_"+axis);
++                Label(new Rect(x,inner.y,columnWidth,32),names[column]+" "+snapshot.BaseValues.Get(axis),axisHeadingStyle,"HomeStatAxis_"+axis);
+                 foreach(var mapping in homeStatRules.Axes){
+                     if(mapping.Axis!=axis)continue;
+                     for(int row=0;row<mapping.StatIds.Count;row++){
+                         string id=mapping.StatIds[row];player.TryGetStatProgress(id,out int value,out int xp);
+                         float y=inner.y+44+row*rowHeight;
+                         string statName=HomeStatLabel(id);
+-                        float nameWidth=statNameStyle.CalcSize(new GUIContent(statName)).x;
+                         Label(new Rect(x,y,nameWidth,38),statName,statNameStyle,"HomeStatName_"+id);
+-                        Label(new Rect(x+nameWidth+6,y,36,38),value.ToString(),statValueStyle,"HomeStatValue_"+id);
+-                        var valueBar=new Rect(x+104,y+3,columnWidth-104,17);
++                        Label(new Rect(x+nameWidth+detailGap,y,valueWidth,38),value.ToString(),statValueStyle,"HomeStatValue_"+id);
++                        var valueBar=new Rect(x+barOffset,y+3,columnWidth-barOffset,17);
+                         Box(valueBar,gaugeTrack);Box(new Rect(valueBar.x,valueBar.y,valueBar.width*Mathf.Clamp01((float)value/StatGrowthCalculator.MaximumValue),valueBar.height),homeValueFill);
+                         bool capped=value>=StatGrowthCalculator.MaximumValue;
+                         int cost=!capped && value>=StatGrowthCalculator.StartingValue?StatGrowthCalculator.NextXp(value,player.GrowthProfile):0;

@@ -1,0 +1,5540 @@
+{
+  "model": "Read-only numerical model, not an in-game playtest. Ignores Gold, unlocks, NPC repetition limits, seasonal events and rewards. W uses representative fatigue +6; B uses blacksmith +8. Rest is last when selected.",
+  "source_sha256": "d5b77b192a0bafc439b3d0eb44c355d354671deaa1de0a137e0c8402417af3fd",
+  "source_modes": {
+    "TRAIN_SELF": {
+      "energy": 18,
+      "fatigue": 4
+    },
+    "WORK": {
+      "energy": 23,
+      "fatigue": 0
+    },
+    "LEARN": {
+      "energy": 24,
+      "fatigue": 6
+    },
+    "VISIT": {
+      "energy": 10,
+      "fatigue": 2
+    },
+    "REST_HOME": {
+      "energy": 0,
+      "fatigue": -50
+    },
+    "REST_FRIEND": {
+      "energy": 8,
+      "fatigue": -20
+    },
+    "EXPLORE": {
+      "energy": 32,
+      "fatigue": 9
+    },
+    "REQUEST_WORK": {
+      "energy": 24,
+      "fatigue": 6
+    }
+  },
+  "boundary_budgets": {
+    "0": 100,
+    "29": 100,
+    "30": 90,
+    "59": 90,
+    "60": 80,
+    "79": 80,
+    "80": 70,
+    "100": 70
+  },
+  "plans": {
+    "TTTT": {
+      "0": {
+        "allowed": true,
+        "start": 0,
+        "cost": 72,
+        "budget": 100,
+        "end": 16,
+        "next_budget": 100
+      },
+      "29": {
+        "allowed": true,
+        "start": 29,
+        "cost": 72,
+        "budget": 100,
+        "end": 45,
+        "next_budget": 90
+      },
+      "30": {
+        "allowed": true,
+        "start": 30,
+        "cost": 72,
+        "budget": 90,
+        "end": 46,
+        "next_budget": 90
+      },
+      "59": {
+        "allowed": true,
+        "start": 59,
+        "cost": 72,
+        "budget": 90,
+        "end": 75,
+        "next_budget": 80
+      },
+      "60": {
+        "allowed": true,
+        "start": 60,
+        "cost": 72,
+        "budget": 80,
+        "end": 76,
+        "next_budget": 80
+      },
+      "79": {
+        "allowed": true,
+        "start": 79,
+        "cost": 72,
+        "budget": 80,
+        "end": 95,
+        "next_budget": 70
+      },
+      "80": {
+        "allowed": false,
+        "cost": 72,
+        "budget": 70
+      },
+      "100": {
+        "allowed": false,
+        "cost": 72,
+        "budget": 70
+      }
+    },
+    "WWWW": {
+      "0": {
+        "allowed": true,
+        "start": 0,
+        "cost": 92,
+        "budget": 100,
+        "end": 24,
+        "next_budget": 100
+      },
+      "29": {
+        "allowed": true,
+        "start": 29,
+        "cost": 92,
+        "budget": 100,
+        "end": 53,
+        "next_budget": 90
+      },
+      "30": {
+        "allowed": false,
+        "cost": 92,
+        "budget": 90
+      },
+      "59": {
+        "allowed": false,
+        "cost": 92,
+        "budget": 90
+      },
+      "60": {
+        "allowed": false,
+        "cost": 92,
+        "budget": 80
+      },
+      "79": {
+        "allowed": false,
+        "cost": 92,
+        "budget": 80
+      },
+      "80": {
+        "allowed": false,
+        "cost": 92,
+        "budget": 70
+      },
+      "100": {
+        "allowed": false,
+        "cost": 92,
+        "budget": 70
+      }
+    },
+    "BBBB": {
+      "0": {
+        "allowed": true,
+        "start": 0,
+        "cost": 92,
+        "budget": 100,
+        "end": 32,
+        "next_budget": 90
+      },
+      "29": {
+        "allowed": true,
+        "start": 29,
+        "cost": 92,
+        "budget": 100,
+        "end": 61,
+        "next_budget": 80
+      },
+      "30": {
+        "allowed": false,
+        "cost": 92,
+        "budget": 90
+      },
+      "59": {
+        "allowed": false,
+        "cost": 92,
+        "budget": 90
+      },
+      "60": {
+        "allowed": false,
+        "cost": 92,
+        "budget": 80
+      },
+      "79": {
+        "allowed": false,
+        "cost": 92,
+        "budget": 80
+      },
+      "80": {
+        "allowed": false,
+        "cost": 92,
+        "budget": 70
+      },
+      "100": {
+        "allowed": false,
+        "cost": 92,
+        "budget": 70
+      }
+    },
+    "LLLL": {
+      "0": {
+        "allowed": true,
+        "start": 0,
+        "cost": 96,
+        "budget": 100,
+        "end": 24,
+        "next_budget": 100
+      },
+      "29": {
+        "allowed": true,
+        "start": 29,
+        "cost": 96,
+        "budget": 100,
+        "end": 53,
+        "next_budget": 90
+      },
+      "30": {
+        "allowed": false,
+        "cost": 96,
+        "budget": 90
+      },
+      "59": {
+        "allowed": false,
+        "cost": 96,
+        "budget": 90
+      },
+      "60": {
+        "allowed": false,
+        "cost": 96,
+        "budget": 80
+      },
+      "79": {
+        "allowed": false,
+        "cost": 96,
+        "budget": 80
+      },
+      "80": {
+        "allowed": false,
+        "cost": 96,
+        "budget": 70
+      },
+      "100": {
+        "allowed": false,
+        "cost": 96,
+        "budget": 70
+      }
+    },
+    "WWWV": {
+      "0": {
+        "allowed": true,
+        "start": 0,
+        "cost": 79,
+        "budget": 100,
+        "end": 20,
+        "next_budget": 100
+      },
+      "29": {
+        "allowed": true,
+        "start": 29,
+        "cost": 79,
+        "budget": 100,
+        "end": 49,
+        "next_budget": 90
+      },
+      "30": {
+        "allowed": true,
+        "start": 30,
+        "cost": 79,
+        "budget": 90,
+        "end": 50,
+        "next_budget": 90
+      },
+      "59": {
+        "allowed": true,
+        "start": 59,
+        "cost": 79,
+        "budget": 90,
+        "end": 79,
+        "next_budget": 80
+      },
+      "60": {
+        "allowed": true,
+        "start": 60,
+        "cost": 79,
+        "budget": 80,
+        "end": 80,
+        "next_budget": 70
+      },
+      "79": {
+        "allowed": true,
+        "start": 79,
+        "cost": 79,
+        "budget": 80,
+        "end": 99,
+        "next_budget": 70
+      },
+      "80": {
+        "allowed": false,
+        "cost": 79,
+        "budget": 70
+      },
+      "100": {
+        "allowed": false,
+        "cost": 79,
+        "budget": 70
+      }
+    },
+    "WLTV": {
+      "0": {
+        "allowed": true,
+        "start": 0,
+        "cost": 75,
+        "budget": 100,
+        "end": 18,
+        "next_budget": 100
+      },
+      "29": {
+        "allowed": true,
+        "start": 29,
+        "cost": 75,
+        "budget": 100,
+        "end": 47,
+        "next_budget": 90
+      },
+      "30": {
+        "allowed": true,
+        "start": 30,
+        "cost": 75,
+        "budget": 90,
+        "end": 48,
+        "next_budget": 90
+      },
+      "59": {
+        "allowed": true,
+        "start": 59,
+        "cost": 75,
+        "budget": 90,
+        "end": 77,
+        "next_budget": 80
+      },
+      "60": {
+        "allowed": true,
+        "start": 60,
+        "cost": 75,
+        "budget": 80,
+        "end": 78,
+        "next_budget": 80
+      },
+      "79": {
+        "allowed": true,
+        "start": 79,
+        "cost": 75,
+        "budget": 80,
+        "end": 97,
+        "next_budget": 70
+      },
+      "80": {
+        "allowed": false,
+        "cost": 75,
+        "budget": 70
+      },
+      "100": {
+        "allowed": false,
+        "cost": 75,
+        "budget": 70
+      }
+    },
+    "WWTV": {
+      "0": {
+        "allowed": true,
+        "start": 0,
+        "cost": 74,
+        "budget": 100,
+        "end": 18,
+        "next_budget": 100
+      },
+      "29": {
+        "allowed": true,
+        "start": 29,
+        "cost": 74,
+        "budget": 100,
+        "end": 47,
+        "next_budget": 90
+      },
+      "30": {
+        "allowed": true,
+        "start": 30,
+        "cost": 74,
+        "budget": 90,
+        "end": 48,
+        "next_budget": 90
+      },
+      "59": {
+        "allowed": true,
+        "start": 59,
+        "cost": 74,
+        "budget": 90,
+        "end": 77,
+        "next_budget": 80
+      },
+      "60": {
+        "allowed": true,
+        "start": 60,
+        "cost": 74,
+        "budget": 80,
+        "end": 78,
+        "next_budget": 80
+      },
+      "79": {
+        "allowed": true,
+        "start": 79,
+        "cost": 74,
+        "budget": 80,
+        "end": 97,
+        "next_budget": 70
+      },
+      "80": {
+        "allowed": false,
+        "cost": 74,
+        "budget": 70
+      },
+      "100": {
+        "allowed": false,
+        "cost": 74,
+        "budget": 70
+      }
+    },
+    "WWTR": {
+      "0": {
+        "allowed": true,
+        "start": 0,
+        "cost": 64,
+        "budget": 100,
+        "end": 0,
+        "next_budget": 100
+      },
+      "29": {
+        "allowed": true,
+        "start": 29,
+        "cost": 64,
+        "budget": 100,
+        "end": 0,
+        "next_budget": 100
+      },
+      "30": {
+        "allowed": true,
+        "start": 30,
+        "cost": 64,
+        "budget": 90,
+        "end": 0,
+        "next_budget": 100
+      },
+      "59": {
+        "allowed": true,
+        "start": 59,
+        "cost": 64,
+        "budget": 90,
+        "end": 25,
+        "next_budget": 100
+      },
+      "60": {
+        "allowed": true,
+        "start": 60,
+        "cost": 64,
+        "budget": 80,
+        "end": 26,
+        "next_budget": 100
+      },
+      "79": {
+        "allowed": true,
+        "start": 79,
+        "cost": 64,
+        "budget": 80,
+        "end": 45,
+        "next_budget": 90
+      },
+      "80": {
+        "allowed": true,
+        "start": 80,
+        "cost": 64,
+        "budget": 70,
+        "end": 46,
+        "next_budget": 90
+      },
+      "100": {
+        "allowed": true,
+        "start": 100,
+        "cost": 64,
+        "budget": 70,
+        "end": 50,
+        "next_budget": 90
+      }
+    },
+    "TTTR": {
+      "0": {
+        "allowed": true,
+        "start": 0,
+        "cost": 54,
+        "budget": 100,
+        "end": 0,
+        "next_budget": 100
+      },
+      "29": {
+        "allowed": true,
+        "start": 29,
+        "cost": 54,
+        "budget": 100,
+        "end": 0,
+        "next_budget": 100
+      },
+      "30": {
+        "allowed": true,
+        "start": 30,
+        "cost": 54,
+        "budget": 90,
+        "end": 0,
+        "next_budget": 100
+      },
+      "59": {
+        "allowed": true,
+        "start": 59,
+        "cost": 54,
+        "budget": 90,
+        "end": 21,
+        "next_budget": 100
+      },
+      "60": {
+        "allowed": true,
+        "start": 60,
+        "cost": 54,
+        "budget": 80,
+        "end": 22,
+        "next_budget": 100
+      },
+      "79": {
+        "allowed": true,
+        "start": 79,
+        "cost": 54,
+        "budget": 80,
+        "end": 41,
+        "next_budget": 90
+      },
+      "80": {
+        "allowed": true,
+        "start": 80,
+        "cost": 54,
+        "budget": 70,
+        "end": 42,
+        "next_budget": 90
+      },
+      "100": {
+        "allowed": true,
+        "start": 100,
+        "cost": 54,
+        "budget": 70,
+        "end": 50,
+        "next_budget": 90
+      }
+    },
+    "VVVV": {
+      "0": {
+        "allowed": true,
+        "start": 0,
+        "cost": 40,
+        "budget": 100,
+        "end": 8,
+        "next_budget": 100
+      },
+      "29": {
+        "allowed": true,
+        "start": 29,
+        "cost": 40,
+        "budget": 100,
+        "end": 37,
+        "next_budget": 90
+      },
+      "30": {
+        "allowed": true,
+        "start": 30,
+        "cost": 40,
+        "budget": 90,
+        "end": 38,
+        "next_budget": 90
+      },
+      "59": {
+        "allowed": true,
+        "start": 59,
+        "cost": 40,
+        "budget": 90,
+        "end": 67,
+        "next_budget": 80
+      },
+      "60": {
+        "allowed": true,
+        "start": 60,
+        "cost": 40,
+        "budget": 80,
+        "end": 68,
+        "next_budget": 80
+      },
+      "79": {
+        "allowed": true,
+        "start": 79,
+        "cost": 40,
+        "budget": 80,
+        "end": 87,
+        "next_budget": 70
+      },
+      "80": {
+        "allowed": true,
+        "start": 80,
+        "cost": 40,
+        "budget": 70,
+        "end": 88,
+        "next_budget": 70
+      },
+      "100": {
+        "allowed": true,
+        "start": 100,
+        "cost": 40,
+        "budget": 70,
+        "end": 100,
+        "next_budget": 70
+      }
+    },
+    "EETR": {
+      "0": {
+        "allowed": true,
+        "start": 0,
+        "cost": 82,
+        "budget": 100,
+        "end": 0,
+        "next_budget": 100
+      },
+      "29": {
+        "allowed": true,
+        "start": 29,
+        "cost": 82,
+        "budget": 100,
+        "end": 1,
+        "next_budget": 100
+      },
+      "30": {
+        "allowed": true,
+        "start": 30,
+        "cost": 82,
+        "budget": 90,
+        "end": 2,
+        "next_budget": 100
+      },
+      "59": {
+        "allowed": true,
+        "start": 59,
+        "cost": 82,
+        "budget": 90,
+        "end": 31,
+        "next_budget": 90
+      },
+      "60": {
+        "allowed": false,
+        "cost": 82,
+        "budget": 80
+      },
+      "79": {
+        "allowed": false,
+        "cost": 82,
+        "budget": 80
+      },
+      "80": {
+        "allowed": false,
+        "cost": 82,
+        "budget": 70
+      },
+      "100": {
+        "allowed": false,
+        "cost": 82,
+        "budget": 70
+      }
+    }
+  },
+  "rest_order": {
+    "first": {
+      "allowed": true,
+      "start": 0,
+      "cost": 69,
+      "budget": 100,
+      "end": 24,
+      "next_budget": 100
+    },
+    "last": {
+      "allowed": true,
+      "start": 0,
+      "cost": 69,
+      "budget": 100,
+      "end": 0,
+      "next_budget": 100
+    }
+  },
+  "feasible_abstract_multisets": {
+    "100": 70,
+    "90": 65,
+    "80": 56,
+    "70": 46
+  },
+  "longrun": {
+    "50": {
+      "trace": [
+        {
+          "half": 1,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 0,
+          "cost": 74,
+          "budget": 100,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 2,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 3,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 2,
+          "next_budget": 100
+        },
+        {
+          "half": 4,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 2,
+          "cost": 74,
+          "budget": 100,
+          "end": 20,
+          "next_budget": 100
+        },
+        {
+          "half": 5,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 20,
+          "cost": 74,
+          "budget": 100,
+          "end": 38,
+          "next_budget": 90
+        },
+        {
+          "half": 6,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 38,
+          "cost": 64,
+          "budget": 90,
+          "end": 4,
+          "next_budget": 100
+        },
+        {
+          "half": 7,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 4,
+          "cost": 74,
+          "budget": 100,
+          "end": 22,
+          "next_budget": 100
+        },
+        {
+          "half": 8,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 22,
+          "cost": 74,
+          "budget": 100,
+          "end": 40,
+          "next_budget": 90
+        },
+        {
+          "half": 9,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 40,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 10,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 11,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 12,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 8,
+          "next_budget": 100
+        },
+        {
+          "half": 13,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 8,
+          "cost": 74,
+          "budget": 100,
+          "end": 26,
+          "next_budget": 100
+        },
+        {
+          "half": 14,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 26,
+          "cost": 74,
+          "budget": 100,
+          "end": 44,
+          "next_budget": 90
+        },
+        {
+          "half": 15,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 44,
+          "cost": 64,
+          "budget": 90,
+          "end": 10,
+          "next_budget": 100
+        },
+        {
+          "half": 16,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 10,
+          "cost": 74,
+          "budget": 100,
+          "end": 28,
+          "next_budget": 100
+        },
+        {
+          "half": 17,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 28,
+          "cost": 74,
+          "budget": 100,
+          "end": 46,
+          "next_budget": 90
+        },
+        {
+          "half": 18,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 46,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 19,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 20,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 0,
+          "next_budget": 100
+        },
+        {
+          "half": 21,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 0,
+          "cost": 74,
+          "budget": 100,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 22,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 23,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 2,
+          "next_budget": 100
+        },
+        {
+          "half": 24,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 2,
+          "cost": 74,
+          "budget": 100,
+          "end": 20,
+          "next_budget": 100
+        },
+        {
+          "half": 25,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 20,
+          "cost": 74,
+          "budget": 100,
+          "end": 38,
+          "next_budget": 90
+        },
+        {
+          "half": 26,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 38,
+          "cost": 64,
+          "budget": 90,
+          "end": 4,
+          "next_budget": 100
+        },
+        {
+          "half": 27,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 4,
+          "cost": 74,
+          "budget": 100,
+          "end": 22,
+          "next_budget": 100
+        },
+        {
+          "half": 28,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 22,
+          "cost": 74,
+          "budget": 100,
+          "end": 40,
+          "next_budget": 90
+        },
+        {
+          "half": 29,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 40,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 30,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 31,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 32,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 8,
+          "next_budget": 100
+        },
+        {
+          "half": 33,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 8,
+          "cost": 74,
+          "budget": 100,
+          "end": 26,
+          "next_budget": 100
+        },
+        {
+          "half": 34,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 26,
+          "cost": 74,
+          "budget": 100,
+          "end": 44,
+          "next_budget": 90
+        },
+        {
+          "half": 35,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 44,
+          "cost": 64,
+          "budget": 90,
+          "end": 10,
+          "next_budget": 100
+        },
+        {
+          "half": 36,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 10,
+          "cost": 74,
+          "budget": 100,
+          "end": 28,
+          "next_budget": 100
+        },
+        {
+          "half": 37,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 28,
+          "cost": 74,
+          "budget": 100,
+          "end": 46,
+          "next_budget": 90
+        },
+        {
+          "half": 38,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 46,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 39,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 40,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 0,
+          "next_budget": 100
+        },
+        {
+          "half": 41,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 0,
+          "cost": 74,
+          "budget": 100,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 42,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 43,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 2,
+          "next_budget": 100
+        },
+        {
+          "half": 44,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 2,
+          "cost": 74,
+          "budget": 100,
+          "end": 20,
+          "next_budget": 100
+        },
+        {
+          "half": 45,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 20,
+          "cost": 74,
+          "budget": 100,
+          "end": 38,
+          "next_budget": 90
+        },
+        {
+          "half": 46,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 38,
+          "cost": 64,
+          "budget": 90,
+          "end": 4,
+          "next_budget": 100
+        },
+        {
+          "half": 47,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 4,
+          "cost": 74,
+          "budget": 100,
+          "end": 22,
+          "next_budget": 100
+        },
+        {
+          "half": 48,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 22,
+          "cost": 74,
+          "budget": 100,
+          "end": 40,
+          "next_budget": 90
+        },
+        {
+          "half": 49,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 40,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 50,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 51,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 52,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 8,
+          "next_budget": 100
+        },
+        {
+          "half": 53,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 8,
+          "cost": 74,
+          "budget": 100,
+          "end": 26,
+          "next_budget": 100
+        },
+        {
+          "half": 54,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 26,
+          "cost": 74,
+          "budget": 100,
+          "end": 44,
+          "next_budget": 90
+        },
+        {
+          "half": 55,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 44,
+          "cost": 64,
+          "budget": 90,
+          "end": 10,
+          "next_budget": 100
+        },
+        {
+          "half": 56,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 10,
+          "cost": 74,
+          "budget": 100,
+          "end": 28,
+          "next_budget": 100
+        },
+        {
+          "half": 57,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 28,
+          "cost": 74,
+          "budget": 100,
+          "end": 46,
+          "next_budget": 90
+        },
+        {
+          "half": 58,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 46,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 59,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 60,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 0,
+          "next_budget": 100
+        },
+        {
+          "half": 61,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 0,
+          "cost": 74,
+          "budget": 100,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 62,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 63,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 2,
+          "next_budget": 100
+        },
+        {
+          "half": 64,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 2,
+          "cost": 74,
+          "budget": 100,
+          "end": 20,
+          "next_budget": 100
+        },
+        {
+          "half": 65,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 20,
+          "cost": 74,
+          "budget": 100,
+          "end": 38,
+          "next_budget": 90
+        },
+        {
+          "half": 66,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 38,
+          "cost": 64,
+          "budget": 90,
+          "end": 4,
+          "next_budget": 100
+        },
+        {
+          "half": 67,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 4,
+          "cost": 74,
+          "budget": 100,
+          "end": 22,
+          "next_budget": 100
+        },
+        {
+          "half": 68,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 22,
+          "cost": 74,
+          "budget": 100,
+          "end": 40,
+          "next_budget": 90
+        },
+        {
+          "half": 69,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 40,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 70,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 71,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 72,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 8,
+          "next_budget": 100
+        },
+        {
+          "half": 73,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 8,
+          "cost": 74,
+          "budget": 100,
+          "end": 26,
+          "next_budget": 100
+        },
+        {
+          "half": 74,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 26,
+          "cost": 74,
+          "budget": 100,
+          "end": 44,
+          "next_budget": 90
+        },
+        {
+          "half": 75,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 44,
+          "cost": 64,
+          "budget": 90,
+          "end": 10,
+          "next_budget": 100
+        },
+        {
+          "half": 76,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 10,
+          "cost": 74,
+          "budget": 100,
+          "end": 28,
+          "next_budget": 100
+        },
+        {
+          "half": 77,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 28,
+          "cost": 74,
+          "budget": 100,
+          "end": 46,
+          "next_budget": 90
+        },
+        {
+          "half": 78,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 46,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 79,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 80,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 0,
+          "next_budget": 100
+        },
+        {
+          "half": 81,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 0,
+          "cost": 74,
+          "budget": 100,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 82,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 83,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 2,
+          "next_budget": 100
+        },
+        {
+          "half": 84,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 2,
+          "cost": 74,
+          "budget": 100,
+          "end": 20,
+          "next_budget": 100
+        },
+        {
+          "half": 85,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 20,
+          "cost": 74,
+          "budget": 100,
+          "end": 38,
+          "next_budget": 90
+        },
+        {
+          "half": 86,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 38,
+          "cost": 64,
+          "budget": 90,
+          "end": 4,
+          "next_budget": 100
+        },
+        {
+          "half": 87,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 4,
+          "cost": 74,
+          "budget": 100,
+          "end": 22,
+          "next_budget": 100
+        },
+        {
+          "half": 88,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 22,
+          "cost": 74,
+          "budget": 100,
+          "end": 40,
+          "next_budget": 90
+        },
+        {
+          "half": 89,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 40,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 90,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 91,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 92,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 8,
+          "next_budget": 100
+        },
+        {
+          "half": 93,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 8,
+          "cost": 74,
+          "budget": 100,
+          "end": 26,
+          "next_budget": 100
+        },
+        {
+          "half": 94,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 26,
+          "cost": 74,
+          "budget": 100,
+          "end": 44,
+          "next_budget": 90
+        },
+        {
+          "half": 95,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 44,
+          "cost": 64,
+          "budget": 90,
+          "end": 10,
+          "next_budget": 100
+        },
+        {
+          "half": 96,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 10,
+          "cost": 74,
+          "budget": 100,
+          "end": 28,
+          "next_budget": 100
+        },
+        {
+          "half": 97,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 28,
+          "cost": 74,
+          "budget": 100,
+          "end": 46,
+          "next_budget": 90
+        },
+        {
+          "half": 98,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 46,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 99,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 100,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 0,
+          "next_budget": 100
+        },
+        {
+          "half": 101,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 0,
+          "cost": 74,
+          "budget": 100,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 102,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 103,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 2,
+          "next_budget": 100
+        },
+        {
+          "half": 104,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 2,
+          "cost": 74,
+          "budget": 100,
+          "end": 20,
+          "next_budget": 100
+        },
+        {
+          "half": 105,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 20,
+          "cost": 74,
+          "budget": 100,
+          "end": 38,
+          "next_budget": 90
+        },
+        {
+          "half": 106,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 38,
+          "cost": 64,
+          "budget": 90,
+          "end": 4,
+          "next_budget": 100
+        },
+        {
+          "half": 107,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 4,
+          "cost": 74,
+          "budget": 100,
+          "end": 22,
+          "next_budget": 100
+        },
+        {
+          "half": 108,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 22,
+          "cost": 74,
+          "budget": 100,
+          "end": 40,
+          "next_budget": 90
+        },
+        {
+          "half": 109,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 40,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 110,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 111,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 112,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 8,
+          "next_budget": 100
+        },
+        {
+          "half": 113,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 8,
+          "cost": 74,
+          "budget": 100,
+          "end": 26,
+          "next_budget": 100
+        },
+        {
+          "half": 114,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 26,
+          "cost": 74,
+          "budget": 100,
+          "end": 44,
+          "next_budget": 90
+        },
+        {
+          "half": 115,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 44,
+          "cost": 64,
+          "budget": 90,
+          "end": 10,
+          "next_budget": 100
+        },
+        {
+          "half": 116,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 10,
+          "cost": 74,
+          "budget": 100,
+          "end": 28,
+          "next_budget": 100
+        },
+        {
+          "half": 117,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 28,
+          "cost": 74,
+          "budget": 100,
+          "end": 46,
+          "next_budget": 90
+        },
+        {
+          "half": 118,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 46,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 119,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 120,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 0,
+          "next_budget": 100
+        }
+      ],
+      "rests_4": 1,
+      "rests_24": 8,
+      "rests_120": 42
+    },
+    "40": {
+      "trace": [
+        {
+          "half": 1,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 0,
+          "cost": 74,
+          "budget": 100,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 2,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 3,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 4,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 5,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 6,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 7,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 8,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 9,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 10,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 11,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 12,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 13,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 14,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 15,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 16,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 17,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 18,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 19,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 20,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 21,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 22,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 23,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 24,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 25,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 26,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 27,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 28,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 29,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 30,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 31,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 32,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 33,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 34,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 35,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 36,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 37,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 38,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 39,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 40,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 41,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 42,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 43,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 44,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 45,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 46,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 47,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 48,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 49,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 50,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 51,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 52,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 53,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 54,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 55,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 56,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 57,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 58,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 59,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 60,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 61,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 62,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 63,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 64,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 65,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 66,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 67,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 68,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 69,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 70,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 71,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 72,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 73,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 74,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 75,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 76,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 77,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 78,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 79,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 80,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 81,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 82,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 83,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 84,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 85,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 86,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 87,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 88,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 89,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 90,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 91,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 92,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 93,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 94,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 95,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 96,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 97,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 98,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 99,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 100,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 101,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 102,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 103,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 104,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 105,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 106,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 107,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 108,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 109,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 110,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 111,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 112,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 113,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 114,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 115,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 116,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 117,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 6,
+          "next_budget": 100
+        },
+        {
+          "half": 118,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 6,
+          "cost": 74,
+          "budget": 100,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 119,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 120,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        }
+      ],
+      "rests_4": 1,
+      "rests_24": 10,
+      "rests_120": 51
+    },
+    "35": {
+      "trace": [
+        {
+          "half": 1,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 0,
+          "cost": 74,
+          "budget": 100,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 2,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 3,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 17,
+          "next_budget": 100
+        },
+        {
+          "half": 4,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 17,
+          "cost": 74,
+          "budget": 100,
+          "end": 35,
+          "next_budget": 90
+        },
+        {
+          "half": 5,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 35,
+          "cost": 64,
+          "budget": 90,
+          "end": 16,
+          "next_budget": 100
+        },
+        {
+          "half": 6,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 16,
+          "cost": 74,
+          "budget": 100,
+          "end": 34,
+          "next_budget": 90
+        },
+        {
+          "half": 7,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 34,
+          "cost": 64,
+          "budget": 90,
+          "end": 15,
+          "next_budget": 100
+        },
+        {
+          "half": 8,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 15,
+          "cost": 74,
+          "budget": 100,
+          "end": 33,
+          "next_budget": 90
+        },
+        {
+          "half": 9,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 33,
+          "cost": 64,
+          "budget": 90,
+          "end": 14,
+          "next_budget": 100
+        },
+        {
+          "half": 10,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 14,
+          "cost": 74,
+          "budget": 100,
+          "end": 32,
+          "next_budget": 90
+        },
+        {
+          "half": 11,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 32,
+          "cost": 64,
+          "budget": 90,
+          "end": 13,
+          "next_budget": 100
+        },
+        {
+          "half": 12,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 13,
+          "cost": 74,
+          "budget": 100,
+          "end": 31,
+          "next_budget": 90
+        },
+        {
+          "half": 13,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 31,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 14,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 15,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 11,
+          "next_budget": 100
+        },
+        {
+          "half": 16,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 11,
+          "cost": 74,
+          "budget": 100,
+          "end": 29,
+          "next_budget": 100
+        },
+        {
+          "half": 17,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 29,
+          "cost": 74,
+          "budget": 100,
+          "end": 47,
+          "next_budget": 90
+        },
+        {
+          "half": 18,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 47,
+          "cost": 64,
+          "budget": 90,
+          "end": 28,
+          "next_budget": 100
+        },
+        {
+          "half": 19,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 28,
+          "cost": 74,
+          "budget": 100,
+          "end": 46,
+          "next_budget": 90
+        },
+        {
+          "half": 20,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 46,
+          "cost": 64,
+          "budget": 90,
+          "end": 27,
+          "next_budget": 100
+        },
+        {
+          "half": 21,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 27,
+          "cost": 74,
+          "budget": 100,
+          "end": 45,
+          "next_budget": 90
+        },
+        {
+          "half": 22,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 45,
+          "cost": 64,
+          "budget": 90,
+          "end": 26,
+          "next_budget": 100
+        },
+        {
+          "half": 23,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 26,
+          "cost": 74,
+          "budget": 100,
+          "end": 44,
+          "next_budget": 90
+        },
+        {
+          "half": 24,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 44,
+          "cost": 64,
+          "budget": 90,
+          "end": 25,
+          "next_budget": 100
+        },
+        {
+          "half": 25,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 25,
+          "cost": 74,
+          "budget": 100,
+          "end": 43,
+          "next_budget": 90
+        },
+        {
+          "half": 26,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 43,
+          "cost": 64,
+          "budget": 90,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 27,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 28,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 23,
+          "next_budget": 100
+        },
+        {
+          "half": 29,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 23,
+          "cost": 74,
+          "budget": 100,
+          "end": 41,
+          "next_budget": 90
+        },
+        {
+          "half": 30,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 41,
+          "cost": 64,
+          "budget": 90,
+          "end": 22,
+          "next_budget": 100
+        },
+        {
+          "half": 31,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 22,
+          "cost": 74,
+          "budget": 100,
+          "end": 40,
+          "next_budget": 90
+        },
+        {
+          "half": 32,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 40,
+          "cost": 64,
+          "budget": 90,
+          "end": 21,
+          "next_budget": 100
+        },
+        {
+          "half": 33,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 21,
+          "cost": 74,
+          "budget": 100,
+          "end": 39,
+          "next_budget": 90
+        },
+        {
+          "half": 34,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 39,
+          "cost": 64,
+          "budget": 90,
+          "end": 20,
+          "next_budget": 100
+        },
+        {
+          "half": 35,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 20,
+          "cost": 74,
+          "budget": 100,
+          "end": 38,
+          "next_budget": 90
+        },
+        {
+          "half": 36,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 38,
+          "cost": 64,
+          "budget": 90,
+          "end": 19,
+          "next_budget": 100
+        },
+        {
+          "half": 37,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 19,
+          "cost": 74,
+          "budget": 100,
+          "end": 37,
+          "next_budget": 90
+        },
+        {
+          "half": 38,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 37,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 39,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 40,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 17,
+          "next_budget": 100
+        },
+        {
+          "half": 41,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 17,
+          "cost": 74,
+          "budget": 100,
+          "end": 35,
+          "next_budget": 90
+        },
+        {
+          "half": 42,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 35,
+          "cost": 64,
+          "budget": 90,
+          "end": 16,
+          "next_budget": 100
+        },
+        {
+          "half": 43,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 16,
+          "cost": 74,
+          "budget": 100,
+          "end": 34,
+          "next_budget": 90
+        },
+        {
+          "half": 44,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 34,
+          "cost": 64,
+          "budget": 90,
+          "end": 15,
+          "next_budget": 100
+        },
+        {
+          "half": 45,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 15,
+          "cost": 74,
+          "budget": 100,
+          "end": 33,
+          "next_budget": 90
+        },
+        {
+          "half": 46,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 33,
+          "cost": 64,
+          "budget": 90,
+          "end": 14,
+          "next_budget": 100
+        },
+        {
+          "half": 47,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 14,
+          "cost": 74,
+          "budget": 100,
+          "end": 32,
+          "next_budget": 90
+        },
+        {
+          "half": 48,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 32,
+          "cost": 64,
+          "budget": 90,
+          "end": 13,
+          "next_budget": 100
+        },
+        {
+          "half": 49,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 13,
+          "cost": 74,
+          "budget": 100,
+          "end": 31,
+          "next_budget": 90
+        },
+        {
+          "half": 50,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 31,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 51,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 52,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 11,
+          "next_budget": 100
+        },
+        {
+          "half": 53,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 11,
+          "cost": 74,
+          "budget": 100,
+          "end": 29,
+          "next_budget": 100
+        },
+        {
+          "half": 54,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 29,
+          "cost": 74,
+          "budget": 100,
+          "end": 47,
+          "next_budget": 90
+        },
+        {
+          "half": 55,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 47,
+          "cost": 64,
+          "budget": 90,
+          "end": 28,
+          "next_budget": 100
+        },
+        {
+          "half": 56,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 28,
+          "cost": 74,
+          "budget": 100,
+          "end": 46,
+          "next_budget": 90
+        },
+        {
+          "half": 57,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 46,
+          "cost": 64,
+          "budget": 90,
+          "end": 27,
+          "next_budget": 100
+        },
+        {
+          "half": 58,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 27,
+          "cost": 74,
+          "budget": 100,
+          "end": 45,
+          "next_budget": 90
+        },
+        {
+          "half": 59,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 45,
+          "cost": 64,
+          "budget": 90,
+          "end": 26,
+          "next_budget": 100
+        },
+        {
+          "half": 60,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 26,
+          "cost": 74,
+          "budget": 100,
+          "end": 44,
+          "next_budget": 90
+        },
+        {
+          "half": 61,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 44,
+          "cost": 64,
+          "budget": 90,
+          "end": 25,
+          "next_budget": 100
+        },
+        {
+          "half": 62,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 25,
+          "cost": 74,
+          "budget": 100,
+          "end": 43,
+          "next_budget": 90
+        },
+        {
+          "half": 63,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 43,
+          "cost": 64,
+          "budget": 90,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 64,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 65,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 23,
+          "next_budget": 100
+        },
+        {
+          "half": 66,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 23,
+          "cost": 74,
+          "budget": 100,
+          "end": 41,
+          "next_budget": 90
+        },
+        {
+          "half": 67,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 41,
+          "cost": 64,
+          "budget": 90,
+          "end": 22,
+          "next_budget": 100
+        },
+        {
+          "half": 68,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 22,
+          "cost": 74,
+          "budget": 100,
+          "end": 40,
+          "next_budget": 90
+        },
+        {
+          "half": 69,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 40,
+          "cost": 64,
+          "budget": 90,
+          "end": 21,
+          "next_budget": 100
+        },
+        {
+          "half": 70,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 21,
+          "cost": 74,
+          "budget": 100,
+          "end": 39,
+          "next_budget": 90
+        },
+        {
+          "half": 71,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 39,
+          "cost": 64,
+          "budget": 90,
+          "end": 20,
+          "next_budget": 100
+        },
+        {
+          "half": 72,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 20,
+          "cost": 74,
+          "budget": 100,
+          "end": 38,
+          "next_budget": 90
+        },
+        {
+          "half": 73,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 38,
+          "cost": 64,
+          "budget": 90,
+          "end": 19,
+          "next_budget": 100
+        },
+        {
+          "half": 74,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 19,
+          "cost": 74,
+          "budget": 100,
+          "end": 37,
+          "next_budget": 90
+        },
+        {
+          "half": 75,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 37,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 76,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 77,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 17,
+          "next_budget": 100
+        },
+        {
+          "half": 78,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 17,
+          "cost": 74,
+          "budget": 100,
+          "end": 35,
+          "next_budget": 90
+        },
+        {
+          "half": 79,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 35,
+          "cost": 64,
+          "budget": 90,
+          "end": 16,
+          "next_budget": 100
+        },
+        {
+          "half": 80,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 16,
+          "cost": 74,
+          "budget": 100,
+          "end": 34,
+          "next_budget": 90
+        },
+        {
+          "half": 81,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 34,
+          "cost": 64,
+          "budget": 90,
+          "end": 15,
+          "next_budget": 100
+        },
+        {
+          "half": 82,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 15,
+          "cost": 74,
+          "budget": 100,
+          "end": 33,
+          "next_budget": 90
+        },
+        {
+          "half": 83,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 33,
+          "cost": 64,
+          "budget": 90,
+          "end": 14,
+          "next_budget": 100
+        },
+        {
+          "half": 84,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 14,
+          "cost": 74,
+          "budget": 100,
+          "end": 32,
+          "next_budget": 90
+        },
+        {
+          "half": 85,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 32,
+          "cost": 64,
+          "budget": 90,
+          "end": 13,
+          "next_budget": 100
+        },
+        {
+          "half": 86,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 13,
+          "cost": 74,
+          "budget": 100,
+          "end": 31,
+          "next_budget": 90
+        },
+        {
+          "half": 87,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 31,
+          "cost": 64,
+          "budget": 90,
+          "end": 12,
+          "next_budget": 100
+        },
+        {
+          "half": 88,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 12,
+          "cost": 74,
+          "budget": 100,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 89,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 11,
+          "next_budget": 100
+        },
+        {
+          "half": 90,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 11,
+          "cost": 74,
+          "budget": 100,
+          "end": 29,
+          "next_budget": 100
+        },
+        {
+          "half": 91,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 29,
+          "cost": 74,
+          "budget": 100,
+          "end": 47,
+          "next_budget": 90
+        },
+        {
+          "half": 92,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 47,
+          "cost": 64,
+          "budget": 90,
+          "end": 28,
+          "next_budget": 100
+        },
+        {
+          "half": 93,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 28,
+          "cost": 74,
+          "budget": 100,
+          "end": 46,
+          "next_budget": 90
+        },
+        {
+          "half": 94,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 46,
+          "cost": 64,
+          "budget": 90,
+          "end": 27,
+          "next_budget": 100
+        },
+        {
+          "half": 95,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 27,
+          "cost": 74,
+          "budget": 100,
+          "end": 45,
+          "next_budget": 90
+        },
+        {
+          "half": 96,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 45,
+          "cost": 64,
+          "budget": 90,
+          "end": 26,
+          "next_budget": 100
+        },
+        {
+          "half": 97,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 26,
+          "cost": 74,
+          "budget": 100,
+          "end": 44,
+          "next_budget": 90
+        },
+        {
+          "half": 98,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 44,
+          "cost": 64,
+          "budget": 90,
+          "end": 25,
+          "next_budget": 100
+        },
+        {
+          "half": 99,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 25,
+          "cost": 74,
+          "budget": 100,
+          "end": 43,
+          "next_budget": 90
+        },
+        {
+          "half": 100,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 43,
+          "cost": 64,
+          "budget": 90,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 101,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 102,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 23,
+          "next_budget": 100
+        },
+        {
+          "half": 103,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 23,
+          "cost": 74,
+          "budget": 100,
+          "end": 41,
+          "next_budget": 90
+        },
+        {
+          "half": 104,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 41,
+          "cost": 64,
+          "budget": 90,
+          "end": 22,
+          "next_budget": 100
+        },
+        {
+          "half": 105,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 22,
+          "cost": 74,
+          "budget": 100,
+          "end": 40,
+          "next_budget": 90
+        },
+        {
+          "half": 106,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 40,
+          "cost": 64,
+          "budget": 90,
+          "end": 21,
+          "next_budget": 100
+        },
+        {
+          "half": 107,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 21,
+          "cost": 74,
+          "budget": 100,
+          "end": 39,
+          "next_budget": 90
+        },
+        {
+          "half": 108,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 39,
+          "cost": 64,
+          "budget": 90,
+          "end": 20,
+          "next_budget": 100
+        },
+        {
+          "half": 109,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 20,
+          "cost": 74,
+          "budget": 100,
+          "end": 38,
+          "next_budget": 90
+        },
+        {
+          "half": 110,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 38,
+          "cost": 64,
+          "budget": 90,
+          "end": 19,
+          "next_budget": 100
+        },
+        {
+          "half": 111,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 19,
+          "cost": 74,
+          "budget": 100,
+          "end": 37,
+          "next_budget": 90
+        },
+        {
+          "half": 112,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 37,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 113,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 114,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 17,
+          "next_budget": 100
+        },
+        {
+          "half": 115,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 17,
+          "cost": 74,
+          "budget": 100,
+          "end": 35,
+          "next_budget": 90
+        },
+        {
+          "half": 116,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 35,
+          "cost": 64,
+          "budget": 90,
+          "end": 16,
+          "next_budget": 100
+        },
+        {
+          "half": 117,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 16,
+          "cost": 74,
+          "budget": 100,
+          "end": 34,
+          "next_budget": 90
+        },
+        {
+          "half": 118,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 34,
+          "cost": 64,
+          "budget": 90,
+          "end": 15,
+          "next_budget": 100
+        },
+        {
+          "half": 119,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 15,
+          "cost": 74,
+          "budget": 100,
+          "end": 33,
+          "next_budget": 90
+        },
+        {
+          "half": 120,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 33,
+          "cost": 64,
+          "budget": 90,
+          "end": 14,
+          "next_budget": 100
+        }
+      ],
+      "rests_4": 1,
+      "rests_24": 11,
+      "rests_120": 58
+    },
+    "30": {
+      "trace": [
+        {
+          "half": 1,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 0,
+          "cost": 74,
+          "budget": 100,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 2,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 3,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 22,
+          "next_budget": 100
+        },
+        {
+          "half": 4,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 22,
+          "cost": 74,
+          "budget": 100,
+          "end": 40,
+          "next_budget": 90
+        },
+        {
+          "half": 5,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 40,
+          "cost": 64,
+          "budget": 90,
+          "end": 26,
+          "next_budget": 100
+        },
+        {
+          "half": 6,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 26,
+          "cost": 74,
+          "budget": 100,
+          "end": 44,
+          "next_budget": 90
+        },
+        {
+          "half": 7,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 44,
+          "cost": 64,
+          "budget": 90,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 8,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 16,
+          "next_budget": 100
+        },
+        {
+          "half": 9,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 16,
+          "cost": 74,
+          "budget": 100,
+          "end": 34,
+          "next_budget": 90
+        },
+        {
+          "half": 10,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 34,
+          "cost": 64,
+          "budget": 90,
+          "end": 20,
+          "next_budget": 100
+        },
+        {
+          "half": 11,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 20,
+          "cost": 74,
+          "budget": 100,
+          "end": 38,
+          "next_budget": 90
+        },
+        {
+          "half": 12,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 38,
+          "cost": 64,
+          "budget": 90,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 13,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 14,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 28,
+          "next_budget": 100
+        },
+        {
+          "half": 15,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 28,
+          "cost": 74,
+          "budget": 100,
+          "end": 46,
+          "next_budget": 90
+        },
+        {
+          "half": 16,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 46,
+          "cost": 64,
+          "budget": 90,
+          "end": 32,
+          "next_budget": 90
+        },
+        {
+          "half": 17,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 32,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 18,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 19,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 22,
+          "next_budget": 100
+        },
+        {
+          "half": 20,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 22,
+          "cost": 74,
+          "budget": 100,
+          "end": 40,
+          "next_budget": 90
+        },
+        {
+          "half": 21,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 40,
+          "cost": 64,
+          "budget": 90,
+          "end": 26,
+          "next_budget": 100
+        },
+        {
+          "half": 22,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 26,
+          "cost": 74,
+          "budget": 100,
+          "end": 44,
+          "next_budget": 90
+        },
+        {
+          "half": 23,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 44,
+          "cost": 64,
+          "budget": 90,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 24,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 16,
+          "next_budget": 100
+        },
+        {
+          "half": 25,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 16,
+          "cost": 74,
+          "budget": 100,
+          "end": 34,
+          "next_budget": 90
+        },
+        {
+          "half": 26,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 34,
+          "cost": 64,
+          "budget": 90,
+          "end": 20,
+          "next_budget": 100
+        },
+        {
+          "half": 27,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 20,
+          "cost": 74,
+          "budget": 100,
+          "end": 38,
+          "next_budget": 90
+        },
+        {
+          "half": 28,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 38,
+          "cost": 64,
+          "budget": 90,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 29,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 30,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 28,
+          "next_budget": 100
+        },
+        {
+          "half": 31,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 28,
+          "cost": 74,
+          "budget": 100,
+          "end": 46,
+          "next_budget": 90
+        },
+        {
+          "half": 32,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 46,
+          "cost": 64,
+          "budget": 90,
+          "end": 32,
+          "next_budget": 90
+        },
+        {
+          "half": 33,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 32,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 34,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 35,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 22,
+          "next_budget": 100
+        },
+        {
+          "half": 36,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 22,
+          "cost": 74,
+          "budget": 100,
+          "end": 40,
+          "next_budget": 90
+        },
+        {
+          "half": 37,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 40,
+          "cost": 64,
+          "budget": 90,
+          "end": 26,
+          "next_budget": 100
+        },
+        {
+          "half": 38,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 26,
+          "cost": 74,
+          "budget": 100,
+          "end": 44,
+          "next_budget": 90
+        },
+        {
+          "half": 39,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 44,
+          "cost": 64,
+          "budget": 90,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 40,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 16,
+          "next_budget": 100
+        },
+        {
+          "half": 41,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 16,
+          "cost": 74,
+          "budget": 100,
+          "end": 34,
+          "next_budget": 90
+        },
+        {
+          "half": 42,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 34,
+          "cost": 64,
+          "budget": 90,
+          "end": 20,
+          "next_budget": 100
+        },
+        {
+          "half": 43,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 20,
+          "cost": 74,
+          "budget": 100,
+          "end": 38,
+          "next_budget": 90
+        },
+        {
+          "half": 44,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 38,
+          "cost": 64,
+          "budget": 90,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 45,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 46,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 28,
+          "next_budget": 100
+        },
+        {
+          "half": 47,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 28,
+          "cost": 74,
+          "budget": 100,
+          "end": 46,
+          "next_budget": 90
+        },
+        {
+          "half": 48,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 46,
+          "cost": 64,
+          "budget": 90,
+          "end": 32,
+          "next_budget": 90
+        },
+        {
+          "half": 49,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 32,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 50,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 51,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 22,
+          "next_budget": 100
+        },
+        {
+          "half": 52,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 22,
+          "cost": 74,
+          "budget": 100,
+          "end": 40,
+          "next_budget": 90
+        },
+        {
+          "half": 53,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 40,
+          "cost": 64,
+          "budget": 90,
+          "end": 26,
+          "next_budget": 100
+        },
+        {
+          "half": 54,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 26,
+          "cost": 74,
+          "budget": 100,
+          "end": 44,
+          "next_budget": 90
+        },
+        {
+          "half": 55,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 44,
+          "cost": 64,
+          "budget": 90,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 56,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 16,
+          "next_budget": 100
+        },
+        {
+          "half": 57,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 16,
+          "cost": 74,
+          "budget": 100,
+          "end": 34,
+          "next_budget": 90
+        },
+        {
+          "half": 58,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 34,
+          "cost": 64,
+          "budget": 90,
+          "end": 20,
+          "next_budget": 100
+        },
+        {
+          "half": 59,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 20,
+          "cost": 74,
+          "budget": 100,
+          "end": 38,
+          "next_budget": 90
+        },
+        {
+          "half": 60,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 38,
+          "cost": 64,
+          "budget": 90,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 61,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 62,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 28,
+          "next_budget": 100
+        },
+        {
+          "half": 63,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 28,
+          "cost": 74,
+          "budget": 100,
+          "end": 46,
+          "next_budget": 90
+        },
+        {
+          "half": 64,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 46,
+          "cost": 64,
+          "budget": 90,
+          "end": 32,
+          "next_budget": 90
+        },
+        {
+          "half": 65,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 32,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 66,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 67,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 22,
+          "next_budget": 100
+        },
+        {
+          "half": 68,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 22,
+          "cost": 74,
+          "budget": 100,
+          "end": 40,
+          "next_budget": 90
+        },
+        {
+          "half": 69,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 40,
+          "cost": 64,
+          "budget": 90,
+          "end": 26,
+          "next_budget": 100
+        },
+        {
+          "half": 70,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 26,
+          "cost": 74,
+          "budget": 100,
+          "end": 44,
+          "next_budget": 90
+        },
+        {
+          "half": 71,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 44,
+          "cost": 64,
+          "budget": 90,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 72,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 16,
+          "next_budget": 100
+        },
+        {
+          "half": 73,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 16,
+          "cost": 74,
+          "budget": 100,
+          "end": 34,
+          "next_budget": 90
+        },
+        {
+          "half": 74,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 34,
+          "cost": 64,
+          "budget": 90,
+          "end": 20,
+          "next_budget": 100
+        },
+        {
+          "half": 75,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 20,
+          "cost": 74,
+          "budget": 100,
+          "end": 38,
+          "next_budget": 90
+        },
+        {
+          "half": 76,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 38,
+          "cost": 64,
+          "budget": 90,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 77,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 78,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 28,
+          "next_budget": 100
+        },
+        {
+          "half": 79,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 28,
+          "cost": 74,
+          "budget": 100,
+          "end": 46,
+          "next_budget": 90
+        },
+        {
+          "half": 80,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 46,
+          "cost": 64,
+          "budget": 90,
+          "end": 32,
+          "next_budget": 90
+        },
+        {
+          "half": 81,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 32,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 82,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 83,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 22,
+          "next_budget": 100
+        },
+        {
+          "half": 84,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 22,
+          "cost": 74,
+          "budget": 100,
+          "end": 40,
+          "next_budget": 90
+        },
+        {
+          "half": 85,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 40,
+          "cost": 64,
+          "budget": 90,
+          "end": 26,
+          "next_budget": 100
+        },
+        {
+          "half": 86,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 26,
+          "cost": 74,
+          "budget": 100,
+          "end": 44,
+          "next_budget": 90
+        },
+        {
+          "half": 87,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 44,
+          "cost": 64,
+          "budget": 90,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 88,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 16,
+          "next_budget": 100
+        },
+        {
+          "half": 89,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 16,
+          "cost": 74,
+          "budget": 100,
+          "end": 34,
+          "next_budget": 90
+        },
+        {
+          "half": 90,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 34,
+          "cost": 64,
+          "budget": 90,
+          "end": 20,
+          "next_budget": 100
+        },
+        {
+          "half": 91,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 20,
+          "cost": 74,
+          "budget": 100,
+          "end": 38,
+          "next_budget": 90
+        },
+        {
+          "half": 92,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 38,
+          "cost": 64,
+          "budget": 90,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 93,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 94,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 28,
+          "next_budget": 100
+        },
+        {
+          "half": 95,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 28,
+          "cost": 74,
+          "budget": 100,
+          "end": 46,
+          "next_budget": 90
+        },
+        {
+          "half": 96,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 46,
+          "cost": 64,
+          "budget": 90,
+          "end": 32,
+          "next_budget": 90
+        },
+        {
+          "half": 97,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 32,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 98,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 99,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 22,
+          "next_budget": 100
+        },
+        {
+          "half": 100,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 22,
+          "cost": 74,
+          "budget": 100,
+          "end": 40,
+          "next_budget": 90
+        },
+        {
+          "half": 101,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 40,
+          "cost": 64,
+          "budget": 90,
+          "end": 26,
+          "next_budget": 100
+        },
+        {
+          "half": 102,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 26,
+          "cost": 74,
+          "budget": 100,
+          "end": 44,
+          "next_budget": 90
+        },
+        {
+          "half": 103,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 44,
+          "cost": 64,
+          "budget": 90,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 104,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 16,
+          "next_budget": 100
+        },
+        {
+          "half": 105,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 16,
+          "cost": 74,
+          "budget": 100,
+          "end": 34,
+          "next_budget": 90
+        },
+        {
+          "half": 106,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 34,
+          "cost": 64,
+          "budget": 90,
+          "end": 20,
+          "next_budget": 100
+        },
+        {
+          "half": 107,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 20,
+          "cost": 74,
+          "budget": 100,
+          "end": 38,
+          "next_budget": 90
+        },
+        {
+          "half": 108,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 38,
+          "cost": 64,
+          "budget": 90,
+          "end": 24,
+          "next_budget": 100
+        },
+        {
+          "half": 109,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 24,
+          "cost": 74,
+          "budget": 100,
+          "end": 42,
+          "next_budget": 90
+        },
+        {
+          "half": 110,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 42,
+          "cost": 64,
+          "budget": 90,
+          "end": 28,
+          "next_budget": 100
+        },
+        {
+          "half": 111,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 28,
+          "cost": 74,
+          "budget": 100,
+          "end": 46,
+          "next_budget": 90
+        },
+        {
+          "half": 112,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 46,
+          "cost": 64,
+          "budget": 90,
+          "end": 32,
+          "next_budget": 90
+        },
+        {
+          "half": 113,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 32,
+          "cost": 64,
+          "budget": 90,
+          "end": 18,
+          "next_budget": 100
+        },
+        {
+          "half": 114,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 18,
+          "cost": 74,
+          "budget": 100,
+          "end": 36,
+          "next_budget": 90
+        },
+        {
+          "half": 115,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 36,
+          "cost": 64,
+          "budget": 90,
+          "end": 22,
+          "next_budget": 100
+        },
+        {
+          "half": 116,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 22,
+          "cost": 74,
+          "budget": 100,
+          "end": 40,
+          "next_budget": 90
+        },
+        {
+          "half": 117,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 40,
+          "cost": 64,
+          "budget": 90,
+          "end": 26,
+          "next_budget": 100
+        },
+        {
+          "half": 118,
+          "plan": "WWTV",
+          "allowed": true,
+          "start": 26,
+          "cost": 74,
+          "budget": 100,
+          "end": 44,
+          "next_budget": 90
+        },
+        {
+          "half": 119,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 44,
+          "cost": 64,
+          "budget": 90,
+          "end": 30,
+          "next_budget": 90
+        },
+        {
+          "half": 120,
+          "plan": "WWTR",
+          "allowed": true,
+          "start": 30,
+          "cost": 64,
+          "budget": 90,
+          "end": 16,
+          "next_budget": 100
+        }
+      ],
+      "rests_4": 1,
+      "rests_24": 13,
+      "rests_120": 67
+    }
+  }
+}

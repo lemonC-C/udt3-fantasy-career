@@ -1,0 +1,152 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.DebugTools;
+using UDT3.State;
+using UDT3.UI;
+namespace UDT3.EditorTools
+{
+    [InitializeOnLoad]
+    public static class Full18PlayAudit
+    {
+        static bool Quick => Array.IndexOf(Environment.GetCommandLineArgs(),"-udtFull18QuickReview")>=0;
+        const string Prefix="UDT3.Full18.PlayAudit.";
+        const string Root="Tools/W5W6Production_20261007/evidence/";
+        static readonly BindingFlags Flags=BindingFlags.Instance|BindingFlags.NonPublic;
+        static bool Active{get=>SessionState.GetBool(Prefix+"active",false);set=>SessionState.SetBool(Prefix+"active",value);}
+        static int Phase{get=>SessionState.GetInt(Prefix+"phase",0);set=>SessionState.SetInt(Prefix+"phase",value);}
+        static int Activities{get=>SessionState.GetInt(Prefix+"activities",0);set=>SessionState.SetInt(Prefix+"activities",value);}
+        static int Completed{get=>SessionState.GetInt(Prefix+"completed",0);set=>SessionState.SetInt(Prefix+"completed",value);}
+        static int Checks{get=>SessionState.GetInt(Prefix+"checks",0);set=>SessionState.SetInt(Prefix+"checks",value);}
+        static double Deadline{get=>SessionState.GetFloat(Prefix+"deadline",0);set=>SessionState.SetFloat(Prefix+"deadline",(float)value);}
+        static string Failure{get=>SessionState.GetString(Prefix+"failure","");set=>SessionState.SetString(Prefix+"failure",value);}
+        static string Get(string key)=>SessionState.GetString(Prefix+key,"");
+        static void Put(string key,string value)=>SessionState.SetString(Prefix+key,value);
+        static double choiceSeen=-1;static string choiceNode="";
+        static Full18PlayAudit(){EditorApplication.update+=Tick;Application.logMessageReceived+=Capture;}
+        static void Capture(string message,string trace,LogType type){if(Active&&(type==LogType.Error||type==LogType.Exception||type==LogType.Assert)&&Failure=="")Failure=message;}
+        static void Check(bool ok,string reason){Checks++;if(!ok)throw new Exception(reason);}
+        public static void PrepareEditor()=>C04ReentryAudit.PrepareEditor();
+        public static void Execute()
+        {
+            if(!Application.isBatchMode||Application.companyName!="UDT3_C05_Audit")throw new Exception("Isolated audit required");
+            Directory.CreateDirectory(Root);Active=false;
+            var scene=EditorSceneManager.OpenScene(W5W6Build.ScenePath,OpenSceneMode.Single);
+            var ui=UnityEngine.Object.FindAnyObjectByType<HalfMonthPlanPlayTest>();var serialized=new SerializedObject(ui);serialized.FindProperty("lifeSaveFileName").stringValue="life_full18_graphical_audit.json";serialized.ApplyModifiedPropertiesWithoutUndo();
+            string path=Path.Combine(Application.persistentDataPath,UDT3.Runtime.RunStateFileStore.DebugFolderName,"life_full18_graphical_audit.json");
+            if(File.Exists(path))File.Move(path,path+"."+DateTime.UtcNow.Ticks+".previous");
+            EditorSceneManager.SaveScene(scene,"Assets/Full18AuditFixture.unity");
+            var type=typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView");var window=EditorWindow.GetWindow(type);window.Show();window.Focus();
+            typeof(CoreProductionPlayModeAudit).GetMethod("ResizeGameView",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{911,512});
+            Phase=Activities=Completed=Checks=0;Failure="";Put("restartNode","");Put("restartEvent","");Put("placements","");Put("capture-EV_CORE_C01","");Put("capture-EV_CORE_C02","");Deadline=EditorApplication.timeSinceStartup+900;Active=true;
+            EditorSettings.enterPlayModeOptionsEnabled=true;EditorSettings.enterPlayModeOptions=EnterPlayModeOptions.DisableDomainReload;EditorApplication.EnterPlaymode();
+        }
+        static void Tick()
+        {
+            if(!Active)return;
+            try
+            {
+                Check(Failure=="",Failure);Check(EditorApplication.timeSinceStartup<Deadline,"Full18 timeout");
+                if(!EditorApplication.isPlaying)
+                {
+                    if(Phase==1){Phase=2;EditorApplication.EnterPlaymode();return;}
+                    return;
+                }
+                var ui=UnityEngine.Object.FindAnyObjectByType<HalfMonthPlanPlayTest>(FindObjectsInactive.Include);
+                if(ui==null||ui.LifeRunState==null||ui.CoreHost==null)return;
+                Check(!ui.IsSaveBlocked,"Life restore blocked: "+ui.Feedback);
+                var state=ui.LifeRunState;
+                if(Get("placements")=="")Put("placements",JsonUtility.ToJson(state.CalendarPlacements));
+                Check(Get("placements")==JsonUtility.ToJson(state.CalendarPlacements),"Placement rerolled");
+                var host=ui.CoreHost;
+                if(Phase==2)
+                {
+                    if(!host.IsCoreActive||host.ProductionCoreUi==null)return;
+                    Check(state.CurrentEventId.Value==Get("restartEvent")&&state.CurrentNodeId.Value==Get("restartNode"),"Actual Play restart lost confirmed method");
+                    Check(JsonUtility.ToJson(state.JobEvidenceState)==Get("restartJobs")&&JsonUtility.ToJson(state.StyleState)==Get("restartStyles"),"Resume reapplied evidence");
+                    Phase=0;
+                }
+                if(host.IsCoreActive)
+                {
+                    var view=host.ProductionCoreUi;if(view==null||view.DrawCount<1)return;
+                    var runner=host.CoreRunner;var node=runner.CoreEvent.FindNode(state.CurrentNodeId.Value);
+                    if(view.PresentedNodeId!=node.NodeId.Value||view.PresentedLineIndex!=view.CurrentLineIndex)return;
+                    Check(view.IsPresentedLayoutInsideSafeArea&&view.ArePresentedTextsFitting,"Core text clipping: "+runner.CoreEvent.EventId.Value+" "+view.PresentedLayoutFailure);
+                    if(node.NodeType.Value=="COMPLETE")
+                    {
+                        Check(state.EventStates.IsCompleted(runner.CoreEvent.EventId.Value),"Missing completion");
+                        Check(state.JobEvidenceState.PrimarySelections.Count(x=>x.EventId.Value==runner.CoreEvent.EventId.Value)==1,"Job count");
+                        Check(state.StyleState.Observations.Count(x=>x.EventId.Value==runner.CoreEvent.EventId.Value)==1,"Style count");
+                        Check(JsonUtility.ToJson(ui.Player)==Get("lifePlayer")&&JsonUtility.ToJson(ui.Progression.CaptureState())==Get("lifePlan"),"Core changed settled life resources/plan");
+                        if(runner.CoreEvent.EventId.Value=="EV_CORE_C18")Check(state.MemoryState.ContainsGlobalTag("FLAG_STORY_C18_SELF_PROOF_PRESSURE"),"C18 pressure flag missing");
+                        Check(host.TryReturnToLife()&&!host.TryReturnToLife(),"Return not exactly once");Completed++;choiceNode="";return;
+                    }
+                    view.StepTextReveal(100,true);
+                    if(view.CurrentLineCount>0&&view.CurrentGroupEndIndex+1<view.CurrentLineCount){view.TryAdvancePresentation();return;}
+                    if(node.NodeType.Value=="RESPONSIBILITY_CHOICE")
+                    {
+                        if(choiceNode!=node.NodeId.Value){choiceNode=node.NodeId.Value;choiceSeen=EditorApplication.timeSinceStartup;}
+                        if(EditorApplication.timeSinceStartup-choiceSeen<.15)return;
+                        Check(view.IsPresentedLayoutInsideSafeArea&&view.ArePresentedTextsFitting,"Core choice clipping: "+runner.CoreEvent.EventId.Value+" "+view.PresentedLayoutFailure);
+                        if(Quick&&Get("capture-"+runner.CoreEvent.EventId.Value)=="")
+                        {
+                            ScreenCapture.CaptureScreenshot(Path.GetFullPath(Root+runner.CoreEvent.EventId.Value+"-choices.png"));
+                            Put("capture-"+runner.CoreEvent.EventId.Value,"captured");return;
+                        }
+                        Check(view.TrySelectResponsibility(runner.CoreEvent.ResponsibilityChoiceSets[0].Options[Completed%4].BranchId),"Responsibility confirm");return;
+                    }
+                    view.StepTextReveal(100,true);
+                    if(view.CurrentLineCount>0&&view.CurrentGroupEndIndex+1<view.CurrentLineCount){view.TryAdvancePresentation();return;}
+                    if(node.NodeType.Value=="STYLE_CHOICE")
+                    {
+                        Check(view.TrySelectStyle(Completed%2==0),"Style confirm");
+                        Put("restartEvent",state.CurrentEventId.Value);Put("restartNode",state.CurrentNodeId.Value);Put("restartJobs",JsonUtility.ToJson(state.JobEvidenceState));Put("restartStyles",JsonUtility.ToJson(state.StyleState));
+                        Phase=1;EditorApplication.ExitPlaymode();return;
+                    }
+                    if(node.NodeType.Value.StartsWith("STAT_GATE_"))Check(view.TryResolveStatGate(false),"Voluntary continue");
+                    else if(view.CurrentLineCount>0)view.TryAdvancePresentation();
+                    return;
+                }
+                if(Quick&&Activities==48&&Completed==2){Finish(true,"48 activities / final UI polish / C01 C02 actual restart / copy editable draft PASS");return;}
+                if(ui.IsCalendarComplete)
+                {
+                    Check(Activities==480&&Completed==18&&state.JobEvidenceState.PrimarySelections.Count==18&&state.StyleState.Observations.Count==18,"Incomplete five-year run");Finish(true,"120 half-months / 480 actual settlements / Core18 / 18 actual Play restarts / exact-once return PASS");return;
+                }
+                if(ui.DrawCount<1)return;
+                if(ui.Settlement==null)
+                {
+                    Check(ui.OpenSchedule(),"Open calendar");
+                    if(Activities>0)
+                    {
+                        string playerBefore=JsonUtility.ToJson(ui.Player);
+                        Check(ui.CanCopyPreviousSchedule && ui.CopyPreviousSchedule(),"Copy previous editable schedule");
+                        Check(playerBefore==JsonUtility.ToJson(ui.Player)&&ui.Settlement==null,"Copy settled resources or executed activity");
+                    }
+                    var cards=new[]{"ACT_TRAIN_SELF_STAMINA_BASIC","ACT_TRAIN_SELF_AGILITY_BASIC","ACT_TRAIN_SELF_CREATIVITY_BASIC","ACT_REST_HOME"};
+                    for(int slot=0;slot<4;slot++){Check(ui.OpenSlotPicker(slot)&&ui.ChooseActivityKind(slot==3?"REST_HOME":"TRAIN_SELF"),"Kind selection");if(slot<3)Check(ui.PickActivityAndReturn(cards[slot]),"Card selection");}
+                    Check(ui.ExecuteSelectedPlan(),"Plan execution");Activities++;return;
+                }
+                // First24 activity animations run at real speed; later settled animations are accelerated only by this disposable harness.
+                if(Activities>24)typeof(HalfMonthPlanPlayTest).GetField("growthAnimationStart",Flags).SetValue(ui,Time.realtimeSinceStartupAsDouble-3);
+                if(!ui.Settlement.IsComplete)
+                {if(!ui.CanAdvanceActivity)return;Check(ui.AdvanceActivity(),"Activity settlement");Activities++;return;}
+                if(!ui.IsResultReviewComplete)return;
+                Put("lifePlayer",JsonUtility.ToJson(ui.Player));Put("lifePlan",JsonUtility.ToJson(ui.Progression.CaptureState()));
+                Check(ui.ContinueAfterResults(),"Next / scheduled entry");
+            }
+            catch(Exception exception){Finish(false,exception.Message);}
+        }
+        static void Finish(bool pass,string reason)
+        {
+            Active=false;Directory.CreateDirectory(Root);File.WriteAllText(Root+(Quick?"quick-play-report.json":"full18-play-report.json"),"{\"status\":\""+(pass?"PASS":"FAIL")+"\",\"activities\":"+Activities+",\"completedCores\":"+Completed+",\"checks\":"+Checks+",\"reason\":\""+reason.Replace("\\","/").Replace("\"","'").Replace("\n"," ")+"\"}");
+            if(pass)Debug.Log("[UDT3] FULL18 ACTUAL PLAY PASS | "+reason);else Debug.LogError("[UDT3] FULL18 ACTUAL PLAY FAIL | "+reason);EditorApplication.Exit(pass?0:1);
+        }
+    }
+}
+#endif

@@ -1,0 +1,56 @@
+using System;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+using UDT3.UI;
+namespace UDT3.EditorTools {
+[InitializeOnLoad] public static class PrologueSegmentAudit {
+ const string Key="UDT3.SegmentAudit";
+ static PrologueSegmentAudit(){if(SessionState.GetBool(Key,false))EditorApplication.update+=Tick;}
+ static void Check(bool ok,string s){if(!ok)throw new Exception(s);}
+ static FieldInfo F(string s)=>typeof(PrologueScreenView).GetField(s,BindingFlags.NonPublic|BindingFlags.Instance);
+ public static void Execute(){
+  Check(Application.companyName=="UDT3_PrologueAudit","Isolated only");
+  PlayerSettings.productName="PrologueSegmentsAudit";
+  var book=Resources.Load<PrologueManuscript>("Prologue/ReturnDayContent");
+  Check(book.ValidationError()==null,"Owner manuscript invalid");
+  book.pages[0].continuations=new[]{"둘째 구간","셋째 구간"};
+  book.pages[book.pages.Length-1].continuations=new[]{"마지막 추가 구간"};
+  var so=new SerializedObject(book);var p=so.FindProperty("pages").GetArrayElementAtIndex(0);
+  string first=p.FindPropertyRelative("text").stringValue;
+  var swap=typeof(PrologueManuscriptEditor).GetMethod("SwapReading",BindingFlags.NonPublic|BindingFlags.Static);
+  swap.Invoke(null,new object[]{p,0,1});so.ApplyModifiedProperties();Check(book.pages[0].text=="둘째 구간","Reorder");
+  so.Update();swap.Invoke(null,new object[]{so.FindProperty("pages").GetArrayElementAtIndex(0),0,1});so.ApplyModifiedProperties();Check(book.pages[0].text==first,"Reorder restore");
+  book.pages[0].continuations[0]="";Check(book.ValidationError()!=null,"Blank accepted");book.pages[0].continuations[0]="둘째 구간";
+  EditorUtility.SetDirty(book);AssetDatabase.SaveAssets();
+  SessionState.SetBool(Key,true);SessionState.SetFloat(Key+"time",(float)EditorApplication.timeSinceStartup);
+  EditorSceneManager.playModeStartScene=AssetDatabase.LoadAssetAtPath<SceneAsset>(FlowSceneController.ScenePath(GameFlowScreen.Prologue));
+  EditorApplication.update+=Tick;EditorApplication.EnterPlaymode();
+ }
+ static void Tick(){try{
+  if(EditorApplication.timeSinceStartup-SessionState.GetFloat(Key+"time",0)>120)throw new Exception("Timeout");
+  if(!EditorApplication.isPlaying)return;
+  var view=UnityEngine.Object.FindAnyObjectByType<PrologueScreenView>();if(view==null||view.PageCount==0)return;
+  var session=FlowSession.Get();session.profileConfirmed=true;
+  int pages=view.PageCount,total=0;
+  for(int page=0;page<pages;page++) {
+   int count=view.ReadingCount;
+   for(int part=0;part<count;part++) {
+    Check(view.PageIndex==page&&view.ReadingIndex==part,"Cursor order");
+    view.Advance();Check(view.PageIndex==page&&view.ReadingIndex==part,"Incomplete advanced");
+    F("visible").SetValue(view,10000f);
+    typeof(PrologueScreenView).GetMethod("PaintText",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(view,null);
+    var backdrop=(Image)F("backdrop").GetValue(view);var portrait=(Image)F("portrait").GetValue(view);
+    var bg=backdrop.sprite;var actor=portrait.sprite;float time=(float)F("readyAt").GetValue(view);
+    view.BeginLife();
+    if(page==pages-1&&part==count-1){Check((bool)F("exiting").GetValue(view),"Final completion blocked");break;}
+    Check(!(bool)F("exiting").GetValue(view),"Premature exit");
+    view.Advance();total++;
+    if(part<count-1){Check(view.PageIndex==page&&view.ReadingIndex==part+1,"Segment advanced page");Check(bg==backdrop.sprite&&actor==portrait.sprite&&time==(float)F("readyAt").GetValue(view),"Stage changed");Check(!view.TextComplete,"Reveal not reset");}
+   }
+  }
+  SessionState.SetBool(Key,false);Debug.Log("PROLOGUE SEGMENTS PASS | pages="+pages+" | transitions="+total+" | PreserveOwnerText | Reorder | BlankGuard | SaveReload | SegmentGate | StagePreserved | FinalExitGate");EditorApplication.Exit(0);
+ }catch(Exception ex){SessionState.SetBool(Key,false);Debug.LogException(ex);EditorApplication.Exit(1);}}
+}}

@@ -1,0 +1,145 @@
+{
+  "date": "2026-10-07",
+  "status": "OWNER_APPROVED_F_STRUCTURE__C05_CONTENT_REVIEW",
+  "eventId": "EV_CORE_C05",
+  "jobId": "JOB_GUARDIAN",
+  "ownerApproval": {
+    "source": "Owner chat 2026-10-07: 좋아. 승인할게 진행하자.",
+    "scope": [
+      "preserveFinal4",
+      "maximumOneBonus",
+      "noDuplicateJob",
+      "actualChoiceOnlyEvidence",
+      "actualDisplayedOpportunity",
+      "saveDisplayedSnapshot",
+      "C05LocalPilotPreparation"
+    ],
+    "doesNotApprove": [
+      "numericPreset",
+      "reserveDialogue",
+      "newStableIds",
+      "productionActivation"
+    ]
+  },
+  "structure": {
+    "preserveFinal4": true,
+    "maximumBonus": 1,
+    "noDuplicateJob": true,
+    "actualChoiceOnlyEvidence": true,
+    "actualDisplayedOpportunity": true,
+    "restoreDisplayedSnapshot": true,
+    "absenceIsRejection": false
+  },
+  "parameters": {
+    "status": "REVIEW",
+    "threshold": null,
+    "interestWindow": null,
+    "cooldown": null,
+    "weights": null
+  },
+  "originalChoices": [
+    {
+      "jobId": "JOB_MESSENGER",
+      "text": "사람들의 기억과 기록으로 확인한 배송지를 짐을 나를 사람에게 정확히 전하고, 잘못 들은 곳이 없는지 확인해야 한다.",
+      "source": "https://app.notion.com/p/3ef5072731a781bb98abd83a8f836976"
+    },
+    {
+      "jobId": "JOB_TRADER",
+      "text": "목적지가 확인된 물자의 약속·수량·필요를 보고, 실제로 보낼 출고 묶음을 맞춰야 한다.",
+      "source": "https://app.notion.com/p/3ef5072731a781bb98abd83a8f836976"
+    },
+    {
+      "jobId": "JOB_PROPHET",
+      "text": "지워진 라벨의 위치와 양상을 비교해, 다음으로 더 확인하거나 격리할 짐을 좁혀야 한다.",
+      "source": "https://app.notion.com/p/3ef5072731a781bb98abd83a8f836976"
+    },
+    {
+      "jobId": "JOB_LEADER",
+      "text": "배송지 확인·물자 분류·운송 확인의 역할과 결과를 넘길 순서를 맞춰야 한다.",
+      "source": "https://app.notion.com/p/3ef5072731a781bb98abd83a8f836976"
+    }
+  ],
+  "reserveSource": {
+    "text": "확인되지 않은 짐을 별도 구역에 두고 잘못 출고·혼입되지 않게 지킨다.",
+    "rawFit": "R",
+    "effectiveFit": "R",
+    "status": "CANDIDATE_NOT_APPROVED_UI",
+    "guard": "물리 보호 Output은 가능하나 현재 Final4보다 우선순위 낮음.",
+    "source": "https://app.notion.com/p/3ef5072731a781fe9a87d39dc38e3974"
+  },
+  "executionReview": {
+    "status": "AUTHORING_OUTLINE_NOT_CANON",
+    "output": "미확인 짐이 확인된 출고에 섞이지 않도록 물리적 분리 상태를 유지",
+    "methods": [
+      {
+        "reviewLabel": "사전 구역 분리 검토안",
+        "actions": [
+          "기존 작업자가 확인 전으로 둔 짐의 구역을 먼저 구분",
+          "운송 동선과 섞이는 지점에서 분리 상태 유지",
+          "출고가 움직인 뒤에도 미확인 묶음이 별도 구역에 남는지 확인"
+        ]
+      },
+      {
+        "reviewLabel": "이동 접점 확인 검토안",
+        "actions": [
+          "짐이 이동하는 접점에서 확인 전 묶음의 혼입 여부 확인",
+          "이미 확인된 물자는 기존 운송자가 출고",
+          "미확인 묶음이 이동 중 정상 출고에 섞이지 않도록 분리 상태 유지"
+        ]
+      }
+    ],
+    "npcDialogueCreated": 0,
+    "newTruth": 0
+  },
+  "content": {
+    "responsibilityText": null,
+    "triggerText": null,
+    "styleAxis": null,
+    "methodLeftText": null,
+    "methodRightText": null,
+    "methodLeftExecution": null,
+    "methodRightExecution": null,
+    "resultText": null,
+    "npcResponseText": null,
+    "reconvergenceText": null
+  },
+  "newStableIds": {
+    "choiceId": null,
+    "branchId": null,
+    "confirmNodeId": null,
+    "styleChoiceSetId": null,
+    "leftChoiceId": null,
+    "rightChoiceId": null,
+    "resultStateId": null,
+    "evidenceOperationId": null
+  },
+  "guards": {
+    "doesNotInferDestination": true,
+    "doesNotIdentifyCargoForIsolation": true,
+    "doesNotScheduleOtherActors": true,
+    "doesNotReplaceExistingNPCs": true,
+    "doesNotGateCommonReveal": true,
+    "doesNotNameCulprit": true,
+    "noNewStatGate": true,
+    "noAutomaticMemoryCard": true
+  },
+  "resultContract": {
+    "newJobEvidenceOnChoice": 1,
+    "newJobEvidenceOnDisplay": 0,
+    "rewardPolicy": "NONE",
+    "newGold": 0,
+    "newTrust": 0,
+    "newStatEvidence": 0,
+    "commonRevealOnlyAtReconvergence": true,
+    "commonReveal": "REVEAL_C05_CURRENT_ERASURE_CONFIRMED",
+    "resumeReapplyEvidence": false
+  },
+  "runtimeActivated": false,
+  "saveVersion": 16,
+  "workflow": {
+    "stage": "W5.5",
+    "completedStages": 5,
+    "totalStages": 13,
+    "percent": 38.46
+  }
+}

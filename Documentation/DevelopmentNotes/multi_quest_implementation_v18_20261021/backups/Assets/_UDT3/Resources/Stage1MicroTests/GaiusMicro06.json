@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_COACHMAN_MICRO_06",
+  "npcId": "NPC_COACHMAN",
+  "activityId": "ACT_VISIT_COACHMAN",
+  "openingNodeId": "N_COACHMAN_MICRO_06_BODY",
+  "requiredStage": 1,
+  "allowHigherStages": true,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_COACHMAN_FIRST_VISIT",
+  "situationTitle": "수레 없이 걷는 길",
+  "situationText": "Stage 1 이상. 방문을 마칠 무렵, 가이오도 그날 운행과 말 돌봄을 마친 상태.\n수레장 출입구에서 마을 안의 가까운 모퉁이까지 동선이 겹친다.\n다른 활동 계획이 있다고 플레이어에게 말하게 하지 않는다.\n새 탐방·동행 의뢰·마차 탑승이 아니라 기존 방문의 짧은 마무리다.",
+  "requiredVisitOrdinal": 2,
+  "nodes": [
+    {
+      "nodeId": "N_COACHMAN_MICRO_06_BODY",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "방문을 마치고 수레장 밖으로 나오자 가이오도 정리를 끝내고 문을 닫는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“나도 이제 들어가. 저 모퉁이까진 같이 걷자.”"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "수레 없이 두 사람이 나란히 걷는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“뒤에서 덜컹거리는 게 없으니까 좀 허전하네.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“오늘은 발소리가 둘이잖아요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그렇네. 오늘은 이 소리 들으면서 가지 뭐.”"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가까운 모퉁이까지 함께 걸은 뒤 가볍게 인사를 나눈다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceFile": "Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+    "sourceSha256": "f6b2b3afb49a2ff9cae3d10dd2be4fe39e37b541eaf596d5d8db99624b564d7e",
+    "sourceLines": [
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+    ],
+    "scope": "Explicit situation only; Stage 1 or above; no invented day/weather/work/relationship/reward; no Core choices",
+    "newStableIds": 0
+  }
+}

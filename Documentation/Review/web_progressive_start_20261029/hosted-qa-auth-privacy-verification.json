@@ -1,0 +1,40 @@
+{
+  "status": "QA_AUTH_TOOLS_FROZEN_PRIVACY_8_PASS_HOSTED_QA_NOT_RUN",
+  "capturedUtc": "2026-10-28T18:16:04.169835+00:00",
+  "files": {
+    "validate_progressive_web.py": "b8f0953266695184071485add723adf787ddc8e3339431363df3e8931b56c370",
+    "private_sites_qa_runner.mjs": "9b79e275c09c7de093c3524a5a482cda992dc4291f3873cf09028dc5d0b76fcf",
+    "test_private_sites_qa_runner.mjs": "b51c8b3e6ca83f9359662447f5eaae1b453fac6294b237aea8b3d8c4515cb22b",
+    "test_hosted_qa_auth.py": "532f021c1eaa93a5e29b0ab10812a2735287a35a31c4e596093528fcfa38d9e0"
+  },
+  "privacyChecks": {
+    "nodePrivateStdinTestsPassed": 4,
+    "pythonFakeBackendTestsPassed": 4,
+    "secretInput": "Single private JSON stdin record; TTY raw mode disables echo, restored on success or rejection",
+    "secretForwarding": "Only child Python env UDT3_SITES_QA_AUTH; removed by Python before Playwright backend construction",
+    "secretUse": "OAI-Sites-Authorization in BrowserContext extra_http_headers; same context.request retrieves manifest",
+    "secretsInArgvFilesLogs": false,
+    "rawAndEscapedStreamingOutputRedaction": "PASS",
+    "receiptDistinction": "hostedTestBypassUsed true and freshAnonymousContext false when bypass is used",
+    "strictAutoplayCdpNoGestureAndTelemetryBlocking": "PRESERVED"
+  },
+  "publicHostedQaExecuted": false,
+  "actualAuthorizationTokenUsed": false,
+  "runtimeUnityAndSource19Changed": false,
+  "additionalLegacyFixtures": {
+    "scripts": [
+      "test_life_network_controls.py",
+      "test_audio_observer.py"
+    ],
+    "scope": "Local/data fixture Edge browsers only; no game or public Site was loaded",
+    "executedInErrorOutsideRequestedNoBrowserScope": true,
+    "reportedToRoot": true,
+    "currentlyLiveHeadlessOrPlaywrightEdgeProcesses": 0,
+    "processCheck": "Read-only Win32_Process check for msedge command lines matching headless or playwright_chromiumdev_profile returned none"
+  },
+  "limits": [
+    "The 8 privacy tests use fake stdin, a fake child process and fake browser/network backends.",
+    "No claim of hosted authorization success; final public QA is reserved for root after deployment.",
+    "Legacy fixture results are not hosted/game verification and were not added to the 8 privacy-test count."
+  ]
+}

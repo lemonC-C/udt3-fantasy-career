@@ -1,0 +1,26 @@
+### CURRENT 추가 수정 — 타이틀 2초 가로 등장·불투명도·별빛 / 2026-10-27
+
+Owner 후속 요청에 따라 기존 타이틀 두근거림을 제거했다. 로고는 기존 크기960×343과 위치를 고정한 채2초간 왼쪽에서 오른쪽으로 드러난다. 진행도에 맞춰 불투명도30%→100%를 선형으로 높이고 작은 별빛이 등장 경계를 따라간다. 이 절이 아래 초기v122의4초·두근거림 설명을 대체한다.
+
+구현: TitleTextEntrance의 Image.Type.Filled/Horizontal/Left와 공통 ApplyRevealProgress(float)로 채움과 alpha를 갱신한다. Image의 scale은 시작·중간·완료에서 모두1이다. 별빛은 TitleRevealSparkles MaskableGraphic 하나의 mesh에14개 작은 별과 부드러운 광을 그려 경계 뒤 짧은 구간을 따라간다. 실제 메시252vertices를 쓰며 프레임마다 텍스처나 게임오브젝트를 생성하지 않는다. 별빛의 위치·반짝임은 진행도 기반으로 계산해 게임 난수를 소비하지 않는다.
+
+완료·숨김·비활성화·즉시 표시·취소에서 별빛을 정리한다. 재시작 때 이전 코루틴이 새로운 상태를 덮지 않도록 effectGeneration으로 차단한다. 로고가 없을 때의 기존 Text fallback도 위치와 scale을 유지한 채 RectMask2D와 alpha로 표시한다. 메뉴는 기존처럼 효과 시작2초 후부터 fade-in하므로 새효과가 완성될 때 등장하기 시작한다. SceneFlowDirector의2초 단계와 원본01_Title.unity는 변경하지 않았다.
+
+수정 소스는 TitleTextEntrance.cs, SceneViewInspectors.cs의 도움말, TitleArtworkAudit.cs, 새 TitleRevealSparkles.cs/.meta다. 원본은 Review/title_reveal_v122_20261027/before에 보존했다. 기존 로고 PNG는 SHA256 e86bc399d091bba37882f36e3a5aaaa0ab46ba0c724c0708aef6ba4c650ebbb9로 동일하다. 앞서 구현한 대화 로그·원고·선택지·저장·통계 코드는 그대로다. 웹 브리지 감사 출력만 UDT3_SITES_EVIDENCE_DIR로 분리해 이전 배포 검증 파일을 덮지 않게 했다.
+
+검증: 실제 Unity UI837개 검사 PASS. 실제 Image의 fill/alpha/크기·scale, 별빛 mesh의 경계·가시성·front/trail,2초 씬 단계, 중복 생성 없음, 재시작·숨김·ShowImmediately·Dispose·OnDisable·stale iterator, Text fallback을 검사했다. 실제 타이틀 씬을0·25·50·75·100%로 정적 렌더한5개 PNG도 확인했다. 채움은0/.25/.5/.75/1, 불투명도는.30/.475/.65/.825/1, 크기960×343·scale1이며 별빛은 시작/완료에 꺼지고 중간에 표시된다. 이 렌더는 동일한 실제 ApplyRevealProgress 코드를 호출한 정적 표본이며, 실시간 게임 플레이나 Owner 검수 완료를 뜻하지 않는다.
+
+Windows 빌드78.38초, 오류0·경고0. WebGL 빌드370.56초, 오류0·기존 TMP 큰 메서드 분리 안내3개. 웹 C#통계 감사21개 PASS. 입력 동결 후 원본3458파일 SHA 동일. 이전v122의 비타이틀 소스·씬·로고 이미지와 저장 식별자도 유지했다. 실제 브라우저 전체 플레이·실기기 검수는 이 작업에서 수행했다고 표기하지 않는다.
+
+완료된 실행본:
+- 웹 https://udt3.happycurry1.chatgpt.site — 기존 탭은 새로고침 후 수정본 사용
+- Windows D:/unity/project/UDT3/Builds/UDT3_Demo_RC5_v122_Reveal/UDT3Demo_RC5.exe
+- 제품 UI 패치0.1.1-demo.rc5.v122, 통계 게임 버전v122 유지
+- Sites 저장 버전13, deployment appgdep_6ae047d4471481918147808d0ee68a8c, source commit60e577be8e0ff9c028db1b83cd254524257a00ca
+- Unity 파일 버전28820bed1ecaa93582ab1824, 다운로드539,722,032bytes
+
+R2파일28개 업로드·SHA/길이 검증, 신규 manifest·스크립트·이전/신규 자산·익명 admin401·임시 업로드404 등 공개 확인28개 PASS. 이전 게임 탭을 위한 loader/data/framework/wasm 주소도 유지한다. 임시 업로드 secret은 삭제했고 환경revision10에는 소유자 통계 정책 secret만 남았다. 실제 사용자 통계와 DB 스키마는 수정하지 않았다. Sites 작업 트리는 배포 후 깨끗하다.
+
+증거 폴더: D:/unity/project/UDT3/Review/title_reveal_v122_20261027. title_artwork_audit.json, title-reveal-preview-receipt.json, title-reveal-000/025/050/075/100.png, windows-build-report.json, sites-web-title-reveal-build-report.json, release-verification.json, telemetry_bridge_csharp_audit.json, r2-upload-report.json, published-verification.json, site-publication.json을 보존한다.
+
+

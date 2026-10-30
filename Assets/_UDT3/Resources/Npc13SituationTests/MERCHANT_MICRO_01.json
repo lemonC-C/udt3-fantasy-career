@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_MERCHANT_MICRO_01",
+  "npcId": "NPC_MERCHANT",
+  "activityId": "ACT_VISIT_MERCHANT",
+  "openingNodeId": "N_MERCHANT_MICRO_01_BODY",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_MERCHANT_FIRST_VISIT",
+  "situationTitle": "구경값은 없어",
+  "situationText": "사용 조건\n같은 반달 두 번째 실제 방문. Stage 0 이상. 같은 날 두 번째라고 가정하지 않는다. 대화 가능한 평상시. 같은 날·이전 구매 여부를 가정하지 않\n는다.\n루디아가 손님을 배웅하고 가게 앞에 선 당신에게 고개를 든다.\n어서 와. 둘러봐도 돼.\n구경값 붙였다간 나부터 다른 가게 못 다니거든.\n루디아는 구매를 재촉하지 않고 하던 진열을 마친다.",
+  "requiredVisitOrdinal": 2,
+  "nodes": [
+    {
+      "nodeId": "N_MERCHANT_MICRO_01_BODY",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "루디아가 손님을 배웅하고 가게 앞에 선 당신에게 고개를 든다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "어서 와. 둘러봐도 돼."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "구경값 붙였다간 나부터 다른 가게 못 다니거든."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "루디아는 구매를 재촉하지 않고 하던 진열을 마친다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "LYDIA-M01",
+    "sourceTextSha256": "9e5337574655d99b7395e86b613d411b2ace4c3d4b77c1b4e02cd11e4c74280a",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

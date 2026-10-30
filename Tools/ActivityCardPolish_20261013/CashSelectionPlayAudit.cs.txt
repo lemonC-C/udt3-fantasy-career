@@ -1,0 +1,433 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UDT3.Core;
+using UDT3.DebugTools;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+
+namespace UDT3.EditorTools
+{
+    // Disposable-project-only evidence. Does not add gameplay or edit production scenes.
+    [InitializeOnLoad]
+    public static class CashSelectionPlayAudit
+    {
+        const string Key="UDT3.CashSelectionPlay.";
+        const string Folder="Tools/ActivityCardPolish_20261013/evidence";
+        const string InstanceName="Cash selection · isolated native UI";
+        static HalfMonthPlanPlayTest life;
+        static double next;
+        static int Phase { get=>SessionState.GetInt(Key+"Phase",0); set=>SessionState.SetInt(Key+"Phase",value); }
+        static bool Active=>SessionState.GetBool(Key+"Active",false);
+        static string Saved(string name)=>SessionState.GetString(Key+name,"");
+        static CashSelectionPlayAudit() { if(Active) Attach(); }
+        public static void Execute()
+        {
+            RoutineDialogueAudit.RequireIsolated();
+            Check(!EditorApplication.isPlayingOrWillChangePlaymode && !Active,"Audit must start outside Play.");
+            Check(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null,"Actual graphics required.");
+            Check(RunState.CurrentSaveVersion==17,"This presentation change must preserve Save17.");
+            Directory.CreateDirectory(Folder);
+            Save("SourceSceneHash",Hash(FlowSceneController.ScenePath(GameFlowScreen.Life)));
+            Save("DefaultSaveHash",RoutineDialogueAudit.Fingerprint(RunStateFileStore.GetDebugSavePath()));
+            Save("FlowSaveHash",RoutineDialogueAudit.Fingerprint(FlowSceneController.SavePath));
+            Save("OwnerSaveHash",RoutineDialogueAudit.Fingerprint(Path.Combine(Application.persistentDataPath,
+                RunStateFileStore.DebugFolderName,"life_phase7_full18_owner.json")));
+            Save("CatalogHash",Hash("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset"));
+            Save("StartScene",AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+            SessionState.SetBool(Key+"PlayOptions",EditorSettings.enterPlayModeOptionsEnabled);
+            EditorSettings.enterPlayModeOptionsEnabled=false;
+            var scene=EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life),OpenSceneMode.Single);
+            var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();
+            Check(flow!=null && flow.lifeTemplate!=null && flow.lifeTemplate.sceneUi!=null,"Native life template required.");
+            flow.enabled=false;
+            foreach(var view in flow.GetComponentsInChildren<LifeSceneView>(true))view.enabled=false;
+            var presentation=flow.GetComponentInChildren<FlowScenePresentation>(true);
+            Check(presentation!=null && presentation.backgroundImage!=null,"Authored scene presentation required.");
+            presentation.backgroundImage.transform.parent.gameObject.SetActive(false);
+            if(flow.backgroundView!=null)flow.backgroundView.gameObject.SetActive(false);
+            var clone=UnityEngine.Object.Instantiate(flow.lifeTemplate,flow.lifeTemplate.transform.parent);
+            clone.name=InstanceName;
+            Check(!clone.gameObject.activeInHierarchy,"Clone must be inactive before configuration.");
+            var settings=new SerializedObject(clone);
+            settings.FindProperty("lifeSaveFileName").stringValue="cash_selection_"+Guid.NewGuid().ToString("N")+".json";
+            settings.FindProperty("persistLifeProgress").boolValue=true;
+            settings.FindProperty("dialogueCharactersPerSecond").floatValue=100000;
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            clone.ConfigureFlowOnboarding();
+            Check(clone.ConfigureInitialIdentity("금액 검수",3,5),"Audit identity failed.");
+            clone.gameObject.SetActive(true);
+            var detachedOwner=new SerializedObject(flow);
+            detachedOwner.FindProperty("activeLife").objectReferenceValue=clone;
+            detachedOwner.ApplyModifiedPropertiesWithoutUndo();
+            string path="Assets/_UDT3/Scenes/CashSelectionAudit_"+Guid.NewGuid().ToString("N")+".unity";
+            Check(EditorSceneManager.SaveScene(scene,path),"Detached scene save failed.");
+            EditorSceneManager.playModeStartScene=null;
+            SessionState.SetBool(Key+"Active",true);
+            SessionState.SetInt(Key+"Checks",0);
+            SessionState.SetFloat(Key+"Deadline",(float)EditorApplication.timeSinceStartup+180);
+            Phase=10;Attach();ShowGameView(911,512);EditorApplication.EnterPlaymode();
+        }
+        static void Save(string name,string value)=>SessionState.SetString(Key+name,value);
+        static void Attach() { EditorApplication.update-=Tick;EditorApplication.update+=Tick; }
+        static void Check(bool okay,string reason)
+        {
+            SessionState.SetInt(Key+"Checks",SessionState.GetInt(Key+"Checks",0)+1);
+            if(!okay)throw new InvalidOperationException(reason);
+        }
+        static SceneUiControl[] Nodes()=>life.sceneUi.GetComponentsInChildren<SceneUiControl>(false);
+        static void Click(string caption)
+        {
+            var control=Nodes().FirstOrDefault(x=>x.button!=null && x.button.IsInteractable() &&
+                x.GetComponentsInChildren<UnityEngine.UI.Text>().Any(t=>t.text==caption));
+            Check(control!=null,"Actual native button missing: "+caption);
+            var pointer=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left};
+            ExecuteEvents.Execute(control.gameObject,pointer,ExecuteEvents.pointerDownHandler);
+            ExecuteEvents.Execute(control.gameObject,pointer,ExecuteEvents.pointerUpHandler);
+            control.button.onClick.Invoke();
+        }
+        static string ResourceState()=>JsonUtility.ToJson(life.Player)+"|"+life.HalfMonthOffset+"|"+life.Plan.IsConfirmed;
+        static Rect ScreenRect(RectTransform rect)
+        {
+            var corners=new Vector3[4];rect.GetWorldCorners(corners);
+            var lo=RectTransformUtility.WorldToScreenPoint(null,corners[0]);
+            var hi=RectTransformUtility.WorldToScreenPoint(null,corners[2]);
+            return Rect.MinMaxRect(lo.x,lo.y,hi.x,hi.y);
+        }
+        static string BeforeAttempt()=>ResourceState()+"|"+string.Join("|",Enumerable.Range(0,life.Plan.SlotCount).Select(life.Plan.GetSlot))+"|"+Hash(life.LifeSavePath);
+        static PlanActivityCard Lesson=>life.Catalog.Cards.First(x=>x.ModeId.Value=="LEARN" && x.RequirementKind==ActivityRequirementKind.None);
+        static SceneUiControl[] Cards()=>Nodes().Where(x=>x.button!=null && x.key.Contains("DrawGrowthActivityCards/Button/")).ToArray();
+        static SceneUiControl LessonControl()=>Cards().First(x=>x.GetComponentsInChildren<UnityEngine.UI.Text>().Any(t=>t.text==Lesson.DisplayName));
+        static void ClickLesson()=>Click(Lesson.DisplayName);
+        static SceneUiControl GoldHeader()=>Nodes().Single(x=>x.key.Contains("DrawResourceHeader/Box/2"));
+        static UnityEngine.UI.Text GoldValue()=>Nodes().Select(x=>x.label).First(x=>x!=null && x.text==life.PresentedGold+" G");
+        static void TrackNeutralFeedback()
+        {
+            SessionState.SetFloat(Key+"CardCenterX",LessonControl().GetComponent<RectTransform>().anchoredPosition.x);
+            SessionState.SetInt(Key+"GoldFontSize",GoldValue().fontSize);
+            SessionState.SetFloat(Key+"GoldR",GoldValue().color.r);
+            SessionState.SetFloat(Key+"GoldG",GoldValue().color.g);
+            SessionState.SetBool(Key+"Shake",false);SessionState.SetBool(Key+"Pulse",false);SessionState.SetBool(Key+"Red",false);
+        }
+        static void ObserveFeedback()
+        {
+            if(life==null || Phase!=14 || !life.IsActivityPopupOpen || Cards().Length==0)return;
+            float x=LessonControl().GetComponent<RectTransform>().anchoredPosition.x;
+            if(Mathf.Abs(x-SessionState.GetFloat(Key+"CardCenterX",x))>.5f)SessionState.SetBool(Key+"Shake",true);
+            if(GoldValue().fontSize>SessionState.GetInt(Key+"GoldFontSize",GoldValue().fontSize))SessionState.SetBool(Key+"Pulse",true);
+            var color=GoldValue().color;
+            if(color.r>SessionState.GetFloat(Key+"GoldR",color.r)+.04f && color.g<SessionState.GetFloat(Key+"GoldG",color.g)-.04f)SessionState.SetBool(Key+"Red",true);
+        }
+        static void VerifyFeedbackReturnedNeutral()
+        {
+            Check(SessionState.GetBool(Key+"Shake",false),"Clicked unaffordable native card did not visibly shake.");
+            Check(SessionState.GetBool(Key+"Pulse",false),"Native held-gold number did not visibly enlarge.");
+            Check(SessionState.GetBool(Key+"Red",false),"Native held-gold number did not briefly turn red.");
+            Check(Mathf.Abs(LessonControl().GetComponent<RectTransform>().anchoredPosition.x-SessionState.GetFloat(Key+"CardCenterX",0))<.5f,"Card shake did not return neutral.");
+            Check(GoldValue().fontSize==SessionState.GetInt(Key+"GoldFontSize",0),"Gold number enlargement did not return its exact original size.");
+            Check(Mathf.Abs(GoldValue().color.r-SessionState.GetFloat(Key+"GoldR",0))<.005f &&
+                Mathf.Abs(GoldValue().color.g-SessionState.GetFloat(Key+"GoldG",0))<.005f,"Gold red pulse did not restore its exact original color.");
+        }
+        static void SetGold(int amount)
+        {
+            JsonUtility.FromJsonOverwrite("{\"gold\":"+amount+"}",life.Player);
+            Check(life.Player.Gold==amount,"Disposable cash fixture not applied.");
+        }
+        static void CheckRejected(string before,int slot)
+        {
+            Check(BeforeAttempt()==before,"Rejected card changed resources/XP/time/draft/disk.");
+            Check(life.CurrentScreen==PlanScreen.ActivityKinds && life.IsActivityPopupOpen && life.SelectedSlot==slot,
+                "Rejected paid choice must keep picker and selected slot.");
+            Check(!life.Plan.IsConfirmed && life.Settlement==null,"Card selection created a settlement.");
+        }
+        static void VerifyCards(string mode,int count)
+        {
+            var definitions=life.Catalog.Cards.Where(x=>x.ModeId.Value==mode && (mode!="LEARN" || life.IsActivityAvailable(x.ActivityId.Value))).ToArray();
+            var cards=Cards();Check(cards.Length==count && life.RenderedPopupActivityCount==count && definitions.Length==count,"Wrong visible growth card count.");
+            Check(life.ActivityCardTextFits,"Growth card overflow diagnostic.");
+            for(int i=0;i<cards.Length;i++)
+            {
+                Rect rect=ScreenRect(cards[i].GetComponent<RectTransform>());
+                Check(rect.xMin>=-1 && rect.yMin>=-1 && rect.xMax<=Screen.width+1 && rect.yMax<=Screen.height+1,"Card outside viewport.");
+                for(int j=i+1;j<cards.Length;j++)Check(!rect.Overlaps(ScreenRect(cards[j].GetComponent<RectTransform>())),"Card buttons overlap.");
+                foreach(var label in cards[i].GetComponentsInChildren<UnityEngine.UI.Text>().Where(t=>!string.IsNullOrEmpty(t.text)))
+                {
+                    Check(label.preferredHeight<=label.rectTransform.rect.height+2,"Native card text clipped: "+label.text+" | Preferred:"+label.preferredHeight+" | Height:"+label.rectTransform.rect.height+" | Width:"+label.rectTransform.rect.width+" | Font:"+label.fontSize);
+                    Check(label.color.a>0 && !label.canvasRenderer.cull && label.canvasRenderer.GetInheritedAlpha()>0,"Native card text invisible.");
+                }
+            }
+            foreach(var card in definitions)
+            {
+                var root=cards.FirstOrDefault(x=>x.GetComponentsInChildren<UnityEngine.UI.Text>().Any(t=>t.text==card.DisplayName));
+                Check(root!=null,"Card title missing: "+card.DisplayName);
+                var texts=root.GetComponentsInChildren<UnityEngine.UI.Text>().Select(t=>t.text).ToArray();
+                foreach(var grant in card.CreateGrowthInput().XpGrants)
+                {
+                    string stat=grant.StatId==card.PrimaryStatId.Value?card.PrimaryStatLabel:card.SecondaryXpRewards.First(x=>x.StatId.Value==grant.StatId).StatLabel;
+                    Check(texts.Contains(stat+" +"+grant.Xp+" XP"),"Expected XP row missing for "+grant.StatId);
+                }
+                var resources=(ActivityResourceInput)typeof(HalfMonthPlanPlayTest).GetMethod("ResolveResources",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(life,new object[]{card.ActivityId.Value});
+                Check(texts.Contains("기력 -"+resources.EnergyCost),"Energy cost row missing.");
+                Check(texts.Contains("피로 "+(resources.FatigueDelta>=0?"+":"")+resources.FatigueDelta),"Expected fatigue row missing.");
+                if(resources.GoldDeltaBase<0)Check(texts.Contains("돈 "+resources.GoldDeltaBase+"G"),"Paid cost row missing.");
+                var icons=root.GetComponentsInChildren<SceneUiControl>().Where(x=>x.image!=null && x.image.sprite!=null &&
+                    (x.key.Contains("DrawGrowthCardCostIcon/") || x.key.Contains("DrawGrowthCardExpectedIcon/"))).ToArray();
+                string[] glyphs=icons.Select(x=>x.image.sprite.texture.name).Distinct().ToArray();
+                Check(glyphs.Contains("Activity Energy Icon") && glyphs.Contains("Activity Xp Icon") && glyphs.Contains("Activity Fatigue Icon"),"Energy/XP/fatigue glyphs missing.");
+                if(resources.GoldDeltaBase<0)Check(glyphs.Contains("Activity Coin Icon"),"Paid cost coin glyph missing.");
+                foreach(var icon in icons)
+                {
+                    Check(icon.image.color.a>0 && !icon.image.canvasRenderer.cull,"Cost or result icon invisible.");
+                    Check(icon.image.sprite.texture.GetPixels().Any(pixel=>pixel.a>0),"Resource glyph texture is empty.");
+                }
+                Check(root.button.interactable==life.IsActivityAvailable(card.ActivityId.Value),"Relation lock differs from button eligibility.");
+                if(!life.IsActivityAvailable(card.ActivityId.Value))Check(texts.Any(x=>x.Contains("책 필요") || x.Contains("대화 경험")),"Visible training lock condition absent.");
+            }
+            if(mode=="LEARN")foreach(var hidden in life.Catalog.Cards.Where(x=>x.ModeId.Value==mode && !life.IsActivityAvailable(x.ActivityId.Value)))
+                Check(!Nodes().Any(x=>x.label!=null && x.label.text==hidden.DisplayName),"Relation-locked lesson title leaked.");
+        }
+        static void OpenPicker(int slot,string mode)
+        {
+            if(life.IsActivityPopupOpen)Check(life.CloseActivityPopup(),"Close previous picker.");
+            if(life.CurrentScreen==PlanScreen.ActivityKinds)Check(life.BackToCalendar(),"Back to calendar.");
+            Check(life.OpenSlotPicker(slot) && life.OpenActivityPopup(mode),"Open cash test picker.");
+        }
+        static void VerifyWagePreview(PlanActivityCard work)
+        {
+            var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+            var resolver=typeof(HalfMonthPlanPlayTest).GetMethod("ResolveActivityCardGoldDelta",flags);
+            var resources=(ActivityResourceInput)typeof(HalfMonthPlanPlayTest).GetMethod("ResolveResources",flags).Invoke(life,new object[]{work.ActivityId.Value});
+            var policy=(LifeResourcePolicy)typeof(HalfMonthPlanPlayTest).GetField("configuredResources",flags).GetValue(life);
+            var offset=typeof(HalfMonthXpProgression).GetField("<HalfMonthOffset>k__BackingField",flags);
+            Check(resolver!=null && offset!=null && resources.IsWage,"Actual wage preview fixture unavailable.");
+            string original=JsonUtility.ToJson(life.Player);int originalOffset=life.HalfMonthOffset;
+            string originalDisk=Hash(life.LifeSavePath);var rows=new System.Collections.Generic.List<string>();
+            try
+            {
+                for(int year=1;year<=5;year++)
+                {
+                    offset.SetValue(life.Progression,(year-1)*24);
+                    foreach(int stat in new[]{10,19,20,39,40,59,60,79,80,100})
+                    {
+                        Check(life.Player.SetStatValueForDebug(resources.EfficiencyStatId,stat),"Set disposable wage stat fixture.");
+                        var entry=life.Player.Stats.Single(x=>x.StatId.Value==resources.EfficiencyStatId);
+                        int boundaryXp=stat<100?StatGrowthCalculator.NextXp(stat)-1:0;
+                        JsonUtility.FromJsonOverwrite("{\"xp\":"+boundaryXp+"}",entry);
+                        int tier=policy.EfficiencyThresholds.Count(x=>stat>=x);
+                        int expected=(int)(((long)resources.GoldDeltaBase*policy.WageYearPercents[year-1]*(100+tier*policy.EfficiencyBonusPerTierPercent)+5000)/10000);
+                        string before=ResourceState();int actual=(int)resolver.Invoke(life,new object[]{work});
+                        Check(actual==expected,"Wage card preview differs from pre-XP year/efficiency rule.");
+                        Check(ResourceState()==before && Hash(life.LifeSavePath)==originalDisk,"Wage preview applied gold/XP/time or saved.");
+                        rows.Add(year+","+stat+","+tier+","+actual);
+                    }
+                }
+                Check(life.Player.SetStatValueForDebug(resources.EfficiencyStatId,20),"Set wage reference value.");
+                offset.SetValue(life.Progression,0);Check((int)resolver.Invoke(life,new object[]{work})==15,"Year1 Stat20 Tier1 14G wage preview must round half-up to15G.");
+            }
+            finally {JsonUtility.FromJsonOverwrite(original,life.Player);offset.SetValue(life.Progression,originalOffset);}
+            Check(JsonUtility.ToJson(life.Player)==original && Hash(life.LifeSavePath)==originalDisk,"Wage fixture cleanup failed.");
+            File.WriteAllText(Folder+"/wage-preview-matrix.csv","year,stat,tier,previewGold\n"+string.Join("\n",rows)+"\n");
+        }
+        static void ClearDraft()
+        {for(int i=0;i<life.Plan.SlotCount;i++)Check(life.Plan.TryClearSlot(i,out _),"Clear disposable draft fixture.");}
+        static void VerifyFailedBoundary(int gold)
+        {
+            SetGold(gold);string before=BeforeAttempt();
+            Check(!life.ChooseActivity(Lesson.ActivityId.Value),"Insufficient actual cash permitted paid lesson: "+gold);
+            CheckRejected(before,life.SelectedSlot);
+        }
+        static bool Fresh()
+        {
+            if(life.PresentedScreenOpacity<.999f)return false;
+            int old=SessionState.GetInt(Key+"StableDraw",-1);
+            if(old<0){SessionState.SetInt(Key+"StableDraw",life.DrawCount);SessionState.SetInt(Key+"StableFrame",Time.frameCount);return false;}
+            return life.DrawCount>=old+2 && Time.frameCount>=SessionState.GetInt(Key+"StableFrame",0)+2;
+        }
+        static void Advance(int phase)
+        {
+            Phase=phase;SessionState.SetInt(Key+"StableDraw",-1);next=EditorApplication.timeSinceStartup+.4;
+        }
+        static void Capture(string name)=>ScreenCapture.CaptureScreenshot(Folder+"/"+name+".png");
+        static void Tick()
+        {
+            if(!Active)return;
+            try
+            {
+                EditorApplication.QueuePlayerLoopUpdate();SceneUiRenderer.CaptureHierarchy=false;
+                if(EditorApplication.timeSinceStartup>SessionState.GetFloat(Key+"Deadline",0))throw new TimeoutException("Cash audit phase "+Phase);
+                if(Phase==99 && !EditorApplication.isPlayingOrWillChangePlaymode){Finish();return;}
+                if(!EditorApplication.isPlaying)return;
+                if(life==null)
+                {
+                    life=UnityEngine.Object.FindObjectsByType<HalfMonthPlanPlayTest>(FindObjectsInactive.Exclude).FirstOrDefault(x=>x.name==InstanceName);
+                    if(life==null || life.Plan==null || life.DrawCount==0)return;
+                    var presentation=life.GetComponentInParent<FlowSceneController>().GetComponentInChildren<FlowScenePresentation>(true);
+                    Sprite background=presentation.seasons?.ForMonth(life.CurrentDate.Month)??presentation.background;
+                    Check(background!=null,"Authored seasonal background missing.");
+                    life.SetPresentationBackground(background.texture);life.SetPresentationBackgroundSprite(background);
+                    ShowGameView(911,512);Advance(10);
+                }
+                Check(!life.IsSaveBlocked,"Actual save/restore failed: "+life.Feedback);
+                ObserveFeedback();
+                if(EditorApplication.timeSinceStartup<next || !Fresh())return;
+                switch(Phase)
+                {
+                    case 10:
+                        Check(life.IsChiefOnboardingPending && life.OpenChiefOnboardingVisitPicker() && life.StartChiefOnboarding(),"Start actual chief onboarding.");
+                        int guard=0;while(life.IsChiefOnboardingPending && guard++<200)
+                            Check(life.IsChiefOnboardingChoosing?life.ChooseChiefOnboarding(0):life.AdvanceChiefOnboarding(),"Finish real chief onboarding.");
+                        Check(!life.IsChiefOnboardingPending && life.Player.InventoryIds.Count==0,"Onboarding fixture invalid.");
+                        Advance(11);break;
+                    case 11:Click("스케줄");Advance(12);break;
+                    case 12:OpenPicker(0,"LEARN");Advance(13);break;
+                    case 13:
+                        VerifyCards("LEARN",1);Check(life.Player.Gold==0,"New-flow cash must be actual0.");
+                        Save("Attempt",BeforeAttempt());
+                        Capture("learn-zero-cash-visible");TrackNeutralFeedback();ClickLesson();Advance(14);break;
+                    case 14:
+                        CheckRejected(Saved("Attempt"),0);Check(!string.IsNullOrEmpty(life.Feedback),"Money feedback not provided.");
+                        Capture("learn-insufficient-feedback");Advance(15);next=EditorApplication.timeSinceStartup+1.2;break;
+                    case 15:
+                        CheckRejected(Saved("Attempt"),0);VerifyFeedbackReturnedNeutral();VerifyCards("LEARN",1);Capture("learn-feedback-neutral");
+                        VerifyFailedBoundary(59);SetGold(60);Save("Resources",ResourceState());ClickLesson();Advance(16);break;
+                    case 16:
+                        Check(life.CurrentScreen==PlanScreen.Calendar && life.Plan.GetSlot(0)==Lesson.ActivityId.Value,"60G native selection failed.");
+                        Check(ResourceState()==Saved("Resources"),"Choosing lesson charged cash/XP/time.");OpenPicker(1,"LEARN");Advance(17);break;
+                    case 17:
+                        Save("Attempt",BeforeAttempt());ClickLesson();Advance(18);break;
+                    case 18:
+                        CheckRejected(Saved("Attempt"),1);VerifyFailedBoundary(119);SetGold(120);Save("Resources",ResourceState());ClickLesson();Advance(19);break;
+                    case 19:
+                        Check(life.CurrentScreen==PlanScreen.Calendar && life.Plan.GetSlot(1)==Lesson.ActivityId.Value,"120G did not support two60G slots.");
+                        Check(ResourceState()==Saved("Resources"),"Paid reservations consumed resources.");OpenPicker(1,"LEARN");Advance(20);break;
+                    case 20:
+                        Save("Resources",ResourceState());Check(life.PickActivityAndReturn(Lesson.ActivityId.Value),"Same-slot replacement double-reserved cash.");
+                        Check(ResourceState()==Saved("Resources") && life.Plan.GetSlot(1)==Lesson.ActivityId.Value,"Replacement changed resources or lost slot.");
+                        Check(life.SelectSlot(0) && life.ClearSelectedSlot(),"Clear paid slot to release its reservation.");SetGold(60);
+                        OpenPicker(0,"LEARN");Advance(21);break;
+                    case 21:
+                        Save("Attempt",BeforeAttempt());Check(!life.ChooseActivity(Lesson.ActivityId.Value),"Clearing one of two slots lost remaining reservation.");CheckRejected(Saved("Attempt"),0);
+                        Check(life.SelectSlot(1) && life.ClearSelectedSlot() && life.SelectSlot(0),"Release final paid reservation.");
+                        Save("Resources",ResourceState());Check(life.PickActivityAndReturn(Lesson.ActivityId.Value),"Cleared paid slot did not release reservation.");
+                        Check(ResourceState()==Saved("Resources"),"Reservation release/select charged resources.");OpenPicker(1,"TRAIN_SELF");Advance(22);break;
+                    case 22:
+                        VerifyCards("TRAIN_SELF",7);Capture("training-seven-shared-cards");Save("Resources",ResourceState());
+                        Check(life.PickActivityAndReturn("ACT_TRAIN_SELF_STAMINA_BASIC"),"No unreserved cash incorrectly blocked free training.");
+                        Check(ResourceState()==Saved("Resources"),"Free training selection paid resources.");
+                        OpenPicker(1,"LEARN");Advance(23);break;
+                    case 23:
+                        SetGold(59);ClearDraft();var work=life.Catalog.Cards.Single(x=>x.ModeId.Value=="WORK");
+                        Check(life.Plan.TrySetSlot(0,work.ActivityId.Value,out _),"Positive-wage existing draft fixture failed.");
+                        string before=BeforeAttempt();Check(!life.ChooseActivity(Lesson.ActivityId.Value),"Future Work earnings funded paid reservation.");CheckRejected(before,1);
+                        ClearDraft();VerifyWagePreview(work);
+                        var previous=typeof(HalfMonthXpProgression).GetField("previousPlanActivityIds",BindingFlags.Instance|BindingFlags.NonPublic);
+                        Check(previous!=null,"Ordered schedule history field missing.");
+                        var savedPrevious=(string[])previous.GetValue(life.Progression);
+                        previous.SetValue(life.Progression,new[]{Lesson.ActivityId.Value,"ACT_TRAIN_SELF_STAMINA_BASIC","ACT_TRAIN_SELF_AGILITY_BASIC",life.Catalog.Cards.Single(x=>x.ModeId.Value=="REST_HOME").ActivityId.Value});
+                        try
+                        {
+                            Check(life.CanCopyPreviousSchedule,"Disposable previous schedule fixture missing.");
+                            string copyBefore=BeforeAttempt();Check(!life.CopyPreviousSchedule(),"Copy previous schedule bypassed current cash guard.");
+                            Check(BeforeAttempt()==copyBefore,"Rejected copy partly changed draft/resources/disk.");
+                        }
+                        finally{previous.SetValue(life.Progression,savedPrevious);}
+                        SetGold(120);
+                        typeof(HalfMonthPlanPlayTest).GetField("trainingIconTextures",BindingFlags.Instance|BindingFlags.NonPublic)
+                            .SetValue(life,new Texture2D[7]);
+                        Advance(24);break;
+                    case 24:
+                        foreach(var lesson in life.Catalog.Cards.Where(x=>x.ModeId.Value=="LEARN" && x.RequirementKind==ActivityRequirementKind.RelationStage))
+                        {
+                            var relation=life.LifeRunState.RelationStates.GetOrCreate(lesson.OwnerNpcId.Value);
+                            Check(relation.SetStageForDebug(2),"Disposable relationship fixture failed.");
+                            JsonUtility.FromJsonOverwrite("{\"trustEvidenceIds\":[{\"value\":\"@audit-only/trust\"}]}",relation);
+                        }
+                        Check(life.CloseActivityPopup() && life.OpenActivityPopup("LEARN"),"Reopen all unlocked lessons.");Advance(25);break;
+                    case 25:VerifyCards("LEARN",12);
+                        Check(((Texture2D[])typeof(HalfMonthPlanPlayTest).GetField("trainingIconTextures",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(life)).Length==9,
+                            "Legacy seven-icon cache must safely rebuild to current nine-stat icons.");Capture("learn-twelve-911x512");Advance(26);break;
+                    case 26:
+                        if(!CapturedAtSize("learn-twelve-911x512",911,512))return;
+                        ShowGameView(800,450);Advance(27);break;
+                    case 27:
+                        Check(Screen.width==800 && Screen.height==450,"Compact profile not applied.");VerifyCards("LEARN",12);Capture("learn-twelve-800x450");Advance(28);break;
+                    case 28:
+                        if(!CapturedAtSize("learn-twelve-800x450",800,450))return;
+                        OpenPicker(2,"TRAIN_SELF");Advance(29);break;
+                    case 29:VerifyCards("TRAIN_SELF",7);Capture("training-seven-800x450");Advance(30);break;
+                    case 30:
+                        if(!CapturedAtSize("training-seven-800x450",800,450))return;
+                        foreach(string name in Screenshots)Check(File.Exists(Folder+"/"+name+".png"),"Capture missing: "+name);
+                        Phase=99;EditorApplication.ExitPlaymode();return;
+                }
+            }
+            catch(Exception error)
+            {
+                SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;
+                if(life!=null)
+                {
+                    var layout=new NativeFailureLayout { phase=Phase, width=Screen.width, height=Screen.height,
+                        texts=Nodes().Where(x=>x.label!=null && !string.IsNullOrEmpty(x.label.text)).Select(x=>new NativeFailureText {
+                            key=x.key,text=x.label.text,font=x.label.fontSize,preferred=x.label.preferredHeight,
+                            width=x.label.rectTransform.rect.width,height=x.label.rectTransform.rect.height }).ToArray() };
+                    File.WriteAllText(Folder+"/failure-native-layout-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".json",JsonUtility.ToJson(layout,true));
+                }
+                Debug.LogError("[UDT3] CASH SELECTION PLAY AUDIT FAIL | Phase:"+Phase+" | "+error);
+                RestoreEditor();EditorApplication.Exit(1);
+            }
+        }
+        [Serializable] class NativeFailureLayout { public int phase,width,height; public NativeFailureText[] texts; }
+        [Serializable] class NativeFailureText { public string key,text; public int font; public float preferred,width,height; }
+        static readonly string[] Screenshots={"learn-zero-cash-visible","learn-insufficient-feedback","learn-feedback-neutral","training-seven-shared-cards",
+            "learn-twelve-911x512","learn-twelve-800x450","training-seven-800x450"};
+        static void Finish()
+        {
+            Check(Hash(FlowSceneController.ScenePath(GameFlowScreen.Life))==Saved("SourceSceneHash") &&
+                Hash("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset")==Saved("CatalogHash"),"Audit changed production scene or catalog.");
+            Check(RoutineDialogueAudit.Fingerprint(RunStateFileStore.GetDebugSavePath())==Saved("DefaultSaveHash") &&
+                RoutineDialogueAudit.Fingerprint(FlowSceneController.SavePath)==Saved("FlowSaveHash") &&
+                RoutineDialogueAudit.Fingerprint(Path.Combine(Application.persistentDataPath,RunStateFileStore.DebugFolderName,
+                "life_phase7_full18_owner.json"))==Saved("OwnerSaveHash"),"Audit touched default/flow/Owner saves.");
+            RestoreEditor();
+            int checks=SessionState.GetInt(Key+"Checks",0);
+            File.WriteAllText(Folder+"/cash-selection-play-report.json","{\"status\":\"PASS\",\"checks\":"+checks+
+                ",\"zeroAnd59CashRejected\":true,\"sixtyCashSelectable\":true,\"reservedCashPreventsOverspend\":true,"+
+                "\"replacementExcludesCurrentSlot\":true,\"clearingReleasesReservation\":true,\"futureIncomeCannotFundSelection\":true,\"preXpWagePreviewFiftyCasesReadOnly\":true,\"copyPreviousCannotBypassCashGuard\":true,"+
+                "\"visibleShakeGoldZoomRedReset\":true,\"rejectionResourcesDraftDiskUnchanged\":true,\"legacySevenIconCacheSafelyRebuildsToNine\":true,\"twelveUnlockedLearningCards\":true,\"sevenTrainingCardsWithLocks\":true,"+
+                "\"renderProfiles\":[\"911x512\",\"800x450\"],\"saveVersion\":17,\"ownerSceneAndSavesUnchanged\":true}");
+            SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;
+            Debug.Log("[UDT3] CASH SELECTION PLAY AUDIT PASS | Zero59:REJECTED | Cash60:SELECTABLE | ReservedCash:ENFORCED | OwnSlotReplacement:PASS"+
+                " | ClearReservation:RELEASED | FutureIncome:REJECTED | RejectedDraftDiskResources:UNCHANGED | Learn12/Training7:SHARED"+
+                " | Profiles:911x512/800x450 | SaveVersion:17 | Checks:"+checks);
+            EditorApplication.Exit(0);
+        }
+        static void RestoreEditor()
+        {
+            typeof(TrainingMultiStatPlayAudit).GetMethod("RestoreEditor",BindingFlags.Static|BindingFlags.NonPublic)?.Invoke(null,null);
+            EditorSettings.enterPlayModeOptionsEnabled=SessionState.GetBool(Key+"PlayOptions",false);
+            EditorSceneManager.playModeStartScene=string.IsNullOrEmpty(Saved("StartScene"))?null:AssetDatabase.LoadAssetAtPath<SceneAsset>(Saved("StartScene"));
+        }
+        static string Hash(string path)
+        { using(var sha=SHA256.Create())return File.Exists(path)?Convert.ToBase64String(sha.ComputeHash(File.ReadAllBytes(path))):"ABSENT"; }
+        static bool CapturedAtSize(string name,int width,int height)
+        {
+            string path=Folder+"/"+name+".png";if(!File.Exists(path))return false;
+            byte[] png=File.ReadAllBytes(path);if(png.Length<24)return false;
+            int actualWidth=png[16]<<24|png[17]<<16|png[18]<<8|png[19];
+            int actualHeight=png[20]<<24|png[21]<<16|png[22]<<8|png[23];
+            Check(actualWidth==width && actualHeight==height,"Captured PNG dimensions differ from requested profile.");
+            return true;
+        }
+        static void ShowGameView(int width,int height)=>typeof(TrainingMultiStatPlayAudit)
+            .GetMethod("ShowGameView",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{width,height});
+    }
+}
+#endif

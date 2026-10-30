@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_BLACKSMITH_STAGE0_ROUTINE_D",
+  "npcId": "NPC_BLACKSMITH",
+  "activityId": "ACT_VISIT_BLACKSMITH",
+  "openingNodeId": "N_BLACKSMITH_STAGE0_ROUTINE_D_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_BLACKSMITH_FIRST_VISIT",
+  "situationTitle": "고치러 온 물건들",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n수리 대기품들이 나란히 놓여 있다.\n다 같은 고장은 아니야.\n어디서 어떻게 썼는지부터 들어봐야지.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_BLACKSMITH_STAGE0_ROUTINE_D_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "수리 대기품들이 나란히 놓여 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "다 같은 고장은 아니야."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "어디서 어떻게 썼는지부터 들어봐야지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_BLACKSMITH_STAGE0_ROUTINE_D_CHOICE"
+    },
+    {
+      "nodeId": "N_BLACKSMITH_STAGE0_ROUTINE_D_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_BLACKSMITH_STAGE0_ROUTINE_D_OPTION_01",
+          "text": "물건마다 이야기가 있겠어요.",
+          "nextNodeId": "N_BLACKSMITH_STAGE0_ROUTINE_D_REPLY_01"
+        },
+        {
+          "choiceId": "CH_BLACKSMITH_STAGE0_ROUTINE_D_OPTION_02",
+          "text": "오래된 것도 다시 쓸 수 있어요?",
+          "nextNodeId": "N_BLACKSMITH_STAGE0_ROUTINE_D_REPLY_02"
+        },
+        {
+          "choiceId": "CH_BLACKSMITH_STAGE0_ROUTINE_D_OPTION_03",
+          "text": "고친 뒤 다시 쓰는 걸 보면 좋겠네요.",
+          "nextNodeId": "N_BLACKSMITH_STAGE0_ROUTINE_D_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_BLACKSMITH_STAGE0_ROUTINE_D_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "물건마다 이야기가 있겠어요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "그렇지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "사람 사연을 다 알 필요는 없어도 쓰던 곳은 알아야 해."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_BLACKSMITH_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_BLACKSMITH_STAGE0_ROUTINE_D_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "오래된 것도 다시 쓸 수 있어요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "봐야 알지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "오래됐다는 것만으로 버리거나 괜찮다곤 못 해."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_BLACKSMITH_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_BLACKSMITH_STAGE0_ROUTINE_D_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "고친 뒤 다시 쓰는 걸 보면 좋겠네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "그게 제일 좋지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "작업대 위에서만 멀쩡한 건 내 일이 덜 끝난 거고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_BLACKSMITH_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_BLACKSMITH_STAGE0_ROUTINE_D_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "후람이 주인별 표를 확인한다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "HURAM-S0D",
+    "sourceTextSha256": "c13551a9fe7c08a3694ab275219cc5ab225a966a53cb2f38635a0187912a9147",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

@@ -1,0 +1,2960 @@
+{
+  "source": {
+    "path": "C:\\Users\\미디어사역자\\Downloads\\FF\\udt_growth_curve_10to100_v03_locked_xp.html",
+    "sha256": "be56703e6812bde44a719f6b9e82db6e9ac38716a0fd63e618f51ea6192f55cd",
+    "title": "UDT 10→100 성장곡선 Simulator v0.3",
+    "activity_primary_xp_status": "LOCKED per source",
+    "growth_formula_status": "CANDIDATE per source; economy not validated",
+    "formula": "NextXP(S)=8+floor((S-10)/2)",
+    "start_stat": 10,
+    "stat_cap": 100
+  },
+  "latest_notion_reconciliation": {
+    "verification": "Current Notion documents directly fetched by parent agent; not fetched by this script.",
+    "growth_formula_status": "The same formula is now LOCKED in current Notion, although this HTML labels it CANDIDATE.",
+    "personal_training_current_split": {
+      "primary": 4,
+      "secondary_1": 2,
+      "secondary_2": 2
+    },
+    "annual_primary_xp_current": 653,
+    "annual_secondary_xp_current": 72,
+    "annual_total_stat_xp_current": 725,
+    "sources": [
+      "https://app.notion.com/p/3d65072731a7815db452e26b753858d7",
+      "https://app.notion.com/p/3d65072731a781d2bc19fb92bca46462",
+      "https://app.notion.com/p/3f85072731a78112a184c2795356de54"
+    ]
+  },
+  "assumptions": [
+    "The attachment labels the growth formula CANDIDATE, but current Notion directly fetched by parent agent locks the identical formula.",
+    "Annual activity counts are the attachment's validation preset, not mandatory player activity counts.",
+    "Total stat XP accrues uniformly with activity slots for the festival-date sensitivity samples.",
+    "Historical calendar is March through February; April-start is 8 elapsed slots, April-end is 16, midpoint is 12.",
+    "Exact festival half-month and current calendar approval must be confirmed separately.",
+    "Route percentages apply to ONE stat, not to the combined three stats in a field.",
+    "The attachment calls all 725 annual XP Primary; current Notion's personal-training split instead yields 653 Primary plus 72 secondary with the same 725 total.",
+    "Allocation percentages use the shared total stat-XP budget for comparability, not a claim that all XP can freely target one chosen stat.",
+    "Actual activity availability, forced secondary allocation, currency, prerequisites and other rewards are not validated.",
+    "Hypothetical field profiles allocate a single shared budget across all nine stats; they are not extra XP grants."
+  ],
+  "modes": [
+    {
+      "key": "personal",
+      "label": "개인수련",
+      "xp": 8,
+      "count": 18
+    },
+    {
+      "key": "work",
+      "label": "일하기",
+      "xp": 10,
+      "count": 25
+    },
+    {
+      "key": "learn",
+      "label": "배우기",
+      "xp": 20,
+      "count": 4
+    },
+    {
+      "key": "visit",
+      "label": "방문",
+      "xp": 0,
+      "count": 10
+    },
+    {
+      "key": "home",
+      "label": "집에서 쉬기",
+      "xp": 0,
+      "count": 16
+    },
+    {
+      "key": "friend",
+      "label": "친구와 쉬기",
+      "xp": 5,
+      "count": 8
+    },
+    {
+      "key": "explore",
+      "label": "탐방",
+      "xp": 15,
+      "count": 8
+    },
+    {
+      "key": "request",
+      "label": "의뢰",
+      "xp": 13,
+      "count": 7
+    }
+  ],
+  "annual_slots": 96,
+  "annual_primary_xp": 725,
+  "five_year_primary_xp": 3625,
+  "anchors": [
+    {
+      "stat": 10,
+      "cumulative_xp_from_10": 0
+    },
+    {
+      "stat": 15,
+      "cumulative_xp_from_10": 44
+    },
+    {
+      "stat": 20,
+      "cumulative_xp_from_10": 100
+    },
+    {
+      "stat": 25,
+      "cumulative_xp_from_10": 169
+    },
+    {
+      "stat": 30,
+      "cumulative_xp_from_10": 250
+    },
+    {
+      "stat": 35,
+      "cumulative_xp_from_10": 344
+    },
+    {
+      "stat": 40,
+      "cumulative_xp_from_10": 450
+    },
+    {
+      "stat": 45,
+      "cumulative_xp_from_10": 569
+    },
+    {
+      "stat": 50,
+      "cumulative_xp_from_10": 700
+    },
+    {
+      "stat": 55,
+      "cumulative_xp_from_10": 844
+    },
+    {
+      "stat": 60,
+      "cumulative_xp_from_10": 1000
+    },
+    {
+      "stat": 65,
+      "cumulative_xp_from_10": 1169
+    },
+    {
+      "stat": 70,
+      "cumulative_xp_from_10": 1350
+    },
+    {
+      "stat": 75,
+      "cumulative_xp_from_10": 1544
+    },
+    {
+      "stat": 80,
+      "cumulative_xp_from_10": 1750
+    },
+    {
+      "stat": 85,
+      "cumulative_xp_from_10": 1969
+    },
+    {
+      "stat": 90,
+      "cumulative_xp_from_10": 2200
+    },
+    {
+      "stat": 95,
+      "cumulative_xp_from_10": 2444
+    },
+    {
+      "stat": 100,
+      "cumulative_xp_from_10": 2700
+    }
+  ],
+  "html_core_checkpoint": {
+    "elapsed_years": 0.25,
+    "elapsed_slots": 24,
+    "meaning": "Attachment checkpoint, not the April festival date."
+  },
+  "routes": [
+    {
+      "key": "balanced",
+      "label": "균형형",
+      "share_percent": 18,
+      "description": "여러 능력을 폭넓게 키우는 플레이. 상위 능력도 천천히 올라간다.",
+      "attachment_core_checkpoint": {
+        "stat": 13,
+        "xp": 32.625,
+        "remainder": 7.625,
+        "next_cost": 9
+      },
+      "year_end": [
+        {
+          "year": 1,
+          "elapsed_slots": 96,
+          "stat": 22,
+          "xp": 130.5,
+          "remainder": 4.5,
+          "next_cost": 14
+        },
+        {
+          "year": 2,
+          "elapsed_slots": 192,
+          "stat": 30,
+          "xp": 261.0,
+          "remainder": 11.0,
+          "next_cost": 18
+        },
+        {
+          "year": 3,
+          "elapsed_slots": 288,
+          "stat": 37,
+          "xp": 391.5,
+          "remainder": 6.5,
+          "next_cost": 21
+        },
+        {
+          "year": 4,
+          "elapsed_slots": 384,
+          "stat": 43,
+          "xp": 522.0,
+          "remainder": 2.0,
+          "next_cost": 24
+        },
+        {
+          "year": 5,
+          "elapsed_slots": 480,
+          "stat": 48,
+          "xp": 652.5,
+          "remainder": 6.5,
+          "next_cost": 27
+        }
+      ],
+      "april_festival": [
+        {
+          "year": 1,
+          "april_start": {
+            "elapsed_slots": 8,
+            "stat": 11,
+            "xp": 10.875,
+            "remainder": 2.875,
+            "next_cost": 8
+          },
+          "april_midpoint": {
+            "elapsed_slots": 12,
+            "stat": 12,
+            "xp": 16.3125,
+            "remainder": 0.3125,
+            "next_cost": 9
+          },
+          "april_end": {
+            "elapsed_slots": 16,
+            "stat": 12,
+            "xp": 21.75,
+            "remainder": 5.75,
+            "next_cost": 9
+          }
+        },
+        {
+          "year": 2,
+          "april_start": {
+            "elapsed_slots": 104,
+            "stat": 23,
+            "xp": 141.375,
+            "remainder": 1.375,
+            "next_cost": 14
+          },
+          "april_midpoint": {
+            "elapsed_slots": 108,
+            "stat": 23,
+            "xp": 146.8125,
+            "remainder": 6.8125,
+            "next_cost": 14
+          },
+          "april_end": {
+            "elapsed_slots": 112,
+            "stat": 23,
+            "xp": 152.25,
+            "remainder": 12.25,
+            "next_cost": 14
+          }
+        },
+        {
+          "year": 3,
+          "april_start": {
+            "elapsed_slots": 200,
+            "stat": 31,
+            "xp": 271.875,
+            "remainder": 3.875,
+            "next_cost": 18
+          },
+          "april_midpoint": {
+            "elapsed_slots": 204,
+            "stat": 31,
+            "xp": 277.3125,
+            "remainder": 9.3125,
+            "next_cost": 18
+          },
+          "april_end": {
+            "elapsed_slots": 208,
+            "stat": 31,
+            "xp": 282.75,
+            "remainder": 14.75,
+            "next_cost": 18
+          }
+        },
+        {
+          "year": 4,
+          "april_start": {
+            "elapsed_slots": 296,
+            "stat": 37,
+            "xp": 402.375,
+            "remainder": 17.375,
+            "next_cost": 21
+          },
+          "april_midpoint": {
+            "elapsed_slots": 300,
+            "stat": 38,
+            "xp": 407.8125,
+            "remainder": 1.8125,
+            "next_cost": 22
+          },
+          "april_end": {
+            "elapsed_slots": 304,
+            "stat": 38,
+            "xp": 413.25,
+            "remainder": 7.25,
+            "next_cost": 22
+          }
+        },
+        {
+          "year": 5,
+          "april_start": {
+            "elapsed_slots": 392,
+            "stat": 43,
+            "xp": 532.875,
+            "remainder": 12.875,
+            "next_cost": 24
+          },
+          "april_midpoint": {
+            "elapsed_slots": 396,
+            "stat": 43,
+            "xp": 538.3125,
+            "remainder": 18.3125,
+            "next_cost": 24
+          },
+          "april_end": {
+            "elapsed_slots": 400,
+            "stat": 43,
+            "xp": 543.75,
+            "remainder": 23.75,
+            "next_cost": 24
+          }
+        }
+      ]
+    },
+    {
+      "key": "interest",
+      "label": "관심형",
+      "share_percent": 28,
+      "description": "좋아하는 분야가 있지만 다른 활동도 충분히 즐기는 플레이.",
+      "attachment_core_checkpoint": {
+        "stat": 15,
+        "xp": 50.75,
+        "remainder": 6.75,
+        "next_cost": 10
+      },
+      "year_end": [
+        {
+          "year": 1,
+          "elapsed_slots": 96,
+          "stat": 27,
+          "xp": 203.0,
+          "remainder": 3.0,
+          "next_cost": 16
+        },
+        {
+          "year": 2,
+          "elapsed_slots": 192,
+          "stat": 38,
+          "xp": 406.0,
+          "remainder": 0.0,
+          "next_cost": 22
+        },
+        {
+          "year": 3,
+          "elapsed_slots": 288,
+          "stat": 46,
+          "xp": 609.0,
+          "remainder": 15.0,
+          "next_cost": 26
+        },
+        {
+          "year": 4,
+          "elapsed_slots": 384,
+          "stat": 53,
+          "xp": 812.0,
+          "remainder": 27.0,
+          "next_cost": 29
+        },
+        {
+          "year": 5,
+          "elapsed_slots": 480,
+          "stat": 60,
+          "xp": 1015.0,
+          "remainder": 15.0,
+          "next_cost": 33
+        }
+      ],
+      "april_festival": [
+        {
+          "year": 1,
+          "april_start": {
+            "elapsed_slots": 8,
+            "stat": 12,
+            "xp": 16.916666666666668,
+            "remainder": 0.9166666666666666,
+            "next_cost": 9
+          },
+          "april_midpoint": {
+            "elapsed_slots": 12,
+            "stat": 13,
+            "xp": 25.375,
+            "remainder": 0.375,
+            "next_cost": 9
+          },
+          "april_end": {
+            "elapsed_slots": 16,
+            "stat": 13,
+            "xp": 33.833333333333336,
+            "remainder": 8.833333333333334,
+            "next_cost": 9
+          }
+        },
+        {
+          "year": 2,
+          "april_start": {
+            "elapsed_slots": 104,
+            "stat": 28,
+            "xp": 219.91666666666666,
+            "remainder": 3.9166666666666665,
+            "next_cost": 17
+          },
+          "april_midpoint": {
+            "elapsed_slots": 108,
+            "stat": 28,
+            "xp": 228.375,
+            "remainder": 12.375,
+            "next_cost": 17
+          },
+          "april_end": {
+            "elapsed_slots": 112,
+            "stat": 29,
+            "xp": 236.83333333333334,
+            "remainder": 3.8333333333333335,
+            "next_cost": 17
+          }
+        },
+        {
+          "year": 3,
+          "april_start": {
+            "elapsed_slots": 200,
+            "stat": 38,
+            "xp": 422.9166666666667,
+            "remainder": 16.916666666666668,
+            "next_cost": 22
+          },
+          "april_midpoint": {
+            "elapsed_slots": 204,
+            "stat": 39,
+            "xp": 431.375,
+            "remainder": 3.375,
+            "next_cost": 22
+          },
+          "april_end": {
+            "elapsed_slots": 208,
+            "stat": 39,
+            "xp": 439.8333333333333,
+            "remainder": 11.833333333333334,
+            "next_cost": 22
+          }
+        },
+        {
+          "year": 4,
+          "april_start": {
+            "elapsed_slots": 296,
+            "stat": 47,
+            "xp": 625.9166666666666,
+            "remainder": 5.916666666666667,
+            "next_cost": 26
+          },
+          "april_midpoint": {
+            "elapsed_slots": 300,
+            "stat": 47,
+            "xp": 634.375,
+            "remainder": 14.375,
+            "next_cost": 26
+          },
+          "april_end": {
+            "elapsed_slots": 304,
+            "stat": 47,
+            "xp": 642.8333333333334,
+            "remainder": 22.833333333333332,
+            "next_cost": 26
+          }
+        },
+        {
+          "year": 5,
+          "april_start": {
+            "elapsed_slots": 392,
+            "stat": 54,
+            "xp": 828.9166666666666,
+            "remainder": 14.916666666666666,
+            "next_cost": 30
+          },
+          "april_midpoint": {
+            "elapsed_slots": 396,
+            "stat": 54,
+            "xp": 837.375,
+            "remainder": 23.375,
+            "next_cost": 30
+          },
+          "april_end": {
+            "elapsed_slots": 400,
+            "stat": 55,
+            "xp": 845.8333333333334,
+            "remainder": 1.8333333333333333,
+            "next_cost": 30
+          }
+        }
+      ]
+    },
+    {
+      "key": "specialist",
+      "label": "전문화형",
+      "share_percent": 42,
+      "description": "한 분야를 분명히 의식해 키우되 관계·경제·탐방도 포기하지 않는 대표 전문화.",
+      "attachment_core_checkpoint": {
+        "stat": 18,
+        "xp": 76.125,
+        "remainder": 0.125,
+        "next_cost": 12
+      },
+      "year_end": [
+        {
+          "year": 1,
+          "elapsed_slots": 96,
+          "stat": 32,
+          "xp": 304.5,
+          "remainder": 18.5,
+          "next_cost": 19
+        },
+        {
+          "year": 2,
+          "elapsed_slots": 192,
+          "stat": 46,
+          "xp": 609.0,
+          "remainder": 15.0,
+          "next_cost": 26
+        },
+        {
+          "year": 3,
+          "elapsed_slots": 288,
+          "stat": 57,
+          "xp": 913.5,
+          "remainder": 8.5,
+          "next_cost": 31
+        },
+        {
+          "year": 4,
+          "elapsed_slots": 384,
+          "stat": 66,
+          "xp": 1218.0,
+          "remainder": 14.0,
+          "next_cost": 36
+        },
+        {
+          "year": 5,
+          "elapsed_slots": 480,
+          "stat": 74,
+          "xp": 1522.5,
+          "remainder": 18.5,
+          "next_cost": 40
+        }
+      ],
+      "april_festival": [
+        {
+          "year": 1,
+          "april_start": {
+            "elapsed_slots": 8,
+            "stat": 13,
+            "xp": 25.375,
+            "remainder": 0.375,
+            "next_cost": 9
+          },
+          "april_midpoint": {
+            "elapsed_slots": 12,
+            "stat": 14,
+            "xp": 38.0625,
+            "remainder": 4.0625,
+            "next_cost": 10
+          },
+          "april_end": {
+            "elapsed_slots": 16,
+            "stat": 15,
+            "xp": 50.75,
+            "remainder": 6.75,
+            "next_cost": 10
+          }
+        },
+        {
+          "year": 2,
+          "april_start": {
+            "elapsed_slots": 104,
+            "stat": 34,
+            "xp": 329.875,
+            "remainder": 5.875,
+            "next_cost": 20
+          },
+          "april_midpoint": {
+            "elapsed_slots": 108,
+            "stat": 34,
+            "xp": 342.5625,
+            "remainder": 18.5625,
+            "next_cost": 20
+          },
+          "april_end": {
+            "elapsed_slots": 112,
+            "stat": 35,
+            "xp": 355.25,
+            "remainder": 11.25,
+            "next_cost": 20
+          }
+        },
+        {
+          "year": 3,
+          "april_start": {
+            "elapsed_slots": 200,
+            "stat": 47,
+            "xp": 634.375,
+            "remainder": 14.375,
+            "next_cost": 26
+          },
+          "april_midpoint": {
+            "elapsed_slots": 204,
+            "stat": 48,
+            "xp": 647.0625,
+            "remainder": 1.0625,
+            "next_cost": 27
+          },
+          "april_end": {
+            "elapsed_slots": 208,
+            "stat": 48,
+            "xp": 659.75,
+            "remainder": 13.75,
+            "next_cost": 27
+          }
+        },
+        {
+          "year": 4,
+          "april_start": {
+            "elapsed_slots": 296,
+            "stat": 58,
+            "xp": 938.875,
+            "remainder": 2.875,
+            "next_cost": 32
+          },
+          "april_midpoint": {
+            "elapsed_slots": 300,
+            "stat": 58,
+            "xp": 951.5625,
+            "remainder": 15.5625,
+            "next_cost": 32
+          },
+          "april_end": {
+            "elapsed_slots": 304,
+            "stat": 58,
+            "xp": 964.25,
+            "remainder": 28.25,
+            "next_cost": 32
+          }
+        },
+        {
+          "year": 5,
+          "april_start": {
+            "elapsed_slots": 392,
+            "stat": 67,
+            "xp": 1243.375,
+            "remainder": 3.375,
+            "next_cost": 36
+          },
+          "april_midpoint": {
+            "elapsed_slots": 396,
+            "stat": 67,
+            "xp": 1256.0625,
+            "remainder": 16.0625,
+            "next_cost": 36
+          },
+          "april_end": {
+            "elapsed_slots": 400,
+            "stat": 67,
+            "xp": 1268.75,
+            "remainder": 28.75,
+            "next_cost": 36
+          }
+        }
+      ]
+    },
+    {
+      "key": "extreme",
+      "label": "극단형",
+      "share_percent": 75,
+      "description": "한 능력에 가능한 선택을 매우 강하게 몰아주는 특수 플레이. 100 도전권은 이 영역에서만 생겨야 한다.",
+      "attachment_core_checkpoint": {
+        "stat": 22,
+        "xp": 135.9375,
+        "remainder": 9.9375,
+        "next_cost": 14
+      },
+      "year_end": [
+        {
+          "year": 1,
+          "elapsed_slots": 96,
+          "stat": 43,
+          "xp": 543.75,
+          "remainder": 23.75,
+          "next_cost": 24
+        },
+        {
+          "year": 2,
+          "elapsed_slots": 192,
+          "stat": 62,
+          "xp": 1087.5,
+          "remainder": 21.5,
+          "next_cost": 34
+        },
+        {
+          "year": 3,
+          "elapsed_slots": 288,
+          "stat": 77,
+          "xp": 1631.25,
+          "remainder": 6.25,
+          "next_cost": 41
+        },
+        {
+          "year": 4,
+          "elapsed_slots": 384,
+          "stat": 89,
+          "xp": 2175.0,
+          "remainder": 22.0,
+          "next_cost": 47
+        },
+        {
+          "year": 5,
+          "elapsed_slots": 480,
+          "stat": 100,
+          "xp": 2718.75,
+          "remainder": 18.75,
+          "next_cost": 0
+        }
+      ],
+      "april_festival": [
+        {
+          "year": 1,
+          "april_start": {
+            "elapsed_slots": 8,
+            "stat": 15,
+            "xp": 45.3125,
+            "remainder": 1.3125,
+            "next_cost": 10
+          },
+          "april_midpoint": {
+            "elapsed_slots": 12,
+            "stat": 17,
+            "xp": 67.96875,
+            "remainder": 2.96875,
+            "next_cost": 11
+          },
+          "april_end": {
+            "elapsed_slots": 16,
+            "stat": 19,
+            "xp": 90.625,
+            "remainder": 2.625,
+            "next_cost": 12
+          }
+        },
+        {
+          "year": 2,
+          "april_start": {
+            "elapsed_slots": 104,
+            "stat": 45,
+            "xp": 589.0625,
+            "remainder": 20.0625,
+            "next_cost": 25
+          },
+          "april_midpoint": {
+            "elapsed_slots": 108,
+            "stat": 46,
+            "xp": 611.71875,
+            "remainder": 17.71875,
+            "next_cost": 26
+          },
+          "april_end": {
+            "elapsed_slots": 112,
+            "stat": 47,
+            "xp": 634.375,
+            "remainder": 14.375,
+            "next_cost": 26
+          }
+        },
+        {
+          "year": 3,
+          "april_start": {
+            "elapsed_slots": 200,
+            "stat": 63,
+            "xp": 1132.8125,
+            "remainder": 32.8125,
+            "next_cost": 34
+          },
+          "april_midpoint": {
+            "elapsed_slots": 204,
+            "stat": 64,
+            "xp": 1155.46875,
+            "remainder": 21.46875,
+            "next_cost": 35
+          },
+          "april_end": {
+            "elapsed_slots": 208,
+            "stat": 65,
+            "xp": 1178.125,
+            "remainder": 9.125,
+            "next_cost": 35
+          }
+        },
+        {
+          "year": 4,
+          "april_start": {
+            "elapsed_slots": 296,
+            "stat": 78,
+            "xp": 1676.5625,
+            "remainder": 10.5625,
+            "next_cost": 42
+          },
+          "april_midpoint": {
+            "elapsed_slots": 300,
+            "stat": 78,
+            "xp": 1699.21875,
+            "remainder": 33.21875,
+            "next_cost": 42
+          },
+          "april_end": {
+            "elapsed_slots": 304,
+            "stat": 79,
+            "xp": 1721.875,
+            "remainder": 13.875,
+            "next_cost": 42
+          }
+        },
+        {
+          "year": 5,
+          "april_start": {
+            "elapsed_slots": 392,
+            "stat": 90,
+            "xp": 2220.3125,
+            "remainder": 20.3125,
+            "next_cost": 48
+          },
+          "april_midpoint": {
+            "elapsed_slots": 396,
+            "stat": 90,
+            "xp": 2242.96875,
+            "remainder": 42.96875,
+            "next_cost": 48
+          },
+          "april_end": {
+            "elapsed_slots": 400,
+            "stat": 91,
+            "xp": 2265.625,
+            "remainder": 17.625,
+            "next_cost": 48
+          }
+        }
+      ]
+    }
+  ],
+  "nine_stat_profiles": {
+    "all_nine_equal": {
+      "shares": [
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111
+      ],
+      "year_end": [
+        {
+          "year": 1,
+          "stats": [
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "spent_xp_to_displayed_stats": 684,
+          "fractional_xp_in_progress": 41.0,
+          "primary_field_mean": 18.0,
+          "all_nine_mean": 18.0
+        },
+        {
+          "year": 2,
+          "stats": [
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "spent_xp_to_displayed_stats": 1386,
+          "fractional_xp_in_progress": 64.0,
+          "primary_field_mean": 24.0,
+          "all_nine_mean": 24.0
+        },
+        {
+          "year": 3,
+          "stats": [
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29
+          ],
+          "spent_xp_to_displayed_stats": 2097,
+          "fractional_xp_in_progress": 78.0,
+          "primary_field_mean": 29.0,
+          "all_nine_mean": 29.0
+        },
+        {
+          "year": 4,
+          "stats": [
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33
+          ],
+          "spent_xp_to_displayed_stats": 2745,
+          "fractional_xp_in_progress": 155.0,
+          "primary_field_mean": 33.0,
+          "all_nine_mean": 33.0
+        },
+        {
+          "year": 5,
+          "stats": [
+            37,
+            37,
+            37,
+            37,
+            37,
+            37,
+            37,
+            37,
+            37
+          ],
+          "spent_xp_to_displayed_stats": 3465,
+          "fractional_xp_in_progress": 160.0,
+          "primary_field_mean": 37.0,
+          "all_nine_mean": 37.0
+        }
+      ],
+      "april_festival_midpoint": [
+        {
+          "year": 1,
+          "elapsed_slots": 12,
+          "stats": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ],
+          "spent_xp_to_displayed_stats": 72,
+          "fractional_xp_in_progress": 18.625,
+          "primary_field_mean": 11.0,
+          "all_nine_mean": 11.0
+        },
+        {
+          "year": 2,
+          "elapsed_slots": 108,
+          "stats": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "spent_xp_to_displayed_stats": 792,
+          "fractional_xp_in_progress": 23.625,
+          "primary_field_mean": 19.0,
+          "all_nine_mean": 19.0
+        },
+        {
+          "year": 3,
+          "elapsed_slots": 204,
+          "stats": [
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "spent_xp_to_displayed_stats": 1521,
+          "fractional_xp_in_progress": 19.625,
+          "primary_field_mean": 25.0,
+          "all_nine_mean": 25.0
+        },
+        {
+          "year": 4,
+          "elapsed_slots": 300,
+          "stats": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "spent_xp_to_displayed_stats": 2250,
+          "fractional_xp_in_progress": 15.625,
+          "primary_field_mean": 30.0,
+          "all_nine_mean": 30.0
+        },
+        {
+          "year": 5,
+          "elapsed_slots": 396,
+          "stats": [
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34
+          ],
+          "spent_xp_to_displayed_stats": 2916,
+          "fractional_xp_in_progress": 74.625,
+          "primary_field_mean": 34.0,
+          "all_nine_mean": 34.0
+        }
+      ],
+      "april_festival_start_and_end": [
+        {
+          "year": 1,
+          "start": {
+            "stats": [
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "spent_xp_to_displayed_stats": 0,
+            "fractional_xp_in_progress": 60.416666666666664,
+            "primary_field_mean": 10.0,
+            "all_nine_mean": 10.0
+          },
+          "end": {
+            "stats": [
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "spent_xp_to_displayed_stats": 72,
+            "fractional_xp_in_progress": 48.833333333333336,
+            "primary_field_mean": 11.0,
+            "all_nine_mean": 11.0
+          }
+        },
+        {
+          "year": 2,
+          "start": {
+            "stats": [
+              18,
+              18,
+              18,
+              18,
+              18,
+              18,
+              18,
+              18,
+              18
+            ],
+            "spent_xp_to_displayed_stats": 684,
+            "fractional_xp_in_progress": 101.41666666666667,
+            "primary_field_mean": 18.0,
+            "all_nine_mean": 18.0
+          },
+          "end": {
+            "stats": [
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19
+            ],
+            "spent_xp_to_displayed_stats": 792,
+            "fractional_xp_in_progress": 53.833333333333336,
+            "primary_field_mean": 19.0,
+            "all_nine_mean": 19.0
+          }
+        },
+        {
+          "year": 3,
+          "start": {
+            "stats": [
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24
+            ],
+            "spent_xp_to_displayed_stats": 1386,
+            "fractional_xp_in_progress": 124.41666666666667,
+            "primary_field_mean": 24.0,
+            "all_nine_mean": 24.0
+          },
+          "end": {
+            "stats": [
+              25,
+              25,
+              25,
+              25,
+              25,
+              25,
+              25,
+              25,
+              25
+            ],
+            "spent_xp_to_displayed_stats": 1521,
+            "fractional_xp_in_progress": 49.833333333333336,
+            "primary_field_mean": 25.0,
+            "all_nine_mean": 25.0
+          }
+        },
+        {
+          "year": 4,
+          "start": {
+            "stats": [
+              29,
+              29,
+              29,
+              29,
+              29,
+              29,
+              29,
+              29,
+              29
+            ],
+            "spent_xp_to_displayed_stats": 2097,
+            "fractional_xp_in_progress": 138.41666666666666,
+            "primary_field_mean": 29.0,
+            "all_nine_mean": 29.0
+          },
+          "end": {
+            "stats": [
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30
+            ],
+            "spent_xp_to_displayed_stats": 2250,
+            "fractional_xp_in_progress": 45.833333333333336,
+            "primary_field_mean": 30.0,
+            "all_nine_mean": 30.0
+          }
+        },
+        {
+          "year": 5,
+          "start": {
+            "stats": [
+              34,
+              34,
+              34,
+              34,
+              34,
+              34,
+              34,
+              34,
+              34
+            ],
+            "spent_xp_to_displayed_stats": 2916,
+            "fractional_xp_in_progress": 44.416666666666664,
+            "primary_field_mean": 34.0,
+            "all_nine_mean": 34.0
+          },
+          "end": {
+            "stats": [
+              34,
+              34,
+              34,
+              34,
+              34,
+              34,
+              34,
+              34,
+              34
+            ],
+            "spent_xp_to_displayed_stats": 2916,
+            "fractional_xp_in_progress": 104.83333333333333,
+            "primary_field_mean": 34.0,
+            "all_nine_mean": 34.0
+          }
+        }
+      ]
+    },
+    "field_60_percent_three_equal": {
+      "shares": [
+        0.2,
+        0.2,
+        0.2,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.06666666666666667
+      ],
+      "year_end": [
+        {
+          "year": 1,
+          "stats": [
+            23,
+            23,
+            23,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "spent_xp_to_displayed_stats": 684,
+          "fractional_xp_in_progress": 41.0,
+          "primary_field_mean": 23.0,
+          "all_nine_mean": 17.666666666666668
+        },
+        {
+          "year": 2,
+          "stats": [
+            32,
+            32,
+            32,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "spent_xp_to_displayed_stats": 1386,
+          "fractional_xp_in_progress": 64.0,
+          "primary_field_mean": 32.0,
+          "all_nine_mean": 23.333333333333332
+        },
+        {
+          "year": 3,
+          "stats": [
+            39,
+            39,
+            39,
+            23,
+            23,
+            23,
+            23,
+            23,
+            23
+          ],
+          "spent_xp_to_displayed_stats": 2124,
+          "fractional_xp_in_progress": 51.0,
+          "primary_field_mean": 39.0,
+          "all_nine_mean": 28.333333333333332
+        },
+        {
+          "year": 4,
+          "stats": [
+            45,
+            45,
+            45,
+            26,
+            26,
+            26,
+            26,
+            26,
+            26
+          ],
+          "spent_xp_to_displayed_stats": 2811,
+          "fractional_xp_in_progress": 89.0,
+          "primary_field_mean": 45.0,
+          "all_nine_mean": 32.333333333333336
+        },
+        {
+          "year": 5,
+          "stats": [
+            50,
+            50,
+            50,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29
+          ],
+          "spent_xp_to_displayed_stats": 3498,
+          "fractional_xp_in_progress": 127.0,
+          "primary_field_mean": 50.0,
+          "all_nine_mean": 36.0
+        }
+      ],
+      "april_festival_midpoint": [
+        {
+          "year": 1,
+          "elapsed_slots": 12,
+          "stats": [
+            12,
+            12,
+            12,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "spent_xp_to_displayed_stats": 48,
+          "fractional_xp_in_progress": 42.625,
+          "primary_field_mean": 12.0,
+          "all_nine_mean": 10.666666666666666
+        },
+        {
+          "year": 2,
+          "elapsed_slots": 108,
+          "stats": [
+            24,
+            24,
+            24,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "spent_xp_to_displayed_stats": 786,
+          "fractional_xp_in_progress": 29.625,
+          "primary_field_mean": 24.0,
+          "all_nine_mean": 18.666666666666668
+        },
+        {
+          "year": 3,
+          "elapsed_slots": 204,
+          "stats": [
+            33,
+            33,
+            33,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "spent_xp_to_displayed_stats": 1515,
+          "fractional_xp_in_progress": 25.625,
+          "primary_field_mean": 33.0,
+          "all_nine_mean": 24.333333333333332
+        },
+        {
+          "year": 4,
+          "elapsed_slots": 300,
+          "stats": [
+            40,
+            40,
+            40,
+            23,
+            23,
+            23,
+            23,
+            23,
+            23
+          ],
+          "spent_xp_to_displayed_stats": 2190,
+          "fractional_xp_in_progress": 75.625,
+          "primary_field_mean": 40.0,
+          "all_nine_mean": 28.666666666666668
+        },
+        {
+          "year": 5,
+          "elapsed_slots": 396,
+          "stats": [
+            46,
+            46,
+            46,
+            26,
+            26,
+            26,
+            26,
+            26,
+            26
+          ],
+          "spent_xp_to_displayed_stats": 2886,
+          "fractional_xp_in_progress": 104.625,
+          "primary_field_mean": 46.0,
+          "all_nine_mean": 32.666666666666664
+        }
+      ],
+      "april_festival_start_and_end": [
+        {
+          "year": 1,
+          "start": {
+            "stats": [
+              11,
+              11,
+              11,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "spent_xp_to_displayed_stats": 24,
+            "fractional_xp_in_progress": 36.416666666666664,
+            "primary_field_mean": 11.0,
+            "all_nine_mean": 10.333333333333334
+          },
+          "end": {
+            "stats": [
+              12,
+              12,
+              12,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "spent_xp_to_displayed_stats": 96,
+            "fractional_xp_in_progress": 24.833333333333332,
+            "primary_field_mean": 12.0,
+            "all_nine_mean": 11.333333333333334
+          }
+        },
+        {
+          "year": 2,
+          "start": {
+            "stats": [
+              24,
+              24,
+              24,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "spent_xp_to_displayed_stats": 726,
+            "fractional_xp_in_progress": 59.416666666666664,
+            "primary_field_mean": 24.0,
+            "all_nine_mean": 18.0
+          },
+          "end": {
+            "stats": [
+              25,
+              25,
+              25,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16
+            ],
+            "spent_xp_to_displayed_stats": 831,
+            "fractional_xp_in_progress": 14.833333333333334,
+            "primary_field_mean": 25.0,
+            "all_nine_mean": 19.0
+          }
+        },
+        {
+          "year": 3,
+          "start": {
+            "stats": [
+              32,
+              32,
+              32,
+              20,
+              20,
+              20,
+              20,
+              20,
+              20
+            ],
+            "spent_xp_to_displayed_stats": 1458,
+            "fractional_xp_in_progress": 52.416666666666664,
+            "primary_field_mean": 32.0,
+            "all_nine_mean": 24.0
+          },
+          "end": {
+            "stats": [
+              33,
+              33,
+              33,
+              20,
+              20,
+              20,
+              20,
+              20,
+              20
+            ],
+            "spent_xp_to_displayed_stats": 1515,
+            "fractional_xp_in_progress": 55.833333333333336,
+            "primary_field_mean": 33.0,
+            "all_nine_mean": 24.333333333333332
+          }
+        },
+        {
+          "year": 4,
+          "start": {
+            "stats": [
+              39,
+              39,
+              39,
+              23,
+              23,
+              23,
+              23,
+              23,
+              23
+            ],
+            "spent_xp_to_displayed_stats": 2124,
+            "fractional_xp_in_progress": 111.41666666666667,
+            "primary_field_mean": 39.0,
+            "all_nine_mean": 28.333333333333332
+          },
+          "end": {
+            "stats": [
+              40,
+              40,
+              40,
+              23,
+              23,
+              23,
+              23,
+              23,
+              23
+            ],
+            "spent_xp_to_displayed_stats": 2190,
+            "fractional_xp_in_progress": 105.83333333333333,
+            "primary_field_mean": 40.0,
+            "all_nine_mean": 28.666666666666668
+          }
+        },
+        {
+          "year": 5,
+          "start": {
+            "stats": [
+              45,
+              45,
+              45,
+              26,
+              26,
+              26,
+              26,
+              26,
+              26
+            ],
+            "spent_xp_to_displayed_stats": 2811,
+            "fractional_xp_in_progress": 149.41666666666666,
+            "primary_field_mean": 45.0,
+            "all_nine_mean": 32.333333333333336
+          },
+          "end": {
+            "stats": [
+              46,
+              46,
+              46,
+              27,
+              27,
+              27,
+              27,
+              27,
+              27
+            ],
+            "spent_xp_to_displayed_stats": 2982,
+            "fractional_xp_in_progress": 38.833333333333336,
+            "primary_field_mean": 46.0,
+            "all_nine_mean": 33.333333333333336
+          }
+        }
+      ]
+    },
+    "field_75_percent_three_equal": {
+      "shares": [
+        0.25,
+        0.25,
+        0.25,
+        0.041666666666666664,
+        0.041666666666666664,
+        0.041666666666666664,
+        0.041666666666666664,
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "year_end": [
+        {
+          "year": 1,
+          "stats": [
+            25,
+            25,
+            25,
+            13,
+            13,
+            13,
+            13,
+            13,
+            13
+          ],
+          "spent_xp_to_displayed_stats": 657,
+          "fractional_xp_in_progress": 68.0,
+          "primary_field_mean": 25.0,
+          "all_nine_mean": 17.0
+        },
+        {
+          "year": 2,
+          "stats": [
+            35,
+            35,
+            35,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "spent_xp_to_displayed_stats": 1356,
+          "fractional_xp_in_progress": 94.0,
+          "primary_field_mean": 35.0,
+          "all_nine_mean": 22.333333333333332
+        },
+        {
+          "year": 3,
+          "stats": [
+            43,
+            43,
+            43,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "spent_xp_to_displayed_stats": 2088,
+          "fractional_xp_in_progress": 87.0,
+          "primary_field_mean": 43.0,
+          "all_nine_mean": 27.0
+        },
+        {
+          "year": 4,
+          "stats": [
+            50,
+            50,
+            50,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21
+          ],
+          "spent_xp_to_displayed_stats": 2778,
+          "fractional_xp_in_progress": 122.0,
+          "primary_field_mean": 50.0,
+          "all_nine_mean": 30.666666666666668
+        },
+        {
+          "year": 5,
+          "stats": [
+            57,
+            57,
+            57,
+            23,
+            23,
+            23,
+            23,
+            23,
+            23
+          ],
+          "spent_xp_to_displayed_stats": 3555,
+          "fractional_xp_in_progress": 70.0,
+          "primary_field_mean": 57.0,
+          "all_nine_mean": 34.333333333333336
+        }
+      ],
+      "april_festival_midpoint": [
+        {
+          "year": 1,
+          "elapsed_slots": 12,
+          "stats": [
+            12,
+            12,
+            12,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "spent_xp_to_displayed_stats": 48,
+          "fractional_xp_in_progress": 42.625,
+          "primary_field_mean": 12.0,
+          "all_nine_mean": 10.666666666666666
+        },
+        {
+          "year": 2,
+          "elapsed_slots": 108,
+          "stats": [
+            27,
+            27,
+            27,
+            13,
+            13,
+            13,
+            13,
+            13,
+            13
+          ],
+          "spent_xp_to_displayed_stats": 750,
+          "fractional_xp_in_progress": 65.625,
+          "primary_field_mean": 27.0,
+          "all_nine_mean": 17.666666666666668
+        },
+        {
+          "year": 3,
+          "elapsed_slots": 204,
+          "stats": [
+            37,
+            37,
+            37,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "spent_xp_to_displayed_stats": 1479,
+          "fractional_xp_in_progress": 61.625,
+          "primary_field_mean": 37.0,
+          "all_nine_mean": 23.0
+        },
+        {
+          "year": 4,
+          "elapsed_slots": 300,
+          "stats": [
+            44,
+            44,
+            44,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "spent_xp_to_displayed_stats": 2160,
+          "fractional_xp_in_progress": 105.625,
+          "primary_field_mean": 44.0,
+          "all_nine_mean": 27.333333333333332
+        },
+        {
+          "year": 5,
+          "elapsed_slots": 396,
+          "stats": [
+            51,
+            51,
+            51,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21
+          ],
+          "spent_xp_to_displayed_stats": 2862,
+          "fractional_xp_in_progress": 128.625,
+          "primary_field_mean": 51.0,
+          "all_nine_mean": 31.0
+        }
+      ],
+      "april_festival_start_and_end": [
+        {
+          "year": 1,
+          "start": {
+            "stats": [
+              11,
+              11,
+              11,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "spent_xp_to_displayed_stats": 24,
+            "fractional_xp_in_progress": 36.416666666666664,
+            "primary_field_mean": 11.0,
+            "all_nine_mean": 10.333333333333334
+          },
+          "end": {
+            "stats": [
+              13,
+              13,
+              13,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "spent_xp_to_displayed_stats": 75,
+            "fractional_xp_in_progress": 45.833333333333336,
+            "primary_field_mean": 13.0,
+            "all_nine_mean": 11.0
+          }
+        },
+        {
+          "year": 2,
+          "start": {
+            "stats": [
+              26,
+              26,
+              26,
+              13,
+              13,
+              13,
+              13,
+              13,
+              13
+            ],
+            "spent_xp_to_displayed_stats": 702,
+            "fractional_xp_in_progress": 83.41666666666667,
+            "primary_field_mean": 26.0,
+            "all_nine_mean": 17.333333333333332
+          },
+          "end": {
+            "stats": [
+              27,
+              27,
+              27,
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "spent_xp_to_displayed_stats": 804,
+            "fractional_xp_in_progress": 41.833333333333336,
+            "primary_field_mean": 27.0,
+            "all_nine_mean": 18.333333333333332
+          }
+        },
+        {
+          "year": 3,
+          "start": {
+            "stats": [
+              36,
+              36,
+              36,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16
+            ],
+            "spent_xp_to_displayed_stats": 1416,
+            "fractional_xp_in_progress": 94.41666666666667,
+            "primary_field_mean": 36.0,
+            "all_nine_mean": 22.666666666666668
+          },
+          "end": {
+            "stats": [
+              37,
+              37,
+              37,
+              17,
+              17,
+              17,
+              17,
+              17,
+              17
+            ],
+            "spent_xp_to_displayed_stats": 1545,
+            "fractional_xp_in_progress": 25.833333333333332,
+            "primary_field_mean": 37.0,
+            "all_nine_mean": 23.666666666666668
+          }
+        },
+        {
+          "year": 4,
+          "start": {
+            "stats": [
+              44,
+              44,
+              44,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19
+            ],
+            "spent_xp_to_displayed_stats": 2160,
+            "fractional_xp_in_progress": 75.41666666666667,
+            "primary_field_mean": 44.0,
+            "all_nine_mean": 27.333333333333332
+          },
+          "end": {
+            "stats": [
+              45,
+              45,
+              45,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19
+            ],
+            "spent_xp_to_displayed_stats": 2235,
+            "fractional_xp_in_progress": 60.833333333333336,
+            "primary_field_mean": 45.0,
+            "all_nine_mean": 27.666666666666668
+          }
+        },
+        {
+          "year": 5,
+          "start": {
+            "stats": [
+              51,
+              51,
+              51,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21
+            ],
+            "spent_xp_to_displayed_stats": 2862,
+            "fractional_xp_in_progress": 98.41666666666667,
+            "primary_field_mean": 51.0,
+            "all_nine_mean": 31.0
+          },
+          "end": {
+            "stats": [
+              51,
+              51,
+              51,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21
+            ],
+            "spent_xp_to_displayed_stats": 2862,
+            "fractional_xp_in_progress": 158.83333333333334,
+            "primary_field_mean": 51.0,
+            "all_nine_mean": 31.0
+          }
+        }
+      ]
+    },
+    "field_90_percent_three_equal": {
+      "shares": [
+        0.3,
+        0.3,
+        0.3,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666
+      ],
+      "year_end": [
+        {
+          "year": 1,
+          "stats": [
+            28,
+            28,
+            28,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ],
+          "spent_xp_to_displayed_stats": 696,
+          "fractional_xp_in_progress": 29.0,
+          "primary_field_mean": 28.0,
+          "all_nine_mean": 16.666666666666668
+        },
+        {
+          "year": 2,
+          "stats": [
+            39,
+            39,
+            39,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12
+          ],
+          "spent_xp_to_displayed_stats": 1380,
+          "fractional_xp_in_progress": 70.0,
+          "primary_field_mean": 39.0,
+          "all_nine_mean": 21.0
+        },
+        {
+          "year": 3,
+          "stats": [
+            48,
+            48,
+            48,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "spent_xp_to_displayed_stats": 2142,
+          "fractional_xp_in_progress": 33.0,
+          "primary_field_mean": 48.0,
+          "all_nine_mean": 25.333333333333332
+        },
+        {
+          "year": 4,
+          "stats": [
+            55,
+            55,
+            55,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "spent_xp_to_displayed_stats": 2796,
+          "fractional_xp_in_progress": 104.0,
+          "primary_field_mean": 55.0,
+          "all_nine_mean": 28.333333333333332
+        },
+        {
+          "year": 5,
+          "stats": [
+            62,
+            62,
+            62,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "spent_xp_to_displayed_stats": 3522,
+          "fractional_xp_in_progress": 103.0,
+          "primary_field_mean": 62.0,
+          "all_nine_mean": 31.333333333333332
+        }
+      ],
+      "april_festival_midpoint": [
+        {
+          "year": 1,
+          "elapsed_slots": 12,
+          "stats": [
+            13,
+            13,
+            13,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "spent_xp_to_displayed_stats": 75,
+          "fractional_xp_in_progress": 15.625,
+          "primary_field_mean": 13.0,
+          "all_nine_mean": 11.0
+        },
+        {
+          "year": 2,
+          "elapsed_slots": 108,
+          "stats": [
+            29,
+            29,
+            29,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ],
+          "spent_xp_to_displayed_stats": 747,
+          "fractional_xp_in_progress": 68.625,
+          "primary_field_mean": 29.0,
+          "all_nine_mean": 17.0
+        },
+        {
+          "year": 3,
+          "elapsed_slots": 204,
+          "stats": [
+            40,
+            40,
+            40,
+            13,
+            13,
+            13,
+            13,
+            13,
+            13
+          ],
+          "spent_xp_to_displayed_stats": 1500,
+          "fractional_xp_in_progress": 40.625,
+          "primary_field_mean": 40.0,
+          "all_nine_mean": 22.0
+        },
+        {
+          "year": 4,
+          "elapsed_slots": 300,
+          "stats": [
+            49,
+            49,
+            49,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "spent_xp_to_displayed_stats": 2223,
+          "fractional_xp_in_progress": 42.625,
+          "primary_field_mean": 49.0,
+          "all_nine_mean": 25.666666666666668
+        },
+        {
+          "year": 5,
+          "elapsed_slots": 396,
+          "stats": [
+            56,
+            56,
+            56,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "spent_xp_to_displayed_stats": 2886,
+          "fractional_xp_in_progress": 104.625,
+          "primary_field_mean": 56.0,
+          "all_nine_mean": 28.666666666666668
+        }
+      ],
+      "april_festival_start_and_end": [
+        {
+          "year": 1,
+          "start": {
+            "stats": [
+              12,
+              12,
+              12,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "spent_xp_to_displayed_stats": 48,
+            "fractional_xp_in_progress": 12.416666666666666,
+            "primary_field_mean": 12.0,
+            "all_nine_mean": 10.666666666666666
+          },
+          "end": {
+            "stats": [
+              14,
+              14,
+              14,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "spent_xp_to_displayed_stats": 102,
+            "fractional_xp_in_progress": 18.833333333333332,
+            "primary_field_mean": 14.0,
+            "all_nine_mean": 11.333333333333334
+          }
+        },
+        {
+          "year": 2,
+          "start": {
+            "stats": [
+              29,
+              29,
+              29,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "spent_xp_to_displayed_stats": 747,
+            "fractional_xp_in_progress": 38.416666666666664,
+            "primary_field_mean": 29.0,
+            "all_nine_mean": 17.0
+          },
+          "end": {
+            "stats": [
+              30,
+              30,
+              30,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "spent_xp_to_displayed_stats": 798,
+            "fractional_xp_in_progress": 47.833333333333336,
+            "primary_field_mean": 30.0,
+            "all_nine_mean": 17.333333333333332
+          }
+        },
+        {
+          "year": 3,
+          "start": {
+            "stats": [
+              40,
+              40,
+              40,
+              13,
+              13,
+              13,
+              13,
+              13,
+              13
+            ],
+            "spent_xp_to_displayed_stats": 1500,
+            "fractional_xp_in_progress": 10.416666666666666,
+            "primary_field_mean": 40.0,
+            "all_nine_mean": 22.0
+          },
+          "end": {
+            "stats": [
+              40,
+              40,
+              40,
+              13,
+              13,
+              13,
+              13,
+              13,
+              13
+            ],
+            "spent_xp_to_displayed_stats": 1500,
+            "fractional_xp_in_progress": 70.83333333333333,
+            "primary_field_mean": 40.0,
+            "all_nine_mean": 22.0
+          }
+        },
+        {
+          "year": 4,
+          "start": {
+            "stats": [
+              48,
+              48,
+              48,
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "spent_xp_to_displayed_stats": 2142,
+            "fractional_xp_in_progress": 93.41666666666667,
+            "primary_field_mean": 48.0,
+            "all_nine_mean": 25.333333333333332
+          },
+          "end": {
+            "stats": [
+              49,
+              49,
+              49,
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "spent_xp_to_displayed_stats": 2223,
+            "fractional_xp_in_progress": 72.83333333333333,
+            "primary_field_mean": 49.0,
+            "all_nine_mean": 25.666666666666668
+          }
+        },
+        {
+          "year": 5,
+          "start": {
+            "stats": [
+              56,
+              56,
+              56,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "spent_xp_to_displayed_stats": 2886,
+            "fractional_xp_in_progress": 74.41666666666667,
+            "primary_field_mean": 56.0,
+            "all_nine_mean": 28.666666666666668
+          },
+          "end": {
+            "stats": [
+              57,
+              57,
+              57,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "spent_xp_to_displayed_stats": 2979,
+            "fractional_xp_in_progress": 41.833333333333336,
+            "primary_field_mean": 57.0,
+            "all_nine_mean": 29.0
+          }
+        }
+      ]
+    },
+    "field_100_percent_three_equal_upper_bound": {
+      "shares": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "year_end": [
+        {
+          "year": 1,
+          "stats": [
+            29,
+            29,
+            29,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "spent_xp_to_displayed_stats": 699,
+          "fractional_xp_in_progress": 26.0,
+          "primary_field_mean": 29.0,
+          "all_nine_mean": 16.333333333333332
+        },
+        {
+          "year": 2,
+          "stats": [
+            41,
+            41,
+            41,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "spent_xp_to_displayed_stats": 1419,
+          "fractional_xp_in_progress": 31.0,
+          "primary_field_mean": 41.0,
+          "all_nine_mean": 20.333333333333332
+        },
+        {
+          "year": 3,
+          "stats": [
+            50,
+            50,
+            50,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "spent_xp_to_displayed_stats": 2100,
+          "fractional_xp_in_progress": 75.0,
+          "primary_field_mean": 50.0,
+          "all_nine_mean": 23.333333333333332
+        },
+        {
+          "year": 4,
+          "stats": [
+            58,
+            58,
+            58,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "spent_xp_to_displayed_stats": 2808,
+          "fractional_xp_in_progress": 92.0,
+          "primary_field_mean": 58.0,
+          "all_nine_mean": 26.0
+        },
+        {
+          "year": 5,
+          "stats": [
+            66,
+            66,
+            66,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "spent_xp_to_displayed_stats": 3612,
+          "fractional_xp_in_progress": 13.0,
+          "primary_field_mean": 66.0,
+          "all_nine_mean": 28.666666666666668
+        }
+      ],
+      "april_festival_midpoint": [
+        {
+          "year": 1,
+          "elapsed_slots": 12,
+          "stats": [
+            13,
+            13,
+            13,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "spent_xp_to_displayed_stats": 75,
+          "fractional_xp_in_progress": 15.625,
+          "primary_field_mean": 13.0,
+          "all_nine_mean": 11.0
+        },
+        {
+          "year": 2,
+          "elapsed_slots": 108,
+          "stats": [
+            31,
+            31,
+            31,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "spent_xp_to_displayed_stats": 804,
+          "fractional_xp_in_progress": 11.625,
+          "primary_field_mean": 31.0,
+          "all_nine_mean": 17.0
+        },
+        {
+          "year": 3,
+          "elapsed_slots": 204,
+          "stats": [
+            42,
+            42,
+            42,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "spent_xp_to_displayed_stats": 1488,
+          "fractional_xp_in_progress": 52.625,
+          "primary_field_mean": 42.0,
+          "all_nine_mean": 20.666666666666668
+        },
+        {
+          "year": 4,
+          "elapsed_slots": 300,
+          "stats": [
+            51,
+            51,
+            51,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "spent_xp_to_displayed_stats": 2184,
+          "fractional_xp_in_progress": 81.625,
+          "primary_field_mean": 51.0,
+          "all_nine_mean": 23.666666666666668
+        },
+        {
+          "year": 5,
+          "elapsed_slots": 396,
+          "stats": [
+            59,
+            59,
+            59,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "spent_xp_to_displayed_stats": 2904,
+          "fractional_xp_in_progress": 86.625,
+          "primary_field_mean": 59.0,
+          "all_nine_mean": 26.333333333333332
+        }
+      ],
+      "april_festival_start_and_end": [
+        {
+          "year": 1,
+          "start": {
+            "stats": [
+              12,
+              12,
+              12,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "spent_xp_to_displayed_stats": 48,
+            "fractional_xp_in_progress": 12.416666666666666,
+            "primary_field_mean": 12.0,
+            "all_nine_mean": 10.666666666666666
+          },
+          "end": {
+            "stats": [
+              14,
+              14,
+              14,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "spent_xp_to_displayed_stats": 102,
+            "fractional_xp_in_progress": 18.833333333333332,
+            "primary_field_mean": 14.0,
+            "all_nine_mean": 11.333333333333334
+          }
+        },
+        {
+          "year": 2,
+          "start": {
+            "stats": [
+              30,
+              30,
+              30,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "spent_xp_to_displayed_stats": 750,
+            "fractional_xp_in_progress": 35.416666666666664,
+            "primary_field_mean": 30.0,
+            "all_nine_mean": 16.666666666666668
+          },
+          "end": {
+            "stats": [
+              31,
+              31,
+              31,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "spent_xp_to_displayed_stats": 804,
+            "fractional_xp_in_progress": 41.833333333333336,
+            "primary_field_mean": 31.0,
+            "all_nine_mean": 17.0
+          }
+        },
+        {
+          "year": 3,
+          "start": {
+            "stats": [
+              42,
+              42,
+              42,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "spent_xp_to_displayed_stats": 1488,
+            "fractional_xp_in_progress": 22.416666666666668,
+            "primary_field_mean": 42.0,
+            "all_nine_mean": 20.666666666666668
+          },
+          "end": {
+            "stats": [
+              43,
+              43,
+              43,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "spent_xp_to_displayed_stats": 1560,
+            "fractional_xp_in_progress": 10.833333333333334,
+            "primary_field_mean": 43.0,
+            "all_nine_mean": 21.0
+          }
+        },
+        {
+          "year": 4,
+          "start": {
+            "stats": [
+              51,
+              51,
+              51,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "spent_xp_to_displayed_stats": 2184,
+            "fractional_xp_in_progress": 51.416666666666664,
+            "primary_field_mean": 51.0,
+            "all_nine_mean": 23.666666666666668
+          },
+          "end": {
+            "stats": [
+              52,
+              52,
+              52,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "spent_xp_to_displayed_stats": 2268,
+            "fractional_xp_in_progress": 27.833333333333332,
+            "primary_field_mean": 52.0,
+            "all_nine_mean": 24.0
+          }
+        },
+        {
+          "year": 5,
+          "start": {
+            "stats": [
+              59,
+              59,
+              59,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "spent_xp_to_displayed_stats": 2904,
+            "fractional_xp_in_progress": 56.416666666666664,
+            "primary_field_mean": 59.0,
+            "all_nine_mean": 26.333333333333332
+          },
+          "end": {
+            "stats": [
+              60,
+              60,
+              60,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "spent_xp_to_displayed_stats": 3000,
+            "fractional_xp_in_progress": 20.833333333333332,
+            "primary_field_mean": 60.0,
+            "all_nine_mean": 26.666666666666668
+          }
+        }
+      ]
+    }
+  },
+  "static_field_thresholds": [
+    {
+      "each_of_three_stats": 15,
+      "single_stat_xp": 44,
+      "three_stat_xp": 132,
+      "three_stat_fraction_of_five_year_budget": 0.03641379310344828,
+      "all_nine_xp": 396,
+      "all_nine_fraction_of_five_year_budget": 0.10924137931034483
+    },
+    {
+      "each_of_three_stats": 20,
+      "single_stat_xp": 100,
+      "three_stat_xp": 300,
+      "three_stat_fraction_of_five_year_budget": 0.08275862068965517,
+      "all_nine_xp": 900,
+      "all_nine_fraction_of_five_year_budget": 0.2482758620689655
+    },
+    {
+      "each_of_three_stats": 25,
+      "single_stat_xp": 169,
+      "three_stat_xp": 507,
+      "three_stat_fraction_of_five_year_budget": 0.13986206896551723,
+      "all_nine_xp": 1521,
+      "all_nine_fraction_of_five_year_budget": 0.41958620689655174
+    },
+    {
+      "each_of_three_stats": 30,
+      "single_stat_xp": 250,
+      "three_stat_xp": 750,
+      "three_stat_fraction_of_five_year_budget": 0.20689655172413793,
+      "all_nine_xp": 2250,
+      "all_nine_fraction_of_five_year_budget": 0.6206896551724138
+    },
+    {
+      "each_of_three_stats": 35,
+      "single_stat_xp": 344,
+      "three_stat_xp": 1032,
+      "three_stat_fraction_of_five_year_budget": 0.2846896551724138,
+      "all_nine_xp": 3096,
+      "all_nine_fraction_of_five_year_budget": 0.8540689655172414
+    },
+    {
+      "each_of_three_stats": 40,
+      "single_stat_xp": 450,
+      "three_stat_xp": 1350,
+      "three_stat_fraction_of_five_year_budget": 0.3724137931034483,
+      "all_nine_xp": 4050,
+      "all_nine_fraction_of_five_year_budget": 1.1172413793103448
+    },
+    {
+      "each_of_three_stats": 45,
+      "single_stat_xp": 569,
+      "three_stat_xp": 1707,
+      "three_stat_fraction_of_five_year_budget": 0.4708965517241379,
+      "all_nine_xp": 5121,
+      "all_nine_fraction_of_five_year_budget": 1.4126896551724137
+    },
+    {
+      "each_of_three_stats": 50,
+      "single_stat_xp": 700,
+      "three_stat_xp": 2100,
+      "three_stat_fraction_of_five_year_budget": 0.5793103448275863,
+      "all_nine_xp": 6300,
+      "all_nine_fraction_of_five_year_budget": 1.7379310344827585
+    },
+    {
+      "each_of_three_stats": 55,
+      "single_stat_xp": 844,
+      "three_stat_xp": 2532,
+      "three_stat_fraction_of_five_year_budget": 0.6984827586206896,
+      "all_nine_xp": 7596,
+      "all_nine_fraction_of_five_year_budget": 2.095448275862069
+    },
+    {
+      "each_of_three_stats": 60,
+      "single_stat_xp": 1000,
+      "three_stat_xp": 3000,
+      "three_stat_fraction_of_five_year_budget": 0.8275862068965517,
+      "all_nine_xp": 9000,
+      "all_nine_fraction_of_five_year_budget": 2.4827586206896552
+    },
+    {
+      "each_of_three_stats": 65,
+      "single_stat_xp": 1169,
+      "three_stat_xp": 3507,
+      "three_stat_fraction_of_five_year_budget": 0.9674482758620689,
+      "all_nine_xp": 10521,
+      "all_nine_fraction_of_five_year_budget": 2.902344827586207
+    },
+    {
+      "each_of_three_stats": 70,
+      "single_stat_xp": 1350,
+      "three_stat_xp": 4050,
+      "three_stat_fraction_of_five_year_budget": 1.1172413793103448,
+      "all_nine_xp": 12150,
+      "all_nine_fraction_of_five_year_budget": 3.3517241379310345
+    },
+    {
+      "each_of_three_stats": 75,
+      "single_stat_xp": 1544,
+      "three_stat_xp": 4632,
+      "three_stat_fraction_of_five_year_budget": 1.277793103448276,
+      "all_nine_xp": 13896,
+      "all_nine_fraction_of_five_year_budget": 3.8333793103448275
+    },
+    {
+      "each_of_three_stats": 80,
+      "single_stat_xp": 1750,
+      "three_stat_xp": 5250,
+      "three_stat_fraction_of_five_year_budget": 1.4482758620689655,
+      "all_nine_xp": 15750,
+      "all_nine_fraction_of_five_year_budget": 4.344827586206897
+    },
+    {
+      "each_of_three_stats": 90,
+      "single_stat_xp": 2200,
+      "three_stat_xp": 6600,
+      "three_stat_fraction_of_five_year_budget": 1.8206896551724139,
+      "all_nine_xp": 19800,
+      "all_nine_fraction_of_five_year_budget": 5.462068965517242
+    },
+    {
+      "each_of_three_stats": 100,
+      "single_stat_xp": 2700,
+      "three_stat_xp": 8100,
+      "three_stat_fraction_of_five_year_budget": 2.2344827586206897,
+      "all_nine_xp": 24300,
+      "all_nine_fraction_of_five_year_budget": 6.703448275862069
+    }
+  ]
+}

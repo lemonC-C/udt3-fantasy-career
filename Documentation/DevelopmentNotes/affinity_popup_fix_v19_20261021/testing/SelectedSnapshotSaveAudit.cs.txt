@@ -1,0 +1,280 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
+using UnityEditor;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+
+namespace UDT3.EditorTools
+{
+    // Install/run only in the guarded disposable clone. This class never exits the Editor or changes product settings.
+    public static class SelectedSnapshotSaveAudit
+    {
+        const string Clone = "D:/Temp/UDT3TrustQuestAudit_20261020";
+        const string Company = "UDT3_AutomatedAudit", Product = "AffinitySaveLifecycle20261021";
+        static ActivityPlanCatalog catalog;
+        static LifeCalendarDefinition calendar;
+        static LifeResourceDefinition costs;
+        static string persistent, evidence, currentCase;
+        static int assertions, expectedDepth;
+        static readonly List<CaseResult> cases = new List<CaseResult>();
+        static readonly List<LogResult> logs = new List<LogResult>();
+        static readonly List<string> flowPaths = new List<string>();
+        public static string LastReportPath { get; private set; }
+
+        [Serializable] sealed class CaseResult { public string name, failure; public bool passed; public int assertions; }
+        [Serializable] sealed class LogResult { public string caseName, type, message, stack; public bool expected; }
+        [Serializable] sealed class Report
+        {
+            public string status, unityVersion, project, product, evidencePath, fixtureScope, fatal;
+            public int saveVersion, passed, failed, assertions, expectedErrorLogs, unexpectedErrorLogs;
+            public bool userSaveAccess, productionEditorUsed, rendererTest, productSettingsChanged, flowInputsCleaned;
+            public CaseResult[] cases; public LogResult[] logs;
+        }
+
+        public static bool Run()
+        {
+            Guard(); // No file operation before the project/namespace checks.
+            cases.Clear(); logs.Clear(); flowPaths.Clear(); assertions = expectedDepth = 0;
+            currentCase = "initialization"; LastReportPath = null;
+            var report = new Report { unityVersion = Application.unityVersion, saveVersion = RunState.CurrentSaveVersion,
+                project = Directory.GetParent(Application.dataPath).FullName, product = Application.productName,
+                fixtureScope = "Disposable Legacy/Current fresh runs with actual catalog/calendar/resource life snapshots. Real file-store and FlowSaveSlots APIs; no user save, native UI, natural upbringing or Editor lifecycle claim.",
+                userSaveAccess = false, productionEditorUsed = false, rendererTest = false, productSettingsChanged = false };
+            Application.logMessageReceived += OnLog;
+            try
+            {
+                // Fail before creating fixtures if this supposedly fresh QA namespace already owns any input slot.
+                var candidates = new List<string> { FlowSceneController.SavePath };
+                for (int slot = 1; slot <= FlowSaveSlots.Count; slot++) candidates.Add(FlowSaveSlots.PathFor(slot));
+                foreach (var path in candidates)
+                {
+                    Owned(path);
+                    foreach (string suffix in new[] { "", ".tmp", ".bak" })
+                        Check(!File.Exists(path + suffix) && !Directory.Exists(path + suffix), "QA slot already exists; refusing to touch: " + path + suffix);
+                }
+                flowPaths.AddRange(candidates);
+                evidence = Path.Combine(persistent, "V19SelectedSaveAudit", Guid.NewGuid().ToString("N"));
+                Directory.CreateDirectory(evidence); report.evidencePath = evidence;
+                LastReportPath = Path.Combine(evidence, "selected-snapshot-report.json");
+                catalog = AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");
+                calendar = AssetDatabase.LoadAssetAtPath<LifeCalendarDefinition>("Assets/_UDT3/Data/System/LifeCalendar.asset");
+                costs = AssetDatabase.LoadAssetAtPath<LifeResourceDefinition>("Assets/_UDT3/Data/System/LifeResources_Prototype.asset");
+                Check(catalog != null && calendar != null && costs != null, "Real life content assets are missing.");
+                Case("ordinary_cross_run_rejected_exact_bytes_preserved", OrdinaryCrossRun);
+                Case("ordinary_same_run_other_profile_rejected_exact_bytes_preserved", OrdinaryCrossProfile);
+                Case("selected_cross_run_and_profile_replacement_archives_exact_target", SelectedCrossProfile);
+                Case("selected_corrupt_bom_and_empty_target_archive_raw_bytes", CorruptTargets);
+                Case("selected_invalid_candidate_rejected_before_target_or_archive_mutation", InvalidCandidate);
+                Case("selected_archive_directory_file_collision_preserves_target", ArchiveDirectoryCollision);
+                Case("selected_existing_digest_snapshot_corruption_preserves_target", CorruptExistingArchive);
+                Case("selected_identical_archive_reuse_and_missing_target", ArchiveReuseAndFresh);
+                Case("actual_manual_restore_auto_backup_profile_binding_followup_checkpoint", ActualFlowRestore);
+            }
+            catch (Exception error) { report.fatal = error.ToString(); }
+            finally
+            {
+                currentCase = "cleanup";
+                try
+                {
+                    // These six paths were absent at entry and can only be in the guarded QA product namespace.
+                    foreach (string path in flowPaths)
+                        foreach (string suffix in new[] { "", ".tmp", ".bak" })
+                        { Owned(path + suffix); if (File.Exists(path + suffix)) File.Delete(path + suffix); }
+                    report.flowInputsCleaned = true;
+                }
+                catch (Exception error) { report.fatal = (report.fatal ?? "") + "\nQA input cleanup: " + error; }
+                Application.logMessageReceived -= OnLog;
+                report.assertions = assertions; report.cases = cases.ToArray(); report.logs = logs.ToArray();
+                foreach (var item in cases) { if (item.passed) report.passed++; else report.failed++; }
+                foreach (var item in logs)
+                    if (Critical(item.type)) { if (item.expected) report.expectedErrorLogs++; else report.unexpectedErrorLogs++; }
+                report.status = string.IsNullOrEmpty(report.fatal) && report.failed == 0 && report.unexpectedErrorLogs == 0 ? "PASS" : "FAIL";
+                if (LastReportPath != null) File.WriteAllText(LastReportPath, JsonUtility.ToJson(report, true), new UTF8Encoding(false));
+                Debug.Log("[UDT3] SELECTED SNAPSHOT AUDIT " + report.status + " | Cases:" + cases.Count + " | Assertions:" + assertions + " | Report:" + LastReportPath);
+            }
+            return report.status == "PASS";
+        }
+
+        static void Guard()
+        {
+            string project = Normalize(Directory.GetParent(Application.dataPath).FullName);
+            if (!Application.isBatchMode || Application.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode ||
+                Application.companyName != Company || Application.productName != Product ||
+                !string.Equals(project, Normalize(Clone), StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("SelectedSnapshotSaveAudit requires the exact owned clone, batch edit mode and QA company/product.");
+            persistent = Normalize(Application.persistentDataPath);
+            if (!persistent.EndsWith("/" + Company + "/" + Product, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Unity persistent path is not the owned QA namespace.");
+        }
+        static string Normalize(string path) => Path.GetFullPath(path).Replace('\\', '/').TrimEnd('/');
+        static void Owned(string path)
+        {
+            if (!Normalize(path).StartsWith(persistent + "/", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Path escaped owned QA persistent root: " + path);
+        }
+        static bool Critical(string type) => type == "Error" || type == "Exception" || type == "Assert";
+        static void OnLog(string message, string stack, LogType type)
+        {
+            if (type != LogType.Warning && type != LogType.Error && type != LogType.Exception && type != LogType.Assert) return;
+            bool expected = expectedDepth > 0 && message.StartsWith("[UDT3]", StringComparison.Ordinal) && type != LogType.Exception && type != LogType.Assert;
+            logs.Add(new LogResult { caseName = currentCase, type = type.ToString(), message = message, stack = stack, expected = expected });
+        }
+        static int UnexpectedErrors()
+        { int count = 0; foreach (var log in logs) if (!log.expected && Critical(log.type)) count++; return count; }
+        static void Case(string name, Action body)
+        {
+            currentCase = name; int before = assertions, errorsBefore = UnexpectedErrors(); var item = new CaseResult { name = name };
+            try { body(); Check(UnexpectedErrors() == errorsBefore, "Unexpected Error/Exception occurred outside an expected rejection."); item.passed = true; }
+            catch (Exception error) { while (error is TargetInvocationException && error.InnerException != null) error = error.InnerException; item.failure = error.ToString(); }
+            item.assertions = assertions - before; cases.Add(item);
+            Debug.Log("[UDT3] SELECTED SAVE CASE " + (item.passed ? "PASS" : "FAIL") + " | " + name + (item.passed ? "" : " | " + item.failure));
+        }
+        static void Check(bool okay, string reason) { assertions++; if (!okay) throw new InvalidOperationException(reason); }
+        static void ExpectRejected(Func<bool> operation)
+        { expectedDepth++; try { Check(!operation(), "Expected operation rejection, but the operation succeeded."); } finally { expectedDepth--; } }
+        static void Field(object target, string name, object value)
+        {
+            var member = target.GetType().GetField(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            if (member == null) throw new MissingFieldException(target.GetType().FullName, name);
+            member.SetValue(target, value);
+        }
+        static RunState Fresh(bool current)
+        {
+            var run = RunState.CreateDebugInitialState("EV_CORE_C01", "N_C01_OPEN_00");
+            if (current) Check(run.TryInitializeProgressionProfile(ProgressionProfiles.Current), "Fresh Current binding failed.");
+            Field(run, "runId", "OWNED_V19_SELECTED_" + Guid.NewGuid().ToString("N"));
+            var life = new HalfMonthXpProgression(calendar.CreateCalendar(), run.PlayerState, catalog.IsKnownActivity,
+                id => ProgressionActivityRules.ResolveGrowth(catalog.FindCard(id), run.PlayerState.GrowthProfile),
+                StatXpOverflowPolicy.Discard, costs.CreatePolicy(), id => costs.Resolve(catalog, id));
+            for (int slot = 0; slot < 4; slot++) Check(life.Plan.TrySetSlot(slot, "ACT_REST_HOME", out _), "Rest draft fixture failed.");
+            run.SetLifeProgress(life.CaptureState(), life.HalfMonthOffset, false);
+            Check(run.ValidateProgressionProfile() && run.LifeProgress != null, "Minimal actual life fixture is invalid.");
+            return run;
+        }
+        static string NewPath(string label)
+        {
+            string folder = Path.Combine(evidence, label + "_" + Guid.NewGuid().ToString("N")); Owned(folder); Directory.CreateDirectory(folder);
+            return Path.Combine(folder, "owner.json");
+        }
+        static byte[] Bytes(string path) { Owned(path); return File.ReadAllBytes(path); }
+        static void Put(string path, byte[] bytes)
+        {
+            Owned(path); Check(!File.Exists(path) && !Directory.Exists(path), "Refusing to overwrite an existing test input.");
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            using (var output = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            { output.Write(bytes, 0, bytes.Length); output.Flush(true); }
+        }
+        static bool Equal(byte[] a, byte[] b)
+        { if (a.Length != b.Length) return false; for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) return false; return true; }
+        static string Digest(byte[] bytes)
+        { using (var sha = SHA256.Create()) return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant(); }
+        static string Archive(string target, byte[] original) => Path.Combine(Path.GetDirectoryName(target), "SelectedSaveSnapshots", Path.GetFileName(target) + "." + Digest(original) + ".json");
+        static void OriginalUnchanged(string target, byte[] before)
+        { Check(Equal(before, Bytes(target)), "Target bytes changed during a rejected save."); Check(!File.Exists(target + ".tmp"), "Rejected save left a temporary file."); }
+        static void ArchiveExact(string target, byte[] original)
+        { string archive = Archive(target, original); Check(File.Exists(archive) && Equal(original, Bytes(archive)), "Selected target was not archived byte-for-byte."); }
+        static void Seed(RunState run, string path)
+        { Owned(path); Check(!File.Exists(path), "Seed destination already exists."); Check(RunStateFileStore.TrySave(run, path, out var count) && count > 0, "Valid fixture did not save."); }
+        static RunState LoadMatches(string path, RunState expected)
+        {
+            Owned(path); Check(RunStateFileStore.TryLoad(path, out var loaded, out var count) && count > 0, "Saved fixture did not load.");
+            Check(loaded.RunId == expected.RunId && loaded.ProgressionProfileId == expected.ProgressionProfileId &&
+                loaded.ProgressionDefinitionHash == expected.ProgressionDefinitionHash && loaded.LifeProgress != null,
+                "Loaded run/profile/life differs from the selected candidate."); return loaded;
+        }
+
+        static void OrdinaryCrossRun()
+        {
+            var old = Fresh(false); var next = Fresh(false); string path = NewPath("ordinary-run"); Seed(old, path); byte[] before = Bytes(path);
+            ExpectRejected(() => RunStateFileStore.TrySave(next, path, out _)); OriginalUnchanged(path, before);
+            Check(!Directory.Exists(Path.Combine(Path.GetDirectoryName(path), "SelectedSaveSnapshots")), "Ordinary checkpoint used selected-replacement backup.");
+        }
+        static void OrdinaryCrossProfile()
+        {
+            var old = Fresh(false); var next = Fresh(true); Field(next, "runId", old.RunId);
+            string path = NewPath("ordinary-profile"); Seed(old, path); byte[] before = Bytes(path);
+            ExpectRejected(() => RunStateFileStore.TrySave(next, path, out _)); OriginalUnchanged(path, before);
+        }
+        static void SelectedCrossProfile()
+        {
+            foreach (bool incomingCurrent in new[] { true, false })
+            {
+                var old = Fresh(!incomingCurrent); var next = Fresh(incomingCurrent); string path = NewPath("selected-profile"); Seed(old, path); byte[] before = Bytes(path);
+                Check(RunStateFileStore.TrySaveSelectedSnapshot(next, path, out var count) && count > 0, "Explicit cross-run/profile replacement failed.");
+                ArchiveExact(path, before); var loaded = LoadMatches(path, next);
+                Check(RunStateFileStore.TrySave(loaded, path, out _), "Ordinary checkpoint after explicit selection failed.");
+            }
+        }
+        static void CorruptTargets()
+        {
+            foreach (byte[] damaged in new[] { new byte[] { 0xef, 0xbb, 0xbf, 0x7b, 0x0d, 0x0a, 0x00, 0xff }, new byte[0] })
+            {
+                string path = NewPath("raw-corrupt-target"); Put(path, damaged); var candidate = Fresh(true);
+                ExpectRejected(() => RunStateFileStore.TrySave(candidate, path, out _)); OriginalUnchanged(path, damaged);
+                Check(RunStateFileStore.TrySaveSelectedSnapshot(candidate, path, out _), "Explicit replacement of preserved corrupt target failed.");
+                ArchiveExact(path, damaged); LoadMatches(path, candidate);
+            }
+        }
+        static void InvalidCandidate()
+        {
+            var old = Fresh(false); string path = NewPath("invalid-candidate"); Seed(old, path); byte[] before = Bytes(path);
+            var invalid = Fresh(true); Field(invalid, "progressionDefinitionHash", "owned-invalid-profile-hash");
+            ExpectRejected(() => RunStateFileStore.TrySaveSelectedSnapshot(invalid, path, out _)); OriginalUnchanged(path, before);
+            Check(!Directory.Exists(Path.Combine(Path.GetDirectoryName(path), "SelectedSaveSnapshots")), "Invalid candidate reached target archival.");
+        }
+        static void ArchiveDirectoryCollision()
+        {
+            var old = Fresh(false); var next = Fresh(true); string path = NewPath("archive-path-collision"); Seed(old, path); byte[] before = Bytes(path);
+            string blocker = Path.Combine(Path.GetDirectoryName(path), "SelectedSaveSnapshots"); byte[] blockerBytes = Encoding.UTF8.GetBytes("owned directory blocker"); Put(blocker, blockerBytes);
+            ExpectRejected(() => RunStateFileStore.TrySaveSelectedSnapshot(next, path, out _)); OriginalUnchanged(path, before);
+            Check(Equal(Bytes(blocker), blockerBytes), "Archive directory blocker was overwritten.");
+        }
+        static void CorruptExistingArchive()
+        {
+            var old = Fresh(false); var next = Fresh(true); string path = NewPath("corrupt-digest-archive"); Seed(old, path); byte[] before = Bytes(path);
+            string archive = Archive(path, before); byte[] damaged = Encoding.UTF8.GetBytes("owned wrong archive bytes"); Put(archive, damaged);
+            ExpectRejected(() => RunStateFileStore.TrySaveSelectedSnapshot(next, path, out _)); OriginalUnchanged(path, before);
+            Check(Equal(Bytes(archive), damaged), "An existing immutable digest snapshot was overwritten.");
+        }
+        static void ArchiveReuseAndFresh()
+        {
+            var run = Fresh(true); string path = NewPath("archive-reuse"); Seed(run, path); byte[] original = Bytes(path);
+            Check(RunStateFileStore.TrySaveSelectedSnapshot(run, path, out _), "Same run explicit replacement failed."); ArchiveExact(path, original);
+            Check(RunStateFileStore.TrySaveSelectedSnapshot(run, path, out _), "Existing exact archive could not be reused."); ArchiveExact(path, original);
+            Check(Directory.GetFiles(Path.Combine(Path.GetDirectoryName(path), "SelectedSaveSnapshots")).Length == 1, "Identical archival duplicated its content-addressed snapshot.");
+            string fresh = NewPath("selected-empty-slot"); Check(RunStateFileStore.TrySaveSelectedSnapshot(run, fresh, out _), "Selected save into missing destination failed."); LoadMatches(fresh, run);
+            Check(!Directory.Exists(Path.Combine(Path.GetDirectoryName(fresh), "SelectedSaveSnapshots")), "Missing destination manufactured a previous-target snapshot.");
+        }
+        static void ActualFlowRestore()
+        {
+            string auto = FlowSceneController.SavePath, manual = FlowSaveSlots.PathFor(1), damagedManual = FlowSaveSlots.PathFor(2);
+            var currentAuto = Fresh(false); var chosen = Fresh(true); Seed(currentAuto, auto); Seed(chosen, manual);
+            byte[] oldAuto = Bytes(auto), selectedSource = Bytes(manual);
+            Check(FlowSaveSlots.Read(1, out var read) && read.RunId == chosen.RunId && read.LifeProgress != null, "Actual manual slot Read failed.");
+            Check(FlowSaveSlots.Restore(1), "Actual selected manual-to-autosave Restore failed."); ArchiveExact(auto, oldAuto);
+            var restored = LoadMatches(auto, chosen); Check(Equal(selectedSource, Bytes(manual)), "Restoring a manual slot modified its source.");
+            Check(RunStateFileStore.TrySave(restored, auto, out _), "Next ordinary autosave could not retain the restored run/profile.");
+            byte[] beforeChoice0 = Bytes(auto); DateTime stamp = File.GetLastWriteTimeUtc(auto);
+            string archiveFolder = Path.Combine(Path.GetDirectoryName(auto), "SelectedSaveSnapshots"); int archives = Directory.GetFiles(archiveFolder).Length;
+            Check(FlowSaveSlots.Restore(0), "Actual automatic choice0 Read/Restore failed.");
+            Check(Equal(beforeChoice0, Bytes(auto)) && stamp == File.GetLastWriteTimeUtc(auto) && Directory.GetFiles(archiveFolder).Length == archives, "Choice0 wrote or archived its automatic source.");
+            byte[] bad = Encoding.UTF8.GetBytes("owned invalid manual source"); Put(damagedManual, bad);
+            ExpectRejected(() => FlowSaveSlots.Restore(2)); OriginalUnchanged(auto, beforeChoice0);
+            Check(Equal(bad, Bytes(damagedManual)), "Invalid manual source was mutated.");
+            Check(Directory.GetFiles(archiveFolder).Length == archives, "Invalid manual source archived/replaced the automatic destination.");
+            ExpectRejected(() => FlowSaveSlots.Restore(3)); OriginalUnchanged(auto, beforeChoice0);
+            Put(Path.Combine(evidence, "flow-autosave-before-selected.raw"), oldAuto);
+            Put(Path.Combine(evidence, "flow-manual-source-preserved.raw"), selectedSource);
+            Put(Path.Combine(evidence, "flow-autosave-after-selected.raw"), Bytes(auto));
+        }
+    }
+}
+#endif

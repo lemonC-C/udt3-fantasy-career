@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_RHODA_TRUST_02",
+  "npcId": "NPC_MUSICIAN",
+  "handoverSceneId": "DLG_MUSICIAN_TRUST_02_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "로다",
+          "text": "전에 가져온 열매껍질이랑은 다른 소리도 들어보고 싶네."
+        },
+        {
+          "speaker": "로다",
+          "text": "서쪽 갈라진 바다에서 온전한 빈 조개껍데기 여섯 개만 구해다줄래?"
+        },
+        {
+          "speaker": "로다",
+          "text": "몇 개씩 가볍게 부딪쳐보려고. 세게 흔들지 않아도 들리는 소리가 있을까 해서."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "서쪽 갈라진 바다 · 온전한 빈 조개껍데기 6개"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n온전한 빈 조개껍데기 6개가 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n온전한 빈 조개껍데기 6개"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "이번엔 조개껍데기예요. 여섯 개."
+        },
+        {
+          "speaker": "로다",
+          "text": "좋아. 여기 앉아서 잠깐 들어볼까."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "로다가 받은 껍데기 두 개를 살짝 맞댄다. 작은 소리가 한 번 울린다."
+        },
+        {
+          "speaker": "나",
+          "text": "통에 넣고 흔들 때랑은 다르네요."
+        },
+        {
+          "speaker": "로다",
+          "text": "응. 크게 흔들지 않아도 이 소리는 나네."
+        },
+        {
+          "speaker": "로다",
+          "text": "고마워. 이번엔 이쪽에 맞춰 연주해봐야겠어."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "작게 울려도 들리는 것",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v79_OWNER_APPROVED_v80",
+    "approvedSourceSha256": "0410ab10625243c88b085d897bddba1096a9b888bf0cba9b882f8461af53d75a",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\second_trust_dialogue_approval_v80_20261024\\approved_second13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

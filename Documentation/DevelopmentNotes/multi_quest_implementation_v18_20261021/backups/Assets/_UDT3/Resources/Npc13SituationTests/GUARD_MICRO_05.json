@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_GUARD_MICRO_05",
+  "npcId": "NPC_GUARD",
+  "activityId": "ACT_VISIT_GUARD",
+  "openingNodeId": "N_GUARD_MICRO_05_BODY",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_GUARD_FIRST_VISIT",
+  "situationTitle": "풀어둔 매듭",
+  "situationText": "사용 조건\n같은 반달 두 번째 실제 만남. 위험 대응 없는 날. Stage 0 이상.\n사용하지 않는 표지줄이 느슨하게 감겨 있다.\n오늘 쓸 데 없어서 정리해둔 거야.\n계속 안 쓰면 좋겠네요.\n그래. 줄도 쉬면 좋지.",
+  "requiredVisitOrdinal": 2,
+  "nodes": [
+    {
+      "nodeId": "N_GUARD_MICRO_05_BODY",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "사용하지 않는 표지줄이 느슨하게 감겨 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "오늘 쓸 데 없어서 정리해둔 거야."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "계속 안 쓰면 좋겠네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "그래. 줄도 쉬면 좋지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "BEN-M05",
+    "sourceTextSha256": "84ede1a96531fd889f16a9e79d12bee21399ade032874ac03f8b3f198177f9d9",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

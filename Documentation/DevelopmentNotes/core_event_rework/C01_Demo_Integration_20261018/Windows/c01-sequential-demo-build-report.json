@@ -1,0 +1,512 @@
+{
+    "version": "C01_SEQUENTIAL_DEMO_BUILD_V1",
+    "status": "BUILD_OR_SOURCE_VERIFICATION_FAILED",
+    "failure": "System.InvalidOperationException: The build changed protected source/settings files; inspect the receipt.\r\n  at UDT3.EditorTools.C01SequentialDemoBuild.Execute () [0x00467] in D:\\CodexData\\temp\\UDT3-WF03-C01-20261017\\Project\\Assets\\_UDT3\\Scripts\\Editor\\C01SequentialDemoBuild.cs:173 ",
+    "startedUtc": "2026-10-18T03:21:15.8247783Z",
+    "finishedUtc": "2026-10-18T03:22:17.8151075Z",
+    "scope": "Windows64 build only; player execution and Windows smoke PASS are not asserted.",
+    "projectPath": "D:/CodexData/temp/UDT3-WF03-C01-20261017/Project",
+    "unityVersion": "6000.6.0f1",
+    "company": "UDT3_AutomatedAudit",
+    "product": "WF03C01",
+    "output": "D:\\CodexData\\temp\\C01DemoV3\\windows_03\\UDT3_C01_DemoReview.exe",
+    "outputExeSha256": "a4c71b1bfc3e42d02f2f129fe04adef3ebf2343a662884e4b99598e9dfc90e7d",
+    "target": "StandaloneWindows64",
+    "buildOptions": "None",
+    "buildResult": "Succeeded",
+    "firstScene": "Assets/_UDT3/Scenes/GameFlow/00_Boot.unity",
+    "sourceGraphAsset": "Assets/_UDT3/Resources/CoreEvents/C01_SequentialV3.asset",
+    "eventId": "EV_CORE_C01",
+    "openingNodeId": "N_C01_V3_OPEN_WATER",
+    "sourceGraphAssetSha256": "9a6e46dadd9b755f8a2b88c94ab3487b6e1e3f885e5ac46090c7849589c9a0c8",
+    "sourceGraphJsonSha256": "6d35d6cd71e352aedc021bff8ec6887cb48789a9a815a75c93624b9ec38237ff",
+    "sourceGraphJson": "{\"eventId\":{\"value\":\"EV_CORE_C01\"},\"coreOrder\":1,\"displayName\":\"물이 넘친 날\",\"contentSchemaVersion\":2,\"contentVersion\":3,\"locationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"openingNodeId\":{\"value\":\"N_C01_V3_OPEN_WATER\"},\"nodes\":[{\"nodeId\":{\"value\":\"N_C01_V3_OPEN_WATER\"},\"nodeType\":{\"value\":\"SCENE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_O01\"},{\"value\":\"CUE_C01_V3_SOURCE_O02\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[],\"nextNodeId\":{\"value\":\"N_C01_V3_OPEN_DEBORAH\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_OPEN_DEBORAH\"},\"nodeType\":{\"value\":\"SCENE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_O03\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[],\"nextNodeId\":{\"value\":\"N_C01_V3_OPEN_FRIEND_JOKE\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_OPEN_FRIEND_JOKE\"},\"nodeType\":{\"value\":\"SCENE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_O04\"},{\"value\":\"CUE_C01_V3_SOURCE_O05\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[],\"nextNodeId\":{\"value\":\"N_C01_V3_OPEN_INCIDENT\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_OPEN_INCIDENT\"},\"nodeType\":{\"value\":\"SCENE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_O06\"},{\"value\":\"CUE_C01_V3_SOURCE_O07\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[],\"nextNodeId\":{\"value\":\"N_C01_V3_OPEN_NEEDS\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_OPEN_NEEDS\"},\"nodeType\":{\"value\":\"RESPONSIBILITY_CHOICE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_O08\"}],\"choiceSetId\":{\"value\":\"SET_C01_V3_RESP\"},\"conditionRoutes\":[],\"resultOperationIds\":[],\"nextNodeId\":{\"value\":\"\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_A_SETUP\"},\"nodeType\":{\"value\":\"STYLE_CHOICE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[],\"choiceSetId\":{\"value\":\"SET_C01_V3_A_STYLE_JP\"},\"conditionRoutes\":[],\"resultOperationIds\":[],\"nextNodeId\":{\"value\":\"\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_A_J_ACTION\"},\"nodeType\":{\"value\":\"STAT_GATE_BASIC\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_A_J01\"},{\"value\":\"CUE_C01_V3_SOURCE_A_J02\"},{\"value\":\"CUE_C01_V3_SOURCE_A_J03\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[{\"value\":\"GATE_C01_V3_A_BASIC\"}],\"resultOperationIds\":[{\"value\":\"OP_C01_V3_A_ADD_JOB\"},{\"value\":\"OP_C01_V3_A_J_OBSERVE\"}],\"nextNodeId\":{\"value\":\"\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_A_P_ACTION\"},\"nodeType\":{\"value\":\"STAT_GATE_BASIC\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_A_P01\"},{\"value\":\"CUE_C01_V3_SOURCE_A_P02\"},{\"value\":\"CUE_C01_V3_SOURCE_A_P03\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[{\"value\":\"GATE_C01_V3_A_BASIC\"}],\"resultOperationIds\":[{\"value\":\"OP_C01_V3_A_ADD_JOB\"},{\"value\":\"OP_C01_V3_A_P_OBSERVE\"}],\"nextNodeId\":{\"value\":\"\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_B_SETUP\"},\"nodeType\":{\"value\":\"STYLE_CHOICE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_B_SETUP\"}],\"choiceSetId\":{\"value\":\"SET_C01_V3_B_STYLE_JP\"},\"conditionRoutes\":[],\"resultOperationIds\":[],\"nextNodeId\":{\"value\":\"\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_B_J_ACTION\"},\"nodeType\":{\"value\":\"STAT_GATE_BASIC\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_B_J01\"},{\"value\":\"CUE_C01_V3_SOURCE_B_J02\"},{\"value\":\"CUE_C01_V3_SOURCE_B_J03\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[{\"value\":\"GATE_C01_V3_B_BASIC\"}],\"resultOperationIds\":[{\"value\":\"OP_C01_V3_B_ADD_JOB\"},{\"value\":\"OP_C01_V3_B_J_OBSERVE\"}],\"nextNodeId\":{\"value\":\"\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_B_P_ACTION\"},\"nodeType\":{\"value\":\"STAT_GATE_BASIC\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_B_P01\"},{\"value\":\"CUE_C01_V3_SOURCE_B_P02\"},{\"value\":\"CUE_C01_V3_SOURCE_B_P03\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[{\"value\":\"GATE_C01_V3_B_BASIC\"}],\"resultOperationIds\":[{\"value\":\"OP_C01_V3_B_ADD_JOB\"},{\"value\":\"OP_C01_V3_B_P_OBSERVE\"}],\"nextNodeId\":{\"value\":\"\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_C_SETUP\"},\"nodeType\":{\"value\":\"STYLE_CHOICE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_C_SETUP\"}],\"choiceSetId\":{\"value\":\"SET_C01_V3_C_STYLE_JP\"},\"conditionRoutes\":[],\"resultOperationIds\":[],\"nextNodeId\":{\"value\":\"\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_C_J_ACTION\"},\"nodeType\":{\"value\":\"SCENE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_C_J01\"},{\"value\":\"CUE_C01_V3_SOURCE_C_J02\"},{\"value\":\"CUE_C01_V3_SOURCE_C_J03\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[{\"value\":\"OP_C01_V3_C_ADD_JOB\"},{\"value\":\"OP_C01_V3_C_J_OBSERVE\"}],\"nextNodeId\":{\"value\":\"N_C01_V3_C_RESULT_BASE\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_C_P_EXCHANGE\"},\"nodeType\":{\"value\":\"SCENE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_C_P01\"},{\"value\":\"CUE_C01_V3_SOURCE_C_P02\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[{\"value\":\"OP_C01_V3_C_ADD_JOB\"},{\"value\":\"OP_C01_V3_C_P_OBSERVE\"}],\"nextNodeId\":{\"value\":\"N_C01_V3_C_P_ADJUST\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_C_P_ADJUST\"},\"nodeType\":{\"value\":\"SCENE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_C_P03\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[],\"nextNodeId\":{\"value\":\"N_C01_V3_C_RESULT_BASE\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_D_SETUP\"},\"nodeType\":{\"value\":\"STYLE_CHOICE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_D_SETUP\"}],\"choiceSetId\":{\"value\":\"SET_C01_V3_D_STYLE_JP\"},\"conditionRoutes\":[],\"resultOperationIds\":[],\"nextNodeId\":{\"value\":\"\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_D_J_RELAY\"},\"nodeType\":{\"value\":\"SCENE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_D_J01\"},{\"value\":\"CUE_C01_V3_SOURCE_D_J02\"},{\"value\":\"CUE_C01_V3_SOURCE_D_J03\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[{\"value\":\"OP_C01_V3_D_ADD_JOB\"},{\"value\":\"OP_C01_V3_D_J_OBSERVE\"}],\"nextNodeId\":{\"value\":\"N_C01_V3_D_RESULT_BASE\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_D_P_FIRST_MESSAGE\"},\"nodeType\":{\"value\":\"SCENE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_D_P01\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[{\"value\":\"OP_C01_V3_D_ADD_JOB\"},{\"value\":\"OP_C01_V3_D_P_OBSERVE\"}],\"nextNodeId\":{\"value\":\"N_C01_V3_D_P_NEW_ARRIVAL\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_D_P_NEW_ARRIVAL\"},\"nodeType\":{\"value\":\"SCENE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_D_P02\"},{\"value\":\"CUE_C01_V3_SOURCE_D_P03\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[],\"nextNodeId\":{\"value\":\"N_C01_V3_D_RESULT_BASE\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_A_FIRST_RESULT_AND_DISCOVERY\"},\"nodeType\":{\"value\":\"STAT_GATE_DEEP\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[{\"value\":\"GATE_C01_V3_A_DEEP\"}],\"resultOperationIds\":[],\"nextNodeId\":{\"value\":\"\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_A_RESULT_BASE\"},\"nodeType\":{\"value\":\"RESULT\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[{\"value\":\"OP_C01_V3_OUTCOME_A_BASE\"}],\"nextNodeId\":{\"value\":\"N_C01_V3_WORLD_HANDOFF\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_A_RESULT_BASIC\"},\"nodeType\":{\"value\":\"RESULT\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[{\"value\":\"OP_C01_V3_OUTCOME_A_BASIC\"}],\"nextNodeId\":{\"value\":\"N_C01_V3_WORLD_HANDOFF\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_A_RESULT_DEEP\"},\"nodeType\":{\"value\":\"RESULT\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[{\"value\":\"OP_C01_V3_OUTCOME_A_DEEP\"}],\"nextNodeId\":{\"value\":\"N_C01_V3_WORLD_HANDOFF\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_B_RESULT_BASE\"},\"nodeType\":{\"value\":\"RESULT\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_B_BASE01\"},{\"value\":\"CUE_C01_V3_SOURCE_B_BASE02\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[{\"value\":\"OP_C01_V3_OUTCOME_B_BASE\"}],\"nextNodeId\":{\"value\":\"N_C01_V3_WORLD_HANDOFF\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_B_RESULT_BASIC\"},\"nodeType\":{\"value\":\"RESULT\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_B_BASIC01\"},{\"value\":\"CUE_C01_V3_SOURCE_B_BASIC02\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[{\"value\":\"OP_C01_V3_OUTCOME_B_BASIC\"}],\"nextNodeId\":{\"value\":\"N_C01_V3_WORLD_HANDOFF\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_C_RESULT_BASE\"},\"nodeType\":{\"value\":\"RESULT\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_C_BASE01\"},{\"value\":\"CUE_C01_V3_SOURCE_C_BASE02\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[{\"value\":\"OP_C01_V3_OUTCOME_C_BASE\"}],\"nextNodeId\":{\"value\":\"N_C01_V3_WORLD_HANDOFF\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_D_RESULT_BASE\"},\"nodeType\":{\"value\":\"RESULT\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_D_BASE01\"},{\"value\":\"CUE_C01_V3_SOURCE_D_BASE02\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[{\"value\":\"OP_C01_V3_OUTCOME_D_BASE\"}],\"nextNodeId\":{\"value\":\"N_C01_V3_WORLD_HANDOFF\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_WORLD_HANDOFF\"},\"nodeType\":{\"value\":\"SCENE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_H01\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[],\"nextNodeId\":{\"value\":\"N_C01_V3_NAME_ASK\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_NAME_KNOWN\"},\"nodeType\":{\"value\":\"SCENE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_NAME_K01\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[{\"value\":\"OP_C01_V3_NAME_MEMORY\"},{\"value\":\"OP_C01_V3_NAME_LOCAL\"}],\"nextNodeId\":{\"value\":\"N_C01_V3_CLOSE_FRIEND_EXIT\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_NAME_ASK\"},\"nodeType\":{\"value\":\"SCENE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_NAME_A01\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[],\"nextNodeId\":{\"value\":\"N_C01_V3_NAME_INTRODUCTION\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_NAME_INTRODUCTION\"},\"nodeType\":{\"value\":\"SCENE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_NAME_A02\"},{\"value\":\"CUE_C01_V3_SOURCE_NAME_A03\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[{\"value\":\"OP_C01_V3_NAME_MEMORY\"},{\"value\":\"OP_C01_V3_NAME_LOCAL\"}],\"nextNodeId\":{\"value\":\"N_C01_V3_CLOSE_FRIEND_EXIT\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_CLOSE_FRIEND_EXIT\"},\"nodeType\":{\"value\":\"SCENE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_END01\"},{\"value\":\"CUE_C01_V3_SOURCE_END02\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[],\"nextNodeId\":{\"value\":\"N_C01_V3_CLOSE_NAME_ECHO\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_CLOSE_NAME_ECHO\"},\"nodeType\":{\"value\":\"SCENE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[{\"value\":\"CUE_C01_V3_SOURCE_END03\"}],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[],\"nextNodeId\":{\"value\":\"N_C01_V3_COMPLETE\"},\"presentationMode\":\"ACTION_CARD\"},{\"nodeId\":{\"value\":\"N_C01_V3_COMPLETE\"},\"nodeType\":{\"value\":\"COMPLETE\"},\"sceneLocationId\":{\"value\":\"LOC_OUTER_WATERWAY_CROSSING\"},\"dialogueBlockId\":{\"value\":\"\"},\"sceneCueIds\":[],\"choiceSetId\":{\"value\":\"\"},\"conditionRoutes\":[],\"resultOperationIds\":[],\"nextNodeId\":{\"value\":\"\"},\"presentationMode\":\"ACTION_CARD\"}],\"responsibilityChoiceSets\":[{\"choiceSetId\":{\"value\":\"SET_C01_V3_RESP\"},\"options\":[{\"choiceId\":{\"value\":\"CHO_C01_V3_RESP_A\"},\"branchId\":\"A\",\"displayTextKey\":{\"value\":\"CHO_C01_V3_RESP_A\"},\"jobId\":{\"value\":\"JOB_ARTISAN\"},\"nextNodeId\":{\"value\":\"N_C01_V3_A_SETUP\"}},{\"choiceId\":{\"value\":\"CHO_C01_V3_RESP_B\"},\"branchId\":\"B\",\"displayTextKey\":{\"value\":\"CHO_C01_V3_RESP_B\"},\"jobId\":{\"value\":\"JOB_GUARDIAN\"},\"nextNodeId\":{\"value\":\"N_C01_V3_B_SETUP\"}},{\"choiceId\":{\"value\":\"CHO_C01_V3_RESP_C\"},\"branchId\":\"C\",\"displayTextKey\":{\"value\":\"CHO_C01_V3_RESP_C\"},\"jobId\":{\"value\":\"JOB_TRADER\"},\"nextNodeId\":{\"value\":\"N_C01_V3_C_SETUP\"}},{\"choiceId\":{\"value\":\"CHO_C01_V3_RESP_D\"},\"branchId\":\"D\",\"displayTextKey\":{\"value\":\"CHO_C01_V3_RESP_D\"},\"jobId\":{\"value\":\"JOB_MESSENGER\"},\"nextNodeId\":{\"value\":\"N_C01_V3_D_SETUP\"}}]}],\"styleChoiceSets\":[{\"choiceSetId\":{\"value\":\"SET_C01_V3_A_STYLE_JP\"},\"branchId\":\"A\",\"axis\":{\"value\":\"AXIS_JP\"},\"fitness\":3,\"optionLeft\":{\"choiceId\":{\"value\":\"CHO_C01_V3_A_J\"},\"displayTextKey\":{\"value\":\"CHO_C01_V3_A_J\"},\"actionDescriptionKey\":{\"value\":\"\"},\"styleSide\":{\"value\":\"STYLE_J\"},\"nextNodeId\":{\"value\":\"N_C01_V3_A_J_ACTION\"}},\"optionRight\":{\"choiceId\":{\"value\":\"CHO_C01_V3_A_P\"},\"displayTextKey\":{\"value\":\"CHO_C01_V3_A_P\"},\"actionDescriptionKey\":{\"value\":\"\"},\"styleSide\":{\"value\":\"STYLE_P\"},\"nextNodeId\":{\"value\":\"N_C01_V3_A_P_ACTION\"}}},{\"choiceSetId\":{\"value\":\"SET_C01_V3_B_STYLE_JP\"},\"branchId\":\"B\",\"axis\":{\"value\":\"AXIS_JP\"},\"fitness\":3,\"optionLeft\":{\"choiceId\":{\"value\":\"CHO_C01_V3_B_J\"},\"displayTextKey\":{\"value\":\"CHO_C01_V3_B_J\"},\"actionDescriptionKey\":{\"value\":\"\"},\"styleSide\":{\"value\":\"STYLE_J\"},\"nextNodeId\":{\"value\":\"N_C01_V3_B_J_ACTION\"}},\"optionRight\":{\"choiceId\":{\"value\":\"CHO_C01_V3_B_P\"},\"displayTextKey\":{\"value\":\"CHO_C01_V3_B_P\"},\"actionDescriptionKey\":{\"value\":\"\"},\"styleSide\":{\"value\":\"STYLE_P\"},\"nextNodeId\":{\"value\":\"N_C01_V3_B_P_ACTION\"}}},{\"choiceSetId\":{\"value\":\"SET_C01_V3_C_STYLE_JP\"},\"branchId\":\"C\",\"axis\":{\"value\":\"AXIS_JP\"},\"fitness\":3,\"optionLeft\":{\"choiceId\":{\"value\":\"CHO_C01_V3_C_J\"},\"displayTextKey\":{\"value\":\"CHO_C01_V3_C_J\"},\"actionDescriptionKey\":{\"value\":\"\"},\"styleSide\":{\"value\":\"STYLE_J\"},\"nextNodeId\":{\"value\":\"N_C01_V3_C_J_ACTION\"}},\"optionRight\":{\"choiceId\":{\"value\":\"CHO_C01_V3_C_P\"},\"displayTextKey\":{\"value\":\"CHO_C01_V3_C_P\"},\"actionDescriptionKey\":{\"value\":\"\"},\"styleSide\":{\"value\":\"STYLE_P\"},\"nextNodeId\":{\"value\":\"N_C01_V3_C_P_EXCHANGE\"}}},{\"choiceSetId\":{\"value\":\"SET_C01_V3_D_STYLE_JP\"},\"branchId\":\"D\",\"axis\":{\"value\":\"AXIS_JP\"},\"fitness\":3,\"optionLeft\":{\"choiceId\":{\"value\":\"CHO_C01_V3_D_J\"},\"displayTextKey\":{\"value\":\"CHO_C01_V3_D_J\"},\"actionDescriptionKey\":{\"value\":\"\"},\"styleSide\":{\"value\":\"STYLE_J\"},\"nextNodeId\":{\"value\":\"N_C01_V3_D_J_RELAY\"}},\"optionRight\":{\"choiceId\":{\"value\":\"CHO_C01_V3_D_P\"},\"displayTextKey\":{\"value\":\"CHO_C01_V3_D_P\"},\"actionDescriptionKey\":{\"value\":\"\"},\"styleSide\":{\"value\":\"STYLE_P\"},\"nextNodeId\":{\"value\":\"N_C01_V3_D_P_FIRST_MESSAGE\"}}}],\"statGates\":[{\"gateId\":{\"value\":\"GATE_C01_V3_A_BASIC\"},\"stage\":{\"value\":\"BASIC\"},\"statId\":{\"value\":\"STAT_CRAFT\"},\"requiredValue\":16,\"displayWhenLocked\":true,\"publicRequirementTextKey\":{\"value\":\"GATE_C01_V3_A_BASIC\"},\"enabledNextNodeId\":{\"value\":\"N_C01_V3_A_FIRST_RESULT_AND_DISCOVERY\"},\"lockedNextNodeId\":{\"value\":\"N_C01_V3_A_RESULT_BASE\"}},{\"gateId\":{\"value\":\"GATE_C01_V3_A_DEEP\"},\"stage\":{\"value\":\"DEEP\"},\"statId\":{\"value\":\"STAT_CRAFT\"},\"requiredValue\":28,\"displayWhenLocked\":true,\"publicRequirementTextKey\":{\"value\":\"GATE_C01_V3_A_DEEP\"},\"enabledNextNodeId\":{\"value\":\"N_C01_V3_A_RESULT_DEEP\"},\"lockedNextNodeId\":{\"value\":\"N_C01_V3_A_RESULT_BASIC\"}},{\"gateId\":{\"value\":\"GATE_C01_V3_B_BASIC\"},\"stage\":{\"value\":\"BASIC\"},\"statId\":{\"value\":\"STAT_STAMINA\"},\"requiredValue\":16,\"displayWhenLocked\":true,\"publicRequirementTextKey\":{\"value\":\"GATE_C01_V3_B_BASIC\"},\"enabledNextNodeId\":{\"value\":\"N_C01_V3_B_RESULT_BASIC\"},\"lockedNextNodeId\":{\"value\":\"N_C01_V3_B_RESULT_BASE\"}}],\"resultOperations\":[{\"operationId\":{\"value\":\"OP_C01_V3_A_ADD_JOB\"},\"type\":{\"value\":\"ADD_JOB_SELECTION\"},\"key\":{\"value\":\"JOB_ARTISAN\"},\"value\":\"\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"CHO_C01_V3_RESP_A\"}},{\"operationId\":{\"value\":\"OP_C01_V3_A_J_OBSERVE\"},\"type\":{\"value\":\"ADD_STYLE_OBSERVATION\"},\"key\":{\"value\":\"AXIS_JP\"},\"value\":\"STYLE_J\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"CHO_C01_V3_A_J\"}},{\"operationId\":{\"value\":\"OP_C01_V3_A_P_OBSERVE\"},\"type\":{\"value\":\"ADD_STYLE_OBSERVATION\"},\"key\":{\"value\":\"AXIS_JP\"},\"value\":\"STYLE_P\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"CHO_C01_V3_A_P\"}},{\"operationId\":{\"value\":\"OP_C01_V3_B_ADD_JOB\"},\"type\":{\"value\":\"ADD_JOB_SELECTION\"},\"key\":{\"value\":\"JOB_GUARDIAN\"},\"value\":\"\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"CHO_C01_V3_RESP_B\"}},{\"operationId\":{\"value\":\"OP_C01_V3_B_J_OBSERVE\"},\"type\":{\"value\":\"ADD_STYLE_OBSERVATION\"},\"key\":{\"value\":\"AXIS_JP\"},\"value\":\"STYLE_J\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"CHO_C01_V3_B_J\"}},{\"operationId\":{\"value\":\"OP_C01_V3_B_P_OBSERVE\"},\"type\":{\"value\":\"ADD_STYLE_OBSERVATION\"},\"key\":{\"value\":\"AXIS_JP\"},\"value\":\"STYLE_P\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"CHO_C01_V3_B_P\"}},{\"operationId\":{\"value\":\"OP_C01_V3_C_ADD_JOB\"},\"type\":{\"value\":\"ADD_JOB_SELECTION\"},\"key\":{\"value\":\"JOB_TRADER\"},\"value\":\"\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"CHO_C01_V3_RESP_C\"}},{\"operationId\":{\"value\":\"OP_C01_V3_C_J_OBSERVE\"},\"type\":{\"value\":\"ADD_STYLE_OBSERVATION\"},\"key\":{\"value\":\"AXIS_JP\"},\"value\":\"STYLE_J\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"CHO_C01_V3_C_J\"}},{\"operationId\":{\"value\":\"OP_C01_V3_C_P_OBSERVE\"},\"type\":{\"value\":\"ADD_STYLE_OBSERVATION\"},\"key\":{\"value\":\"AXIS_JP\"},\"value\":\"STYLE_P\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"CHO_C01_V3_C_P\"}},{\"operationId\":{\"value\":\"OP_C01_V3_D_ADD_JOB\"},\"type\":{\"value\":\"ADD_JOB_SELECTION\"},\"key\":{\"value\":\"JOB_MESSENGER\"},\"value\":\"\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"CHO_C01_V3_RESP_D\"}},{\"operationId\":{\"value\":\"OP_C01_V3_D_J_OBSERVE\"},\"type\":{\"value\":\"ADD_STYLE_OBSERVATION\"},\"key\":{\"value\":\"AXIS_JP\"},\"value\":\"STYLE_J\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"CHO_C01_V3_D_J\"}},{\"operationId\":{\"value\":\"OP_C01_V3_D_P_OBSERVE\"},\"type\":{\"value\":\"ADD_STYLE_OBSERVATION\"},\"key\":{\"value\":\"AXIS_JP\"},\"value\":\"STYLE_P\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"CHO_C01_V3_D_P\"}},{\"operationId\":{\"value\":\"OP_C01_V3_OUTCOME_A_BASE\"},\"type\":{\"value\":\"SET_MEMORY_TAG\"},\"key\":{\"value\":\"MEM_C01_V3_OUTCOME_A_BASE\"},\"value\":\"true\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"\"}},{\"operationId\":{\"value\":\"OP_C01_V3_OUTCOME_A_BASIC\"},\"type\":{\"value\":\"SET_MEMORY_TAG\"},\"key\":{\"value\":\"MEM_C01_V3_OUTCOME_A_BASIC\"},\"value\":\"true\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"\"}},{\"operationId\":{\"value\":\"OP_C01_V3_OUTCOME_A_DEEP\"},\"type\":{\"value\":\"SET_MEMORY_TAG\"},\"key\":{\"value\":\"MEM_C01_V3_OUTCOME_A_DEEP\"},\"value\":\"true\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"\"}},{\"operationId\":{\"value\":\"OP_C01_V3_OUTCOME_B_BASE\"},\"type\":{\"value\":\"SET_MEMORY_TAG\"},\"key\":{\"value\":\"MEM_C01_V3_OUTCOME_B_BASE\"},\"value\":\"true\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"\"}},{\"operationId\":{\"value\":\"OP_C01_V3_OUTCOME_B_BASIC\"},\"type\":{\"value\":\"SET_MEMORY_TAG\"},\"key\":{\"value\":\"MEM_C01_V3_OUTCOME_B_BASIC\"},\"value\":\"true\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"\"}},{\"operationId\":{\"value\":\"OP_C01_V3_OUTCOME_C_BASE\"},\"type\":{\"value\":\"SET_MEMORY_TAG\"},\"key\":{\"value\":\"MEM_C01_V3_OUTCOME_C_BASE\"},\"value\":\"true\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"\"}},{\"operationId\":{\"value\":\"OP_C01_V3_OUTCOME_D_BASE\"},\"type\":{\"value\":\"SET_MEMORY_TAG\"},\"key\":{\"value\":\"MEM_C01_V3_OUTCOME_D_BASE\"},\"value\":\"true\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"\"}},{\"operationId\":{\"value\":\"OP_C01_V3_NAME_MEMORY\"},\"type\":{\"value\":\"SET_NPC_MEMORY_TAG\"},\"key\":{\"value\":\"NPC_COACHMAN\"},\"value\":\"MEM_NPC_COACHMAN_C01_V3_NAME_EXCHANGED\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"\"}},{\"operationId\":{\"value\":\"OP_C01_V3_NAME_LOCAL\"},\"type\":{\"value\":\"SET_MEMORY_TAG\"},\"key\":{\"value\":\"MEM_C01_NAME_RECOGNIZED_LOCAL\"},\"value\":\"true\",\"sourceEventId\":{\"value\":\"EV_CORE_C01\"},\"sourceChoiceId\":{\"value\":\"\"}}],\"dialoguePresentationBlocks\":[{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_OPEN_WATER\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_OPEN_WATER\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.\"},{\"speakerId\":{\"value\":\"FRIEND_TIMOTHY\"},\"speakerLabel\":\"디모데\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"비는 그쳤는데 물은 아직 많네.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_OPEN_DEBORAH\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_OPEN_DEBORAH\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"FRIEND_DEBORAH\"},\"speakerLabel\":\"드보라\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"그러니까 가장자리로 가지 마.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_OPEN_FRIEND_JOKE\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_OPEN_FRIEND_JOKE\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"FRIEND_URIYA\"},\"speakerLabel\":\"우리야\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"역시 디모데, 평범한 길로는 안간다 이거야?\"},{\"speakerId\":{\"value\":\"FRIEND_TIMOTHY\"},\"speakerLabel\":\"디모데\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"나 아직 아무 데도 안 갔거든.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_OPEN_INCIDENT\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_OPEN_INCIDENT\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.\"},{\"speakerId\":{\"value\":\"NPC_COACHMAN\"},\"speakerLabel\":\"가이오\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_OPEN_NEEDS\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_OPEN_NEEDS\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"NPC_COACHMAN\"},\"speakerLabel\":\"가이오\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_A_SETUP\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_A_SETUP\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"FRIEND_TIMOTHY\"},\"speakerLabel\":\"디모데\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"여기서 손은 닿아.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_A_J_ACTION\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_A_J_ACTION\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"나는 정해 둔 순서대로 막힌 곳을 열었다. 물이 제 물길로 돌아갔다.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_A_P_ACTION\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_A_P_ACTION\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"한 곳을 풀자 물이 다른 틈을 밀었다. 나는 그 흐름을 보며 막힌 곳을 이어 열었다.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_B_SETUP\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_B_SETUP\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"FRIEND_URIYA\"},\"speakerLabel\":\"우리야\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"사람들은 안쪽으로 돌렸어. 여기만 더 쓸리지 않게 받치자.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_B_J_ACTION\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_B_J_ACTION\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"먼저 정한 선을 따라 받침과 표시를 놓았다. 길을 걷는 사람들이 안쪽으로 돌아갔다.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_B_P_ACTION\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_B_P_ACTION\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"한 곳을 받친 뒤 옆으로 흐르는 흙을 살폈다. 받침을 조금 옮기며 표시를 이어 갔다.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_C_SETUP\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_C_SETUP\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"NPC_COACHMAN\"},\"speakerLabel\":\"가이오\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"저쪽엔 밧줄하고 널빤지. 아래 밭엔 씨앗. 들고 갈 만큼씩 나눠 줘.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_C_J_ACTION\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_C_J_ACTION\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"PLAYER\"},\"speakerLabel\":\"[PLAYER_NAME]\",\"displayRole\":\"PLAYER_DIALOGUE\",\"text\":\"밧줄, 널빤지, 씨앗 순서로 보낼게. 여기서 하나씩 받아 주세요.\"},{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"묶음을 차례로 건네자, 기다리던 손이 하나씩 제 일을 찾아갔다.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_C_P_EXCHANGE\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_C_P_EXCHANGE\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"PLAYER\"},\"speakerLabel\":\"[PLAYER_NAME]\",\"displayRole\":\"PLAYER_DIALOGUE\",\"text\":\"밧줄부터 보낼게요. 받아 보시고 다음에 필요한 걸 말해 주세요.\"},{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"주민\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"이만하면 돼요. 널빤지는 이쪽으로, 씨앗은 옆 분께 주세요.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_C_P_ADJUST\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_C_P_ADJUST\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"나는 물자를 받은 자리와 빈 손을 보며 다음 묶음을 맞춰 보냈다.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_D_SETUP\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_D_SETUP\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"FRIEND_TIMOTHY\"},\"speakerLabel\":\"디모데\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"안쪽으론 걸어갈 수 있어. 수레는 마른 데서 기다려야 해. 언제 열릴지는 아직 몰라.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_D_J_RELAY\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_D_J_RELAY\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"PLAYER\"},\"speakerLabel\":\"[PLAYER_NAME]\",\"displayRole\":\"PLAYER_DIALOGUE\",\"text\":\"수레는 저 마른 자리에서 기다려 주세요. 걸어가는 분은 안쪽으로요. 다시 열릴 시간은 아직 몰라요.\"},{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"마부\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"알겠어요. 수레는 여기, 걸어갈 분은 안쪽! 뒤에도 전할게요.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_D_P_FIRST_MESSAGE\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_D_P_FIRST_MESSAGE\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"PLAYER\"},\"speakerLabel\":\"[PLAYER_NAME]\",\"displayRole\":\"PLAYER_DIALOGUE\",\"text\":\"수레는 여기서 잠깐만요. 걸어가는 분은 안쪽 길로 갈 수 있어요. 다시 열릴 시간은 아직 몰라요.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_D_P_NEW_ARRIVAL\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_D_P_NEW_ARRIVAL\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"마부\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"뒤 수레도 도착했네요. 같은 데서 기다리면 되죠?\"},{\"speakerId\":{\"value\":\"PLAYER\"},\"speakerLabel\":\"[PLAYER_NAME]\",\"displayRole\":\"PLAYER_DIALOGUE\",\"text\":\"네, 저 마른 데에 이어 서면 돼요. 뒤에도 같은 말을 전해 주세요.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_A_FIRST_RESULT_AND_DISCOVERY\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_A_FIRST_RESULT_AND_DISCOVERY\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"나는 받침에 지렛대를 대고 걸린 힘을 풀었다. 굵은 가지가 빠지며 물목이 시원하게 열렸다.\"},{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"가지 아래에 가려져 있던 핀과 가이드의 걸림이 드러났다.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_A_RESULT_BASE\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_A_RESULT_BASE\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"움직이지 않는 굵은 가지에는 표시를 남겼다.\"},{\"speakerId\":{\"value\":\"NPC_COACHMAN\"},\"speakerLabel\":\"가이오\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"물이 제 길로 가네. 큰 가지는 사람 불러서 보자.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_A_RESULT_BASIC\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_A_RESULT_BASIC\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"NPC_COACHMAN\"},\"speakerLabel\":\"가이오\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"좋아. 남은 건 점검 맡기자.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_A_RESULT_DEEP\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_A_RESULT_DEEP\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"기존 핀을 맞췄다. 수문을 열었다 닫자, 걸리던 손잡이가 부드럽게 돌아왔다.\"},{\"speakerId\":{\"value\":\"NPC_COACHMAN\"},\"speakerLabel\":\"가이오\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"손잡이까지 돌아오네. 다음에 물 조절할 사람이 한결 편하겠어.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_B_RESULT_BASE\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_B_RESULT_BASE\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"길가의 흙이 더는 쓸려가지 않았다. 주민들은 표시 안쪽으로 짐을 들고 건넜다.\"},{\"speakerId\":{\"value\":\"NPC_COACHMAN\"},\"speakerLabel\":\"가이오\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"사람들 발 디딜 곳은 지켰네. 수레는 여기서 기다릴게.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_B_RESULT_BASIC\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_B_RESULT_BASIC\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"나는 들돌 하나를 옮겨 같은 밑부분을 더 받쳤다. 흙을 누르던 작은 받침도 제자리에 남았다.\"},{\"speakerId\":{\"value\":\"NPC_COACHMAN\"},\"speakerLabel\":\"가이오\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"밑에 돌도 하나 더 댔네. 오늘 수레는 저 선 넘지 않을게.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_C_RESULT_BASE\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_C_RESULT_BASE\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"수레가 멈춘 자리에서 짐은 다시 움직였다. 씨앗 자루를 실은 작은 손수레가 밭 쪽으로 내려갔다.\"},{\"speakerId\":{\"value\":\"NPC_COACHMAN\"},\"speakerLabel\":\"가이오\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"수레는 못 가도 짐은 갔네. 받는 사람들 오늘은 빈손으로 안 기다리겠어.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_D_RESULT_BASE\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_D_RESULT_BASE\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"수레는 젖은 길 앞에서 멈췄다. 걷는 사람들은 안쪽으로 지나갔고, 같은 말이 다음 수레에도 전해졌다.\"},{\"speakerId\":{\"value\":\"NPC_COACHMAN\"},\"speakerLabel\":\"가이오\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"뒤 수레도 멈췄네. 말들이 젖은 데로 안 들어와서 다행이야.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_WORLD_HANDOFF\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_WORLD_HANDOFF\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_NAME_KNOWN\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_NAME_KNOWN\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"NPC_COACHMAN\"},\"speakerLabel\":\"가이오\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_NAME_ASK\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_NAME_ASK\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"NPC_COACHMAN\"},\"speakerLabel\":\"가이오\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_NAME_INTRODUCTION\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_NAME_INTRODUCTION\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"PLAYER\"},\"speakerLabel\":\"[PLAYER_NAME]\",\"displayRole\":\"PLAYER_DIALOGUE\",\"text\":\"[PLAYER_NAME]요.\"},{\"speakerId\":{\"value\":\"NPC_COACHMAN\"},\"speakerLabel\":\"가이오\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"[PLAYER_NAME]. 그래, 이제 기억할게.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_CLOSE_FRIEND_EXIT\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_CLOSE_FRIEND_EXIT\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"FRIEND_TIMOTHY\"},\"speakerLabel\":\"디모데\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"가자. 여기서 더 서 있으면 우리도 길 막겠다.\"},{\"speakerId\":{\"value\":\"FRIEND_URIYA\"},\"speakerLabel\":\"우리야\",\"displayRole\":\"NPC_DIALOGUE\",\"text\":\"그건 맞아.\"}]}],\"allowNarrationGrouping\":false},{\"dialogueBlockId\":{\"value\":\"\"},\"sourceNodeId\":{\"value\":\"N_C01_V3_CLOSE_NAME_ECHO\"},\"variants\":[{\"variantId\":{\"value\":\"DLG_C01_V3_CLOSE_NAME_ECHO\"},\"priority\":0,\"conditionType\":\"ALWAYS\",\"conditionKey\":{\"value\":\"\"},\"conditionValue\":\"\",\"secondaryConditionType\":\"\",\"secondaryConditionKey\":{\"value\":\"\"},\"secondaryConditionValue\":\"\",\"fallback\":true,\"lines\":[{\"speakerId\":{\"value\":\"\"},\"speakerLabel\":\"\",\"displayRole\":\"NARRATION\",\"text\":\"가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.\"}]}],\"allowNarrationGrouping\":false}],\"presentationTexts\":[{\"sourceId\":{\"value\":\"CHO_C01_V3_RESP_A\"},\"text\":\"막힌 물길을 뚫는다\"},{\"sourceId\":{\"value\":\"CHO_C01_V3_A_J\"},\"text\":\"풀 순서를 정해 차례로 손본다\"},{\"sourceId\":{\"value\":\"CHO_C01_V3_A_P\"},\"text\":\"한 곳을 풀고 물을 보며 이어간다\"},{\"sourceId\":{\"value\":\"CHO_C01_V3_RESP_B\"},\"text\":\"무너지는 길을 받친다\"},{\"sourceId\":{\"value\":\"CHO_C01_V3_B_J\"},\"text\":\"받칠 범위를 정해 차례로 놓는다\"},{\"sourceId\":{\"value\":\"CHO_C01_V3_B_P\"},\"text\":\"한 곳을 받치고 상태를 보며 잇는다\"},{\"sourceId\":{\"value\":\"CHO_C01_V3_RESP_C\"},\"text\":\"필요한 짐을 나눠 보낸다\"},{\"sourceId\":{\"value\":\"CHO_C01_V3_C_J\"},\"text\":\"보낼 묶음과 순서를 먼저 정한다\"},{\"sourceId\":{\"value\":\"CHO_C01_V3_C_P\"},\"text\":\"첫 묶음을 보내고 다음 것을 맞춘다\"},{\"sourceId\":{\"value\":\"CHO_C01_V3_RESP_D\"},\"text\":\"들어오는 수레에 길을 알린다\"},{\"sourceId\":{\"value\":\"CHO_C01_V3_D_J\"},\"text\":\"알릴 순서와 대기 자리를 정한다\"},{\"sourceId\":{\"value\":\"CHO_C01_V3_D_P\"},\"text\":\"첫 수레를 세우고 자리부터 맞춘다\"},{\"sourceId\":{\"value\":\"GATE_C01_V3_A_BASIC\"},\"text\":\"[재주16] 지렛대로 굵은 가지를 빼낸다.\"},{\"sourceId\":{\"value\":\"N_C01_V3_A_RESULT_BASE\"},\"text\":\"남은 가지에 표시를 남기고 마무리한다.\"},{\"sourceId\":{\"value\":\"GATE_C01_V3_A_DEEP\"},\"text\":\"[재주28] 기존 핀과 가이드를 맞춘다.\"},{\"sourceId\":{\"value\":\"N_C01_V3_A_RESULT_BASIC\"},\"text\":\"가지가 빠졌으니 여기서 마무리한다.\"},{\"sourceId\":{\"value\":\"GATE_C01_V3_B_BASIC\"},\"text\":\"[체력16] 들돌을 옮겨 밑부분을 더 받친다.\"},{\"sourceId\":{\"value\":\"N_C01_V3_B_RESULT_BASE\"},\"text\":\"받침과 표시를 두고 마무리한다.\"}],\"completionPayloads\":[{\"sourceResultNodeId\":{\"value\":\"N_C01_V3_A_RESULT_BASE\"},\"resultStateId\":{\"value\":\"RES_C01_V3_A_BASE\"},\"statVariantId\":{\"value\":\"\"},\"notableMemoryTagIds\":[{\"value\":\"MEM_C01_V3_OUTCOME_A_BASE\"},{\"value\":\"MEM_C01_NAME_RECOGNIZED_LOCAL\"}],\"storyRevealIds\":[],\"npcMemoryOperationId\":{\"value\":\"OP_C01_V3_BRANCH_MEMORY_A_BASE\"},\"npcMemoryNpcId\":{\"value\":\"NPC_COACHMAN\"},\"npcMemoryTagId\":{\"value\":\"MEM_NPC_COACHMAN_C01_V3_A_BASE\"}},{\"sourceResultNodeId\":{\"value\":\"N_C01_V3_A_RESULT_BASIC\"},\"resultStateId\":{\"value\":\"RES_C01_V3_A_BASIC\"},\"statVariantId\":{\"value\":\"RES_C01_V3_A_BASIC\"},\"notableMemoryTagIds\":[{\"value\":\"MEM_C01_V3_OUTCOME_A_BASIC\"},{\"value\":\"MEM_C01_NAME_RECOGNIZED_LOCAL\"}],\"storyRevealIds\":[],\"npcMemoryOperationId\":{\"value\":\"OP_C01_V3_BRANCH_MEMORY_A_BASIC\"},\"npcMemoryNpcId\":{\"value\":\"NPC_COACHMAN\"},\"npcMemoryTagId\":{\"value\":\"MEM_NPC_COACHMAN_C01_V3_A_BASIC\"}},{\"sourceResultNodeId\":{\"value\":\"N_C01_V3_A_RESULT_DEEP\"},\"resultStateId\":{\"value\":\"RES_C01_V3_A_DEEP\"},\"statVariantId\":{\"value\":\"RES_C01_V3_A_DEEP\"},\"notableMemoryTagIds\":[{\"value\":\"MEM_C01_V3_OUTCOME_A_DEEP\"},{\"value\":\"MEM_C01_NAME_RECOGNIZED_LOCAL\"}],\"storyRevealIds\":[],\"npcMemoryOperationId\":{\"value\":\"OP_C01_V3_BRANCH_MEMORY_A_DEEP\"},\"npcMemoryNpcId\":{\"value\":\"NPC_COACHMAN\"},\"npcMemoryTagId\":{\"value\":\"MEM_NPC_COACHMAN_C01_V3_A_DEEP\"}},{\"sourceResultNodeId\":{\"value\":\"N_C01_V3_B_RESULT_BASE\"},\"resultStateId\":{\"value\":\"RES_C01_V3_B_BASE\"},\"statVariantId\":{\"value\":\"\"},\"notableMemoryTagIds\":[{\"value\":\"MEM_C01_V3_OUTCOME_B_BASE\"},{\"value\":\"MEM_C01_NAME_RECOGNIZED_LOCAL\"}],\"storyRevealIds\":[],\"npcMemoryOperationId\":{\"value\":\"OP_C01_V3_BRANCH_MEMORY_B_BASE\"},\"npcMemoryNpcId\":{\"value\":\"NPC_COACHMAN\"},\"npcMemoryTagId\":{\"value\":\"MEM_NPC_COACHMAN_C01_V3_B_BASE\"}},{\"sourceResultNodeId\":{\"value\":\"N_C01_V3_B_RESULT_BASIC\"},\"resultStateId\":{\"value\":\"RES_C01_V3_B_BASIC\"},\"statVariantId\":{\"value\":\"RES_C01_V3_B_BASIC\"},\"notableMemoryTagIds\":[{\"value\":\"MEM_C01_V3_OUTCOME_B_BASIC\"},{\"value\":\"MEM_C01_NAME_RECOGNIZED_LOCAL\"}],\"storyRevealIds\":[],\"npcMemoryOperationId\":{\"value\":\"OP_C01_V3_BRANCH_MEMORY_B_BASIC\"},\"npcMemoryNpcId\":{\"value\":\"NPC_COACHMAN\"},\"npcMemoryTagId\":{\"value\":\"MEM_NPC_COACHMAN_C01_V3_B_BASIC\"}},{\"sourceResultNodeId\":{\"value\":\"N_C01_V3_C_RESULT_BASE\"},\"resultStateId\":{\"value\":\"RES_C01_V3_C_BASE\"},\"statVariantId\":{\"value\":\"\"},\"notableMemoryTagIds\":[{\"value\":\"MEM_C01_V3_OUTCOME_C_BASE\"},{\"value\":\"MEM_C01_NAME_RECOGNIZED_LOCAL\"}],\"storyRevealIds\":[],\"npcMemoryOperationId\":{\"value\":\"OP_C01_V3_BRANCH_MEMORY_C_BASE\"},\"npcMemoryNpcId\":{\"value\":\"NPC_COACHMAN\"},\"npcMemoryTagId\":{\"value\":\"MEM_NPC_COACHMAN_C01_V3_C_BASE\"}},{\"sourceResultNodeId\":{\"value\":\"N_C01_V3_D_RESULT_BASE\"},\"resultStateId\":{\"value\":\"RES_C01_V3_D_BASE\"},\"statVariantId\":{\"value\":\"\"},\"notableMemoryTagIds\":[{\"value\":\"MEM_C01_V3_OUTCOME_D_BASE\"},{\"value\":\"MEM_C01_NAME_RECOGNIZED_LOCAL\"}],\"storyRevealIds\":[],\"npcMemoryOperationId\":{\"value\":\"OP_C01_V3_BRANCH_MEMORY_D_BASE\"},\"npcMemoryNpcId\":{\"value\":\"NPC_COACHMAN\"},\"npcMemoryTagId\":{\"value\":\"MEM_NPC_COACHMAN_C01_V3_D_BASE\"}}]}",
+    "sceneCount": 14,
+    "contentSchemaVersion": 2,
+    "contentVersion": 3,
+    "sourceNodeCount": 34,
+    "errors": 0,
+    "warnings": 0,
+    "totalBytes": 840815647,
+    "buildSeconds": 60.952251999999994,
+    "buildSucceeded": true,
+    "outputExeExists": true,
+    "sourceFilesUnchanged": false,
+    "playerExecutionVerified": false,
+    "windowsExecutionPass": false,
+    "sceneListModifiedByHelper": false,
+    "projectSettingsModifiedByHelper": false,
+    "originalSceneFilesModifiedByHelper": false,
+    "buildOnlyAssetScope": "One inactive typography-reference component is added to the in-memory Boot build copy only. No source scene is saved. With no player CLI opt-in it performs no work.",
+    "bootBuildTypographyAnchors": 1,
+    "typographyAsset": "Assets/_UDT3/UI/GameTypography.asset",
+    "scenes": [
+        "Assets/_UDT3/Scenes/GameFlow/00_Boot.unity",
+        "Assets/_UDT3/Scenes/GameFlow/01_Title.unity",
+        "Assets/_UDT3/Scenes/GameFlow/02_CharacterCreation.unity",
+        "Assets/_UDT3/Scenes/GameFlow/03_Prologue.unity",
+        "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity",
+        "Assets/_UDT3/Scenes/InGame/10_Home.unity",
+        "Assets/_UDT3/Scenes/InGame/11_Visit.unity",
+        "Assets/_UDT3/Scenes/InGame/12_Results.unity",
+        "Assets/_UDT3/Scenes/InGame/13_CoreEvents.unity",
+        "Assets/_UDT3/Scenes/InGame/14_Combat.unity",
+        "Assets/_UDT3/Scenes/InGame/15_Exploration.unity",
+        "Assets/_UDT3/Scenes/InGame/16_Quests.unity",
+        "Assets/_UDT3/Scenes/InGame/17_SeasonEvents.unity",
+        "Assets/_UDT3/Scenes/InGame/18_ReturnEvents.unity"
+    ],
+    "sourceNodeIds": [
+        "N_C01_V3_OPEN_WATER",
+        "N_C01_V3_OPEN_DEBORAH",
+        "N_C01_V3_OPEN_FRIEND_JOKE",
+        "N_C01_V3_OPEN_INCIDENT",
+        "N_C01_V3_OPEN_NEEDS",
+        "N_C01_V3_A_SETUP",
+        "N_C01_V3_A_J_ACTION",
+        "N_C01_V3_A_P_ACTION",
+        "N_C01_V3_B_SETUP",
+        "N_C01_V3_B_J_ACTION",
+        "N_C01_V3_B_P_ACTION",
+        "N_C01_V3_C_SETUP",
+        "N_C01_V3_C_J_ACTION",
+        "N_C01_V3_C_P_EXCHANGE",
+        "N_C01_V3_C_P_ADJUST",
+        "N_C01_V3_D_SETUP",
+        "N_C01_V3_D_J_RELAY",
+        "N_C01_V3_D_P_FIRST_MESSAGE",
+        "N_C01_V3_D_P_NEW_ARRIVAL",
+        "N_C01_V3_A_FIRST_RESULT_AND_DISCOVERY",
+        "N_C01_V3_A_RESULT_BASE",
+        "N_C01_V3_A_RESULT_BASIC",
+        "N_C01_V3_A_RESULT_DEEP",
+        "N_C01_V3_B_RESULT_BASE",
+        "N_C01_V3_B_RESULT_BASIC",
+        "N_C01_V3_C_RESULT_BASE",
+        "N_C01_V3_D_RESULT_BASE",
+        "N_C01_V3_WORLD_HANDOFF",
+        "N_C01_V3_NAME_KNOWN",
+        "N_C01_V3_NAME_ASK",
+        "N_C01_V3_NAME_INTRODUCTION",
+        "N_C01_V3_CLOSE_FRIEND_EXIT",
+        "N_C01_V3_CLOSE_NAME_ECHO",
+        "N_C01_V3_COMPLETE"
+    ],
+    "addedProjectSettingsFiles": [],
+    "sourceFiles": [
+        {
+            "path": "Assets/_UDT3/Resources/Combat/DemoFirstEncounter.json",
+            "beforeSha256": "892ab028e8f76f4269f5afae10b6864b7cee7b299a93a2587698470dec91fa60",
+            "afterSha256": "892ab028e8f76f4269f5afae10b6864b7cee7b299a93a2587698470dec91fa60",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Resources/Combat/DemoFlow.json",
+            "beforeSha256": "0ebf1634c771f0d368eb20cc08c2bbc8ccd7f59c0041a2afd773dc58bf00161a",
+            "afterSha256": "0ebf1634c771f0d368eb20cc08c2bbc8ccd7f59c0041a2afd773dc58bf00161a",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Resources/Combat/OwnerStatConversionV1.json",
+            "beforeSha256": "61476009d1f626d7e1c69295aba664e1e7e9ba0b5cec9fcaf772152893d7e36c",
+            "afterSha256": "61476009d1f626d7e1c69295aba664e1e7e9ba0b5cec9fcaf772152893d7e36c",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Resources/CoreEvents/C01_SequentialV3.asset",
+            "beforeSha256": "9a6e46dadd9b755f8a2b88c94ab3487b6e1e3f885e5ac46090c7849589c9a0c8",
+            "afterSha256": "9a6e46dadd9b755f8a2b88c94ab3487b6e1e3f885e5ac46090c7849589c9a0c8",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Resources/CoreEvents/C01_SequentialV3.asset.meta",
+            "beforeSha256": "3f61ed0bfa00f4b24f94782003fdac788ac3e57222c8bf48389f28f075ab3c37",
+            "afterSha256": "3f61ed0bfa00f4b24f94782003fdac788ac3e57222c8bf48389f28f075ab3c37",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Resources/CoreEvents/C01_SequentialV3.seed.json",
+            "beforeSha256": "bcace3b5083fad3c66ce9041c28974ac269c408c4b0e3af3cec5258695045eb2",
+            "afterSha256": "bcace3b5083fad3c66ce9041c28974ac269c408c4b0e3af3cec5258695045eb2",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/GameFlow/00_Boot.unity",
+            "beforeSha256": "61917272584e69396ee6e45c064e67caf2c3f7085ab83ebd1bfb5589c8578e48",
+            "afterSha256": "61917272584e69396ee6e45c064e67caf2c3f7085ab83ebd1bfb5589c8578e48",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/GameFlow/00_Boot.unity.meta",
+            "beforeSha256": "272184e95345589436fb19c4a7311ca15360af5f27e2fb0d5a0301096cf93ae3",
+            "afterSha256": "272184e95345589436fb19c4a7311ca15360af5f27e2fb0d5a0301096cf93ae3",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/GameFlow/01_Title.unity",
+            "beforeSha256": "fba80f85f19a335c13bd47a49204b05cb437871d24ff74ca0ef5815182806989",
+            "afterSha256": "fba80f85f19a335c13bd47a49204b05cb437871d24ff74ca0ef5815182806989",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/GameFlow/01_Title.unity.meta",
+            "beforeSha256": "13e99a0c26eb0cdb6b7f17a560a4f5c2198d557a977cbc66a4f9244d34277f63",
+            "afterSha256": "13e99a0c26eb0cdb6b7f17a560a4f5c2198d557a977cbc66a4f9244d34277f63",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/GameFlow/02_CharacterCreation.unity",
+            "beforeSha256": "6dc4bc94a4b862c9da3210eb0e0ec8ad4ecaa14d34909cb2849f31e68745e20c",
+            "afterSha256": "6dc4bc94a4b862c9da3210eb0e0ec8ad4ecaa14d34909cb2849f31e68745e20c",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/GameFlow/02_CharacterCreation.unity.meta",
+            "beforeSha256": "5a708c1ebff5693afb92d6802073344f1b94368e8192204e2b87c3e9959b3450",
+            "afterSha256": "5a708c1ebff5693afb92d6802073344f1b94368e8192204e2b87c3e9959b3450",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/GameFlow/03_Prologue.unity",
+            "beforeSha256": "63046372631117c24dbbef36e01048dfd5a5b4ee15609786d9e594820a309002",
+            "afterSha256": "63046372631117c24dbbef36e01048dfd5a5b4ee15609786d9e594820a309002",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/GameFlow/03_Prologue.unity.meta",
+            "beforeSha256": "588a8b3b918400d5af44f3d13c427a553cf8c1f7ef304ac21abc289e1bf9a239",
+            "afterSha256": "588a8b3b918400d5af44f3d13c427a553cf8c1f7ef304ac21abc289e1bf9a239",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity",
+            "beforeSha256": "566383c75350b2cd5cb276ebc248f178fdf83864c6c72a614c3affd7633b52c4",
+            "afterSha256": "566383c75350b2cd5cb276ebc248f178fdf83864c6c72a614c3affd7633b52c4",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity.meta",
+            "beforeSha256": "e4cdd840ffab867fe66b3e7ca4ffbbb3da1d889408c66a8faa097e8267c95d70",
+            "afterSha256": "e4cdd840ffab867fe66b3e7ca4ffbbb3da1d889408c66a8faa097e8267c95d70",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/10_Home.unity",
+            "beforeSha256": "5997d48b4f0d72478aa3b2df62d07408ce4cd0dbdc9cb8135c7b2b446341e011",
+            "afterSha256": "5997d48b4f0d72478aa3b2df62d07408ce4cd0dbdc9cb8135c7b2b446341e011",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/10_Home.unity.meta",
+            "beforeSha256": "7fb9e131241864d64ae19d354773b4125db05493392340fc5a19ca4eb4b0c502",
+            "afterSha256": "7fb9e131241864d64ae19d354773b4125db05493392340fc5a19ca4eb4b0c502",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/11_Visit.unity",
+            "beforeSha256": "cdc98fd1eddf40a39e9f8e9506974088cb10550642960b73864a1d0c84499e8a",
+            "afterSha256": "cdc98fd1eddf40a39e9f8e9506974088cb10550642960b73864a1d0c84499e8a",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/11_Visit.unity.meta",
+            "beforeSha256": "b6608570546ad32561ffd61697c7bed9b1351959fdcca4270f80f71aa9a35212",
+            "afterSha256": "b6608570546ad32561ffd61697c7bed9b1351959fdcca4270f80f71aa9a35212",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/12_Results.unity",
+            "beforeSha256": "9f7d2b6f15c14bf89f3567817ade11f7e831b74d5b51d9ee7c834e01860164d0",
+            "afterSha256": "9f7d2b6f15c14bf89f3567817ade11f7e831b74d5b51d9ee7c834e01860164d0",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/12_Results.unity.meta",
+            "beforeSha256": "0351a5fa30e1488c4e261e428938650429b3a43f81ee02667d9cb741c4f98ab2",
+            "afterSha256": "0351a5fa30e1488c4e261e428938650429b3a43f81ee02667d9cb741c4f98ab2",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/13_CoreEvents.unity",
+            "beforeSha256": "cc1144235922444a1ce3fa6f43e790721d09a61d8d519cec4b3b9accc7f659ab",
+            "afterSha256": "cc1144235922444a1ce3fa6f43e790721d09a61d8d519cec4b3b9accc7f659ab",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/13_CoreEvents.unity.meta",
+            "beforeSha256": "b6f0bee52cade498d46f2ae723b4f26bb7868e71f794127404438ef150a3f51e",
+            "afterSha256": "b6f0bee52cade498d46f2ae723b4f26bb7868e71f794127404438ef150a3f51e",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/14_Combat.unity",
+            "beforeSha256": "0ecacf1dae306da2929d8190f1c0e2c58a20a29da38657d1de695c5e90fbccf6",
+            "afterSha256": "0ecacf1dae306da2929d8190f1c0e2c58a20a29da38657d1de695c5e90fbccf6",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/14_Combat.unity.meta",
+            "beforeSha256": "f3189b7549c2c5eff28f98250b3fe598499d281a9fb029f3ff0078bbe8e6d589",
+            "afterSha256": "f3189b7549c2c5eff28f98250b3fe598499d281a9fb029f3ff0078bbe8e6d589",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/15_Exploration.unity",
+            "beforeSha256": "c0fa93614d01ce8d937f8f6ab05bc3c175aca183a70d04afa39556bcb36244c8",
+            "afterSha256": "c0fa93614d01ce8d937f8f6ab05bc3c175aca183a70d04afa39556bcb36244c8",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/15_Exploration.unity.meta",
+            "beforeSha256": "40c03375d0c44b5e2651a151f9edc90601010ece46a98d08cb00d0f10a39177d",
+            "afterSha256": "40c03375d0c44b5e2651a151f9edc90601010ece46a98d08cb00d0f10a39177d",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/16_Quests.unity",
+            "beforeSha256": "4dfabed11fa938d6cdc4464a66639e2b942eed5397e6edc2c81f0d1e5b78fb72",
+            "afterSha256": "4dfabed11fa938d6cdc4464a66639e2b942eed5397e6edc2c81f0d1e5b78fb72",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/16_Quests.unity.meta",
+            "beforeSha256": "eb86e5196646c47a9abb7fad3bd902501f33a287c26df18f9d564306c090cb15",
+            "afterSha256": "eb86e5196646c47a9abb7fad3bd902501f33a287c26df18f9d564306c090cb15",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/17_SeasonEvents.unity",
+            "beforeSha256": "fe03a843d0276f10c559baf65f13d64325f7f0650cd23f6c6ddcb0c565b9f5ea",
+            "afterSha256": "fe03a843d0276f10c559baf65f13d64325f7f0650cd23f6c6ddcb0c565b9f5ea",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/17_SeasonEvents.unity.meta",
+            "beforeSha256": "565a81a72729743d20f492ef21d5576ef8e6da39827fc602015ebfc12c83b84d",
+            "afterSha256": "565a81a72729743d20f492ef21d5576ef8e6da39827fc602015ebfc12c83b84d",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/18_ReturnEvents.unity",
+            "beforeSha256": "2312947956a26807f3ceb851e2e0e0e804b6611a9ab5964197d453f123c1b7f5",
+            "afterSha256": "2312947956a26807f3ceb851e2e0e0e804b6611a9ab5964197d453f123c1b7f5",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scenes/InGame/18_ReturnEvents.unity.meta",
+            "beforeSha256": "aaa55356aeea211e14c430fce6f00df1b22d0c2cbd9d29c35bbbbe74c1836ee3",
+            "afterSha256": "aaa55356aeea211e14c430fce6f00df1b22d0c2cbd9d29c35bbbbe74c1836ee3",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scripts/Debug/C01SequentialPlayerSmoke.cs",
+            "beforeSha256": "82dd3854b3e3dc5ad0cb4e8a07c3764bebab6cc8d64d5b51b0a3ed7ee898d2c9",
+            "afterSha256": "82dd3854b3e3dc5ad0cb4e8a07c3764bebab6cc8d64d5b51b0a3ed7ee898d2c9",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scripts/Editor/C01SequentialDemoBuild.cs",
+            "beforeSha256": "8027bee6ad7632c5602436790fc71ee34bab8a313c2ae487d3ede6d3dc631273",
+            "afterSha256": "8027bee6ad7632c5602436790fc71ee34bab8a313c2ae487d3ede6d3dc631273",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scripts/Runtime/C01SequentialContent.cs",
+            "beforeSha256": "8b5abe11c85ba2ca3d0139241d27d6451c6cd2cb7aa0a722764e397bbd6cf15e",
+            "afterSha256": "8b5abe11c85ba2ca3d0139241d27d6451c6cd2cb7aa0a722764e397bbd6cf15e",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scripts/UI/CorePresentationView.Sequential.cs",
+            "beforeSha256": "cc47efcc618aa952a7e839e8b50853e0f601c85e4d534be26e3a35c7cc8db1ec",
+            "afterSha256": "cc47efcc618aa952a7e839e8b50853e0f601c85e4d534be26e3a35c7cc8db1ec",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/Scripts/UI/CorePresentationView.cs",
+            "beforeSha256": "f2e2a35c637b1b09e9ba4d68a9890b30ffde3756301e42a89301912929250b24",
+            "afterSha256": "f2e2a35c637b1b09e9ba4d68a9890b30ffde3756301e42a89301912929250b24",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/UI/GameTypography.asset",
+            "beforeSha256": "deed34ea405263d72bd3f046ee83e5a0a807ba7782ee70a50159f624b8a4f06a",
+            "afterSha256": "deed34ea405263d72bd3f046ee83e5a0a807ba7782ee70a50159f624b8a4f06a",
+            "unchanged": true
+        },
+        {
+            "path": "Assets/_UDT3/UI/GameTypography.asset.meta",
+            "beforeSha256": "1865d16eafaaf5a11c976a0e0334ad4d006fc6a358f4a1b4e0a8e4653c138a52",
+            "afterSha256": "1865d16eafaaf5a11c976a0e0334ad4d006fc6a358f4a1b4e0a8e4653c138a52",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/AudioManager.asset",
+            "beforeSha256": "aeedeb3243f07b61dbbe854aa08b5ef6f0b5274dd9852ad9f6129dde3e105a31",
+            "afterSha256": "aeedeb3243f07b61dbbe854aa08b5ef6f0b5274dd9852ad9f6129dde3e105a31",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/ClusterInputManager.asset",
+            "beforeSha256": "40e65dd214bf254955d2c8829ca8ce2130fd3510485560ce012e9a1ddd93e623",
+            "afterSha256": "40e65dd214bf254955d2c8829ca8ce2130fd3510485560ce012e9a1ddd93e623",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/DynamicsManager.asset",
+            "beforeSha256": "b7c9a9dc08b98990109d4346f68745e15e238de400f96c583e53e1c83c743a78",
+            "afterSha256": "b7c9a9dc08b98990109d4346f68745e15e238de400f96c583e53e1c83c743a78",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/EditorBuildSettings.asset",
+            "beforeSha256": "5e7a05ebb76826018d45a3d66e8ad08ed844f1365d5d6fa7b301ce4d5aae7e73",
+            "afterSha256": "5e7a05ebb76826018d45a3d66e8ad08ed844f1365d5d6fa7b301ce4d5aae7e73",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/EditorSettings.asset",
+            "beforeSha256": "9aad035dbabc65c1cf9d7fe8bd0bdc32883daba110351888432759d2379e59eb",
+            "afterSha256": "9aad035dbabc65c1cf9d7fe8bd0bdc32883daba110351888432759d2379e59eb",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/GraphicsSettings.asset",
+            "beforeSha256": "9ee4c5644b163546faf4396e2861257e1ec0063a3dd8ed30af69895d1213ce18",
+            "afterSha256": "9ee4c5644b163546faf4396e2861257e1ec0063a3dd8ed30af69895d1213ce18",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/InputManager.asset",
+            "beforeSha256": "7a1bb836a1008d26d0860d143e9d9df7ca41731d30a72901b518063819c62df2",
+            "afterSha256": "7a1bb836a1008d26d0860d143e9d9df7ca41731d30a72901b518063819c62df2",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/MemorySettings.asset",
+            "beforeSha256": "1e8379a461b10ae09f3f696911088c16875d63e87ed5f2d95df9e1892703f9fd",
+            "afterSha256": "1e8379a461b10ae09f3f696911088c16875d63e87ed5f2d95df9e1892703f9fd",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/MultiplayerManager.asset",
+            "beforeSha256": "aba89fd1a1ddad182727ad82727e536d27372e90328a8196da2a4560398983dd",
+            "afterSha256": "aba89fd1a1ddad182727ad82727e536d27372e90328a8196da2a4560398983dd",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/NavMeshAreas.asset",
+            "beforeSha256": "80106cfa7e6181a1928b142c075f3e510d527441e3d79bc83590e4ac91e7cd66",
+            "afterSha256": "80106cfa7e6181a1928b142c075f3e510d527441e3d79bc83590e4ac91e7cd66",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/NetworkManager.asset",
+            "beforeSha256": "46395def99a6b5ae38ebb19b3e18f75215a9d4172c219361521a5a51e051f386",
+            "afterSha256": "46395def99a6b5ae38ebb19b3e18f75215a9d4172c219361521a5a51e051f386",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/PackageManagerSettings.asset",
+            "beforeSha256": "be815f7e993301ffa59a59c06160e969a6b5ec52833dfed83929759660f69dd1",
+            "afterSha256": "be815f7e993301ffa59a59c06160e969a6b5ec52833dfed83929759660f69dd1",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/Physics2DSettings.asset",
+            "beforeSha256": "50e61d70bc38c632cb0e6efe364a9c5bcfd9a8dbcf4e7b5ecfb06a2030c4518f",
+            "afterSha256": "50e61d70bc38c632cb0e6efe364a9c5bcfd9a8dbcf4e7b5ecfb06a2030c4518f",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/PhysicsCoreProjectSettings2D.asset",
+            "beforeSha256": "bedc5339a832c60dc3f11b84abc4f4384dbfa20b0cd9ad6c444b907e751fc35e",
+            "afterSha256": "bedc5339a832c60dc3f11b84abc4f4384dbfa20b0cd9ad6c444b907e751fc35e",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/PresetManager.asset",
+            "beforeSha256": "29c125923fe6e29f90190d4fce1c82d660e7051546e2c9d02908d18c9cf2436c",
+            "afterSha256": "29c125923fe6e29f90190d4fce1c82d660e7051546e2c9d02908d18c9cf2436c",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/ProjectAuditorSettings.asset",
+            "beforeSha256": "9e68444b9bda981e2927a98df9edf69ea88362f0c6b7f3c81b39b9d515d2a416",
+            "afterSha256": "9e68444b9bda981e2927a98df9edf69ea88362f0c6b7f3c81b39b9d515d2a416",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/ProjectSettings.asset",
+            "beforeSha256": "adbd2cef9d8ddb75d08a84f957e1b1880ed79a6da1524fcbc21bfa287d982589",
+            "afterSha256": "f690827d6b29a6fa79b2a218534e072ce13cc62a53f7b285b9215145debd6435",
+            "unchanged": false
+        },
+        {
+            "path": "ProjectSettings/ProjectVersion.txt",
+            "beforeSha256": "39584c3e6c1e571d53a79ef2dd6ea91c0568ac086792cc435e86401a0ba824ed",
+            "afterSha256": "39584c3e6c1e571d53a79ef2dd6ea91c0568ac086792cc435e86401a0ba824ed",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/QualitySettings.asset",
+            "beforeSha256": "c1ed060f85623d3595b1e9eea133d957cd92191639a6edc51c638e3edcba240c",
+            "afterSha256": "c1ed060f85623d3595b1e9eea133d957cd92191639a6edc51c638e3edcba240c",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/SceneTemplateSettings.json",
+            "beforeSha256": "bb9098b3bfcde78d93e264b96f7b77b5430e64e8c57a7aad7f5a5d9c3945e16a",
+            "afterSha256": "bb9098b3bfcde78d93e264b96f7b77b5430e64e8c57a7aad7f5a5d9c3945e16a",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/ShaderGraphSettings.asset",
+            "beforeSha256": "5c432c9c73fdf73fee91c8823ea02ab98e3b7a8edf341b5ae6901d699cce52a7",
+            "afterSha256": "5c432c9c73fdf73fee91c8823ea02ab98e3b7a8edf341b5ae6901d699cce52a7",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/TagManager.asset",
+            "beforeSha256": "8e18b1c820e9c09e16bbd1f1b7842e9fb3b0158a0921b0964e0b8fa12c6e2c01",
+            "afterSha256": "8e18b1c820e9c09e16bbd1f1b7842e9fb3b0158a0921b0964e0b8fa12c6e2c01",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/TimeManager.asset",
+            "beforeSha256": "1a83e54adbbda7c9f4851103a0c6ab7f6448a3343d4ea5b7620452fa08416ecd",
+            "afterSha256": "1a83e54adbbda7c9f4851103a0c6ab7f6448a3343d4ea5b7620452fa08416ecd",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/URPProjectSettings.asset",
+            "beforeSha256": "c317fe22b9488785c0611f0642429922e5d324430d929bffb41648130f30c218",
+            "afterSha256": "c317fe22b9488785c0611f0642429922e5d324430d929bffb41648130f30c218",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/UnityConnectSettings.asset",
+            "beforeSha256": "7f2112b8c6ea0885dcc72b312c9726ffcd909f2e89d1eead61889274a4e5d1c0",
+            "afterSha256": "7f2112b8c6ea0885dcc72b312c9726ffcd909f2e89d1eead61889274a4e5d1c0",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/VFXManager.asset",
+            "beforeSha256": "f066c6483919961332415ee64204f74fe52f38c02e82892eb02b7a5b2e381f0e",
+            "afterSha256": "f066c6483919961332415ee64204f74fe52f38c02e82892eb02b7a5b2e381f0e",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/VersionControlSettings.asset",
+            "beforeSha256": "e199cdfa6a8f2bf33cfd47e549198f13e3eb2a5099e908fdb4e0f14d939ccc6b",
+            "afterSha256": "e199cdfa6a8f2bf33cfd47e549198f13e3eb2a5099e908fdb4e0f14d939ccc6b",
+            "unchanged": true
+        },
+        {
+            "path": "ProjectSettings/XRSettings.asset",
+            "beforeSha256": "edd2beb4a2e388312b4b7da241aa51070434005d82c59363f1237dd2e567585f",
+            "afterSha256": "edd2beb4a2e388312b4b7da241aa51070434005d82c59363f1237dd2e567585f",
+            "unchanged": true
+        }
+    ]
+}

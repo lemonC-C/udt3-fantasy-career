@@ -1,0 +1,513 @@
+## 상태와 검토 범위
+
+사용자 ‘진행해보자’에 따라 자동 수행과 조건부 능력 직접 사용1회 비교안을 별도로 제작했다. 이번 지시는 비교안 제작 진행 승인으로 기록하며, P1 최종 승인·신규 보상 수치 확정·본편 교체로 해석하지 않는다.
+
+**진척: WF02 40% · 전체 제작27% · 제작물 승인21%.** 기존 WF02-01b의 보완이며 중복 가산0. 100점은 코어 개편 산출물의 분모이며 게임 전체 출시 완성률이 아니다.
+
+워크플로우: <mention-page url="https://app.notion.com/p/3fc5072731a781d3ae96d33eaafd49cc"/>
+
+이전 화면 묶음 시안(보존): <mention-page url="https://app.notion.com/p/3fc5072731a7811b87c6d472a31e8efa"/>
+
+승인 G1 원문: <mention-page url="https://app.notion.com/p/3fc5072731a78106aba2d2d370b3d321"/>
+
+## 먼저 볼 곳
+
+로컬: `N:/개인/0게임개발/UDT3/output/core_event_rework/C01_Ability_20261018/index.html`
+
+[능력 선택 직전부터] → 다음 → 능력 사용/기본 마무리 비교. 완료 뒤 같은 조건으로 자동 수행과 비교한다. 전체 사건을 처음부터 읽거나 이름/능력 조건을 바꿔 볼 수도 있다.
+
+## 두 방식의 정확한 차이
+
+|항목|자동 수행|직접 사용|
+|---|---|---|
+|책임/방법|각1회|각1회|
+|능력 사용 입력|0회|자격이 있으면1회|
+|숙련 결과|가능한 최고 결과|사용이면 최고, 건너뛰면 기본 결과|
+|읽기 화면|12~14|12~14|
+|총 선택|2회|2~3회|
+|XP/Gold/Trust/카드 추가|0|0|
+
+자격은 A 재주16 BASIC/28 DEEP, B 체력16 BASIC이다. C/D에는 상위 수행 원고가 없어 추가 선택을 만들지 않았다. 이 능력값은 검토 조건으로 정상 육성 도달을 증명하지 않는다.
+
+공통 방법 작업을 읽고 확인한 다음에 선택하고 결과를 한 묶음만 재생한다. BASE 결과를 먼저 재생하고 BASIC/DEEP를 이어 붙이지 않는다. 재주28은 가지 제거와 수문 맞춤을 한 묶음으로 쓴다. BASIC·DEEP를 연속 확인하지 않으며, 최고 능력으로 BASIC까지만 쓰는 별도 선택은 이번 비교에 없다.
+
+## 두 관점 내부 검토
+
+작가 관점: 이름·친구·가이오 반응과 기본 기여 존중을 유지한다. A의 첫 약속 범위에는 문구 정리가 필요하다. 기본 결과를 읽은 뒤 상위 수행을 붙이면 남은 가지를 사람에게 맡기겠다는 말과 즉시 제거가 모순되므로 결과는 배타 재생한다.
+
+기획 관점: 직접 사용은 전략적 손익보다 주도권과 육성 성취 귀속을 시험한다. 무료·안전·상위 성과 구조라면 사용이 늘 유리해서 한 번 더 누르는 확인으로 느껴질 수 있다. 재미 개선은 자동검사로 확정할 수 없으며 사용자 비교가 필요하다. 이를 해결하려 임의 비용·위험·시간을 추가하지 않았다.
+
+양쪽 방식에 같은 능력 원인 표시를 놓았고 사용/건너뛰기 버튼의 색을 동등하게 맞췄다. 보상도 같게 두어 입력과 보상의 효과를 섞지 않는다.
+
+## 수행·이름·후속 기억 계약
+
+능력 상한(capacityDepth), 사용 의도(abilityDecision), 기본 작업 완료(baseCompleted), 실제 숙련(actualMastery), 결과 원문 경로(actualSourceRoute)를 분리한다. 원문 BASE는 실제 추가 숙련 NONE에 대응한다. 높은 능력으로 건너뛴 경우 BASE의 낮은 능력 상한을 자격 판정에 재사용하지 않는다.
+
+책임·방법 선택 클릭만으로 근거를 쓰지 않는다. 방법 작업의 읽기 확인 후 기존 책임/성향 근거1회를 모의 기록한다. 능력 버튼을 눌러도 실제 숙련은 아직 미완료이고, 결과 읽기 확인 후 해당 행동을 기록한다. 이는 HTML 안의 모의 완료이며 Unity 연출 완료 검증은 아니다.
+
+이름 미인지라면 NAME_A02/A03 소개를 읽고 확인한 뒤 가이오만 이름 인지 상태가 된다. 현재 능력이 높아도 과거 SKIP에는 상위 수행·회상을 쓰지 않는다. 후속 정비/도착 미확인에는 기존 미확인 원문만 표시한다. 미리보기는 콜백을 소비하지 않는다.
+
+## 보상 계약 검토 — 미확정 수치를 만들지 않음
+
+보상 검토 근거: <mention-page url="https://app.notion.com/p/3f85072731a78112a184c2795356de54"/> · <mention-page url="https://app.notion.com/p/3d65072731a781e69581ce354e7bae2b"/> · <mention-page url="https://app.notion.com/p/3f05072731a78140a630e0bd6d230b77"/>
+
+첫 층은 지금 보이는 작업 결과·NPC 반응·이름 인지, 둘째는 다음 생활에서 실제 기여를 기억하는 반응, 셋째는 XP·도구·접근권·기회 같은 경제 보상이다. 이번 체험은 첫 두 층의 표시/입력 비교까지만 다룬다.
+
+현재 적용 기준 NONE18/18을 비교 중 유지한다. 모든 Core의 미래 보상0을 영구 확정한 뜻은 아니다. 다음 실험은 실제 수행에 연결된 소량 XP 또는 제공자가 줄 수 있는 도구/기회를 별도 변수로 비교한다. 구체 수치는 미정이다. 비Gold 보상은1~2개월 이내 실제 사용처와 대체 경로가 필요하다.
+
+추가 숙련 선택은 Job/Style 근거를 더하지 않는다. 자동 Trust·자동 신규 카드도 만들지 않는다. C01 XP를 제안하면 첫 전투 직전 능력치·실행/통찰/연결·여유를 다시 계산하고 기존 데모 전투 보장과 충돌하는지 확인해야 한다.
+
+## 원고 담당에게 전달할 구체 요청
+
+### WR_A_SCOPE — BEFORE_CANON_ADOPTION
+
+대상: `A_SETUP`, `A_BASE01`, `A_BASE02`, `A_BASIC01`, `A_DEEP01`
+
+A의 기본 약속과 선택 가능한 숙련의 경계를 결정한다. 현 비교 HTML은 기존 책임 안의 직접 사용 여부만 비교하며 추가 책임의 완성 원고로 주장하지 않는다.
+
+### WR_BRANCH_BRIDGE — IF_NEW_BRIDGE_IS_REQUIRED
+
+대상: `A_J02`, `A_P02`, `B_J02`, `B_P02`
+
+방법 수행 뒤 바로 능력 메뉴를 두는 호흡이 끊기는지 검토한다. 새 연결 발화가 필요하면 원고 담당이 작성·승인하며 이 리뷰는 새 대사를 쓰지 않는다.
+
+### WR_DECLINE_RESPECT — BEFORE_CANON_ADOPTION
+
+대상: `A_BASE01`, `A_BASE02`, `B_BASE01`, `B_BASE02`, `NAME_K01`, `NAME_A03`
+
+기본으로 마치는 선택을 정당한 완료로 보존한다. 고능력인 사람이 선택하지 않았다는 사실을 무능·실패·나쁜 마음으로 바꾸지 않는다.
+
+### WR_ONE_DECISION — COMPARISON_ONLY
+
+대상: `A_BASIC01`, `A_DEEP01`, `B_BASIC01`
+
+재주28은 최고 수행 묶음 사용 또는 기본으로 마침의 한 번 선택으로 검토한다. BASIC 사용 뒤 DEEP 재승인을 요구하는 계단은 만들지 않는다.
+
+### WR_B_VISIBLE_BENEFIT — STAGING_REVIEW
+
+대상: `B_BASE01`, `B_BASIC01`, `B_BASIC02`
+
+돌을 더 받친 구체 변화가 기본 성공과 구별되는지 확인한다. 수레 재개·완전 안전·새 내구 수치를 추가하지 않는다.
+
+### WR_C_D_FUTURE — OUT_OF_CURRENT_COMPARISON
+
+대상: `C_BASE01`, `C_BASE02`, `D_BASE01`, `D_BASE02`
+
+C/D의 BASIC/DEEP은 원문에 없다. 모든 역할의 능력 보람을 확장하려면 새 작업 원고·조건·결과를 별도 요청한다.
+
+### 새 선택 버튼 제안 전문
+
+아래는 UI 검토 문구다. 새 승인 대사나 원고 정본으로 승격하지 않는다.
+
+공통 질문: 여기서 어떻게 마무리할까?
+
+A BASIC: 지렛대로 걸린 큰 가지를 빼낸다 / 남은 가지에 표시를 남기고 마무리한다
+
+A DEEP: 큰 가지를 빼고 수문 움직임까지 맞춘다 / 남은 가지에 표시를 남기고 마무리한다
+
+B BASIC: 돌을 옮겨 길가 밑부분을 더 받친다 / 받침과 표시를 두고 마무리한다
+
+## 68개 입력 맥락
+
+원문 결과는28개다. 자동28 + 직접40이며 직접40에는 자격이 있으나 사용을 건너뛴12맥락이 포함된다. 68개의 다른 원고를 새로 작성했다는 뜻은 아니다.
+
+|모드|책임|방법|이름|가능 숙련|결정|실제 결과|선택 수|
+|---|---|---|---|---|---|---|---|
+|AUTO|A|J|KNOWN|BASE|AUTO|BASE|2|
+|AUTO|A|J|ASK|BASE|AUTO|BASE|2|
+|AUTO|A|J|KNOWN|BASIC|AUTO|BASIC|2|
+|AUTO|A|J|ASK|BASIC|AUTO|BASIC|2|
+|AUTO|A|J|KNOWN|DEEP|AUTO|DEEP|2|
+|AUTO|A|J|ASK|DEEP|AUTO|DEEP|2|
+|AUTO|A|P|KNOWN|BASE|AUTO|BASE|2|
+|AUTO|A|P|ASK|BASE|AUTO|BASE|2|
+|AUTO|A|P|KNOWN|BASIC|AUTO|BASIC|2|
+|AUTO|A|P|ASK|BASIC|AUTO|BASIC|2|
+|AUTO|A|P|KNOWN|DEEP|AUTO|DEEP|2|
+|AUTO|A|P|ASK|DEEP|AUTO|DEEP|2|
+|AUTO|B|J|KNOWN|BASE|AUTO|BASE|2|
+|AUTO|B|J|ASK|BASE|AUTO|BASE|2|
+|AUTO|B|J|KNOWN|BASIC|AUTO|BASIC|2|
+|AUTO|B|J|ASK|BASIC|AUTO|BASIC|2|
+|AUTO|B|P|KNOWN|BASE|AUTO|BASE|2|
+|AUTO|B|P|ASK|BASE|AUTO|BASE|2|
+|AUTO|B|P|KNOWN|BASIC|AUTO|BASIC|2|
+|AUTO|B|P|ASK|BASIC|AUTO|BASIC|2|
+|AUTO|C|J|KNOWN|BASE|AUTO|BASE|2|
+|AUTO|C|J|ASK|BASE|AUTO|BASE|2|
+|AUTO|C|P|KNOWN|BASE|AUTO|BASE|2|
+|AUTO|C|P|ASK|BASE|AUTO|BASE|2|
+|AUTO|D|J|KNOWN|BASE|AUTO|BASE|2|
+|AUTO|D|J|ASK|BASE|AUTO|BASE|2|
+|AUTO|D|P|KNOWN|BASE|AUTO|BASE|2|
+|AUTO|D|P|ASK|BASE|AUTO|BASE|2|
+|DIRECT|A|J|KNOWN|BASE|NOT_OFFERED|BASE|2|
+|DIRECT|A|J|ASK|BASE|NOT_OFFERED|BASE|2|
+|DIRECT|A|J|KNOWN|BASIC|USE|BASIC|3|
+|DIRECT|A|J|KNOWN|BASIC|SKIP|BASE|3|
+|DIRECT|A|J|ASK|BASIC|USE|BASIC|3|
+|DIRECT|A|J|ASK|BASIC|SKIP|BASE|3|
+|DIRECT|A|J|KNOWN|DEEP|USE|DEEP|3|
+|DIRECT|A|J|KNOWN|DEEP|SKIP|BASE|3|
+|DIRECT|A|J|ASK|DEEP|USE|DEEP|3|
+|DIRECT|A|J|ASK|DEEP|SKIP|BASE|3|
+|DIRECT|A|P|KNOWN|BASE|NOT_OFFERED|BASE|2|
+|DIRECT|A|P|ASK|BASE|NOT_OFFERED|BASE|2|
+|DIRECT|A|P|KNOWN|BASIC|USE|BASIC|3|
+|DIRECT|A|P|KNOWN|BASIC|SKIP|BASE|3|
+|DIRECT|A|P|ASK|BASIC|USE|BASIC|3|
+|DIRECT|A|P|ASK|BASIC|SKIP|BASE|3|
+|DIRECT|A|P|KNOWN|DEEP|USE|DEEP|3|
+|DIRECT|A|P|KNOWN|DEEP|SKIP|BASE|3|
+|DIRECT|A|P|ASK|DEEP|USE|DEEP|3|
+|DIRECT|A|P|ASK|DEEP|SKIP|BASE|3|
+|DIRECT|B|J|KNOWN|BASE|NOT_OFFERED|BASE|2|
+|DIRECT|B|J|ASK|BASE|NOT_OFFERED|BASE|2|
+|DIRECT|B|J|KNOWN|BASIC|USE|BASIC|3|
+|DIRECT|B|J|KNOWN|BASIC|SKIP|BASE|3|
+|DIRECT|B|J|ASK|BASIC|USE|BASIC|3|
+|DIRECT|B|J|ASK|BASIC|SKIP|BASE|3|
+|DIRECT|B|P|KNOWN|BASE|NOT_OFFERED|BASE|2|
+|DIRECT|B|P|ASK|BASE|NOT_OFFERED|BASE|2|
+|DIRECT|B|P|KNOWN|BASIC|USE|BASIC|3|
+|DIRECT|B|P|KNOWN|BASIC|SKIP|BASE|3|
+|DIRECT|B|P|ASK|BASIC|USE|BASIC|3|
+|DIRECT|B|P|ASK|BASIC|SKIP|BASE|3|
+|DIRECT|C|J|KNOWN|BASE|NOT_OFFERED|BASE|2|
+|DIRECT|C|J|ASK|BASE|NOT_OFFERED|BASE|2|
+|DIRECT|C|P|KNOWN|BASE|NOT_OFFERED|BASE|2|
+|DIRECT|C|P|ASK|BASE|NOT_OFFERED|BASE|2|
+|DIRECT|D|J|KNOWN|BASE|NOT_OFFERED|BASE|2|
+|DIRECT|D|J|ASK|BASE|NOT_OFFERED|BASE|2|
+|DIRECT|D|P|KNOWN|BASE|NOT_OFFERED|BASE|2|
+|DIRECT|D|P|ASK|BASE|NOT_OFFERED|BASE|2|
+
+## 검증 증거
+
+최종 HTML SHA256: 87fae6a7dbb8469538771cbae4e52f0b16450fdc94c2cef6d52120571acbfc96. 자동28+직접40 입력 맥락을 1920×1080·1280×720에서136회, 경계조건9회를 더해 총145회 실행했다. API33,492검사와 실제 UI 클릭2회53검사가 PASS다. 첫 수행/숙련 결과의 되돌리기·이름·실제 행동·보상0·확정/미확정 후속 기억·도식과 본문 겹침을 확인했다. 캡처6장을 직접 확인했다. 브라우저 검증이며 새 Unity 실행이나 정상 육성·재미 검증은 아니다.
+
+## 실제 검증의 한계
+
+새 Unity 실행·본편 저장 재개·실제 연출 완료·생활 일정 후속 통합·정상 육성 도달·보상 경제·사용자 재미는 이번 HTML 검증 대상이 아니다. 기존 G2 28경로/저장/Windows 결과를 새 비교안의 Unity 검증으로 재사용하지 않는다.
+
+## 이번 체험이 재사용하는 원문 전문
+
+각 묶음의 화자와 원문을 그대로 보존했다. 생략 문구·전체 원문 대응은 이전 시안 정본에 있으며, 이번 결과·콜백을 포함한 표시 전문은 아래에 남긴다.
+
+### OPEN_WATER / opening
+
+원문 beat: `O01`, `O02`
+
+연출 | 봄비가 그친 농로. 불어난 물길이 길가까지 넘실거렸다.
+
+디모데 | 비는 그쳤는데 물은 아직 많네.
+
+### OPEN_DEBORAH / opening
+
+원문 beat: `O03`
+
+드보라 | 그러니까 가장자리로 가지 마.
+
+### OPEN_FRIEND_JOKE / opening
+
+원문 beat: `O04`, `O05`
+
+우리야 | 역시 디모데, 평범한 길로는 안간다 이거야?
+
+디모데 | 나 아직 아무 데도 안 갔거든.
+
+### OPEN_INCIDENT / opening
+
+원문 beat: `O06`, `O07`
+
+연출 | 돌 틈에 가지가 걸렸다. 물이 길 위로 쏟아지며 가이오의 수레가 멈췄다.
+
+가이오 | 수레는 내가 잡을게. 물길이 막혔어. 길가도 더 쓸리겠는데.
+
+### OPEN_NEEDS / opening
+
+원문 beat: `O08`
+
+가이오 | 필요한 짐은 수레에 있어. 뒤에서 오는 수레도 여기서 세워 줘.
+
+### A_SETUP / setup
+
+원문 beat: `A_SETUP`
+
+디모데 | 여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자.
+
+### A_J_ACTION / method
+
+원문 beat: `A_J01`, `A_J02`, `A_J03`
+
+연출 | 나는 정해 둔 순서대로 막힌 곳을 열었다. 물이 제 물길로 돌아갔다.
+
+### A_P_ACTION / method
+
+원문 beat: `A_P01`, `A_P02`, `A_P03`
+
+연출 | 한 곳을 풀자 물이 다른 틈을 밀었다. 나는 그 흐름을 보며 막힌 곳을 이어 열었다.
+
+### A_RESULT_BASE / outcome
+
+원문 beat: `A_BASE01`, `A_BASE02`
+
+연출 | 물이 빠졌다. 움직이지 않는 굵은 가지에는 표시를 남겼다.
+
+가이오 | 물이 제 길로 가네. 큰 가지는 사람 불러서 보자.
+
+### A_RESULT_BASIC / outcome
+
+원문 beat: `A_BASIC01`, `A_BASIC02`
+
+연출 | 나는 받침에 지렛대를 대고 걸린 힘을 풀었다. 굵은 가지가 빠지며 물목이 시원하게 열렸다.
+
+가이오 | 저걸 그냥 잡아당겼으면 수문까지 상했겠네. 걸린 데만 풀었구나.
+
+### A_RESULT_DEEP / outcome
+
+원문 beat: `A_DEEP01`, `A_DEEP02`
+
+연출 | 가지를 빼고 기존 핀을 맞췄다. 수문을 열었다 닫자, 걸리던 손잡이가 부드럽게 돌아왔다.
+
+가이오 | 손잡이까지 돌아오네. 다음에 물 조절할 사람이 한결 편하겠어.
+
+### B_SETUP / setup
+
+원문 beat: `B_SETUP`
+
+우리야 | 사람들은 안쪽으로 돌렸어. 여기만 더 쓸리지 않게 받치자.
+
+### B_J_ACTION / method
+
+원문 beat: `B_J01`, `B_J02`, `B_J03`
+
+연출 | 먼저 정한 선을 따라 받침과 표시를 놓았다. 길을 걷는 사람들이 안쪽으로 돌아갔다.
+
+### B_P_ACTION / method
+
+원문 beat: `B_P01`, `B_P02`, `B_P03`
+
+연출 | 한 곳을 받친 뒤 옆으로 흐르는 흙을 살폈다. 받침을 조금 옮기며 표시를 이어 갔다.
+
+### B_RESULT_BASE / outcome
+
+원문 beat: `B_BASE01`, `B_BASE02`
+
+연출 | 길가의 흙이 더는 쓸려가지 않았다. 주민들은 표시 안쪽으로 짐을 들고 건넜다.
+
+가이오 | 사람들 발 디딜 곳은 지켰네. 수레는 여기서 기다릴게.
+
+### B_RESULT_BASIC / outcome
+
+원문 beat: `B_BASIC01`, `B_BASIC02`
+
+연출 | 나는 들돌 하나를 옮겨 같은 밑부분을 더 받쳤다. 흙을 누르던 작은 받침도 제자리에 남았다.
+
+가이오 | 밑에 돌도 하나 더 댔네. 오늘 수레는 저 선 넘지 않을게.
+
+### C_SETUP / setup
+
+원문 beat: `C_SETUP`
+
+가이오 | 저쪽엔 밧줄하고 널빤지. 아래 밭엔 씨앗. 들고 갈 만큼씩 나눠 줘.
+
+### C_J_ACTION / method
+
+원문 beat: `C_J01`, `C_J02`, `C_J03`
+
+나 | 밧줄, 널빤지, 씨앗 순서로 보낼게. 여기서 하나씩 받아 주세요.
+
+연출 | 묶음을 차례로 건네자, 기다리던 손이 하나씩 제 일을 찾아갔다.
+
+### C_P_EXCHANGE / method
+
+원문 beat: `C_P01`, `C_P02`
+
+나 | 밧줄부터 보낼게요. 받아 보시고 다음에 필요한 걸 말해 주세요.
+
+주민 | 이만하면 돼요. 널빤지는 이쪽으로, 씨앗은 옆 분께 주세요.
+
+### C_P_ADJUST / method
+
+원문 beat: `C_P03`
+
+연출 | 나는 물자를 받은 자리와 빈 손을 보며 다음 묶음을 맞춰 보냈다.
+
+### C_RESULT_BASE / outcome
+
+원문 beat: `C_BASE01`, `C_BASE02`
+
+연출 | 수레가 멈춘 자리에서 짐은 다시 움직였다. 씨앗 자루를 실은 작은 손수레가 밭 쪽으로 내려갔다.
+
+가이오 | 수레는 못 가도 짐은 갔네. 받는 사람들 오늘은 빈손으로 안 기다리겠어.
+
+### D_SETUP / setup
+
+원문 beat: `D_SETUP`
+
+디모데 | 안쪽으론 걸어갈 수 있어. 수레는 마른 데서 기다려야 해. 언제 열릴지는 아직 몰라.
+
+### D_J_RELAY / method
+
+원문 beat: `D_J01`, `D_J02`, `D_J03`
+
+나 | 수레는 저 마른 자리에서 기다려 주세요. 걸어가는 분은 안쪽으로요. 다시 열릴 시간은 아직 몰라요.
+
+마부 | 알겠어요. 수레는 여기, 걸어갈 분은 안쪽! 뒤에도 전할게요.
+
+### D_P_FIRST_MESSAGE / method
+
+원문 beat: `D_P01`
+
+나 | 수레는 여기서 잠깐만요. 걸어가는 분은 안쪽 길로 갈 수 있어요. 다시 열릴 시간은 아직 몰라요.
+
+### D_P_NEW_ARRIVAL / method
+
+원문 beat: `D_P02`, `D_P03`
+
+마부 | 뒤 수레도 도착했네요. 같은 데서 기다리면 되죠?
+
+나 | 네, 저 마른 데에 이어 서면 돼요. 뒤에도 같은 말을 전해 주세요.
+
+### D_RESULT_BASE / outcome
+
+원문 beat: `D_BASE01`, `D_BASE02`
+
+연출 | 수레는 젖은 길 앞에서 멈췄다. 걷는 사람들은 안쪽으로 지나갔고, 같은 말이 다음 수레에도 전해졌다.
+
+가이오 | 뒤 수레도 멈췄네. 말들이 젖은 데로 안 들어와서 다행이야.
+
+### WORLD_HANDOFF / world_handoff
+
+원문 beat: `H01`
+
+연출 | 물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.
+
+### NAME_KNOWN / name
+
+원문 beat: `NAME_K01`
+
+가이오 | 고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.
+
+### NAME_ASK / name
+
+원문 beat: `NAME_A01`
+
+가이오 | 그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?
+
+### NAME_INTRODUCTION / name
+
+원문 beat: `NAME_A02`, `NAME_A03`
+
+나 | [PLAYER_NAME]요.
+
+가이오 | [PLAYER_NAME]. 그래, 이제 기억할게.
+
+### CLOSE_FRIEND_EXIT / closing
+
+원문 beat: `END01`, `END02`
+
+디모데 | 가자. 여기서 더 서 있으면 우리도 길 막겠다.
+
+우리야 | 그건 맞아.
+
+### CLOSE_NAME_ECHO / closing
+
+원문 beat: `END03`
+
+연출 | 가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.
+
+### LIFE_PREFIX_KNOWN_NOW / life_return
+
+원문 beat: `CB_NAME`
+
+가이오 | 왔네, [PLAYER_NAME].
+
+### LIFE_PREFIX_UNKNOWN_NOW / life_return
+
+원문 beat: `CB_NONAME`
+
+### CB_C01_A_BASE_CONFIRMED / life_return
+
+원문 beat: `CB_A_BASE_01`
+
+가이오 | 수문에 네가 남긴 표시 봤어. 남은 가지는 사람 불러서 뺐지. 물은 그 뒤로 제 길로 가고 있어.
+
+### CB_C01_A_BASE_UNCONFIRMED / life_return
+
+원문 beat: `CB_A_BASE_F`
+
+가이오 | 지난번엔 물길에서 손을 보탰지. 오늘은 출발 전에 물목부터 보고 가려고.
+
+### CB_C01_A_BASIC_CONFIRMED / life_return
+
+원문 beat: `CB_A_BASIC_01`
+
+가이오 | 지난번에 뺀 큰 가지 말이야. 다시 걸리지 않게 물목을 한 번 더 보고 왔어. 수문 점검도 맡겼고.
+
+### CB_C01_A_BASIC_UNCONFIRMED / life_return
+
+원문 beat: `CB_A_BASIC_F`
+
+가이오 | 지난번엔 물길에서 손을 보탰지. 오늘은 출발 전에 물목부터 보고 가려고.
+
+### CB_C01_A_DEEP_CONFIRMED / life_return
+
+원문 beat: `CB_A_DEEP_01`
+
+가이오 | 네가 맞춘 수문 손잡이, 오늘도 잘 돌아가더라. 물 조절하러 가는 분이 한결 덜 힘들대.
+
+### CB_C01_A_DEEP_UNCONFIRMED / life_return
+
+원문 beat: `CB_A_DEEP_F`
+
+가이오 | 지난번엔 물길에서 손을 보탰지. 오늘은 출발 전에 물목부터 보고 가려고.
+
+### CB_C01_B_BASE_CONFIRMED / life_return
+
+원문 beat: `CB_B_BASE_01`
+
+가이오 | 네가 둘러 둔 선 덕에 수레는 밖에서 기다렸지. 내릴 짐부터 내려놓으니 서두를 일도 줄더라.
+
+### CB_C01_B_BASE_UNCONFIRMED / life_return
+
+원문 beat: `CB_B_BASE_F`
+
+가이오 | 지난번엔 길가를 받쳤지. 오늘도 짐 싣기 전에 사람 설 곳부터 봤어.
+
+### CB_C01_B_BASIC_CONFIRMED / life_return
+
+원문 beat: `CB_B_BASIC_01`
+
+가이오 | 네가 받친 돌은 그대로 있어. 그래도 비 온 날엔 길부터 다시 보려고. 오늘도 짐 싣기 전에 보고 왔어.
+
+### CB_C01_B_BASIC_UNCONFIRMED / life_return
+
+원문 beat: `CB_B_BASIC_F`
+
+가이오 | 지난번엔 길가를 받쳤지. 오늘도 짐 싣기 전에 사람 설 곳부터 봤어.
+
+### CB_C01_C_BASE_CONFIRMED / life_return
+
+원문 beat: `CB_C_BASE_01`
+
+가이오 | 지난번 씨앗 자루는 제때 갔대. 오늘은 들고 갈 묶음부터 나눴어. 수레가 멈춰도 짐은 보낼 수 있게.
+
+### CB_C01_C_BASE_UNCONFIRMED / life_return
+
+원문 beat: `CB_C_BASE_F`
+
+가이오 | 지난번엔 짐을 나눠 보냈지. 오늘도 들고 갈 묶음부터 나눠 놨어.
+
+### CB_C01_D_BASE_CONFIRMED / life_return
+
+원문 beat: `CB_D_BASE_01`
+
+가이오 | 지난번 뒤 수레까지 말이 닿았지. 오늘은 내가 출발 전에 길 사정부터 전했어. 모퉁이에서 몰리지 않게.
+
+### CB_C01_D_BASE_UNCONFIRMED / life_return
+
+원문 beat: `CB_D_BASE_F`
+
+가이오 | 지난번엔 오는 수레에 길을 알렸지. 오늘은 내가 출발 전에 전하려고.

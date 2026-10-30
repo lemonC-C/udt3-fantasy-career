@@ -1,0 +1,270 @@
+{
+  "artifactKind": "OwnerReviewOnly",
+  "approvalStatus": "CANDIDATE_AWAITING_OWNER",
+  "runtimeImportAllowed": false,
+  "preparedOn": "2026-10-02",
+  "approvedSource": {
+    "path": "C:\\Users\\미디어사역자\\Downloads\\FF\\UDT3_13_NPC_Individual_TXT_and_Approved_Originals\\APPROVED_GAIUS_ORIGINALS\\Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+    "sha256": "160dbed286d2c6b4c6f24bdcdd3ed8b01ff6f8c86326bc1c6ffc607bc62f047a",
+    "sections": [
+      "01",
+      "06"
+    ],
+    "approvalPage": "https://app.notion.com/p/3e35072731a781478f8ecc7320bbd117",
+    "textPolicy": "Verbatim source text, including punctuation and the authored name token. No generated dialogue."
+  },
+  "candidateSceneId": "DLG_COACHMAN_FIRST_VISIT",
+  "title": "수레를 타지 않는 손님",
+  "approvedActivityId": "ACT_VISIT_COACHMAN",
+  "approvedNpcId": "NPC_COACHMAN",
+  "eligibility": {
+    "requiredStage": 0,
+    "requiresNpcPresent": true,
+    "requiresNpcNotUrgentlyDeparting": true,
+    "requiresKnownFirstGeneralConversation": true,
+    "legacyActivityReceiptIsConversationEvidence": false,
+    "stage1OrHigherUsesThisBody": false
+  },
+  "candidateIds": [
+    "DLG_COACHMAN_FIRST_VISIT",
+    "N_COACHMAN_FIRST_VISIT_OPEN",
+    "N_COACHMAN_FIRST_VISIT_CHOICE",
+    "N_COACHMAN_FIRST_VISIT_REPLY_01",
+    "N_COACHMAN_FIRST_VISIT_REPLY_02",
+    "N_COACHMAN_FIRST_VISIT_REPLY_03",
+    "N_COACHMAN_FIRST_VISIT_CLOSE",
+    "CH_COACHMAN_FIRST_VISIT_TALK",
+    "CH_COACHMAN_FIRST_VISIT_WORK",
+    "CH_COACHMAN_FIRST_VISIT_HORSE"
+  ],
+  "nodes": [
+    {
+      "candidateId": "N_COACHMAN_FIRST_VISIT_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "sourceSpeaker": "연출",
+          "speakerKind": "Narration",
+          "speakerId": null,
+          "text": "마구간 옆 수레장. 고임목을 받친 빈 수레 곁에서 가이오가 밧줄을 감고 있다."
+        },
+        {
+          "sourceSpeaker": "연출",
+          "speakerKind": "Narration",
+          "speakerId": null,
+          "text": "다가오는 당신을 보고 가이오가 고개를 든다."
+        },
+        {
+          "sourceSpeaker": "가이오",
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "text": "“어, 어디 가려고?”"
+        },
+        {
+          "sourceSpeaker": "연출",
+          "speakerKind": "Narration",
+          "speakerId": null,
+          "text": "그는 감던 밧줄을 수레 안에 내려놓고 당신 쪽으로 몸을 돌린다."
+        }
+      ],
+      "approvedConditionalOpening": {
+        "requiredCompletedEventId": "EV_CORE_C01",
+        "requiredStage": 0,
+        "requiresActualPlayerName": true,
+        "lines": [
+          {
+            "sourceSpeaker": "연출",
+            "speakerKind": "Narration",
+            "speakerId": null,
+            "text": "마구간 옆 수레장. 밧줄을 감던 가이오가 당신을 알아보고 손을 멈춘다."
+          },
+          {
+            "sourceSpeaker": "가이오",
+            "speakerKind": "Dialogue",
+            "speakerId": "NPC_COACHMAN",
+            "text": "“어, [플레이어 이름]. 오늘은 물길 말고 여기서 보네.”"
+          },
+          {
+            "sourceSpeaker": "가이오",
+            "speakerKind": "Dialogue",
+            "speakerId": "NPC_COACHMAN",
+            "text": "“잠깐 앉아. 이 줄만 감으면 돼.”"
+          }
+        ]
+      },
+      "nextCandidateId": "N_COACHMAN_FIRST_VISIT_CHOICE"
+    },
+    {
+      "candidateId": "N_COACHMAN_FIRST_VISIT_CHOICE",
+      "kind": "Choice",
+      "choices": [
+        {
+          "candidateId": "CH_COACHMAN_FIRST_VISIT_TALK",
+          "text": "“오늘은 그냥 이야기하러 왔어요.”",
+          "nextCandidateId": "N_COACHMAN_FIRST_VISIT_REPLY_01"
+        },
+        {
+          "candidateId": "CH_COACHMAN_FIRST_VISIT_WORK",
+          "text": "“수레가 서 있을 때는 무슨 일을 하세요?”",
+          "nextCandidateId": "N_COACHMAN_FIRST_VISIT_REPLY_02"
+        },
+        {
+          "candidateId": "CH_COACHMAN_FIRST_VISIT_HORSE",
+          "text": "“여기서 말 좀 구경해도 돼요?”",
+          "nextCandidateId": "N_COACHMAN_FIRST_VISIT_REPLY_03"
+        }
+      ]
+    },
+    {
+      "candidateId": "N_COACHMAN_FIRST_VISIT_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "sourceSpeaker": "나",
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "text": "“오늘은 그냥 이야기하러 왔어요.”"
+        },
+        {
+          "sourceSpeaker": "연출",
+          "speakerKind": "Narration",
+          "speakerId": null,
+          "text": "가이오가 빈 수레와 당신을 번갈아 보고 웃는다."
+        },
+        {
+          "sourceSpeaker": "가이오",
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "text": "“그럼 오늘은 수레보다 내가 바쁘겠네.”"
+        },
+        {
+          "sourceSpeaker": "가이오",
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "text": "“마침 이 줄만 감으면 손이 비어.”"
+        },
+        {
+          "sourceSpeaker": "가이오",
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "text": "“앉아. 짐 얘기 말고 다른 얘기도 좀 하자.”"
+        }
+      ],
+      "nextCandidateId": "N_COACHMAN_FIRST_VISIT_CLOSE"
+    },
+    {
+      "candidateId": "N_COACHMAN_FIRST_VISIT_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "sourceSpeaker": "나",
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "text": "“수레가 서 있을 때는 무슨 일을 하세요?”"
+        },
+        {
+          "sourceSpeaker": "가이오",
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "text": "“서 있어도 할 일은 많지.”"
+        },
+        {
+          "sourceSpeaker": "가이오",
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "text": "“끈도 보고, 바퀴도 보고. 말은 물부터 챙겨야 하고.”"
+        },
+        {
+          "sourceSpeaker": "가이오",
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "text": "“수레가 쉰다고 마부까지 꼭 같이 쉬는 건 아니더라.”"
+        }
+      ],
+      "nextCandidateId": "N_COACHMAN_FIRST_VISIT_CLOSE"
+    },
+    {
+      "candidateId": "N_COACHMAN_FIRST_VISIT_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "sourceSpeaker": "나",
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "text": "“여기서 말 좀 구경해도 돼요?”"
+        },
+        {
+          "sourceSpeaker": "가이오",
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "text": "“좋지. 이쪽 울타리 밖에서 보면 돼.”"
+        },
+        {
+          "sourceSpeaker": "가이오",
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "text": "“지금은 먹는 중이라 가까이 붙진 말고.”"
+        },
+        {
+          "sourceSpeaker": "연출",
+          "speakerKind": "Narration",
+          "speakerId": null,
+          "text": "가이오가 먹이통 앞의 말을 보고 입꼬리를 올린다."
+        },
+        {
+          "sourceSpeaker": "가이오",
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "text": "“내가 수레 끌고 나올 때보다 이때 표정이 훨씬 좋아.”"
+        }
+      ],
+      "nextCandidateId": "N_COACHMAN_FIRST_VISIT_CLOSE"
+    },
+    {
+      "candidateId": "N_COACHMAN_FIRST_VISIT_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "sourceSpeaker": "연출",
+          "speakerKind": "Narration",
+          "speakerId": null,
+          "text": "가이오가 남은 밧줄을 마저 감아 수레 안쪽에 걸어둔다."
+        },
+        {
+          "sourceSpeaker": "가이오",
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "text": "“한가하면 또 들러. 수레 안 탈 때도.”"
+        }
+      ],
+      "completionBoundary": "Explicit advance after the final authored line; persist completion before advancing the activity."
+    }
+  ],
+  "completionProposal": {
+    "persistSceneAndActualChoice": true,
+    "existingGeneralConversationTag": "TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED",
+    "requiresApprovedGeneralConversationContext": true,
+    "grantsTrustOrStage": false,
+    "grantsJobOrStyle": false,
+    "grantsCombatMemoryCard": false,
+    "extraResourceRewards": []
+  },
+  "saveProposal": {
+    "currentVersion": 8,
+    "plannedVersion": 9,
+    "reason": "New active dialogue cursor and actual completed scene/choice history.",
+    "implemented": false,
+    "legacyVisitsBecomeCompletedDialogue": false
+  },
+  "tokenMappingProposal": {
+    "[플레이어 이름]": "[PLAYER_NAME]"
+  },
+  "excluded": [
+    "Routine A-D",
+    "Micro",
+    "Stage 1-3",
+    "book purchase",
+    "Core content edits",
+    "Notion edits"
+  ]
+}

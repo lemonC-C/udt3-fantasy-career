@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_HERBALIST_STAGE0_ROUTINE_C",
+  "npcId": "NPC_HERBALIST",
+  "activityId": "ACT_VISIT_HERBALIST",
+  "openingNodeId": "N_HERBALIST_STAGE0_ROUTINE_C_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_HERBALIST_FIRST_VISIT",
+  "situationTitle": "누런 잎 하나",
+  "situationText": "Stage 0\n뵈뵈가 화분의 잎을 살피다가 가장자리가 누렇게 변한 잎 하나를 떼어낸다.\n오늘 다시 보기로 한 분들이 있어.\n사람도 풀도 지난번하고 뭐가 달라졌는지 보는 게 먼저더라.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_C_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "뵈뵈가 화분의 잎을 살피다가 가장자리가 누렇게 변한 잎 하나를 떼어낸다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "오늘 다시 보기로 한 분들이 있어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "사람도 풀도 지난번하고 뭐가 달라졌는지 보는 게 먼저더라."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_C_CHOICE"
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_C_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_HERBALIST_STAGE0_ROUTINE_C_OPTION_01",
+          "text": "“이 잎은 왜 떼신 거예요?”",
+          "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_C_REPLY_01"
+        },
+        {
+          "choiceId": "CH_HERBALIST_STAGE0_ROUTINE_C_OPTION_02",
+          "text": "“사람을 다시 만나면 뭘 먼저 보세요?”",
+          "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_C_REPLY_02"
+        },
+        {
+          "choiceId": "CH_HERBALIST_STAGE0_ROUTINE_C_OPTION_03",
+          "text": "“다시 보기로 한 때까지 기다리세요?”",
+          "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_C_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_C_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "이 잎은 왜 떼신 거예요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "끝이 많이 말랐잖아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "이것 하나만 보고 화분 전체가 안 좋다고 하진 않고, 다른 잎도 같이 봐."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_C_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "사람을 다시 만나면 뭘 먼저 보세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "지난번하고 뭐가 다른지부터 물어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "같은 불편이라고 늘 같은 건 아니니까."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_C_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "다시 보기로 한 때까지 기다리세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "새로 달라진 게 없다면."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "쉬고 있는 사람을 내가 자꾸 찾아가는 것도 일이 되잖아."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_C_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "뵈뵈가 남은 잎들을 한번 더 보고 손을 뗀다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "PHOEBE-S0C",
+    "sourceTextSha256": "f824fddfa36ffed0c3c49f8ff848b5bda379014ccf78a6465edce206a9bdf32b",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

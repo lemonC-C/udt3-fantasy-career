@@ -1,0 +1,81 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.U2D.Sprites;
+using UnityEngine;
+using UDT3.ExplorationPreview;
+namespace UDT3.EditorTools
+{
+    public static class ExplorationArtV33Build
+    {
+        const string Root="Assets/_UDT3/Art/Exploration/EastPasture_v01/";
+        const string Theme="Assets/_UDT3/Resources/Exploration/EastPastureTheme.asset";
+        const string Output="N:/개인/0게임개발/UDT3/output/exploration_art_v33_20261022/";
+        [Serializable] sealed class Cut { public string name;public int x,y,width,height;public float pivotX,pivotY; }
+        [Serializable] sealed class Manifest { public Cut[] props,player; }
+        [Serializable] sealed class Receipt { public string status,error;public int groundWidth,dirtWidth,propSprites,playerSprites;public bool shaderSupported; }
+        static void Check(bool ok,string reason){if(!ok)throw new InvalidOperationException(reason);}
+        static TextureImporter Configure(string path,float ppu,bool multiple)
+        {
+            AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);
+            var importer=AssetImporter.GetAtPath(path) as TextureImporter;Check(importer!=null,"Texture importer missing: "+path);
+            importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=multiple?SpriteImportMode.Multiple:SpriteImportMode.Single;
+            importer.spritePixelsPerUnit=ppu;
+            var settings=new TextureImporterSettings();importer.ReadTextureSettings(settings);settings.spriteMeshType=SpriteMeshType.FullRect;importer.SetTextureSettings(settings);
+            importer.npotScale=TextureImporterNPOTScale.None;importer.maxTextureSize=2048;
+            importer.mipmapEnabled=false;importer.isReadable=false;importer.filterMode=FilterMode.Bilinear;
+            importer.wrapMode=TextureWrapMode.Clamp;importer.alphaIsTransparency=true;importer.textureCompression=TextureImporterCompression.Uncompressed;
+            importer.SaveAndReimport();return importer;
+        }
+        static Dictionary<string,Sprite> ImportAtlas(string path,float ppu,Cut[] cuts)
+        {
+            var importer=Configure(path,ppu,true);
+            var factories=new SpriteDataProviderFactories();factories.Init();
+            var provider=factories.GetSpriteEditorDataProviderFromObject(importer);provider.InitSpriteEditorDataProvider();
+            var old=provider.GetSpriteRects().ToDictionary(x=>x.name,x=>x.spriteID);
+            var rects=cuts.Select(x=>new SpriteRect {name=x.name,rect=new Rect(x.x,x.y,x.width,x.height),alignment=SpriteAlignment.Custom,
+                pivot=new Vector2(x.pivotX,x.pivotY),spriteID=old.TryGetValue(x.name,out var id)?id:GUID.Generate()}).ToArray();
+            provider.SetSpriteRects(rects);provider.GetDataProvider<ISpriteNameFileIdDataProvider>()?.SetNameFileIdPairs(rects.Select(x=>new SpriteNameFileIdPair(x.name,x.spriteID)));
+            provider.Apply();importer.SaveAndReimport();
+            return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToDictionary(x=>x.name);
+        }
+        public static void Execute()
+        {
+            var result=new Receipt();
+            try
+            {
+                Check(Path.GetFullPath(Path.GetDirectoryName(Application.dataPath)).Replace('\\','/')=="D:/Temp/UDT3TrustQuestAudit_20261020"&&
+                    Application.companyName=="UDT3_AutomatedAudit"&&Application.productName=="ExplorationArtV3320261022"&&Application.isBatchMode&&!Application.isPlaying,"Owned QA clone required.");
+                var cuts=JsonUtility.FromJson<Manifest>(File.ReadAllText(Output+"atlas_manifest.json"));
+                Configure(Root+"grass.png",1254,false);Configure(Root+"dirt.png",1254,false);
+                var props=ImportAtlas(Root+"props.png",350,cuts.props);var player=ImportAtlas(Root+"traveler.png",290,cuts.player);
+                var shader=Shader.Find("UDT3/Exploration/Pasture Path Blend");Check(shader!=null&&shader.isSupported,"Path blend shader unsupported.");
+                var material=AssetDatabase.LoadAssetAtPath<Material>(Root+"PasturePathBlend.mat");
+                if(material==null){material=new Material(shader);AssetDatabase.CreateAsset(material,Root+"PasturePathBlend.mat");}
+                material.shader=shader;material.SetColor("_Color",Color.white);material.SetFloat("_BlendWidth",.18f);EditorUtility.SetDirty(material);
+                Directory.CreateDirectory(Path.GetDirectoryName(Theme));AssetDatabase.Refresh();
+                var theme=AssetDatabase.LoadAssetAtPath<ExplorationPreviewTheme>(Theme);
+                if(theme==null){theme=ScriptableObject.CreateInstance<ExplorationPreviewTheme>();AssetDatabase.CreateAsset(theme,Theme);}
+                theme.useArtwork=true;theme.artworkMap=PreviewMapId.EastPasture;
+                theme.ground=AssetDatabase.LoadAssetAtPath<Sprite>(Root+"grass.png");theme.blockedGround=theme.ground;
+                theme.path=AssetDatabase.LoadAssetAtPath<Sprite>(Root+"dirt.png");theme.groundVariants=null;
+                theme.groundTint=theme.pathTint=theme.shrubTint=Color.white;
+                theme.blockedTint=new Color(.68f,.78f,.58f,1);
+                theme.tree=props["Tree"];theme.shrub=props["Bush"];theme.rock=props["Rock"];theme.flowers=props["Flowers"];
+                theme.treeScale=1;theme.shrubScale=.9f;theme.rockScale=.8f;theme.flowerScale=.65f;
+                theme.playerFrames=cuts.player.Select(x=>player[x.name]).ToArray();theme.playerScale=1;theme.pathBlendMaterial=material;
+                EditorUtility.SetDirty(theme);AssetDatabase.SaveAssets();AssetDatabase.Refresh();
+                Check(theme.ground!=null&&theme.path!=null&&theme.playerFrames.Length==12,"Theme bindings missing.");
+                result.groundWidth=(int)theme.ground.rect.width;result.dirtWidth=(int)theme.path.rect.width;result.propSprites=props.Count;result.playerSprites=player.Count;result.shaderSupported=shader.isSupported;result.status="PASS";
+            }
+            catch(Exception e){result.status="FAIL";result.error=e.ToString();Debug.LogException(e);}
+            File.WriteAllText(Output+"art_build_result.json",JsonUtility.ToJson(result,true));
+            if(result.status=="PASS"&&Environment.GetCommandLineArgs().Contains("-udt3ArtAudit")){ExplorationArtV33Audit.Execute();return;}
+            EditorApplication.Exit(result.status=="PASS"?0:1);
+        }
+    }
+}
+#endif

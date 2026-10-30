@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_COACHMAN_MICRO_01",
+  "npcId": "NPC_COACHMAN",
+  "activityId": "ACT_VISIT_COACHMAN",
+  "openingNodeId": "N_COACHMAN_MICRO_01_BODY",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_COACHMAN_FIRST_VISIT",
+  "situationTitle": "걸상만 한 칸",
+  "situationText": "Stage 0 이상. 볕이 있는 낮, 수레장 그늘에서 잠시 머물 수 있는 평상시.\n가이오는 급한 운행이나 정비 중이 아니다. 걸상을 옮겨도 작업 통로를 막지 않는다.\n이름을 아직 기억하지 못하는 상태에서도 그대로 사용할 수 있다.",
+  "requiredVisitOrdinal": 2,
+  "nodes": [
+    {
+      "nodeId": "N_COACHMAN_MICRO_01_BODY",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "수레장에 들어서자 가이오가 빈 걸상을 내려다본다. 햇볕이 걸상 절반까지 들어와 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“왔어? 잠깐. 거긴 이제 볕이네.”"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 빈 걸상을 자기 옆의 그늘로 옮긴다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“내가 앉아 있는 동안 그늘이 먼저 갔어.”"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "당신이 옮겨놓은 걸상에 앉자 가이오도 등을 기댄다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“오늘은 걸상만 한 칸 움직이면 되겠다.”"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "둘은 잠시 그늘 아래에 나란히 앉아 있는다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceSha256": "f6b2b3afb49a2ff9cae3d10dd2be4fe39e37b541eaf596d5d8db99624b564d7e",
+    "scope": "Stage0-and-above base take only; explicit situation test; no automatic weather, rewards or relationship promotion",
+    "newStableIds": 0
+  },
+  "allowHigherStages": true
+}

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_TAILOR_STAGE0_ROUTINE_C",
+  "npcId": "NPC_TAILOR",
+  "activityId": "ACT_VISIT_TAILOR",
+  "openingNodeId": "N_TAILOR_STAGE0_ROUTINE_C_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_TAILOR_FIRST_VISIT",
+  "situationTitle": "천 조각의 다른 쓰임",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n다비다가 남은 천 조각을 크기별로 나눈다.\n버릴 조각하고 덧댈 조각을 나누는 중이야.\n다 모아두면 내 발 둘 데가 없어지고.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_C_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "다비다가 남은 천 조각을 크기별로 나눈다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "버릴 조각하고 덧댈 조각을 나누는 중이야."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "다 모아두면 내 발 둘 데가 없어지고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_C_CHOICE"
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_C_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_TAILOR_STAGE0_ROUTINE_C_OPTION_01",
+          "text": "작은 조각도 다시 쓸 수 있군요.",
+          "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_C_REPLY_01"
+        },
+        {
+          "choiceId": "CH_TAILOR_STAGE0_ROUTINE_C_OPTION_02",
+          "text": "색이 달라도 괜찮아요?",
+          "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_C_REPLY_02"
+        },
+        {
+          "choiceId": "CH_TAILOR_STAGE0_ROUTINE_C_OPTION_03",
+          "text": "정리해놓으니 작은 그림 같아요.",
+          "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_C_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_C_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "작은 조각도 다시 쓸 수 있군요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "응. 맞는 자리가 있으면."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "아무 데나 덧대기만 하면 더 불편해질 수도 있고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_C_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "색이 달라도 괜찮아요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "쓰는 사람이 괜찮아야지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "안쪽에 댈 건지 밖에 보이게 댈 건지도 달라지고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_C_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "정리해놓으니 작은 그림 같아요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "그러네."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "완성되기 전에 바닥에 흩어지는 그림이긴 하지만."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_C_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "다비다가 조각을 바구니에 넣는다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "TABITHA-S0C",
+    "sourceTextSha256": "b06456661fe2e9653a22f8974a2e983a493cbbb012653fea0ed1ac0b17a1606a",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

@@ -1,0 +1,67 @@
+# v122 대화 로그·이미지 타이틀 정본
+
+Owner 요청에 따라 대화 기록의 폭·표시 방식·닫기 버튼을 정리하고, 게임 타이틀을 새 이미지 로고로 제작·연결했다. 구현·Unity 검증·Windows/Web 빌드·Sites 배포 완료이며 새 UI의 Owner 플레이 확인이나 전체 게임 재검수를 완료했다고 기록하지 않는다.
+
+## 실행 위치
+
+- 공개 웹: https://udt3.happycurry1.chatgpt.site
+- 소유자 통계: https://udt3.happycurry1.chatgpt.site/admin
+- Windows: D:/unity/project/UDT3/Builds/UDT3_Demo_RC5_v122/UDT3Demo_RC5.exe
+- 소스: D:/unity/project/UDT3/UDT3
+- 검증·렌더·배포 증거: D:/unity/project/UDT3/Review/dialogue_log_title_v122_20261027
+- 앞선 웹 v121/한글 입력 기록: https://app.notion.com/p/4065072731a7813d8de4fe4aded0709c
+
+기존 웹 탭은 새로고침 후 v122를 사용한다. 이전 Windows 릴리스와 저장을 보존한다. 웹 저장 식별자 DefaultCompany/UDT3도 유지한다.
+
+## 대화 로그
+
+기존 화면 폭66%를33%로 줄였다. 1920×1080 기준633.6×799.2이며 높이는 유지한다. 발화별로 이름과 둥근 말풍선을 분리한다. NPC·나레이션은 왼쪽의 밝은 바탕과 남색 글씨, 실제 플레이어 발화는 오른쪽의 파란 바탕과 흰 글씨다. 입력한 이름 비교 대신 원고의 PLAYER ID나 명시된 ‘나’ 역할을 Bind의 isPlayer 플래그로 전달한다. NPC와 같은 이름을 사용해도 잘못 분류하지 않는다.
+
+닫기는 기존 팝업 하단 버튼처럼 밝은 흰 바탕·남색 글씨와 중립적인 회색 hover/pressed 효과를 사용한다. 기존 클릭음·눌림 피드백·CloseModal·입력 억제를 유지한다. 긴 한글 대사는 말풍선 폭 안에서 줄바꿈하고 높이를 늘린다. 세로 스크롤과 최신 기록 하단 이동을 유지한다. History400개 제한, 완독 기록, 연속 중복 제거, 자동/스킵·선택지 정지와 원문은 변경하지 않았다. 프로필 사진은 새로 만들지 않았고 이름으로 발화자를 표시한다.
+
+변경: DialogueReaderUI.cs와 CorePresentationView.Reader.cs, PrologueScreenView.cs, HalfMonthPlanPlayTest.DialoguePointer.cs의 역할 플래그 전달이다. Entry의 isPlayer는 일시적인 로그 UI 정보이며 저장 스키마나 MBTI 판정에 추가하지 않았다. 기존 원본4개는 sources_before에 보존했다.
+
+## 타이틀 이미지
+
+기본 image_gen 도구로 새 투명 PNG를 생성했다. 위 소제목은 ‘우당탕 원정대’, 큰 메인 제목은 ‘내 판타지 직업은?’이다. 남색·파랑·아이보리를 중심으로 동화풍 글자와 작은 기억카드·별 장식을 사용했고 플레이어 인물 외형은 만들지 않았다.
+
+- 최종 PNG: D:/unity/project/UDT3/UDT3/Assets/_UDT3/Art/Title/title-logo-v122.png
+- 2098×749 RGBA, 실제 alpha0~255, 원본 생성 PNG 바이트 보존
+- SHA256: e86bc399d091bba37882f36e3a5aaaa0ab46ba0c724c0708aef6ba4c650ebbb9
+- GUID: d40394b2d4fb4fbd89ac0ca5f7f4ad62 / Single Sprite fileID21300000
+- Unity: alpha 유지, mipmap 없음, max4096, uncompressed
+- 배치: 상단 중앙, 960×343, offset(0,-300), preserveAspect
+
+TitleTextEntrance에 optional Sprite와 런타임 Image1개를 연결했다. 로고가 있을 때 기존 두 Text를 숨기며 없으면 원래 텍스트로 복구한다. Sprite·크기·offset을 Inspector에서 수정할 수 있다. 01_Title.unity는 새 Sprite 참조1줄만 추가했고 그 줄을 제거하면 전후 씬 원본 바이트가 같다. 기존 TitleTextEntrance의 HeartbeatScale 구현, 4초간4회·0부터 확대·2초 후 메뉴 등장과 SceneFlowDirector/TitleScreenView 타이밍은 유지한다. 웹 시작 전 검정 호스트 화면의 텍스트 제목은 이번 이미지 교체 대상이 아니다.
+
+기존 로고와 배경 PNG를 덮어쓰지 않았다. 생성 원본은 D:/CodexData/generated_images/01a0b446-4b27-7e91-b0ea-5b10e3bba56a/exec-d41f1ced-c500-40e1-af3a-9df8a06aa18c.png에 유지한다. 프롬프트 전문은 다음 절과 title-logo-prompt.txt에 남긴다.
+
+## 이미지 생성 프롬프트 전문
+
+Use case: logo-brand. Asset type: production transparent PNG title logo for a cozy Korean fantasy life-simulation game, to place over a sunlit hand-painted medieval village background in Unity. Create ONE finished wordmark with genuinely transparent alpha background. Wide compact composition, approximately 2.8:1 horizontal silhouette, high resolution, generous transparent clearance around all edges. Friendly rounded hand-painted Hangul lettering, readable at game-menu size, warm storybook charm, polished gentle painted depth rather than glossy metallic 3D. Main title is substantially larger than subtitle. Exact text, no additional words: small subtitle centered ABOVE: "우당탕 원정대". Large main title BELOW on a single line: "내 판타지 직업은?". All Korean characters and the final question mark must be exact, uncut and clearly readable. Use the game's established palette: navy #192A51 outlines and shadow, vivid blue #1098F7 accents, warm ivory #FFF6E6 and white #FFFFFF lettering/highlights, tiny black details only. Make a strong unified wordmark silhouette with thick soft navy outlines, a fine light outer keyline for visibility on a busy illustrated background, subtle parchment/paint texture. A small memory-card/star ornament and very restrained storybook flourishes may nest at the edge; the lettering is the focus. No people, faces, hair, clothing, protagonist avatar, weapons, scenery/background rectangle, UI buttons, extra slogans, watermarks, duplicate versions, checkerboard pattern, mockup framing, or ground shadow outside the logo. Match a sweet approachable fantasy village game about discovering one's vocation, rather than an epic combat RPG.
+
+실행 모드: 기본 image_gen, transparent_background=true. API/CLI 대체 경로는 사용하지 않았다.
+
+## 검증과 실제 렌더
+
+- 실제 Unity uGUI 로그 검사95개 PASS: 반폭 패널, 긴 한글 문장·원문·본문 높이, 버블 포함 관계, 행 겹침 없음, 동명 NPC/플레이어 역할 구분, 스크롤, 하단 닫기와 이력 유지.
+- 실제 Sprite import/타이틀 연결28개 PASS: 실제01_Title의 Sprite 참조, 표시/숨김/복구, 중복 Image 방지, null Text 안전, 기존 텍스트 fallback, 시작 scale0·4초·2초 기준.
+- Node74개 PASS, C# 통계21개 PASS, JS 브리지32개 PASS. 이름 입력과 기존 통계 회귀 포함.
+- 실제 Unity 로그 렌더: dialogue-log-preview.png. 저장·플레이어 상태를 읽지 않는 격리된 실제 uGUI에 시험 문구를 넣은 정적 렌더다.
+- 실제 타이틀 씬 렌더: title-menu-preview.png. 실제 배경·로고·UI를 PreviewScene에서 정적으로 렌더했고 원본 씬·이미지 SHA는 유지했다. 전체 게임 실행이나 애니메이션 관찰을 뜻하지 않는다.
+- 타이틀 첫 캡처는 PreviewScene의 scene-culling mask가 맞지 않아 단색 프레임이었다. 보조 캡처 Camera에 해당 PreviewScene의 mask를 지정해 재시도했고 798종 색상 표본과 실제 화면을 확인했다. 게임 코드를 바꾼 문제가 아니다. 첫 시도와 수정 후 receipt를 모두 보존했다.
+
+Windows 빌드는132.83초, 오류0·경고0. WebGL 빌드는489.44초, 오류0·기존 TMP 큰 메서드 분리 안내3개다. 입력 동결 후 소스3456개 SHA 동일. v121 기준 변경은 위 UI 파일7개와 새 로고·검사 자산이며 나머지 기존 원고·규칙·저장·콘텐츠는 보존했다. v122의 실제 브라우저 전체 플레이, 실기기 모바일, Owner 플레이 검수 완료는 주장하지 않는다.
+
+## 웹 통계 호환과 배포
+
+v122 새 분석 회차는 v122로 기록한다. 기존 v121 저장 회차를 이어하면 최초 분석 ID와 시작 버전을 유지하여 업데이트가 새 시작으로 중복 집계되지 않는다. 기존 build 필드 없는 로컬 매핑은 v121로 해석하고, 미전송 v121 기록을 재태깅하지 않는다. v121/v122만 엄격히 허용하며 DB 스키마와 실제 사용자 데이터는 수정하지 않았다. 관리자 기본 필터는v122, 이전 회차는v121 필터로 조회한다. 이 부분은 신규회차·legacy재개·offline pending·최초cohort 유지의 회귀 검증6개를 추가했다.
+
+Sites 저장 버전11 / deployment appgdep_6ae03e258bf881919fd12edb56b349db / source commit4268676536c6bb9b1011e385d79641c31f2a48c9 / Unity package2b6424e277e0bacf35ceca9c. 공개 배포 succeeded. 다운로드539,716,267bytes(약515MiB). R2자산28개 업로드 및 SHA/길이 검증. 신규 manifest·호스트·입력 JS·구버전 자산 유지·익명 admin401·임시 업로드404 공개 확인24개 PASS이며 공개 수집기 JS의 SHA도 최신 소스와 일치한다.
+
+기존 loader/data/framework/wasm 주소를 모두 유지하여 실행 중인 이전 탭을 보존한다. 임시 업로드 secret은 제거했고 환경 revision8에는 기존 소유자 통계 정책 secret만 남아 있다. 준비용 Sites버전10은 기존 게임 호스트를 유지했고 최종11에서 업로드를 다시 차단했다. 원본 Unity와 Sites 외 사용자 브라우저·프로필·저장·PlayerPrefs를 조작하지 않았다. Sites Git 작업 트리는 배포 후 깨끗하다.
+
+## 주요 증거 파일
+
+release-verification.json, windows-build-report.json, sites-web-v122-build-report.json, dialogue-log-layout-audit.json, title_artwork_audit.json, title-menu-preview-receipt.json, telemetry_bridge_csharp_audit.json, telemetry_bridge_js_audit.json, r2-upload-report.json, published-verification.json, published-collector-verification.json, site-publication.json, source_manifest.json.
+

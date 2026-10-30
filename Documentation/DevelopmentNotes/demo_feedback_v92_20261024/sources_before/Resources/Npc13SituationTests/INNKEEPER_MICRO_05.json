@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_INNKEEPER_MICRO_05",
+  "npcId": "NPC_INNKEEPER",
+  "activityId": "ACT_VISIT_INNKEEPER",
+  "openingNodeId": "N_INNKEEPER_MICRO_05_BODY",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_INNKEEPER_FIRST_VISIT",
+  "situationTitle": "문에서 불어오는 바람",
+  "situationText": "사용 조건\n같은 반달 두 번째 실제 만남. 춥지 않은 날/선택없는 감각확인 연출의 실제 상태만. Stage 0 이상.\n문이 열리며 작은 바람이 들어온다.\n춥진 않니? 문 닫아도 괜찮아.\n지금 정도는 좋아요.\n그럼 이대로 두자.",
+  "requiredVisitOrdinal": 2,
+  "nodes": [
+    {
+      "nodeId": "N_INNKEEPER_MICRO_05_BODY",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "문이 열리며 작은 바람이 들어온다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "춥진 않니? 문 닫아도 괜찮아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "지금 정도는 좋아요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "그럼 이대로 두자."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "MARTHA-M05",
+    "sourceTextSha256": "bbe1fae27d8433c4f89d5b0e5b21b9431f053ce24d513129d001880333665ea1",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

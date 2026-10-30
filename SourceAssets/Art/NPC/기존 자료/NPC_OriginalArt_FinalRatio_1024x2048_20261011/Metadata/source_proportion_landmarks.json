@@ -1,0 +1,3898 @@
+{
+  "task": "Original NPC source geometric compact-ratio preparation; no AI redraw, segmentation or delivery edits.",
+  "source_archive": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\NPC.zip",
+  "source_root": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source",
+  "normal_count": 13,
+  "variant_count": 84,
+  "latest_policy": "Head XY uniform; continuous blend into geometric body compaction allowed. Older fullbodyuniform-only and v3BOTH policy are historical. Below-neck longhair may compact as shape adjustment with original source pixels/colors/alpha retained.",
+  "measurement_method": "Manual native-pixel grid inspection of13OriginalNormal fullbody sources and13contact sheets containingall84upper-body variants. Normal crown/chin/face center reused and rechecked from earlier native-grid landmarks. Torso/hip/knee are approximate; occlusion and uncertainty explicitly recorded. Conservative variant chin upper bounds support safe shared mapping and are not precise head-size calibration.",
+  "same_transform_strategy": [
+    "Apply exact crop_xywh without resizing source cells. Map crop-local native coordinates.",
+    "One common head scalar and body compaction function per character across all6/12. Common head_uniform_end_y is below all visible chin/beard bounds.",
+    "Use continuous derivative transition, not paste/separate-head seam. Per-variant final XY translation may center and align feet1968; translations do not alter anatomy.",
+    "If normalization uses variant-specific pre-scale, transform head guard y by that same pre-scale and shift. Never mix native guard coordinates with normalized-canvas y.",
+    "Do not use alpha top as head crown: raised hands, bows, props and ahoge can extend above it. Source canvas resolution is identical within each character, but original pose/head placement differs.",
+    "No monotonic mapping can preserve all hand/prop aspect ratios while also compacting their y bands; these need visual QA. Continuous blending prevents seams but does not mathematically eliminate local aspect changes."
+  ],
+  "continuous_y_mapping_example": {
+    "variables": "c=crown; a=head_uniform_end; b=blend_end; L=b-a; s=headuniformscale; r=bodyverticalscale/headscale; F=feet. Native crop-local y.",
+    "y_le_a": "f(y)=s*(y-c)",
+    "a_lt_y_lt_b": "u=(y-a)/L; f(y)=s*(a-c)+s*L*(u-(1-r)*(u^3-0.5*u^4))",
+    "y_ge_b": "f(y)=s*(a-c)+s*L*(1+r)/2+s*r*(y-b)",
+    "properties": "df/dy smoothly changes froms tosr using smoothstep3u^2-2u^3. Require r>0 for invertible monotonic sampling; head derivative is exactlys.",
+    "solve_r_for_target_stature_H": "r=(H/s-(a-c)-L/2)/(L/2+F-b). If non-positive, selected target height cannot fit the locked head/transition length.",
+    "body_X_blend_note": "If body X also changes, keep source-row x scale exactlys up througha and use smooth continuous X blend belowa. Variable row Xscale can curve diagonals; no face row may enter the blend."
+  },
+  "characters": [
+    {
+      "character": "Baruch",
+      "source_normal_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Baruch\\Baruch_01_Source.png",
+      "source_normal_size": [
+        1024,
+        1536
+      ],
+      "normal_crop_xywh": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "coordinate_system": "Native source crop-local pixels. Normal top-left sheet coordinates equal full-source coordinates; other sheet entries subtract crop origin.",
+      "normal": {
+        "crown_y": 13,
+        "anatomical_chin_y": 204,
+        "visible_chin_or_beard_bottom_y": 204,
+        "neck_transition_y": 276,
+        "facecenterx": 502,
+        "face_skin_x_bounds": [
+          446,
+          558
+        ],
+        "shoulder_line_y": 276,
+        "upper_torso_center_y": 420,
+        "waist_or_belt_y": 565,
+        "hip_line_y": 750,
+        "pelvis_or_crotch_y": 850,
+        "knee_line_y": 1130,
+        "feet_y": 1523,
+        "lowest_hair_tip_y_approx": 228,
+        "normal_hand_y_intervals": [
+          [
+            415,
+            510
+          ],
+          [
+            680,
+            775
+          ]
+        ],
+        "normal_prop_y_intervals": [
+          [
+            335,
+            540
+          ],
+          [
+            715,
+            970
+          ]
+        ],
+        "uncertainty_px": {
+          "crown": 5,
+          "chin": 8,
+          "neck_shoulder": 15,
+          "waist": 15,
+          "hip_pelvis": 50,
+          "knee": 60
+        },
+        "occlusion_note": "Hip/crotch and/or knee estimated through robe/skirt; no invisible anatomy asserted."
+      },
+      "common_head_uniform_end_y": 300,
+      "common_body_blend_end_y": 450,
+      "common_uniform_face_margin_over_all_variant_chin_upper_bounds_px": 60,
+      "head_uniform_rule": "For every source point at or above common_head_uniform_end_y, X and Y share one scalar, so eyes, nose, mouth, chin, beard and upper hairstyle undergo no relative geometric distortion.",
+      "long_hair_rule": "Hair pixels below protected head band follow continuous body compaction, explicitly acceptable per latest parent/user clarification. Keep original colors/alpha; no repainting.",
+      "risks": [
+        "Book crosses chest/blend region; y/x-varying body scale can curve book edges or flatten cover.",
+        "Capes, tassels, bag and scroll tubes cross different body slopes.",
+        "Surprised head is visibly lower in the original; protect its chin using native bounds, not Normal-derived crop ratio.",
+        "Happy raised forearm, Worried chin-hand and Angry pointing hand cross head/body blend."
+      ],
+      "variant_count": 6,
+      "same_geometry_all_variants_rule": "Use same character-level head scalar, head end, blend end and body parameters for all six or twelve. Only source crop extraction and final canvas translation vary. Reuse exact original84crop plan; no per-cell pre-resize."
+    },
+    {
+      "character": "Benaya",
+      "source_normal_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Benaya\\Benaya_01_Normal.png",
+      "source_normal_size": [
+        512,
+        1024
+      ],
+      "normal_crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "coordinate_system": "Native source crop-local pixels. Normal top-left sheet coordinates equal full-source coordinates; other sheet entries subtract crop origin.",
+      "normal": {
+        "crown_y": 65,
+        "anatomical_chin_y": 194,
+        "visible_chin_or_beard_bottom_y": 194,
+        "neck_transition_y": 215,
+        "facecenterx": 248,
+        "face_skin_x_bounds": [
+          214,
+          282
+        ],
+        "shoulder_line_y": 235,
+        "upper_torso_center_y": 310,
+        "waist_or_belt_y": 415,
+        "hip_line_y": 480,
+        "pelvis_or_crotch_y": 560,
+        "knee_line_y": 700,
+        "feet_y": 960,
+        "lowest_hair_tip_y_approx": 155,
+        "normal_hand_y_intervals": [
+          [
+            325,
+            375
+          ]
+        ],
+        "normal_prop_y_intervals": [
+          [
+            430,
+            720
+          ]
+        ],
+        "uncertainty_px": {
+          "crown": 5,
+          "chin": 8,
+          "neck_shoulder": 15,
+          "waist": 15,
+          "hip_pelvis": 20,
+          "knee": 20
+        },
+        "occlusion_note": "Joint locations are approximate visible clothing/skin landmarks."
+      },
+      "common_head_uniform_end_y": 235,
+      "common_body_blend_end_y": 315,
+      "common_uniform_face_margin_over_all_variant_chin_upper_bounds_px": 15,
+      "head_uniform_rule": "For every source point at or above common_head_uniform_end_y, X and Y share one scalar, so eyes, nose, mouth, chin, beard and upper hairstyle undergo no relative geometric distortion.",
+      "long_hair_rule": "Hair pixels below protected head band follow continuous body compaction, explicitly acceptable per latest parent/user clarification. Keep original colors/alpha; no repainting.",
+      "risks": [
+        "Crossed gloved forearms occupy upper torso; strong compaction flattens gloves.",
+        "Happy raised elbow and Angry foreshortened fist intersect shoulder blend.",
+        "Scarf, cape and long sword span mapping zones; changing slope can bend sword/cape contour."
+      ],
+      "variant_count": 6,
+      "same_geometry_all_variants_rule": "Use same character-level head scalar, head end, blend end and body parameters for all six or twelve. Only source crop extraction and final canvas translation vary. Reuse exact original84crop plan; no per-cell pre-resize."
+    },
+    {
+      "character": "Davida",
+      "source_normal_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Davida\\Davida_01_Normal.png",
+      "source_normal_size": [
+        887,
+        1774
+      ],
+      "normal_crop_xywh": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "coordinate_system": "Native source crop-local pixels. Normal top-left sheet coordinates equal full-source coordinates; other sheet entries subtract crop origin.",
+      "normal": {
+        "crown_y": 14,
+        "anatomical_chin_y": 274,
+        "visible_chin_or_beard_bottom_y": 274,
+        "neck_transition_y": 330,
+        "facecenterx": 404,
+        "face_skin_x_bounds": [
+          338,
+          470
+        ],
+        "shoulder_line_y": 335,
+        "upper_torso_center_y": 465,
+        "waist_or_belt_y": 585,
+        "hip_line_y": 715,
+        "pelvis_or_crotch_y": 855,
+        "knee_line_y": 1230,
+        "feet_y": 1750,
+        "lowest_hair_tip_y_approx": 670,
+        "normal_hand_y_intervals": [
+          [
+            740,
+            870
+          ]
+        ],
+        "normal_prop_y_intervals": [
+          [
+            690,
+            840
+          ]
+        ],
+        "uncertainty_px": {
+          "crown": 5,
+          "chin": 8,
+          "neck_shoulder": 15,
+          "waist": 15,
+          "hip_pelvis": 50,
+          "knee": 60
+        },
+        "occlusion_note": "Hip/crotch and/or knee estimated through robe/skirt; no invisible anatomy asserted."
+      },
+      "common_head_uniform_end_y": 365,
+      "common_body_blend_end_y": 510,
+      "common_uniform_face_margin_over_all_variant_chin_upper_bounds_px": 55,
+      "head_uniform_rule": "For every source point at or above common_head_uniform_end_y, X and Y share one scalar, so eyes, nose, mouth, chin, beard and upper hairstyle undergo no relative geometric distortion.",
+      "long_hair_rule": "Hair pixels below protected head band follow continuous body compaction, explicitly acceptable per latest parent/user clarification. Keep original colors/alpha; no repainting.",
+      "risks": [
+        "Long hair descends to abouty670; strands below protected head band will compact with body. This is accepted shape adjustment, not a facial change.",
+        "Long bare forearms and clasped palms span waist-to-hip y740..870; compression changes hand aspect.",
+        "Skirt hides knees; knee coordinate is anatomical estimate, not a visible joint."
+      ],
+      "variant_count": 6,
+      "same_geometry_all_variants_rule": "Use same character-level head scalar, head end, blend end and body parameters for all six or twelve. Only source crop extraction and final canvas translation vary. Reuse exact original84crop plan; no per-cell pre-resize."
+    },
+    {
+      "character": "Dido",
+      "source_normal_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Dido\\Dido_01_Normal.png",
+      "source_normal_size": [
+        512,
+        1024
+      ],
+      "normal_crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "coordinate_system": "Native source crop-local pixels. Normal top-left sheet coordinates equal full-source coordinates; other sheet entries subtract crop origin.",
+      "normal": {
+        "crown_y": 53,
+        "anatomical_chin_y": 195,
+        "visible_chin_or_beard_bottom_y": 195,
+        "neck_transition_y": 218,
+        "facecenterx": 227,
+        "face_skin_x_bounds": [
+          189,
+          265
+        ],
+        "shoulder_line_y": 238,
+        "upper_torso_center_y": 300,
+        "waist_or_belt_y": 433,
+        "hip_line_y": 500,
+        "pelvis_or_crotch_y": 590,
+        "knee_line_y": 755,
+        "feet_y": 991,
+        "lowest_hair_tip_y_approx": 160,
+        "normal_hand_y_intervals": [
+          [
+            305,
+            340
+          ],
+          [
+            340,
+            375
+          ]
+        ],
+        "normal_prop_y_intervals": [
+          [
+            435,
+            815
+          ]
+        ],
+        "uncertainty_px": {
+          "crown": 5,
+          "chin": 8,
+          "neck_shoulder": 15,
+          "waist": 15,
+          "hip_pelvis": 50,
+          "knee": 60
+        },
+        "occlusion_note": "Hip/crotch and/or knee estimated through robe/skirt; no invisible anatomy asserted."
+      },
+      "common_head_uniform_end_y": 235,
+      "common_body_blend_end_y": 325,
+      "common_uniform_face_margin_over_all_variant_chin_upper_bounds_px": 20,
+      "head_uniform_rule": "For every source point at or above common_head_uniform_end_y, X and Y share one scalar, so eyes, nose, mouth, chin, beard and upper hairstyle undergo no relative geometric distortion.",
+      "long_hair_rule": "Hair pixels below protected head band follow continuous body compaction, explicitly acceptable per latest parent/user clarification. Keep original colors/alpha; no repainting.",
+      "risks": [
+        "White gloves at chest and thinking face are high-contrast: body compression changes finger/palm aspect and can expose blend artifacts.",
+        "Diagonal sword crossing waist to knee can curve under non-linear y mapping.",
+        "Long coat hides hips/knees; inferred joint coordinates have larger uncertainty."
+      ],
+      "variant_count": 6,
+      "same_geometry_all_variants_rule": "Use same character-level head scalar, head end, blend end and body parameters for all six or twelve. Only source crop extraction and final canvas translation vary. Reuse exact original84crop plan; no per-cell pre-resize."
+    },
+    {
+      "character": "Ethan",
+      "source_normal_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Ethan\\Ethan_01_Source.png",
+      "source_normal_size": [
+        887,
+        1774
+      ],
+      "normal_crop_xywh": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "coordinate_system": "Native source crop-local pixels. Normal top-left sheet coordinates equal full-source coordinates; other sheet entries subtract crop origin.",
+      "normal": {
+        "crown_y": 56,
+        "anatomical_chin_y": 286,
+        "visible_chin_or_beard_bottom_y": 286,
+        "neck_transition_y": 350,
+        "facecenterx": 429,
+        "face_skin_x_bounds": [
+          369,
+          489
+        ],
+        "shoulder_line_y": 370,
+        "upper_torso_center_y": 455,
+        "waist_or_belt_y": 615,
+        "hip_line_y": 750,
+        "pelvis_or_crotch_y": 825,
+        "knee_line_y": 1160,
+        "feet_y": 1702,
+        "lowest_hair_tip_y_approx": 195,
+        "normal_hand_y_intervals": [
+          [
+            860,
+            935
+          ]
+        ],
+        "normal_prop_y_intervals": [
+          [
+            80,
+            530
+          ],
+          [
+            650,
+            1050
+          ]
+        ],
+        "uncertainty_px": {
+          "crown": 5,
+          "chin": 8,
+          "neck_shoulder": 15,
+          "waist": 15,
+          "hip_pelvis": 20,
+          "knee": 20
+        },
+        "occlusion_note": "Joint locations are approximate visible clothing/skin landmarks."
+      },
+      "common_head_uniform_end_y": 370,
+      "common_body_blend_end_y": 530,
+      "common_uniform_face_margin_over_all_variant_chin_upper_bounds_px": 45,
+      "head_uniform_rule": "For every source point at or above common_head_uniform_end_y, X and Y share one scalar, so eyes, nose, mouth, chin, beard and upper hairstyle undergo no relative geometric distortion.",
+      "long_hair_rule": "Hair pixels below protected head band follow continuous body compaction, explicitly acceptable per latest parent/user clarification. Keep original colors/alpha; no repainting.",
+      "risks": [
+        "Bow and arrows overlap protected head and body blend. Spatially varying derivative can change bow curvature and arrow shaft direction.",
+        "Happy raised elbow, Worried face-hand and Angry fist require seam-free continuous mapping.",
+        "Long ragged cape and dagger extend through torso/leg zones."
+      ],
+      "variant_count": 6,
+      "same_geometry_all_variants_rule": "Use same character-level head scalar, head end, blend end and body parameters for all six or twelve. Only source crop extraction and final canvas translation vary. Reuse exact original84crop plan; no per-cell pre-resize."
+    },
+    {
+      "character": "Gaio",
+      "source_normal_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Gaio\\Gaio_01_Normal.png",
+      "source_normal_size": [
+        512,
+        1024
+      ],
+      "normal_crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "coordinate_system": "Native source crop-local pixels. Normal top-left sheet coordinates equal full-source coordinates; other sheet entries subtract crop origin.",
+      "normal": {
+        "crown_y": 60,
+        "anatomical_chin_y": 191,
+        "visible_chin_or_beard_bottom_y": 191,
+        "neck_transition_y": 240,
+        "facecenterx": 281.5,
+        "face_skin_x_bounds": [
+          242,
+          321
+        ],
+        "shoulder_line_y": 235,
+        "upper_torso_center_y": 325,
+        "waist_or_belt_y": 440,
+        "hip_line_y": 500,
+        "pelvis_or_crotch_y": 545,
+        "knee_line_y": 710,
+        "feet_y": 963,
+        "lowest_hair_tip_y_approx": 180,
+        "normal_hand_y_intervals": [
+          [
+            425,
+            480
+          ],
+          [
+            520,
+            588
+          ]
+        ],
+        "normal_prop_y_intervals": [
+          [
+            445,
+            510
+          ]
+        ],
+        "uncertainty_px": {
+          "crown": 5,
+          "chin": 8,
+          "neck_shoulder": 15,
+          "waist": 15,
+          "hip_pelvis": 20,
+          "knee": 20
+        },
+        "occlusion_note": "Joint locations are approximate visible clothing/skin landmarks."
+      },
+      "common_head_uniform_end_y": 255,
+      "common_body_blend_end_y": 350,
+      "common_uniform_face_margin_over_all_variant_chin_upper_bounds_px": 40,
+      "head_uniform_rule": "For every source point at or above common_head_uniform_end_y, X and Y share one scalar, so eyes, nose, mouth, chin, beard and upper hairstyle undergo no relative geometric distortion.",
+      "long_hair_rule": "Hair pixels below protected head band follow continuous body compaction, explicitly acceptable per latest parent/user clarification. Keep original colors/alpha; no repainting.",
+      "risks": [
+        "Bare normal forearms/palms are visibly proportionate in source; strong body compaction can squash palms.",
+        "Worried hand touches chin but forearm extends below guard.",
+        "Happy raised elbow and Surprised open hand span blend."
+      ],
+      "variant_count": 6,
+      "same_geometry_all_variants_rule": "Use same character-level head scalar, head end, blend end and body parameters for all six or twelve. Only source crop extraction and final canvas translation vary. Reuse exact original84crop plan; no per-cell pre-resize."
+    },
+    {
+      "character": "Huram",
+      "source_normal_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Huram\\Huram_01_Normal.png",
+      "source_normal_size": [
+        512,
+        1024
+      ],
+      "normal_crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "coordinate_system": "Native source crop-local pixels. Normal top-left sheet coordinates equal full-source coordinates; other sheet entries subtract crop origin.",
+      "normal": {
+        "crown_y": 48,
+        "anatomical_chin_y": 175,
+        "visible_chin_or_beard_bottom_y": 189,
+        "neck_transition_y": 216,
+        "facecenterx": 241,
+        "face_skin_x_bounds": [
+          201,
+          281
+        ],
+        "shoulder_line_y": 230,
+        "upper_torso_center_y": 310,
+        "waist_or_belt_y": 435,
+        "hip_line_y": 500,
+        "pelvis_or_crotch_y": 620,
+        "knee_line_y": 740,
+        "feet_y": 981,
+        "lowest_hair_tip_y_approx": 195,
+        "normal_hand_y_intervals": [
+          [
+            525,
+            590
+          ]
+        ],
+        "normal_prop_y_intervals": [
+          [
+            525,
+            630
+          ]
+        ],
+        "uncertainty_px": {
+          "crown": 5,
+          "chin": 8,
+          "neck_shoulder": 15,
+          "waist": 15,
+          "hip_pelvis": 20,
+          "knee": 20
+        },
+        "occlusion_note": "Joint locations are approximate visible clothing/skin landmarks."
+      },
+      "common_head_uniform_end_y": 245,
+      "common_body_blend_end_y": 340,
+      "common_uniform_face_margin_over_all_variant_chin_upper_bounds_px": 15,
+      "head_uniform_rule": "For every source point at or above common_head_uniform_end_y, X and Y share one scalar, so eyes, nose, mouth, chin, beard and upper hairstyle undergo no relative geometric distortion.",
+      "long_hair_rule": "Hair pixels below protected head band follow continuous body compaction, explicitly acceptable per latest parent/user clarification. Keep original colors/alpha; no repainting.",
+      "risks": [
+        "Full beard must remain in uniform head band; Angry beard/chin extends lower than Normal.",
+        "Hammer head is a rigid rectangle: body XY compression alters its aspect unless protected as a separate geometric island.",
+        "Thick forearms and gloves flatten with body compression."
+      ],
+      "variant_count": 6,
+      "same_geometry_all_variants_rule": "Use same character-level head scalar, head end, blend end and body parameters for all six or twelve. Only source crop extraction and final canvas translation vary. Reuse exact original84crop plan; no per-cell pre-resize."
+    },
+    {
+      "character": "Idro",
+      "source_normal_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Idro\\Idro_01_Normal.png",
+      "source_normal_size": [
+        400,
+        1024
+      ],
+      "normal_crop_xywh": [
+        0,
+        0,
+        400,
+        1024
+      ],
+      "coordinate_system": "Native source crop-local pixels. Normal top-left sheet coordinates equal full-source coordinates; other sheet entries subtract crop origin.",
+      "normal": {
+        "crown_y": 62,
+        "anatomical_chin_y": 178,
+        "visible_chin_or_beard_bottom_y": 188,
+        "neck_transition_y": 220,
+        "facecenterx": 212.5,
+        "face_skin_x_bounds": [
+          180,
+          245
+        ],
+        "shoulder_line_y": 235,
+        "upper_torso_center_y": 305,
+        "waist_or_belt_y": 398,
+        "hip_line_y": 495,
+        "pelvis_or_crotch_y": 670,
+        "knee_line_y": 790,
+        "feet_y": 978,
+        "lowest_hair_tip_y_approx": 215,
+        "normal_hand_y_intervals": [
+          [
+            325,
+            395
+          ],
+          [
+            415,
+            460
+          ]
+        ],
+        "normal_prop_y_intervals": [
+          [
+            290,
+            330
+          ],
+          [
+            435,
+            570
+          ]
+        ],
+        "uncertainty_px": {
+          "crown": 5,
+          "chin": 8,
+          "neck_shoulder": 15,
+          "waist": 15,
+          "hip_pelvis": 50,
+          "knee": 60
+        },
+        "occlusion_note": "Hip/crotch and/or knee estimated through robe/skirt; no invisible anatomy asserted."
+      },
+      "common_head_uniform_end_y": 250,
+      "common_body_blend_end_y": 350,
+      "common_uniform_face_margin_over_all_variant_chin_upper_bounds_px": 20,
+      "head_uniform_rule": "For every source point at or above common_head_uniform_end_y, X and Y share one scalar, so eyes, nose, mouth, chin, beard and upper hairstyle undergo no relative geometric distortion.",
+      "long_hair_rule": "Hair pixels below protected head band follow continuous body compaction, explicitly acceptable per latest parent/user clarification. Keep original colors/alpha; no repainting.",
+      "risks": [
+        "Open palm at y325..395 is immediately below protected head band; severe compression changes palm/finger ratios.",
+        "Pendant, leaves, braided belt and long robe cross body slopes.",
+        "Surprised/Angry head orientation and chin reach differ fromNormal."
+      ],
+      "variant_count": 6,
+      "same_geometry_all_variants_rule": "Use same character-level head scalar, head end, blend end and body parameters for all six or twelve. Only source crop extraction and final canvas translation vary. Reuse exact original84crop plan; no per-cell pre-resize."
+    },
+    {
+      "character": "Lydia",
+      "source_normal_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Lydia\\Lydia_01_Normal.png",
+      "source_normal_size": [
+        512,
+        1024
+      ],
+      "normal_crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "coordinate_system": "Native source crop-local pixels. Normal top-left sheet coordinates equal full-source coordinates; other sheet entries subtract crop origin.",
+      "normal": {
+        "crown_y": 60,
+        "anatomical_chin_y": 176,
+        "visible_chin_or_beard_bottom_y": 176,
+        "neck_transition_y": 219,
+        "facecenterx": 253,
+        "face_skin_x_bounds": [
+          221,
+          285
+        ],
+        "shoulder_line_y": 230,
+        "upper_torso_center_y": 285,
+        "waist_or_belt_y": 440,
+        "hip_line_y": 500,
+        "pelvis_or_crotch_y": 585,
+        "knee_line_y": 745,
+        "feet_y": 974,
+        "lowest_hair_tip_y_approx": 425,
+        "normal_hand_y_intervals": [
+          [
+            345,
+            400
+          ]
+        ],
+        "normal_prop_y_intervals": [
+          [
+            285,
+            390
+          ],
+          [
+            430,
+            535
+          ]
+        ],
+        "uncertainty_px": {
+          "crown": 5,
+          "chin": 8,
+          "neck_shoulder": 15,
+          "waist": 15,
+          "hip_pelvis": 50,
+          "knee": 20
+        },
+        "occlusion_note": "Hip/crotch and/or knee estimated through robe/skirt; no invisible anatomy asserted."
+      },
+      "common_head_uniform_end_y": 240,
+      "common_body_blend_end_y": 335,
+      "common_uniform_face_margin_over_all_variant_chin_upper_bounds_px": 35,
+      "head_uniform_rule": "For every source point at or above common_head_uniform_end_y, X and Y share one scalar, so eyes, nose, mouth, chin, beard and upper hairstyle undergo no relative geometric distortion.",
+      "long_hair_rule": "Hair pixels below protected head band follow continuous body compaction, explicitly acceptable per latest parent/user clarification. Keep original colors/alpha; no repainting.",
+      "risks": [
+        "Long curls descend to abouty425 and beyond in variants; below-neck curls follow body map without redrawing.",
+        "Book and clasped forearms at y285..400 intersect blend; local edge curvature is a risk.",
+        "Spectacle lenses/eyes must remain entirely above uniform-head boundary."
+      ],
+      "variant_count": 6,
+      "same_geometry_all_variants_rule": "Use same character-level head scalar, head end, blend end and body parameters for all six or twelve. Only source crop extraction and final canvas translation vary. Reuse exact original84crop plan; no per-cell pre-resize."
+    },
+    {
+      "character": "Martha",
+      "source_normal_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Martha\\Martha_01_Sheet.png",
+      "source_normal_size": [
+        1024,
+        1536
+      ],
+      "normal_crop_xywh": [
+        0,
+        0,
+        341,
+        768
+      ],
+      "coordinate_system": "Native source crop-local pixels. Normal top-left sheet coordinates equal full-source coordinates; other sheet entries subtract crop origin.",
+      "normal": {
+        "crown_y": 32,
+        "anatomical_chin_y": 208,
+        "visible_chin_or_beard_bottom_y": 208,
+        "neck_transition_y": 231,
+        "facecenterx": 179.5,
+        "face_skin_x_bounds": [
+          129,
+          230
+        ],
+        "shoulder_line_y": 238,
+        "upper_torso_center_y": 285,
+        "waist_or_belt_y": 350,
+        "hip_line_y": 420,
+        "pelvis_or_crotch_y": 450,
+        "knee_line_y": 560,
+        "feet_y": 761,
+        "lowest_hair_tip_y_approx": 205,
+        "normal_hand_y_intervals": [
+          [
+            295,
+            360
+          ]
+        ],
+        "normal_prop_y_intervals": [
+          [
+            385,
+            495
+          ]
+        ],
+        "uncertainty_px": {
+          "crown": 5,
+          "chin": 8,
+          "neck_shoulder": 15,
+          "waist": 15,
+          "hip_pelvis": 50,
+          "knee": 60
+        },
+        "occlusion_note": "Hip/crotch and/or knee estimated through robe/skirt; no invisible anatomy asserted."
+      },
+      "common_head_uniform_end_y": 270,
+      "common_body_blend_end_y": 360,
+      "common_uniform_face_margin_over_all_variant_chin_upper_bounds_px": 25,
+      "head_uniform_rule": "For every source point at or above common_head_uniform_end_y, X and Y share one scalar, so eyes, nose, mouth, chin, beard and upper hairstyle undergo no relative geometric distortion.",
+      "long_hair_rule": "Hair pixels below protected head band follow continuous body compaction, explicitly acceptable per latest parent/user clarification. Keep original colors/alpha; no repainting.",
+      "risks": [
+        "All six are sheet cells; local y must subtract exact crop origin before mapping.",
+        "Sad/Angry chin sits lower thanNormal; use shared safe head end270, not Normal neck231.",
+        "Happy bread basket and raised Surprised palms intersect blend; basket/grip aspect will change under body XY mapping.",
+        "Long dress occludes knees/hip; inferred joint coordinates have large uncertainty."
+      ],
+      "variant_count": 6,
+      "same_geometry_all_variants_rule": "Use same character-level head scalar, head end, blend end and body parameters for all six or twelve. Only source crop extraction and final canvas translation vary. Reuse exact original84crop plan; no per-cell pre-resize."
+    },
+    {
+      "character": "Phoebe",
+      "source_normal_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Phoebe\\Phoebe_01_Normal.png",
+      "source_normal_size": [
+        384,
+        1024
+      ],
+      "normal_crop_xywh": [
+        0,
+        0,
+        384,
+        1024
+      ],
+      "coordinate_system": "Native source crop-local pixels. Normal top-left sheet coordinates equal full-source coordinates; other sheet entries subtract crop origin.",
+      "normal": {
+        "crown_y": 57,
+        "anatomical_chin_y": 200,
+        "visible_chin_or_beard_bottom_y": 200,
+        "neck_transition_y": 235,
+        "facecenterx": 187.5,
+        "face_skin_x_bounds": [
+          150,
+          225
+        ],
+        "shoulder_line_y": 260,
+        "upper_torso_center_y": 310,
+        "waist_or_belt_y": 400,
+        "hip_line_y": 485,
+        "pelvis_or_crotch_y": 600,
+        "knee_line_y": 735,
+        "feet_y": 979,
+        "lowest_hair_tip_y_approx": 350,
+        "normal_hand_y_intervals": [
+          [
+            500,
+            550
+          ]
+        ],
+        "normal_prop_y_intervals": [
+          [
+            425,
+            545
+          ]
+        ],
+        "uncertainty_px": {
+          "crown": 5,
+          "chin": 8,
+          "neck_shoulder": 15,
+          "waist": 15,
+          "hip_pelvis": 50,
+          "knee": 60
+        },
+        "occlusion_note": "Hip/crotch and/or knee estimated through robe/skirt; no invisible anatomy asserted."
+      },
+      "common_head_uniform_end_y": 270,
+      "common_body_blend_end_y": 370,
+      "common_uniform_face_margin_over_all_variant_chin_upper_bounds_px": 45,
+      "head_uniform_rule": "For every source point at or above common_head_uniform_end_y, X and Y share one scalar, so eyes, nose, mouth, chin, beard and upper hairstyle undergo no relative geometric distortion.",
+      "long_hair_rule": "Hair pixels below protected head band follow continuous body compaction, explicitly acceptable per latest parent/user clarification. Keep original colors/alpha; no repainting.",
+      "risks": [
+        "Wavy hair reaches abouty350; lower curls reshape with body compression but original pixels/colors remain.",
+        "Forearms and joined palms span y400..550; compressing them can flatten fingers.",
+        "Basket and mortar/pestle props differ by expression and cross body zones."
+      ],
+      "variant_count": 6,
+      "same_geometry_all_variants_rule": "Use same character-level head scalar, head end, blend end and body parameters for all six or twelve. Only source crop extraction and final canvas translation vary. Reuse exact original84crop plan; no per-cell pre-resize."
+    },
+    {
+      "character": "Rhoda",
+      "source_normal_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Rhoda\\Rhoda_01_Sheet.png",
+      "source_normal_size": [
+        1024,
+        1536
+      ],
+      "normal_crop_xywh": [
+        0,
+        0,
+        341,
+        778
+      ],
+      "coordinate_system": "Native source crop-local pixels. Normal top-left sheet coordinates equal full-source coordinates; other sheet entries subtract crop origin.",
+      "normal": {
+        "crown_y": 23,
+        "anatomical_chin_y": 173,
+        "visible_chin_or_beard_bottom_y": 173,
+        "neck_transition_y": 200,
+        "facecenterx": 171.5,
+        "face_skin_x_bounds": [
+          134,
+          209
+        ],
+        "shoulder_line_y": 200,
+        "upper_torso_center_y": 255,
+        "waist_or_belt_y": 315,
+        "hip_line_y": 380,
+        "pelvis_or_crotch_y": 440,
+        "knee_line_y": 540,
+        "feet_y": 769,
+        "lowest_hair_tip_y_approx": 195,
+        "normal_hand_y_intervals": [
+          [
+            400,
+            430
+          ]
+        ],
+        "normal_prop_y_intervals": [
+          [
+            340,
+            405
+          ]
+        ],
+        "uncertainty_px": {
+          "crown": 5,
+          "chin": 8,
+          "neck_shoulder": 15,
+          "waist": 15,
+          "hip_pelvis": 20,
+          "knee": 20
+        },
+        "occlusion_note": "Joint locations are approximate visible clothing/skin landmarks."
+      },
+      "common_head_uniform_end_y": 225,
+      "common_body_blend_end_y": 315,
+      "common_uniform_face_margin_over_all_variant_chin_upper_bounds_px": 20,
+      "head_uniform_rule": "For every source point at or above common_head_uniform_end_y, X and Y share one scalar, so eyes, nose, mouth, chin, beard and upper hairstyle undergo no relative geometric distortion.",
+      "long_hair_rule": "Hair pixels below protected head band follow continuous body compaction, explicitly acceptable per latest parent/user clarification. Keep original colors/alpha; no repainting.",
+      "risks": [
+        "All twelve are sheet cells with different crop widths/heights: never force cells into341x768 before geometry.",
+        "Instrument neck/body spans head/torso blend, so non-linear mapping can curve strings/fretboard or change instrument aspect.",
+        "Hands close to face in Surprised and Worried require uniform face band and smooth shoulder blend.",
+        "Preserve ahoge above main crown and intact original sleeve alpha; do not use edited reference pixels."
+      ],
+      "variant_count": 12,
+      "same_geometry_all_variants_rule": "Use same character-level head scalar, head end, blend end and body parameters for all six or twelve. Only source crop extraction and final canvas translation vary. Reuse exact original84crop plan; no per-cell pre-resize."
+    },
+    {
+      "character": "Yoanna",
+      "source_normal_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Yoanna\\Yoanna_01_Normal.png",
+      "source_normal_size": [
+        512,
+        1024
+      ],
+      "normal_crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "coordinate_system": "Native source crop-local pixels. Normal top-left sheet coordinates equal full-source coordinates; other sheet entries subtract crop origin.",
+      "normal": {
+        "crown_y": 78,
+        "anatomical_chin_y": 215,
+        "visible_chin_or_beard_bottom_y": 215,
+        "neck_transition_y": 259,
+        "facecenterx": 300,
+        "face_skin_x_bounds": [
+          261,
+          339
+        ],
+        "shoulder_line_y": 257,
+        "upper_torso_center_y": 330,
+        "waist_or_belt_y": 437,
+        "hip_line_y": 495,
+        "pelvis_or_crotch_y": 540,
+        "knee_line_y": 720,
+        "feet_y": 966,
+        "lowest_hair_tip_y_approx": 260,
+        "normal_hand_y_intervals": [
+          [
+            410,
+            445
+          ],
+          [
+            520,
+            590
+          ]
+        ],
+        "normal_prop_y_intervals": [
+          [
+            425,
+            505
+          ],
+          [
+            490,
+            650
+          ]
+        ],
+        "uncertainty_px": {
+          "crown": 5,
+          "chin": 8,
+          "neck_shoulder": 15,
+          "waist": 15,
+          "hip_pelvis": 20,
+          "knee": 20
+        },
+        "occlusion_note": "Joint locations are approximate visible clothing/skin landmarks."
+      },
+      "common_head_uniform_end_y": 285,
+      "common_body_blend_end_y": 380,
+      "common_uniform_face_margin_over_all_variant_chin_upper_bounds_px": 40,
+      "head_uniform_rule": "For every source point at or above common_head_uniform_end_y, X and Y share one scalar, so eyes, nose, mouth, chin, beard and upper hairstyle undergo no relative geometric distortion.",
+      "long_hair_rule": "Hair pixels below protected head band follow continuous body compaction, explicitly acceptable per latest parent/user clarification. Keep original colors/alpha; no repainting.",
+      "risks": [
+        "Hair ends near neck/shoulder abouty260; guard285 keeps source hair/earrings above initial warp.",
+        "Exposed muscular forearms and pointing fists can visibly flatten.",
+        "Belt, thigh holster and cloth pouch cross varying compression zones."
+      ],
+      "variant_count": 6,
+      "same_geometry_all_variants_rule": "Use same character-level head scalar, head end, blend end and body parameters for all six or twelve. Only source crop extraction and final canvas translation vary. Reuse exact original84crop plan; no per-cell pre-resize."
+    }
+  ],
+  "variant_overrides": [
+    {
+      "character": "Baruch",
+      "expression": "Normal",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Baruch\\Baruch_01_Source.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "output_relative": "Baruch/Baruch_01_Normal.png",
+      "source_bbox_in_crop": [
+        223,
+        12,
+        815,
+        1523
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 214,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 300,
+      "safe_blend_end_y_override": 450,
+      "face_guard_min_margin_px": 86,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 502
+    },
+    {
+      "character": "Baruch",
+      "expression": "Happy",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Baruch\\Baruch_02_Source.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "output_relative": "Baruch/Baruch_02_Happy.png",
+      "source_bbox_in_crop": [
+        209,
+        17,
+        826,
+        1521
+      ],
+      "source_bbox_height_relative_to_normal": 0.9953673064195897,
+      "manual_visible_chin_or_beard_y_upper_bound": 215,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 300,
+      "safe_blend_end_y_override": 450,
+      "face_guard_min_margin_px": 85,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 502
+    },
+    {
+      "character": "Baruch",
+      "expression": "Sad",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Baruch\\Baruch_03_Source.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "output_relative": "Baruch/Baruch_03_Sad.png",
+      "source_bbox_in_crop": [
+        232,
+        18,
+        789,
+        1521
+      ],
+      "source_bbox_height_relative_to_normal": 0.9947054930509597,
+      "manual_visible_chin_or_beard_y_upper_bound": 230,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 300,
+      "safe_blend_end_y_override": 450,
+      "face_guard_min_margin_px": 70,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 502
+    },
+    {
+      "character": "Baruch",
+      "expression": "Surprised",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Baruch\\Baruch_04_Source.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "output_relative": "Baruch/Baruch_04_Surprised.png",
+      "source_bbox_in_crop": [
+        148,
+        23,
+        881,
+        1507
+      ],
+      "source_bbox_height_relative_to_normal": 0.9821310390469887,
+      "manual_visible_chin_or_beard_y_upper_bound": 240,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 300,
+      "safe_blend_end_y_override": 450,
+      "face_guard_min_margin_px": 60,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 502,
+      "obvious_outlier_note": "Original crown/head is visibly lower in canvas than Normal. Whole-canvas fit may align hair incorrectly."
+    },
+    {
+      "character": "Baruch",
+      "expression": "Worried",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Baruch\\Baruch_05_Source.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "output_relative": "Baruch/Baruch_05_Worried.png",
+      "source_bbox_in_crop": [
+        240,
+        20,
+        791,
+        1511
+      ],
+      "source_bbox_height_relative_to_normal": 0.986763732627399,
+      "manual_visible_chin_or_beard_y_upper_bound": 230,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 300,
+      "safe_blend_end_y_override": 450,
+      "face_guard_min_margin_px": 70,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 502
+    },
+    {
+      "character": "Baruch",
+      "expression": "Angry",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Baruch\\Baruch_06_Source.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "output_relative": "Baruch/Baruch_06_Angry.png",
+      "source_bbox_in_crop": [
+        222,
+        18,
+        835,
+        1516
+      ],
+      "source_bbox_height_relative_to_normal": 0.9913964262078094,
+      "manual_visible_chin_or_beard_y_upper_bound": 225,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 300,
+      "safe_blend_end_y_override": 450,
+      "face_guard_min_margin_px": 75,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 502
+    },
+    {
+      "character": "Benaya",
+      "expression": "Normal",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Benaya\\Benaya_01_Normal.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Benaya/Benaya_01_Normal.png",
+      "source_bbox_in_crop": [
+        122,
+        64,
+        387,
+        960
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 204,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 235,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 31,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 248
+    },
+    {
+      "character": "Benaya",
+      "expression": "Happy",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Benaya\\Benaya_02_Happy.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Benaya/Benaya_02_Happy.png",
+      "source_bbox_in_crop": [
+        111,
+        68,
+        400,
+        956
+      ],
+      "source_bbox_height_relative_to_normal": 0.9910714285714286,
+      "manual_visible_chin_or_beard_y_upper_bound": 210,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 235,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 25,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 248
+    },
+    {
+      "character": "Benaya",
+      "expression": "Sad",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Benaya\\Benaya_03_Sad.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Benaya/Benaya_03_Sad.png",
+      "source_bbox_in_crop": [
+        122,
+        70,
+        388,
+        953
+      ],
+      "source_bbox_height_relative_to_normal": 0.9854910714285714,
+      "manual_visible_chin_or_beard_y_upper_bound": 215,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 235,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 20,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 248
+    },
+    {
+      "character": "Benaya",
+      "expression": "Surprised",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Benaya\\Benaya_04_Surprised.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Benaya/Benaya_04_Surprised.png",
+      "source_bbox_in_crop": [
+        116,
+        64,
+        396,
+        960
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 205,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 235,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 30,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 248
+    },
+    {
+      "character": "Benaya",
+      "expression": "Worried",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Benaya\\Benaya_05_Worried.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Benaya/Benaya_05_Worried.png",
+      "source_bbox_in_crop": [
+        125,
+        69,
+        387,
+        954
+      ],
+      "source_bbox_height_relative_to_normal": 0.9877232142857143,
+      "manual_visible_chin_or_beard_y_upper_bound": 210,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 235,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 25,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 248
+    },
+    {
+      "character": "Benaya",
+      "expression": "Angry",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Benaya\\Benaya_06_Angry.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Benaya/Benaya_06_Angry.png",
+      "source_bbox_in_crop": [
+        124,
+        70,
+        391,
+        954
+      ],
+      "source_bbox_height_relative_to_normal": 0.9866071428571429,
+      "manual_visible_chin_or_beard_y_upper_bound": 220,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 235,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 15,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 248
+    },
+    {
+      "character": "Davida",
+      "expression": "Normal",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Davida\\Davida_01_Normal.png",
+      "source_size": [
+        887,
+        1774
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "output_relative": "Davida/Davida_01_Normal.png",
+      "source_bbox_in_crop": [
+        168,
+        13,
+        733,
+        1752
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 284,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 365,
+      "safe_blend_end_y_override": 510,
+      "face_guard_min_margin_px": 81,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 404
+    },
+    {
+      "character": "Davida",
+      "expression": "Happy",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Davida\\Davida_02_Happy.png",
+      "source_size": [
+        887,
+        1774
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "output_relative": "Davida/Davida_02_Happy.png",
+      "source_bbox_in_crop": [
+        163,
+        33,
+        749,
+        1747
+      ],
+      "source_bbox_height_relative_to_normal": 0.9856239217941346,
+      "manual_visible_chin_or_beard_y_upper_bound": 285,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 365,
+      "safe_blend_end_y_override": 510,
+      "face_guard_min_margin_px": 80,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 404
+    },
+    {
+      "character": "Davida",
+      "expression": "Sad",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Davida\\Davida_03_Sad.png",
+      "source_size": [
+        887,
+        1774
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "output_relative": "Davida/Davida_03_Sad.png",
+      "source_bbox_in_crop": [
+        183,
+        51,
+        739,
+        1741
+      ],
+      "source_bbox_height_relative_to_normal": 0.9718228867165037,
+      "manual_visible_chin_or_beard_y_upper_bound": 300,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 365,
+      "safe_blend_end_y_override": 510,
+      "face_guard_min_margin_px": 65,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 404
+    },
+    {
+      "character": "Davida",
+      "expression": "Surprised",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Davida\\Davida_04_Surprised.png",
+      "source_size": [
+        887,
+        1774
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "output_relative": "Davida/Davida_04_Surprised.png",
+      "source_bbox_in_crop": [
+        157,
+        34,
+        758,
+        1750
+      ],
+      "source_bbox_height_relative_to_normal": 0.9867740080506038,
+      "manual_visible_chin_or_beard_y_upper_bound": 305,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 365,
+      "safe_blend_end_y_override": 510,
+      "face_guard_min_margin_px": 60,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 404
+    },
+    {
+      "character": "Davida",
+      "expression": "Worried",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Davida\\Davida_05_Worried.png",
+      "source_size": [
+        887,
+        1774
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "output_relative": "Davida/Davida_05_Worried.png",
+      "source_bbox_in_crop": [
+        174,
+        34,
+        742,
+        1751
+      ],
+      "source_bbox_height_relative_to_normal": 0.9873490511788384,
+      "manual_visible_chin_or_beard_y_upper_bound": 305,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 365,
+      "safe_blend_end_y_override": 510,
+      "face_guard_min_margin_px": 60,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 404
+    },
+    {
+      "character": "Davida",
+      "expression": "Angry",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Davida\\Davida_06_Angry.png",
+      "source_size": [
+        887,
+        1774
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "output_relative": "Davida/Davida_06_Angry.png",
+      "source_bbox_in_crop": [
+        132,
+        35,
+        774,
+        1744
+      ],
+      "source_bbox_height_relative_to_normal": 0.9827487061529615,
+      "manual_visible_chin_or_beard_y_upper_bound": 310,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 365,
+      "safe_blend_end_y_override": 510,
+      "face_guard_min_margin_px": 55,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 404
+    },
+    {
+      "character": "Dido",
+      "expression": "Normal",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Dido\\Dido_01_Normal.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Dido/Dido_01_Normal.png",
+      "source_bbox_in_crop": [
+        94,
+        52,
+        418,
+        992
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 205,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 235,
+      "safe_blend_end_y_override": 325,
+      "face_guard_min_margin_px": 30,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 227
+    },
+    {
+      "character": "Dido",
+      "expression": "Happy",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Dido\\Dido_02_Happy.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Dido/Dido_02_Happy.png",
+      "source_bbox_in_crop": [
+        79,
+        52,
+        432,
+        992
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 205,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 235,
+      "safe_blend_end_y_override": 325,
+      "face_guard_min_margin_px": 30,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 227
+    },
+    {
+      "character": "Dido",
+      "expression": "Sad",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Dido\\Dido_03_Sad.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Dido/Dido_03_Sad.png",
+      "source_bbox_in_crop": [
+        90,
+        52,
+        421,
+        992
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 210,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 235,
+      "safe_blend_end_y_override": 325,
+      "face_guard_min_margin_px": 25,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 227
+    },
+    {
+      "character": "Dido",
+      "expression": "Surprised",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Dido\\Dido_04_Surprised.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Dido/Dido_04_Surprised.png",
+      "source_bbox_in_crop": [
+        82,
+        52,
+        429,
+        992
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 210,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 235,
+      "safe_blend_end_y_override": 325,
+      "face_guard_min_margin_px": 25,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 227
+    },
+    {
+      "character": "Dido",
+      "expression": "Worried",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Dido\\Dido_05_Worried.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Dido/Dido_05_Worried.png",
+      "source_bbox_in_crop": [
+        96,
+        52,
+        415,
+        992
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 210,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 235,
+      "safe_blend_end_y_override": 325,
+      "face_guard_min_margin_px": 25,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 227
+    },
+    {
+      "character": "Dido",
+      "expression": "Angry",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Dido\\Dido_06_Angry.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Dido/Dido_06_Angry.png",
+      "source_bbox_in_crop": [
+        88,
+        52,
+        424,
+        992
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 215,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 235,
+      "safe_blend_end_y_override": 325,
+      "face_guard_min_margin_px": 20,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 227
+    },
+    {
+      "character": "Ethan",
+      "expression": "Normal",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Ethan\\Ethan_01_Source.png",
+      "source_size": [
+        887,
+        1774
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "output_relative": "Ethan/Ethan_01_Normal.png",
+      "source_bbox_in_crop": [
+        179,
+        52,
+        818,
+        1703
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 296,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 370,
+      "safe_blend_end_y_override": 530,
+      "face_guard_min_margin_px": 74,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 429
+    },
+    {
+      "character": "Ethan",
+      "expression": "Happy",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Ethan\\Ethan_02_Source.png",
+      "source_size": [
+        887,
+        1774
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "output_relative": "Ethan/Ethan_02_Happy.png",
+      "source_bbox_in_crop": [
+        140,
+        15,
+        851,
+        1691
+      ],
+      "source_bbox_height_relative_to_normal": 1.0151423379769837,
+      "manual_visible_chin_or_beard_y_upper_bound": 300,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 370,
+      "safe_blend_end_y_override": 530,
+      "face_guard_min_margin_px": 70,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 429
+    },
+    {
+      "character": "Ethan",
+      "expression": "Sad",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Ethan\\Ethan_03_Source.png",
+      "source_size": [
+        887,
+        1774
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "output_relative": "Ethan/Ethan_03_Sad.png",
+      "source_bbox_in_crop": [
+        150,
+        47,
+        801,
+        1694
+      ],
+      "source_bbox_height_relative_to_normal": 0.9975772259236826,
+      "manual_visible_chin_or_beard_y_upper_bound": 310,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 370,
+      "safe_blend_end_y_override": 530,
+      "face_guard_min_margin_px": 60,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 429
+    },
+    {
+      "character": "Ethan",
+      "expression": "Surprised",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Ethan\\Ethan_04_Source.png",
+      "source_size": [
+        887,
+        1774
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "output_relative": "Ethan/Ethan_04_Surprised.png",
+      "source_bbox_in_crop": [
+        98,
+        50,
+        830,
+        1706
+      ],
+      "source_bbox_height_relative_to_normal": 1.0030284675953967,
+      "manual_visible_chin_or_beard_y_upper_bound": 325,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 370,
+      "safe_blend_end_y_override": 530,
+      "face_guard_min_margin_px": 45,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 429
+    },
+    {
+      "character": "Ethan",
+      "expression": "Worried",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Ethan\\Ethan_05_Source.png",
+      "source_size": [
+        887,
+        1774
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "output_relative": "Ethan/Ethan_05_Worried.png",
+      "source_bbox_in_crop": [
+        120,
+        23,
+        808,
+        1722
+      ],
+      "source_bbox_height_relative_to_normal": 1.0290732889158085,
+      "manual_visible_chin_or_beard_y_upper_bound": 310,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 370,
+      "safe_blend_end_y_override": 530,
+      "face_guard_min_margin_px": 60,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 429
+    },
+    {
+      "character": "Ethan",
+      "expression": "Angry",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Ethan\\Ethan_06_Source.png",
+      "source_size": [
+        887,
+        1774
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "output_relative": "Ethan/Ethan_06_Angry.png",
+      "source_bbox_in_crop": [
+        89,
+        20,
+        825,
+        1718
+      ],
+      "source_bbox_height_relative_to_normal": 1.0284675953967293,
+      "manual_visible_chin_or_beard_y_upper_bound": 325,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 370,
+      "safe_blend_end_y_override": 530,
+      "face_guard_min_margin_px": 45,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 429
+    },
+    {
+      "character": "Gaio",
+      "expression": "Normal",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Gaio\\Gaio_01_Normal.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Gaio/Gaio_01_Normal.png",
+      "source_bbox_in_crop": [
+        94,
+        57,
+        419,
+        965
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 201,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 255,
+      "safe_blend_end_y_override": 350,
+      "face_guard_min_margin_px": 54,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 281.5
+    },
+    {
+      "character": "Gaio",
+      "expression": "Happy",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Gaio\\Gaio_02_Happy.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Gaio/Gaio_02_Happy.png",
+      "source_bbox_in_crop": [
+        101,
+        58,
+        412,
+        966
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 205,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 255,
+      "safe_blend_end_y_override": 350,
+      "face_guard_min_margin_px": 50,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 281.5
+    },
+    {
+      "character": "Gaio",
+      "expression": "Sad",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Gaio\\Gaio_03_Sad.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Gaio/Gaio_03_Sad.png",
+      "source_bbox_in_crop": [
+        106,
+        59,
+        407,
+        966
+      ],
+      "source_bbox_height_relative_to_normal": 0.998898678414097,
+      "manual_visible_chin_or_beard_y_upper_bound": 210,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 255,
+      "safe_blend_end_y_override": 350,
+      "face_guard_min_margin_px": 45,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 281.5
+    },
+    {
+      "character": "Gaio",
+      "expression": "Surprised",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Gaio\\Gaio_04_Surprised.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Gaio/Gaio_04_Surprised.png",
+      "source_bbox_in_crop": [
+        96,
+        59,
+        415,
+        967
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 210,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 255,
+      "safe_blend_end_y_override": 350,
+      "face_guard_min_margin_px": 45,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 281.5
+    },
+    {
+      "character": "Gaio",
+      "expression": "Worried",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Gaio\\Gaio_05_Worried.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Gaio/Gaio_05_Worried.png",
+      "source_bbox_in_crop": [
+        103,
+        57,
+        408,
+        968
+      ],
+      "source_bbox_height_relative_to_normal": 1.0033039647577093,
+      "manual_visible_chin_or_beard_y_upper_bound": 210,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 255,
+      "safe_blend_end_y_override": 350,
+      "face_guard_min_margin_px": 45,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 281.5
+    },
+    {
+      "character": "Gaio",
+      "expression": "Angry",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Gaio\\Gaio_06_Angry.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Gaio/Gaio_06_Angry.png",
+      "source_bbox_in_crop": [
+        95,
+        59,
+        415,
+        967
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 215,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 255,
+      "safe_blend_end_y_override": 350,
+      "face_guard_min_margin_px": 40,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 281.5
+    },
+    {
+      "character": "Huram",
+      "expression": "Normal",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Huram\\Huram_01_Normal.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Huram/Huram_01_Normal.png",
+      "source_bbox_in_crop": [
+        63,
+        46,
+        448,
+        982
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 199,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 245,
+      "safe_blend_end_y_override": 340,
+      "face_guard_min_margin_px": 46,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 241
+    },
+    {
+      "character": "Huram",
+      "expression": "Happy",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Huram\\Huram_02_Happy.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Huram/Huram_02_Happy.png",
+      "source_bbox_in_crop": [
+        59,
+        46,
+        452,
+        982
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 215,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 245,
+      "safe_blend_end_y_override": 340,
+      "face_guard_min_margin_px": 30,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 241
+    },
+    {
+      "character": "Huram",
+      "expression": "Sad",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Huram\\Huram_03_Sad.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Huram/Huram_03_Sad.png",
+      "source_bbox_in_crop": [
+        80,
+        46,
+        432,
+        981
+      ],
+      "source_bbox_height_relative_to_normal": 0.9989316239316239,
+      "manual_visible_chin_or_beard_y_upper_bound": 220,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 245,
+      "safe_blend_end_y_override": 340,
+      "face_guard_min_margin_px": 25,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 241
+    },
+    {
+      "character": "Huram",
+      "expression": "Surprised",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Huram\\Huram_04_Surprised.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Huram/Huram_04_Surprised.png",
+      "source_bbox_in_crop": [
+        64,
+        47,
+        448,
+        982
+      ],
+      "source_bbox_height_relative_to_normal": 0.9989316239316239,
+      "manual_visible_chin_or_beard_y_upper_bound": 210,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 245,
+      "safe_blend_end_y_override": 340,
+      "face_guard_min_margin_px": 35,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 241
+    },
+    {
+      "character": "Huram",
+      "expression": "Worried",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Huram\\Huram_05_Worried.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Huram/Huram_05_Worried.png",
+      "source_bbox_in_crop": [
+        78,
+        46,
+        433,
+        982
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 220,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 245,
+      "safe_blend_end_y_override": 340,
+      "face_guard_min_margin_px": 25,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 241
+    },
+    {
+      "character": "Huram",
+      "expression": "Angry",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Huram\\Huram_06_Angry.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Huram/Huram_06_Angry.png",
+      "source_bbox_in_crop": [
+        64,
+        46,
+        446,
+        982
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 230,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 245,
+      "safe_blend_end_y_override": 340,
+      "face_guard_min_margin_px": 15,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 241,
+      "obvious_outlier_note": "Beard extends lower than Normal; Normal anatomical chin175/beard189 must not be used as hard warp boundary."
+    },
+    {
+      "character": "Idro",
+      "expression": "Normal",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Idro\\Idro_01_Normal.png",
+      "source_size": [
+        400,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        400,
+        1024
+      ],
+      "output_relative": "Idro/Idro_01_Normal.png",
+      "source_bbox_in_crop": [
+        64,
+        60,
+        335,
+        979
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 198,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 250,
+      "safe_blend_end_y_override": 350,
+      "face_guard_min_margin_px": 52,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 212.5
+    },
+    {
+      "character": "Idro",
+      "expression": "Happy",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Idro\\Idro_02_Happy.png",
+      "source_size": [
+        400,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        400,
+        1024
+      ],
+      "output_relative": "Idro/Idro_02_Happy.png",
+      "source_bbox_in_crop": [
+        41,
+        69,
+        358,
+        975
+      ],
+      "source_bbox_height_relative_to_normal": 0.985854189336235,
+      "manual_visible_chin_or_beard_y_upper_bound": 215,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 250,
+      "safe_blend_end_y_override": 350,
+      "face_guard_min_margin_px": 35,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 212.5
+    },
+    {
+      "character": "Idro",
+      "expression": "Sad",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Idro\\Idro_03_Sad.png",
+      "source_size": [
+        400,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        400,
+        1024
+      ],
+      "output_relative": "Idro/Idro_03_Sad.png",
+      "source_bbox_in_crop": [
+        75,
+        79,
+        325,
+        976
+      ],
+      "source_bbox_height_relative_to_normal": 0.9760609357997824,
+      "manual_visible_chin_or_beard_y_upper_bound": 225,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 250,
+      "safe_blend_end_y_override": 350,
+      "face_guard_min_margin_px": 25,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 212.5
+    },
+    {
+      "character": "Idro",
+      "expression": "Surprised",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Idro\\Idro_04_Surprised.png",
+      "source_size": [
+        400,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        400,
+        1024
+      ],
+      "output_relative": "Idro/Idro_04_Surprised.png",
+      "source_bbox_in_crop": [
+        64,
+        75,
+        336,
+        977
+      ],
+      "source_bbox_height_relative_to_normal": 0.9815016322089227,
+      "manual_visible_chin_or_beard_y_upper_bound": 225,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 250,
+      "safe_blend_end_y_override": 350,
+      "face_guard_min_margin_px": 25,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 212.5
+    },
+    {
+      "character": "Idro",
+      "expression": "Worried",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Idro\\Idro_05_Worried.png",
+      "source_size": [
+        400,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        400,
+        1024
+      ],
+      "output_relative": "Idro/Idro_05_Worried.png",
+      "source_bbox_in_crop": [
+        76,
+        73,
+        323,
+        978
+      ],
+      "source_bbox_height_relative_to_normal": 0.984766050054407,
+      "manual_visible_chin_or_beard_y_upper_bound": 230,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 250,
+      "safe_blend_end_y_override": 350,
+      "face_guard_min_margin_px": 20,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 212.5
+    },
+    {
+      "character": "Idro",
+      "expression": "Angry",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Idro\\Idro_06_Angry.png",
+      "source_size": [
+        400,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        400,
+        1024
+      ],
+      "output_relative": "Idro/Idro_06_Angry.png",
+      "source_bbox_in_crop": [
+        74,
+        78,
+        326,
+        979
+      ],
+      "source_bbox_height_relative_to_normal": 0.9804134929270947,
+      "manual_visible_chin_or_beard_y_upper_bound": 230,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 250,
+      "safe_blend_end_y_override": 350,
+      "face_guard_min_margin_px": 20,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 212.5
+    },
+    {
+      "character": "Lydia",
+      "expression": "Normal",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Lydia\\Lydia_01_Normal.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Lydia/Lydia_01_Normal.png",
+      "source_bbox_in_crop": [
+        122,
+        59,
+        390,
+        975
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 186,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 240,
+      "safe_blend_end_y_override": 335,
+      "face_guard_min_margin_px": 54,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 253
+    },
+    {
+      "character": "Lydia",
+      "expression": "Happy",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Lydia\\Lydia_02_Happy.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Lydia/Lydia_02_Happy.png",
+      "source_bbox_in_crop": [
+        114,
+        59,
+        397,
+        974
+      ],
+      "source_bbox_height_relative_to_normal": 0.9989082969432315,
+      "manual_visible_chin_or_beard_y_upper_bound": 195,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 240,
+      "safe_blend_end_y_override": 335,
+      "face_guard_min_margin_px": 45,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 253
+    },
+    {
+      "character": "Lydia",
+      "expression": "Sad",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Lydia\\Lydia_03_Sad.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Lydia/Lydia_03_Sad.png",
+      "source_bbox_in_crop": [
+        127,
+        59,
+        385,
+        974
+      ],
+      "source_bbox_height_relative_to_normal": 0.9989082969432315,
+      "manual_visible_chin_or_beard_y_upper_bound": 205,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 240,
+      "safe_blend_end_y_override": 335,
+      "face_guard_min_margin_px": 35,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 253
+    },
+    {
+      "character": "Lydia",
+      "expression": "Surprised",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Lydia\\Lydia_04_Surprised.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Lydia/Lydia_04_Surprised.png",
+      "source_bbox_in_crop": [
+        116,
+        59,
+        396,
+        974
+      ],
+      "source_bbox_height_relative_to_normal": 0.9989082969432315,
+      "manual_visible_chin_or_beard_y_upper_bound": 205,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 240,
+      "safe_blend_end_y_override": 335,
+      "face_guard_min_margin_px": 35,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 253
+    },
+    {
+      "character": "Lydia",
+      "expression": "Worried",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Lydia\\Lydia_05_Worried.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Lydia/Lydia_05_Worried.png",
+      "source_bbox_in_crop": [
+        125,
+        59,
+        386,
+        974
+      ],
+      "source_bbox_height_relative_to_normal": 0.9989082969432315,
+      "manual_visible_chin_or_beard_y_upper_bound": 205,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 240,
+      "safe_blend_end_y_override": 335,
+      "face_guard_min_margin_px": 35,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 253
+    },
+    {
+      "character": "Lydia",
+      "expression": "Angry",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Lydia\\Lydia_06_Angry.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Lydia/Lydia_06_Angry.png",
+      "source_bbox_in_crop": [
+        140,
+        59,
+        375,
+        974
+      ],
+      "source_bbox_height_relative_to_normal": 0.9989082969432315,
+      "manual_visible_chin_or_beard_y_upper_bound": 205,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 240,
+      "safe_blend_end_y_override": 335,
+      "face_guard_min_margin_px": 35,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 253
+    },
+    {
+      "character": "Martha",
+      "expression": "Normal",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Martha\\Martha_01_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        341,
+        768
+      ],
+      "output_relative": "Martha/Martha_01_Normal.png",
+      "source_bbox_in_crop": [
+        47,
+        32,
+        340,
+        763
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 218,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 270,
+      "safe_blend_end_y_override": 360,
+      "face_guard_min_margin_px": 52,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 179.5
+    },
+    {
+      "character": "Martha",
+      "expression": "Happy",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Martha\\Martha_01_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        341,
+        0,
+        342,
+        768
+      ],
+      "output_relative": "Martha/Martha_02_Happy.png",
+      "source_bbox_in_crop": [
+        25,
+        42,
+        335,
+        762
+      ],
+      "source_bbox_height_relative_to_normal": 0.9849521203830369,
+      "manual_visible_chin_or_beard_y_upper_bound": 230,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 270,
+      "safe_blend_end_y_override": 360,
+      "face_guard_min_margin_px": 40,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 179.5
+    },
+    {
+      "character": "Martha",
+      "expression": "Sad",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Martha\\Martha_01_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        683,
+        0,
+        341,
+        768
+      ],
+      "output_relative": "Martha/Martha_03_Sad.png",
+      "source_bbox_in_crop": [
+        42,
+        39,
+        313,
+        758
+      ],
+      "source_bbox_height_relative_to_normal": 0.9835841313269493,
+      "manual_visible_chin_or_beard_y_upper_bound": 240,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 270,
+      "safe_blend_end_y_override": 360,
+      "face_guard_min_margin_px": 30,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 179.5,
+      "obvious_outlier_note": "Lower tilted face/chin than Normal; original Normal neck231 is not a universal protected-head cutoff."
+    },
+    {
+      "character": "Martha",
+      "expression": "Worried",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Martha\\Martha_01_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        0,
+        768,
+        341,
+        768
+      ],
+      "output_relative": "Martha/Martha_05_Worried.png",
+      "source_bbox_in_crop": [
+        51,
+        12,
+        336,
+        733
+      ],
+      "source_bbox_height_relative_to_normal": 0.9863201094391245,
+      "manual_visible_chin_or_beard_y_upper_bound": 220,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 270,
+      "safe_blend_end_y_override": 360,
+      "face_guard_min_margin_px": 50,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 179.5
+    },
+    {
+      "character": "Martha",
+      "expression": "Surprised",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Martha\\Martha_01_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        341,
+        768,
+        342,
+        768
+      ],
+      "output_relative": "Martha/Martha_04_Surprised.png",
+      "source_bbox_in_crop": [
+        36,
+        15,
+        318,
+        734
+      ],
+      "source_bbox_height_relative_to_normal": 0.9835841313269493,
+      "manual_visible_chin_or_beard_y_upper_bound": 215,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 270,
+      "safe_blend_end_y_override": 360,
+      "face_guard_min_margin_px": 55,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 179.5
+    },
+    {
+      "character": "Martha",
+      "expression": "Angry",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Martha\\Martha_01_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        683,
+        768,
+        341,
+        768
+      ],
+      "output_relative": "Martha/Martha_06_Angry.png",
+      "source_bbox_in_crop": [
+        10,
+        31,
+        318,
+        737
+      ],
+      "source_bbox_height_relative_to_normal": 0.9658002735978112,
+      "manual_visible_chin_or_beard_y_upper_bound": 245,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 270,
+      "safe_blend_end_y_override": 360,
+      "face_guard_min_margin_px": 25,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 179.5,
+      "obvious_outlier_note": "Lower tilted face/chin than Normal; original Normal neck231 is not a universal protected-head cutoff."
+    },
+    {
+      "character": "Phoebe",
+      "expression": "Normal",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Phoebe\\Phoebe_01_Normal.png",
+      "source_size": [
+        384,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        384,
+        1024
+      ],
+      "output_relative": "Phoebe/Phoebe_01_Normal.png",
+      "source_bbox_in_crop": [
+        70,
+        56,
+        314,
+        980
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 210,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 270,
+      "safe_blend_end_y_override": 370,
+      "face_guard_min_margin_px": 60,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 187.5
+    },
+    {
+      "character": "Phoebe",
+      "expression": "Happy",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Phoebe\\Phoebe_02_Happy.png",
+      "source_size": [
+        384,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        384,
+        1024
+      ],
+      "output_relative": "Phoebe/Phoebe_02_Happy.png",
+      "source_bbox_in_crop": [
+        58,
+        56,
+        325,
+        980
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 215,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 270,
+      "safe_blend_end_y_override": 370,
+      "face_guard_min_margin_px": 55,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 187.5
+    },
+    {
+      "character": "Phoebe",
+      "expression": "Sad",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Phoebe\\Phoebe_03_Sad.png",
+      "source_size": [
+        384,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        384,
+        1024
+      ],
+      "output_relative": "Phoebe/Phoebe_03_Sad.png",
+      "source_bbox_in_crop": [
+        69,
+        56,
+        315,
+        980
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 215,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 270,
+      "safe_blend_end_y_override": 370,
+      "face_guard_min_margin_px": 55,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 187.5
+    },
+    {
+      "character": "Phoebe",
+      "expression": "Surprised",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Phoebe\\Phoebe_04_Surprised.png",
+      "source_size": [
+        384,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        384,
+        1024
+      ],
+      "output_relative": "Phoebe/Phoebe_04_Surprised.png",
+      "source_bbox_in_crop": [
+        68,
+        56,
+        316,
+        980
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 225,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 270,
+      "safe_blend_end_y_override": 370,
+      "face_guard_min_margin_px": 45,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 187.5
+    },
+    {
+      "character": "Phoebe",
+      "expression": "Worried",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Phoebe\\Phoebe_05_Worried.png",
+      "source_size": [
+        384,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        384,
+        1024
+      ],
+      "output_relative": "Phoebe/Phoebe_05_Worried.png",
+      "source_bbox_in_crop": [
+        65,
+        56,
+        319,
+        980
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 220,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 270,
+      "safe_blend_end_y_override": 370,
+      "face_guard_min_margin_px": 50,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 187.5
+    },
+    {
+      "character": "Phoebe",
+      "expression": "Content",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Phoebe\\Phoebe_06_Content.png",
+      "source_size": [
+        384,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        384,
+        1024
+      ],
+      "output_relative": "Phoebe/Phoebe_06_Content.png",
+      "source_bbox_in_crop": [
+        67,
+        56,
+        316,
+        980
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 215,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 270,
+      "safe_blend_end_y_override": 370,
+      "face_guard_min_margin_px": 55,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 187.5
+    },
+    {
+      "character": "Rhoda",
+      "expression": "Normal",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Rhoda\\Rhoda_01_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        341,
+        778
+      ],
+      "output_relative": "Rhoda/Rhoda_01_Normal.png",
+      "source_bbox_in_crop": [
+        63,
+        21,
+        287,
+        771
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 183,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 225,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 42,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 171.5,
+      "obvious_outlier_note": "Sheet row origins differ between main778 and Instrument774 split. Apply local y, never raw fullsheet y."
+    },
+    {
+      "character": "Rhoda",
+      "expression": "Happy",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Rhoda\\Rhoda_01_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        341,
+        0,
+        342,
+        778
+      ],
+      "output_relative": "Rhoda/Rhoda_02_Happy.png",
+      "source_bbox_in_crop": [
+        31,
+        14,
+        303,
+        773
+      ],
+      "source_bbox_height_relative_to_normal": 1.012,
+      "manual_visible_chin_or_beard_y_upper_bound": 180,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 225,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 45,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 171.5,
+      "obvious_outlier_note": "Sheet row origins differ between main778 and Instrument774 split. Apply local y, never raw fullsheet y."
+    },
+    {
+      "character": "Rhoda",
+      "expression": "Sad",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Rhoda\\Rhoda_01_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        683,
+        0,
+        341,
+        778
+      ],
+      "output_relative": "Rhoda/Rhoda_03_Sad.png",
+      "source_bbox_in_crop": [
+        47,
+        27,
+        275,
+        778
+      ],
+      "source_bbox_height_relative_to_normal": 1.0013333333333334,
+      "manual_visible_chin_or_beard_y_upper_bound": 205,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 225,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 20,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 171.5,
+      "obvious_outlier_note": "Sheet row origins differ between main778 and Instrument774 split. Apply local y, never raw fullsheet y."
+    },
+    {
+      "character": "Rhoda",
+      "expression": "Surprised",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Rhoda\\Rhoda_01_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        0,
+        778,
+        341,
+        758
+      ],
+      "output_relative": "Rhoda/Rhoda_04_Surprised.png",
+      "source_bbox_in_crop": [
+        50,
+        7,
+        316,
+        743
+      ],
+      "source_bbox_height_relative_to_normal": 0.9813333333333333,
+      "manual_visible_chin_or_beard_y_upper_bound": 180,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 225,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 45,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 171.5,
+      "obvious_outlier_note": "Sheet row origins differ between main778 and Instrument774 split. Apply local y, never raw fullsheet y."
+    },
+    {
+      "character": "Rhoda",
+      "expression": "Worried",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Rhoda\\Rhoda_01_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        341,
+        778,
+        342,
+        758
+      ],
+      "output_relative": "Rhoda/Rhoda_05_Worried.png",
+      "source_bbox_in_crop": [
+        56,
+        3,
+        280,
+        742
+      ],
+      "source_bbox_height_relative_to_normal": 0.9853333333333333,
+      "manual_visible_chin_or_beard_y_upper_bound": 180,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 225,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 45,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 171.5,
+      "obvious_outlier_note": "Sheet row origins differ between main778 and Instrument774 split. Apply local y, never raw fullsheet y."
+    },
+    {
+      "character": "Rhoda",
+      "expression": "Angry",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Rhoda\\Rhoda_01_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        683,
+        778,
+        341,
+        758
+      ],
+      "output_relative": "Rhoda/Rhoda_06_Angry.png",
+      "source_bbox_in_crop": [
+        49,
+        0,
+        310,
+        744
+      ],
+      "source_bbox_height_relative_to_normal": 0.992,
+      "manual_visible_chin_or_beard_y_upper_bound": 190,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 225,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 35,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 171.5,
+      "obvious_outlier_note": "Sheet row origins differ between main778 and Instrument774 split. Apply local y, never raw fullsheet y."
+    },
+    {
+      "character": "Rhoda",
+      "expression": "Normal",
+      "instrument_variant": true,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Rhoda\\Rhoda_02_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        350,
+        774
+      ],
+      "output_relative": "Rhoda/Instrument/Rhoda_Instrument_01_Normal.png",
+      "source_bbox_in_crop": [
+        45,
+        13,
+        301,
+        773
+      ],
+      "source_bbox_height_relative_to_normal": 1.0133333333333334,
+      "manual_visible_chin_or_beard_y_upper_bound": 190,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 225,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 35,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 171.5,
+      "obvious_outlier_note": "Sheet row origins differ between main778 and Instrument774 split. Apply local y, never raw fullsheet y."
+    },
+    {
+      "character": "Rhoda",
+      "expression": "Happy",
+      "instrument_variant": true,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Rhoda\\Rhoda_02_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        350,
+        0,
+        333,
+        774
+      ],
+      "output_relative": "Rhoda/Instrument/Rhoda_Instrument_02_Happy.png",
+      "source_bbox_in_crop": [
+        11,
+        7,
+        319,
+        769
+      ],
+      "source_bbox_height_relative_to_normal": 1.016,
+      "manual_visible_chin_or_beard_y_upper_bound": 195,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 225,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 30,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 171.5,
+      "obvious_outlier_note": "Sheet row origins differ between main778 and Instrument774 split. Apply local y, never raw fullsheet y."
+    },
+    {
+      "character": "Rhoda",
+      "expression": "Sad",
+      "instrument_variant": true,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Rhoda\\Rhoda_02_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        683,
+        0,
+        341,
+        774
+      ],
+      "output_relative": "Rhoda/Instrument/Rhoda_Instrument_03_Sad.png",
+      "source_bbox_in_crop": [
+        45,
+        17,
+        287,
+        774
+      ],
+      "source_bbox_height_relative_to_normal": 1.0093333333333334,
+      "manual_visible_chin_or_beard_y_upper_bound": 205,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 225,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 20,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 171.5,
+      "obvious_outlier_note": "Sheet row origins differ between main778 and Instrument774 split. Apply local y, never raw fullsheet y."
+    },
+    {
+      "character": "Rhoda",
+      "expression": "Surprised",
+      "instrument_variant": true,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Rhoda\\Rhoda_02_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        0,
+        774,
+        350,
+        762
+      ],
+      "output_relative": "Rhoda/Instrument/Rhoda_Instrument_04_Surprised.png",
+      "source_bbox_in_crop": [
+        33,
+        2,
+        344,
+        746
+      ],
+      "source_bbox_height_relative_to_normal": 0.992,
+      "manual_visible_chin_or_beard_y_upper_bound": 185,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 225,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 40,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 171.5,
+      "obvious_outlier_note": "Sheet row origins differ between main778 and Instrument774 split. Apply local y, never raw fullsheet y."
+    },
+    {
+      "character": "Rhoda",
+      "expression": "Worried",
+      "instrument_variant": true,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Rhoda\\Rhoda_02_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        350,
+        774,
+        333,
+        762
+      ],
+      "output_relative": "Rhoda/Instrument/Rhoda_Instrument_05_Worried.png",
+      "source_bbox_in_crop": [
+        41,
+        0,
+        288,
+        745
+      ],
+      "source_bbox_height_relative_to_normal": 0.9933333333333333,
+      "manual_visible_chin_or_beard_y_upper_bound": 190,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 225,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 35,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 171.5,
+      "obvious_outlier_note": "Sheet row origins differ between main778 and Instrument774 split. Apply local y, never raw fullsheet y."
+    },
+    {
+      "character": "Rhoda",
+      "expression": "Angry",
+      "instrument_variant": true,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Rhoda\\Rhoda_02_Sheet.png",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        683,
+        774,
+        341,
+        762
+      ],
+      "output_relative": "Rhoda/Instrument/Rhoda_Instrument_06_Angry.png",
+      "source_bbox_in_crop": [
+        36,
+        1,
+        322,
+        747
+      ],
+      "source_bbox_height_relative_to_normal": 0.9946666666666667,
+      "manual_visible_chin_or_beard_y_upper_bound": 200,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 225,
+      "safe_blend_end_y_override": 315,
+      "face_guard_min_margin_px": 25,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 171.5,
+      "obvious_outlier_note": "Sheet row origins differ between main778 and Instrument774 split. Apply local y, never raw fullsheet y."
+    },
+    {
+      "character": "Yoanna",
+      "expression": "Normal",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Yoanna\\Yoanna_01_Normal.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Yoanna/Yoanna_01_Normal.png",
+      "source_bbox_in_crop": [
+        51,
+        77,
+        461,
+        968
+      ],
+      "source_bbox_height_relative_to_normal": 1.0,
+      "manual_visible_chin_or_beard_y_upper_bound": 225,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 285,
+      "safe_blend_end_y_override": 380,
+      "face_guard_min_margin_px": 60,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 300
+    },
+    {
+      "character": "Yoanna",
+      "expression": "Happy",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Yoanna\\Yoanna_02_Happy.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Yoanna/Yoanna_02_Happy.png",
+      "source_bbox_in_crop": [
+        71,
+        78,
+        439,
+        968
+      ],
+      "source_bbox_height_relative_to_normal": 0.9988776655443322,
+      "manual_visible_chin_or_beard_y_upper_bound": 235,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 285,
+      "safe_blend_end_y_override": 380,
+      "face_guard_min_margin_px": 50,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 300
+    },
+    {
+      "character": "Yoanna",
+      "expression": "Sad",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Yoanna\\Yoanna_03_Sad.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Yoanna/Yoanna_03_Sad.png",
+      "source_bbox_in_crop": [
+        117,
+        88,
+        394,
+        968
+      ],
+      "source_bbox_height_relative_to_normal": 0.9876543209876543,
+      "manual_visible_chin_or_beard_y_upper_bound": 240,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 285,
+      "safe_blend_end_y_override": 380,
+      "face_guard_min_margin_px": 45,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 300
+    },
+    {
+      "character": "Yoanna",
+      "expression": "Surprised",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Yoanna\\Yoanna_04_Surprised.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Yoanna/Yoanna_04_Surprised.png",
+      "source_bbox_in_crop": [
+        44,
+        90,
+        468,
+        967
+      ],
+      "source_bbox_height_relative_to_normal": 0.9842873176206509,
+      "manual_visible_chin_or_beard_y_upper_bound": 245,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 285,
+      "safe_blend_end_y_override": 380,
+      "face_guard_min_margin_px": 40,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 300
+    },
+    {
+      "character": "Yoanna",
+      "expression": "Worried",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Yoanna\\Yoanna_05_Worried.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Yoanna/Yoanna_05_Worried.png",
+      "source_bbox_in_crop": [
+        49,
+        87,
+        463,
+        967
+      ],
+      "source_bbox_height_relative_to_normal": 0.9876543209876543,
+      "manual_visible_chin_or_beard_y_upper_bound": 245,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 285,
+      "safe_blend_end_y_override": 380,
+      "face_guard_min_margin_px": 40,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 300
+    },
+    {
+      "character": "Yoanna",
+      "expression": "Angry",
+      "instrument_variant": false,
+      "source_path": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source\\Yoanna\\Yoanna_06_Angry.png",
+      "source_size": [
+        512,
+        1024
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "output_relative": "Yoanna/Yoanna_06_Angry.png",
+      "source_bbox_in_crop": [
+        52,
+        84,
+        461,
+        967
+      ],
+      "source_bbox_height_relative_to_normal": 0.9910213243546577,
+      "manual_visible_chin_or_beard_y_upper_bound": 245,
+      "manual_bound_kind": "Conservative upper bound from source contact-sheet inspection, not exact point measurement. Approximately10..25px margin above observed lower face/beard.",
+      "safe_transition_start_y_override": 285,
+      "safe_blend_end_y_override": 380,
+      "face_guard_min_margin_px": 40,
+      "full_canvas_fitting_unsafe": false,
+      "source_canvas_resolution_outlier": false,
+      "geometry_override_reason": "Protect all visible chin/beard pixels using one shared native y band; do not infer face safety from whole alpha bbox or canvas occupancy.",
+      "head_center_x_reference_normal": 300
+    }
+  ],
+  "diagnostics": "*_original_body_grid.jpg and *_variant_head_safety.jpg are source-only inspection visualizations; not deliverable sprites.",
+  "actual_head_landmark_overrides": [
+    {
+      "output_relative": "Huram/Huram_06_Angry.png",
+      "crown_y": 46,
+      "chin_y": 210,
+      "neck_y": 245,
+      "face_center_x": 280,
+      "native_relative_scale": 1.1631205673758864,
+      "native_relative_scale_definition": "Visible crown-to-chin/beard height divided by Normal visible head height; not a whole-canvas alpha-bbox ratio.",
+      "uncertainty_px": {
+        "crown": 3,
+        "chin": 6,
+        "neck": 12,
+        "face_center_x": 15
+      },
+      "method": "Read-only native10px grid on original source crop; crown also confirmed from alpha>8 inside a head-only horizontal window."
+    },
+    {
+      "output_relative": "Martha/Martha_03_Sad.png",
+      "crown_y": 39,
+      "chin_y": 210,
+      "neck_y": 232,
+      "face_center_x": 170,
+      "native_relative_scale": 0.9715909090909091,
+      "native_relative_scale_definition": "Visible crown-to-chin/beard height divided by Normal visible head height; not a whole-canvas alpha-bbox ratio.",
+      "uncertainty_px": {
+        "crown": 3,
+        "chin": 6,
+        "neck": 12,
+        "face_center_x": 15
+      },
+      "method": "Read-only native10px grid on original source crop; crown also confirmed from alpha>8 inside a head-only horizontal window."
+    },
+    {
+      "output_relative": "Martha/Martha_06_Angry.png",
+      "crown_y": 31,
+      "chin_y": 188,
+      "neck_y": 218,
+      "face_center_x": 230,
+      "native_relative_scale": 0.8920454545454546,
+      "native_relative_scale_definition": "Visible crown-to-chin/beard height divided by Normal visible head height; not a whole-canvas alpha-bbox ratio.",
+      "uncertainty_px": {
+        "crown": 3,
+        "chin": 6,
+        "neck": 12,
+        "face_center_x": 15
+      },
+      "method": "Read-only native10px grid on original source crop; crown also confirmed from alpha>8 inside a head-only horizontal window."
+    },
+    {
+      "output_relative": "Baruch/Baruch_04_Surprised.png",
+      "crown_y": 23,
+      "chin_y": 220,
+      "neck_y": 280,
+      "face_center_x": 451,
+      "native_relative_scale": 1.031413612565445,
+      "native_relative_scale_definition": "Visible crown-to-chin/beard height divided by Normal visible head height; not a whole-canvas alpha-bbox ratio.",
+      "uncertainty_px": {
+        "crown": 3,
+        "chin": 6,
+        "neck": 12,
+        "face_center_x": 15
+      },
+      "method": "Read-only native10px grid on original source crop; crown also confirmed from alpha>8 inside a head-only horizontal window."
+    },
+    {
+      "output_relative": "Ethan/Ethan_02_Happy.png",
+      "crown_y": 19,
+      "chin_y": 244,
+      "neck_y": 325,
+      "face_center_x": 464,
+      "native_relative_scale": 0.9782608695652174,
+      "native_relative_scale_definition": "Visible crown-to-chin/beard height divided by Normal visible head height; not a whole-canvas alpha-bbox ratio.",
+      "uncertainty_px": {
+        "crown": 3,
+        "chin": 6,
+        "neck": 12,
+        "face_center_x": 15
+      },
+      "method": "Read-only native10px grid on original source crop; crown also confirmed from alpha>8 inside a head-only horizontal window."
+    }
+  ],
+  "exact_geometry_overrides": {
+    "Huram/Huram_06_Angry.png": {
+      "output_relative": "Huram/Huram_06_Angry.png",
+      "crown_y": 46,
+      "chin_y": 210,
+      "neck_y": 245,
+      "face_center_x": 280,
+      "native_relative_scale": 1.1631205673758864,
+      "native_relative_scale_definition": "Visible crown-to-chin/beard height divided by Normal visible head height; not a whole-canvas alpha-bbox ratio.",
+      "uncertainty_px": {
+        "crown": 3,
+        "chin": 6,
+        "neck": 12,
+        "face_center_x": 15
+      },
+      "method": "Read-only native10px grid on original source crop; crown also confirmed from alpha>8 inside a head-only horizontal window."
+    },
+    "Martha/Martha_03_Sad.png": {
+      "output_relative": "Martha/Martha_03_Sad.png",
+      "crown_y": 39,
+      "chin_y": 210,
+      "neck_y": 232,
+      "face_center_x": 170,
+      "native_relative_scale": 0.9715909090909091,
+      "native_relative_scale_definition": "Visible crown-to-chin/beard height divided by Normal visible head height; not a whole-canvas alpha-bbox ratio.",
+      "uncertainty_px": {
+        "crown": 3,
+        "chin": 6,
+        "neck": 12,
+        "face_center_x": 15
+      },
+      "method": "Read-only native10px grid on original source crop; crown also confirmed from alpha>8 inside a head-only horizontal window."
+    },
+    "Martha/Martha_06_Angry.png": {
+      "output_relative": "Martha/Martha_06_Angry.png",
+      "crown_y": 31,
+      "chin_y": 188,
+      "neck_y": 218,
+      "face_center_x": 230,
+      "native_relative_scale": 0.8920454545454546,
+      "native_relative_scale_definition": "Visible crown-to-chin/beard height divided by Normal visible head height; not a whole-canvas alpha-bbox ratio.",
+      "uncertainty_px": {
+        "crown": 3,
+        "chin": 6,
+        "neck": 12,
+        "face_center_x": 15
+      },
+      "method": "Read-only native10px grid on original source crop; crown also confirmed from alpha>8 inside a head-only horizontal window."
+    },
+    "Baruch/Baruch_04_Surprised.png": {
+      "output_relative": "Baruch/Baruch_04_Surprised.png",
+      "crown_y": 23,
+      "chin_y": 220,
+      "neck_y": 280,
+      "face_center_x": 451,
+      "native_relative_scale": 1.031413612565445,
+      "native_relative_scale_definition": "Visible crown-to-chin/beard height divided by Normal visible head height; not a whole-canvas alpha-bbox ratio.",
+      "uncertainty_px": {
+        "crown": 3,
+        "chin": 6,
+        "neck": 12,
+        "face_center_x": 15
+      },
+      "method": "Read-only native10px grid on original source crop; crown also confirmed from alpha>8 inside a head-only horizontal window."
+    },
+    "Ethan/Ethan_02_Happy.png": {
+      "output_relative": "Ethan/Ethan_02_Happy.png",
+      "crown_y": 19,
+      "chin_y": 244,
+      "neck_y": 325,
+      "face_center_x": 464,
+      "native_relative_scale": 0.9782608695652174,
+      "native_relative_scale_definition": "Visible crown-to-chin/beard height divided by Normal visible head height; not a whole-canvas alpha-bbox ratio.",
+      "uncertainty_px": {
+        "crown": 3,
+        "chin": 6,
+        "neck": 12,
+        "face_center_x": 15
+      },
+      "method": "Read-only native10px grid on original source crop; crown also confirmed from alpha>8 inside a head-only horizontal window."
+    }
+  },
+  "measurement_correction": "Detailed10pxgrid corrected initial contact-sheet suspicions: MarthaSad actualchin210 is nearNormal208; MarthaAngry actualchin188 is ABOVE Normal chin208. Conservative safety bounds remain for guards only, never head measurement."
+}

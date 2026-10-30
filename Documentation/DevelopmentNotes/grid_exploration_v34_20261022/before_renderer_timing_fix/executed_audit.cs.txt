@@ -1,0 +1,700 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.Rendering;
+using UnityEngine.UI;
+using UDT3.Core;
+using UDT3.DebugTools;
+using UDT3.ExplorationPreview;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+
+namespace UDT3.EditorTools
+{
+    /// <summary>
+    /// SOURCE-ONLY deliverable: root installs/runs this in its exact owned clone.
+    /// Invoke Execute in graphics batch Editor, without -quit/-nographics.
+    /// Actual-host tests use queued synthetic Mouse/Keyboard events through native input.
+    /// Pre-Play fixture and detached geometry tests are explicitly separate from that flow.
+    /// No physical keyboard, mobile touch, natural full-demo or deployment claim is made.
+    /// </summary>
+    [InitializeOnLoad]
+    public static class GridExplorationV34Audit
+    {
+        const string Clone = "D:/Temp/UDT3TrustQuestAudit_20261020";
+        const string Company = "UDT3_AutomatedAudit";
+        const string Product = "GridExplorationV3420261022";
+        const string Output = "N:/개인/0게임개발/UDT3/output/grid_exploration_v34_20261022";
+        const string InGame = "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity";
+        const string Prefix = "UDT3.GridExplorationV34.";
+        const int Width = 1600, Height = 900;
+        const BindingFlags Instance = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        static readonly Vector2Int[] Cardinal = { Vector2Int.up, Vector2Int.right, Vector2Int.down, Vector2Int.left };
+        static readonly Vector2Int[] SinglePresses = { Vector2Int.right, Vector2Int.left, Vector2Int.up, Vector2Int.down };
+        static Report report;
+        static EditorWindow gameView;
+        static Mouse pointerMouse;
+        static Keyboard pointerKeyboard;
+        static string stage, pendingCapture, captureAfter, stableState;
+        static Vector2 pointerAt;
+        static Vector2Int beforeTile;
+        static int stageFrame, beforeSteps, pressIndex, holdSteps;
+        static double stageSince, started, beforeHours, beforeMargin, stepHours;
+        static bool finishing;
+        static bool Active => SessionState.GetBool(Prefix + "Active", false);
+        static string Folder => SessionState.GetString(Prefix + "Folder", "");
+        static double Elapsed => EditorApplication.timeSinceStartup - stageSince;
+        static bool Frames(int count = 2) => Time.frameCount >= stageFrame + count;
+
+        [Serializable] sealed class Capture { public string path, role; public int width, height, distinctSampleColors; }
+        [Serializable] sealed class PressResult
+        {
+            public string direction;
+            public int beforeX, beforeY, afterX, afterY, steps;
+            public double hoursSpent, marginSpent;
+        }
+        [Serializable] sealed class Report
+        {
+            public string status = "RUNNING", error, folder, savePath, fixtureScope;
+            public string inputMethod = "Queued synthetic Mouse/Keyboard states; native InputSystemUIInputModule/EventSystem dispatch for actual keycaps and M";
+            public string assertionScope = "Assertions include deterministic path steps, not independent player scenarios. Wait frames are not counted as assertions.";
+            public bool unityExecuted = true, userSaveAccess = false, physicalDeviceInputTested = false;
+            public bool renderTextureVerified, actualHostRenderVerified, fourNativeKeycapsVerified;
+            public bool releaseIdleVerified, holdRepeatVerified, unitCostVerified, diskStateVerified;
+            public bool mKeyMapPauseVerified, heldPadResetVerified, modalResumeVerified, applicationFocused;
+            public bool keyboardLatestHeldVerified, keyboardResetVerified, quickTapQueueVerified, cardinalGridStepsVerified;
+            public bool diagonalAxisStableVerified, collisionVerified, gridGeometryVerified, zoomVerified, analogAbsentVerified;
+            public int assertions, previewMaps, previewDirectedGates, previewPathSteps, blockedCases, diagonalCases;
+            public int keyboardCases, pendingPressCases, fixtureSeed, actualSinglePresses, actualHoldSteps, hostDrawCount;
+            public int width = Width, height = Height;
+            public List<Capture> captures = new List<Capture>();
+            public List<PressResult> presses = new List<PressResult>();
+            public List<string> errors = new List<string>();
+        }
+        [Serializable] sealed class Receipt
+        {
+            public string scope, company, product, savePath, createdUtc, entryScene, field, firstInput, seedSelection;
+            public int seed, tileX, tileY, movedTiles, collectedQuantity;
+        }
+
+        static GridExplorationV34Audit() { if (Active) { LoadReport(); Attach(); } }
+        static void Check(bool condition, string message)
+        { report.assertions++; if (!condition) throw new InvalidOperationException(message); }
+        static void Field(object owner, string name, object value) =>
+            (owner.GetType().GetField(name, Instance) ?? throw new MissingFieldException(name)).SetValue(owner, value);
+        static object Get(object owner, string name) =>
+            (owner.GetType().GetField(name, Instance) ?? throw new MissingFieldException(name)).GetValue(owner);
+        static string Normal(string path) => Path.GetFullPath(path).Replace('\\', '/').TrimEnd('/');
+        static void RequireClone()
+        {
+            if (!Normal(Path.GetDirectoryName(Application.dataPath)).Equals(Clone, StringComparison.OrdinalIgnoreCase) ||
+                Application.companyName != Company || Application.productName != Product ||
+                !Normal(Application.persistentDataPath).EndsWith("/" + Company + "/" + Product, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Exact owned clone/company/product required. No save access is permitted elsewhere.");
+        }
+        static void Attach()
+        {
+            EditorApplication.update -= Tick; EditorApplication.update += Tick;
+            EditorApplication.playModeStateChanged -= OnPlay; EditorApplication.playModeStateChanged += OnPlay;
+            Application.logMessageReceived -= OnLog; Application.logMessageReceived += OnLog;
+        }
+        static void SaveReport()
+        {
+            if (report == null) return;
+            string json = JsonUtility.ToJson(report, true);
+            SessionState.SetString(Prefix + "Report", json);
+            if (!string.IsNullOrEmpty(Folder)) File.WriteAllText(Path.Combine(Folder, "visual_result.json"), json);
+            File.WriteAllText(Path.Combine(Output, "visual_runner_result.json"), json);
+        }
+        static void LoadReport() => report = JsonUtility.FromJson<Report>(SessionState.GetString(Prefix + "Report", "{}"));
+        static void Stage(string value)
+        {
+            stage = value; stageFrame = Time.frameCount; stageSince = EditorApplication.timeSinceStartup;
+            SessionState.SetString(Prefix + "Stage", value); SaveReport();
+        }
+
+        public static void Execute()
+        {
+            Directory.CreateDirectory(Output); report = new Report();
+            try
+            {
+                RequireClone();
+                Check(Application.isBatchMode && !EditorApplication.isPlayingOrWillChangePlaymode && !Active,
+                    "A fresh batch Editor in edit mode is required.");
+                Check(SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null, "Graphics are required; omit -nographics.");
+                string folder = Path.Combine(Output, "visual_evidence_" + DateTime.UtcNow.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture));
+                Check(!Directory.Exists(folder), "Preserve existing evidence."); Directory.CreateDirectory(folder);
+                SessionState.SetString(Prefix + "Folder", folder); report.folder = folder;
+                SessionState.SetString(Prefix + "PreviousStart", AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+                SessionState.SetBool(Prefix + "PreviousPlayOptions", EditorSettings.enterPlayModeOptionsEnabled);
+                DetachedKeyboardRegression();
+                DetachedPreviewRegression();
+                PrepareInitialFixture();
+                EditorSettings.enterPlayModeOptionsEnabled = false;
+                SessionState.SetBool(Prefix + "Active", true); SaveReport(); Attach(); ShowGameView();
+                EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(InGame);
+                Check(EditorSceneManager.playModeStartScene != null, "Actual InGame entry scene missing.");
+                Stage("entering-play");
+                EditorApplication.delayCall += () => { if (Active) EditorApplication.EnterPlaymode(); };
+            }
+            catch (Exception error) { Finish(error); }
+        }
+
+        static void DetachedKeyboardRegression()
+        {
+            var keyboard = InputSystem.AddDevice<Keyboard>("GridV34DetachedResolverKeyboard");
+            try
+            {
+                var resolver = new ExplorationCardinalKeyboard();
+                Action<Key[]> send = keys => { InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys)); InputSystem.Update(); };
+                send(new Key[0]); Check(resolver.ReadDirection() == Vector2Int.zero, "Released resolver must be idle."); report.keyboardCases++;
+                send(new[] { Key.D }); Check(resolver.ReadDirection() == Vector2Int.right, "D must resolve east."); report.keyboardCases++;
+                send(new[] { Key.D, Key.W }); Check(resolver.ReadDirection() == Vector2Int.up, "Latest held W must own direction over D."); report.keyboardCases++;
+                for (int i = 0; i < 20; i++) Check(resolver.ReadDirection() == Vector2Int.up, "Held two-key input must never alternate axes.");
+                send(new[] { Key.D }); Check(resolver.ReadDirection() == Vector2Int.right, "Releasing latest W must restore earlier held D."); report.keyboardCases++;
+                send(new[] { Key.D, Key.A }); Check(resolver.ReadDirection() == Vector2Int.left, "Latest opposite A must own direction."); report.keyboardCases++;
+                resolver.ResetInput(); Check(resolver.ReadDirection() == Vector2Int.zero, "Reset must suppress all currently held keys."); report.keyboardCases++;
+                send(new Key[0]); Check(resolver.ReadDirection() == Vector2Int.zero, "Released keys after reset stay idle.");
+                send(new[] { Key.UpArrow }); Check(resolver.ReadDirection() == Vector2Int.up, "New arrow press after reset must work."); report.keyboardCases++;
+                send(new[] { Key.UpArrow, Key.RightArrow }); Check(resolver.ReadDirection() == Vector2Int.right, "Latest arrow owns cardinal direction."); report.keyboardCases++;
+                send(new[] { Key.UpArrow }); Check(resolver.ReadDirection() == Vector2Int.up, "Arrow release restores earlier held direction."); report.keyboardCases++;
+                send(new Key[0]); resolver.ReadDirection(); resolver.ResetInput();
+                var padOwner = new GameObject("@owned/v34-detached-quick-tap", typeof(RectTransform)); padOwner.SetActive(false);
+                try
+                {
+                    var pad = ExplorationDirectionalPad.Build(padOwner.transform, null);
+                    ExplorationDirectionKey right = null, up = null;
+                    foreach (var key in pad.GetComponentsInChildren<ExplorationDirectionKey>(true))
+                    { if (key.Direction == Vector2Int.right) right = key; if (key.Direction == Vector2Int.up) up = key; }
+                    Check(right != null && up != null, "Detached pending-press fixture keys exist.");
+                    var pointer = new PointerEventData(null) { pointerId = 42, button = PointerEventData.InputButton.Left };
+                    right.OnPointerDown(pointer); right.OnPointerUp(pointer);
+                    Check(pad.Direction == Vector2Int.zero && pad.PendingDirection == Vector2Int.right && resolver.ReadDirection(pad) == Vector2Int.right,
+                        "Same-frame down/up must retain one pending tap even though held direction is zero."); report.pendingPressCases++;
+                    resolver.ConsumePress(pad);
+                    Check(resolver.ReadDirection(pad) == Vector2Int.zero, "A consumed tap must never submit a second click step."); report.pendingPressCases++;
+                    up.OnPointerDown(pointer); up.OnPointerUp(pointer); pad.ResetInput(); resolver.ResetInput();
+                    Check(pad.PendingDirection == Vector2Int.zero && resolver.ReadDirection(pad) == Vector2Int.zero,
+                        "Modal/focus reset clears unconsumed fast taps."); report.pendingPressCases++;
+                    report.quickTapQueueVerified = true;
+                }
+                finally { UnityEngine.Object.DestroyImmediate(padOwner); }
+                report.keyboardLatestHeldVerified = report.keyboardResetVerified = true;
+            }
+            finally { InputSystem.RemoveDevice(keyboard); }
+        }
+
+        static void Load(ExplorationTilemapPreview view, PreviewMapId id, Vector2 position) =>
+            typeof(ExplorationTilemapPreview).GetMethod("LoadMap", Instance).Invoke(view, new object[] { id, position });
+        static bool HalfCenter(float value) => Mathf.Abs(value - Mathf.Floor(value) - .5f) < .00001f;
+        static void Centered(ExplorationTilemapPreview view, string reason)
+        { Check(HalfCenter(view.Position.x) && HalfCenter(view.Position.y) && view.CanOccupy(view.Position), reason); }
+        static void Step(ExplorationTilemapPreview view, Vector2 direction)
+        {
+            // Expire the real cadence with idle time, then request exactly one review step.
+            // This is detached controller QA, never an actual-host input shortcut.
+            for (int i = 0; i < Mathf.CeilToInt(view.TileStepSeconds / .1f) + 1; i++) view.MoveForReview(Vector2.zero, .1f);
+            view.MoveForReview(direction, .001f);
+        }
+        static void VerifyGrid(ExplorationTilemapPreview view, string role)
+        {
+            var camera = view.GetComponentInChildren<Camera>(true);
+            Check(camera != null && camera.orthographic && Mathf.Abs(camera.orthographicSize - 5.5f) < .0001f,
+                "Closer 5.5 orthographic camera required: " + role);
+            MeshRenderer grid = null;
+            foreach (var item in view.GetComponentsInChildren<MeshRenderer>(true))
+                if (item.gameObject.activeInHierarchy && item.name == "Tile boundaries · 한 칸 경계") { grid = item; break; }
+            // Detached owners are deliberately inactive, so inspect their activeSelf geometry too.
+            if (grid == null && !view.gameObject.activeInHierarchy)
+                foreach (var item in view.GetComponentsInChildren<MeshRenderer>(true))
+                    if (item.gameObject.activeSelf && item.name == "Tile boundaries · 한 칸 경계") { grid = item; break; }
+            Check(grid != null && grid.sortingOrder == 3 && grid.sharedMaterial != null && grid.sharedMaterial.shader.isSupported,
+                "Visible grid renderer between floor and props required: " + role);
+            var mesh = grid.GetComponent<MeshFilter>().sharedMesh;
+            Check(mesh != null && mesh.vertexCount > 100 && mesh.triangles.Length > 100,
+                "Grid must contain actual edge geometry: " + role);
+            var colors = mesh.colors;
+            Check(colors.Length == mesh.vertexCount && colors[0].a > 0 && colors[0].a < .5f,
+                "Grid must have visible translucent color: " + role);
+            Check(view.GetComponentsInChildren<ExplorationPreviewJoystick>(true).Length == 0,
+                "Analog joystick component must be absent: " + role);
+        }
+        static void DetachedPreviewRegression()
+        {
+            var owner = new GameObject("@owned/v34-detached-grid-regression"); owner.SetActive(false);
+            try
+            {
+                var view = owner.AddComponent<ExplorationTilemapPreview>(); view.InitializePreview();
+                Check(view.Initialized, "Detached preview initialization.");
+                var pad = view.GetComponentInChildren<ExplorationDirectionalPad>(true);
+                Check(pad != null && pad.GetComponentsInChildren<ExplorationDirectionKey>(true).Length == 4,
+                    "Standalone preview must create exactly four native keycaps.");
+                foreach (PreviewMapId id in Enum.GetValues(typeof(PreviewMapId)))
+                {
+                    report.previewMaps++; Load(view, id, new Vector2(20.5f, 12.5f)); VerifyGrid(view, id.ToString());
+                    var center = new Vector2Int(20, 12);
+                    var previous = new Dictionary<Vector2Int, Vector2Int> { { center, center } };
+                    var queue = new Queue<Vector2Int>(); queue.Enqueue(center);
+                    while (queue.Count > 0)
+                    {
+                        var at = queue.Dequeue();
+                        foreach (var delta in Cardinal)
+                        {
+                            var next = at + delta;
+                            if (previous.ContainsKey(next) || !ExplorationPreviewMap.IsWalkable(id, next.x, next.y)) continue;
+                            previous.Add(next, at); queue.Enqueue(next);
+                        }
+                    }
+                    int walkable = 0;
+                    for (int y = 0; y < ExplorationPreviewMap.Height; y++)
+                        for (int x = 0; x < ExplorationPreviewMap.Width; x++)
+                            if (ExplorationPreviewMap.IsWalkable(id, x, y)) walkable++;
+                    Check(previous.Count == walkable, "Every walkable tile must be connected from center: " + id);
+                    Load(view, id, new Vector2(20.5f, 12.5f));
+                    Step(view, Vector2.one); var first = view.Position;
+                    Check(first == new Vector2(21.5f, 12.5f), "Diagonal review input must choose one consistent axis: " + id);
+                    for (int i = 0; i < 70; i++)
+                    {
+                        var at = view.Position; view.MoveForReview(Vector2.one, .017f);
+                        var delta = view.Position - at;
+                        Check(view.CurrentMap == id && view.Position.y == 12.5f && (delta == Vector2.zero || delta == Vector2.right),
+                            "Held diagonal may step east or block; it must never zigzag, drift, or skip a tile: " + id);
+                        Centered(view, "Review positions remain on legal tile centers: " + id);
+                    }
+                    report.diagonalCases++;
+                    bool blocked = false;
+                    foreach (var at in previous.Keys)
+                    {
+                        if (blocked) break;
+                        foreach (var delta in Cardinal)
+                        {
+                            var next = at + delta;
+                            if (next.x < 0 || next.y < 0 || next.x >= ExplorationPreviewMap.Width || next.y >= ExplorationPreviewMap.Height ||
+                                ExplorationPreviewMap.IsWalkable(id, next.x, next.y)) continue;
+                            Load(view, id, (Vector2)at + Vector2.one * .5f); var before = view.Position;
+                            float distance = view.DistanceWalked; Step(view, delta);
+                            Check(view.Position == before && view.CurrentMap == id && view.DistanceWalked == distance,
+                                "Blocked cell must not change position, map, or walked distance: " + id);
+                            blocked = true; report.blockedCases++; break;
+                        }
+                    }
+                    Check(blocked, "Every field must exercise an actual collision: " + id);
+                    foreach (PreviewExit exit in Enum.GetValues(typeof(PreviewExit)))
+                    {
+                        if (!ExplorationPreviewMap.TryExit(id, exit, out var target)) continue;
+                        report.previewDirectedGates++;
+                        Check(ExplorationPreviewMap.TryExit(target, ExplorationTilemapPreview.Opposite(exit), out var back) && back == id,
+                            "Gate must be reciprocal: " + id + " / " + exit);
+                        var gate = exit == PreviewExit.North ? new Vector2Int(20, 23) : exit == PreviewExit.South ? new Vector2Int(20, 0) :
+                            exit == PreviewExit.East ? new Vector2Int(39, 12) : new Vector2Int(0, 12);
+                        Check(previous.ContainsKey(gate), "Gate tile must be reachable: " + id + " / " + exit);
+                        var path = new List<Vector2Int>();
+                        for (var at = gate; at != center; at = previous[at]) path.Add(at);
+                        path.Reverse(); Load(view, id, new Vector2(20.5f, 12.5f)); var current = center;
+                        foreach (var at in path)
+                        {
+                            Step(view, at - current); report.previewPathSteps++;
+                            Check(view.CurrentMap == id && view.Position == (Vector2)at + Vector2.one * .5f,
+                                "Each legal step must move exactly one tile without early map crossing: " + id);
+                            Centered(view, "Legal path step must end at an occupiable tile center."); current = at;
+                        }
+                        var outward = exit == PreviewExit.North ? Vector2.up : exit == PreviewExit.South ? Vector2.down :
+                            exit == PreviewExit.East ? Vector2.right : Vector2.left;
+                        var distance = view.DistanceWalked; Step(view, outward);
+                        Check(view.CurrentMap == target && view.Position == ExplorationPreviewMap.SpawnForEntry(target, ExplorationTilemapPreview.Opposite(exit)) &&
+                            Mathf.Abs(view.DistanceWalked - distance - 1) < .0001f, "Outward gate command must count one tile and use reciprocal entry: " + id + " / " + exit);
+                        Centered(view, "Gate arrival must be an occupiable half-cell center.");
+                    }
+                }
+                Check(report.previewMaps == 27 && report.previewDirectedGates == 76 && report.blockedCases == 27 && report.diagonalCases == 27,
+                    "Required breadth is 27 fields / 76 directed gates / 27 collisions / 27 held-diagonal cases.");
+                report.cardinalGridStepsVerified = report.diagonalAxisStableVerified = report.collisionVerified = true;
+                report.gridGeometryVerified = report.zoomVerified = report.analogAbsentVerified = true;
+                Load(view, PreviewMapId.EastPasture, new Vector2(20.5f, 12.5f));
+                CaptureDetachedOverview(view);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(owner); }
+        }
+        static void CaptureDetachedOverview(ExplorationTilemapPreview view)
+        {
+            // Declared detached full-field visual fixture. Its camera is deliberately
+            // changed here; this is not the actual zoom, host, or a player traversal.
+            foreach (var transform in view.GetComponentsInChildren<Transform>(true)) transform.gameObject.layer = 31;
+            var camera = view.GetComponentInChildren<Camera>(true); camera.cullingMask = 1 << 31;
+            camera.orthographicSize = 12; camera.aspect = Width / (float)Height;
+            camera.transform.position = new Vector3(20, 12, -10);
+            var texture = RenderTexture.GetTemporary(Width, Height, 16);
+            var previous = RenderTexture.active;
+            var pixels = new Texture2D(Width, Height, TextureFormat.RGB24, false);
+            try
+            {
+                // Only this inactive owned fixture is enabled for its explicit camera render.
+                view.gameObject.SetActive(true); camera.targetTexture = texture; camera.Render();
+                RenderTexture.active = texture; pixels.ReadPixels(new Rect(0, 0, Width, Height), 0, 0); pixels.Apply();
+                var capture = new Capture { path = Path.Combine(Folder, "00_DECLARED_DETACHED_OVERVIEW_not_actual_zoom.png"),
+                    role = "DECLARED DETACHED overview fixture, ortho12, full EastPasture silhouette/grid; NOT actual host zoom or gameplay traversal", width = Width, height = Height };
+                capture.distinctSampleColors = VerifyImage(pixels); File.WriteAllBytes(capture.path, pixels.EncodeToPNG()); report.captures.Add(capture);
+            }
+            finally
+            {
+                view.gameObject.SetActive(false); camera.targetTexture = null; RenderTexture.active = previous;
+                UnityEngine.Object.DestroyImmediate(pixels); RenderTexture.ReleaseTemporary(texture);
+            }
+        }
+
+        static RunState Fresh(ActivityPlanCatalog cards, LifeCalendarDefinition dates, LifeResourceDefinition costs, LifeCorePlayTest core, int seed)
+        {
+            var run = RunState.CreateDebugInitialState("EV_CORE_C01", "N_C01_OPEN_00");
+            Check(run.TryInitializeProgressionProfile(ProgressionProfiles.Current), "Current fixture profile.");
+            Field(run, "runId", "OWNED_V34_GRID_" + seed.ToString(CultureInfo.InvariantCulture)); Field(run, "runSeed", seed);
+            Check(run.TryRegisterFreshCoreContent(core.Definition, out var contentReason), "Register actual clean Core opening: " + contentReason);
+            // Seeded calendar capture accepts a genuinely fresh run with LifeProgress == null.
+            // Capture once before declaring/confirming the life plan or beginning its outing.
+            core.PrepareCalendar(run, dates.CreateCalendar(), true);
+            var life = new HalfMonthXpProgression(dates.CreateCalendar(), run.PlayerState, cards.IsKnownActivity,
+                id => ProgressionActivityRules.ResolveGrowth(cards.FindCard(id), run.PlayerState.GrowthProfile),
+                StatXpOverflowPolicy.Discard, costs.CreatePolicy(), id => costs.Resolve(cards, id));
+            for (int slot = 0; slot < 4; slot++)
+                Check(life.Plan.TrySetSlot(slot, slot == 0 ? ExplorationSlotSession.ActivityId : "ACT_REST_HOME", out _), "Declared initial plan.");
+            run.SetLifeProgress(life.CaptureState(), 0, false);
+            Check(TrustQuestService.TrySetExplorationTarget(run, 0, "E2", out _), "Declared eastern target.");
+            Check(life.TryConfirmPlan(out _), "Confirm initial plan."); run.SetLifeProgress(life.CaptureState(), 0, false);
+            Check(ManualExplorationSession.Begin(run, 0, 72, out _), "Start declared manual outing.");
+            return run;
+        }
+        static void PrepareInitialFixture()
+        {
+            RequireClone(); Check(!Application.isPlaying, "Fixture changes are pre-Play only.");
+            var cards = AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");
+            var dates = AssetDatabase.LoadAssetAtPath<LifeCalendarDefinition>("Assets/_UDT3/Data/System/LifeCalendar.asset");
+            var costs = AssetDatabase.LoadAssetAtPath<LifeResourceDefinition>("Assets/_UDT3/Data/System/LifeResources_Prototype.asset");
+            Check(cards != null && dates != null && costs != null, "Actual fixture assets.");
+            EditorSceneManager.OpenScene(InGame);
+            var core = UnityEngine.Object.FindAnyObjectByType<LifeCorePlayTest>(FindObjectsInactive.Include);
+            Check(core != null, "Actual core template.");
+            string save = FlowSceneController.SavePath;
+            Check(Normal(save).StartsWith(Normal(Application.persistentDataPath) + "/", StringComparison.OrdinalIgnoreCase), "Owned save namespace.");
+            foreach (string suffix in new[] { "", ".bak", ".tmp" })
+                Check(!File.Exists(save + suffix) && !Directory.Exists(save + suffix), "Preserve existing owned visual save: " + save + suffix);
+            RunState initial = null;
+            for (int seed = 1; seed <= 100 && initial == null; seed++)
+            {
+                var candidate = Fresh(cards, dates, costs, core, seed);
+                Check(RunStateJsonSerializer.TrySerialize(candidate, out var json), "Serialize pre-Play seed probe.");
+                Check(RunStateJsonSerializer.TryDeserialize(json, out var probe), "Deserialize pre-Play seed probe copy.");
+                bool safe = true;
+                var probeMoves = new[] { Vector2Int.right, Vector2Int.left, Vector2Int.up, Vector2Int.down, Vector2Int.right, Vector2Int.right, Vector2Int.right, Vector2Int.right, Vector2Int.right, Vector2Int.right, Vector2Int.right, Vector2Int.right };
+                for (int step = 0; step < probeMoves.Length; step++)
+                    if (!ManualExplorationSession.Move(probe, probeMoves[step].x, probeMoves[step].y, out _) || probe.ExplorationProgress.Phase != ExplorationPhase.Moving ||
+                        probe.ExplorationProgress.MovedTiles != step + 1) { safe = false; break; }
+                if (safe) { initial = candidate; report.fixtureSeed = seed; }
+            }
+            Check(initial != null, "Find a declared seed with initial R/L/U/D and eight rightward steps, without encounter.");
+            var tags = new[] { "FLAG_PROLOGUE_COMPLETE", HalfMonthPlanPlayTest.ChiefOnboardingRequiredTag,
+                HalfMonthPlanPlayTest.ChiefOnboardingCompleteTag, HalfMonthPlanPlayTest.ChiefOnboardingFamiliarityTag,
+                HalfMonthPlanPlayTest.ChiefOnboardingV2CompleteTag, HalfMonthPlanPlayTest.ChiefVisitGuideAcknowledgedTag,
+                HalfMonthPlanPlayTest.ChiefFirstGuideAcknowledgedTag, HalfMonthPlanPlayTest.ChiefFirstGuideCompleteTag,
+                HalfMonthPlanPlayTest.ChiefSecondGuideAcknowledgedTag, HalfMonthPlanPlayTest.ChiefSecondGuideCompleteTag,
+                HalfMonthPlanPlayTest.ChiefFreeGuideAcknowledgedTag, HalfMonthPlanPlayTest.MemoryGuideCompleteTag,
+                HalfMonthPlanPlayTest.WorkGuideAcknowledgedTag, HalfMonthPlanPlayTest.WorkGuideCompletedTag,
+                HalfMonthPlanPlayTest.LearnGuideAcknowledgedTag, HalfMonthPlanPlayTest.LearnGuideCompletedTag,
+                HalfMonthPlanPlayTest.EconomyFreeAcknowledgedTag, HalfMonthPlanPlayTest.LessonGrantAcknowledgedTag };
+            foreach (var tag in tags) initial.MemoryState.SetGlobalTag(new StableId(tag), true, out _);
+            core.PrepareCalendar(initial, dates.CreateCalendar(), false);
+            Check(core.TryPrepareSavedState(initial, out var reason), "Actual core fixture validation: " + reason);
+            Check(ExplorationProgressState.Validate(initial), "Declared manual state validation.");
+            Check(RunStateFileStore.TrySave(initial, save, out _), "Write isolated initial checkpoint.");
+            File.Copy(save, Path.Combine(Folder, "initial_fixture_save.json"), false);
+            report.savePath = save;
+            report.fixtureScope = "Declared pre-Play Current profile, complete-guide tags, confirmed EXPLORE/rest/rest/rest plan, E2 manual outing at its normal 20,12 start. No live host, movement, time, RNG, reward or map-state injection.";
+            File.WriteAllText(Path.Combine(Folder, "fixture_receipt.json"), JsonUtility.ToJson(new Receipt {
+                scope = report.fixtureScope, company = Company, product = Product, savePath = save,
+                createdUtc = DateTime.UtcNow.ToString("o"), entryScene = InGame, seed = report.fixtureSeed,
+                field = initial.ExplorationProgress.MapState.Field.ToString(), tileX = 20, tileY = 12,
+                firstInput = "Synthetic native Mouse down/up on actual R/L/U/D keycaps, then hold right; synthetic Keyboard M opens/closes map",
+                seedSelection = "First seed 1..100 whose disposable copy safely walks R,L,U,D followed by eight R steps. Candidate stays at zero steps; no live movement/RNG/time injection." }, true));
+        }
+
+
+        static void CheckNoMagenta(Texture2D pixels, string role)
+        {
+            int magenta = 0;
+            foreach (var pixel in pixels.GetPixels32()) if (pixel.r >= 245 && pixel.b >= 245 && pixel.g <= 12) magenta++;
+            Check(magenta < pixels.width * pixels.height / 1000, "Capture must not show an unsupported-shader magenta region: " + role);
+        }
+
+        static int VerifyImage(Texture2D texture)
+        {
+            Check(texture.width == Width && texture.height == Height, "Capture dimensions must match the actual target.");
+            var colors = new HashSet<Color32>();
+            for (int y = 0; y < Height; y += 17) for (int x = 0; x < Width; x += 17) colors.Add(texture.GetPixel(x, y));
+            Check(colors.Count >= 8, "Capture must contain meaningful map/UI pixels, rather than a blank render.");
+            CheckNoMagenta(texture, "Rendered map/UI evidence"); return colors.Count;
+        }
+
+        static void ShowGameView()
+        {
+            var assembly = typeof(Editor).Assembly; var sizesType = assembly.GetType("UnityEditor.GameViewSizes");
+            Check(sizesType != null, "GameView sizes API must exist.");
+            object sizes = typeof(ScriptableSingleton<>).MakeGenericType(sizesType).GetProperty("instance").GetValue(null);
+            object group = sizesType.GetMethod("GetGroup").Invoke(sizes, new object[] { 0 });
+            int count = (int)group.GetType().GetMethod("GetTotalCount").Invoke(group, null), selected = -1;
+            for (int i = 0; i < count; i++)
+            { object size = group.GetType().GetMethod("GetGameViewSize").Invoke(group, new object[] { i }); if ((int)size.GetType().GetProperty("width").GetValue(size) == Width && (int)size.GetType().GetProperty("height").GetValue(size) == Height) { selected = i; break; } }
+            if (selected < 0)
+            {
+                object size = Activator.CreateInstance(assembly.GetType("UnityEditor.GameViewSize"), new object[] {
+                    Enum.ToObject(assembly.GetType("UnityEditor.GameViewSizeType"), 1), Width, Height, "Grid exploration audit 1600x900" });
+                group.GetType().GetMethod("AddCustomSize").Invoke(group, new[] { size }); selected = count;
+            }
+            gameView = EditorWindow.GetWindow(assembly.GetType("UnityEditor.GameView"));
+            gameView.GetType().GetProperty("selectedSizeIndex", Instance).SetValue(gameView, selected);
+            gameView.position = new Rect(50, 30, Width + 24, Height + 64); gameView.Show(); gameView.Focus(); gameView.Repaint();
+        }
+
+        static void OnPlay(PlayModeStateChange change)
+        {
+            if (!Active) return;
+            if (change == PlayModeStateChange.EnteredPlayMode)
+            { LoadReport(); Application.runInBackground = true; started = EditorApplication.timeSinceStartup; ShowGameView(); Stage("wait-host"); }
+            else if (change == PlayModeStateChange.EnteredEditMode && SessionState.GetBool(Prefix + "Finishing", false)) ExitEditor();
+        }
+        static HalfMonthPlanPlayTest Host()
+        {
+            var life = UnityEngine.Object.FindAnyObjectByType<LifeSceneView>();
+            return life != null ? life.ActiveLife : null;
+        }
+        static ManualExplorationMapView View(HalfMonthPlanPlayTest host) => Get(host, "manualExplorationView") as ManualExplorationMapView;
+        static string Snapshot(HalfMonthPlanPlayTest host) => JsonUtility.ToJson(host.LifeRunState.ExplorationProgress);
+        static bool MapOpen(HalfMonthPlanPlayTest host) => (bool)Get(host, "manualWorldMapOpen");
+        static ExplorationDirectionalPad Pad(HalfMonthPlanPlayTest host) => View(host).GetComponentInChildren<ExplorationDirectionalPad>(true);
+        static Vector2Int Tile(HalfMonthPlanPlayTest host)
+        { var map = host.LifeRunState.ExplorationProgress.MapState; return new Vector2Int(map.TileX, map.TileY); }
+        static ExplorationDirectionKey Keycap(HalfMonthPlanPlayTest host, Vector2Int direction)
+        {
+            foreach (var key in Pad(host).GetComponentsInChildren<ExplorationDirectionKey>(true)) if (key.Direction == direction) return key;
+            throw new InvalidOperationException("Actual keycap absent: " + direction);
+        }
+        static Vector2 KeycapPoint(HalfMonthPlanPlayTest host, Vector2Int direction)
+        {
+            Canvas.ForceUpdateCanvases(); var key = Keycap(host, direction); var rect = key.GetComponent<RectTransform>();
+            var position = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center));
+            var data = new PointerEventData(EventSystem.current) { position = position };
+            var hits = new List<RaycastResult>(); EventSystem.current.RaycastAll(data, hits);
+            Check(key.gameObject.activeInHierarchy && key.GetComponent<Button>().IsInteractable() && hits.Count > 0 &&
+                ExecuteEvents.GetEventHandler<IPointerDownHandler>(hits[0].gameObject) == key.gameObject,
+                "Actual native pointer raycast must hit the requested visible keycap: " + direction);
+            return position;
+        }
+        static void MouseAt(Vector2 position, bool down)
+        {
+            if (pointerMouse == null) pointerMouse = InputSystem.AddDevice<Mouse>("GridV34SyntheticNativePointer");
+            pointerAt = position; var state = new MouseState { position = position };
+            InputSystem.QueueStateEvent(pointerMouse, down ? state.WithButton(MouseButton.Left) : state);
+        }
+        static void KeyboardAt(params Key[] keys)
+        {
+            if (pointerKeyboard == null) pointerKeyboard = InputSystem.AddDevice<Keyboard>("GridV34SyntheticNativeKeyboard");
+            InputSystem.QueueStateEvent(pointerKeyboard, new KeyboardState(keys));
+        }
+        static void BeginMovement(HalfMonthPlanPlayTest host, Vector2Int direction, string positionedStage)
+        {
+            var state = host.LifeRunState.ExplorationProgress;
+            beforeSteps = state.MovedTiles; beforeTile = Tile(host); beforeHours = state.ElapsedHours;
+            beforeMargin = state.CurrentMargin; stepHours = 24 / state.TilesPerDay;
+            MouseAt(KeycapPoint(host, direction), false); Stage(positionedStage);
+        }
+        static void VerifyActualSteps(HalfMonthPlanPlayTest host, Vector2Int direction, int count, string role)
+        {
+            var state = host.LifeRunState.ExplorationProgress;
+            Check(state.Phase == ExplorationPhase.Moving && state.MovedTiles - beforeSteps == count && Tile(host) == beforeTile + direction * count,
+                "Actual " + role + " must move exactly one cardinal tile per command.");
+            double hours = state.ElapsedHours - beforeHours, margin = beforeMargin - state.CurrentMargin;
+            Check(Math.Abs(hours - stepHours * count) < 1e-8 && Math.Abs(margin - .1 * count) < 1e-8,
+                "Actual " + role + " must charge one movement unit of time and margin per accepted tile.");
+            var renderer = View(host).GetComponent<ExplorationTilemapPreview>();
+            Check(renderer.Position == (Vector2)Tile(host) + Vector2.one * .5f,
+                "Committed actual renderer position must equal domain tile center during interpolation.");
+            Centered(renderer, "Actual renderer must remain at legal tile centers.");
+            report.presses.Add(new PressResult { direction = role + ": " + direction, beforeX = beforeTile.x, beforeY = beforeTile.y,
+                afterX = Tile(host).x, afterY = Tile(host).y, steps = count, hoursSpent = hours, marginSpent = margin });
+            report.unitCostVerified = true;
+        }
+        static void CaptureHost(string name, string role, string next)
+        {
+            Check(Screen.width == Width && Screen.height == Height, "Actual rendered viewport must be 1600x900.");
+            pendingCapture = Path.Combine(Folder, name); ScreenCapture.CaptureScreenshot(pendingCapture);
+            captureAfter = next; report.captures.Add(new Capture { path = pendingCapture, role = role }); Stage("wait-capture");
+        }
+        static void CaptureMap(HalfMonthPlanPlayTest host)
+        {
+            var view = View(host); var texture = view.MapTexture as RenderTexture;
+            Check(texture != null && texture.IsCreated() && texture.width == Width && texture.height == Height, "Actual embedded RenderTexture must exist at 1600x900.");
+            var camera = view.GetComponentInChildren<Camera>();
+            Check(camera != null && camera.targetTexture == texture && Mathf.Abs(camera.orthographicSize - 5.5f) < .0001f,
+                "Actual embedded map camera must use the closer 5.5 zoom.");
+            camera.Render(); var old = RenderTexture.active; var pixels = new Texture2D(Width, Height, TextureFormat.RGB24, false);
+            try
+            {
+                RenderTexture.active = texture; pixels.ReadPixels(new Rect(0, 0, Width, Height), 0, 0); pixels.Apply();
+                var capture = new Capture { path = Path.Combine(Folder, "01_actual_embedded_grid_zoom5_5.png"),
+                    role = "ACTUAL production embedded map camera, ortho5.5; current E2 grid and traveler", width = Width, height = Height };
+                capture.distinctSampleColors = VerifyImage(pixels); File.WriteAllBytes(capture.path, pixels.EncodeToPNG()); report.captures.Add(capture);
+            }
+            finally { RenderTexture.active = old; UnityEngine.Object.DestroyImmediate(pixels); }
+            bool displayed = false;
+            foreach (var raw in UnityEngine.Object.FindObjectsByType<RawImage>(FindObjectsSortMode.None))
+                if (raw.gameObject.activeInHierarchy && raw.texture == texture) { displayed = true; Check(!raw.raycastTarget, "Map output must not intercept native input."); }
+            Check(displayed, "Actual SceneUiRenderer must display the RenderTexture."); report.renderTextureVerified = true;
+        }
+        static void Tick()
+        {
+            if (!Active || finishing) return;
+            try
+            {
+                RequireClone();
+                if (stage == "entering-play" || !EditorApplication.isPlaying) return;
+                if (EditorApplication.timeSinceStartup - started >= 180) throw new TimeoutException("Total Play audit timeout.");
+                if (Elapsed >= 35) throw new TimeoutException("Stage timed out: " + stage);
+                if (report.errors.Count > 0) throw new InvalidOperationException("Runtime errors logged: " + string.Join(" | ", report.errors));
+                EditorApplication.QueuePlayerLoopUpdate(); gameView?.Repaint();
+                var host = Host();
+                if (stage == "wait-host")
+                {
+                    if (host == null || View(host) == null || host.DrawCount < 4 || Screen.width != Width || Screen.height != Height || !Application.isFocused || !host.CanMoveManualExploration) return;
+                    Check(host.sceneUi != null && host.IsManualExplorationMapVisible && !host.IsSaveBlocked && host.LifeRunState.ExplorationProgress.MovedTiles == 0,
+                        "Actual production exploration host must load healthy and idle.");
+                    var renderer = View(host).GetComponent<ExplorationTilemapPreview>();
+                    Check(renderer != null && renderer.CurrentMap == PreviewMapId.EastPasture, "Actual E2 fixture must show EastPasture."); VerifyGrid(renderer, "ACTUAL E2 host");
+                    Check(Pad(host) != null && Pad(host).GetComponentsInChildren<ExplorationDirectionKey>(true).Length == 4 &&
+                        View(host).GetComponentsInChildren<ExplorationPreviewJoystick>(true).Length == 0, "Actual host must have exactly four keycaps and no analog component.");
+                    report.applicationFocused = Application.isFocused; report.hostDrawCount = host.DrawCount;
+                    CaptureMap(host); CaptureHost("02_actual_host_DPAD_grid_zoom5_5_1600x900.png",
+                        "ACTUAL 04_InGame host before input, four keycaps and closer gridded map; declared pre-Play E2 fixture", "start-single"); return;
+                }
+                Check(host != null && View(host) != null && !host.IsSaveBlocked, "Actual host/map must remain active and saveable.");
+                // This health check is shared by stages, not counted as an independent player scenario.
+                if (stage == "wait-capture")
+                {
+                    if (!Frames() || !File.Exists(pendingCapture)) return;
+                    var bytes = File.ReadAllBytes(pendingCapture);
+                    if (bytes.Length < 32 || bytes[bytes.Length - 8] != 73 || bytes[bytes.Length - 7] != 69 || bytes[bytes.Length - 6] != 78 || bytes[bytes.Length - 5] != 68) return;
+                    var pixels = new Texture2D(2, 2);
+                    try
+                    {
+                        Check(ImageConversion.LoadImage(pixels, bytes), "Actual screenshot must decode.");
+                        var capture = report.captures[report.captures.Count - 1]; capture.distinctSampleColors = VerifyImage(pixels); capture.width = pixels.width; capture.height = pixels.height;
+                    }
+                    finally { UnityEngine.Object.DestroyImmediate(pixels); }
+                    report.actualHostRenderVerified = true; Stage(captureAfter); return;
+                }
+                if (stage == "start-single") { BeginMovement(host, SinglePresses[pressIndex], "single-positioned"); return; }
+                if (stage == "single-positioned" && Frames()) { MouseAt(pointerAt, true); Stage("single-pressed"); return; }
+                if (stage == "single-pressed")
+                {
+                    int delta = host.LifeRunState.ExplorationProgress.MovedTiles - beforeSteps;
+                    if (delta == 0) return;
+                    Check(Pad(host).Direction == SinglePresses[pressIndex], "Native Mouse must own the requested cardinal keycap direction.");
+                    VerifyActualSteps(host, SinglePresses[pressIndex], 1, "single native keycap press");
+                    report.actualSinglePresses++; MouseAt(pointerAt, false); Stage("single-release"); return;
+                }
+                if (stage == "single-release")
+                {
+                    if (!Frames() || Pad(host).Direction != Vector2Int.zero || Pad(host).PendingDirection != Vector2Int.zero) return;
+                    stableState = Snapshot(host); Stage("single-idle"); return;
+                }
+                if (stage == "single-idle" && Elapsed >= .35 && Frames())
+                {
+                    Check(Snapshot(host) == stableState, "Released keycap must stop movement, time, margin, RNG and rewards.");
+                    VerifyActualSteps(host, SinglePresses[pressIndex], 1, "released single native keycap");
+                    pressIndex++;
+                    if (pressIndex < SinglePresses.Length) Stage("start-single");
+                    else
+                    {
+                        Check(report.actualSinglePresses == 4 && Tile(host) == new Vector2Int(20, 12), "R,L,U,D single presses must each move one tile and return to initial tile.");
+                        report.fourNativeKeycapsVerified = report.releaseIdleVerified = true; Stage("start-hold");
+                    }
+                    return;
+                }
+                if (stage == "start-hold") { BeginMovement(host, Vector2Int.right, "hold-positioned"); return; }
+                if (stage == "hold-positioned" && Frames()) { MouseAt(pointerAt, true); Stage("hold-pressed"); return; }
+                if (stage == "hold-pressed")
+                {
+                    int delta = host.LifeRunState.ExplorationProgress.MovedTiles - beforeSteps;
+                    if (delta < 3) return;
+                    Check(Pad(host).Direction == Vector2Int.right, "Held native keycap must stay on one cardinal axis.");
+                    VerifyActualSteps(host, Vector2Int.right, delta, "held native keycap repeat");
+                    holdSteps = delta; report.actualHoldSteps = delta; report.holdRepeatVerified = true;
+                    KeyboardAt(Key.M); Stage("m-open"); return;
+                }
+                if (stage == "m-open")
+                {
+                    if (!MapOpen(host) || host.CanMoveManualExploration || Pad(host).Direction != Vector2Int.zero || Pad(host).PendingDirection != Vector2Int.zero) return;
+                    Check(!Pad(host).gameObject.activeInHierarchy, "M modal must hide the native direction pad while pointer remains held.");
+                    KeyboardAt(); stableState = Snapshot(host); Stage("map-paused-held-pointer"); return;
+                }
+                if (stage == "map-paused-held-pointer" && Elapsed >= .6 && Frames())
+                {
+                    Check(Snapshot(host) == stableState && !host.CanMoveManualExploration && Pad(host).Direction == Vector2Int.zero && Pad(host).PendingDirection == Vector2Int.zero,
+                        "M world-map modal must freeze movement/accounting and clear held and queued pad input.");
+                    report.mKeyMapPauseVerified = report.heldPadResetVerified = true;
+                    CaptureHost("03_actual_M_modal_pad_reset_1600x900.png", "ACTUAL M world-map modal, held pointer retained, pad hidden/reset, exploration frozen", "close-map"); return;
+                }
+                if (stage == "close-map") { KeyboardAt(Key.M); Stage("wait-resume"); return; }
+                if (stage == "wait-resume")
+                {
+                    if (!Frames() || MapOpen(host) || !host.CanMoveManualExploration) return;
+                    KeyboardAt(); Stage("resume-still-held"); return;
+                }
+                if (stage == "resume-still-held" && Elapsed >= .35 && Frames())
+                {
+                    Check(Pad(host).Direction == Vector2Int.zero && Pad(host).PendingDirection == Vector2Int.zero && Snapshot(host) == stableState,
+                        "Closing M modal while pointer stays held must not leak a queued step or restart movement.");
+                    MouseAt(pointerAt, false); Stage("final-idle"); return;
+                }
+                if (stage == "final-idle" && Elapsed >= .25 && Frames())
+                {
+                    Check(Snapshot(host) == stableState && Pad(host).Direction == Vector2Int.zero, "Final release must remain idle.");
+                    Check(RunStateFileStore.TryLoad(host.LifeSavePath, out var loaded, out _) && JsonUtility.ToJson(loaded.ExplorationProgress) == Snapshot(host),
+                        "Actual native-input movement checkpoint must equal its isolated disk save.");
+                    report.diskStateVerified = report.modalResumeVerified = true;
+                    CaptureHost("04_actual_after_native_steps_1600x900.png", "ACTUAL host after four single presses, held repeat, M pause/reset/resume; disk state verified", "finish"); return;
+                }
+                if (stage == "finish") Finish(null);
+            }
+            catch (Exception error) { Finish(error); }
+        }
+        static void OnLog(string message, string stack, LogType kind)
+        {
+            if (Active && report != null && (kind == LogType.Error || kind == LogType.Exception || kind == LogType.Assert))
+                if (report.errors.Count < 20) report.errors.Add(message);
+        }
+        static void Finish(Exception error)
+        {
+            finishing = true; report.status = error == null ? "PASS" : "FAIL"; report.error = error?.ToString(); SaveReport();
+            if (pointerMouse != null) { InputSystem.RemoveDevice(pointerMouse); pointerMouse = null; }
+            if (pointerKeyboard != null) { InputSystem.RemoveDevice(pointerKeyboard); pointerKeyboard = null; }
+            SessionState.SetBool(Prefix + "Finishing", true);
+            if (EditorApplication.isPlayingOrWillChangePlaymode) EditorApplication.ExitPlaymode(); else ExitEditor();
+        }
+        static void ExitEditor()
+        {
+            LoadReport(); string previous = SessionState.GetString(Prefix + "PreviousStart", "");
+            EditorSceneManager.playModeStartScene = string.IsNullOrEmpty(previous) ? null : AssetDatabase.LoadAssetAtPath<SceneAsset>(previous);
+            EditorSettings.enterPlayModeOptionsEnabled = SessionState.GetBool(Prefix + "PreviousPlayOptions", false);
+            SessionState.SetBool(Prefix + "Active", false); SessionState.SetBool(Prefix + "Finishing", false);
+            EditorApplication.Exit(report != null && report.status == "PASS" ? 0 : 1);
+        }
+    }
+}
+#endif

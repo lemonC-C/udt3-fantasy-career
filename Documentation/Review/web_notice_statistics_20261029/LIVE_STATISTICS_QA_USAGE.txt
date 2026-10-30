@@ -1,0 +1,62 @@
+PUBLIC real-statistics verification (tooling only, not a browser verification result)
+
+Launch exactly one fresh browser context:
+  node private_sites_qa_runner.mjs --url https://udt3.happycurry1.chatgpt.site --interactive --live-statistics --strict-autoplay --out <absolute-review-output-directory>
+
+After the private-input prompt, send one JSON record with the single token key
+through hidden stdin. Obtain the token from the native Sites tool; never put it
+in command arguments, files or output. The runner sends it only through a child
+environment value; Python pops it before Playwright starts child processes.
+
+Then send short ordinary JSON command lines (Windows PTY long lines can truncate):
+  {"op":"status"}
+  {"op":"wait-ready"}
+  {"op":"shot","name":"01-notice-ready"}
+  {"op":"start"}
+  {"op":"wait-statistics","sessions":1,"snapshots":0,"timeout":30000}
+  {"op":"statistics"}
+
+Use actual held canvas clicks, native form filling and UI selections to create
+a game and play the prologue. Do not invoke Unity methods, inject a save, dispatch
+synthetic telemetry events, or fabricate live API snapshots. Wait for a real
+native snapshot after the game creates/progresses its current run:
+  {"op":"wait-statistics","sessions":1,"snapshots":1,"timeout":30000}
+  {"op":"checkpoint","name":"actual-native-statistics"}
+
+The statistics result exposes only the QA sessionId and safe provenance/event
+summaries. Root can use that ID to locate its own session with native read-only
+Sites DB tools. Tokens, request headers, raw localStorage and raw observation
+contents are never exported. The session token remains in Python memory only.
+
+For actual UI stop/delete verification (confirm the displayed UI first):
+  {"op":"click","selector":"#statistics-settings-open"}
+  {"op":"click","selector":"#statistics-stop"}
+  {"op":"wait","ms":1500}
+  {"op":"statistics"}
+  {"op":"status"}
+  {"op":"reload"}
+  {"op":"wait","ms":1500}
+  {"op":"status"}
+
+Expected: automatic notice session201 after Start, event200 from actual native
+play; none before Start; visible #statistics-notice footer and no settings
+checkbox. Stop/delete should issue DELETE for this QA session, set allowed=false
+and remain disabled on reload. No notice acknowledgement is labelled consent.
+
+Close:
+  {"op":"close"}
+
+Final close always attempts cleanup of only captured sessionId/token pairs from
+real201 responses in this fresh context. It reads current telemetry localStorage
+privately through CDP userGesture:false only as a consistency check. It refuses
+an unknown/mismatched current session and never deletes arbitrary IDs. If the UI
+already deleted the QA session, cleanup skips another delete. Cleanup HTTP200,
+401 or404 is treated as no remaining owned session. Failures remain explicit.
+The optional {"op":"statistics-cleanup"} performs the same scoped cleanup now.
+
+A live-mode PASS requires actual Start, a notice session201, a real native
+accepted event200, zero prestart statistics requests, no unexpected errors and
+successful cleanup. A startup-only smoke is insufficient for this live test.
+
+No browser has been launched by the tooling preparation task. Root owns live
+execution and result interpretation. Existing prior harness files are unchanged.

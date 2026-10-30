@@ -1,0 +1,75 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+namespace UDT3.EditorTools
+{
+    public static class PresentationGroupingAudit
+    {
+        static int checks, rawLines, groups, partialRejects, protectedLines;
+        static void Check(bool ok,string reason){checks++;if(!ok)throw new Exception(reason);}
+        public static void Execute()
+        {
+            Check(Application.isBatchMode&&Application.companyName=="UDT3_C05_Audit","Isolated audit required");
+            var fonts=AssetDatabase.LoadAssetAtPath<GameTypography>("Assets/_UDT3/UI/GameTypography.asset");
+            var modes=new System.Collections.Generic.HashSet<string>();
+            for(int number=1;number<=18;number++)
+            {
+                string name="C"+number.ToString("00");
+                var definition=AssetDatabase.LoadAssetAtPath<CoreEventDefinition>("Assets/_UDT3/Data/CoreEvents/"+name+"_Phase7.asset");
+                string source=number==1?"Tools/W5W6Production_20261007/baseline/C01.json":number==2?"Tools/W5W6Production_20261007/baseline/C02.json":number==3?"Tools/C03BindingReview_20261007/c03-default-candidate.json":number==4?"Tools/C04BindingReview_20261007/c04-default-candidate.json":number==5?"Tools/C05CanonAssembly_20261007/c05-default-candidate.json":"Tools/W5W6Production_20261007/"+name+"/"+name.ToLowerInvariant()+"-candidate.json";
+                var original=ScriptableObject.CreateInstance<CoreEventDefinition>();JsonUtility.FromJsonOverwrite(File.ReadAllText(source),original);
+                Check(original.DialoguePresentationBlocks.Count==definition.DialoguePresentationBlocks.Count,"Block count drift "+name);
+                for(int b=0;b<original.DialoguePresentationBlocks.Count;b++)
+                {
+                    var before=original.DialoguePresentationBlocks[b];var after=definition.DialoguePresentationBlocks[b];
+                    Check(before.SourceNodeId.Value==after.SourceNodeId.Value&&before.Variants.Count==after.Variants.Count,"Block identity drift");
+                    for(int v=0;v<before.Variants.Count;v++)Check(JsonUtility.ToJson(before.Variants[v])==JsonUtility.ToJson(after.Variants[v]),"Canonical dialogue/speaker/condition changed "+name);
+                }
+                UnityEngine.Object.DestroyImmediate(original);
+                var go=new GameObject("Presentation-only audit");go.SetActive(false);
+                var runner=go.AddComponent<CoreEventRunner>();
+                var state=RunState.CreateDebugInitialState(definition.EventId.Value,definition.OpeningNodeId.Value);
+                Check(runner.TryInitializeMemorySession(definition,state,out string reason),"Runner bind "+reason);
+                var view=go.AddComponent<CorePresentationView>();
+                foreach(var node in definition.Nodes)modes.Add(node.PresentationMode);
+                foreach(var block in definition.DialoguePresentationBlocks)
+                {
+
+                    state.SetCurrentNodeId(block.SourceNodeId.Value);
+                    view.BindRunner(runner,fonts);
+                    if(!DialoguePresentationResolver.TryResolve(definition,state,definition.FindNode(block.SourceNodeId.Value),out _,out var variant)||variant.Lines.Count==0)continue;
+                    rawLines+=variant.Lines.Count;
+                    while(true)
+                    {
+                        int start=view.CurrentLineIndex,end=view.CurrentGroupEndIndex;
+                        Check(end>=start&&end-start<=2,"Group size");
+                        string expected=string.Join("\n",variant.Lines.Skip(start).Take(end-start+1).Select(x=>DialogueTextTokenResolver.Resolve(x.Text,state)));
+                        Check(view.CurrentText==expected,"Original wording/order lost");
+                        bool protectedBeat=block.SourceNodeId.Value.Contains("REVEAL")||view.IsPortraitVisible||view.CurrentDisplayRole=="PLAYER_DIALOGUE";
+                        if(protectedBeat){Check(start==end,"Important reveal/dialogue grouped");protectedLines++;}
+                        if(!view.IsTextComplete){Check(!view.TryAdvancePresentation(),"Partial text skipped");partialRejects++;}
+                        view.StepTextReveal(100,true);Check(view.IsTextComplete,"Hold did not finish text");groups++;
+                        if(end+1>=view.CurrentLineCount)break;
+                        Check(view.TryAdvancePresentation(),"Group advance blocked");
+                        Check(view.CurrentLineIndex==end+1,"Skipped an unseen line");
+                    }
+                }
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+            Check(groups<rawLines,"No narration input reduction");
+            Check(modes.Contains("TARGET")&&modes.Contains("PRIORITY")&&modes.Contains("TOOL_OR_APPROACH")&&modes.Contains("ACTION_CARD"),"Missing wrapper metadata");
+            Check(RunState.CurrentSaveVersion==16,"Unnecessary save bump");
+            Directory.CreateDirectory("Tools/W5W6Production_20261007/evidence");
+            File.WriteAllText("Tools/W5W6Production_20261007/evidence/grouping-pass.json","{\"status\":\"PASS\",\"checks\":"+checks+",\"resolvedRawLines\":"+rawLines+",\"displayGroups\":"+groups+",\"partialAdvanceRejects\":"+partialRejects+",\"protectedLines\":"+protectedLines+",\"saveVersion\":16}");
+            Debug.Log("[UDT3] PRESENTATION GROUPING PASS | raw:"+rawLines+" groups:"+groups+" partialRejects:"+partialRejects+" protected:"+protectedLines);
+        }
+    }
+}
+#endif

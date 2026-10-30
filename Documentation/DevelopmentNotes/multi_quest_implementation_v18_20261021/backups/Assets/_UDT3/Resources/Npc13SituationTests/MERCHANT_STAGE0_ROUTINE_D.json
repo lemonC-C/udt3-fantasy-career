@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_MERCHANT_STAGE0_ROUTINE_D",
+  "npcId": "NPC_MERCHANT",
+  "activityId": "ACT_VISIT_MERCHANT",
+  "openingNodeId": "N_MERCHANT_STAGE0_ROUTINE_D_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_MERCHANT_FIRST_VISIT",
+  "situationTitle": "따로 보낼 몫",
+  "situationText": "사용 조건\nStage 0. 현재 장소와 업무에 맞을 때. 과거 발화·행동은 실제 이력을 확인한다.\n가게 앞에는 천 몇 장이 펼쳐져 있다. 루디아는 같은 종류의 천을 접어 안쪽에 따로 놓는다.\n이쪽은 따로 보내기로 한 몫이야.\n가게에 내놓을 거랑 섞이면 안 돼.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_D_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가게 앞에는 천 몇 장이 펼쳐져 있다. 루디아는 같은 종류의 천을 접어 안쪽에 따로 놓는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "이쪽은 따로 보내기로 한 몫이야."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "가게에 내놓을 거랑 섞이면 안 돼."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_D_CHOICE"
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_D_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_MERCHANT_STAGE0_ROUTINE_D_OPTION_01",
+          "text": "가게에 안 내놓고 파는 것도 있어요?",
+          "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_D_REPLY_01"
+        },
+        {
+          "choiceId": "CH_MERCHANT_STAGE0_ROUTINE_D_OPTION_02",
+          "text": "주문한 분이 와서 고르신 거예요?",
+          "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_D_REPLY_02"
+        },
+        {
+          "choiceId": "CH_MERCHANT_STAGE0_ROUTINE_D_OPTION_03",
+          "text": "남은 천은 여기서 고르면 되나요?",
+          "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_D_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_D_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "가게에 안 내놓고 파는 것도 있어요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "응. 필요한 걸 먼저 말해두는 사람도 있거든."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "그런 건 모아뒀다가 따로 보내줘."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_D_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "주문한 분이 와서 고르신 거예요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "이번엔 부탁만 전해왔어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "전에 가져간 천이 마음에 들었나 봐. 같은 걸 더 찾네."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_D_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "남은 천은 여기서 고르면 되나요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "응. 앞에 펼친 건 고를 수 있어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "주문한 몫을 빼놔야 지금 팔 수 있는 것도 정확히 보이지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_D_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "루디아가 보낼 천을 따로 묶고, 진열된 천의 끝을 펼쳐 둔다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "LYDIA-S0D",
+    "sourceTextSha256": "10b83cf3303bb17646cfce6e76c97fd2baa559b2917947c6fd2679d8b5e3161f",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "date": "2026-10-21",
+  "status": "READ_ONLY_REVIEW_AND_PRE_IMPLEMENTATION_RECOMMENDATION",
+  "runtime_changed": false,
+  "unity_executed": false,
+  "user_saves_accessed": false,
+  "new_stable_ids_registered": false,
+  "profile_labels_are_explanatory_not_registered_ids": true,
+  "profiles": {
+    "legacy_current": {
+      "growth_10_to_100_total_xp": 2700,
+      "personal_training_total_xp": 8,
+      "basic_work_total_xp": 10,
+      "dido_intro_total_xp": 20,
+      "dido_intro_gate": "None: no prior visit, affinity or trust star required",
+      "gaius_new_lesson_total_xp": 40,
+      "gaius_new_lesson_gate": "Gaius first trust quest completion, star1",
+      "other_ten_lessons_gate": "Existing Stage>=2 and valid TrustEvidence",
+      "frozen_confirmed_inputs": "Preserve saved XP vectors, costs, wages, energy, fatigue and settled receipts"
+    },
+    "candidate_new_run_recommendation": {
+      "adopted": false,
+      "implemented": false,
+      "growth_10_to_100_total_xp": 1305,
+      "personal_training_total_xp": 16,
+      "basic_work_total_xp": 14,
+      "basic_lesson_count": 12,
+      "basic_lesson_total_xp": 40,
+      "dido_intro_total_xp": 40,
+      "dido_intro_gate": "None: preserve zero-star and visit-independent access exception",
+      "other_eleven_lessons_gate_recommendation": "Actual matching NPC star1 completion; no Stage-to-star automatic equivalence",
+      "lesson_cost_gold": 60,
+      "lesson_energy": 24,
+      "lesson_fatigue": 6,
+      "same_existing_subject_id_with_profile_specific_reward": true,
+      "rollout_blocker": "Do not apply unimplemented star1 gates without actual reachable quests for those NPCs"
+    },
+    "conservative_comparison_only": {
+      "dido_intro_total_xp": 20,
+      "default_candidate": false,
+      "reason": "Comparison for early-growth and C01 effects only; do not mix into the40XP candidate baseline"
+    }
+  },
+  "first_plan": {
+    "half_month_offset": 0,
+    "people_first": ["VISIT", "TRAIN_SELF", "FREE", "FREE"],
+    "self_preparation": ["TRAIN_SELF", "VISIT", "FREE", "FREE"],
+    "visit_scope": "Actual work-provider NPC visits only; no forced Gaius",
+    "guided_slots_locked_after_selection": [0, 1],
+    "selection_receipt_is_not_activity_execution": true,
+    "normal_visit_evidence_excludes": ["onboarding", "reserved slot", "location click", "absence"]
+  },
+  "economy_guide": {
+    "start_half_month_minimum": 1,
+    "required_prior_state": ["eligible tag", "first free-slots acknowledgement", "actual available work"],
+    "sequence": ["home work notice", "schedule", "slot0 WORK selection", "slot1 LEARN notice", "LEARN detail entry", "one-time60G receipt save", "grant notice acknowledgement", "available lesson selection", "free remaining2 slots", "plan confirmation", "actual per-slot execution"],
+    "absence_policy": "Defer until a real previous-half completed visit opens work; never fabricate the evidence",
+    "work_gate": "Matching completed routine dialogue from a strictly earlier half month",
+    "new_candidate_deadlock_prevention": "Dido40XP remains accessible at zero stars without a visit",
+    "fixed_first_provider_or_first_quest": null,
+    "planned_lesson_is_not_completed_lesson": true
+  },
+  "gold_trial": {
+    "amount": 60,
+    "start_gold": 0,
+    "trigger": "Actual LEARN detail entry while economy learn guide is pending",
+    "grant_receipt": "TAG_UI_LEARNING_TRIAL_60G_GRANTED",
+    "notice_acknowledgement": "TAG_UI_LEARNING_TRIAL_NOTICE_ACKNOWLEDGED",
+    "existing_notice": "배우기 체험을 위한 60G가 지급되었습니다.",
+    "dismissal": "Pointer acknowledgement or5 visible seconds",
+    "lesson_execution_receipt": "Separate confirmed plan slot XP/resource/interaction receipt",
+    "profile_change_must_not_reset_receipt": true,
+    "reentry_or_resume_grant_amount_when_receipt_exists": 0,
+    "failed_save": "Block progression, retry the same in-memory grant receipt; restart restores last valid disk Gold and tag together",
+    "legacy_granted_but_spent": "Never regrant automatically; retain completed-guide freedom or specify a separate recovery contract for genuinely inconsistent pending guides"
+  },
+  "memory_guide": {
+    "fixed_april_trigger": false,
+    "trigger": "Home after schedule guide start, no schedule guide blocking, owned card exists, guide not completed",
+    "sequence": ["notice", "memory menu", "owned card select", "save button", "guide completion"],
+    "historical_april_tag_names_preserved": true,
+    "completed_guides_never_relocked": true,
+    "pending_notice_and_timer_must_not_run_behind_affinity_notice": true
+  },
+  "legacy_policy_recommendation": {
+    "default": "Existing run remains on its prior profile; candidate begins with new runs",
+    "preserve": ["stat values", "remaining XP", "Gold", "energy and fatigue checkpoint", "affinity", "trust and evidence", "materials", "cards", "birth date", "RunSeed", "guide tags", "confirmed inputs", "settled receipts"],
+    "no_retroactive_xp_or_gold": true,
+    "no_automatic_stage_to_star": true,
+    "no_automatic_draft_replacement": true,
+    "explicit_profile_migration": "Separate design and verification; not adopted here",
+    "frozen_lesson_contract": "Old confirmed20XP remains20; editing abandons the old snapshot and requires review under the applicable profile"
+  },
+  "resume_cases": [
+    {"point":"onboarding_incomplete","expected":"May replay OPEN under current cursor policy; no completion affinity yet"},
+    {"point":"onboarding_done_affinity_unacknowledged","expected":"Show existing affinity receipt before first-guide timer or input whitelist"},
+    {"point":"first_guided_slot_selected","expected":"Restore selected draft and next guide; do not erase selected slot"},
+    {"point":"old_completed_guide","expected":"Do not relock or replay completed V2/V3/economy guide"},
+    {"point":"work_unavailable_after_absence","expected":"Defer economy guide without invented normal-visit evidence"},
+    {"point":"before_LEARN_detail","expected":"No grant until actual eligible detail entry"},
+    {"point":"gold_granted_notice_unacknowledged","expected":"Show notice only; additional Gold0"},
+    {"point":"gold_save_failed","expected":"Save-block and retry same receipt, not another credit"},
+    {"point":"lesson_selected_not_executed","expected":"Guide selected tag only; no actual XP/affinity/cost receipt yet"},
+    {"point":"lesson_executed","expected":"Resume after committed slot; no repeated XP/Gold/affinity"},
+    {"point":"memory_card_selected_save_pending","expected":"Restore memory page and save step; guide not complete until save"}
+  ],
+  "calendar_and_demo": {
+    "C01_due": "Y1 May second half after all4 planned activities, total24 slots",
+    "current_demo_ends_after_C01_first_combat": true,
+    "new_candidate_C01_regression_required": true,
+    "regression_inputs": ["both actual onboarding routes", "60G support included", "real work/lesson gating", "focused/balanced/passive pre-May routes", "memory equipped0 or1"],
+    "full_year_campaign_validation_is_separate": true,
+    "no_fixed_v10_representative_route_adopted": true,
+    "new_seasonal_birthday_festival_return_rules_adopted": false
+  },
+  "required_checks_not_executed": [
+    "Both first-guide branch orders and exactly2 free slots",
+    "Actual provider visit versus absence and economic-guide deferral",
+    "Gold0 before eligible detail entry;60G once; replay or ACK0",
+    "Dido zero-star/no-visit candidate40XP accessible",
+    "Gaius without star1 hidden; real star1 candidate lessons40XP",
+    "Same-plan future visit or future star cannot unlock locked lesson at confirmation",
+    "Economic slot lock applies only to the actual guided plan",
+    "Legacy completed-guide and memory-guide preservation",
+    "Old confirmed Dido20/Gaius20 and current Gaius40 frozen inputs",
+    "Pre-April home-return memory guide and foreground popup priority",
+    "Actual24 pre-C01 slots with candidate XP/costs and combat0/1 card",
+    "Demo termination separate from first-year96-slot campaign review"
+  ],
+  "sources": [
+    {"file":"D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ChiefGuide.cs","lines":[31,49,94,116,129,153,178]},
+    {"file":"D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.EconomyGuide.cs","lines":[49,53,55,58,70,82]},
+    {"file":"D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.MemoryCards.cs","lines":[10,22,31,39,69,74,84]},
+    {"file":"D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/ActivityAccessEvaluator.cs","lines":[14,15,18,27]},
+    {"file":"D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/OneTimeGoldGrant.cs","lines":[8,12,13,14]},
+    {"file":"D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/HalfMonthXpProgression.cs","lines":[101,118]},
+    {"file":"D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs","lines":[261,577,589,736,1392]},
+    {"file":"D:/unity/project/UDT3/UDT3/Assets/_UDT3/Data/System/ActivityPlanCatalog.asset","lines":[1194,1195,1200,1203,1207]},
+    {"file":"D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/FlowOnboarding/SecondHalfGuide.json","lines":[2,8,9,10]},
+    {"file":"D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/DemoCombatFlow.cs","lines":[131,148,150]}
+  ]
+}

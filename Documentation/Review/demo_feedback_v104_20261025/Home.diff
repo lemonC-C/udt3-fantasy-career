@@ -1,0 +1,11 @@
+--- 
++++ 
+@@ -125,7 +125,7 @@
+                         string statName=HomeStatLabel(id);
+                         Label(new Rect(x,y,nameWidth,38),statName,statNameStyle,"HomeStatName_"+id);
+                         Label(new Rect(x+nameWidth+detailGap,y,valueWidth,38),value.ToString(),statValueStyle,"HomeStatValue_"+id);
+-                        var valueBar=new Rect(x+barOffset+1,y+3,columnWidth-barOffset-1,17);
++                        var valueBar=new Rect(x+barOffset+3,y+3,columnWidth-barOffset-3,17);
+                         Box(valueBar,gaugeTrack);Box(new Rect(valueBar.x,valueBar.y,valueBar.width*Mathf.Clamp01((float)value/StatGrowthCalculator.MaximumValue),valueBar.height),homeValueFill);
+                         bool capped=value>=StatGrowthCalculator.MaximumValue;
+                         int cost=!capped && value>=StatGrowthCalculator.StartingValue?StatGrowthCalculator.NextXp(value,player.GrowthProfile):0;

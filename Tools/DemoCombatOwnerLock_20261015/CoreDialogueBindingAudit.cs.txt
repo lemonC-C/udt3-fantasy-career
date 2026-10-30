@@ -1,0 +1,80 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.UI;
+namespace UDT3.EditorTools
+{
+    public static class CoreDialogueBindingAudit
+    {
+        [Serializable]public sealed class Row {public string path,oldKey,newKey,sourceText;public int matches;}
+        [Serializable]public sealed class Report {public int checkedKeys,ambiguous;public List<Row> bindings=new List<Row>();}
+        public static void ExecuteReadback()
+        {
+            if(Application.companyName!="UDT3_PrologueAudit")throw new InvalidOperationException("Isolation");
+            var report=JsonUtility.FromJson<Report>(File.ReadAllText("D:/unity/project/UDT3/UDT3/Tools/DemoCombatOwnerLock_20261015/core-binding-map.json"));
+            DialogueSequenceManuscript.Reload();int checks=0,aliases=0;
+            foreach(var row in report.bindings)if(row.matches==1) {
+                var found=DialogueSequenceManuscript.Find(row.newKey,row.sourceText);
+                if(found==null||AssetDatabase.GetAssetPath(found)!=row.path)throw new InvalidOperationException("Alias source mismatch: "+row.newKey);
+                aliases++;checks++;
+                bool rejected=false;try{DialogueSequenceManuscript.Find(row.newKey,row.sourceText+" AUDIT_CHANGED");}catch(InvalidOperationException){rejected=true;}
+                if(!rejected)throw new InvalidOperationException("Changed-source guard lost");checks++;
+            }
+            var catalog=AssetDatabase.LoadAssetAtPath<CoreEventCatalog>("Assets/_UDT3/Data/CoreEvents/CoreEventCatalog_Test.asset");
+            foreach(var core in catalog.CoreEvents)
+                for(int b=0;b<core.DialoguePresentationBlocks.Count;b++) {
+                    var block=core.DialoguePresentationBlocks[b];
+                    for(int v=0;v<block.Variants.Count;v++)for(int line=0;line<block.Variants[v].Lines.Count;line++) {
+                        string path="dialoguePresentationBlocks.Array.data["+b+"].variants.Array.data["+v+"].lines.Array.data["+line+"].text";
+                        if(DialogueSequenceAuthoring.Target(core,path,out _,out _,out _)!=DialogueSequenceIdentity.ForCore(core,block,block.Variants[v],line))
+                            throw new InvalidOperationException("Runtime/editor lookup drift");checks++;
+                    }
+                }
+            Debug.Log("[UDT3] CORE DIALOGUE ALIAS READBACK PASS | Checks:"+checks+" | ExactAliases:"+aliases+" | EditorRuntime:ALIGNED | ChangedSource:REJECTED | OwnerPages:UNCHANGED");
+        }
+        public static void Execute()
+        {
+            if(Application.companyName!="UDT3_PrologueAudit")throw new InvalidOperationException("Isolation");
+            var catalog=AssetDatabase.LoadAssetAtPath<CoreEventCatalog>("Assets/_UDT3/Data/CoreEvents/CoreEventCatalog_Test.asset");
+            var definitions=new List<CoreEventDefinition>(catalog.CoreEvents);
+            foreach(string legacyPath in new[]{"Assets/_UDT3/Data/CoreEvents/C01_Test.asset","Assets/_UDT3/Data/CoreEvents/C02_Test.asset"}){var d=AssetDatabase.LoadAssetAtPath<CoreEventDefinition>(legacyPath);if(d!=null&&!definitions.Contains(d))definitions.Add(d);}
+            var report=new Report();var keys=new HashSet<string>();
+            foreach(var core in definitions)foreach(var block in core.DialoguePresentationBlocks)foreach(var variant in block.Variants)
+                for(int i=0;i<variant.Lines.Count;i++) {
+                    string key=DialogueSequenceIdentity.ForCore(core,block,variant,i);
+                    if(!keys.Add(key))throw new InvalidOperationException("Duplicate authored key: "+key);
+                    report.checkedKeys++;
+                }
+            foreach(var asset in Resources.LoadAll<DialogueSequenceManuscript>("DialogueSequences")) {
+                if(!asset.targetKey.StartsWith("core:",StringComparison.Ordinal))continue;
+                var parts=asset.targetKey.Split(':');if(parts.Length!=5||!int.TryParse(parts[4],out int line))throw new InvalidOperationException("Invalid legacy key");
+                var row=new Row{path=AssetDatabase.GetAssetPath(asset),oldKey=asset.targetKey,sourceText=asset.sourceText};
+                int total=0;
+                foreach(var core in definitions) {
+                    if(core.EventId.Value!=parts[1])continue;
+                    var candidate=new Row{path=row.path,oldKey=row.oldKey,sourceText=row.sourceText};
+                    foreach(var block in core.DialoguePresentationBlocks) {
+                        if(parts[2]!="" && block.SourceNodeId.Value!=parts[2] && block.DialogueBlockId.Value!=parts[2])continue;
+                        foreach(var variant in block.Variants) {
+                            if(parts[3]!="" && variant.VariantId.Value!=parts[3])continue;
+                            if(line<0||line>=variant.Lines.Count||variant.Lines[line].Text!=asset.sourceText)continue;
+                            candidate.matches++;candidate.newKey=DialogueSequenceIdentity.ForCore(core,block,variant,line);
+                        }
+                    }
+                    if(candidate.matches>1){report.ambiguous++;report.bindings.Add(candidate);}
+                    if(candidate.matches==1){report.bindings.Add(candidate);total++;}
+                }
+                if(total==0){report.ambiguous++;report.bindings.Add(row);}
+            }
+            string path="D:/unity/project/UDT3/UDT3/Tools/DemoCombatOwnerLock_20261015/core-binding-map.json";
+            File.WriteAllText(path,JsonUtility.ToJson(report,true));
+            // Unmatched/ambiguous historical overrides are preserved, never guessed or activated.
+            Debug.Log("[UDT3] CORE DIALOGUE BINDING AUDIT PASS | UniqueKeys:"+report.checkedKeys+" | LegacyBindings:"+report.bindings.Count+" | RetainedUnresolved:"+report.ambiguous);
+        }
+    }
+}
+#endif

@@ -1,0 +1,67 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using UDT3.UI;
+namespace UDT3.EditorTools {
+    public static class SceneFlowNativeProbe {
+        const string K="UDT3.FlowProbe.";
+        const string Folder="D:/unity/project/UDT3/UDT3/Tools/SceneFlowEditing_20261016";
+        static void Require(bool value,string reason){if(!value)throw new Exception(reason);SessionState.SetInt(K+"checks",SessionState.GetInt(K+"checks",0)+1);}
+        public static void Observe(FlowSceneController flow){
+            if(flow==null||!flow.IsReady)return;
+            var plan=flow.TransitionPlan;Require(plan!=null,"Missing scene plan");
+            Require(plan.ValidationError()==null,"Invalid native plan");
+            Require(flow.GetComponentsInChildren<FlowTransitionSettings>(true).Length==0&&flow.GetComponentsInChildren<FlowUiTransition>(true).Length==0,"Old scene components remain");
+            if(flow.screen==GameFlowScreen.Boot){
+                int step=plan.CurrentStep;float alpha=SceneFlowCurtain.Get().Alpha;
+                var logo=flow.GetComponentInChildren<BootLogoView>(true).logo;
+                SessionState.SetBool(K+"step"+step,true);
+                if(step==0){Require(alpha>.99f&&logo.alpha<.01f,"Boot did not start black");}
+                if(step==1){Require(logo.alpha<.01f,"Logo appeared before white background");}
+                if(step==2){Require(alpha<.01f,"Logo faded while screen still covered");if(logo.alpha>.02f&&logo.alpha<.98f)SessionState.SetBool(K+"logoInterpolated",true);}
+                if(step==3){Require(alpha<.01f&&logo.alpha>.99f,"Logo hold not visible");
+                    if(!SessionState.GetBool(K+"hold",false)){SessionState.SetBool(K+"hold",true);SessionState.SetFloat(K+"holdStart",(float)EditorApplication.timeSinceStartup);ScreenCapture.CaptureScreenshot(Folder+"/boot-logo.png");}
+                }
+                if(step==4){Require(logo.alpha>.99f,"Logo lost before blackout");SessionState.SetFloat(K+"holdEnd",(float)EditorApplication.timeSinceStartup);}
+            }
+            if(flow.screen==GameFlowScreen.Title&&!flow.IsUiTransitioning&&!SessionState.GetBool(K+"fixtures",false)){
+                RunFixtures();SessionState.SetBool(K+"fixtures",true);ScreenCapture.CaptureScreenshot(Folder+"/title.png");
+            }
+            if(flow.screen==GameFlowScreen.CharacterCreation&&!flow.IsUiTransitioning){
+                Require(flow.SeamlessEntry,"Title/character background was not retained");Require(SceneFlowCurtain.Get().Alpha<.01f,"Seamless entry black flash");
+                if(!SessionState.GetBool(K+"character",false)){SessionState.SetBool(K+"character",true);ScreenCapture.CaptureScreenshot(Folder+"/character.png");}
+            }
+        }
+        static void Drain(IEnumerator e){while(e.MoveNext())if(e.Current is IEnumerator nested)Drain(nested);}
+        static void RunFixtures(){
+            var root=new GameObject("isolated zero-time transition fixture");root.SetActive(false);
+            var director=root.AddComponent<SceneFlowDirector>();
+            var target=new GameObject("test target",typeof(RectTransform),typeof(CanvasGroup));target.transform.SetParent(root.transform,false);var group=target.GetComponent<CanvasGroup>();
+            var rect=target.GetComponent<RectTransform>();
+            try{
+                var sequence=new[]{new SceneFlowDirector.Step{effect=SceneFlowDirector.Effect.FadeGroup,groups=new[]{group},alpha=0,seconds=0},
+                    new SceneFlowDirector.Step{effect=SceneFlowDirector.Effect.MoveGroup,groups=new[]{group},position=new Vector2(21,34),seconds=0},
+                    new SceneFlowDirector.Step{effect=SceneFlowDirector.Effect.ScaleGroup,groups=new[]{group},scale=Vector3.one*.8f,seconds=0},
+                    new SceneFlowDirector.Step{effect=SceneFlowDirector.Effect.SetActive,objects=new[]{target},active=false,seconds=0}};
+                Drain(director.Play(sequence));Require(group.alpha==0&&rect.anchoredPosition==new Vector2(21,34)&&rect.localScale==Vector3.one*.8f&&!target.activeSelf,"Editable effects failed");
+                Require(!director.IsBusy,"Zero-time sequence stuck");
+                sequence[0].seconds=float.NaN;Require(SceneFlowDirector.Validate(sequence)!=null,"NaN accepted");sequence[0].seconds=0;
+                sequence[0].groups=new CanvasGroup[]{null};Require(SceneFlowDirector.Validate(sequence)!=null,"Null target accepted");sequence[0].groups=new[]{group};
+                director.routes=new[]{new SceneFlowDirector.Route{destination=GameFlowScreen.Title},new SceneFlowDirector.Route{destination=GameFlowScreen.Title}};
+                Require(director.ValidationError()!=null,"Duplicate destinations accepted");director.routes=Array.Empty<SceneFlowDirector.Route>();
+                director.entrance=new[]{new SceneFlowDirector.Step{effect=SceneFlowDirector.Effect.SetActive,objects=new[]{root},active=false}};Require(director.ValidationError()!=null,"Self-disable accepted");
+            }finally{UnityEngine.Object.DestroyImmediate(root);}
+        }
+        public static void Complete(){
+            for(int i=0;i<5;i++)Require(SessionState.GetBool(K+"step"+i,false),"Boot step not observed: "+i);
+            Require(SessionState.GetBool(K+"logoInterpolated",false),"Logo did not interpolate");
+            Require(SessionState.GetFloat(K+"holdEnd",0)-SessionState.GetFloat(K+"holdStart",0)>=1.7f,"Two-second hold shortened");
+            Require(SessionState.GetBool(K+"fixtures",false)&&SessionState.GetBool(K+"character",false),"Native transition fixtures missing");
+            File.WriteAllText(Folder+"/NATIVE.txt","PASS | Boot5Steps | LogoInterpolated | Hold2Seconds | RetainedBackgroundMusic | EditableEffects | Validation | Checks:"+SessionState.GetInt(K+"checks",0));
+        }
+    }
+}

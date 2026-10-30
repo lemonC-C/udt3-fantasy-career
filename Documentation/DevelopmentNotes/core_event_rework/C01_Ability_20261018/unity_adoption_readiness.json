@@ -1,0 +1,233 @@
+{
+  "version": "C01_UNITY_DIRECT_ADOPTION_READINESS_V1",
+  "date": "2026-10-18",
+  "status": "DIRECT_INTERACTION_ADOPTED_UNITY_IMPLEMENTATION_NOT_STARTED",
+  "taskScope": "읽기 전용 Unity 연결 준비 감사. 이 JSON 외 파일 변경 없음.",
+  "decision": {
+    "adopted": "CONDITIONAL_ONE_CHOICE_DIRECT_ABILITY_USE",
+    "userReason": "직접 사용하는 편이 더 뿌듯해. 이래야 능력치를 올려야할 동기부여도 되고.",
+    "authority": "부모 작업에서 전달된 사용자 채택 결정",
+    "limits": "상호작용 방식 채택. G1 원고 변경, A_SETUP 교체, UI 제안 문구 정본 승인, Unity 실행/저장 검증 완료를 뜻하지 않는다.",
+    "approvalScoresChanged": false
+  },
+  "preservation": {
+    "approvedG1Immutable": true,
+    "approvedSourceSha256": "3027aabb5553a7b6219b74105df4d9ec68a0a763f88bbc3ba394b6dd99dfd09d",
+    "unityRuntimeJsonUnchanged": true,
+    "productionCoreUnchanged": true,
+    "existingReviewSaveUnchanged": true,
+    "sourceCodeWrites": 0,
+    "unityLaunches": 0,
+    "persistentSaveWrites": 0,
+    "newGold": 0,
+    "newXp": 0,
+    "newTrust": 0,
+    "newCards": 0,
+    "extraJobOrStyleEvidence": 0,
+    "readHashes": [
+      {
+        "Path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scripts\\Rework\\C01ReworkSession.cs",
+        "Hash": "8E787B237B6B2D31AB41216FC47B682CEE0B8F22BD63C86CF6C24618713A926A"
+      },
+      {
+        "Path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scripts\\Rework\\C01ReworkSaveStore.cs",
+        "Hash": "9A8C88E0DFC6823A23EF1F84EA46126C499B71A0057CEE3B52AB602B523FA64C"
+      },
+      {
+        "Path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scripts\\Rework\\C01ReworkPlayTest.cs",
+        "Hash": "AC64021D97A9348BC715EFF589B34AE5FE9DCA5081C092F4A52361C670A22868"
+      },
+      {
+        "Path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scripts\\Rework\\C01ReworkContent.cs",
+        "Hash": "63DCA83225B94AA2497E201891F1985FA1A11EB9AFA4CA0152819E2D910ADC5A"
+      },
+      {
+        "Path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\CoreRework\\C01_G1.json",
+        "Hash": "09EB27DCB507A9FDAA0E0124EB9963D39C8788B1F824FFE179D5643BD7624EB1"
+      },
+      {
+        "Path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C01_Ability_20261018\\comparison_contract.json",
+        "Hash": "4CAE68A7A4C8D203D99111CD6E9F486503B3397A251046447EA3CD3BE26F9B40"
+      },
+      {
+        "Path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\G1_20261017\\C01_review_draft.json",
+        "Hash": "3027AABB5553A7B6219B74105DF4D9EC68A0A763F88BBC3BA394B6DD99DFD09D"
+      }
+    ]
+  },
+  "currentG2Evidence": [
+    {
+      "file": "Assets/_UDT3/Scripts/Rework/C01ReworkSession.cs",
+      "line": 103,
+      "finding": "방법 선택 순간 plannedDepth를 최대 적격 결과로 정한다. 능력 선택 상태/API 없음."
+    },
+    {
+      "file": "Assets/_UDT3/Scripts/Rework/C01ReworkSession.cs",
+      "line": 150,
+      "finding": "Method 완료 뒤 곧바로 Outcome. 직접 사용 결정을 삽입할 지점."
+    },
+    {
+      "file": "Assets/_UDT3/Scripts/Rework/C01ReworkSession.cs",
+      "line": 123,
+      "finding": "Outcome 첫 beat에서 결과 전체 actualActions/actualDepth를 일괄 확정. 부분 완료를 표현하지 못함."
+    },
+    {
+      "file": "Assets/_UDT3/Scripts/Rework/C01ReworkSession.cs",
+      "line": 198,
+      "finding": "plannedDepth가 항상 PickOutcome 결과와 같아야 하므로 고능력 SKIP→BASE를 허용하지 못함."
+    },
+    {
+      "file": "Assets/_UDT3/Scripts/Rework/C01ReworkSession.cs",
+      "line": 230,
+      "finding": "actualActions를 SelectedOutcome 전체 목록과 동일한지 검사. 실제 action receipt 기반 검증으로 변경 필요."
+    },
+    {
+      "file": "Assets/_UDT3/Scripts/Rework/C01ReworkSaveStore.cs",
+      "line": 31,
+      "finding": "기존 schemaVersion=1/family/content 해시만 저장. 같은 콘텐츠를 쓰는 새 실행 정책을 식별하는 별도 runtimeContractVersion 없음."
+    },
+    {
+      "file": "Assets/_UDT3/Scripts/Rework/C01ReworkPlayTest.cs",
+      "line": 114,
+      "finding": "현재 0.55초 경과 후 PerformCurrentBeat 호출. 실제 상위 수행의 완료 신호와 구분해야 함."
+    }
+  ],
+  "agreedBehavior": {
+    "order": "책임1회 → setup → J/P 방법1회 → 방법 기본 수행 확인 → 적격이면 직접사용/기본마침 1회 → 실제 완료에 따른 단일 결과그룹 → 합류 → 이름 → 퇴장 → 관련 후속",
+    "eligibility": {
+      "A": {
+        "stat": "CRAFT",
+        "basic": 16,
+        "deep": 28
+      },
+      "B": {
+        "stat": "STAMINA",
+        "basic": 16,
+        "deep": false
+      },
+      "C": null,
+      "D": null
+    },
+    "oneOffer": "A/B에서 현재 능력과 수행 조건으로 상위 계획이 적격일 때만 1회. C/D·낮은 능력·현재 수행 불가에는 비활성 선택지나 질문을 추가하지 않는다.",
+    "use": "현재 최대 적격 수행 묶음 1회 승인. A DEEP는 가지 제거 후 핀/가이드 정렬 및 개폐시험을 차례로 진행하며 재질문하지 않는다.",
+    "skip": "기본 책임 완료와 직업/J/P 근거를 보존하고 실제숙련 NONE/원문 BASE로 간다. 고능력 SKIP도 허용한다.",
+    "result": "capabilityDepth나 USE 클릭으로 결과/칭찬/회상을 선택하지 않고 완료 action으로 actualMastery와 실제 원문경로를 결정한다.",
+    "normalGrowthClaim": false
+  },
+  "minimumEngineeringScope": [
+    {
+      "area": "세션 상태·단계",
+      "files": [
+        "C01ReworkSession.cs"
+      ],
+      "changes": [
+        "Method 끝에 조건부 AbilityChoice 및 별도 실행 완료 경계를 추가한다. 기존 phase 숫자 상수 기반 hasMethod/name/completed 판정도 함께 갱신한다.",
+        "capacityDepth, eligibleExecutionDepth, abilityDecision, actualMastery, baseCompleted, actualSourceRoute를 분리한다. proposedDepth/actualDepth 한 쌍으로 능력·의도·완료를 겸하지 않는다.",
+        "ChooseAbility(expectedCursor, USE|SKIP)는 1회만 확정하고 stale cursor/중복 입력을 거절한다. USE는 완료 사실을 쓰지 않는다.",
+        "방법 선택 시 한 번 고정한 능력/현장 조건과 결정 receipt를 재개 시 보존한다. 뒤로가기·재진입·후속 능력 상승으로 재제안하지 않는다."
+      ]
+    },
+    {
+      "area": "실제 완료 기록",
+      "files": [
+        "C01ReworkSession.cs",
+        "C01ReworkPlayTest.cs"
+      ],
+      "changes": [
+        "수행 완료 callback/receipt를 표시 beat와 별도로 기록한다. 화면 첫 렌더·버튼 클릭·0.55초 지남만으로 상위 행동 전체를 완료 처리하지 않는다.",
+        "A DEEP는 REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT → ALIGN_EXISTING_GATE_PIN_GUIDE → TEST_ONE_GATE_OPEN_CLOSE 순서. 부분실패 시 완료한 행동만 남긴다.",
+        "BASIC 이전 미완료는 NONE/BASE, A BASIC 이후 DEEP 미완료는 BASIC/BASIC 결과. 미완료 A_DEEP01 원고를 미리 표시하거나 performed 처리하지 않는다.",
+        "A BASE의 MARK_REMAINING_HEAVY_BRANCH는 BASE 분기에서 완료할 행동이며 상위경로의 공통 수행으로 선확정하지 않는다.",
+        "직업/J/P는 기존 firstPerformanceBeatId 1회 유지. 능력 결정·상위 수행·이벤트 완료에 추가 가산0."
+      ]
+    },
+    {
+      "area": "표시·원고 연결",
+      "files": [
+        "C01ReworkPlayTest.cs",
+        "기존 공통 대화·선택 UI의 어댑터"
+      ],
+      "changes": [
+        "기존 공통 한글자표시/홀드가속/다음/초상/dim/선택팝업에 세션 상태를 연결한다. 임시 G2 화면을 본편 UI 교체 근거로 삼지 않는다.",
+        "능력 prompt를 별도 읽기 확인 페이지로 늘리지 않는다. 능력 결정 1회가 전체 입력 3회째이다.",
+        "G1 JSON/28개 원문 결과경로는 변경하지 않고 실제 결과 depth에 맞는 경로를 재사용한다.",
+        "능력 UI 문구와 A_SETUP 수정은 승인된 원고 patch를 별도 참조한다. 공통 원고 편집기의 CoreRework target/중복 goldenRoutes 검증 지원은 여전히 별도 작업."
+      ]
+    },
+    {
+      "area": "버전·저장",
+      "files": [
+        "C01ReworkSaveStore.cs",
+        "C01ReworkSession.cs"
+      ],
+      "changes": [
+        "원문 version/source hash와 별도로 실행정책 runtimeContractVersion 및 새 save schema를 도입한다.",
+        "직접사용 전용 family/파일 경로를 정해 기존 C01_G1_review.json을 덮어쓰지 않는다. 정확한 새 ID 이름은 구현 단계에서 확정한다.",
+        "구 자동판 저장을 USE/SKIP로 추론하지 않는다. 호환 불가 구파일은 그대로 보존하고 새정책 loader가 명확히 거절한다.",
+        "능력 선택 전/직후, BASIC완료 직후, DEEP부분완료, 결과 확정, 이름 인지, 후속 소비의 저장 재개와 중복 방지를 검사한다."
+      ]
+    },
+    {
+      "area": "본편·구기록 경계",
+      "files": [
+        "기존 production CoreEventRunner/RunState는 이번 단계 변경 대상 아님"
+      ],
+      "changes": [
+        "신규 직접사용 검토 세션과 기존 production S/N·T/F/J/P 기록은 계속 별도 저장·집계한다.",
+        "향후 본편 이관시 기존 contentVersion 숫자 증가만으로 분리를 완료했다고 보지 않는다. 구 B/C J/P와 직업의 선택즉시 증거를 실제수행 증거로 재해석하지 않는다.",
+        "새버전 ID/증거별 버전/명시적 아카이브 중 정책을 결정한 뒤 이관한다. 구 raw ID는 보존하고 소급 수행·보상·회상 승격0."
+      ]
+    }
+  ],
+  "manuscriptDependencies": [
+    {
+      "id": "WR_A_SCOPE",
+      "status": "PENDING_WRITER_PATCH",
+      "targets": [
+        "A_SETUP",
+        "A_BASE01",
+        "A_BASE02",
+        "A_BASIC01",
+        "A_DEEP01"
+      ],
+      "reason": "현 A_SETUP는 수문까지 움직이게 하자고 약속한다. 선택 가능한 상위 수행과 기본 약속 경계를 원고 담당이 확정해야 한다. G1 원본은 유지한다."
+    },
+    {
+      "id": "WR_ABILITY_LABELS",
+      "status": "PROPOSED_LABELS_NOT_CANON_DIALOGUE",
+      "reason": "채택된 방식에 맞는 사용/기본마침 문구를 확정한다. 새로운 비용·실패·보상수치로 선택 유인을 만들지 않는다."
+    },
+    {
+      "id": "WR_BRANCH_BRIDGE",
+      "status": "ONLY_IF_REQUIRED",
+      "targets": [
+        "A_J02",
+        "A_P02",
+        "B_J02",
+        "B_P02"
+      ],
+      "reason": "방법 수행 뒤 능력 선택으로 넘어가는 연결 발화가 꼭 필요한 경우에만 요청한다. 반복 설명·확인 대사를 늘리지 않는다."
+    }
+  ],
+  "requiredVerification": {
+    "adoptedDirectNominalRuns": 40,
+    "counts": {
+      "eligibleUse": 12,
+      "eligibleSkip": 12,
+      "noOffer": 16
+    },
+    "originalSourceRoutesRemain": 28,
+    "historicalAutoReferenceRuns": 28,
+    "note": "HTML 비교 전체68=자동28+직접40. 채택 후 Unity 정상 직접사용 검사는40이며 28개 원문경로와 혼동하지 않는다. 기존 Unity28경로 검사를 새 직접사용 검증으로 주장하지 않는다.",
+    "meaningfulCases": [
+      "A CRAFT15/16/27/28, B STAMINA15/16/28, C/D 고능력에도 질문 없음",
+      "CRAFT28 SKIP → BASE/actualMastery NONE/직업1 J/P1/BASE 후속",
+      "CRAFT28 USE → BASIC 선행 완료 후 DEEP, 질문1회",
+      "현장 조건 미충족 제안없음, USE 이후 BASIC 실패 NONE, BASIC 뒤 DEEP중단 BASIC",
+      "선택전/선택직후/부분수행/이름/후속의 저장재개 및 중복입력·stale cursor",
+      "보상0/추가 직업·J/P0/기존 본편·G1·기존 저장 해시 보존",
+      "기존 공통 UI 다중 해상도·원문읽기·선택입력, Windows 대표 실행 이후 범위 명시"
+    ],
+    "executedInThisAudit": false
+  }
+}

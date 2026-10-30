@@ -1,0 +1,104 @@
+--- before/Assets/_UDT3/Scripts/Core/ActivityPlanCatalog.cs
++++ after/Assets/_UDT3/Scripts/Core/ActivityPlanCatalog.cs
+@@ -48,6 +48,9 @@
+         public int EffectiveVisitsPerHalfMonth => effectiveVisitsPerHalfMonth;
+         [SerializeField, TextArea] private string description;
+         [SerializeField, TextArea] private string executionDescription;
++        [SerializeField, TextArea] private string[] executionVariants = Array.Empty<string>();
++        [NonSerialized] private string[] executionVariantSource;
++        [NonSerialized] private IReadOnlyList<string> executionVariantView;
+         [SerializeField] private ActivityResultDefinition resultDefinition;
+         [SerializeField] private ActivityRequirementKind requirementKind;
+         [SerializeField] private StableId requiredEvidenceId;
+@@ -86,6 +89,19 @@
+         public string Description => description ?? string.Empty;
+         // Existing catalogs without a separate execution line keep their original prose.
+         public string ExecutionDescription => string.IsNullOrWhiteSpace(executionDescription) ? Description : executionDescription;
++        public IReadOnlyList<string> ExecutionVariants
++        {
++            get
++            {
++                if (executionVariants == null || executionVariants.Length == 0) return Array.Empty<string>();
++                if (!ReferenceEquals(executionVariantSource, executionVariants))
++                {
++                    executionVariantSource = executionVariants;
++                    executionVariantView = Array.AsReadOnly(executionVariants);
++                }
++                return executionVariantView;
++            }
++        }
+         public ActivityResultDefinition ResultDefinition => resultDefinition;
+         public ActivityRequirementKind RequirementKind => requirementKind;
+         public StableId RequiredEvidenceId => requiredEvidenceId;
+@@ -157,6 +173,12 @@
+                 RequireId(card.ActivityId.Value, "Activity ID at index " + i);
+                 RequireId(card.ModeId.Value, "Card mode ID at index " + i);
+                 RequireLabel(card.DisplayName, "Card label at index " + i);
++                var executionLines = new HashSet<string>(StringComparer.Ordinal);
++                foreach (string line in card.ExecutionVariants)
++                {
++                    RequireLabel(line, "Execution description: " + card.ActivityId.Value);
++                    Require(executionLines.Add(line), "Duplicate execution description: " + card.ActivityId.Value);
++                }
+                 Require(allIds.Add(card.ActivityId.Value), "Duplicate ID: " + card.ActivityId.Value);
+                 Require(modeIds.Contains(card.ModeId.Value), "Unknown card mode: " + card.ModeId.Value);
+                 Require(card.PrimaryXp >= 0, "Negative primary XP: " + card.ActivityId.Value);
+--- before/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ActivityDays.cs
++++ after/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ActivityDays.cs
+@@ -113,8 +113,8 @@
+                 ActivityDayText(16, TextAnchor.MiddleCenter, true), "ActivityDayTitle");
+             var media = new Rect(inner.x, inner.y + 25 + gap, inner.width, mediaHeight);
+             DrawActivityPerformer(media, activity, frame);
+-            string narrative = frame.IsComplete ? ResultTextAt(resultActivitySlot, activity) : activity.ExecutionDescription;
+-            if (string.IsNullOrEmpty(narrative)) narrative = activity.ExecutionDescription;
++            string narrative = frame.IsComplete ? ResultTextAt(resultActivitySlot, activity) : ExecutionTextAt(resultActivitySlot, activity, frame.DayNumber);
++            if (string.IsNullOrEmpty(narrative)) narrative = ExecutionTextAt(resultActivitySlot, activity, frame.DayNumber);
+             var narrativeRect = new Rect(inner.x, media.yMax + gap, inner.width, descriptionHeight);
+             var narrativeStyle = ActivityDayText(12);
+             while (narrativeStyle.fontSize > 11 && narrativeStyle.CalcHeight(new GUIContent(narrative), narrativeRect.width) > narrativeRect.height)
+@@ -134,6 +134,15 @@
+                 PresentedActivityDate = date; PresentedActivityResultText = narrative;
+                 SettlementDrawCount++;
+             }
++        }
++
++        private string ExecutionTextAt(int slot, PlanActivityCard activity, int dayNumber)
++        {
++            int occurrence = 1;
++            if (progression != null && progression.TryGetActivityOccurrence(slot, out int knownCount, out _) && knownCount > 0)
++                occurrence = knownCount;
++            return ActivityExecutionTextResolver.Resolve(activity, lifeRunState == null ? 0 : lifeRunState.RunSeed,
++                occurrence, dayNumber);
+         }
+ 
+         private bool CanContinueActivityDay(bool complete)
+--- before/Assets/_UDT3/Scripts/Runtime/ActivityExecutionTextResolver.cs
++++ after/Assets/_UDT3/Scripts/Runtime/ActivityExecutionTextResolver.cs
+@@ -0,0 +1,27 @@
++using System;
++using System.Globalization;
++using UDT3.Core;
++
++namespace UDT3.Runtime
++{
++    /// <summary>Presentation-only variation from explicit saved occurrence and displayed day facts.</summary>
++    public static class ActivityExecutionTextResolver
++    {
++        public static string Resolve(PlanActivityCard card, int runSeed, int knownCount, int dayNumber)
++        {
++            if (knownCount < 1) throw new ArgumentOutOfRangeException(nameof(knownCount));
++            if (dayNumber < 1) throw new ArgumentOutOfRangeException(nameof(dayNumber));
++            if (card == null) return string.Empty;
++            var variants = card.ExecutionVariants;
++            if (variants.Count == 0) return card.ExecutionDescription;
++
++            string label = runSeed.ToString(CultureInfo.InvariantCulture) + "|execution:" + card.ActivityId.Value;
++            uint hash = 2166136261u;
++            unchecked { foreach (char codeUnit in label) hash = (hash ^ codeUnit) * 16777619u; }
++            // Cycling avoids duplicate descriptions within a four-day activity when four lines exist.
++            // The next occurrence rotates the starting line without consuming randomness or writing a save.
++            int index = (int)((hash % (uint)variants.Count + knownCount - 1L + dayNumber - 1L) % variants.Count);
++            return variants[index];
++        }
++    }
++}

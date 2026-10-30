@@ -1,0 +1,10 @@
+방문 가이드 장소 PNG alpha 윤곽 하이라이트 / 2026-10-15
+
+변경: 지도에서 둥근 사각 테두리와 사각 밝기 구멍을 제거. 전체 dim 후 허용 장소 PNG만 한 번 표시, 건물/장소명 alpha 윤곽에 노란 펄스. 비지도 버튼은 기존 효과 유지.
+방법: 원본 alpha 40/255 이상, 8px padding, 원형 dilation, 캐시 재사용. GPU 원본 readback 1회/윤곽 생성 sprite, importer 변경 없음. 원본 데이터/ID/SaveVersion18 유지.
+검증: native.log에서 6 ROUTE PASS와 NATIVE PASS. 실제 첫 광장 캡처 육안 확인. 홈/달력/종류/수련 UI, 역순 가이드, 저장/잠금, 와이드 검사 포함. production-clone 3스크립트 해시 일치.
+검증 한계: 터치는 Native pointer 이벤트이며 실기기가 아님. 13장소 모든 hover 윤곽 각각의 캡처 검사는 수행하지 않음. Core 전체/5년 전체 재검사 범위 아님.
+Owner 확인: 새 게임 첫 방문 광장과 이후 방문 가이드 hover를 확인. Unity Play 종료 후 import 완료하고 다시 Play.
+진행: D2 보완. W7 HOLD, 대단계 기준 7/13 약54% 유지.
+Notion: https://app.notion.com/p/3f95072731a78171b9f1f2298caa4a4e
+이전 둥근 지도 기록: https://app.notion.com/p/3f95072731a781deb6a7cb98a6243968

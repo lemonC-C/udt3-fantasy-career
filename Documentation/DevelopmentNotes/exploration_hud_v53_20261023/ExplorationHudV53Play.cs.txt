@@ -1,0 +1,81 @@
+#if UNITY_EDITOR
+using System;using System.IO;using System.Collections.Generic;using System.Reflection;using UnityEditor;using UnityEditor.SceneManagement;using UnityEngine;using UnityEngine.UI;using UnityEngine.InputSystem;using UnityEngine.InputSystem.LowLevel;using UnityEngine.EventSystems;using UDT3.Core;using UDT3.Runtime;using UDT3.State;using UDT3.UI;using UDT3.DebugTools;using UDT3.ExplorationPreview;
+[InitializeOnLoad]public static class ExplorationHudV53Play {
+const string Output="N:/개인/0게임개발/UDT3/output/exploration_hud_v53_20261023";const string InGame="Assets/_UDT3/Scenes/GameFlow/04_InGame.unity";const string Prefix="UDT3.HudV53.";const int Width=1600,Height=900;const BindingFlags Instance=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
+[Serializable]class Report{public string status="RUNNING",error,scope="Actual04_InGame PlayMode; predeclared fresh EastPasture entry with guides complete and2drygrass stock; native synthetic Mouse only; no physical-device claim";public int assertions,initialCampCount,nativeMoves;public bool focused,pickupCaptured,escapeAttempted;public List<string> captures=new List<string>(),errors=new List<string>();}
+static Report report;static EditorWindow gameView;static Mouse pointerMouse;static Vector2 pointerAt;static string stage,afterClick,afterCapture;static double since,started;static int frame;static bool finishing;static string snapshot;static double beforeHours;static int beforeSteps,moveChoice;
+static bool Active=>SessionState.GetBool(Prefix+"Active",false);static double Elapsed=>EditorApplication.timeSinceStartup-since;static bool Frames=>Time.frameCount>=frame+3;
+static ExplorationHudV53Play(){if(Active){Load();Attach();}}
+static void Check(bool condition,string why){report.assertions++;if(!condition)throw new Exception(why);}
+static object Get(object o,string n)=>o.GetType().GetField(n,Instance).GetValue(o);
+static void Save(){var json=JsonUtility.ToJson(report,true);SessionState.SetString(Prefix+"Report",json);File.WriteAllText(Output+"/play_result.json",json);}
+static void Load(){report=JsonUtility.FromJson<Report>(SessionState.GetString(Prefix+"Report","{}"));}
+static void Stage(string value){stage=value;frame=Time.frameCount;since=EditorApplication.timeSinceStartup;Save();}
+static void Identity(){if(Application.productName!="ExplorationHudV53Retry5"||!Application.dataPath.Replace('\\','/').StartsWith("D:/Temp/UDT3TrustQuestAudit_20261020/"))throw new Exception("Wrong clone");}
+static void Attach(){EditorApplication.update-=Tick;EditorApplication.update+=Tick;EditorApplication.playModeStateChanged-=OnPlay;EditorApplication.playModeStateChanged+=OnPlay;Application.logMessageReceived-=OnLog;Application.logMessageReceived+=OnLog;}
+public static void Execute(){report=new Report();try{Identity();Check(!EditorApplication.isPlayingOrWillChangePlaymode,"Fresh editor");SessionState.SetString(Prefix+"PreviousStart",AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));SessionState.SetBool(Prefix+"PreviousOptions",EditorSettings.enterPlayModeOptionsEnabled);
+EditorSceneManager.OpenScene(InGame);var fixture=File.ReadAllText("N:/개인/0게임개발/UDT3/output/remaining_maps_v42_20261022/visual_evidence_20261022_051551/initial_fixture_save.json");Check(RunStateJsonSerializer.TryDeserialize(fixture,out var run),"Load declared fixture");typeof(ExplorationProgressState).GetMethod("InitializeManual",Instance).Invoke(run.ExplorationProgress,new object[]{PreviewMapId.EastPasture,2,12});Check(TrustQuestService.TryAcquireMaterial(run,TrustQuestDefinitions.SoftDryGrassId,2,"QA_INITIAL_STOCK","W1",out _,out _),"Declared initial stock");string save=FlowSceneController.SavePath;Check(save.Replace('\\','/').StartsWith(Application.persistentDataPath.Replace('\\','/')+"/"),"Owned save path");Check(!File.Exists(save),"Never overwrite QA slot");Check(RunStateFileStore.TrySave(run,save,out _),"Write declared checkpoint");File.Copy(save,Output+"/initial_ui_fixture_"+Application.productName+".json");
+EditorSettings.enterPlayModeOptionsEnabled=false;SessionState.SetBool(Prefix+"Active",true);Save();Attach();ShowGameView();EditorSceneManager.playModeStartScene=AssetDatabase.LoadAssetAtPath<SceneAsset>(InGame);Stage("entering");EditorApplication.delayCall+=()=>EditorApplication.EnterPlaymode();}catch(Exception e){Finish(e);}}
+        static void ShowGameView()
+        {
+            var assembly = typeof(Editor).Assembly; var sizesType = assembly.GetType("UnityEditor.GameViewSizes");
+            Check(sizesType != null, "GameView sizes API must exist.");
+            object sizes = typeof(ScriptableSingleton<>).MakeGenericType(sizesType).GetProperty("instance").GetValue(null);
+            object group = sizesType.GetMethod("GetGroup").Invoke(sizes, new object[] { 0 });
+            int count = (int)group.GetType().GetMethod("GetTotalCount").Invoke(group, null), selected = -1;
+            for (int i = 0; i < count; i++)
+            { object size = group.GetType().GetMethod("GetGameViewSize").Invoke(group, new object[] { i }); if ((int)size.GetType().GetProperty("width").GetValue(size) == Width && (int)size.GetType().GetProperty("height").GetValue(size) == Height) { selected = i; break; } }
+            if (selected < 0)
+            {
+                object size = Activator.CreateInstance(assembly.GetType("UnityEditor.GameViewSize"), new object[] {
+                    Enum.ToObject(assembly.GetType("UnityEditor.GameViewSizeType"), 1), Width, Height, "Grid exploration audit 1600x900" });
+                group.GetType().GetMethod("AddCustomSize").Invoke(group, new[] { size }); selected = count;
+            }
+            gameView = EditorWindow.GetWindow(assembly.GetType("UnityEditor.GameView"));
+            gameView.GetType().GetProperty("selectedSizeIndex", Instance).SetValue(gameView, selected);
+            gameView.position = new Rect(50, 30, Width + 24, Height + 64); gameView.Show(); gameView.Focus(); gameView.Repaint();
+        }
+
+
+static void OnPlay(PlayModeStateChange c){if(!Active)return;if(c==PlayModeStateChange.EnteredPlayMode){Load();Application.runInBackground=true;started=EditorApplication.timeSinceStartup;ShowGameView();Stage("wait");}else if(c==PlayModeStateChange.EnteredEditMode&&SessionState.GetBool(Prefix+"Finishing",false))Exit();}
+static HalfMonthPlanPlayTest Host()=>UnityEngine.Object.FindAnyObjectByType<LifeSceneView>()?.ActiveLife;
+static void MouseAt(Vector2 pos,bool down){if(pointerMouse==null)pointerMouse=InputSystem.AddDevice<Mouse>("HudV53SyntheticNativePointer");pointerAt=pos;var state=new MouseState{position=pos};InputSystem.QueueStateEvent(pointerMouse,down?state.WithButton(MouseButton.Left):state);}
+static void ClickPoint(Vector2 point,string after){afterClick=after;MouseAt(point,false);Stage("position");}
+static void ClickRect(Rect rect,string after)=>ClickPoint(new Vector2(rect.center.x,Screen.height-rect.center.y),after);
+static Button TextButton(string text){foreach(var t in UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None))if(t.text==text&&t.gameObject.activeInHierarchy){var b=t.GetComponentInParent<Button>();if(b!=null&&b.IsInteractable())return b;}return null;}
+static void ClickText(string text,string after){var b=TextButton(text);if(b==null)return;Canvas.ForceUpdateCanvases();var t=b.GetComponent<RectTransform>();var point=RectTransformUtility.WorldToScreenPoint(null,t.TransformPoint(t.rect.center));var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=point},hits);if(hits.Count==0||ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject)!=b.gameObject)return;Check(true,"Native top raycast button: "+text);ClickPoint(point,after);}
+static void Capture(string name,string after){string f=Output+"/"+name+".png";ScreenCapture.CaptureScreenshot(f);report.captures.Add(f);afterCapture=after;Stage("capture");}
+static void OnLog(string m,string st,LogType type){if(Active&&report!=null&&(type==LogType.Error||type==LogType.Exception||type==LogType.Assert))report.errors.Add(m);}
+static void Tick(){if(!Active||finishing)return;try{Identity();if(!EditorApplication.isPlaying||stage=="entering")return;if(EditorApplication.timeSinceStartup-started>240||Elapsed>40)throw new TimeoutException(stage);if(report.errors.Count>0)throw new Exception(string.Join(" | ",report.errors));EditorApplication.QueuePlayerLoopUpdate();gameView?.Repaint();var h=Host();if(h==null)return;Check(!h.IsSaveBlocked,"Host save healthy");
+if(stage=="capture"){if(Frames&&File.Exists(report.captures[report.captures.Count-1]))Stage(afterCapture);return;}
+if(stage=="position"&&Frames){MouseAt(pointerAt,true);Stage("down");return;}if(stage=="down"&&Frames){MouseAt(pointerAt,false);Stage(afterClick);return;}
+if(stage=="wait"){if(!h.CanMoveManualExploration||h.DrawCount<4||Screen.width!=Width||!Application.isFocused)return;report.focused=true;Check(h.LastResourceHeaderRects.Count==1,"Exploration only one resource header");Check(TextButton("메뉴")!=null,"Upper menu remains");report.initialCampCount=h.LifeRunState.ExplorationProgress.CampCount;snapshot=JsonUtility.ToJson(h.LifeRunState);Capture("01_hud","rest-open");return;}
+if(stage=="rest-open"){ClickRect(h.ExplorationHudButtonRects[0],"rest-wait");return;}
+if(stage=="rest-wait"){if(!h.IsExplorationRestPromptOpen)return;Check(!h.CanMoveManualExploration,"Rest modal blocks movement");Capture("02_rest_prompt","rest-no");return;}
+if(stage=="rest-no"){ClickText("아니오","rest-closed");return;}
+if(stage=="rest-closed"){if(h.IsExplorationRestPromptOpen||!h.CanMoveManualExploration)return;Check(snapshot==JsonUtility.ToJson(h.LifeRunState),"Rest No preserves whole run");ClickRect(h.ExplorationHudButtonRects[2],"items-wait");return;}
+if(stage=="items-wait"){if(!h.IsExplorationItemsPopupOpen)return;Check(!h.CanMoveManualExploration,"Inventory modal blocks movement");Capture("03_items","items-close");return;}
+if(stage=="items-close"){ClickText("닫기","items-closed");return;}
+if(stage=="items-closed"){if(h.IsExplorationItemsPopupOpen||!h.CanMoveManualExploration)return;ClickRect(h.ExplorationHudButtonRects[1],"map-wait");return;}
+if(stage=="map-wait"){if(!(bool)Get(h,"manualWorldMapOpen"))return;Check(!h.CanMoveManualExploration,"Map modal blocks movement");Capture("04_map","map-close");return;}
+if(stage=="map-close"){ClickText("닫기 · M","map-closed");return;}
+if(stage=="map-closed"){if(!h.CanMoveManualExploration)return;ClickRect(h.ExplorationHudButtonRects[0],"rest-yes-wait");return;}
+if(stage=="rest-yes-wait"){if(!h.IsExplorationRestPromptOpen)return;beforeHours=h.LifeRunState.ExplorationProgress.ElapsedHours;ClickText("예","rest-done");return;}
+if(stage=="rest-done"){if(h.IsExplorationRestPromptOpen||!h.CanMoveManualExploration)return;Check(h.LifeRunState.ExplorationProgress.CampCount==report.initialCampCount+1&&Math.Abs(h.LifeRunState.ExplorationProgress.ElapsedHours-beforeHours-6)<.001,"Rest Yes camps exactly once");Stage("move");return;}
+if(stage=="move"){
+if(h.LifeRunState.ExplorationProgress.EncounterPending){snapshot=JsonUtility.ToJson(h.LifeRunState.ExplorationProgress);Stage("encounter-wait");return;}
+if(!h.CanMoveManualExploration)return;if(!report.pickupCaptured&&(double)Get(h,"manualPickupUntil")>Time.realtimeSinceStartupAsDouble){report.pickupCaptured=true;Capture("05_pickup","move");return;}
+Check(report.nativeMoves<120,"Bounded native encounter search");var map=h.LifeRunState.ExplorationProgress.MapState;var dirs=new[]{Vector2Int.right,Vector2Int.up,Vector2Int.left,Vector2Int.down};Vector2Int direction=Vector2Int.zero;for(int n=0;n<4;n++){var d=dirs[(moveChoice+n)%4];if(ExplorationPreviewMap.IsWalkable(map.Field,map.TileX+d.x,map.TileY+d.y,map.LayoutVersion)){direction=d;break;}}moveChoice++;Check(direction!=Vector2Int.zero,"Walkable native direction");var view=Get(h,"manualExplorationView") as ManualExplorationMapView;foreach(var key in view.GetComponentsInChildren<ExplorationDirectionKey>(true))if(key.Direction==direction){Canvas.ForceUpdateCanvases();var t=key.GetComponent<RectTransform>();beforeSteps=h.LifeRunState.ExplorationProgress.MovedTiles;ClickPoint(RectTransformUtility.WorldToScreenPoint(null,t.TransformPoint(t.rect.center)),"moved");return;}throw new Exception("Keycap not found");}
+if(stage=="moved"){if(h.LifeRunState.ExplorationProgress.MovedTiles>beforeSteps){report.nativeMoves++;Stage("move");return;}if(h.LifeRunState.ExplorationProgress.EncounterPending){Stage("move");return;}if(Elapsed>.5)Stage("move");return;}
+if(stage=="encounter-wait"){var v=h.ExplorationCombatView;if(v==null||v.IsCombatAnimating||!v.ExplorationEncounterChoiceOpen)return;Check(!h.IsManualExplorationMapVisible,"Encounter uses battle screen");Check(snapshot==JsonUtility.ToJson(h.LifeRunState.ExplorationProgress),"Battle entrance/choice do not consume owner state");Capture("06_encounter_choice","fight");return;}
+if(stage=="fight"){ClickText("싸운다","battle-wait");return;}
+if(stage=="battle-wait"){if(h.LifeRunState.ExplorationProgress.EncounterPending && Elapsed>1){Stage("fight");return;}var v=h.ExplorationCombatView;if(!h.LifeRunState.ExplorationProgress.InCombat||v==null||v.IsCombatInputBlocked)return;var escape=v.ExplorationEscapeButtonRect;var confirm=v.ConfirmButtonRect;var status=v.PresentedPlayerStatusRect;var axis=v.AxisButtonRects;
+Check(escape.width>0&&Math.Abs(escape.width-confirm.width)<1&&Math.Abs(escape.height-confirm.height)<1,"Equal escape and confirm sizes");Check(Math.Abs(escape.y-axis[0].y)<1,"Escape top aligns axis row");Check(Math.Abs(status.yMax-axis[2].yMax)<1&&Math.Abs(status.yMax-v.MemoryMenuButtonRect.yMax)<1,"Status bottom aligns connection/memory");Capture("07_battle_layout","turn-escape");return;}
+if(stage=="turn-escape"){ClickText("도망치기","escape-wait");return;}
+if(stage=="escape-wait"){var s=h.LifeRunState.ExplorationProgress;var v=h.ExplorationCombatView;if(s.Phase==ExplorationPhase.Moving){report.escapeAttempted=true;Capture("08_escape_success","done");return;}if(s.InCombat&&v!=null&&v.CombatReactionElapsed>=0){report.escapeAttempted=true;Capture("08_escape_failed","done");return;}return;}
+if(stage=="done"){Check(report.escapeAttempted,"Actual native turn-escape committed");Check(RunStateFileStore.TryLoad(h.LifeSavePath,out var saved,out _),"Read owned actual UI save");File.WriteAllText(Output+"/actual_disk_exploration.json",JsonUtility.ToJson(saved.ExplorationProgress,true));File.WriteAllText(Output+"/actual_memory_exploration.json",JsonUtility.ToJson(h.LifeRunState.ExplorationProgress,true));Check(Math.Abs(saved.ExplorationProgress.ElapsedHours-h.LifeRunState.ExplorationProgress.ElapsedHours)<1e-9,"Saved time within existing game tolerance");typeof(ExplorationProgressState).GetField("elapsedHours",Instance).SetValue(saved.ExplorationProgress,h.LifeRunState.ExplorationProgress.ElapsedHours);Check(JsonUtility.ToJson(saved.ExplorationProgress)==JsonUtility.ToJson(h.LifeRunState.ExplorationProgress),"All other actual UI combat fields persisted exactly");Finish(null);}
+}catch(Exception e){Finish(e);}}
+static void Finish(Exception e){finishing=true;report.status=e==null?"PASS":"FAIL";report.error=e?.ToString();Save();if(pointerMouse!=null){InputSystem.RemoveDevice(pointerMouse);pointerMouse=null;}SessionState.SetBool(Prefix+"Finishing",true);if(EditorApplication.isPlayingOrWillChangePlaymode)EditorApplication.ExitPlaymode();else Exit();}
+static void Exit(){Load();var old=SessionState.GetString(Prefix+"PreviousStart","");EditorSceneManager.playModeStartScene=old==""?null:AssetDatabase.LoadAssetAtPath<SceneAsset>(old);EditorSettings.enterPlayModeOptionsEnabled=SessionState.GetBool(Prefix+"PreviousOptions",false);SessionState.SetBool(Prefix+"Active",false);SessionState.SetBool(Prefix+"Finishing",false);EditorApplication.Exit(report.status=="PASS"?0:1);}
+}
+#endif

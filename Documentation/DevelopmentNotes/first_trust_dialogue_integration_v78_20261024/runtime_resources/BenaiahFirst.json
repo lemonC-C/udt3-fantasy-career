@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_BENAIAH_TRUST_01",
+  "npcId": "NPC_GUARD",
+  "handoverSceneId": "DLG_GUARD_TRUST_01_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "브나야",
+          "text": "순찰등 심지에 쓸 부들 꽃솜이 필요해."
+        },
+        {
+          "speaker": "브나야",
+          "text": "동쪽 호수에서 세 묶음만 부탁해."
+        },
+        {
+          "speaker": "브나야",
+          "text": "마른 땅에서 손 닿는 것만 모아. 물 안으로 들어갈 필요는 없어."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "동쪽 호수 · 부들 꽃솜 3묶음"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n부들 꽃솜 3묶음이 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n부들 꽃솜 3묶음"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "부들 꽃솜 세 묶음 가져왔어요."
+        },
+        {
+          "speaker": "브나야",
+          "text": "왔네. 이쪽에 놓아줘."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "브나야가 받은 꽃솜을 등잔 곁에 두고 당신 쪽으로 돌아선다."
+        },
+        {
+          "speaker": "브나야",
+          "text": "이걸로 심지를 손볼 수 있겠네. 가져오느라 수고했어."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "브나야의 기본수업을 새 계획에 넣을 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "순찰등의 심지",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v77",
+    "approvedSourceSha256": "88718c347e9c2420bdcfb0348b1ba2aee538829185441b451376ef9bb4c6ab90",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\first_trust_dialogue_integration_v78_20261024\\approved_first12.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

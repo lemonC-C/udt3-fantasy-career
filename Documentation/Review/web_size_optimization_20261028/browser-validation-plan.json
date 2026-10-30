@@ -1,0 +1,81 @@
+{
+  "scope": "Candidate WebGL size optimization verification; prepared read-only tools, no Unity execution or game source changes by this agent",
+  "script": "D:/unity/project/UDT3/Review/web_size_optimization_20261028/validate_optimized_web.py",
+  "script_validation": "Python py_compile PASS; browser execution deferred until candidate exists",
+  "browser_protocol": {
+    "fresh_context": true,
+    "owner_profile": false,
+    "normal_pointer_only": true,
+    "minimum_mouse_and_key_hold_ms": 150,
+    "default_mouse_hold_ms": 180,
+    "no_game_save_injection": true,
+    "unexpected_telemetry_network_writes_blocked": true,
+    "timing": "Read-only MutationObserver timestamps host playing state; start-click timestamp excludes operator idle time",
+    "network": "CDP encodedDataLength with per-file URL/status/cache/failure records; exact raw build byte total in local manifest"
+  },
+  "usage": {
+    "local": "python validate_optimized_web.py --build-root <fresh Unity output> --host-root D:/unity/project/UDT3/Sites/udt3-unity-demo-20261019/web-host --interactive",
+    "smoke": "python validate_optimized_web.py --build-root <fresh Unity output> --smoke --out <fresh evidence folder>",
+    "live": "python validate_optimized_web.py --url https://udt3.happycurry1.chatgpt.site --interactive --out <fresh evidence folder>",
+    "commands": [
+      {"op":"start"},
+      {"op":"wait-playing"},
+      {"op":"shot","name":"title","canvas":true},
+      {"op":"click","x":640,"y":396,"hold":180,"after":800},
+      {"op":"fill","selector":"<visible native name input>","text":"여행자"},
+      {"op":"repeat","x":936,"y":435,"count":20,"hold":200,"after":650},
+      {"op":"status"},
+      {"op":"close"}
+    ],
+    "coordinate_warning": "Example click coordinates are viewport 1280x720 and must be checked against actual current screenshot; a repeat is only for a non-choice prologue/dialogue screen. Do not blindly click choices."
+  },
+  "required_candidate_checks": [
+    "First uncached initial download bytes compared to old 539730724 total / 528459251 data bytes; same build contents cohort and no unsupported reduction claim",
+    "Title logo/background and music present, no missing shader or corrupt alpha",
+    "Character input accepts Korean; entering name uses visible native input, game save remains fresh and isolated",
+    "Prologue winter backgrounds, portraits, narration/dialogue layouts and music are present; pointer down reveals text and a later down/up advances",
+    "First home and village map load, NPC portrait/background/music still available",
+    "Schedule can register training/work/learning/rest as currently unlocked; visit dialogue and result maintain original behavior",
+    "At least one current result illustration and XP/affinity/fatigue presentation render; no retained animation samples appear",
+    "Memory card gallery/formation loads original card artwork",
+    "C01 and first demo battle keep pastureBattle music and background; no demo-disabled exploration media dependency remains required",
+    "Saving and reloading from the same QA context works; source owner save / PlayerPrefs never opened",
+    "Landing notice remains removed, fresh statistics consent false, no analytics requests attempted",
+    "Missing resources / HTTP failures / console errors reviewed, browser and owned local server closed after QA"
+  ],
+  "editor_audits": [
+    {
+      "entry": "UDT3.EditorTools.ActivityDayPresentationAudit.Execute",
+      "role": "Pure presentation/calendar/XP checks with no player/disk mutations",
+      "guard": "No identity guard at entry",
+      "limits": "Does not validate compressed WebGL textures or native browser media playback"
+    },
+    {
+      "entry": "UDT3.EditorTools.ChiefOnboardingPlayAudit.Execute / FirstWorkPlayAudit.Execute / MemoryCombatPlayAudit.Execute / HomeProgressPlayAudit.Execute",
+      "role": "Actual Editor Play audits for current runtime functions",
+      "guard": "RoutineDialogueAudit.RequireIsolated: batchmode, company UDT3_AutomatedAudit, product C02ResponsibilityConfirm, matching persistentDataPath",
+      "limits": "Current web clone DefaultCompany/UDT3 cannot invoke directly; root must use an approved isolated audit identity and restore build identity before building. Old assertions may be stale, inspect failures rather than silently updating expected outputs."
+    },
+    {
+      "entry": "UDT3.EditorTools.C01SequentialDemoAudit.Execute / C01SequentialDemoPlayAudit.Execute",
+      "role": "Representative C01 routes and real GameView dialogue/choice rendering",
+      "guard": "Exact D:/CodexData/temp/UDT3-WF03-C01-20261017/Project clone, batchmode, UDT3_AutomatedAudit/WF03C01; explicit fresh -c01SequentialEvidence",
+      "limits": "Cannot reuse unchanged in web clone; no normal growth/full end-to-end combat rendering claim"
+    },
+    {
+      "entry": "UDT3.EditorTools.GameFlowPlayAudit.Execute",
+      "role": "Legacy GameFlowPrototype fixture generation",
+      "recommendation": "Do not use its passing result as proof of current 14-scene production path"
+    },
+    {
+      "entry": "UDT3.EditorTools.SceneUiLifeCaptureAudit.Execute",
+      "role": "Reference for normal life UI button traversal and existing capture logic",
+      "limits": "Contains old hard-coded typography/UI assertions; inspect before reuse, not a drop-in current visual regression suite"
+    }
+  ],
+  "input_evidence": {
+    "file": "Assets/_UDT3/Scripts/UI/PrologueScreenView.cs",
+    "lines": [364, 369, 383, 387, 425],
+    "rules": "Application.isFocused required; text-in-progress down reveals; only a subsequent complete-text down/up advances; transitions ignore pointer; final BeginLife requires final page/reading segment complete"
+  }
+}

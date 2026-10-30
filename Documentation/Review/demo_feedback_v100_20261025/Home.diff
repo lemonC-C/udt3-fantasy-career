@@ -1,0 +1,84 @@
+--- 
++++ 
+@@ -89,31 +89,46 @@
+             }
+         }
+         private GUIStyle homeValueFill,homeXpFill,homeXpTrack;
+-        private void DrawHomeStats(Rect inner, float barWidth)
++        private CombatStatConversionDefinition homeStatRules;
++        private void DrawHomeStats(Rect inner)
+         {
+             if(homeValueFill==null){
+                 homeValueFill=new GUIStyle(gaugeFill);homeValueFill.normal.background=MakePresentationTexture(GameUiPalette.Blue,false);
+                 homeXpFill=new GUIStyle(gaugeFill);homeXpFill.normal.background=MakePresentationTexture(GameUiPalette.Navy,false);
+                 homeXpTrack=new GUIStyle(gaugeTrack);homeXpTrack.normal.background=MakePresentationTexture(Color.Lerp(GameUiPalette.Navy,Color.white,.25f),false);
+             }
+-            float rowHeight=Mathf.Min(38,(inner.height-30)/Mathf.Max(1,player.Stats.Count));
+-            float top=inner.center.y-rowHeight*player.Stats.Count/2;
++            if(homeStatRules==null)homeStatRules=CombatStatConversionDefinition.FromJson(Resources.Load<TextAsset>("Combat/OwnerStatConversionV1").text);
++            if(!CombatStatConverter.TryCapture(player,homeStatRules,out var snapshot,out _))return;
++            var headingStyle=new GUIStyle(centeredSection){name="UDT3.StatHeading",fontSize=20};
+             var xpStyle=new GUIStyle(centeredSmall){name="UDT3.StatXp",fontSize=10,alignment=TextAnchor.MiddleCenter,padding=new RectOffset()};
++            GameGuiTheme.SetTextColors(headingStyle,GameUiPalette.Navy);
+             GameGuiTheme.SetTextColors(xpStyle,Color.white);
+-            int index=0;
+-            foreach(var stat in player.Stats){
+-                float y=top+index++*rowHeight;
+-                Label(new Rect(inner.x,y,92,rowHeight),HomeStatLabel(stat.StatId.Value),body);
+-                Label(new Rect(inner.x+92,y,36,rowHeight),stat.Value.ToString(),centeredBody);
+-                var valueBar=new Rect(inner.x+140,y+3,barWidth,17);
+-                Box(valueBar,gaugeTrack);Box(new Rect(valueBar.x,valueBar.y,valueBar.width*Mathf.Clamp01((float)stat.Value/StatGrowthCalculator.MaximumValue),valueBar.height),homeValueFill);
+-                bool capped=stat.Value>=StatGrowthCalculator.MaximumValue;
+-                int cost=!capped && stat.Value>=StatGrowthCalculator.StartingValue?StatGrowthCalculator.NextXp(stat.Value,player.GrowthProfile):0;
+-                float progress=capped?1:cost>0?Mathf.Clamp01((float)stat.Xp/cost):0;
+-                var xpBar=new Rect(valueBar.x,valueBar.yMax+1,barWidth,12);
+-                Box(xpBar,homeXpTrack);Box(new Rect(xpBar.x,xpBar.y,xpBar.width*progress,xpBar.height),homeXpFill);
+-                Label(xpBar,stat.Xp+"/"+cost,xpStyle,"HomeStatXp_"+stat.StatId.Value);
+-            }
++            string[] names={"실행","통찰","연결"};
++            const float gap=24,rowHeight=50;
++            float columnWidth=(inner.width-gap*2)/3;
++            for(int column=0;column<3;column++){
++                var axis=(CombatAxis)column;
++                float x=inner.x+column*(columnWidth+gap);
++                Label(new Rect(x,inner.y,columnWidth,32),names[column]+" "+snapshot.BaseValues.Get(axis),headingStyle,"HomeStatAxis_"+axis);
++                foreach(var mapping in homeStatRules.Axes){
++                    if(mapping.Axis!=axis)continue;
++                    for(int row=0;row<mapping.StatIds.Count;row++){
++                        string id=mapping.StatIds[row];player.TryGetStatProgress(id,out int value,out int xp);
++                        float y=inner.y+44+row*rowHeight;
++                        Label(new Rect(x,y,66,38),HomeStatLabel(id),body,"HomeStatName_"+id);
++                        Label(new Rect(x+66,y,30,38),value.ToString(),centeredBody,"HomeStatValue_"+id);
++                        var valueBar=new Rect(x+104,y+3,columnWidth-104,17);
++                        Box(valueBar,gaugeTrack);Box(new Rect(valueBar.x,valueBar.y,valueBar.width*Mathf.Clamp01((float)value/StatGrowthCalculator.MaximumValue),valueBar.height),homeValueFill);
++                        bool capped=value>=StatGrowthCalculator.MaximumValue;
++                        int cost=!capped && value>=StatGrowthCalculator.StartingValue?StatGrowthCalculator.NextXp(value,player.GrowthProfile):0;
++                        float progress=capped?1:cost>0?Mathf.Clamp01((float)xp/cost):0;
++                        var xpBar=new Rect(valueBar.x,valueBar.yMax+1,valueBar.width,12);
++                        Box(xpBar,homeXpTrack);Box(new Rect(xpBar.x,xpBar.y,xpBar.width*progress,xpBar.height),homeXpFill);
++                        Label(xpBar,xp+"/"+cost,xpStyle,"HomeStatXp_"+id);
++                    }
++                }
++            }
++            Label(new Rect(inner.x,inner.yMax-34,inner.width,34),"여유 "+snapshot.InitialComposure,headingStyle,"HomeStatComposure");
+         }
+         private Texture2D HomeTrustStar()
+         {
+@@ -233,12 +248,14 @@
+             if(currentScreen==PlanScreen.MemoryCards){DrawMemoryCardsScreen();return;}
+             string heading=currentScreen==PlanScreen.Stats ? "능력치" : currentScreen==PlanScreen.Items ? "아이템" : currentScreen==PlanScreen.Relations ? "관계도" : "기억카드";
+             Rect area=PageBody(heading);Rect content=new Rect(area.center.x-Mathf.Min(860,area.width-64)/2,area.y+20,Mathf.Min(860,area.width-64),area.height-104);
+-            float statsBarWidth=Mathf.Min(182,Mathf.Max(80,area.width-236));
+-            if(currentScreen==PlanScreen.Stats) { content.width=statsBarWidth+140+48;content.x=area.center.x-content.width*.5f; }
++            if(currentScreen==PlanScreen.Stats) {
++                content.width=Mathf.Min(740,area.width-64);content.height=300;
++                content.x=area.center.x-content.width*.5f;content.y=area.center.y-content.height*.5f;
++            }
+             if(currentScreen==PlanScreen.Relations) { content.width=Mathf.Min(960,area.width-48);content.x=area.center.x-content.width/2;content.y=area.y;content.height=GameFooterLayout.LogicalRect(viewWidth,viewHeight,0,1).y-20-content.y; }
+             Box(content,glassCard);Rect inner=Inset(content,currentScreen==PlanScreen.Relations ? 14 : 24);
+             var rows=new List<string>();
+-            if(currentScreen==PlanScreen.Stats) DrawHomeStats(inner,statsBarWidth);
++            if(currentScreen==PlanScreen.Stats) DrawHomeStats(inner);
+             else if(currentScreen==PlanScreen.Relations) DrawHomeRelationsFourColumns(inner);
+             else if(currentScreen==PlanScreen.Items)
+             {

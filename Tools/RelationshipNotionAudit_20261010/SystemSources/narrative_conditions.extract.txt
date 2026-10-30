@@ -1,0 +1,76 @@
+2: <page url="https://app.notion.com/p/3da5072731a7811ca02ae026a536d3ec" icon="🧩">
+3: <ancestor-path>
+4: <parent-page url="https://app.notion.com/p/3d85072731a781c399a7ff75c36a2543" title="11-3. Runtime Data Contract v2.0 CANDIDATE — Unity 데이터·Resolver·SaveState 구현 정본"/>
+5: <ancestor-2-page url="https://app.notion.com/p/3d65072731a78139983ce184efe937a6" title="11. 콘텐츠 제작 규칙 · 데이터 구조 · 밸런스 기초"/>
+6: <ancestor-3-page url="https://app.notion.com/p/3d65072731a78183b0c1ec8d93b48f2a" title="우당탕 원정대 : 내 판타지 직업은? — 게임 기획서·SSOT"/>
+7: </ancestor-path>
+8: <properties>
+14: 	**2026-10-04 RUNTIME MIGRATION REQUIRED — 8직업 정본 확정**
+15: 	현재 Narrative/Design Canon은 8직업이지만 이 Runtime/Data Contract의 JobEvidenceState\[10\], JobId 10종, EndingTuningData, C20 payoffSceneVariantId 등은 아직 **10직업 구현 기준선**이다.
+16: 	이 페이지의 런타임 배열·Stable ID·Save 구조를 8직업으로 즉시 이름 치환하지 않는다.
+17: 	먼저 C01\~C18 8직업 Final Responsibility를 잠근 뒤 **JobId Migration / Save Compatibility / Ending Tuning / Opportunity Count / C20 Payoff**를 별도 Runtime Gate로 갱신한다.
+18: 	그 전까지 이 문서의 10직업 필드는 구현 이력/호환 기준선으로 읽고, 새로운 콘텐츠 설계의 직업 정본으로 사용하지 않는다.
+19: </callout>
+20: <callout icon="🔒" color="green_bg">
+21: 	**OWNER APPROVED / CORE20 RUNTIME · DATA HANDOFF v1.0 LOCKED — 2026-09-13**
+53: C01의 물길, C02의 공동창고, C09의 증언, C17의 책임 위기처럼 **내용은 데이터가 다르고 실행기는 같다.**
+54: # 2. ID 규칙 v0.1
+55: ID는 Save와 Callback에서 장기간 참조하므로 표시 문구보다 안정성이 우선이다.
+56: ## 기본 원칙
+57: - 영문 대문자 + `_` 사용.
+58: - 한번 Save에 쓰인 ID는 문구가 바뀌어도 변경하지 않는다.
+59: - 버전 번호를 ID에 넣지 않는다. 데이터 버전은 별도 필드로 관리한다.
+60: - 직업·Style 결과를 UI에 숨겨도 내부 ID에는 명시 가능하다.
+61: - 삭제/변경이 필요한 출시 후 ID는 Migration Alias로 처리한다.
+62: ## 권장 패턴
+212: StatGateData
+213: - gateId
+214: - stage                    // BASIC / DEEP
+215: - statId
+216: - requiredValue
+217: - displayWhenLocked        // 현행 기본 true
+218: - publicRequirementTextKey
+284: - sceneActionCueId?
+285: ```
+286: 예: C01 Name Beat는 가이오 Familiarity에 따라 Variant A/B를 고른다. Story 결과는 동일하고 대사만 관계 상태에 맞게 달라진다.
+287: # 12. ResultOperation — 시스템 쓰기 통합
+288: Node가 각 시스템 구현을 직접 알지 않게 Operation으로 분리한다.
+289: ```plain text
+290: ResultOperation
+304: SET_NPC_MEMORY_TAG
+305: SET_FRIEND_MEMORY_TAG
+306: ADD_TRUST_EVIDENCE
+307: SET_WORLD_FLAG
+308: SET_STORY_REVEAL
+309: SET_LOCATION_STATE
+310: ADD_REWARD
+346: JobAffinity(job) = (selectedCount(job)+1) / (opportunityCount(job)+4)
+347: ```
+348: - `opportunityCount`는 Save가 아니라 **EndingTuningData의 LOCKED Production Matrix 값**에서 읽는다.
+349: - 최종 후보가 되려면 서로 다른 Core의 Primary Evidence 최소 2개가 필요하다.
+350: - 최고 2개 차이가 `≤ 0.015`면 `CLOSE_TWO_PATHS`.
+351: - Content Update로 기회 수가 바뀌면 `opportunityConfigVersion`을 올려 Save Migration/결과 재현을 관리한다.
+352: # 15. StyleState v3
+353: ```plain text
+354: StyleState
+355: - countsBySide {E,I,S,N,T,F,J,P}
+373: StoryRevealState
+374: - revealIds[]
+375: - majorTruthStage
+376: ```
+377: 필수 Reveal은 Branch·Stat과 독립적인 Reconvergence 또는 공통 Scene에서 기록한다.
+378: 예:
+379: ```plain text
+486: - NOT EVENT_COMPLETED EV_CORE_C02
+487: ```
+488: Familiarity/특정 Stat/특정 Job을 메인 Core 입장 조건으로 사용하지 않는다. 관계는 Dialogue Variant와 일부 추가 깊이를 바꿀 뿐이다.
+489: # 23. Save / Replay 재현 규칙
+490: - 선택 확정 직후 `chosenResponsibilityId` / `chosenStyleChoiceId`를 저장한다.
+491: - Stat Gate 진입 전 현재 Stat을 읽되 결과는 Node 진행과 함께 Save한다.
+492: - Event 완료 뒤 Operation 적용과 EventMemory 저장은 하나의 Transaction처럼 처리한다.
+493: - 강제 종료/크래시 복구 시 마지막 확정 Node부터 재개할 수 있어야 한다.
+494: - 같은 Save에서 이벤트 도중 Load해도 이미 확정한 Random Variant를 다시 추첨하지 않는다.
+495: # 24. Build Validator — Core20 필수 검사
+496: ```plain text
+497: ERROR  없는 ID 참조
+498: ERROR  순환 Graph / Result 없는 Branch

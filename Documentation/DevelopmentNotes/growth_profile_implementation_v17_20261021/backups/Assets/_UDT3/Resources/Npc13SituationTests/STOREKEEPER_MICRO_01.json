@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_STOREKEEPER_MICRO_01",
+  "npcId": "NPC_STOREKEEPER",
+  "activityId": "ACT_VISIT_STOREKEEPER",
+  "openingNodeId": "N_STOREKEEPER_MICRO_01_BODY",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_STOREKEEPER_FIRST_VISIT",
+  "situationTitle": "출고대 옆 걸상",
+  "situationText": "사용 조건\n같은 반달 두 번째 실제 방문. Stage 0 이상. 같은 날 두 번째라고 가정하지 않는다. 실제 이용 가능한 공용 대기 자리. 아직 개인적 방문에 익숙한\n것으로 말하지 않는다.\n요안나가 창고 문턱 안쪽의 의자를 손으로 가리킨다.\n기다릴 일 있으면 거기 앉아도 돼. 출고 통로하고 떨어져 있어.\n감사합니다.\n요안나가 받던 물건의 표식을 확인하고 고개를 든다.\n무엇을 찾는지 말해줄래?",
+  "requiredVisitOrdinal": 2,
+  "nodes": [
+    {
+      "nodeId": "N_STOREKEEPER_MICRO_01_BODY",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "요안나가 창고 문턱 안쪽의 의자를 손으로 가리킨다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "기다릴 일 있으면 거기 앉아도 돼. 출고 통로하고 떨어져 있어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "감사합니다."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "요안나가 받던 물건의 표식을 확인하고 고개를 든다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "무엇을 찾는지 말해줄래?"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "JOANNA-M01",
+    "sourceTextSha256": "6b6d04a5ade2ed1a233500eef2201827fb8850b18b8e913ffd8503ff14b2a0e5",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

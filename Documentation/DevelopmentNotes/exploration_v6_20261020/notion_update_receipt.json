@@ -1,0 +1,225 @@
+{
+  "date": "2026-10-20",
+  "status": "Notion v6 recorded and fetched; initial numerical/operating proposal; no Unity implementation",
+  "pages": [
+    {
+      "name": "rules",
+      "id": "3ff5072731a78198ac9ed76ef9a72595",
+      "title": "탐방·관계 기획v6 — 14구간 거리·수집·조우 계산안",
+      "url": "https://app.notion.com/p/3ff5072731a78198ac9ed76ef9a72595?pvs=204"
+    },
+    {
+      "name": "map",
+      "id": "3ff5072731a781aea081f13640eabecc",
+      "title": "탐방 11테마·14구간 — 확정 경로와 거리·자원·상자 배치 v6안",
+      "url": "https://app.notion.com/p/3ff5072731a781aea081f13640eabecc?pvs=204"
+    },
+    {
+      "name": "quests",
+      "id": "3ff5072731a78194ba68d6456a9546de",
+      "title": "물품 조달형 신뢰 의뢰39개 — NPC·지역·수량·탐방·적 조우 계산안",
+      "url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    }
+  ],
+  "math_counts": {
+    "profiles": 9,
+    "baseline_no_encounter": 252,
+    "solo_quests_no_encounter": 468,
+    "three_quest_groups_no_encounter": 36,
+    "conditional_ordered_combat": 504,
+    "independent_ordered_engine_examples": 4
+  },
+  "verification": {
+    "mainTitleV6": true,
+    "mapV6Title": true,
+    "mapOriginalSections1to7Preserved": true,
+    "mapSections8to13Present": true,
+    "quest39RequirementsUnchanged": true,
+    "quest39DestinationsUnchanged": true,
+    "quest39BaseYieldsUnchanged": true,
+    "quest13NpcDetailsPreserved": true,
+    "questBodyOnlyUnitDialogueChanged": true,
+    "quest39ResultRows": true,
+    "mainPreservedOtherSections": true,
+    "mainV5ProbabilityTablesPreserved": true,
+    "encounterMenuUserChoicePreserved": true,
+    "noOldDeparturePolicy": true,
+    "initialProposalLabels": true,
+    "noFalseFiveYearGuarantee": true,
+    "sourceMathHashesAllMatch": true,
+    "pageTailsComplete": true
+  },
+  "writes": [
+    {
+      "key": "map_results",
+      "page_id": "3ff5072731a781aea081f13640eabecc",
+      "success": true
+    },
+    {
+      "key": "map_intro",
+      "page_id": "3ff5072731a781aea081f13640eabecc",
+      "success": true
+    },
+    {
+      "key": "map_title",
+      "page_id": "3ff5072731a781aea081f13640eabecc",
+      "success": true
+    },
+    {
+      "key": "main_updates",
+      "page_id": "3ff5072731a78198ac9ed76ef9a72595",
+      "success": true
+    },
+    {
+      "key": "main_append",
+      "page_id": "3ff5072731a78198ac9ed76ef9a72595",
+      "success": true
+    },
+    {
+      "key": "main_title",
+      "page_id": "3ff5072731a78198ac9ed76ef9a72595",
+      "success": true
+    },
+    {
+      "key": "catalogue_updates",
+      "page_id": "3ff5072731a78194ba68d6456a9546de",
+      "success": true
+    },
+    {
+      "key": "catalogue_append",
+      "page_id": "3ff5072731a78194ba68d6456a9546de",
+      "success": true
+    }
+  ],
+  "preserved_user_decisions": [
+    "9 raw stats; execution movement/insight finds/connection escape",
+    "fixed E/W/S/N paths and threat classes",
+    "72/96hour slot; search0h; automatic return0h",
+    "battle margin loss carried into later movement",
+    "maximum-margin enemy vigor and half-up battle entry",
+    "encounter-time 싸운다 / 도망친다 choices",
+    "retreat next activity; KO remaining half-skip; acquired quest items preserved",
+    "affinity30/60/90 sequential requests and affinity100 NPC memory card"
+  ],
+  "new_initial_proposals": [
+    "14 through-road lengths totaling E300/S400/W460/N500",
+    "target region finite1000tile local exploration path",
+    "23 common resources mapped to25existing quests,14prepared nodes preserving all39requirements",
+    "80percent missing tracked resource focus plus20percent ambient type allocation",
+    "ordinary regeneration once per new exploration activity",
+    "28real chests with once-per-run total240G cap",
+    "stat-independent per-new-tile encounter hazard converted from regional P100; existing1encounter initial cap",
+    "pre-entry hazard check; persist unentered tile result; no zero-margin battle start"
+  ],
+  "limits": [
+    "All map lengths,routes,pools,80percent focus,bundle-as-one-find proposal,prepared-node guarantees and hazards are INITIAL PROPOSALS from map_plan, not user-confirmed runtime values.",
+    "Each solo quest assumes its affinity and previous-star conditions already met, only that quest tracked, that region chosen, zero starting inventory, same stats each outing and ordinary regeneration each new outing. This does not prove all39completed in one five-year life plan.",
+    "Affinity60 does not imply stat growth. Balanced10 in the deep S3 three-quest example is a severe low-stat/short-outing bottleneck, especially72h;96h and higher stats materially improve it. Parameters remain unchanged, and these conditional risks are not hidden by an assumed quest-unlock stat floor.",
+    "A fixed-stat location that cannot be reached cannot be solved by repeated departures; previous quantities accumulate but travel location restarts at village. None denotes no finite completion, never JSONInfinity.",
+    "Three-quest examples assume their prerequisites met simultaneously. They are example tracked sets, not a three-item pickup cap. Any other active prepared parcel at a reached node would also be collected.",
+    "Resourcefocus recalculates missing DISTINCT IDs after grants. Shared resin and shells require summed quantities and actual hand-in subtraction. General ambient resources remain collectible after targets complete.",
+    "Lydia2requires5salt per preserved catalogue; two bundles of3yield6and leave1after hand-in. Shell requirements4+6=10require4bundlesof3and leave2.",
+    "Combat outcomes are scripted sensitivities, not actual win/retreat/KO rates. Loss2/5can exhaust rounded entry margin at some encounter locations; those KO probabilities describe only the imposed loss script.",
+    "Policy callbacks are mathematical choices at the actual encounter menu, not an added pre-departure UI. The half-margin escape comparator is an analysis-only conditional policy.",
+    "Encounter is checked before prospective tile entry; retreat/KOdoes not enter or loot that tile. Already obtained inventory remains. Previously checked unentered hazards must be persisted to avoid reroll after camp/save.",
+    "When less than1.25hremains, new encounters are suppressed but movement/automatic loot continue until time0. Ordinary survival hazards are stat-independent per fresh tile, while faster travel increases total exposure.",
+    "Field0needs camping, not KO. Round entry min1half-up; return uses original fractional field margin plus combat integer delta; scripted faint overrides field margin to0.",
+    "Expected chestGoldstarts with all actual chests unopened and their individual same-p_find checks. It must not be multiplied across outings without preserving per-chest opened flags.",
+    "Retreat consumes this activity and advances to next; faint skips remaining activities in the half. Per-position skip counts are reported, not a fabricated uniform-position1.5slot loss.",
+    "The old480activity resource/economy validations are not inherited: new exploration energy/fatigue,combat aftermath,relationship timing and actual battle engine remain unintegrated."
+  ],
+  "artifacts": {
+    "calculator": "exploration_v6_review.html",
+    "desktop": "exploration_v6_review_desktop.png",
+    "mobile": "exploration_v6_review_mobile.png",
+    "math_script": "simulation_v6.py",
+    "math_results": "simulation_v6_results.json",
+    "source_catalogue": "quests_catalog.json",
+    "plan": "map_plan.json"
+  },
+  "visual_review": {
+    "agent": "Headless Edge desktop1440x2200 and mobile390x2000; no overflow/runtime errors reported; selection changes checked",
+    "root": "Desktop screenshot inspected"
+  },
+  "minor_dialogue_correction": "Lydia1 five bundles -> five strands; all39request quantities and destinations and base yields unchanged",
+  "main_updates": [
+    {
+      "old_str": "탐방·관계 기획v5의 초기 수치안이다.",
+      "new_str": "탐방·관계 기획v6의 초기 수치안이다.15절과 지도·39의뢰 문서에14구간 거리·일반재료23종·지정품14개·상자28개 및 조건부 검산을 추가했다."
+    },
+    {
+      "old_str": "평균 집계방식·속도/확률 계수·발견 후보 밀도·도주15분 비용·시간종료 경계는 이번에 계산한 초기 밸런스 제안이다.",
+      "new_str": "평균 집계방식·속도/확률 계수·발견 후보 밀도·도주15분 비용·시간종료 경계는 초기 밸런스 제안이다. v6의 거리·목표지역내 경로·추적재료80%우선배정·인수노드·상자위치/Gold·거리당조우율도 추가 계산안이며 사용자 최종확정값으로 승격하지 않는다."
+    },
+    {
+      "old_str": "발견위치·출현횟수와기존39개요구량의실제획득속도는다시계산해야한다.",
+      "new_str": "v6에서 목표지역 경로와 자원비중을 배치하고39개의 무전투조건부 완료확률을 계산한다. 전투중단·실제친밀도해금·5년생활계획을 포함한 완료횟수와 구분한다."
+    },
+    {
+      "old_str": "상자수·위치·내용물·NPC의뢰품포함여부와회차간계승정책은아직정하지않았다.",
+      "new_str": "v6 지도문서에28개상자의 위치와총240G상한을 초기안으로 배치했다. 필수의뢰품은 일회성상자에만 묶지 않는다. 회차간계승정책은 아직 정하지 않았다."
+    },
+    {
+      "old_str": "일반자원 종류별 비중,추적의뢰 우선배정 여부,다음 탐방의 자원재생 주기,확정수령 대상의 세부39개 분류는 실제 지역배치 때 검증한다.",
+      "new_str": "v6 지도문서에 일반재료23종의지역표·추적부족재료80%/일반20%종류배정·다음탐방시1회재생·준비품14개노드를 초기안으로 정리했다."
+    },
+    {
+      "old_str": "상자수·14구간 내 위치·내용물·회차간 계승은 이번에 임의 확정하지 않는다.",
+      "new_str": "v6 지도문서에 상자28개·실제노드위치·총240G보상상한을 초기배치안으로 추가했다. 회차간계승은 미정이고 이 배치도 최종확정값은 아니다."
+    },
+    {
+      "old_str": "이는 조건부 산술검증이다. 실제14구간 거리·자원비중·상자배치·조우단위·전투여유손실·후퇴/기절확률을 반영한 탐방실행이나5년XP/친밀도 통합 시뮬레이션은 아직 아니다. 다음 작업은 기존14구간에 길이와 자원·의뢰·상자 노드를 배치해 도달률과 의뢰별 실제출발횟수를 계산하는 것이다.",
+      "new_str": "이는v5 계수의 조건부 산술검증 이력이다. v6는14구간 거리·자원비중·상자배치·거리조우 단위를 추가하고,무전투수집과 명시적전투손실 시나리오를 구분해 검산한다. 실제테마별 전투승패확률·친밀도해금·5년XP/Gold/기력·피로 통합 시뮬레이션은 여전히 별도다."
+    },
+    {
+      "old_str": "## 8. 다음 구체화 항목\n<table fit-page-width=\"true\" header-row=\"true\">\n<tr>\n<td>순서</td>\n<td>정할 항목</td>\n<td>v5 이후 남은 검증</td>\n</tr>\n<tr>\n<td>1</td>\n<td>14구간 길이·목표지점</td>\n<td>12절의3일/4일 이동범위를 기준으로 구간 입구·주요 채집지·의뢰 꾸러미·실제 상자 위치를 배치한다.</td>\n</tr>\n<tr>\n<td>2</td>\n<td>테마별 자원표와39개 의뢰</td>\n<td>종류별 출현비중×습득수량,일반자원 재생,추적의뢰 보정 여부를 정해 실제 완료확률을 계산한다.</td>\n</tr>\n<tr>\n<td>3</td>\n<td>조우판정 단위와 전투손실</td>\n<td>거리/시간 기준을 선택하고 기존 탐방당최대1회 상한을 유지한 실제 조우·도주·전투 시뮬레이션을 한다.</td>\n</tr>\n<tr>\n<td>4</td>\n<td>5년 생활계획 통합</td>\n<td>성장XP·친밀도·의뢰·수입·탐방 중단을 같은 활동계획에 넣어3\\~6개능력치100·관계목표를 함께 검증한다.</td>\n</tr>\n<tr>\n<td>5</td>\n<td>관계목표와 이벤트 참여자</td>\n<td>친밀도6명 목표범위·친구 포함여부·실제 동석NPC 배분은5절 시산의 보완과제다.</td>\n</tr>\n</table>\n이전19회 일정은 목표지역 도달을 가정한 의뢰묶음 계산이다. 이번 시간·이동·자동습득 구조에서 실제19회로 가능하다고 검증한 것은 아니다.12\\~13절은 판정식과 조건부 산술 검증이며 지도 배치·전투손실·5년 성장의 통합 검증과 구분한다.",
+      "new_str": "## 8. 다음 구체화 항목 — v6 이후\n<table fit-page-width=\"true\" header-row=\"true\">\n<tr><td>순서</td><td>정할 항목</td><td>현재 상태</td></tr>\n<tr><td>1</td><td>14구간길이·목표지역경로·물품/상자노드</td><td>v6 지도문서에 초기배치와 조건부검산을 추가했다. 실제제작맵과 대조하며 조정한다.</td></tr>\n<tr><td>2</td><td>테마별실제전투자료</td><td>상대축수치·행동·카드효과·정책에따른 승패/여유손실분포를 정한다. 이번손실0/2/5는 조건부시나리오다.</td></tr>\n<tr><td>3</td><td>5년 생활계획 통합</td><td>성장XP·친밀도30/60/90의뢰해금·수입·기력/피로·전투중단을 같은계획에 넣어3~6개능력치100과관계목표를 함께검증한다.</td></tr>\n<tr><td>4</td><td>관계목표·이벤트참여자·기억</td><td>친밀도6명 목표범위·친구포함범위·실제동석NPC배분은5절시산의 보완과제다. 친밀도100NPC기억카드 원칙은 유지한다.</td></tr>\n</table>\n이전19회 일정은 목표지역 도달과정상탐색단위를 가정한v1 묶음계산이다. v6의 확률적수집·거리·전투중단과 실제5년해금을 반영한 전체완료일정으로 쓰지 않는다."
+    }
+  ],
+  "catalogue_updates": [
+    {
+      "old_str": "**최신 탐방·관계 기획v5:**",
+      "new_str": "**최신 탐방·관계 기획v6:**"
+    },
+    {
+      "old_str": "기획v5의",
+      "new_str": "기획v6의"
+    },
+    {
+      "old_str": "일반자원 후보는 평균20타일1곳이며 실제종류비중·수량·14구간길이에 따른39개의뢰 완료횟수는 후속검증이다.",
+      "new_str": "일반자원 후보는 평균20타일1곳이다. 지도문서의v6안에14구간길이·23종자원표·14개준비품노드·28개상자를배치하고,아래9절에39개무전투조건부 완료확률·누적출발수 검산을 추가했다. 실제친밀도해금·전투승패·5년생활계획과의통합은 별도검증이다."
+    },
+    {
+      "old_str": "**기록 상태 — 현재 기획안v1:**",
+      "new_str": "**기록 상태 — 의뢰물품 기획안v1·탐방수치는v6 참조:**"
+    },
+    {
+      "old_str": "## 3. 탐방과 물품 획득의 운영안",
+      "new_str": "## 3. 탐방과 물품 획득의 운영안\n**v1 운영 이력:** 아래 정상탐색 단위·기준량 설명은 기존 설계이력이다. 실제활동슬롯의 거리·무작위발견·준비품인수·추적목표 운영은 최신기획과 아래9절의v6안으로 구체화한다. 의뢰물품·수량·주획득지역은 유지한다."
+    },
+    {
+      "old_str": "다섯 묶음이면 돼.",
+      "new_str": "다섯 가닥이면 돼."
+    }
+  ],
+  "map_intro_updates": [
+    {
+      "old_str": "**최신 탐방 실행 기획v5:**",
+      "new_str": "**최신 탐방 실행 기획v6:**"
+    },
+    {
+      "old_str": "기획v5의",
+      "new_str": "기획v6의"
+    },
+    {
+      "old_str": "아래14구간의 경로·난이도·위협은 유지하며,구간길이·자원표·의뢰목표지점·실제상자배치는 다음 수치설계대상이다.",
+      "new_str": "아래14구간의 경로·난이도·위협은 유지한다.8절이후v6 초기안에 구간길이·자원23종·지정인수14품·상자28개·거리당조우율과 조건부검산을 추가했다. 새거리·계수·보상은 최종확정값이 아닌 검토용계산안이다."
+    }
+  ],
+  "appended_content": {
+    "map_static": "## 8. 14구간 거리 배치 — v6 초기안\n기록일: <mention-date start=\"2026-10-20\"/>. 동서남북 경로·난이도·위협 분류는 사용자 결정이고,아래 거리·노드·자원비중·상자보상·거리당조우율은 이번에 계산하는 초기 제안이다. 실행·통찰·연결의v5 계수와 조우시 ‘싸운다 / 도망친다’ 메뉴를 유지한다. 계산·운영 정리이며 Unity 등록을 뜻하지 않는다.\n**길이의 뜻:** 관통거리는 해당지역 입구부터 다음지역 경계까지의 주동선 길이다. 지역안의 모든 타일 수가 아니다. 입구까지 누적거리를 이동한 뒤 해당지역의 첫 타일부터 판정한다. 표의 마지막 구간 끝은 주동선의 끝이며 자유탐방을 위한 지역내 가지길과 구분한다.\n<table fit-page-width=\"true\" header-row=\"true\">\n<tr><td>구간</td><td>관통거리</td><td>마을→입구</td><td>마을→다음경계</td><td>일반재료종수</td><td>배치의뢰</td></tr>\n<tr><td>E1 동쪽 초장</td><td>70타일</td><td>0</td><td>70</td><td>3</td><td>뵈뵈1 · 바룩1 · 요안나1</td></tr>\n<tr><td>E2 동쪽 숲길</td><td>100타일</td><td>70</td><td>170</td><td>6</td><td>이드로2 · 루디아1 · 마르다1 · 후람1 · 다비다1 · 에단1 · 로다1</td></tr>\n<tr><td>E3 동쪽 호수</td><td>130타일</td><td>170</td><td>300</td><td>3</td><td>뵈뵈2 · 브나야1 · 요안나2</td></tr>\n<tr><td>W1 서쪽 초장</td><td>80타일</td><td>0</td><td>80</td><td>1</td><td>가이오1</td></tr>\n<tr><td>W2 서쪽 숲길</td><td>110타일</td><td>80</td><td>190</td><td>1</td><td>디도1</td></tr>\n<tr><td>W3 서쪽 성벽</td><td>130타일</td><td>190</td><td>320</td><td>0</td><td>브나야2 · 마르다2</td></tr>\n<tr><td>W4 서쪽 성 광장</td><td>140타일</td><td>320</td><td>460</td><td>0</td><td>이드로3 · 뵈뵈3 · 바룩2 · 요안나3 · 루디아3 · 마르다3 · 다비다3 · 디도3 · 에단3</td></tr>\n<tr><td>S1 남쪽 초장</td><td>80타일</td><td>0</td><td>80</td><td>1</td><td>이드로1</td></tr>\n<tr><td>S2 남쪽 광야</td><td>150타일</td><td>80</td><td>230</td><td>4</td><td>가이오2 · 후람2 · 디도2 · 에단2</td></tr>\n<tr><td>S3 남쪽 갈라진 바다</td><td>170타일</td><td>230</td><td>400</td><td>3</td><td>루디아2 · 후람3 · 다비다2 · 로다2</td></tr>\n<tr><td>N1 북쪽 저녁별길</td><td>100타일</td><td>0</td><td>100</td><td>1</td><td>바룩3</td></tr>\n<tr><td>N2 북쪽 골고다</td><td>120타일</td><td>100</td><td>220</td><td>0</td><td>브나야3</td></tr>\n<tr><td>N3 북쪽 죽음길</td><td>130타일</td><td>220</td><td>350</td><td>0</td><td>가이오3</td></tr>\n<tr><td>N4 북쪽 빛의 하늘길</td><td>150타일</td><td>350</td><td>500</td><td>0</td><td>로다3</td></tr>\n</table>\n동쪽 주동선은300타일,남쪽400타일,서쪽460타일,북쪽500타일이다. 북쪽을 거리만 크게 늘려 실행특화만 통과하게 만들기보다,정성 분류대로 높은 조우위험과 전투위협을 둔다. 이번 계산은 별도 연차·능력치 해금조건을 추가하지 않으며,표에 목표를 지정했다고 실제 도달을 보장하지 않는다.\n## 9. 목표지역 도착 후 자동탐방 경로 — 추가 운영안\n출발할 때 방향과 목표지역을 고른다. 현재 열린 같은방향 의뢰를 최대3개까지 추적하며 기본 목표지역은 그중 가장 먼 지역이다. 의뢰가 없어도 보물상자와 일반자원을 찾으러 목표지역을 정할 수 있다. 전투 대응방침을 미리 고르는 방식은 사용하지 않고 상대 조우시에만 두 메뉴를 표시한다.\n목표지역 이전에는 각지역 주동선을 관통한다. 목표지역에 들어가면 그지역의 고정된 유효 탐색로1000타일을 자동 이동한다. 첫 관통거리만큼은 주동선과 같은 타일이고,그뒤에는 다음테마로 넘어가지 않고 지역내 가지길로 이어진다. 이1000타일은 경로자원 확보를 위한 초기 설계값이며 실제 제작맵의 타일수를 확정한 것은 아니다.\n예를 들어 동쪽 숲길을 목표로 하면 초장70타일을 지난뒤 숲길 안에서 남은시간을 쓴다. 숲길의 주동선100타일을 지났다고 호수로 자동 진입하지 않는다. 호수를 목표로 하면 초장70+숲길100을 경유한뒤 호수 안을 탐색한다. 경유지역에서도 자동발견은 하지만,통과만으로 그지역 의뢰량까지 확보한다고 보장하지 않는다.\n움직인 실제 새타일만 시간·여유·발견·조우에 반영한다. 같은탐방의 왕복·캠핑·불러오기는 타일별 후보·결과를 재생성하지 않는다. 지역내 경로를 모두 소진하면 끝점에서 추가보상이나 조우를 추첨하지 않고 시간종료를 기다린다. 현재계수의 최대4일940타일보다 목표지역 경로1000타일이 길어 이 상한에 닿지 않는다.\n일반자원은 다음 탐방활동이 시작될때1회 재생하는 운영안을 제안한다. 캠핑·날짜변경마다 재생하지 않는다. 이동위치는 다음탐방에 이어가지 않고 마을부터 다시 출발하되,수집한 물품은 실제 재고로 누적한다. 지정꾸러미는 열린 의뢰의 미수령품만 대상으로 하고,개봉상자는5년회차 중 재생하지 않는다.\n## 10. 일반자원표·14개 지정 인수노드 — v6 초기안\n### 10-1. 기존 물품과 발견당 수량\n39개의 기존 요구물품·수량·주획득처를 보존한다. 일반채집25의뢰는 공통재료23종이며 송진과 빈조개껍데기를 각각 같은 재고로 공유한다. 지정인수·회수14의뢰는 별도의 준비품이다.\n아래 묶음수량은 기존 ‘정상목표탐색1단위’의 기준획득량을v6의 ‘해당자원 발견1회당 수량’으로 연결하는 제안이다. 원문의 기준1~2단위를 탐방1~2회 보장으로 바꾼 것이 아니다. 방향별 주획득처를 그대로 쓰며 다른방향의 같은테마에 자동 복제하지 않는다.\n<table fit-page-width=\"true\" header-row=\"true\">\n<tr><td>구간</td><td>일반자원과 발견1회당 묶음</td><td>지정인수·회수품</td></tr>\n<tr><td>E1 초장</td><td>들박하 잎 6장 / 온전한 떨어진 큰 깃털 3개 / 마른 짚풀 묶음 3묶음</td><td>없음</td></tr>\n<tr><td>E2 숲길</td><td>송진 덩이 2개 / 물건 포장용 마른 덩굴줄기 5가닥 / 산딸기 1작은 바구니 분량 / 질긴 덩굴 껍질 섬유 3묶음 / 화살대 연습용 곧은 마른 가지 6개 / 마른 단단한 열매껍질 8개</td><td>없음</td></tr>\n<tr><td>E3 호수</td><td>마른 왕골 줄기 4대 / 부들 꽃솜 묶음 3묶음 / 곧은 갈대 2대</td><td>없음</td></tr>\n<tr><td>W1 초장</td><td>부드러운 마른풀 묶음 3묶음</td><td>없음</td></tr>\n<tr><td>W2 숲길</td><td>곧은 나뭇가지 4개</td><td>없음</td></tr>\n<tr><td>W3 성벽</td><td>일반자원표 없음</td><td>브나야2 순찰등 차광판 2개 / 마르다2 마르다가 회수를 부탁받은 손님 짐 1봉인 꾸러미</td></tr>\n<tr><td>W4 성 광장</td><td>일반자원표 없음</td><td>이드로3 게시판용 연결쇠 4개 / 뵈뵈3 교체용 약초 건조망 2장 / 바룩2 표기가 없는 제본용 종이 12장 / 요안나3 습기 차단용 천 2장 / 루디아3 생활용 그릇 견본 3개 / 마르다3 뚜껑이 있는 작은 식기 3세트 / 다비다3 예약 수선용 천 2장 / 디도3 완충용 가죽 3장 / 에단3 미리 주문한 여분 활줄 2개</td></tr>\n<tr><td>S1 초장</td><td>질긴 풀줄기 묶음 3묶음</td><td>없음</td></tr>\n<tr><td>S2 광야</td><td>두꺼운 섬유줄기 묶음 2묶음 / 연마석 원석 2개 / 둥근 돌 2개 / 부싯돌 견본 2개</td><td>없음</td></tr>\n<tr><td>S3 갈라진 바다</td><td>거래 견본용 굵은 소금 결정 3덩이 / 철모래 주머니 1주머니 / 온전한 빈 조개껍데기 3개</td><td>없음</td></tr>\n<tr><td>N1 저녁별길</td><td>얇고 투명한 운모 조각 2개</td><td>없음</td></tr>\n<tr><td>N2 골고다</td><td>일반자원표 없음</td><td>브나야3 길등 맞춤 받침쇠 1개</td></tr>\n<tr><td>N3 죽음길</td><td>일반자원표 없음</td><td>가이오3 맞춤 예비 결속띠 1꾸러미</td></tr>\n<tr><td>N4 빛의 하늘길</td><td>일반자원표 없음</td><td>로다3 로다에게 반환할 작은 금속 종 3개</td></tr>\n</table>\n### 10-2. 후보·통찰·종류 선택\n새타일마다5%로 일반자원 후보를 배치하고 통찰p=0.25+0.006×(통찰평균−10)로 발견한다. 해당구간의 자원표가 비어 있으면 일반재료를 새로 만들지 않는다. 준비품과 실제상자는 각 고정노드로 처리한다.\n**추적의뢰 우선배정 — 추가 제안:** 해당지역에 현재 추적중인 미충족 일반재료가 있으면,발견종류의80%를 그재료들에서 균등선정하고20%는 지역전체 일반재료표에서 균등선정한다. 필요한 종류가 없거나 다모였으면100%를 지역전체표로 돌린다. 발견확률 자체를80%로 올리는 방식이 아니다. 미추적자원도20% 일반선정으로 얻을 수 있고,추적목표가 없을 때는 지역자원 전체를 얻는다.\n아직 필요한 서로다른 재료ID별로 우선선정을 계산한다. 같은송진을 두의뢰가 요구하면 슬롯 두개라고 확률을 이중부여하거나 실물2개를 두번 제출하지 않는다. 이드로2+후람1은송진총6개,다비다2+로다2는빈조개껍데기총10개가 필요하다. 현재고에서 합산 요구량을 뺀 부족분을 발견마다 갱신한다.\n최대3개는 추적목표수의 상한이다. 전체자동습득 품목수나 한탐방의 수령가능 준비품수를3개로 제한하지 않는다. 원래 구분된 디도의 말뚝용가지와 에단의 화살대연습용가지는 서로 다른재료로 유지한다.\n### 10-3. 준비품 노드\n다음14품은 해당의뢰가 활성화되고 아직 물품을 수령하지 않은 상태에서 지정노드에 도달하면 기존 요구수량 전부를 자동수령하는 안이다. 후보5%·통찰발견·상자추첨·추가수색시간·추가구매비용을 겹쳐 요구하지 않는다.\n<table fit-page-width=\"true\" header-row=\"true\">\n<tr><td>의뢰</td><td>물품·기존요구량</td><td>구간</td><td>구간내 위치</td><td>마을부터 도달거리</td></tr>\n<tr><td>브나야2</td><td>순찰등 차광판 2개</td><td>W3 성벽</td><td>30타일</td><td>220타일</td></tr>\n<tr><td>마르다2</td><td>마르다가 회수를 부탁받은 손님 짐 1봉인 꾸러미</td><td>W3 성벽</td><td>70타일</td><td>260타일</td></tr>\n<tr><td>이드로3</td><td>게시판용 연결쇠 4개</td><td>W4 성 광장</td><td>20타일</td><td>340타일</td></tr>\n<tr><td>뵈뵈3</td><td>교체용 약초 건조망 2장</td><td>W4 성 광장</td><td>35타일</td><td>355타일</td></tr>\n<tr><td>바룩2</td><td>표기가 없는 제본용 종이 12장</td><td>W4 성 광장</td><td>45타일</td><td>365타일</td></tr>\n<tr><td>요안나3</td><td>습기 차단용 천 2장</td><td>W4 성 광장</td><td>55타일</td><td>375타일</td></tr>\n<tr><td>루디아3</td><td>생활용 그릇 견본 3개</td><td>W4 성 광장</td><td>65타일</td><td>385타일</td></tr>\n<tr><td>마르다3</td><td>뚜껑이 있는 작은 식기 3세트</td><td>W4 성 광장</td><td>75타일</td><td>395타일</td></tr>\n<tr><td>다비다3</td><td>예약 수선용 천 2장</td><td>W4 성 광장</td><td>85타일</td><td>405타일</td></tr>\n<tr><td>디도3</td><td>완충용 가죽 3장</td><td>W4 성 광장</td><td>100타일</td><td>420타일</td></tr>\n<tr><td>에단3</td><td>미리 주문한 여분 활줄 2개</td><td>W4 성 광장</td><td>115타일</td><td>435타일</td></tr>\n<tr><td>브나야3</td><td>길등 맞춤 받침쇠 1개</td><td>N2 골고다</td><td>35타일</td><td>135타일</td></tr>\n<tr><td>가이오3</td><td>맞춤 예비 결속띠 1꾸러미</td><td>N3 죽음길</td><td>45타일</td><td>265타일</td></tr>\n<tr><td>로다3</td><td>로다에게 반환할 작은 금속 종 3개</td><td>N4 빛의 하늘길</td><td>45타일</td><td>395타일</td></tr>\n</table>\n이미 소지한 꾸러미를 다음탐방에서 또 받지 않는다. NPC인계로 의뢰가 완료되면 해당노드는 더이상 그물품을 지급하지 않는다. 지역에 도달했지만 실제수령노드 전에 시간이 끝나거나 후퇴·기절하면 미수령이다. 반대로이미받은 물품은 이후 후퇴·기절해도 보존한다.\n## 11. 고정 보물상자28개 배치 — v6 초기안\n각구간에 주동선상자1개와 가지길상자1개를 둔다. 아래 구간내위치는 지역입구 뒤 실제이동거리이고 누적위치는 그지역을 목표로 했을때 마을에서부터의 거리다. 경유만 하는지역의 가지길상자는 지나지 않는다.\n<table fit-page-width=\"true\" header-row=\"true\">\n<tr><td>구간</td><td>주동선 상자:구간내/누적위치</td><td>Gold</td><td>가지길 상자:구간내/누적위치</td><td>Gold</td></tr>\n<tr><td>E1 초장</td><td>40 / 40</td><td>4</td><td>220 / 220</td><td>8</td></tr>\n<tr><td>E2 숲길</td><td>60 / 130</td><td>6</td><td>250 / 320</td><td>10</td></tr>\n<tr><td>E3 호수</td><td>80 / 250</td><td>8</td><td>280 / 450</td><td>12</td></tr>\n<tr><td>W1 초장</td><td>50 / 50</td><td>4</td><td>230 / 230</td><td>8</td></tr>\n<tr><td>W2 숲길</td><td>65 / 145</td><td>6</td><td>260 / 340</td><td>10</td></tr>\n<tr><td>W3 성벽</td><td>80 / 270</td><td>8</td><td>280 / 470</td><td>12</td></tr>\n<tr><td>W4 성 광장</td><td>85 / 405</td><td>10</td><td>290 / 610</td><td>14</td></tr>\n<tr><td>S1 초장</td><td>50 / 50</td><td>4</td><td>230 / 230</td><td>8</td></tr>\n<tr><td>S2 광야</td><td>90 / 170</td><td>6</td><td>300 / 380</td><td>10</td></tr>\n<tr><td>S3 갈라진 바다</td><td>100 / 330</td><td>8</td><td>320 / 550</td><td>12</td></tr>\n<tr><td>N1 저녁별길</td><td>60 / 60</td><td>4</td><td>250 / 250</td><td>8</td></tr>\n<tr><td>N2 골고다</td><td>70 / 170</td><td>6</td><td>270 / 370</td><td>10</td></tr>\n<tr><td>N3 죽음길</td><td>80 / 300</td><td>8</td><td>280 / 500</td><td>12</td></tr>\n<tr><td>N4 빛의 하늘길</td><td>90 / 440</td><td>10</td><td>300 / 650</td><td>14</td></tr>\n</table>\n상자는 실제배치노드 도달시 통찰발견률로 판정한다. 상자별탐방1회,실패하면 다음탐방재시도,성공하면시간0 자동개봉·보상·회차기록을 함께 처리한다. 각상자는5년회차안에서1회만 보상한다.\n상자전체 보상상한은240G다. 전부발견할 때의 합계이지 매회획득액이나 보장수입이 아니다. 경제문서의 일하기1회12G 시험값으로 환산하면20회분이며,전체5년 Gold균형은 아직 통합검증하지 않았다. 보상은 이번초기안에서는 Gold로 계산한다. 의뢰필수품을 일회성상자에만 넣어 먼저개봉하면막히는 구조는 만들지 않는다.\n경제근거: <mention-page url=\"https://app.notion.com/p/3d65072731a78184acb2cc5b072b7a6f\"/>. 상자보상과재료종류는 이후전체경제 검증에서 조정할 수 있다.\n## 12. 거리당 조우·현장 선택·처리순서 — v6 초기안\n### 12-1. 조우발생 단위\n기존v1의 탐방전체15/25/30/40%는 이력으로 보존하고,아래는 새로운100타일당 조우확률P100 제안이다. 전체탐방확률을 타일마다 반복 적용하지 않는다.\n<table fit-page-width=\"true\" header-row=\"true\">\n<tr><td>구간</td><td>새로운100타일의 조우확률P100</td><td>전투위협 분류</td></tr>\n<tr><td>E1 초장</td><td>4%</td><td>낮음</td></tr>\n<tr><td>E2 숲길</td><td>5%</td><td>낮음</td></tr>\n<tr><td>E3 호수</td><td>6%</td><td>낮음</td></tr>\n<tr><td>W1 초장</td><td>4%</td><td>중간~높음</td></tr>\n<tr><td>W2 숲길</td><td>6%</td><td>중간~높음</td></tr>\n<tr><td>W3 성벽</td><td>10%</td><td>중간~높음</td></tr>\n<tr><td>W4 성 광장</td><td>8%</td><td>중간~높음</td></tr>\n<tr><td>S1 초장</td><td>5%</td><td>중간</td></tr>\n<tr><td>S2 광야</td><td>8%</td><td>중간</td></tr>\n<tr><td>S3 갈라진 바다</td><td>10%</td><td>중간</td></tr>\n<tr><td>N1 저녁별길</td><td>10%</td><td>높음</td></tr>\n<tr><td>N2 골고다</td><td>12%</td><td>높음</td></tr>\n<tr><td>N3 죽음길</td><td>14%</td><td>높음</td></tr>\n<tr><td>N4 빛의 하늘길</td><td>10%</td><td>높음</td></tr>\n</table>\n타일당확률h=1−(1−P100)^(1/100)로 환산한다. 조우가능한 새이동타일d개에서 적어도1번 발생할 확률은1−(1−h)^d다. 여러지역이면 생존확률을 곱한다. 실행·통찰·연결·최대여유를 h의보정치로 쓰지 않는다. 실행이높아 더많은타일을 이동하면 총노출이 늘어날 수는 있다.\n탐방당최대1조우는 초기상한으로 유지한다. 도주성공도1회이며 실패후전투도 같은1회다. 캠핑·정지중에는 새타일이없으므로 거리조우를 추가하지 않는다. 지정인수노드의 해당타일은조우대상에서 제외하는 제안이며,실내외 인계지에 공통 적용한다. 지역전체를 안전지대로 만드는 것은 아니다.\n### 12-2. 새타일 진입직전 판정과 여유0 경계\n처리순서는 다음과 같이 제안한다.\n1. 다음 새타일로 움직일 여유가 없으면 먼저6시간 캠핑이 가능한지 확인한다. 여유0은 기절로 처리하지 않는다.\n2. 실제로 이동할 다음타일의 진입직전에,현여유가양수이고 남은시간이1시간15분이상이면 해당맵 조우를 판정한다. 조우판정을 끝낸 타일은 아직미진입이어도 체크결과를 저장한다.\n3. 조우하면 **‘싸운다 / 도망친다’** 두메뉴를 표시한다. 선택을 기다리는 실제시간으로 탐방시간이 줄지 않도록 하는 안이다.\n4. 싸우면전투1시간,도주성공이면15분,도주실패이면15분+전투1시간을 적용한다. 전투손실은 현재여유에이월한다. 후퇴면다음활동,기절이면남은반달스킵이며 이동하려던타일의 보상을 미리지급하지 않는다.\n5. 탐방을계속할수있으면 실제타일 이동시간과여유0.1을 차감한뒤 그타일의 일반후보·상자·준비품을 자동처리한다. 전투뒤여유가0이면 다음이동전에캠핑이필요하다.\n6. 시간안에도달한 마지막타일의 습득을1회확정한뒤 시간0 자동귀환한다. 남은1시간15분미만에는 새조우만 제외하고 이동·습득은계속한다.\n위순서는 이동후여유가0인경계에서 강제로0전투를 시작하는 문제를 피하는 운영제안이다. 같은타일의 무조우/조우결과도저장해 캠핑·불러오기로 재추첨하지 않는다. 진입최소1과소수잔량 복귀식은 기존v5 제안대로 유지한다.\n### 12-3. 전투난도와 계산한계\n방향별 낮음/중간/중간~높음/높음은 사용자결정이다. 이것이 각맵 적의축합계·행동열·실승률을 확정한 것은 아니다. 기존승인 T01 행동과 11종REVIEW의상태를구분하며 데모첫전투 위협5·3/1/1을 모든초장 일반상대로 복사하지 않는다. 적기세는 현재여유가아닌 최대여유M+k를쓴다.\n전투정본: <mention-page url=\"https://app.notion.com/p/3f85072731a781ac821ff466427e5d76\"/>. 실제승패확률이없는부분은 손실0/2/5·도주·후퇴·기절을 명시한 조건부민감도로 검산하고,실제일반플레이의 승률이나5년스케줄로 과장하지 않는다.\n",
+    "map_results": "## 13. 실제 거리·수집·조우 순서 검산 — v6 결과\n### 13-1. 계산 조건과 이동범위\n캠핑6시간·시작여유최대·귀환/수색추가시간0이며,아래 이동표는 전투가 없는 조건이다. 분야평균을 입력한 수학적 프로필이며 연차별성장을 입증한 값이 아니다. 고정스탯 반복계산은 실제탐방XP로 성장하는회차와 구분한다.\n<table fit-page-width=\"true\" header-row=\"true\">\n<tr><td>분야 평균 프로필</td><td>최대여유</td><td>3일:거리 / 캠핑</td><td>4일:거리 / 캠핑</td></tr>\n<tr><td>균형10</td><td>10</td><td>250타일 / 2회</td><td>325타일 / 3회</td></tr>\n<tr><td>균형20</td><td>20</td><td>316타일 / 1회</td><td>402타일 / 2회</td></tr>\n<tr><td>균형30</td><td>30</td><td>357타일 / 1회</td><td>487타일 / 1회</td></tr>\n<tr><td>균형50</td><td>50</td><td>480타일 / 0회</td><td>600타일 / 1회</td></tr>\n<tr><td>균형70</td><td>70</td><td>570타일 / 0회</td><td>712타일 / 1회</td></tr>\n<tr><td>실행70·나머지10</td><td>30</td><td>522타일 / 1회</td><td>665타일 / 2회</td></tr>\n<tr><td>통찰70·나머지10</td><td>30</td><td>300타일 / 0회</td><td>375타일 / 1회</td></tr>\n<tr><td>연결70·나머지10</td><td>30</td><td>300타일 / 0회</td><td>375타일 / 1회</td></tr>\n<tr><td>실행20·통찰10·연결70</td><td>33</td><td>330타일 / 0회</td><td>431타일 / 1회</td></tr>\n</table>\n초기분야평균10에서는3일250/4일325타일이다. W4의첫인수점340에는 못 닿는다. N3가이오3의265는3일미달·4일도달, N4로다3의395는둘다미달이다. 이런경우에는 모은재료의양과 별개로 이동성장이 필요하다.\n연결70·실행10·통찰10은4일375타일이라 로다3의395를 못간다. 실행을20으로 올린 연결70프로필은M33·4일431타일로 도달한다. 고실행특화만 북쪽의뢰에 갈수있는 구조는 아니다. 실제도주/전투손실이 있으면 결과를 다시 계산한다.\n### 13-2. 부족재료 우선배정의 효과\n아래는 해당의뢰1개만추적·그지역을목표로 지정·시작재고0·균형10·4일·전투없음 조건이다. 후보5%와통찰25%는 그대로두고 자원종류배정만 비교했다.\n<table fit-page-width=\"true\" header-row=\"true\">\n<tr><td>의뢰(균형10·4일)</td><td>균등종류만:1회완료 / 평균출발</td><td>부족재료우선80%:1회완료 / 평균출발</td></tr>\n<tr><td>이드로2</td><td>9.97% / 4.26회</td><td>74.49% / 1.29회</td></tr>\n<tr><td>뵈뵈2</td><td>13.70% / 3.59회</td><td>50.14% / 1.70회</td></tr>\n<tr><td>루디아2</td><td>6.01% / 5.55회</td><td>27.50% / 2.44회</td></tr>\n</table>\n필요재료우선배정은 해당테마의 다른자원을 전부없애지 않으면서 특정물품을 계속못찾는 반복을 줄인다.80%는검토용초기계수이며 발견100%보장이 아니다.\n### 13-3. 세 의뢰 동시추적과 공통재고\n아래는 세의뢰가모두 이미열려있고 같은방향 목표지역을 정한 조건이다. 숲길은송진6개+화살대용가지6개,갈라진바다는소금5개+공통조개10개,성광장은340/355/365타일의준비품3개다.\n<table fit-page-width=\"true\" header-row=\"true\">\n<tr><td>프로필·기간</td><td>세의뢰 묶음</td><td>1/2/3회내 누적전체완료율</td><td>평균출발수</td></tr>\n<tr><td>균형10·3일</td><td>숲길:이드로2+후람1+에단1</td><td>12.56% / 53.04% / 82.36%</td><td>2.59회</td></tr>\n<tr><td>균형10·3일</td><td>갈라진바다:루디아2+다비다2+로다2</td><td>0.00% / 0.00% / 0.01%</td><td>27.01회</td></tr>\n<tr><td>균형10·3일</td><td>성광장:이드로3+뵈뵈3+바룩2</td><td>현재스탯 도달불가</td><td>반복출발로해결불가</td></tr>\n<tr><td>균형10·4일</td><td>숲길:이드로2+후람1+에단1</td><td>28.60% / 78.86% / 96.12%</td><td>1.97회</td></tr>\n<tr><td>균형10·4일</td><td>갈라진바다:루디아2+다비다2+로다2</td><td>0.08% / 2.19% / 10.70%</td><td>6.08회</td></tr>\n<tr><td>균형10·4일</td><td>성광장:이드로3+뵈뵈3+바룩2</td><td>현재스탯 도달불가</td><td>반복출발로해결불가</td></tr>\n<tr><td>균형20·3일</td><td>숲길:이드로2+후람1+에단1</td><td>40.50% / 88.72% / 98.75%</td><td>1.72회</td></tr>\n<tr><td>균형20·3일</td><td>갈라진바다:루디아2+다비다2+로다2</td><td>0.14% / 3.53% / 15.71%</td><td>5.47회</td></tr>\n<tr><td>균형20·3일</td><td>성광장:이드로3+뵈뵈3+바룩2</td><td>현재스탯 도달불가</td><td>반복출발로해결불가</td></tr>\n<tr><td>균형20·4일</td><td>숲길:이드로2+후람1+에단1</td><td>63.55% / 97.49% / 99.91%</td><td>1.39회</td></tr>\n<tr><td>균형20·4일</td><td>갈라진바다:루디아2+다비다2+로다2</td><td>3.53% / 35.29% / 72.99%</td><td>2.99회</td></tr>\n<tr><td>균형20·4일</td><td>성광장:이드로3+뵈뵈3+바룩2</td><td>100% / 100% / 100%</td><td>1.00회</td></tr>\n<tr><td>균형30·3일</td><td>숲길:이드로2+후람1+에단1</td><td>65.98% / 97.94% / 99.93%</td><td>1.36회</td></tr>\n<tr><td>균형30·3일</td><td>갈라진바다:루디아2+다비다2+로다2</td><td>2.05% / 25.43% / 61.43%</td><td>3.32회</td></tr>\n<tr><td>균형30·3일</td><td>성광장:이드로3+뵈뵈3+바룩2</td><td>현재스탯 도달불가</td><td>반복출발로해결불가</td></tr>\n<tr><td>균형30·4일</td><td>숲길:이드로2+후람1+에단1</td><td>89.26% / 99.91% / >99.99%</td><td>1.11회</td></tr>\n<tr><td>균형30·4일</td><td>갈라진바다:루디아2+다비다2+로다2</td><td>26.27% / 85.97% / 98.89%</td><td>1.89회</td></tr>\n<tr><td>균형30·4일</td><td>성광장:이드로3+뵈뵈3+바룩2</td><td>100% / 100% / 100%</td><td>1.00회</td></tr>\n</table>\n**저스탯·원거리·3일 병목:** 균형10을계속유지한 갈라진바다3의뢰묶음은3일에지역안20타일만탐색해 평균27.01회·3회내전체완료약0.0062%다. 같은조건4일이면평균6.08회다. 균형20에서는3일5.47회/4일2.99회,균형30의4일은1.89회로 줄어든다. 친밀도60이이정도의능력성장을 자동보장하지않으므로 저스탯의원거리의뢰를짧은슬롯에넣는부담을 숨기지않는다.\n초기안에서는계수를즉시늘려이차이를지우지않고,계획화면에서 도달가능구간·목표지역내탐색여력·3/4일차이를 안내하는방향을권한다. 실제진행에서 부담이과도하면 관통거리·자원비중을 조정한다. 반복탐방중성장하면 표의고정프로필보다 완료가빨라질수있으며,27.01회를 실제플레이의필수횟수로 쓰지않는다.\n### 13-4. 전투손실·도주·후퇴·기절 조건부 시나리오\n균형30·4일·N4목표에서 첫조우발생확률은거리모형상44.51%다. 아래는 조우후결과를 강제로가정해 이동순서를검산한값이며 실제전투승률표가아니다.\n<table fit-page-width=\"true\" header-row=\"true\">\n<tr><td>조우시선택·강제전투결과 가정</td><td>기대이동거리</td><td>로다3물품취득확률</td><td>가정손실이만든기절분기</td></tr>\n<tr><td>싸운다·전투여유손실0</td><td>484.77타일</td><td>>99.99%</td><td>0.00%</td></tr>\n<tr><td>싸운다·전투여유손실2</td><td>479.85타일</td><td>97.47%</td><td>2.53%</td></tr>\n<tr><td>싸운다·전투여유손실5</td><td>472.80타일</td><td>94.29%</td><td>5.71%</td></tr>\n<tr><td>도망친다·전투여유손실2</td><td>481.43타일</td><td>98.28%</td><td>1.72%</td></tr>\n<tr><td>싸운다·모든전투후퇴</td><td>367.49타일</td><td>60.75%</td><td>0.00%</td></tr>\n<tr><td>싸운다·모든전투기절</td><td>367.49타일</td><td>60.75%</td><td>44.51%</td></tr>\n</table>\n손실2/5가진입여유를고갈시키는위치에서는기절로끝낸다. 그확률은해당가정이만든분기이지본편의실기절률이아니다. 후퇴/기절시물품취득확률이조우없음확률보다높을수있는것은 인수뒤에중단된경우기획득품을보존하기때문이다.\n조우때항상싸우기/항상도주하기는 계산용선택콜백이다. 실제게임에서출발방침을추가하지않고 매조우마다사용자가두메뉴중선택한다. 후퇴는다음활동,기절은반달잔여활동스킵으로달력손실을별도처리하며 임의평균1.5칸을붙이지않는다.\n독립순서예시에서강제95번째타일조우·진입여유1·손실2이면94타일까지만이동하고기절한다. 미진입95번째타일의보상은주지않고 앞서얻은물품은보존한다. 해당반달2번째활동이면이후2활동을넘기는분기도검산했다.\n### 13-5. 검증 범위·재현\n단독의뢰468조건·세의뢰묶음36조건·거리기준504조건부전투·252무전투경로를계산했다. 단독수집은정확이항분포와폐쇄식평균,동시추적은상태별부족량을갱신하는유한흡수연쇄,첫조우는발생위치별확률을가중하는방식을사용했다. 무작위표본시뮬레이션이나실측통계가아니며 표본오차신뢰구간을붙이지않는다.\n로컬재현: `output/exploration_v6_20261020/map_plan.json` · `quests_catalog.json` · `simulation_v6.py` · `simulation_v6_results.json`. 검토용단일HTML `exploration_v6_review.html`에서분야평균·3/4일·목표지역·39의뢰·80%우선배정을바꿔 무전투완료율을확인할수있다.\n39개전체의 실제5년완료일정,친밀도해금시점,전투행동/카드에따른실승패,기력·피로·활동XP·전체Gold는아직한모형으로통합하지않았다. 이전19회묶음값을새구조의보장값으로재사용하지않는다.\n",
+    "catalogue": "## 9. v6 거리·자원표 적용 후39개 조건부 완료계산\n지도배치·14인수점·28상자·거리조우: <mention-page url=\"https://app.notion.com/p/3ff5072731a781aea081f13640eabecc\"/>. 최신관계·시간·도주메뉴: <mention-page url=\"https://app.notion.com/p/3ff5072731a78198ac9ed76ef9a72595\"/>.\n### 9-1. 표를 읽는 조건\n각의뢰의친밀도문턱과선행의뢰완료가 이미충족된상태에서,그의뢰1개만추적하고그지역을목표로정해4일탐방한다. 시작재고0·캠핑6시간·전투없음·반복중스탯고정·다음출발시일반자원1회재생 조건이다. 친밀도60이분야평균20/30을보장한다거나,프로필을연차로대응시킨것은아니다.\n일반재료는발견당기존묶음수량·후보5%·통찰확률·부족재료80%/전체자원20%배정을쓴다. 셀은 **1회/2회/3회 출발안에누적완료할확률 · 평균필요출발수**다. 재고가누적되므로매회처음부터수량을다시모으지않는다.\n준비품셀의‘노드도달·1회’는무전투조건으로실제지점에닿아기존요구수량을자동수령한다는뜻이다.‘현재스탯도달불가’는반복중그스탯을유지하면누적재고와상관없이위치가마을에서리셋되어도달할수없다는뜻이다. 실제활동XP등으로성장하면새프로필로재계산한다.\n<table fit-page-width=\"true\" header-row=\"true\">\n<tr><td>의뢰·지역</td><td>요구물품</td><td>분야평균모두10</td><td>분야평균모두20</td><td>분야평균모두30</td></tr>\n<tr><td>이드로1 · 남쪽 초장</td><td>질긴 풀줄기 3묶음</td><td>98.32% / 99.97% / >99.99% · 평균1.02회</td><td>99.81% / >99.99% / >99.99% · 평균1.00회</td><td>99.99% / >99.99% / >99.99% · 평균1.00회</td></tr>\n<tr><td>이드로2 · 동쪽 숲길</td><td>송진 덩이 4개</td><td>74.49% / 96.95% / 99.70% · 평균1.29회</td><td>92.87% / 99.83% / >99.99% · 평균1.07회</td><td>98.84% / >99.99% / >99.99% · 평균1.01회</td></tr>\n<tr><td>이드로3 · 서쪽 성 광장</td><td>게시판용 연결쇠 4개</td><td>현재스탯 도달불가</td><td>노드도달·1회</td><td>노드도달·1회</td></tr>\n<tr><td>가이오1 · 서쪽 초장</td><td>부드러운 마른풀 3묶음</td><td>98.32% / 99.97% / >99.99% · 평균1.02회</td><td>99.81% / >99.99% / >99.99% · 평균1.00회</td><td>99.99% / >99.99% / >99.99% · 평균1.00회</td></tr>\n<tr><td>가이오2 · 남쪽 광야</td><td>두꺼운 섬유줄기 4묶음</td><td>73.49% / 96.66% / 99.65% · 평균1.30회</td><td>92.60% / 99.81% / >99.99% · 평균1.08회</td><td>98.82% / >99.99% / >99.99% · 평균1.01회</td></tr>\n<tr><td>가이오3 · 북쪽 죽음길</td><td>맞춤 예비 결속띠 1꾸러미</td><td>노드도달·1회</td><td>노드도달·1회</td><td>노드도달·1회</td></tr>\n<tr><td>뵈뵈1 · 동쪽 초장</td><td>들박하 잎 6장</td><td>97.10% / 99.92% / >99.99% · 평균1.03회</td><td>99.56% / >99.99% / >99.99% · 평균1.00회</td><td>99.96% / >99.99% / >99.99% · 평균1.00회</td></tr>\n<tr><td>뵈뵈2 · 동쪽 호수</td><td>마른 왕골 줄기 8대</td><td>50.14% / 84.99% / 96.15% · 평균1.70회</td><td>81.96% / 98.62% / 99.91% · 평균1.20회</td><td>96.33% / 99.96% / >99.99% · 평균1.04회</td></tr>\n<tr><td>뵈뵈3 · 서쪽 성 광장</td><td>교체용 약초 건조망 2장</td><td>현재스탯 도달불가</td><td>노드도달·1회</td><td>노드도달·1회</td></tr>\n<tr><td>브나야1 · 동쪽 호수</td><td>부들 꽃솜 3묶음</td><td>81.52% / 96.58% / 99.37% · 평균1.23회</td><td>95.66% / 99.81% / >99.99% · 평균1.05회</td><td>99.40% / >99.99% / >99.99% · 평균1.01회</td></tr>\n<tr><td>브나야2 · 서쪽 성벽</td><td>순찰등 차광판 2개</td><td>노드도달·1회</td><td>노드도달·1회</td><td>노드도달·1회</td></tr>\n<tr><td>브나야3 · 북쪽 골고다</td><td>길등 맞춤 받침쇠 1개</td><td>노드도달·1회</td><td>노드도달·1회</td><td>노드도달·1회</td></tr>\n<tr><td>바룩1 · 동쪽 초장</td><td>온전한 떨어진 큰 깃털 3개</td><td>97.10% / 99.92% / >99.99% · 평균1.03회</td><td>99.56% / >99.99% / >99.99% · 평균1.00회</td><td>99.96% / >99.99% / >99.99% · 평균1.00회</td></tr>\n<tr><td>바룩2 · 서쪽 성 광장</td><td>표기가 없는 제본용 종이 12장</td><td>현재스탯 도달불가</td><td>노드도달·1회</td><td>노드도달·1회</td></tr>\n<tr><td>바룩3 · 북쪽 저녁별길</td><td>얇고 투명한 운모 조각 3개</td><td>91.42% / 99.74% / >99.99% · 평균1.09회</td><td>98.63% / >99.99% / >99.99% · 평균1.01회</td><td>99.89% / >99.99% / >99.99% · 평균1.00회</td></tr>\n<tr><td>요안나1 · 동쪽 초장</td><td>마른 짚풀 3묶음</td><td>97.10% / 99.92% / >99.99% · 평균1.03회</td><td>99.56% / >99.99% / >99.99% · 평균1.00회</td><td>99.96% / >99.99% / >99.99% · 평균1.00회</td></tr>\n<tr><td>요안나2 · 동쪽 호수</td><td>곧은 갈대 4대</td><td>50.14% / 84.99% / 96.15% · 평균1.70회</td><td>81.96% / 98.62% / 99.91% · 평균1.20회</td><td>96.33% / 99.96% / >99.99% · 평균1.04회</td></tr>\n<tr><td>요안나3 · 서쪽 성 광장</td><td>습기 차단용 천 2장</td><td>현재스탯 도달불가</td><td>노드도달·1회</td><td>노드도달·1회</td></tr>\n<tr><td>루디아1 · 동쪽 숲길</td><td>물건 포장용 마른 덩굴줄기 5가닥</td><td>93.08% / 99.52% / 99.97% · 평균1.07회</td><td>98.67% / 99.98% / >99.99% · 평균1.01회</td><td>99.85% / >99.99% / >99.99% · 평균1.00회</td></tr>\n<tr><td>루디아2 · 남쪽 갈라진 바다</td><td>거래 견본용 굵은 소금 결정 5덩이</td><td>27.50% / 61.11% / 81.51% · 평균2.44회</td><td>67.36% / 94.58% / 99.25% · 평균1.39회</td><td>91.85% / 99.77% / >99.99% · 평균1.08회</td></tr>\n<tr><td>루디아3 · 서쪽 성 광장</td><td>생활용 그릇 견본 3개</td><td>현재스탯 도달불가</td><td>노드도달·1회</td><td>노드도달·1회</td></tr>\n<tr><td>마르다1 · 동쪽 숲길</td><td>산딸기 1작은 바구니 분량</td><td>93.08% / 99.52% / 99.97% · 평균1.07회</td><td>98.67% / 99.98% / >99.99% · 평균1.01회</td><td>99.85% / >99.99% / >99.99% · 평균1.00회</td></tr>\n<tr><td>마르다2 · 서쪽 성벽</td><td>마르다가 회수를 부탁받은 손님 짐 1봉인 꾸러미</td><td>노드도달·1회</td><td>노드도달·1회</td><td>노드도달·1회</td></tr>\n<tr><td>마르다3 · 서쪽 성 광장</td><td>뚜껑이 있는 작은 식기 3세트</td><td>현재스탯 도달불가</td><td>노드도달·1회</td><td>노드도달·1회</td></tr>\n<tr><td>후람1 · 동쪽 숲길</td><td>송진 덩이 2개</td><td>93.08% / 99.52% / 99.97% · 평균1.07회</td><td>98.67% / 99.98% / >99.99% · 평균1.01회</td><td>99.85% / >99.99% / >99.99% · 평균1.00회</td></tr>\n<tr><td>후람2 · 남쪽 광야</td><td>연마석 원석 3개</td><td>73.49% / 96.66% / 99.65% · 평균1.30회</td><td>92.60% / 99.81% / >99.99% · 평균1.08회</td><td>98.82% / >99.99% / >99.99% · 평균1.01회</td></tr>\n<tr><td>후람3 · 남쪽 갈라진 바다</td><td>철모래 2주머니</td><td>27.50% / 61.11% / 81.51% · 평균2.44회</td><td>67.36% / 94.58% / 99.25% · 평균1.39회</td><td>91.85% / 99.77% / >99.99% · 평균1.08회</td></tr>\n<tr><td>다비다1 · 동쪽 숲길</td><td>질긴 덩굴 껍질 섬유 3묶음</td><td>93.08% / 99.52% / 99.97% · 평균1.07회</td><td>98.67% / 99.98% / >99.99% · 평균1.01회</td><td>99.85% / >99.99% / >99.99% · 평균1.00회</td></tr>\n<tr><td>다비다2 · 남쪽 갈라진 바다</td><td>온전한 빈 조개껍데기 4개</td><td>27.50% / 61.11% / 81.51% · 평균2.44회</td><td>67.36% / 94.58% / 99.25% · 평균1.39회</td><td>91.85% / 99.77% / >99.99% · 평균1.08회</td></tr>\n<tr><td>다비다3 · 서쪽 성 광장</td><td>예약 수선용 천 2장</td><td>현재스탯 도달불가</td><td>현재스탯 도달불가</td><td>노드도달·1회</td></tr>\n<tr><td>디도1 · 서쪽 숲길</td><td>곧은 나뭇가지 4개</td><td>95.41% / 99.79% / >99.99% · 평균1.05회</td><td>99.35% / >99.99% / >99.99% · 평균1.01회</td><td>99.95% / >99.99% / >99.99% · 평균1.00회</td></tr>\n<tr><td>디도2 · 남쪽 광야</td><td>둥근 돌 3개</td><td>73.49% / 96.66% / 99.65% · 평균1.30회</td><td>92.60% / 99.81% / >99.99% · 평균1.08회</td><td>98.82% / >99.99% / >99.99% · 평균1.01회</td></tr>\n<tr><td>디도3 · 서쪽 성 광장</td><td>완충용 가죽 3장</td><td>현재스탯 도달불가</td><td>현재스탯 도달불가</td><td>노드도달·1회</td></tr>\n<tr><td>에단1 · 동쪽 숲길</td><td>화살대 연습용 곧은 마른 가지 6개</td><td>93.08% / 99.52% / 99.97% · 평균1.07회</td><td>98.67% / 99.98% / >99.99% · 평균1.01회</td><td>99.85% / >99.99% / >99.99% · 평균1.00회</td></tr>\n<tr><td>에단2 · 남쪽 광야</td><td>부싯돌 견본 3개</td><td>73.49% / 96.66% / 99.65% · 평균1.30회</td><td>92.60% / 99.81% / >99.99% · 평균1.08회</td><td>98.82% / >99.99% / >99.99% · 평균1.01회</td></tr>\n<tr><td>에단3 · 서쪽 성 광장</td><td>미리 주문한 여분 활줄 2개</td><td>현재스탯 도달불가</td><td>현재스탯 도달불가</td><td>노드도달·1회</td></tr>\n<tr><td>로다1 · 동쪽 숲길</td><td>마른 단단한 열매껍질 8개</td><td>93.08% / 99.52% / 99.97% · 평균1.07회</td><td>98.67% / 99.98% / >99.99% · 평균1.01회</td><td>99.85% / >99.99% / >99.99% · 평균1.00회</td></tr>\n<tr><td>로다2 · 남쪽 갈라진 바다</td><td>온전한 빈 조개껍데기 6개</td><td>27.50% / 61.11% / 81.51% · 평균2.44회</td><td>67.36% / 94.58% / 99.25% · 평균1.39회</td><td>91.85% / 99.77% / >99.99% · 평균1.08회</td></tr>\n<tr><td>로다3 · 북쪽 빛의 하늘길</td><td>로다에게 반환할 작은 금속 종 3개</td><td>현재스탯 도달불가</td><td>노드도달·1회</td><td>노드도달·1회</td></tr>\n</table>\n### 9-2. 공통재료와추적상한\n이드로2와후람1은같은송진6개가실제로필요하고,원묶음2개이므로총3회발견이다. 다비다2와로다2는같은조개10개가필요해3개묶음4회=12개를얻고실제반납후2개가남는다. 루디아2는소금5개가요구량이고3개묶음2회=6개에서5개반납후1개잉여다. 수집량과요구량을혼동하지않는다.\n추적3개는일반재료전체품목수나준비품수령상한이아니다. 활성화된다른준비품도해당노드를지나면수령할수있다. 다음단계지정품은해당NPC의선행완료·현재친밀도검사로의뢰가열린뒤부터생성한다. 이미보유한준비품·완료의뢰품을다시수령하지않는다.\n기존39개의물품·요구량·주획득처는유지했다. 루디아1의반응대사에만있던‘다섯묶음’은요청·획득·반납과맞는‘다섯가닥’으로표현을교정했다.\n### 9-3. 세 의뢰 묶음·성장과전투의영향\n단독표는세의뢰동시완료확률과다르다. 동시추적의부족재료비중이발견마다바뀌므로확률을단순곱하지않았다. 지도13절에대표묶음과3/4일차이를계산했다. 저스탯10의남쪽원거리3일묶음은매우느리며,친밀도만빠르게높인플레이어에게발생할수있는부담이다.\n소수여유전투이월·자동귀환·후퇴/기절의물품보존과달력처리는최신규칙을따른다. 실전투승률·친밀도해금·계절사건·기력·피로·Gold·5년XP를합친13NPC39개전체완료일정을입증한표가아니다. 기존51정상탐색단위/19출발이력과구분한다.\n재현파일: `output/exploration_v6_20261020/quests_catalog.json` / `map_plan.json` / `simulation_v6.py` / `simulation_v6_results.json`.\n",
+    "main": "## 15. 14구간 거리·수집·조우 계산 — v6 초기안\n상세지도·노드·상자·검산: <mention-page url=\"https://app.notion.com/p/3ff5072731a781aea081f13640eabecc\"/>.39개 의뢰별완료율: <mention-page url=\"https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de\"/>. 아래거리·배치·계수는사용자확정경로와현장메뉴를바탕으로구체화한추가제안이다.\n- 주동선관통거리: 동70+100+130=300타일,남80+150+170=400타일,서80+110+130+140=460타일,북100+120+130+150=500타일.\n- 방향과목표지역을정하면선행지역을관통하고목표지역내유한1000타일경로에서남은시간자동탐색한다. 목표를정했다고도달이보장되는것은아니다. 새타일의실제이동으로만발견·조우를판정한다.\n- 일반25의뢰/공통23종은후보5%와통찰발견후종류선정에따라모은다. 미충족추적재료80%·전체지역재료20%로배정하며필요한서로다른재료ID를기준으로갱신한다. 일반자원은새활동시1회재생한다.\n- 준비품14개는기존수량·지역을보존해실제인수노드에자동수령한다. 활성의뢰·미수령조건을지킨다. 추적3개는전체수령상한이아니다.\n- 고정상자는14지역×2개=28개,총Gold상한240G로배치했다. 노드통과시통찰판정·상자별탐방1판정·각상자5년회차1개봉을유지한다.\n- 조우는지역별100새타일기준P100을타일당확률로환산한다. 기본확률에능력치를넣지않고초기탐방1조우상한을유지한다. 이동할다음타일진입직전에양수현재여유로판정하고,현장‘싸운다/도망친다’메뉴와기존시간·손실처리로이어진다. 미진입타일의무조우결과도저장한다.\n**이동:** 분야평균모두10은3일250/4일325타일,모두20은316/402,모두30은357/487타일이다(캠핑6시간·전투없음). 성광장첫인수점340에못미치면동일스탯반복출발만으로는위치가누적되지않아해결되지않는다. 활동중성장하면새프로필을쓴다.\n**우선배정의효과:** 균형10·4일·이드로2 단독은균등종류만사용할때1회완료9.97%·평균4.26출발,80%부족재료우선이면74.49%·1.29출발이다. 일반재료를즉시보장으로바꾸지않으면서반복부담을줄이는계산안이다.\n**남은설계부담:** 저스탯으로남쪽깊은지역을3일만탐방하면수집이심하게느리다. 예시3의뢰묶음은균형20에서도3일평균5.47회/4일2.99회다. 친밀도60이성장을자동보장하지않으므로계획가이드에실제도달·탐색여력을보여주고추후플레이에서거리/배정을조정해야한다. 수치는같은스탯반복의조건부값이며실제5년필수횟수가아니다.\n**검증:** 252무전투경로·468단독의뢰조건·36묶음조건·504조건부전투를정확계산했다. 실제전투승률을꾸미지않고손실0/2/5·도주·후퇴·기절가정과독립순서예시4개를나눴다. 과거19회이력이나5년성장/친밀도/경제검증을완료한것으로확대하지않는다.\n재현및검토: `output/exploration_v6_20261020/`의 `map_plan.json`, `quests_catalog.json`, `simulation_v6.py`, `simulation_v6_results.json`, `exploration_v6_review.html`. HTML은능력치·기간·지역·의뢰선택을바꾸어무전투조건을살펴보는검토용산출물이다.\n"
+  }
+}

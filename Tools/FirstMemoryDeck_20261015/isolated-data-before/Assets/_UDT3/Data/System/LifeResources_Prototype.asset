@@ -1,0 +1,381 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d5cd7d5b6d140e4931a58c571c2c303, type: 3}
+  m_Name: LifeResources_Prototype
+  m_EditorClassIdentifier:
+  tuningNote: 'Owner-approved v09 energy costs: 18/23/24/10/0/8/32/24 in activity mode order; fatigue breakpoints 30/60/80. Later CURRENT Gold, XP, owner wages and year percentages are preserved. Confirmed plans retain their frozen costs. Efficiency thresholds and rounding retain their stated test scope. See Tools/ACTIVITY-PLANNING-V09-REVIEW.md.'
+  baseEnergyBudget: 100
+  fatigueMinimum: 0
+  fatigueMaximum: 100
+  fatiguePenaltyStep: 30
+  energyPenaltyPerStep: 10
+  maximumEnergyPenalty: 30
+  fatigueThresholds: [30, 60, 80]
+  restSuggestionThreshold: 30
+  wageYearPercents: [100, 108, 116, 124, 132]
+  efficiencyThresholds: [20, 40, 60, 80]
+  efficiencyBonusPerTierPercent: 5
+  modes:
+  - modeId:
+      value: TRAIN_SELF
+    goldDelta: 0
+    energyCost: 18
+    fatigueDelta: 4
+    wageFromOwner: 0
+    requiresExplicitGold: 0
+  - modeId:
+      value: WORK
+    goldDelta: 0
+    energyCost: 23
+    fatigueDelta: 0
+    wageFromOwner: 1
+    requiresExplicitGold: 0
+  - modeId:
+      value: LEARN
+    goldDelta: -60
+    energyCost: 24
+    fatigueDelta: 6
+    wageFromOwner: 0
+    requiresExplicitGold: 0
+  - modeId:
+      value: VISIT
+    goldDelta: 0
+    energyCost: 10
+    fatigueDelta: 2
+    wageFromOwner: 0
+    requiresExplicitGold: 0
+  - modeId:
+      value: REST_HOME
+    goldDelta: 0
+    energyCost: 0
+    fatigueDelta: -50
+    wageFromOwner: 0
+    requiresExplicitGold: 0
+  - modeId:
+      value: REST_FRIEND
+    goldDelta: -5
+    energyCost: 8
+    fatigueDelta: -20
+    wageFromOwner: 0
+    requiresExplicitGold: 0
+  - modeId:
+      value: EXPLORE
+    goldDelta: 0
+    energyCost: 32
+    fatigueDelta: 9
+    wageFromOwner: 0
+    requiresExplicitGold: 0
+  - modeId:
+      value: REQUEST_WORK
+    goldDelta: 0
+    energyCost: 24
+    fatigueDelta: 6
+    wageFromOwner: 0
+    requiresExplicitGold: 1
+  wages:
+  - npcId:
+      value: NPC_HERBALIST
+    baseWage: 12
+    fatigueDelta: 6
+  - npcId:
+      value: NPC_BLACKSMITH
+    baseWage: 14
+    fatigueDelta: 8
+  - npcId:
+      value: NPC_TAILOR
+    baseWage: 12
+    fatigueDelta: 5
+  - npcId:
+      value: NPC_STOREKEEPER
+    baseWage: 13
+    fatigueDelta: 7
+  - npcId:
+      value: NPC_MERCHANT
+    baseWage: 13
+    fatigueDelta: 6
+  - npcId:
+      value: NPC_INNKEEPER
+    baseWage: 12
+    fatigueDelta: 6
+  - npcId:
+      value: NPC_MUSICIAN
+    baseWage: 11
+    fatigueDelta: 4
+  - npcId:
+      value: NPC_SCRIBE
+    baseWage: 11
+    fatigueDelta: 4
+  cards:
+  - activityId:
+      value: ACT_TRAIN_SELF_STAMINA_BASIC
+    ownerNpcId:
+      value:
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_TRAIN_SELF_AGILITY_BASIC
+    ownerNpcId:
+      value:
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_TRAIN_SELF_CRAFT_BASIC
+    ownerNpcId:
+      value:
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_REST_HOME
+    ownerNpcId:
+      value:
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_TRAIN_SELF_KNOWLEDGE_BASIC
+    ownerNpcId:
+      value:
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_TRAIN_SELF_OBSERVATION_BASIC
+    ownerNpcId:
+      value:
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_TRAIN_SELF_EMPATHY_BASIC
+    ownerNpcId:
+      value:
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_TRAIN_SELF_CREATIVITY_BASIC
+    ownerNpcId:
+      value:
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_VISIT_CHIEF
+    ownerNpcId:
+      value: NPC_CHIEF
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_VISIT_GUARD
+    ownerNpcId:
+      value: NPC_GUARD
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_VISIT_SCRIBE
+    ownerNpcId:
+      value: NPC_SCRIBE
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_VISIT_STOREKEEPER
+    ownerNpcId:
+      value: NPC_STOREKEEPER
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_VISIT_MERCHANT
+    ownerNpcId:
+      value: NPC_MERCHANT
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_VISIT_HERBALIST
+    ownerNpcId:
+      value: NPC_HERBALIST
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_VISIT_INNKEEPER
+    ownerNpcId:
+      value: NPC_INNKEEPER
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_VISIT_BLACKSMITH
+    ownerNpcId:
+      value: NPC_BLACKSMITH
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_VISIT_TAILOR
+    ownerNpcId:
+      value: NPC_TAILOR
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_VISIT_INSTRUCTOR
+    ownerNpcId:
+      value: NPC_INSTRUCTOR
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_VISIT_HUNTER
+    ownerNpcId:
+      value: NPC_HUNTER
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_VISIT_MUSICIAN
+    ownerNpcId:
+      value: NPC_MUSICIAN
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_VISIT_COACHMAN
+    ownerNpcId:
+      value: NPC_COACHMAN
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_LEARN_HERBALIST_IDENTIFY_HERBS
+    ownerNpcId:
+      value: NPC_HERBALIST
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_LEARN_BLACKSMITH_FORGE_RING
+    ownerNpcId:
+      value: NPC_BLACKSMITH
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_LEARN_TAILOR_MAKE_TRAVEL_BAG
+    ownerNpcId:
+      value: NPC_TAILOR
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_LEARN_GUARD_PATROL_ROUTE
+    ownerNpcId:
+      value: NPC_GUARD
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_LEARN_STOREKEEPER_LOGISTICS
+    ownerNpcId:
+      value: NPC_STOREKEEPER
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_LEARN_COACHMAN_CART_ROUTE
+    ownerNpcId:
+      value: NPC_COACHMAN
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_LEARN_MERCHANT_TRADE_JUDGMENT
+    ownerNpcId:
+      value: NPC_MERCHANT
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_LEARN_INSTRUCTOR_STAMINA_BASIC
+    ownerNpcId:
+      value: NPC_INSTRUCTOR
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_LEARN_HUNTER_READ_TRACKS
+    ownerNpcId:
+      value: NPC_HUNTER
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_LEARN_INNKEEPER_GUEST_OPERATIONS
+    ownerNpcId:
+      value: NPC_INNKEEPER
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_LEARN_MUSICIAN_COMPOSE_PERFORMANCE
+    ownerNpcId:
+      value: NPC_MUSICIAN
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0
+  - activityId:
+      value: ACT_LEARN_SCRIBE_COMPARE_RECORDS
+    ownerNpcId:
+      value: NPC_SCRIBE
+    efficiencyStatId:
+      value:
+    overrideGold: 0
+    goldDelta: 0

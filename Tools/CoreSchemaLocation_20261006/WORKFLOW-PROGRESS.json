@@ -1,0 +1,141 @@
+{
+  "date": "2026-10-06",
+  "reportedPhase": "W1 완료 → W2 진입 준비",
+  "currentReportedStage": "W1",
+  "currentStageOrdinal": 2,
+  "totalStages": 13,
+  "currentStagePreparationPercent": 100,
+  "completedStages": [
+    "W0",
+    "W1"
+  ],
+  "overallWorkflowPercent": 15.38,
+  "displayOverallWorkflowPercent": 15,
+  "formula": "완료한 대단계 수 / W0~W12 총13단계 ×100. 진행 중 단계는 별도 준비 체크포인트 비율.",
+  "meaning": "이번 최신 정본 전환 워크플로우의 검수 단계 완료율. 기존 게임 누적 제작률, 작업량 가중률, 출시 QA율, 남은 시간 비율이 아니다.",
+  "nextStage": "W2",
+  "nextStageStatus": "CANON_ID_BINDING_GAP",
+  "nextStagePercent": 0,
+  "w1PreparationCheckpoints": [
+    {
+      "criterion": "출처 대장·읽기 전용 Registry/참조 검증",
+      "status": "PASS",
+      "evidence": "Registry85 자체 검사"
+    },
+    {
+      "criterion": "오류·Canon Gap 분류·승인 출처 회수",
+      "status": "PASS",
+      "evidence": "86/95 출처 회수 및 미회수9 명시"
+    },
+    {
+      "criterion": "Job/Style/Stat/Result·Save 시대 의미 분류",
+      "status": "PASS",
+      "evidence": "책임8 연결표/이행공백 유지"
+    },
+    {
+      "criterion": "checked staging 도구와 미완성 자료 차단",
+      "status": "PASS",
+      "evidence": "staging200 자체 검사·actual Import=false"
+    },
+    {
+      "criterion": "Schema2 Node 장소 우선→Event fallback 조회/진단 준비",
+      "status": "PASS",
+      "evidence": "location145 자체 검사·legacy45node GAP·기존7/4경로 회귀"
+    }
+  ],
+  "stages": [
+    {
+      "id": "W0",
+      "title": "기준선·검수 환경 접수",
+      "status": "COMPLETE",
+      "complete": true
+    },
+    {
+      "id": "W1",
+      "title": "Registry/Schema 검증 및 저장 의미 분류",
+      "status": "COMPLETE",
+      "complete": true
+    },
+    {
+      "id": "W2",
+      "title": "새 C01 데이터·공통 대화 표시",
+      "status": "CANON_ID_BINDING_GAP",
+      "complete": false
+    },
+    {
+      "id": "W3",
+      "title": "새 C02 완주",
+      "status": "PENDING_INTEGRATION",
+      "complete": false
+    },
+    {
+      "id": "W4",
+      "title": "저장 이행·현행 Catalog 적용",
+      "status": "PENDING_INTEGRATION",
+      "complete": false
+    },
+    {
+      "id": "W5",
+      "title": "생활↔새 Core 첫 통합 플레이",
+      "status": "PENDING_INTEGRATION",
+      "complete": false
+    },
+    {
+      "id": "W6",
+      "title": "C03~C18·세계 Calendar 확장",
+      "status": "PENDING_INTEGRATION",
+      "complete": false
+    },
+    {
+      "id": "W7",
+      "title": "생활8모드·관계/세계 상황 공급",
+      "status": "PENDING_INTEGRATION",
+      "complete": false
+    },
+    {
+      "id": "W8",
+      "title": "실제 기억 카드 획득·보유·편성",
+      "status": "PENDING_INTEGRATION",
+      "complete": false
+    },
+    {
+      "id": "W9",
+      "title": "본편 전투 조우·결과 정산",
+      "status": "PENDING_INTEGRATION",
+      "complete": false
+    },
+    {
+      "id": "W10",
+      "title": "C19/C20·직업/성향 결과·회고",
+      "status": "PENDING_INTEGRATION",
+      "complete": false
+    },
+    {
+      "id": "W11",
+      "title": "5년 통합·PC/모바일 Build",
+      "status": "PENDING_INTEGRATION",
+      "complete": false
+    },
+    {
+      "id": "W12",
+      "title": "최종 아트/사운드·출시 후보",
+      "status": "PENDING_INTEGRATION",
+      "complete": false
+    }
+  ],
+  "earlierValidatedFoundations": [
+    "생활 계획/달력/성장/구매/수업/수련/방문",
+    "13NPC 생활 대화/반복/부재/입력/저장",
+    "전투 계산/화면/입력 프로토타입",
+    "기억 보유 공통부"
+  ],
+  "excludedFromPercent": [
+    "Phase1~7 문서/원고 LOCK",
+    "기존 생활/NPC/전투 검증 횟수의 합산",
+    "후속 Core나 모바일 미실행 QA",
+    "확정되지 않은 Card Capture/관계/전투 정산"
+  ],
+  "evidence": "Tools/CoreSchemaLocation_20261006/audit-02",
+  "liveCoreImportAccepted": false,
+  "saveVersion": 14
+}

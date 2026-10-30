@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_PHOEBE_TRUST_03",
+  "npcId": "NPC_HERBALIST",
+  "handoverSceneId": "DLG_HERBALIST_TRUST_03_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "뵈뵈",
+          "text": "왕골 받침 위에 얹을 건조망을 바꾸려고. 낡은 걸 계속 꿰매 쓰고 있었거든."
+        },
+        {
+          "speaker": "뵈뵈",
+          "text": "남쪽 성 광장에 주문해 둔 교체용 약초 건조망 두 장이 있어. 내 몫을 받아다줄래?"
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "남쪽 성 광장 · 교체용 약초 건조망 2장"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n교체용 약초 건조망 2장이 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n교체용 약초 건조망 2장"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "교체용 건조망 두 장이에요."
+        },
+        {
+          "speaker": "뵈뵈",
+          "text": "응. 여기 펼쳐놓고 크기부터 보자."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "뵈뵈가 받은 건조망 한 장을 걸고, 당신은 나머지 한 장을 빈 작업대에 펼쳐놓는다."
+        },
+        {
+          "speaker": "뵈뵈",
+          "text": "그쪽은 거기 두면 돼. 매다는 건 내가 할게."
+        },
+        {
+          "speaker": "연출",
+          "text": "뵈뵈가 망을 걸던 손을 놓고 의자에 앉는다."
+        },
+        {
+          "speaker": "뵈뵈",
+          "text": "그럼 나도 잠깐 앉을게. 네가 한쪽을 맡아주니까 손을 놓을 틈이 생기네."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "오늘은 나눠 맡겨도 되겠네",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v83_OWNER_APPROVED_v84",
+    "approvedSourceSha256": "a896e65c84dd09dab421fdbf777bcf77a6ecb04726a21eab89dc352a03a4a86d",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\third_trust_dialogue_integration_v84_20261024\\approved_third13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

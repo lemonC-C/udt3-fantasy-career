@@ -1,0 +1,84 @@
+--- v113/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ActivityDays.cs
++++ v114/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ActivityDays.cs
+@@ -13,6 +13,7 @@
+         private double activityDayLastTick = -1;
+         private GUIStyle activityDayTrack, activityDayFill;
+         private ActivitySilhouetteVisuals activitySilhouettes;
++        private ActivityIllustrationMedia activityIllustrations;
+         private readonly Dictionary<string, int> presentedActivityXp = new Dictionary<string, int>();
+         public int PresentedActivityDayNumber { get; private set; }
+         public int PresentedActivityDayCount { get; private set; }
+@@ -249,10 +250,17 @@
+         private void DrawActivitySilhouette(Rect area, PlanActivityCard activity, bool alternate)
+         {
+             EnsureActivityDayStyles();
+-            if (activitySilhouettes == null) activitySilhouettes = new ActivitySilhouetteVisuals();
+             Box(area, activityDayTrack, "ActivityDayMediaFrame");
+-            var texture = activitySilhouettes.ForActivity(activity.ActivityId.Value, alternate);
+-            if (texture != null) SceneUiDrawing.DrawTexture(area, texture, ScaleMode.ScaleToFit, "ActivityActionSilhouette");
++            if (activityIllustrations == null) activityIllustrations = new ActivityIllustrationMedia();
++            var texture = activityIllustrations.ForActivity(activity.ActivityId.Value);
++            if (texture != null)
++                SceneUiDrawing.DrawTexture(area, texture, ScaleMode.ScaleToFit, "ActivityActionIllustration");
++            else
++            {
++                if (activitySilhouettes == null) activitySilhouettes = new ActivitySilhouetteVisuals();
++                texture = activitySilhouettes.ForActivity(activity.ActivityId.Value, alternate);
++                if (texture != null) SceneUiDrawing.DrawTexture(area, texture, ScaleMode.ScaleToFit, "ActivityActionSilhouette");
++            }
+             if (Event.current.type == EventType.Repaint) LastActivityMediaRect = ScreenRect(area);
+         }
+ 
+@@ -260,6 +268,8 @@
+         {
+             activitySilhouettes?.Dispose();
+             activitySilhouettes = null;
++            activityIllustrations?.Dispose();
++            activityIllustrations = null;
+             activityDayTrack = activityDayFill = null;
+         }
+     }
+--- new/Assets/_UDT3/Scripts/UI/ActivityIllustrationMedia.cs
++++ v114/Assets/_UDT3/Scripts/UI/ActivityIllustrationMedia.cs
+@@ -0,0 +1,41 @@
++using System;
++using System.Collections.Generic;
++using UnityEngine;
++
++namespace UDT3.UI
++{
++    /// <summary>Loads activity illustrations on demand without defining a player appearance.</summary>
++    public sealed class ActivityIllustrationMedia : IDisposable
++    {
++        public const string ResourcesFolder = "ActivityIllustrations/Anonymous/";
++        private readonly Dictionary<string, Texture2D> loaded = new Dictionary<string, Texture2D>(StringComparer.Ordinal);
++        private bool disposed;
++
++        public static string ResourcePathFor(string activityId)
++        {
++            if (string.IsNullOrWhiteSpace(activityId)) return null;
++            string key = activityId.StartsWith("ACT_VISIT_", StringComparison.Ordinal) ? "ACT_VISIT_GENERIC" : activityId;
++            return ResourcesFolder + key;
++        }
++
++        public Texture2D ForActivity(string activityId)
++        {
++            if (disposed) throw new ObjectDisposedException(nameof(ActivityIllustrationMedia));
++            string path = ResourcePathFor(activityId);
++            if (path == null) return null;
++            if (!loaded.TryGetValue(path, out var texture))
++            {
++                texture = Resources.Load<Texture2D>(path);
++                loaded.Add(path, texture);
++            }
++            return texture;
++        }
++
++        public void Dispose()
++        {
++            // Imported Resources assets are shared. Release references without destroying them.
++            loaded.Clear();
++            disposed = true;
++        }
++    }
++}

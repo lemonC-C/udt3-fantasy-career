@@ -1,0 +1,28 @@
+using System;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using UDT3.UI;
+namespace UDT3.EditorTools {
+public static class DialogueBookAudit {
+public static void Execute(){
+ if(Application.companyName!="UDT3_PrologueAudit")throw new Exception("Clone only");
+ var source=Resources.Load<TextAsset>("FlowOnboarding/ChiefOnboarding");
+ var original=source.text;
+ var existing=Resources.LoadAll<DialogueSequenceManuscript>("DialogueSequences");
+ var snapshots=existing.ToDictionary(x=>x,x=>EditorJsonUtility.ToJson(x));
+ var book=DialogueBookAuthoring.Open(source);
+ int expected=DialogueBookAuthoring.Lines(source).Count(x=>DialogueSequenceAuthoring.Target(source,x.Key,out _,out _,out _)!=null);
+ if(book.entries.Length!=expected||expected<10)throw new Exception("Incomplete book");
+ if(book.entries.Select(e=>e.manuscript.targetKey).Distinct().Count()!=expected)throw new Exception("Duplicate binding");
+ foreach(var pair in snapshots)if(EditorJsonUtility.ToJson(pair.Key)!=pair.Value)throw new Exception("Owner edit changed");
+ var refs=book.entries.Select(e=>e.manuscript).ToArray();
+ var again=DialogueBookAuthoring.Open(source);
+ if(again!=book||!refs.SequenceEqual(again.entries.Select(e=>e.manuscript)))throw new Exception("Recreated references");
+ if(source.text!=original)throw new Exception("Source changed");
+ DialogueBookAuthoring.OpenContaining(refs[0]);if(Selection.activeObject!=book)throw new Exception("Legacy entry did not open book");
+ var core=AssetDatabase.LoadAssetAtPath<UDT3.Core.CoreEventDefinition>("Assets/_UDT3/Data/CoreEvents/C05_Phase7.asset");
+ var coreBook=DialogueBookAuthoring.Open(core);if(coreBook.entries.Length<5)throw new Exception("Core omitted branches");
+ var a=book.entries[0].manuscript;var b=book.entries[1].manuscript;string key=a.targetKey,anchor=a.sourceText;var pages=a.pages;var bg=a.backgrounds;var other=b.pages;DialogueBookAuthoring.Move(book,0,1);if(a.pages!=other||b.pages!=pages||b.backgrounds!=bg||a.targetKey!=key||a.sourceText!=anchor)throw new Exception("Move lost content or anchors");DialogueBookAuthoring.Move(book,1,-1);if(a.pages!=pages)throw new Exception("Move back failed");bool boundary=false;for(int i=0;i<book.entries.Length-1;i++)if(!DialogueBookAuthoring.CanMove(book,i,1))boundary=true;if(!boundary)throw new Exception("Branch boundary not protected");DialogueBookAuthoring.Open(source);if(a.pages!=pages)throw new Exception("Refresh lost order");var test=ScriptableObject.CreateInstance<DialogueSequenceManuscript>();test.omitted=true;test.pages=new[]{new PrologueScreenView.Page{text=""}};if(test.ValidationError()!=null||((PrologueManuscript)test).ValidationError()!=null)throw new Exception("Deleted blank blocks save");test.omitted=false;if(test.ValidationError()==null)throw new Exception("Active blank accepted");UnityEngine.Object.DestroyImmediate(test);Debug.Log("DELETED VALIDATION PASS");Debug.Log("DIALOGUE ORDER PASS");Debug.Log("DIALOGUE BOOK PASS | Chief all lines "+expected+" | Core lines "+coreBook.entries.Length+" | Existing owner edits preserved | Refresh idempotent | Legacy entry | Original untouched");
+ EditorApplication.Exit(0);
+}}}

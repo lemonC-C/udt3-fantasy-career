@@ -1,0 +1,14 @@
+#if UNITY_EDITOR
+using UnityEngine;
+using UnityEditor;
+using UDT3.UI;
+[DefaultExecutionOrder(32000)]public sealed class TitleTimingFrameProbe : MonoBehaviour {
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]static void Install(){if(SessionState.GetBool("UDT3.TitleTiming.active",false))FlowSession.Get().gameObject.AddComponent<TitleTimingFrameProbe>();}
+    void LateUpdate(){
+        var flow=Object.FindAnyObjectByType<FlowSceneController>();if(flow==null||!flow.IsReady)return;
+        string key="UDT3.TitleTiming.first."+flow.screen;
+        if(SessionState.GetBool(key,false))return;
+        SessionState.SetBool(key,true);SessionState.SetFloat(key+".alpha",SceneFlowCurtain.Get().Alpha);
+    }
+}
+#endif

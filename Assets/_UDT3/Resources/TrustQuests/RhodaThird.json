@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_RHODA_TRUST_03",
+  "npcId": "NPC_MUSICIAN",
+  "handoverSceneId": "DLG_MUSICIAN_TRUST_03_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "로다",
+          "text": "빌려줬던 작은 금속 종을 돌려받기로 했어. 저녁 별길의 인수처에 내 표식으로 맡겨뒀대."
+        },
+        {
+          "speaker": "로다",
+          "text": "나한테 반환할 종 세 개를 받아다줄래? 다시 소리를 맞춰보려고."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "저녁 별길 · 로다에게 반환할 작은 금속 종 3개"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n로다에게 반환할 작은 금속 종 3개가 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n로다에게 반환할 작은 금속 종 3개"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "돌려받을 금속 종 세 개, 가져왔어요."
+        },
+        {
+          "speaker": "로다",
+          "text": "응, 내 표식부터 같이 보자."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "로다가 받은 종 세 개와 표식을 확인하고, 하나를 짧게 울린 뒤 모두 덮개에 싼다."
+        },
+        {
+          "speaker": "나",
+          "text": "더 안 쳐봐요?"
+        },
+        {
+          "speaker": "로다",
+          "text": "응. 돌아온 소리는 들었으니까. 나머지는 남겨둘래."
+        },
+        {
+          "speaker": "로다",
+          "text": "잠깐 조용히 있어도 괜찮네. 네가 옆에 있으니까."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "다음 곡을 남겨두고",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v83_OWNER_APPROVED_v84",
+    "approvedSourceSha256": "a896e65c84dd09dab421fdbf777bcf77a6ecb04726a21eab89dc352a03a4a86d",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\third_trust_dialogue_integration_v84_20261024\\approved_third13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

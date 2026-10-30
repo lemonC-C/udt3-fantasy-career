@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_GAIUS_TRUST_03",
+  "npcId": "NPC_COACHMAN",
+  "handoverSceneId": "DLG_COACHMAN_TRUST_03_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "가이오",
+          "text": "결속띠를 예비로 맞춰뒀는데, 서쪽 광야의 인수처에 맡겨져 있어."
+        },
+        {
+          "speaker": "가이오",
+          "text": "내 표식이 붙은 맞춤 예비 결속띠 한 꾸러미만 받아다줄래? 수레에 둘 거야."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "서쪽 광야 · 맞춤 예비 결속띠 1꾸러미"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n맞춤 예비 결속띠 1꾸러미가 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n맞춤 예비 결속띠 1꾸러미"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "맞춤 예비 결속띠 한 꾸러미, 받아왔어요."
+        },
+        {
+          "speaker": "가이오",
+          "text": "그래. 내가 맡긴 표식과 맞춰볼게."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "가이오가 받은 꾸러미의 표식과 치수를 확인하고 수레의 예비 장비 곁에 놓는다."
+        },
+        {
+          "speaker": "가이오",
+          "text": "바로 쓸 건 내가 다시 살펴볼게. 멀쩡할 때 챙겨둬야 급할 때 덜 허둥대지."
+        },
+        {
+          "speaker": "가이오",
+          "text": "네가 이쪽을 챙겨주니까, 나도 말 쉴 자리를 먼저 볼 수 있겠네. 고맙다."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "돌아와야 할 예비 꾸러미",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v83_OWNER_APPROVED_v84",
+    "approvedSourceSha256": "a896e65c84dd09dab421fdbf777bcf77a6ecb04726a21eab89dc352a03a4a86d",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\third_trust_dialogue_integration_v84_20261024\\approved_third13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

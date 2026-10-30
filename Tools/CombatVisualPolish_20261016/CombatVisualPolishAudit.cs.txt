@@ -1,0 +1,60 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UDT3.UI;
+namespace UDT3.EditorTools
+{
+    [InitializeOnLoad] public static class CombatVisualPolishAudit
+    {
+        const string Key="UDT3.CombatPolishVisual.";
+        const string Folder="D:/unity/project/UDT3/UDT3/Tools/CombatVisualPolish_20261016/";
+        static int stage;static double readyAt,started;static string error;
+        static CombatVisualPolishAudit(){if(SessionState.GetBool(Key+"Active",false))Attach();}
+        static void Attach(){EditorApplication.update-=Tick;EditorApplication.update+=Tick;Application.logMessageReceived+=Log;}
+        static void Log(string text,string trace,LogType type){if(type==LogType.Error||type==LogType.Exception)error=text;}
+        public static void Execute(){
+            if(Application.companyName!="UDT3_PrologueAudit")throw new Exception("Isolated project required");
+            Directory.CreateDirectory(Folder+"visual");
+            SessionState.SetString(Key+"Start",AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+            for(int i=0;i<3;i++){string p=FlowSceneController.SavePath+new[]{"",".bak",".tmp"}[i];SessionState.SetBool(Key+"Had"+i,File.Exists(p));if(File.Exists(p)){File.Copy(p,Folder+"visual/before-"+i,true);File.Delete(p);}}
+            File.Copy("D:/unity/project/UDT3/UDT3/Tools/InGameSceneSplit_20261016/full-route/before-combat.json",FlowSceneController.SavePath,true);
+            SessionState.SetBool(Key+"Active",true);SessionState.SetBool(Key+"Done",false);Attach();
+            EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life));EditorSceneManager.playModeStartScene=null;EditorApplication.EnterPlaymode();
+        }
+        static void Tick(){
+            if(!SessionState.GetBool(Key+"Active",false))return;
+            if(SessionState.GetBool(Key+"Done",false)){if(!EditorApplication.isPlayingOrWillChangePlaymode)Finish();return;}
+            try{
+                if(error!=null)throw new Exception(error);
+                if(!EditorApplication.isPlaying)return;
+                if(started==0)started=EditorApplication.timeSinceStartup;
+                if(EditorApplication.timeSinceStartup-started>40)throw new Exception("Visual capture timeout");
+                Application.runInBackground=true;EditorApplication.QueuePlayerLoopUpdate();
+                var game=EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView"));game.Focus();game.Repaint();
+                var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();var combat=UnityEngine.Object.FindAnyObjectByType<DemoCombatFlow>();
+                if(flow==null||!flow.IsReady||combat?.Battle==null||combat.Battle.DrawCount<5)return;
+                if(stage==0){readyAt=EditorApplication.timeSinceStartup+.5;stage=1;return;}
+                if(EditorApplication.timeSinceStartup<readyAt)return;
+                if(stage==1){
+                    var nodes=UnityEngine.Object.FindObjectsByType<SceneUiControl>().Where(x=>x.gameObject.activeInHierarchy&&x.group.StartsWith("Combat")).ToArray();
+                    if(nodes.Length<10||nodes.Any(x=>x.gameObject.scene.path!=InGameScreenScene.ScenePath(InGameScreenKind.Combat)))throw new Exception("Combat UI routing");
+                    ScreenCapture.CaptureScreenshot(Folder+"visual/combat-menu.png");readyAt=EditorApplication.timeSinceStartup+.4;stage=2;return;
+                }
+                if(stage==2){if(!combat.Battle.OpenMemoryMenu())throw new Exception("Memory menu");readyAt=EditorApplication.timeSinceStartup+.5;stage=3;return;}
+                if(stage==3){ScreenCapture.CaptureScreenshot(Folder+"visual/combat-memory.png");readyAt=EditorApplication.timeSinceStartup+.4;stage=4;return;}
+                SessionState.SetBool(Key+"Done",true);EditorApplication.ExitPlaymode();
+            }catch(Exception e){error=e.ToString();SessionState.SetString(Key+"Error",error);SessionState.SetBool(Key+"Done",true);EditorApplication.ExitPlaymode();}
+        }
+        static void Finish(){
+            for(int i=0;i<3;i++){string p=FlowSceneController.SavePath+new[]{"",".bak",".tmp"}[i];if(File.Exists(p))File.Delete(p);if(SessionState.GetBool(Key+"Had"+i,false))File.Copy(Folder+"visual/before-"+i,p,true);}
+            string old=SessionState.GetString(Key+"Start","");EditorSceneManager.playModeStartScene=old==""?null:AssetDatabase.LoadAssetAtPath<SceneAsset>(old);
+            string failure=SessionState.GetString(Key+"Error","");File.WriteAllText(Folder+"visual/RESULT.txt",failure==""?"PASS | Actual saved combat > rendered main/menu and memory/card view, capture waits before teardown":failure);
+            SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;EditorApplication.Exit(failure==""?0:1);
+        }
+    }
+}
+#endif

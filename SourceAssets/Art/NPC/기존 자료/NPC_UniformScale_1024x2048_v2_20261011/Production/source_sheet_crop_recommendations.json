@@ -1,0 +1,247 @@
+{
+  "coordinate_system": "zero-based, left/top included, right/bottom excluded (PIL and standard rectangle crop convention)",
+  "source_root": "N:\\개인\\0게임개발\\UDT3\\Art\\NPC\\_npc_work_20261011\\source",
+  "notes": [
+    "Source alpha and RGB must be copied unchanged inside rectangles. Do not threshold alpha or remove low-opacity pixels.",
+    "Recommendations isolate substantive whole-character silhouettes at alpha >= 32. Original low-opacity background-removal residue can cross gutters; rectangular cropping alone cannot assign every alpha1 pixel to one character.",
+    "Martha has Worried then Surprised in bottom left/middle; Rhoda has Surprised then Worried.",
+    "No head/body warping: crop and apply one single uniform sXY affine plus translation to entire sprite."
+  ],
+  "sheets": [
+    {
+      "source": "Martha/Martha_01_Sheet.png",
+      "columns": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "rows": [
+        0,
+        768,
+        1536
+      ],
+      "expressions": [
+        "01_Normal",
+        "02_Happy",
+        "03_Sad",
+        "05_Worried",
+        "04_Surprised",
+        "06_Angry"
+      ],
+      "rectangles": [
+        {
+          "expression": "01_Normal",
+          "rect": [
+            0,
+            0,
+            341,
+            768
+          ]
+        },
+        {
+          "expression": "02_Happy",
+          "rect": [
+            341,
+            0,
+            683,
+            768
+          ]
+        },
+        {
+          "expression": "03_Sad",
+          "rect": [
+            683,
+            0,
+            1024,
+            768
+          ]
+        },
+        {
+          "expression": "05_Worried",
+          "rect": [
+            0,
+            768,
+            341,
+            1536
+          ]
+        },
+        {
+          "expression": "04_Surprised",
+          "rect": [
+            341,
+            768,
+            683,
+            1536
+          ]
+        },
+        {
+          "expression": "06_Angry",
+          "rect": [
+            683,
+            768,
+            1024,
+            1536
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Rhoda/Rhoda_01_Sheet.png",
+      "columns": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "rows": [
+        0,
+        778,
+        1536
+      ],
+      "expressions": [
+        "01_Normal",
+        "02_Happy",
+        "03_Sad",
+        "04_Surprised",
+        "05_Worried",
+        "06_Angry"
+      ],
+      "rectangles": [
+        {
+          "expression": "01_Normal",
+          "rect": [
+            0,
+            0,
+            341,
+            778
+          ]
+        },
+        {
+          "expression": "02_Happy",
+          "rect": [
+            341,
+            0,
+            683,
+            778
+          ]
+        },
+        {
+          "expression": "03_Sad",
+          "rect": [
+            683,
+            0,
+            1024,
+            778
+          ]
+        },
+        {
+          "expression": "04_Surprised",
+          "rect": [
+            0,
+            778,
+            341,
+            1536
+          ]
+        },
+        {
+          "expression": "05_Worried",
+          "rect": [
+            341,
+            778,
+            683,
+            1536
+          ]
+        },
+        {
+          "expression": "06_Angry",
+          "rect": [
+            683,
+            778,
+            1024,
+            1536
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Rhoda/Rhoda_02_Sheet.png",
+      "columns": [
+        0,
+        350,
+        683,
+        1024
+      ],
+      "rows": [
+        0,
+        774,
+        1536
+      ],
+      "expressions": [
+        "01_Normal",
+        "02_Happy",
+        "03_Sad",
+        "04_Surprised",
+        "05_Worried",
+        "06_Angry"
+      ],
+      "variant": "Instrument",
+      "rectangles": [
+        {
+          "expression": "01_Normal",
+          "rect": [
+            0,
+            0,
+            350,
+            774
+          ]
+        },
+        {
+          "expression": "02_Happy",
+          "rect": [
+            350,
+            0,
+            683,
+            774
+          ]
+        },
+        {
+          "expression": "03_Sad",
+          "rect": [
+            683,
+            0,
+            1024,
+            774
+          ]
+        },
+        {
+          "expression": "04_Surprised",
+          "rect": [
+            0,
+            774,
+            350,
+            1536
+          ]
+        },
+        {
+          "expression": "05_Worried",
+          "rect": [
+            350,
+            774,
+            683,
+            1536
+          ]
+        },
+        {
+          "expression": "06_Angry",
+          "rect": [
+            683,
+            774,
+            1024,
+            1536
+          ]
+        }
+      ]
+    }
+  ]
+}

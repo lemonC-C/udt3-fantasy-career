@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_COACHMAN_MICRO_02",
+  "npcId": "NPC_COACHMAN",
+  "activityId": "ACT_VISIT_COACHMAN",
+  "openingNodeId": "N_COACHMAN_MICRO_02_BODY",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_COACHMAN_FIRST_VISIT",
+  "situationTitle": "오늘은 빗소리가 더 크네",
+  "situationText": "Stage 0 이상. 수레장 지붕 아래에서 안전하게 머물 수 있는 평범한 비 오는 날.\n말·짐의 필요한 보호는 이미 끝났고, 급히 처리해야 할 운행·재난 상황은 없다.\nC01이나 과거 사고를 언급하는 장면이 아니다.",
+  "requiredVisitOrdinal": 2,
+  "nodes": [
+    {
+      "nodeId": "N_COACHMAN_MICRO_02_BODY",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "수레장 지붕에 빗방울이 두드린다. 가이오가 안쪽의 마른 자리를 가리킨다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“왔어? 이쪽으로 앉아. 여긴 비 안 들어와.”"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "두 사람이 자리를 잡는 동안 지붕을 두드리는 소리가 조금 커진다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“오늘은 저쪽이 나보다 말이 많네.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“오늘은 같이 듣는 쪽 해요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“좋지. 나도 잠깐 입 좀 쉬고.”"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오는 새 화제를 꺼내지 않는다. 두 사람은 잠시 빗소리를 듣는다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceSha256": "f6b2b3afb49a2ff9cae3d10dd2be4fe39e37b541eaf596d5d8db99624b564d7e",
+    "scope": "Stage0-and-above base take only; explicit situation test; no automatic weather, rewards or relationship promotion",
+    "newStableIds": 0
+  },
+  "allowHigherStages": true
+}

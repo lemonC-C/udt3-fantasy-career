@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_INNKEEPER_STAGE0_ROUTINE_A",
+  "npcId": "NPC_INNKEEPER",
+  "activityId": "ACT_VISIT_INNKEEPER",
+  "openingNodeId": "N_INNKEEPER_STAGE0_ROUTINE_A_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_INNKEEPER_FIRST_VISIT",
+  "situationTitle": "식탁 사이의 길",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n마르다가 식탁 하나를 조금 옮긴다.\n의자는 다 들어가는데 사람이 지나갈 데가 없었네.\n빈틈도 자리야.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_A_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "마르다가 식탁 하나를 조금 옮긴다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "의자는 다 들어가는데 사람이 지나갈 데가 없었네."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "빈틈도 자리야."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_A_CHOICE"
+    },
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_A_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_INNKEEPER_STAGE0_ROUTINE_A_OPTION_01",
+          "text": "이제 그릇 들고 지나가기 편하겠어요.",
+          "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_A_REPLY_01"
+        },
+        {
+          "choiceId": "CH_INNKEEPER_STAGE0_ROUTINE_A_OPTION_02",
+          "text": "테이블은 자주 옮기세요?",
+          "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_A_REPLY_02"
+        },
+        {
+          "choiceId": "CH_INNKEEPER_STAGE0_ROUTINE_A_OPTION_03",
+          "text": "저쪽 작은 자리가 좋아 보여요.",
+          "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_A_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_A_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "이제 그릇 들고 지나가기 편하겠어요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "응. 누구든 몸을 옆으로 접고 지나가진 않아도 되겠지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "나도 덜 부딪히고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_A_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "테이블은 자주 옮기세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "손님 수하고 짐이 다르니까."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "여관이 매일 같은 모양일 필요는 없더라."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_A_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "저쪽 작은 자리가 좋아 보여요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "혼자 앉기에도 괜찮지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_INNKEEPER",
+          "speakerLabel": "마르다",
+          "text": "큰 식탁에 다 모여야 편한 건 아니니까."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_INNKEEPER_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_INNKEEPER_STAGE0_ROUTINE_A_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "마르다가 통로를 한 번 걸어본다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "MARTHA-S0A",
+    "sourceTextSha256": "87ca9ca489cd2747a127fedecc291f3484e1e4f446ea3ffee5fd1b10b7689887",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "runs": [
+    {
+      "log": "native-scene-01.log",
+      "category": "audit path error",
+      "reason": "Temporary test used underscore rather than dot for ReleaseReference catalog; production asset exists at dot path."
+    },
+    {
+      "log": "native-scene-02.log",
+      "category": "audit sampling window",
+      "reason": "Freezing elapsed .759 before OnGUI left only 1ms to .76 exit callback threshold; crossing between EditorUpdate and rendering is expected. Production opaque-black repaint guard was present; next run samples .65 safely and verifies last reported opaque black=1 before completed callback."
+    },
+    {
+      "log": "native-scene-03.log",
+      "category": "audit cursor freshness",
+      "reason": "Core silent node advanced between complete-text preparation and the next action. Production correctly blocked incomplete new dialogue. Next run rechecks completion immediately before every action and selects actual NPC background through FlowScenePresentation.Present."
+    }
+  ]
+}

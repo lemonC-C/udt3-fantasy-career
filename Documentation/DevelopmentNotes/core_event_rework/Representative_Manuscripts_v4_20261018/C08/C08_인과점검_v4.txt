@@ -1,0 +1,535 @@
+﻿C08 《전해지지 못한 편지》 대표 원고 재검토본 v4 / 2026-10-18
+REVIEW_NOT_APPLIED — 사용자 전문 미승인·Unity 미적용·새 보상 수치 미채택
+표시 단위마다 한 나레이션 또는 한 화자의 한 대사. 로컬 ID는 런타임 영구 ID가 아니다.
+
+
+표시 원고 인과 점검 — 14경로 전부. 자료 요구를 이미 구현된 그림으로 세지 않는다.
+
+검수 범위 | 발견을 낳은 현재 작업 / 인물 반응과 안전한 읽기 / 남은 말과 빈칸 / 선택 목적 / 방법의 실제 수행 / 능력의 상태 변화 / 결과·마무리 / 후속 인지
+
+{
+  "routeCount": 14,
+  "responsibilityCount": 4,
+  "methodCount": 8,
+  "directAbilityChoices": 3,
+  "choiceNodes": 8,
+  "choiceOptions": 18,
+  "revisedNodes": 9,
+  "addedNodes": 2,
+  "unchangedNodes": 46,
+  "averageBeforeReadingScreens": 13.21,
+  "averageAfterReadingScreens": 14.36,
+  "averageBeforeBodyCharacters": 477.71,
+  "averageAfterBodyCharacters": 630,
+  "metricsPurpose": "누락 복원에 따른 변화 기록이다. 분량 증가·감소를 품질·재미·플레이 시간으로 판정하지 않는다."
+}
+
+A_E_BASE
+
+발견·읽기 | OPEN_FIND → OPEN_SCOPE → OPEN_READ_STATE
+
+남음·모름 | READ_LETTER → READ_ENVELOPE → OPEN_UNKNOWN
+
+선택 이유 | OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.
+
+방법 수행 | A_E_3 → A_E_2 → A_E_1
+
+능력 수행 | 별도 능력 조건 없음
+
+결과·마무리 | A_HANDOFF_MOVE → A_HANDOFF_PLAYER → A_HANDOFF_HELPER → A_RESULT → CLOSE_BARUCH → CLOSE_TABLE
+
+후속 인지 | A_BASE / 바룩은 사본 제작을 함께 확인했고, 도우미의 실제 인계는 A_RESULT의 귀환 보고로 안다. 도우미는 실제 내민 사본과 출처 설명만 안다.
+
+표시 원고 읽기 | 표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증.
+
+A_I_BASE
+
+발견·읽기 | OPEN_FIND → OPEN_SCOPE → OPEN_READ_STATE
+
+남음·모름 | READ_LETTER → READ_ENVELOPE → OPEN_UNKNOWN
+
+선택 이유 | OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.
+
+방법 수행 | A_I_1 → A_I_2
+
+능력 수행 | 별도 능력 조건 없음
+
+결과·마무리 | A_HANDOFF_MOVE → A_HANDOFF_PLAYER → A_HANDOFF_HELPER → A_RESULT → CLOSE_BARUCH → CLOSE_TABLE
+
+후속 인지 | A_BASE / 바룩은 사본 제작을 함께 확인했고, 도우미의 실제 인계는 A_RESULT의 귀환 보고로 안다. 도우미는 실제 내민 사본과 출처 설명만 안다.
+
+표시 원고 읽기 | 표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증.
+
+B_E_BASE
+
+발견·읽기 | OPEN_FIND → OPEN_SCOPE → OPEN_READ_STATE
+
+남음·모름 | READ_LETTER → READ_ENVELOPE → OPEN_UNKNOWN
+
+선택 이유 | OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.
+
+방법 수행 | B_E_1 → B_E_2 → B_BASE_STATE
+
+능력 수행 | B_ABILITY_1
+
+결과·마무리 | B_RESULT_BASE → CLOSE_BARUCH → CLOSE_TABLE
+
+후속 인지 | B_BASE / 바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.
+
+표시 원고 읽기 | 표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증.
+
+B_E_BASIC
+
+발견·읽기 | OPEN_FIND → OPEN_SCOPE → OPEN_READ_STATE
+
+남음·모름 | READ_LETTER → READ_ENVELOPE → OPEN_UNKNOWN
+
+선택 이유 | OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.
+
+방법 수행 | B_E_1 → B_E_2 → B_BASE_STATE
+
+능력 수행 | B_ABILITY_1 → B_USE_30 → B_30_RESPONSE → B_ABILITY_2
+
+결과·마무리 | B_RESULT_BASIC → CLOSE_BARUCH → CLOSE_TABLE
+
+후속 인지 | B_BASIC / 바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.
+
+표시 원고 읽기 | 표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증.
+
+B_E_DEEP
+
+발견·읽기 | OPEN_FIND → OPEN_SCOPE → OPEN_READ_STATE
+
+남음·모름 | READ_LETTER → READ_ENVELOPE → OPEN_UNKNOWN
+
+선택 이유 | OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.
+
+방법 수행 | B_E_1 → B_E_2 → B_BASE_STATE
+
+능력 수행 | B_ABILITY_1 → B_USE_30 → B_30_RESPONSE → B_ABILITY_2 → B_USE_42
+
+결과·마무리 | B_RESULT_DEEP → CLOSE_BARUCH → CLOSE_TABLE
+
+후속 인지 | B_DEEP / 바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.
+
+표시 원고 읽기 | 표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증.
+
+B_I_BASE
+
+발견·읽기 | OPEN_FIND → OPEN_SCOPE → OPEN_READ_STATE
+
+남음·모름 | READ_LETTER → READ_ENVELOPE → OPEN_UNKNOWN
+
+선택 이유 | OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.
+
+방법 수행 | B_I_1 → B_BASE_STATE
+
+능력 수행 | B_ABILITY_1
+
+결과·마무리 | B_RESULT_BASE → CLOSE_BARUCH → CLOSE_TABLE
+
+후속 인지 | B_BASE / 바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.
+
+표시 원고 읽기 | 표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증.
+
+B_I_BASIC
+
+발견·읽기 | OPEN_FIND → OPEN_SCOPE → OPEN_READ_STATE
+
+남음·모름 | READ_LETTER → READ_ENVELOPE → OPEN_UNKNOWN
+
+선택 이유 | OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.
+
+방법 수행 | B_I_1 → B_BASE_STATE
+
+능력 수행 | B_ABILITY_1 → B_USE_30 → B_30_RESPONSE → B_ABILITY_2
+
+결과·마무리 | B_RESULT_BASIC → CLOSE_BARUCH → CLOSE_TABLE
+
+후속 인지 | B_BASIC / 바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.
+
+표시 원고 읽기 | 표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증.
+
+B_I_DEEP
+
+발견·읽기 | OPEN_FIND → OPEN_SCOPE → OPEN_READ_STATE
+
+남음·모름 | READ_LETTER → READ_ENVELOPE → OPEN_UNKNOWN
+
+선택 이유 | OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.
+
+방법 수행 | B_I_1 → B_BASE_STATE
+
+능력 수행 | B_ABILITY_1 → B_USE_30 → B_30_RESPONSE → B_ABILITY_2 → B_USE_42
+
+결과·마무리 | B_RESULT_DEEP → CLOSE_BARUCH → CLOSE_TABLE
+
+후속 인지 | B_DEEP / 바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.
+
+표시 원고 읽기 | 표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증.
+
+C_E_BASE
+
+발견·읽기 | OPEN_FIND → OPEN_SCOPE → OPEN_READ_STATE
+
+남음·모름 | READ_LETTER → READ_ENVELOPE → OPEN_UNKNOWN
+
+선택 이유 | OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.
+
+방법 수행 | C_E_DRAFT → C_E_FEEDBACK → C_E_FINAL → C_E_RESPONSE
+
+능력 수행 | 별도 능력 조건 없음
+
+결과·마무리 | C_RESULT → CLOSE_BARUCH → CLOSE_TABLE
+
+후속 인지 | C_E_BASE / 바룩은 이 방법에서 실제 들은 가사와 반응만 안다. 다른 방법의 가사나 노래를 미참석 NPC가 들었다고 쓰지 않는다.
+
+표시 원고 읽기 | 표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증.
+
+C_I_BASE
+
+발견·읽기 | OPEN_FIND → OPEN_SCOPE → OPEN_READ_STATE
+
+남음·모름 | READ_LETTER → READ_ENVELOPE → OPEN_UNKNOWN
+
+선택 이유 | OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.
+
+방법 수행 | C_I_PREPARE → C_I_FINAL → C_I_RESPONSE
+
+능력 수행 | 별도 능력 조건 없음
+
+결과·마무리 | C_RESULT → CLOSE_BARUCH → CLOSE_TABLE
+
+후속 인지 | C_I_BASE / 바룩은 이 방법에서 실제 들은 가사와 반응만 안다. 다른 방법의 가사나 노래를 미참석 NPC가 들었다고 쓰지 않는다.
+
+표시 원고 읽기 | 표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증.
+
+D_E_BASE
+
+발견·읽기 | OPEN_FIND → OPEN_SCOPE → OPEN_READ_STATE
+
+남음·모름 | READ_LETTER → READ_ENVELOPE → OPEN_UNKNOWN
+
+선택 이유 | OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.
+
+방법 수행 | D_E_1 → D_E_2 → D_E_3 → D_BASE_STATE
+
+능력 수행 | D_ABILITY
+
+결과·마무리 | D_RESULT_BASE → CLOSE_BARUCH → CLOSE_TABLE
+
+후속 인지 | D_BASE / 바룩과 받은 이력/모르는 작성·절단 시점을 나눴다. 지식30 사용 때만 안내·표기 대조와 계통 표시를 함께 알아 두 기록을 따로 세지 않는 후속으로 잇는다.
+
+표시 원고 읽기 | 표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증.
+
+D_E_BASIC
+
+발견·읽기 | OPEN_FIND → OPEN_SCOPE → OPEN_READ_STATE
+
+남음·모름 | READ_LETTER → READ_ENVELOPE → OPEN_UNKNOWN
+
+선택 이유 | OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.
+
+방법 수행 | D_E_1 → D_E_2 → D_E_3 → D_BASE_STATE
+
+능력 수행 | D_ABILITY → D_USE_30
+
+결과·마무리 | D_RESULT_BASIC → CLOSE_BARUCH → CLOSE_TABLE
+
+후속 인지 | D_BASIC / 바룩과 받은 이력/모르는 작성·절단 시점을 나눴다. 지식30 사용 때만 안내·표기 대조와 계통 표시를 함께 알아 두 기록을 따로 세지 않는 후속으로 잇는다.
+
+표시 원고 읽기 | 표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증.
+
+D_I_BASE
+
+발견·읽기 | OPEN_FIND → OPEN_SCOPE → OPEN_READ_STATE
+
+남음·모름 | READ_LETTER → READ_ENVELOPE → OPEN_UNKNOWN
+
+선택 이유 | OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.
+
+방법 수행 | D_I_1 → D_I_2 → D_I_3 → D_BASE_STATE
+
+능력 수행 | D_ABILITY
+
+결과·마무리 | D_RESULT_BASE → CLOSE_BARUCH → CLOSE_TABLE
+
+후속 인지 | D_BASE / 바룩과 받은 이력/모르는 작성·절단 시점을 나눴다. 지식30 사용 때만 안내·표기 대조와 계통 표시를 함께 알아 두 기록을 따로 세지 않는 후속으로 잇는다.
+
+표시 원고 읽기 | 표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증.
+
+D_I_BASIC
+
+발견·읽기 | OPEN_FIND → OPEN_SCOPE → OPEN_READ_STATE
+
+남음·모름 | READ_LETTER → READ_ENVELOPE → OPEN_UNKNOWN
+
+선택 이유 | OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.
+
+방법 수행 | D_I_1 → D_I_2 → D_I_3 → D_BASE_STATE
+
+능력 수행 | D_ABILITY → D_USE_30
+
+결과·마무리 | D_RESULT_BASIC → CLOSE_BARUCH → CLOSE_TABLE
+
+후속 인지 | D_BASIC / 바룩과 받은 이력/모르는 작성·절단 시점을 나눴다. 지식30 사용 때만 안내·표기 대조와 계통 표시를 함께 알아 두 기록을 따로 세지 않는 후속으로 잇는다.
+
+표시 원고 읽기 | 표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증.
+
+자동 교차검사
+
+True | v3 data schema retained
+
+True | 14 same route IDs choices and minimumStats
+
+True | all eight choices and all options exact
+
+True | canonical quotes exact
+
+True | protected quote READ_LETTER
+
+True | protected quote READ_ENVELOPE
+
+True | protected quote C_E_DRAFT
+
+True | protected quote C_E_FINAL
+
+True | protected quote C_I_FINAL
+
+True | protected quote C_E_FEEDBACK
+
+True | protected quote C_E_RESPONSE
+
+True | protected quote C_I_RESPONSE
+
+True | callbacks exact and conditions retained
+
+True | CB4 matches released source
+
+True | policy retained methods
+
+True | policy retained ability
+
+True | policy retained disclosure
+
+True | policy retained reward
+
+True | policy retained followup
+
+True | policy retained screenPolicy
+
+True | policy retained retiredEditorialNodes
+
+True | protected common close status retained
+
+True | all unmodified nodes exact with reasons
+
+True | all nodes used and local references valid
+
+True | no Roda or new expedition facts in edited text
+
+True | A_E_BASE unique valid screens
+
+True | A_E_BASE common discovery actual reading then choice
+
+True | A_E_BASE causal stages cover only chosen work
+
+True | A_E_BASE narration isolated one speaker speech
+
+True | A_E_BASE callback actually eligible
+
+True | A_E_BASE movement receipt report ordered
+
+True | A_E_BASE E during I after preserved
+
+True | A_I_BASE unique valid screens
+
+True | A_I_BASE common discovery actual reading then choice
+
+True | A_I_BASE causal stages cover only chosen work
+
+True | A_I_BASE narration isolated one speaker speech
+
+True | A_I_BASE callback actually eligible
+
+True | A_I_BASE movement receipt report ordered
+
+True | A_I_BASE E during I after preserved
+
+True | B_E_BASE unique valid screens
+
+True | B_E_BASE common discovery actual reading then choice
+
+True | B_E_BASE causal stages cover only chosen work
+
+True | B_E_BASE narration isolated one speaker speech
+
+True | B_E_BASE callback actually eligible
+
+True | B_E_BASE base before optional use
+
+True | B_E_BASE direct 30 then42 only
+
+True | B_E_BASIC unique valid screens
+
+True | B_E_BASIC common discovery actual reading then choice
+
+True | B_E_BASIC causal stages cover only chosen work
+
+True | B_E_BASIC narration isolated one speaker speech
+
+True | B_E_BASIC callback actually eligible
+
+True | B_E_BASIC base before optional use
+
+True | B_E_BASIC direct 30 then42 only
+
+True | B_E_DEEP unique valid screens
+
+True | B_E_DEEP common discovery actual reading then choice
+
+True | B_E_DEEP causal stages cover only chosen work
+
+True | B_E_DEEP narration isolated one speaker speech
+
+True | B_E_DEEP callback actually eligible
+
+True | B_E_DEEP base before optional use
+
+True | B_E_DEEP direct 30 then42 only
+
+True | B_I_BASE unique valid screens
+
+True | B_I_BASE common discovery actual reading then choice
+
+True | B_I_BASE causal stages cover only chosen work
+
+True | B_I_BASE narration isolated one speaker speech
+
+True | B_I_BASE callback actually eligible
+
+True | B_I_BASE base before optional use
+
+True | B_I_BASE direct 30 then42 only
+
+True | B_I_BASIC unique valid screens
+
+True | B_I_BASIC common discovery actual reading then choice
+
+True | B_I_BASIC causal stages cover only chosen work
+
+True | B_I_BASIC narration isolated one speaker speech
+
+True | B_I_BASIC callback actually eligible
+
+True | B_I_BASIC base before optional use
+
+True | B_I_BASIC direct 30 then42 only
+
+True | B_I_DEEP unique valid screens
+
+True | B_I_DEEP common discovery actual reading then choice
+
+True | B_I_DEEP causal stages cover only chosen work
+
+True | B_I_DEEP narration isolated one speaker speech
+
+True | B_I_DEEP callback actually eligible
+
+True | B_I_DEEP base before optional use
+
+True | B_I_DEEP direct 30 then42 only
+
+True | C_E_BASE unique valid screens
+
+True | C_E_BASE common discovery actual reading then choice
+
+True | C_E_BASE causal stages cover only chosen work
+
+True | C_E_BASE narration isolated one speaker speech
+
+True | C_E_BASE callback actually eligible
+
+True | C_E_BASE song draft feedback final actually ordered
+
+True | C_I_BASE unique valid screens
+
+True | C_I_BASE common discovery actual reading then choice
+
+True | C_I_BASE causal stages cover only chosen work
+
+True | C_I_BASE narration isolated one speaker speech
+
+True | C_I_BASE callback actually eligible
+
+True | C_I_BASE song draft feedback final actually ordered
+
+True | D_E_BASE unique valid screens
+
+True | D_E_BASE common discovery actual reading then choice
+
+True | D_E_BASE causal stages cover only chosen work
+
+True | D_E_BASE narration isolated one speaker speech
+
+True | D_E_BASE callback actually eligible
+
+True | D_E_BASE sheet before second list and comparison
+
+True | D_E_BASE unknown relation only resolved after direct use
+
+True | D_E_BASIC unique valid screens
+
+True | D_E_BASIC common discovery actual reading then choice
+
+True | D_E_BASIC causal stages cover only chosen work
+
+True | D_E_BASIC narration isolated one speaker speech
+
+True | D_E_BASIC callback actually eligible
+
+True | D_E_BASIC sheet before second list and comparison
+
+True | D_E_BASIC unknown relation only resolved after direct use
+
+True | D_I_BASE unique valid screens
+
+True | D_I_BASE common discovery actual reading then choice
+
+True | D_I_BASE causal stages cover only chosen work
+
+True | D_I_BASE narration isolated one speaker speech
+
+True | D_I_BASE callback actually eligible
+
+True | D_I_BASE sheet before second list and comparison
+
+True | D_I_BASE unknown relation only resolved after direct use
+
+True | D_I_BASIC unique valid screens
+
+True | D_I_BASIC common discovery actual reading then choice
+
+True | D_I_BASIC causal stages cover only chosen work
+
+True | D_I_BASIC narration isolated one speaker speech
+
+True | D_I_BASIC callback actually eligible
+
+True | D_I_BASIC sheet before second list and comparison
+
+True | D_I_BASIC unknown relation only resolved after direct use
+
+True | sources unchanged before rendering
+
+한계
+
+A/B/D의 E/I 차이는 작업 중 교환과 완성 후 대조의 차이다. 실제 선택 이유·재미·심리 분류 타당성은 미검증이다.
+
+목록의 정확 표기 기호와 안내 문면은 원자료 현물이 확정돼 있지 않다. 표시 원고에는 대조 행위와 해석 근거를 쓰되, 실제 자료 그림이 검증됐다고 주장하지 않는다.
+
+재주30/42·지식30의 정상 육성 도달 및 실제 플레이는 미검증이다.
+
+공통 끝 바룩 문구는 v3의 출처 상태를 그대로 보존한 이전 REVIEW 재사용이다. 신규 연결문과 전체 v4는 사용자 미승인 REVIEW이다.
+
+작성자·사과 대상·절단 원인에 관한 작가용 설정 충돌은 그대로 보류한다. 공개 원고에서 어느 후보도 확정하지 않았다.

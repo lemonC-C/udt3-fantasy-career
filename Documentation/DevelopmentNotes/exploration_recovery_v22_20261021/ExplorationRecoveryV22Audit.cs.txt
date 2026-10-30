@@ -1,0 +1,200 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
+using UnityEditor;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+using UDT3.DebugTools;
+
+namespace UDT3.EditorTools
+{
+    // API/host audit only. Rendering receipts are never fabricated to claim native UI coverage.
+    public static class ExplorationRecoveryV22Audit
+    {
+        const string Clone="D:/Temp/UDT3TrustQuestAudit_20261020",Product="ExplorationRecoveryV2220261021";
+        const string Input="N:/개인/0게임개발/UDT3/output/exploration_recovery_v22_20261021";
+        const string Npc="NPC_INNKEEPER";
+        static readonly BindingFlags Instance=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
+        static readonly BindingFlags Static=BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic;
+        static readonly string[] Stats={"STAT_STAMINA","STAT_KNOWLEDGE","STAT_AGILITY","STAT_CRAFT","STAT_OBSERVATION","STAT_EMPATHY","STAT_LEADERSHIP","STAT_CREATIVITY","STAT_INTUITION"};
+        static readonly List<CaseResult> cases=new List<CaseResult>();static readonly List<Boundary> boundaries=new List<Boundary>();
+        static ActivityPlanCatalog catalog;static LifeResourceDefinition costs;static string evidence;static int assertions,dumps,priorAssertions,normalizations;
+        public static string LastReportPath {get;private set;}
+        [Serializable] sealed class CaseResult {public string name,error;public bool passed;public int assertions;}
+        [Serializable] sealed class Boundary {public string name,file,sha256,phase,runId;public int half,sourceHalf,slot,cursor,stock,collected,affinity,gains,xp,skipped;public bool pending,settled;}
+        [Serializable] sealed class Report {public string status,scope,company,product,project,unityVersion,evidencePath,checkpointContract;public int assertions,priorAssertions,passed,failed,normalizations;public bool productionEditorUsed,userSaveAccess,renderedPlaythrough,pointerInputUsed;public CaseResult[] cases;public Boundary[] boundaries;}
+        [Serializable] sealed class DoubleProbe {public double value;}
+        [Serializable] sealed class RawFields {public int phase,schemaVersion;}
+        sealed class Host:IDisposable {
+            public GameObject go;public HalfMonthPlanPlayTest ui;public RunState run=>ui.LifeRunState;public HalfMonthXpProgression life=>ui.Progression;
+            public void Dispose(){if(go!=null)UnityEngine.Object.DestroyImmediate(go);}
+        }
+        public static bool Run()
+        {
+            string project=Path.GetFullPath(Directory.GetParent(Application.dataPath).FullName).Replace('\\','/').TrimEnd('/');
+            if(project!=Clone||Application.isPlaying||!Application.isBatchMode||Application.companyName!="UDT3_AutomatedAudit"||Application.productName!=Product)
+                throw new InvalidOperationException("Exact disposable clone, QA identity and edit/batch mode required.");
+            catalog=AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");
+            costs=AssetDatabase.LoadAssetAtPath<LifeResourceDefinition>("Assets/_UDT3/Data/System/LifeResources_Prototype.asset");
+            if(catalog==null||costs==null)throw new InvalidOperationException("Real catalog/resources missing.");
+            evidence=Path.Combine(Application.persistentDataPath,"V22",Guid.NewGuid().ToString("N").Substring(0,8));
+            if(Directory.Exists(evidence))throw new IOException("Refusing to overwrite old audit output.");Directory.CreateDirectory(evidence);
+            LastReportPath=Path.Combine(evidence,"report.json");cases.Clear();boundaries.Clear();assertions=dumps=priorAssertions=normalizations=0;
+            Case("append_only_phases_outer23_and_unchanged_approved_recovery_text",Contract);
+            Case("actual_e2_seed3_slot0_faint_owner_settles5xp_stock1_then_notice",OwnerStartsRecovery);
+            Case("domain_stage_roundtrips_affinity_once_ack_then_owner_skip3_once",StagesAndCalendar);
+            Case("each_recovery_phase_restores_owner_and_blocks_unpresented_input",ResumeAndLocks);
+            Case("pending_affinity_fifo_and_other_notices_not_consumed",Fifo);
+            Case("marda100_actual_delta0_does_not_deadlock",AtMaximum);
+            Case("zero_halfup_entry_faint_uses_same_recovery_not_a_fake_battle",ZeroEntry);
+            Case("already_settled_previous_half_has_no_retroactive_recovery",NoRetroactive);
+            Case("strict_recovery_stage_receipt_owner_and_settlement_validation",StrictStages);
+            Case("real_owner_failed_calendar_checkpoint_blocks_and_retries_once",SaveFailure);
+            Case("genuine_c01_three_recovery_checkpoints_shared_flow_regression",C01Regression);
+            Case("v21_representative_multi_battle_matching_legacy_and_genuine_regression",PriorRegression);
+            int failed=0;foreach(var item in cases)if(!item.passed)failed++;
+            var report=new Report{status=failed==0?"PASS":"FAIL",company=Application.companyName,product=Application.productName,project=project,unityVersion=Application.unityVersion,
+                evidencePath=evidence,assertions=assertions,priorAssertions=priorAssertions,passed=cases.Count-failed,failed=failed,normalizations=normalizations,cases=cases.ToArray(),boundaries=boundaries.ToArray(),
+                productionEditorUsed=false,userSaveAccess=false,renderedPlaythrough=false,pointerInputUsed=false,
+                checkpointContract="Only exploration.elapsedHours single token may differ; other JSON bytes exact, finite difference<=1e-9 and standalone JsonUtility probe same copied bits. Original v21 byte failures stay preserved.",
+                scope="Declared Current/seed3/all10/E2 fixture started by real owner calendar slot0=96h; engine combat and owner pickup/partialXP/RecoveryNotice, domain notice/dialogue/receipt APIs, real owner final skip/save. Batch does NOT fake Repaint/typewriter/pointer receipts. Genuine C01 and previous-format QA copies are read-only. Does not claim native UI, natural upbringing or 39 quests/14 regions."};
+            File.WriteAllText(LastReportPath,JsonUtility.ToJson(report,true),new UTF8Encoding(false));
+            Debug.Log("[UDT3] V22 EXPLORATION RECOVERY "+report.status+" | "+LastReportPath+" | Groups:"+cases.Count+" | Assertions:"+assertions+" | Prior:"+priorAssertions+" | Failed:"+failed);return failed==0;
+        }
+        static void Case(string name,Action body){int before=assertions;var result=new CaseResult{name=name};try{body();result.passed=true;Debug.Log("[UDT3] V22 CASE PASS | "+name);}catch(Exception e){while(e is TargetInvocationException&&e.InnerException!=null)e=e.InnerException;result.error=e.ToString();Debug.LogError("[UDT3] V22 CASE FAIL | "+name+" | "+e);}result.assertions=assertions-before;cases.Add(result);}
+        static void Check(bool okay,string reason){assertions++;if(!okay)throw new InvalidOperationException(reason);}
+        static void Field(object obj,string name,object value){(obj.GetType().GetField(name,Instance)??throw new MissingFieldException(name)).SetValue(obj,value);}
+        static object Invoke(object obj,string name,params object[] args)=>(obj.GetType().GetMethod(name,Instance)??throw new MissingMethodException(name)).Invoke(obj,args);
+        static string Hash(byte[] bytes){using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();}
+        static string Json(RunState run){Check(RunStateJsonSerializer.TrySerialize(run,out var json),"Valid checkpoint failed serialization.");return json;}
+        static string Mask(string json,RunState run){string payload=JsonUtility.ToJson(run.ExplorationProgress);int at=json.IndexOf(payload,StringComparison.Ordinal);Check(at>=0&&at==json.LastIndexOf(payload,StringComparison.Ordinal),"Unique exploration payload required.");var rx=new Regex("\"elapsedHours\":-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?");Check(rx.Matches(payload).Count==1,"Unique exploration time token required.");return json.Substring(0,at)+rx.Replace(payload,"\"elapsedHours\":0",1)+json.Substring(at+payload.Length);}
+        static RunState Copy(RunState run){string before=Json(run);Check(RunStateJsonSerializer.TryDeserialize(before,out var copy)&&copy.TryUpgradeLegacyVersion(),"Valid save replay failed.");string after=Json(copy);if(before!=after){double a=run.ExplorationProgress.ElapsedHours,b=copy.ExplorationProgress.ElapsedHours;var probe=JsonUtility.FromJson<DoubleProbe>(JsonUtility.ToJson(new DoubleProbe{value=a}));Check(!double.IsNaN(a)&&!double.IsInfinity(a)&&!double.IsNaN(b)&&!double.IsInfinity(b)&&Math.Abs(a-b)<=1e-9&&Mask(before,run)==Mask(after,copy)&&BitConverter.DoubleToInt64Bits(probe.value)==BitConverter.DoubleToInt64Bits(b),"Save changed beyond isolated Unity double normalization.");string stem=Path.Combine(evidence,"n"+(++normalizations).ToString("D3"));File.WriteAllText(stem+"a.json",before);File.WriteAllText(stem+"b.json",after);}return copy;}
+        static string StatsSignature(RunState run){var parts=new List<string>();foreach(string id in Stats){Check(run.PlayerState.TryGetStatProgress(id,out int value,out int xp),"Canonical stat missing.");parts.Add(id+":"+value+":"+xp);}return string.Join("|",parts);}
+        static Host Bind(RunState run,bool persist=true)
+        {
+            Check(HalfMonthXpProgression.TryRestore(new LifeCalendar(3,5,4),run.PlayerState,catalog.IsKnownActivity,id=>ProgressionActivityRules.ResolveGrowth(catalog.FindCard(id),run.PlayerState.GrowthProfile),StatXpOverflowPolicy.Discard,run.LifeProgress,costs.CreatePolicy(),id=>costs.Resolve(catalog,id),out var life,out var reason,LifeResourceCheckpoint.AllowsCoreResourceChanges(run,run.LifeProgress)),"Actual life restore failed: "+reason);
+            var go=new GameObject("@owned/v22-recovery");go.SetActive(false);var ui=go.AddComponent<HalfMonthPlanPlayTest>();
+            Field(ui,"catalog",catalog);Field(ui,"resourceDefinition",costs);Field(ui,"configuredResources",costs.CreatePolicy());Field(ui,"progression",life);Field(ui,"lifeRunState",run);Field(ui,"persistLifeProgress",persist);Field(ui,"requireChiefOnboarding",false);Field(ui,"currentScreen",PlanScreen.Exploration);
+            Field(ui,"lifeSaveFileName","v22_"+Guid.NewGuid().ToString("N").Substring(0,8)+".json");
+            Check(!File.Exists(ui.LifeSavePath)&&!Directory.Exists(ui.LifeSavePath),"Refusing existing QA host checkpoint target.");
+            return new Host{go=go,ui=ui};
+        }
+        static Host Fresh(int affinity=0,bool zeroEntry=false,bool pendingQuest=false)
+        {
+            var run=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00");Check(run.TryInitializeProgressionProfile(ProgressionProfiles.Current),"Fresh Current initialization failed.");Field(run,"runId","OWNED_V22_"+Guid.NewGuid().ToString("N"));Field(run,"runSeed",3);
+            if(affinity>0)Check(run.RelationStates.GetOrCreate(Npc).TryAddFamiliarity(affinity,0),"Declared initial affinity boundary failed.");
+            if(pendingQuest)Check(run.RelationStates.GetOrCreate("NPC_COACHMAN").TryAddFamiliarity(30,0),"Declared initial approved Gaius1 arrival boundary failed.");
+            var life=new HalfMonthXpProgression(new LifeCalendar(3,5,4),run.PlayerState,catalog.IsKnownActivity,id=>ProgressionActivityRules.ResolveGrowth(catalog.FindCard(id),run.PlayerState.GrowthProfile),StatXpOverflowPolicy.Discard,costs.CreatePolicy(),id=>costs.Resolve(catalog,id));
+            for(int slot=0;slot<4;slot++)Check(life.Plan.TrySetSlot(slot,slot==0?ExplorationSlotSession.ActivityId:"ACT_REST_HOME",out _),"Initial fixture plan failed.");run.SetLifeProgress(life.CaptureState(),0,false);
+            Check(TrustQuestService.TrySetExplorationTarget(run,0,"E2",out _)&&life.TryConfirmPlan(out _),"Initial target/confirmation failed.");run.SetLifeProgress(life.CaptureState(),0,false);
+            var host=Bind(run);Check(host.ui.ActivitySlotDurationHours(0)==96&&host.ui.ApplySlotXp(0)&&run.ExplorationProgress.TotalHours==96,"Actual owner did not start its four-day slot.");
+            if(zeroEntry){ // Explicit initial boundary fixture BEFORE any movement/decision; not a natural reachability claim.
+                Field(run.ExplorationProgress,"marginTenths",4);Field(run.ExplorationProgress,"encounters",1);Field(run.ExplorationProgress,"phase",ExplorationPhase.Encounter);
+                Check(ExplorationProgressState.Validate(run),"Declared zero-entry boundary invalid.");
+            }
+            return host;
+        }
+        static void DriveFaint(Host h)
+        {
+            int guard=10000;while(h.run.ExplorationProgress.IsActive&&--guard>0){var s=h.run.ExplorationProgress;
+                if(s.Phase==ExplorationPhase.Moving)Check(h.ui.AdvanceExplorationActivity(),"Actual owner movement/pickup failed.");
+                else if(s.EncounterPending)Check(h.ui.ChooseExplorationEncounter(true),"Actual owner battle entry failed.");
+                else if(s.InCombat){Check(ExplorationSlotSession.RestoreCombat(h.run,out var b,out _),"Actual battle replay failed.");if(b.IsFinished)Check(ExplorationSlotSession.CompleteCombat(h.run,out _),"Actual battle outcome commit failed.");else if(b.AwaitingAdvance)Check(ExplorationSlotSession.AdvanceCombatTurn(h.run,out _),"Actual battle receipt acknowledgement failed.");else Check(h.ui.DecideExplorationCombat(b.CurrentAction.Axis,-1),"Actual owner matched response failed.");}
+                else throw new InvalidOperationException("Unexpected live exploration phase.");
+            }Check(guard>0&&h.run.ExplorationProgress.IsFinished&&h.run.ExplorationProgress.LastOutcome==CombatOutcome.Faint,"Declared fixture did not naturally reach engine Faint.");
+        }
+        static Host Notice(int affinity=0,bool pendingQuest=false){var h=Fresh(affinity,false,pendingQuest);DriveFaint(h);Check(h.ui.FinishExplorationActivity(),"Actual owner failed partial settlement/recovery entry: "+h.ui.Feedback);return h;}
+        static void Dialogue(RunState run){Check(ExplorationSlotSession.AdvanceRecoveryNotice(run,out _),"Domain notice-to-dialogue failed.");}
+        static AffinityGainReceipt Affinity(RunState run){Check(ExplorationSlotSession.CompleteRecoveryDialogue(run,out _),"Domain dialogue-to-affinity failed.");var receipt=run.TrustQuests.FindAffinityGain(Npc,run.ExplorationProgress.RecoveryOccurrenceId);Check(receipt!=null,"Recovery affinity receipt missing.");return receipt;}
+        static void Ack(RunState run,AffinityGainReceipt gain){Check(TrustQuestService.TryAcknowledgeAffinity(run,gain.ReceiptId,out _),"Actual affinity receipt ACK failed.");}
+        static int SavedXp(RunState run){var receipts=run.LifeProgress?.Settlement?.Receipts;if(receipts==null||receipts.Count==0)return 0;int total=receipts[0].AwardedXp;if(receipts[0].AdditionalStatReceipts!=null)foreach(var additional in receipts[0].AdditionalStatReceipts)total+=additional.AwardedXp;return total;}
+        static void SaveBoundary(string name,RunState run){string json=Json(run),file="s"+(++dumps).ToString("D3")+".json";File.WriteAllText(Path.Combine(evidence,file),json,new UTF8Encoding(false));var s=run.ExplorationProgress;boundaries.Add(new Boundary{name=name,file=file,sha256=Hash(Encoding.UTF8.GetBytes(json)),phase=s.Phase.ToString(),runId=run.RunId,half=run.HalfMonthIndex,sourceHalf=s.HalfMonthOffset,slot=s.SlotIndex,cursor=run.LifeProgress?.Settlement?.NextSlotIndex??0,stock=run.TrustQuests.GetQuantity(s.ResourceId),collected=s.CollectedQuantity,affinity=run.RelationStates.GetFamiliarityOrDefault(Npc),gains=run.TrustQuests.AffinityGains.Count,xp=SavedXp(run),skipped=run.LifeProgress?.ActivityHistory?.SkippedSlots??0,pending=s.IsRecoveryPending,settled=s.IsSettled});}
+        static void Contract()
+        {
+            Check((int)ExplorationPhase.None==0&&(int)ExplorationPhase.Moving==1&&(int)ExplorationPhase.Encounter==2&&(int)ExplorationPhase.Combat==3&&(int)ExplorationPhase.Finished==4&&(int)ExplorationPhase.Settled==5,"Old phase IDs moved.");
+            Check((int)ExplorationPhase.RecoveryNotice==6&&(int)ExplorationPhase.RecoveryDialogue==7&&(int)ExplorationPhase.RecoveryAffinity==8&&RunState.CurrentSaveVersion==23&&ExplorationSlotSession.RecoveryNpcId==Npc,"Recovery/outer-save contract differs.");
+            var content=JsonUtility.FromJson<DemoCombatContent>(Resources.Load<TextAsset>("Combat/DemoFlow").text);Check(content.recoveryNpcId==Npc&&content.recoveryLines.Length==1&&content.recoveryLines[0]=="깼구나. 마을 사람들이 데려다줬어. 더 돌아다니지 말고 푹 쉬어."&&content.faintNotice=="기절 후 마을 사람에 의해 구조되어 여관에서 깨어났다.","Approved recovery source changed.");
+        }
+        static void OwnerStartsRecovery()
+        {
+            using(var h=Fresh()){DriveFaint(h);var s=h.run.ExplorationProgress;Check(s.MovedTiles==77&&s.EncounterCount==4&&Math.Abs(s.ElapsedHours-22.48)<1e-9&&s.CollectedQuantity==1&&h.run.TrustQuests.GetQuantity(s.ResourceId)==1&&s.AwardedXp==5,"Seed3/E2/96h actual fixture changed.");Check(h.ui.Settlement.NextSlotIndex==0&&h.run.CombatProgress==null,"Owner settled early or installed a C01 battle.");
+                Check(h.ui.FinishExplorationActivity()&&s.Phase==ExplorationPhase.RecoveryNotice&&s.IsSettled&&s.IsRecoveryPending&&h.ui.IsExplorationUnsettled,"Faint owner did not enter persisted notice.");
+                Check(h.run.HalfMonthIndex==0&&h.ui.HalfMonthOffset==0&&h.ui.Settlement.NextSlotIndex==1&&h.ui.Settlement.Receipts[0].TotalAwardedXp==5&&h.run.TrustQuests.GetQuantity(s.ResourceId)==1&&h.run.RelationStates.GetFamiliarityOrDefault(Npc)==0,"Notice changed calendar/stock/affinity or lost partial XP.");
+                string before=Json(h.run);Check(!h.ui.FinishExplorationActivity()&&Json(h.run)==before,"Duplicate activity finish repeated XP.");SaveBoundary("owner_notice_after_real_faint_xp5_stock1",h.run);}
+        }
+        static void StagesAndCalendar()
+        {
+            using(var h=Notice()){var run=h.run;string stats=StatsSignature(run);int stock=run.TrustQuests.GetQuantity(run.ExplorationProgress.ResourceId);
+                Check(!ExplorationSlotSession.CompleteRecoveryDialogue(run,out _)&&!ExplorationSlotSession.CanFinishRecovery(run)&&!h.ui.FinishExplorationRecovery(),"Notice skipped the dialogue/ACK.");Copy(run);Dialogue(run);SaveBoundary("dialogue_before_affinity",run);Copy(run);
+                var gain=Affinity(run);Check(gain.ActualDelta==1&&gain.RequestedAmount==1&&gain.InteractionIndex==-1&&gain.SourceOccurrenceId=="EXPLORATION_RECOVERY:"+run.RunId+":0:0"&&run.RelationStates.GetFamiliarityOrDefault(Npc)==1,"Recovery source/+1 contract differs.");
+                Check(!ExplorationSlotSession.CanFinishRecovery(run)&&!h.ui.FinishExplorationRecovery(),"Unacknowledged own receipt allowed calendar advance.");string once=Json(run);Check(!ExplorationSlotSession.CompleteRecoveryDialogue(run,out _)&&Json(run)==once,"Dialogue repeated affinity.");SaveBoundary("affinity_pending_before_ack",run);Copy(run);
+                Ack(run,gain);Check(ExplorationSlotSession.CanFinishRecovery(run),"Own ACK did not release recovery.");SaveBoundary("affinity_acked_before_calendar",run);Copy(run);
+                Check(h.ui.FinishExplorationRecovery()&&h.ui.HalfMonthOffset==1&&run.HalfMonthIndex==1&&!run.ExplorationProgress.IsRecoveryPending&&run.ExplorationProgress.IsSettled,"Owner did not advance one half after ACK.");
+                Check(run.LifeProgress.ActivityHistory.SkippedSlots==3&&run.LifeProgress.ActivityHistory.Counts.Count==1&&run.LifeProgress.ActivityHistory.Counts[0].ActivityId==ExplorationSlotSession.ActivityId&&run.LifeProgress.ActivityHistory.Counts[0].Count==1,"Remaining3 were executed or completed exploration lost from history.");
+                Check(StatsSignature(run)==stats&&run.TrustQuests.GetQuantity(run.ExplorationProgress.ResourceId)==stock&&run.RelationStates.GetFamiliarityOrDefault(Npc)==1,"Calendar transition repeated XP/stock/affinity.");string done=Json(run);Check(!h.ui.FinishExplorationRecovery()&&Json(run)==done&&!ExplorationSlotSession.BeginRecovery(run,out _),"Completed recovery repeated calendar/notice.");SaveBoundary("finished_next_half_skip3",run);Copy(run);}
+        }
+        static void ResumeAndLocks()
+        {
+            using(var initial=Notice()){RunState run=Copy(initial.run);for(int phase=6;phase<=8;phase++){
+                    using(var h=Bind(Copy(run))){Invoke(h.ui,"RestoreTrustQuestPresentation");Check(h.ui.CurrentScreen==PlanScreen.Exploration&&h.ui.IsExplorationRecoveryPending&&h.ui.IsExplorationUnsettled,"Saved recovery did not restore its owner.");
+                        string before=Json(h.run);Check(!h.ui.OpenSchedule()&&!h.ui.ApplySlotXp(1)&&!h.ui.StartNextPlan()&&!h.ui.ConfirmPlan()&&!h.ui.AdvanceActivity(),"Recovery allowed ordinary plan execution/edit.");h.ui.ResetPlan();Check(Json(h.run)==before,"Recovery reset/locked command changed run.");
+                        Check(!h.ui.AdvanceExplorationRecovery()&&Json(h.run)==before,"Unpresented batch input bypassed scene/Repaint/typewriter guard.");Check(!h.ui.FinishExplorationRecovery(),"Unready recovery allowed calendar finish.");SaveBoundary("reloaded_phase_"+phase,h.run);}
+                    if(phase==6)Dialogue(run);else if(phase==7)Affinity(run);
+                }
+                var own=run.TrustQuests.FindAffinityGain(Npc,run.ExplorationProgress.RecoveryOccurrenceId);Ack(run,own);using(var h=Bind(Copy(run))){Invoke(h.ui,"RestoreTrustQuestPresentation");Check(h.ui.FinishExplorationRecovery()&&h.run.HalfMonthIndex==1,"ACKed recovery restart did not finish once.");Copy(h.run);}}
+        }
+        static void Fifo()
+        {
+            using(var h=Notice(0,true)){var run=h.run;Check(run.TrustQuests.GaiusArrival!=null&&!run.TrustQuests.GaiusArrival.ArrivalAcknowledged&&run.TrustQuests.Arrivals.Count==1,"Actual approved Gaius1 arrival fixture missing.");string arrival=JsonUtility.ToJson(run.TrustQuests.GaiusArrival);Check(TrustQuestService.TryRecordUnscheduledAffinity(run,"NPC_BLACKSMITH",1,"V22_EARLIER_REAL_INTERACTION",out var earlier,out _),"Earlier pending receipt fixture failed.");Dialogue(run);var own=Affinity(run);Check(run.TrustQuests.NextPendingAffinityGain.ReceiptId==earlier.ReceiptId,"Recovery reordered existing FIFO.");Ack(run,earlier);Check(run.TrustQuests.NextPendingAffinityGain.ReceiptId==own.ReceiptId&&!ExplorationSlotSession.CanFinishRecovery(run),"Other receipt ACK incorrectly acknowledged recovery.");int arrivals=run.TrustQuests.Arrivals.Count;Ack(run,own);Check(h.ui.FinishExplorationRecovery()&&run.TrustQuests.Arrivals.Count==arrivals&&!run.TrustQuests.GaiusArrival.ArrivalAcknowledged&&JsonUtility.ToJson(run.TrustQuests.GaiusArrival)==arrival,"Recovery consumed or changed unrelated actual Gaius1 arrival notice.");Copy(run);}
+        }
+        static void AtMaximum(){using(var h=Notice(100)){Dialogue(h.run);var own=Affinity(h.run);Check(own.ActualDelta==0&&h.run.RelationStates.GetFamiliarityOrDefault(Npc)==100&&ExplorationSlotSession.CanFinishRecovery(h.run),"Zero actual affinity deadlocked recovery.");Check(h.ui.FinishExplorationRecovery()&&h.run.HalfMonthIndex==1,"Affinity100 recovery did not advance.");Copy(h.run);}}
+        static void ZeroEntry(){using(var h=Fresh(0,true)){Check(h.ui.ChooseExplorationEncounter(true)&&h.run.ExplorationProgress.LastOutcome==CombatOutcome.Faint&&!h.run.ExplorationProgress.TryReplayCombat(out _)&&h.run.ExplorationProgress.ElapsedHours==1,"Half-up0 entry was forced to1 or created a fake battle.");Check(h.ui.FinishExplorationActivity()&&h.run.ExplorationProgress.Phase==ExplorationPhase.RecoveryNotice&&h.ui.Settlement.Receipts[0].TotalAwardedXp==0,"Direct entry faint did not use common recovery with actual0XP.");Copy(h.run);}}
+        static void NoRetroactive()
+        {
+            using(var h=Fresh()){DriveFaint(h);int xp=h.run.ExplorationProgress.AwardedXp;Check(h.life.Settlement.TryResolveExplorationSlot(0,xp,out _)&&h.life.TryApplySlot(h.life.Plan,0,out _,out _),"Declared old settled-shape receipt failed.");h.run.SetLifeProgress(h.life.CaptureState(),0,false);Check(ExplorationSlotSession.MarkSettled(h.run,out _)&&h.life.TryInterruptAndStartNextPlan(h.life.Plan,out _),"Declared previous-half settled shape failed.");h.run.SetLifeProgress(h.life.CaptureState(),h.life.HalfMonthOffset,false);
+                using(var restored=Bind(Copy(h.run))){Field(restored.ui,"currentScreen",PlanScreen.Home);Invoke(restored.ui,"RestoreTrustQuestPresentation");Check(!restored.ui.IsExplorationRecoveryPending&&!ExplorationSlotSession.BeginRecovery(restored.run,out _)&&restored.run.RelationStates.GetFamiliarityOrDefault(Npc)==0,"Already settled previous half received retroactive recovery.");Copy(restored.run);}}
+        }
+        static string Corrupt(RunState run,string pattern,string replacement){string json=Json(run),payload=JsonUtility.ToJson(run.ExplorationProgress),changed=new Regex(pattern).Replace(payload,replacement,1);Check(payload!=changed&&json.Contains(payload),"Negative fixture did not find exploration field.");return json.Replace(payload,changed);}
+        static void StrictStages()
+        {
+            using(var h=Notice()){Check(!RunStateJsonSerializer.TryDeserialize(Corrupt(h.run,"\"phase\":6","\"phase\":8"),out _),"Affinity phase without receipt accepted.");Check(!RunStateJsonSerializer.TryDeserialize(Corrupt(h.run,"\"lastOutcome\":5","\"lastOutcome\":4"),out _),"Non-faint recovery accepted.");Check(!RunStateJsonSerializer.TryDeserialize(Corrupt(h.run,"\"slotIndex\":0","\"slotIndex\":1"),out _),"Wrong recovery slot accepted.");Check(!RunStateJsonSerializer.TryDeserialize(Corrupt(h.run,"\"phase\":6","\"phase\":9"),out _),"Unknown recovery phase accepted.");
+                Dialogue(h.run);var own=Affinity(h.run);string json=Json(h.run);Check(!RunStateJsonSerializer.TryDeserialize(json.Replace(own.SourceOccurrenceId,"V22_FORGED_RECOVERY_SOURCE"),out _),"Recovery with unrelated affinity evidence accepted.");}
+        }
+        sealed class OwnedSaveError:ILogHandler {readonly ILogHandler original;readonly string path;public int count;public OwnedSaveError(ILogHandler handler,string owned){original=handler;path=owned;}public void LogFormat(LogType type,UnityEngine.Object context,string format,params object[] args){string message=string.Format(format,args);if(type==LogType.Error&&message.Contains(path)){count++;original.LogFormat(LogType.Warning,context,"[V22 expected owned save failure] {0}",message);}else original.LogFormat(type,context,format,args);}public void LogException(Exception exception,UnityEngine.Object context)=>original.LogException(exception,context);}
+        static void SaveFailure()
+        {
+            using(var h=Notice()){Dialogue(h.run);var own=Affinity(h.run);Ack(h.run,own);Field(h.ui,"persistLifeProgress",true);Field(h.ui,"lifeSaveFileName","v22_f"+Guid.NewGuid().ToString("N").Substring(0,8)+".json");string path=h.ui.LifeSavePath,backup=Path.Combine(evidence,"b0.json");Check(!File.Exists(path)&&!Directory.Exists(path)&&!File.Exists(backup),"Refusing existing QA target.");Check(h.ui.SaveLifeProgress("V22_READY_BEFORE_FAILURE"),"Owned durable ready checkpoint failed.");byte[] durable=File.ReadAllBytes(path);File.Move(path,backup);Directory.CreateDirectory(path);var original=Debug.unityLogger.logHandler;var logger=new OwnedSaveError(original,path);Debug.unityLogger.logHandler=logger;
+                try{Check(!h.ui.FinishExplorationRecovery()&&h.ui.IsSaveBlocked&&logger.count>0&&Hash(File.ReadAllBytes(backup))==Hash(durable),"Failed calendar checkpoint replaced durable evidence or did not block.");string applied=Json(h.run);Check(!h.ui.FinishExplorationRecovery()&&!h.ui.ApplySlotXp(0)&&!h.ui.OpenSchedule()&&Json(h.run)==applied,"Save-blocked owner accepted gameplay.");Directory.Delete(path,false);File.Move(backup,path);Check(h.ui.SaveLifeProgress("V22_RETRY_SAME_APPLIED_RECOVERY")&&!h.ui.IsSaveBlocked,"Recovery retry failed.");Check(RunStateFileStore.TryLoad(path,out var loaded,out _)&&loaded.HalfMonthIndex==1&&loaded.LifeProgress.ActivityHistory.SkippedSlots==3&&loaded.RelationStates.GetFamiliarityOrDefault(Npc)==1&&loaded.TrustQuests.GetQuantity(TrustQuestDefinitions.ResinLumpsId)==1,"Retry duplicated or lost calendar/affinity/stock.");Check(!h.ui.FinishExplorationRecovery(),"Retry re-finished recovery.");SaveBoundary("real_owner_failed_calendar_checkpoint_retry",loaded);}
+                finally{Debug.unityLogger.logHandler=original;if(Directory.Exists(path))Directory.Delete(path,false);if(File.Exists(backup)&&!File.Exists(path))File.Move(backup,path);}}
+        }
+        static RunState ReadOwnedPrior(string name,string expectedHash){string path=Path.Combine(Input,"baseline/qa_recovery_inputs",name);byte[] raw=File.ReadAllBytes(path);Check(Hash(raw)==expectedHash,"Read-only genuine QA fixture changed: "+name);Check(RunStateJsonSerializer.TryDeserialize(Encoding.UTF8.GetString(raw).TrimStart('\uFEFF'),out var run)&&run.TryUpgradeLegacyVersion(),"Genuine QA checkpoint failed: "+name);return run;}
+        static void C01Regression()
+        {
+            var first=ReadOwnedPrior("153_A_Marda_recovery_line0.json","be2276c1d3b724c32031c44df520a4b028362c89699cfd74088bbd0fcc0a9081");int before=first.RelationStates.GetFamiliarityOrDefault(Npc);Check(first.CombatProgress.Phase==CombatFlowPhase.RecoveryDialogue&&first.CombatProgress.AdvanceRecoveryPage(1)&&first.CombatProgress.CompleteRecovery(first,1,Npc),"Existing C01 recovery dialogue contract failed.");Check(first.RelationStates.GetFamiliarityOrDefault(Npc)==before+1&&!first.CombatProgress.CompleteRecovery(first,1,Npc),"Existing C01 affinity was lost or duplicated.");
+            var gain=first.TrustQuests.FindAffinityGain(Npc,"COMBAT_RECOVERY:COMBAT_DEMO_FIRST_ENCOUNTER:5");Check(gain!=null,"Existing C01 recovery source changed.");using(var h=Bind(first)){Check(!h.ui.AdvanceAfterCombat(),"C01 advanced before its own ACK.");Ack(first,gain);Check(h.ui.AdvanceAfterCombat()&&first.HalfMonthIndex==6&&first.CombatProgress.Phase==CombatFlowPhase.EndingNarration,"C01 shared recovery calendar contract failed.");Copy(first);}
+            var pending=ReadOwnedPrior("158_A_recovery_common_toast_before_resume.json","9b78fa3c33df2a793d86feff7c7a0000b74daf4063c4aceb5fb7f490097165b2");Check(pending.CombatProgress.Phase==CombatFlowPhase.AdvanceCalendar&&pending.RelationStates.GetFamiliarityOrDefault(Npc)==5,"Genuine C01 pending boundary changed.");Copy(pending);
+            var completed=ReadOwnedPrior("160_A_recovery_after_auto_ack.json","e8025275c7ef3a8413e31bed3dd0be933061774145995eec757a1fe5c5a8a273");Check(completed.HalfMonthIndex==6&&completed.CombatProgress.Phase==CombatFlowPhase.EndingNarration&&completed.RelationStates.GetFamiliarityOrDefault(Npc)==5,"Genuine C01 advanced boundary changed.");Copy(completed);
+        }
+        static void PriorRegression()
+        {
+            var type=typeof(ExplorationBalanceV21Audit);string folder=Path.Combine(evidence,"p21");Directory.CreateDirectory(folder);
+            type.GetField("catalog",Static).SetValue(null,catalog);type.GetField("costs",Static).SetValue(null,costs);type.GetField("evidence",Static).SetValue(null,folder);type.GetField("assertions",Static).SetValue(null,0);
+            foreach(string name in new[]{"Contract","MultipleBattles","LegacyVectors","GenuineSnapshots","StrictCounts","PartialXp"}){
+                try{type.GetMethod(name,Static).Invoke(null,null);}catch(TargetInvocationException error){throw new InvalidOperationException("Prior v21 representative regression failed: "+name,error.InnerException);}
+            }priorAssertions=(int)type.GetField("assertions",Static).GetValue(null);Check(priorAssertions>0,"No prior representative assertions executed.");
+            // Acting-axis rule independent of renderer: a deliberately wrong axis receives full enemy acting-axis damage.
+            using(var h=Fresh()){int limit=1000;while(h.run.ExplorationProgress.Phase==ExplorationPhase.Moving&&--limit>0)Check(h.ui.AdvanceExplorationActivity(),"Wrong-axis fixture move failed.");MemoryCombatSession b=null;Check(limit>0&&h.ui.ChooseExplorationEncounter(true)&&ExplorationSlotSession.RestoreCombat(h.run,out b,out _),"Wrong-axis fixture battle failed.");CombatAxis wrong=(CombatAxis)(((int)b.CurrentAction.Axis+1)%3);Check(ExplorationSlotSession.DecideCombat(h.run,b.TurnIndex,wrong,-1,out var receipt,out _)&&!receipt.IsMatchingAxis&&receipt.ComposureLost==Math.Min(b.Composure,receipt.EnemyAxisValue)&&receipt.EnemyVigorLost==0,"Wrong-axis response damaged enemy or avoided pure damage.");}
+        }
+    }
+}
+#endif

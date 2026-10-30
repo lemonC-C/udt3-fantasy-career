@@ -1,0 +1,474 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>생일 원고 v2 — 1~5년차</title>
+<style>body{margin:0;background:#edf2f8;color:#192a51;font:17px/1.85 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:35px 24px 70px}h1{font-size:30px;line-height:1.4}h2{font-size:23px}.note{background:#e7f4ff;border-left:5px solid #1098f7;padding:20px;border-radius:14px}.panel,details{background:white;border-radius:16px;padding:24px;margin-top:20px}label{display:inline-block;margin:0 18px 12px 0}select{display:block;font:inherit;padding:7px 14px;background:white;color:#192a51;border:1px solid #bccde0;border-radius:8px}pre{font:inherit;white-space:pre-wrap;word-break:keep-all}summary{font-weight:700;cursor:pointer}.sub{font-size:14px;color:#5b6d87}.status{display:inline-block;padding:3px 12px;border-radius:20px;background:#fff0d5}#script{color:#202d3e}#memoryRow{display:block}.approved{background:#e7f4ff!important}</style>
+<main><h1>생일 원고 v2 — 1~5년차</h1><p class="note"><b>1년차 승인 / 2~5년차 검토용 / 게임 미반영</b><br>뵈뵈·에단의1년차 대사는 사용자 지정 문구로 수정했습니다. 연차별 통본과 참석자 두 명을 바꿔 읽을 수 있습니다. 실제 친밀도 선발이나 게임 저장을 읽지 않습니다.</p>
+<section class="panel"><label>연차<select id="year"><option value="1">1년차</option><option value="2">2년차</option><option value="3">3년차</option><option value="4">4년차</option><option value="5">5년차</option></select></label><label>참석 NPC A<select id="a"><option value="">참석자 없음</option><option value="NPC_CHIEF">이드로</option><option value="NPC_BLACKSMITH">후람</option><option value="NPC_TAILOR">다비다</option><option value="NPC_HERBALIST">뵈뵈</option><option value="NPC_INNKEEPER">마르다</option><option value="NPC_MERCHANT">루디아</option><option value="NPC_STOREKEEPER">요안나</option><option value="NPC_SCRIBE">바룩</option><option value="NPC_COACHMAN">가이오</option><option value="NPC_MUSICIAN">로다</option><option value="NPC_INSTRUCTOR">디도</option><option value="NPC_GUARD">브나야</option><option value="NPC_HUNTER">에단</option></select></label><label>참석 NPC B<select id="b"><option value="">참석자 없음</option><option value="NPC_CHIEF">이드로</option><option value="NPC_BLACKSMITH">후람</option><option value="NPC_TAILOR">다비다</option><option value="NPC_HERBALIST">뵈뵈</option><option value="NPC_INNKEEPER">마르다</option><option value="NPC_MERCHANT">루디아</option><option value="NPC_STOREKEEPER">요안나</option><option value="NPC_SCRIBE">바룩</option><option value="NPC_COACHMAN">가이오</option><option value="NPC_MUSICIAN">로다</option><option value="NPC_INSTRUCTOR">디도</option><option value="NPC_GUARD">브나야</option><option value="NPC_HUNTER">에단</option></select></label><label id="memoryRow"><input type="checkbox" id="memory">1년차 기본 생일 완료 기록이 있는 경우의4년차 대체 대사 보기 — 검토 가정</label><h2 id="heading"></h2><span id="status" class="status"></span><p id="info" class="sub"></p><pre id="script"></pre></section>
+<h2>새 원고 전문과 적용 메모</h2><details><summary>01_scope_and_approval.txt</summary><pre>생일 대본 v2 — 1년차 승인 반영·2~5년차 확장
+작성일: 2026-10-30
+
+승인 범위
+사용자가1년차 원고를 승인했다. 뵈뵈의1년차 대사는 ‘생일 축하해. 이 순간으로 치유되길 바래.’로, 에단의1년차 대사는 ‘축하해.’로 정확히 수정한다. ‘바래’를 임의로 ‘바라’로 고치지 않는다.
+친구3명과 실제 만난 친밀 상위 NPC2명, 일상 활동 마지막 축하, 피로0 회복, 참석자 친밀+10(임시), 다음 반달 NPC별 활동 항목1회 보너스라는 기존 합의는 유지한다.
+1년차 기본 장소/연출/통본과13명 교체 대사는 승인본이다. 이후4개 연차 통본/52개 NPC대사/4년차 기억 대체안은 새 REVIEW 원고이며 이번 사용자 승인에 소급 포함하지 않는다.
+
+이번 새 원고
+2년차 ‘네 자리부터’: 비좁은 식탁에서 자연스럽게 자리를 나누는 장면.
+3년차 ‘아직 따뜻할 때’: 함께 기다린 음식을 천천히 먹는 시간.
+4년차 ‘말이 겹쳐도’: 현재 장면의 소소한 농담. 실제1년차 생일 완료 기록이 있을 때만 그 장면을 짧게 회수하는 대체안1개.
+5년차 ‘다음에도 같이’: 특정 코어/출발 시점을 가정하지 않는 다음 만남의 약속.
+NPC별2~5년차 축하 대사13명×4연차=52개. 실제 플레이에서는 해당 연차 참석자0~2명의 대사만 삽입한다. 친구3명의 대사는 통본에 포함한다.
+
+예외 및 미정 규칙
+이 원고는 일과 후 집에서 열리는 안전한 기본형이다. 생일 날짜를 반달 말로 바꾸는 기획이 아니다. 탐방/코어/축제/기절 충돌과 이야기상 부재 인물 처리는 별도 연결 계약이 필요하다.
+보너스 금액/XP 증가량, NPC별 범주1회인지 개별 카드1회인지, 새로 해금되는 수업의 적용 시점, 마지막 반달에 다음 계획이 없는 경우의 대체 보상은 여전히 미정이다.
+원고 승인과 실제 게임 연결을 구분한다. 게임 소스·Save23·Owner 저장·알파 빌드·공개 웹은 이번 작업에서 변경하지 않는다.
+
+보존
+수정 전 v1 REVIEW 원본은 v1 폴더의 history_before_owner_approval 및 이전 노션 페이지에 보존한다. 최신 v1.1 승인본과 v2 신규 원고는 별도 SHA-256으로 식별한다. 기존 공개 검토 화면 주소는 승인 수정 두 줄이 보이도록 갱신한다.
+</pre></details><details><summary>02_year2_full_script.txt</summary><pre>2년차 생일 — 네 자리부터
+상태: REVIEW / 새 원고 미승인 / 게임 미반영
+
+연출 조건
+일과 후 집에서 열리는 기본 축하. 친구3명과 선정된 NPC0~2명. 누구의 지난해 참석·취향·특정 활동도 가정하지 않는다. 음식 꾸러미와 접시는 연출 소품이며 아이템 지급이 아니다. 아래 A/B는03_npc_year2_to5.txt의2년차 대사로 교체한다.
+
+[통본 시작]
+나레이션
+집에 돌아오니 식탁 위에 작은 음식 꾸러미들이 놓여 있다. 우리야가 의자를 하나 빼 주며 손짓한다.
+
+우리야
+생일 축하해! 네 자리부터 비워 놨지. 내 자리는 이제 찾아야 하지만.
+
+드보라
+네 의자 위에 올려 둔 걸 내려놓으면 되잖아.
+
+디모데
+자리 있네.
+
+나레이션
+우리야가 꾸러미를 품에 안고 의자에 앉는다. 드보라는 웃으며 접시를 나눈다.
+
+나
+내가 너무 늦게 왔어?
+
+디모데
+아니. 네가 오면 같이 먹으려고 했어. 여기 잔도 있어.
+
+드보라
+생일 축하해. 조금씩 붙어 앉으면 다 앉을 수 있겠다.
+
+우리야
+그런데 이건 어디 놓지?
+
+드보라
+식탁에. 먹으려고 가져온 거잖아.
+
+[참석 NPC A]
+
+[참석 NPC B]
+
+나
+다들 고마워. 이건 가운데 놓고 같이 나눠 먹자.
+
+나레이션
+접시가 자리를 바꾸고, 의자가 조금씩 가까워진다. 비좁았던 식탁에 어느새 모두의 자리가 생겼다.
+
+우리야
+봐. 넉넉하네!
+
+나레이션
+우리야의 팔꿈치가 디모데의 잔에 닿을 뻔한다. 디모데가 말없이 잔을 옮기자 웃음이 터진다.
+[통본 끝]
+
+연결 메모
+1년차 생일 기록이 없어도 그대로 재생 가능하다. 같은 NPC가 지난해 참석했다고 덧붙이지 않는다. 식탁 끝 웃음은 특정 플레이어 성격/MBTI로 집계하지 않는다. 별도 보상 처리는 승인된 생일 규칙을 따르되 미정 보너스 수치는 발명하지 않는다.
+</pre></details><details><summary>02_year3_full_script.txt</summary><pre>3년차 생일 — 아직 따뜻할 때
+상태: REVIEW / 새 원고 미승인 / 게임 미반영
+
+연출 조건
+일과 후 집에서 열리는 기본 축하. 친구3명과 선정된 NPC0~2명. 바깥 탐방/전투를 실제로 했다고 가정하지 않는다. 따뜻한 음식은 장면 소품이다. 아래 A/B는03_npc_year2_to5.txt의3년차 대사로 교체한다.
+
+[통본 시작]
+나레이션
+집에 돌아오니 식탁 가운데 뚜껑 덮인 그릇이 놓여 있다. 우리야가 문 쪽을 보더니 반갑게 손을 든다.
+
+우리야
+왔네! 생일 축하해!
+
+드보라
+우리야가 뚜껑을 몇 번이나 열어 봤는지 몰라.
+
+디모데
+이번에는 진짜 먹어도 되지?
+
+나
+나 기다린 거야?
+
+드보라
+응. 같이 먹으려고. 어서 앉아.
+
+나레이션
+뚜껑을 열자 김이 오른다. 드보라가 빈 그릇을 건네고, 디모데는 잔을 조금 옆으로 옮겨 자리를 내준다.
+
+우리야
+오늘은 천천히 먹기로 했어. 오래 앉아 있게.
+
+드보라
+말하면서 벌써 한 입 먹었는데?
+
+디모데
+그건 연습인가 봐.
+
+우리야
+그럼 지금부터 천천히.
+
+[참석 NPC A]
+
+[참석 NPC B]
+
+나
+좋아. 나도 천천히 먹을게. 다들 고마워.
+
+나레이션
+한동안 그릇과 숟가락이 부딪히는 소리만 들린다. 누군가 말을 꺼내면 다른 이가 고개를 들고, 다시 한 입씩 먹는다.
+
+디모데
+더 먹을래? 아직 남았어.
+
+나레이션
+처음에는 뜨거웠던 그릇이 편히 잡힐 만큼 식었다. 식탁을 치우는 일은 조금 뒤로 미뤄 둔다.
+[통본 끝]
+
+연결 메모
+쉬는 시간을 보장하는 장면이며 전투 준비·성과 평가·훈련 지시를 덧붙이지 않는다. 강제 식사 아이템 소비나 새 선물 보상을 만들지 않는다. 친구의 농담은 현재 장면에서만 성립하며 이전 참석 기록이 필요하지 않다.
+</pre></details><details><summary>02_year4_full_script.txt</summary><pre>4년차 생일 — 말이 겹쳐도
+상태: REVIEW / 새 원고 미승인 / 게임 미반영
+
+연출 조건
+일과 후 집에서 열리는 기본 축하. 친구3명과 선정된 NPC0~2명. 기본형은 현재 장면의 가벼운 소동으로만 진행한다. 맨 아래 기억 대체안은 실제1년차 기본 생일 장면 완료를 확인한 경우에만 사용한다. A/B는03_npc_year2_to5.txt의4년차 대사로 교체한다.
+
+[통본 시작]
+나레이션
+식탁을 둘러앉자 우리야가 헛기침을 한다. 드보라가 나누려던 빵을 내려놓고 고개를 든다.
+
+우리야
+생일 축하해! 오늘은 말을 짧게 하려고.
+
+드보라
+응. 듣고 있어.
+
+우리야
+그런데 왜 다들 식탁만 봐?
+
+디모데
+네 손이 접시를 가리고 있어.
+
+나레이션
+우리야가 손을 옆으로 옮긴다. 가려져 있던 빵 접시가 드러난다.
+
+우리야
+……이제 보이지?
+
+드보라
+응. 말도 잘 들리고.
+
+나
+축하도 잘 들었어. 고마워.
+
+[참석 NPC A]
+
+[참석 NPC B]
+
+디모데
+자, 네 몫은 여기. 나눠 놓기만 한 거니까 다른 걸 골라도 돼.
+
+나레이션
+당신이 접시를 받자 양옆에서도 손이 움직인다. 누가 먼저랄 것 없이 말을 꺼냈다가, 서로 웃으며 한 박자씩 기다린다.
+
+드보라
+생일 축하해. 오늘은 좀 시끄럽지?
+
+나
+괜찮아. 다들 있으니까 좋네.
+
+나레이션
+이번에는 우리야도 서두르지 않는다. 누군가 말을 끝내면 그제야 다음 이야기가 이어진다.
+[통본 끝]
+
+[기억 회수 대체안 — 미구현 조건]
+조건: 실제로1년차 기본 통본 ‘조금 서툰 축하’를 끝까지 보았다는 기록이 확인될 때만 사용한다. 친구3명은 그 원고에 실제 등장한다. 이 조건 이름은 설명용이며 등록된 게임 Flag ID가 아니다.
+범위: 기본형의 ‘우리야: 그런데 왜 다들 식탁만 봐?’부터 ‘나: 축하도 잘 들었어. 고마워.’까지를 아래 블록 하나로 대체한다. 두 블록을 함께 재생하지 않는다. 추가 기억은 전체 장면에서 이1개뿐이다.
+
+우리야
+처음엔 문 앞에서 눈부터 감으라고 했었지?
+
+드보라
+응. 문턱도 있는데.
+
+디모데
+그래서 오늘은 앉힌 다음에 말하네.
+
+나레이션
+우리야가 잠깐 입을 다물었다가 함께 웃는다.
+
+나
+그때도 오늘도 고마워.
+
+연결 메모
+조건이 없거나 저장 이력을 확인할 수 없으면 기본형을 사용한다. 확인되지 않은 NPC의 과거 참석·취향·친밀 단계는 회상하지 않는다. 이 대체안과 기본형은 모두 이번 새 원고 REVIEW다.
+</pre></details><details><summary>02_year5_full_script.txt</summary><pre>5년차 생일 — 다음에도 같이
+상태: REVIEW / 새 원고 미승인 / 게임 미반영
+
+연출 조건
+일과 후 집에서 열리는 기본 축하. 친구3명과 선정된 NPC0~2명. 어느 월의 생일에도 쓸 수 있도록 원정 출발·C19/C20 완료·특정 진실 공개를 가정하지 않는다. A/B는03_npc_year2_to5.txt의5년차 대사로 교체한다.
+
+[통본 시작]
+나레이션
+집 안에서 의자를 끄는 소리가 들린다. 당신이 들어서자 우리야가 식탁 쪽을 가리킨다.
+
+우리야
+생일 축하해! 오늘은 네가 제일 편한 데 앉아.
+
+나
+그럼 여기?
+
+드보라
+응. 거긴 아무것도 안 올려 놨어.
+
+디모데
+잔도 네 쪽에 있어.
+
+나레이션
+자리를 잡자 접시가 가까이 놓인다. 둘러앉은 사람들과 하나씩 눈이 마주친다.
+
+우리야
+다음에는 내가 제일 먼저 올게.
+
+드보라
+몇 시에 모일지도 안 정했는데?
+
+디모데
+정하면 알려 주자.
+
+우리야
+그러면 그때 제일 먼저.
+
+[참석 NPC A]
+
+[참석 NPC B]
+
+디모데
+다음에도 같이 먹자. 오늘 얘기 다 못 하면 그때 이어서 하고.
+
+드보라
+그때 얘기는 그때 하고, 지금은 네 생일이잖아. 생일 축하해.
+
+나
+고마워. 오늘도, 다음에도 같이 먹자.
+
+나레이션
+우리야가 고개를 끄덕이며 접시를 건넨다. 다음 모임 이야기는 잠시 접어 두고, 지금 나누던 이야기를 이어 간다.
+
+나레이션
+헤어질 때는 문 앞에서 한 번 더 이야기가 이어진다. 웃으며 손을 흔들어 준 사람들이 돌아간 뒤에야 집 안이 조용해진다.
+[통본 끝]
+
+연결 메모
+다음 모임은 관계의 여운이며6년차 생일/플레이 가능 계획/새 퀘스트를 보장하지 않는다. 실제 출발/이름 관련 진행도에 따른 별도 변형은 이번 기본형에 넣지 않았다.5년차 마지막 반달의 미사용 활동 보너스 대체 방식은 여전히 미정이며 이 대사로 확정하지 않는다.
+</pre></details><details><summary>03_npc_year2_to5.txt</summary><pre>생일 이벤트 NPC 축하 삽입 대사 — 2~5년차
+작성일: 2026-10-30
+상태: REVIEW / 새 원고 미승인 / 게임 미반영
+
+사용 범위
+- 실제로 만났고 생일 참석자로 선정된 NPC 두 명의 해당 연차 대사만 재생한다.
+- 아래 13명은 선택 가능한 대사 목록이며 13명이 모두 참석하는 장면이 아니다.
+- 이전 생일 참석, 특정 활동 수행, 직업 선택, 코어 완료, 전투, 취향, 선물 아이템을 전제하지 않는 기본 대사다.
+- 연차의 감정은 2년차 익숙함 / 3년차 함께 쉬기 / 4년차 편안한 기억 / 5년차 이어지는 관계를 기준으로 한다.
+- 대사 안에서 보상 수치·효율·해금 조건을 설명하지 않는다.
+- 1년차 승인 원고는 이 파일의 수정 범위가 아니다. 뵈뵈 1년차 &#x27;생일 축하해. 이 순간으로 치유되길 바래.&#x27;와 에단 1년차 &#x27;축하해.&#x27;는 그대로 유지한다.
+
+========================================
+2년차 — 익숙한 얼굴의 축하
+========================================
+
+01. 이드로 | NPC_CHIEF
+생일 축하하네. 자네 이름을 부르려니 반가운 말이 먼저 나오는구먼.
+
+02. 후람 | NPC_BLACKSMITH
+생일 축하한다. 얼굴 보고 전하니 좋군.
+
+03. 다비다 | NPC_TAILOR
+생일 축하해. 네 얼굴을 보고 있으니 나도 자꾸 웃게 돼.
+
+04. 뵈뵈 | NPC_HERBALIST
+생일 축하해. 네 마음에 편하게 남는 하루였으면 좋겠어.
+
+05. 마르다 | NPC_INNKEEPER
+생일 축하한다. 네 생일을 함께 챙길 수 있으니 내 마음도 들뜨는구나.
+
+06. 루디아 | NPC_MERCHANT
+생일 축하해. 이 말을 전하려고 네 얼굴을 기다렸네.
+
+07. 요안나 | NPC_STOREKEEPER
+생일 축하해. 막상 앞에서 말하니까 괜히 쑥스럽네.
+
+08. 바룩 | NPC_SCRIBE
+생일 축하해. 어떤 말을 보탤까 생각했는데, 너를 보니 그 말부터 나오네.
+
+09. 가이오 | NPC_COACHMAN
+생일 축하해! 내가 너무 일찍 말하면 다들 놀랄까 봐, 입이 근질근질했어.
+
+10. 로다 | NPC_MUSICIAN
+생일 축하해. 너한테 직접 말하니까 이 말이 조금 더 따뜻하게 들려.
+
+11. 디도 | NPC_INSTRUCTOR
+생일 축하한다. 네 생일이라는 말을 듣고 나도 반가웠다.
+
+12. 브나야 | NPC_GUARD
+생일 축하해. 네게 직접 축하를 전할 수 있어서 좋다.
+
+13. 에단 | NPC_HUNTER
+생일 축하해.
+
+========================================
+3년차 — 함께 편히 머무는 시간
+========================================
+
+01. 이드로 | NPC_CHIEF
+생일 축하하네. 이렇게 함께 앉아 있으니 나까지 마음이 느긋해지는구먼.
+
+02. 후람 | NPC_BLACKSMITH
+생일 축하한다. 오늘은 나도 좀 느긋하게 앉아 있을 생각이다.
+
+03. 다비다 | NPC_TAILOR
+생일 축하해. 서두를 것 없이 너랑 이야기하고 싶었어.
+
+04. 뵈뵈 | NPC_HERBALIST
+생일 축하해. 여기 있는 동안 네 마음도 조금 가벼워지면 좋겠다.
+
+05. 마르다 | NPC_INNKEEPER
+생일 축하한다. 네가 편히 머물 수 있는 생일이면 나도 기쁘겠구나.
+
+06. 루디아 | NPC_MERCHANT
+생일 축하해. 오늘은 나도 네 옆에서 느긋하게 시간을 보내고 싶네.
+
+07. 요안나 | NPC_STOREKEEPER
+생일 축하해. 네 얘기를 듣고 싶어. 오늘은 천천히 말해도 괜찮아.
+
+08. 바룩 | NPC_SCRIBE
+생일 축하해. 말 사이가 조금 비어도 이렇게 함께 있으니 좋네.
+
+09. 가이오 | NPC_COACHMAN
+생일 축하해! 오늘은 나도 좀 얌전히 앉아 있으려고. 음, 자신은 없지만.
+
+10. 로다 | NPC_MUSICIAN
+생일 축하해. 네 옆에 앉아서 말없이 웃고만 있어도 좋을 것 같아.
+
+11. 디도 | NPC_INSTRUCTOR
+생일 축하한다. 오늘 이 시간은 좀 천천히 흘렀으면 좋겠군.
+
+12. 브나야 | NPC_GUARD
+생일 축하해. 이렇게 가까이 앉아 인사를 전하니 마음이 놓인다.
+
+13. 에단 | NPC_HUNTER
+생일 축하해. 같이 있으니 좋네.
+
+========================================
+4년차 — 편안하게 남을 기억
+========================================
+
+01. 이드로 | NPC_CHIEF
+생일 축하하네. 이 자리를 떠올릴 때 자네 얼굴이 먼저 생각나겠구먼.
+
+02. 후람 | NPC_BLACKSMITH
+생일 축하한다. 오늘 네 얼굴은 기억에 남겠군.
+
+03. 다비다 | NPC_TAILOR
+생일 축하해. 나중에 오늘을 떠올리면 이런 따뜻한 기분부터 생각났으면 좋겠어.
+
+04. 뵈뵈 | NPC_HERBALIST
+생일 축하해. 문득 생각나면 마음이 놓이는 날이 있잖아. 오늘이 네게 그런 날이면 좋겠어.
+
+05. 마르다 | NPC_INNKEEPER
+생일 축하한다. 이렇게 둘러앉은 모습은 오래 기억하고 싶구나.
+
+06. 루디아 | NPC_MERCHANT
+생일 축하해. 이 기분을 조금 챙겨두고 싶네. 나중에도 문득 웃을 수 있게.
+
+07. 요안나 | NPC_STOREKEEPER
+생일 축하해. 오늘은 축하를 전한 내 마음까지 기억날 것 같아.
+
+08. 바룩 | NPC_SCRIBE
+생일 축하해. 오늘은 무슨 말을 했는지보다 함께 있던 기분이 오래 남을 것 같아.
+
+09. 가이오 | NPC_COACHMAN
+생일 축하해! 나중에 오늘 얘기를 하면, 내가 축하한 것도 빼놓지는 마.
+
+10. 로다 | NPC_MUSICIAN
+생일 축하해. 오늘 들리는 목소리들을 오래 기억하고 싶어. 네 목소리도.
+
+11. 디도 | NPC_INSTRUCTOR
+생일 축하한다. 오늘 이 자리에 함께한 건 내게도 좋은 기억이 되겠군.
+
+12. 브나야 | NPC_GUARD
+생일 축하해. 네 생일을 이렇게 함께 보냈다고 기억할 수 있어 좋다.
+
+13. 에단 | NPC_HUNTER
+생일 축하해. 좋은 날이야. 기억할게.
+
+========================================
+5년차 — 앞으로도 이어질 관계
+========================================
+
+01. 이드로 | NPC_CHIEF
+생일 축하하네. 앞으로도 자네를 반갑게 부를 일이 많았으면 좋겠구먼.
+
+02. 후람 | NPC_BLACKSMITH
+생일 축하한다. 다음에 얼굴 볼 때도 반갑게 맞으마.
+
+03. 다비다 | NPC_TAILOR
+생일 축하해. 앞으로 네게 생길 기쁜 소식도 듣고 싶어.
+
+04. 뵈뵈 | NPC_HERBALIST
+생일 축하해. 네가 편히 이야기할 사람이 필요할 때, 나도 그중 한 사람이면 좋겠어.
+
+05. 마르다 | NPC_INNKEEPER
+생일 축하한다. 앞으로도 네 안부를 들으면 이렇게 마음이 반갑겠구나.
+
+06. 루디아 | NPC_MERCHANT
+생일 축하해. 다음에 만나면 또 네 이야기를 들려줘. 별일 없는 얘기도 좋아.
+
+07. 요안나 | NPC_STOREKEEPER
+생일 축하해. 앞으로도 마주치면 오늘처럼 반갑게 인사하고 싶어.
+
+08. 바룩 | NPC_SCRIBE
+생일 축하해. 네 이야기를 직접 들을 자리가 앞으로도 많으면 좋겠어.
+
+09. 가이오 | NPC_COACHMAN
+생일 축하해! 앞으로도 마주치면 인사부터 크게 할 거야. 놀라지는 말고.
+
+10. 로다 | NPC_MUSICIAN
+생일 축하해. 앞으로도 너랑 함께 웃는 시간이 있었으면 좋겠어.
+
+11. 디도 | NPC_INSTRUCTOR
+생일 축하한다. 앞으로도 편히 인사 나눌 수 있으면 좋겠군.
+
+12. 브나야 | NPC_GUARD
+생일 축하해. 다음에 마주칠 때도 네 안부를 묻고 싶다.
+
+13. 에단 | NPC_HUNTER
+생일 축하해. 또 보자. 네 얘기도 듣고 싶어.
+
+========================================
+출처·검토 메모
+========================================
+
+말투 확인 원본:
+D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/RoutineDialogues/*FirstVisit.json
+D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/ManuscriptReview/NpcCatalog.json
+
+총 13명 × 4개 연차 = 52개 기본 삽입 대사.
+에단은 첫해 사용자 지정 한마디에서 조금씩 길어지되, 매년 해당 장면에서 처음 참석해도 모순이 없는 말로 작성했다.
+이드로·마르다의 연장자 어조, 후람·디도·브나야의 절제된 말투, 가이오의 가벼운 농담을 구분했다.
+실제 장면·표정 연출 확정 후 대사와의 일치 여부를 최종 검토한다. 새 원고 승인 및 실제 연결은 별도다.
+</pre></details><p><a href="../birthday_script_v1_20261030/review.html">1년차 승인본 전문 보기</a></p></main>
+<script>const data={"2": {"title": "2년차 생일 — 네 자리부터", "status": "REVIEW · 새 원고", "script": "나레이션\n집에 돌아오니 식탁 위에 작은 음식 꾸러미들이 놓여 있다. 우리야가 의자를 하나 빼 주며 손짓한다.\n\n우리야\n생일 축하해! 네 자리부터 비워 놨지. 내 자리는 이제 찾아야 하지만.\n\n드보라\n네 의자 위에 올려 둔 걸 내려놓으면 되잖아.\n\n디모데\n자리 있네.\n\n나레이션\n우리야가 꾸러미를 품에 안고 의자에 앉는다. 드보라는 웃으며 접시를 나눈다.\n\n나\n내가 너무 늦게 왔어?\n\n디모데\n아니. 네가 오면 같이 먹으려고 했어. 여기 잔도 있어.\n\n드보라\n생일 축하해. 조금씩 붙어 앉으면 다 앉을 수 있겠다.\n\n우리야\n그런데 이건 어디 놓지?\n\n드보라\n식탁에. 먹으려고 가져온 거잖아.\n\n[참석 NPC A]\n\n[참석 NPC B]\n\n나\n다들 고마워. 이건 가운데 놓고 같이 나눠 먹자.\n\n나레이션\n접시가 자리를 바꾸고, 의자가 조금씩 가까워진다. 비좁았던 식탁에 어느새 모두의 자리가 생겼다.\n\n우리야\n봐. 넉넉하네!\n\n나레이션\n우리야의 팔꿈치가 디모데의 잔에 닿을 뻔한다. 디모데가 말없이 잔을 옮기자 웃음이 터진다.", "npcs": [{"name": "이드로", "id": "NPC_CHIEF", "line": "생일 축하하네. 자네 이름을 부르려니 반가운 말이 먼저 나오는구먼."}, {"name": "후람", "id": "NPC_BLACKSMITH", "line": "생일 축하한다. 얼굴 보고 전하니 좋군."}, {"name": "다비다", "id": "NPC_TAILOR", "line": "생일 축하해. 네 얼굴을 보고 있으니 나도 자꾸 웃게 돼."}, {"name": "뵈뵈", "id": "NPC_HERBALIST", "line": "생일 축하해. 네 마음에 편하게 남는 하루였으면 좋겠어."}, {"name": "마르다", "id": "NPC_INNKEEPER", "line": "생일 축하한다. 네 생일을 함께 챙길 수 있으니 내 마음도 들뜨는구나."}, {"name": "루디아", "id": "NPC_MERCHANT", "line": "생일 축하해. 이 말을 전하려고 네 얼굴을 기다렸네."}, {"name": "요안나", "id": "NPC_STOREKEEPER", "line": "생일 축하해. 막상 앞에서 말하니까 괜히 쑥스럽네."}, {"name": "바룩", "id": "NPC_SCRIBE", "line": "생일 축하해. 어떤 말을 보탤까 생각했는데, 너를 보니 그 말부터 나오네."}, {"name": "가이오", "id": "NPC_COACHMAN", "line": "생일 축하해! 내가 너무 일찍 말하면 다들 놀랄까 봐, 입이 근질근질했어."}, {"name": "로다", "id": "NPC_MUSICIAN", "line": "생일 축하해. 너한테 직접 말하니까 이 말이 조금 더 따뜻하게 들려."}, {"name": "디도", "id": "NPC_INSTRUCTOR", "line": "생일 축하한다. 네 생일이라는 말을 듣고 나도 반가웠다."}, {"name": "브나야", "id": "NPC_GUARD", "line": "생일 축하해. 네게 직접 축하를 전할 수 있어서 좋다."}, {"name": "에단", "id": "NPC_HUNTER", "line": "생일 축하해."}]}, "3": {"title": "3년차 생일 — 아직 따뜻할 때", "status": "REVIEW · 새 원고", "script": "나레이션\n집에 돌아오니 식탁 가운데 뚜껑 덮인 그릇이 놓여 있다. 우리야가 문 쪽을 보더니 반갑게 손을 든다.\n\n우리야\n왔네! 생일 축하해!\n\n드보라\n우리야가 뚜껑을 몇 번이나 열어 봤는지 몰라.\n\n디모데\n이번에는 진짜 먹어도 되지?\n\n나\n나 기다린 거야?\n\n드보라\n응. 같이 먹으려고. 어서 앉아.\n\n나레이션\n뚜껑을 열자 김이 오른다. 드보라가 빈 그릇을 건네고, 디모데는 잔을 조금 옆으로 옮겨 자리를 내준다.\n\n우리야\n오늘은 천천히 먹기로 했어. 오래 앉아 있게.\n\n드보라\n말하면서 벌써 한 입 먹었는데?\n\n디모데\n그건 연습인가 봐.\n\n우리야\n그럼 지금부터 천천히.\n\n[참석 NPC A]\n\n[참석 NPC B]\n\n나\n좋아. 나도 천천히 먹을게. 다들 고마워.\n\n나레이션\n한동안 그릇과 숟가락이 부딪히는 소리만 들린다. 누군가 말을 꺼내면 다른 이가 고개를 들고, 다시 한 입씩 먹는다.\n\n디모데\n더 먹을래? 아직 남았어.\n\n나레이션\n처음에는 뜨거웠던 그릇이 편히 잡힐 만큼 식었다. 식탁을 치우는 일은 조금 뒤로 미뤄 둔다.", "npcs": [{"name": "이드로", "id": "NPC_CHIEF", "line": "생일 축하하네. 이렇게 함께 앉아 있으니 나까지 마음이 느긋해지는구먼."}, {"name": "후람", "id": "NPC_BLACKSMITH", "line": "생일 축하한다. 오늘은 나도 좀 느긋하게 앉아 있을 생각이다."}, {"name": "다비다", "id": "NPC_TAILOR", "line": "생일 축하해. 서두를 것 없이 너랑 이야기하고 싶었어."}, {"name": "뵈뵈", "id": "NPC_HERBALIST", "line": "생일 축하해. 여기 있는 동안 네 마음도 조금 가벼워지면 좋겠다."}, {"name": "마르다", "id": "NPC_INNKEEPER", "line": "생일 축하한다. 네가 편히 머물 수 있는 생일이면 나도 기쁘겠구나."}, {"name": "루디아", "id": "NPC_MERCHANT", "line": "생일 축하해. 오늘은 나도 네 옆에서 느긋하게 시간을 보내고 싶네."}, {"name": "요안나", "id": "NPC_STOREKEEPER", "line": "생일 축하해. 네 얘기를 듣고 싶어. 오늘은 천천히 말해도 괜찮아."}, {"name": "바룩", "id": "NPC_SCRIBE", "line": "생일 축하해. 말 사이가 조금 비어도 이렇게 함께 있으니 좋네."}, {"name": "가이오", "id": "NPC_COACHMAN", "line": "생일 축하해! 오늘은 나도 좀 얌전히 앉아 있으려고. 음, 자신은 없지만."}, {"name": "로다", "id": "NPC_MUSICIAN", "line": "생일 축하해. 네 옆에 앉아서 말없이 웃고만 있어도 좋을 것 같아."}, {"name": "디도", "id": "NPC_INSTRUCTOR", "line": "생일 축하한다. 오늘 이 시간은 좀 천천히 흘렀으면 좋겠군."}, {"name": "브나야", "id": "NPC_GUARD", "line": "생일 축하해. 이렇게 가까이 앉아 인사를 전하니 마음이 놓인다."}, {"name": "에단", "id": "NPC_HUNTER", "line": "생일 축하해. 같이 있으니 좋네."}]}, "4": {"title": "4년차 생일 — 말이 겹쳐도", "status": "REVIEW · 새 원고", "script": "나레이션\n식탁을 둘러앉자 우리야가 헛기침을 한다. 드보라가 나누려던 빵을 내려놓고 고개를 든다.\n\n우리야\n생일 축하해! 오늘은 말을 짧게 하려고.\n\n드보라\n응. 듣고 있어.\n\n우리야\n그런데 왜 다들 식탁만 봐?\n\n디모데\n네 손이 접시를 가리고 있어.\n\n나레이션\n우리야가 손을 옆으로 옮긴다. 가려져 있던 빵 접시가 드러난다.\n\n우리야\n……이제 보이지?\n\n드보라\n응. 말도 잘 들리고.\n\n나\n축하도 잘 들었어. 고마워.\n\n[참석 NPC A]\n\n[참석 NPC B]\n\n디모데\n자, 네 몫은 여기. 나눠 놓기만 한 거니까 다른 걸 골라도 돼.\n\n나레이션\n당신이 접시를 받자 양옆에서도 손이 움직인다. 누가 먼저랄 것 없이 말을 꺼냈다가, 서로 웃으며 한 박자씩 기다린다.\n\n드보라\n생일 축하해. 오늘은 좀 시끄럽지?\n\n나\n괜찮아. 다들 있으니까 좋네.\n\n나레이션\n이번에는 우리야도 서두르지 않는다. 누군가 말을 끝내면 그제야 다음 이야기가 이어진다.", "npcs": [{"name": "이드로", "id": "NPC_CHIEF", "line": "생일 축하하네. 이 자리를 떠올릴 때 자네 얼굴이 먼저 생각나겠구먼."}, {"name": "후람", "id": "NPC_BLACKSMITH", "line": "생일 축하한다. 오늘 네 얼굴은 기억에 남겠군."}, {"name": "다비다", "id": "NPC_TAILOR", "line": "생일 축하해. 나중에 오늘을 떠올리면 이런 따뜻한 기분부터 생각났으면 좋겠어."}, {"name": "뵈뵈", "id": "NPC_HERBALIST", "line": "생일 축하해. 문득 생각나면 마음이 놓이는 날이 있잖아. 오늘이 네게 그런 날이면 좋겠어."}, {"name": "마르다", "id": "NPC_INNKEEPER", "line": "생일 축하한다. 이렇게 둘러앉은 모습은 오래 기억하고 싶구나."}, {"name": "루디아", "id": "NPC_MERCHANT", "line": "생일 축하해. 이 기분을 조금 챙겨두고 싶네. 나중에도 문득 웃을 수 있게."}, {"name": "요안나", "id": "NPC_STOREKEEPER", "line": "생일 축하해. 오늘은 축하를 전한 내 마음까지 기억날 것 같아."}, {"name": "바룩", "id": "NPC_SCRIBE", "line": "생일 축하해. 오늘은 무슨 말을 했는지보다 함께 있던 기분이 오래 남을 것 같아."}, {"name": "가이오", "id": "NPC_COACHMAN", "line": "생일 축하해! 나중에 오늘 얘기를 하면, 내가 축하한 것도 빼놓지는 마."}, {"name": "로다", "id": "NPC_MUSICIAN", "line": "생일 축하해. 오늘 들리는 목소리들을 오래 기억하고 싶어. 네 목소리도."}, {"name": "디도", "id": "NPC_INSTRUCTOR", "line": "생일 축하한다. 오늘 이 자리에 함께한 건 내게도 좋은 기억이 되겠군."}, {"name": "브나야", "id": "NPC_GUARD", "line": "생일 축하해. 네 생일을 이렇게 함께 보냈다고 기억할 수 있어 좋다."}, {"name": "에단", "id": "NPC_HUNTER", "line": "생일 축하해. 좋은 날이야. 기억할게."}], "memoryScript": "나레이션\n식탁을 둘러앉자 우리야가 헛기침을 한다. 드보라가 나누려던 빵을 내려놓고 고개를 든다.\n\n우리야\n생일 축하해! 오늘은 말을 짧게 하려고.\n\n드보라\n응. 듣고 있어.\n\n우리야\n처음엔 문 앞에서 눈부터 감으라고 했었지?\n\n드보라\n응. 문턱도 있는데.\n\n디모데\n그래서 오늘은 앉힌 다음에 말하네.\n\n나레이션\n우리야가 잠깐 입을 다물었다가 함께 웃는다.\n\n나\n그때도 오늘도 고마워.\n\n[참석 NPC A]\n\n[참석 NPC B]\n\n디모데\n자, 네 몫은 여기. 나눠 놓기만 한 거니까 다른 걸 골라도 돼.\n\n나레이션\n당신이 접시를 받자 양옆에서도 손이 움직인다. 누가 먼저랄 것 없이 말을 꺼냈다가, 서로 웃으며 한 박자씩 기다린다.\n\n드보라\n생일 축하해. 오늘은 좀 시끄럽지?\n\n나\n괜찮아. 다들 있으니까 좋네.\n\n나레이션\n이번에는 우리야도 서두르지 않는다. 누군가 말을 끝내면 그제야 다음 이야기가 이어진다."}, "5": {"title": "5년차 생일 — 다음에도 같이", "status": "REVIEW · 새 원고", "script": "나레이션\n집 안에서 의자를 끄는 소리가 들린다. 당신이 들어서자 우리야가 식탁 쪽을 가리킨다.\n\n우리야\n생일 축하해! 오늘은 네가 제일 편한 데 앉아.\n\n나\n그럼 여기?\n\n드보라\n응. 거긴 아무것도 안 올려 놨어.\n\n디모데\n잔도 네 쪽에 있어.\n\n나레이션\n자리를 잡자 접시가 가까이 놓인다. 둘러앉은 사람들과 하나씩 눈이 마주친다.\n\n우리야\n다음에는 내가 제일 먼저 올게.\n\n드보라\n몇 시에 모일지도 안 정했는데?\n\n디모데\n정하면 알려 주자.\n\n우리야\n그러면 그때 제일 먼저.\n\n[참석 NPC A]\n\n[참석 NPC B]\n\n디모데\n다음에도 같이 먹자. 오늘 얘기 다 못 하면 그때 이어서 하고.\n\n드보라\n그때 얘기는 그때 하고, 지금은 네 생일이잖아. 생일 축하해.\n\n나\n고마워. 오늘도, 다음에도 같이 먹자.\n\n나레이션\n우리야가 고개를 끄덕이며 접시를 건넨다. 다음 모임 이야기는 잠시 접어 두고, 지금 나누던 이야기를 이어 간다.\n\n나레이션\n헤어질 때는 문 앞에서 한 번 더 이야기가 이어진다. 웃으며 손을 흔들어 준 사람들이 돌아간 뒤에야 집 안이 조용해진다.", "npcs": [{"name": "이드로", "id": "NPC_CHIEF", "line": "생일 축하하네. 앞으로도 자네를 반갑게 부를 일이 많았으면 좋겠구먼."}, {"name": "후람", "id": "NPC_BLACKSMITH", "line": "생일 축하한다. 다음에 얼굴 볼 때도 반갑게 맞으마."}, {"name": "다비다", "id": "NPC_TAILOR", "line": "생일 축하해. 앞으로 네게 생길 기쁜 소식도 듣고 싶어."}, {"name": "뵈뵈", "id": "NPC_HERBALIST", "line": "생일 축하해. 네가 편히 이야기할 사람이 필요할 때, 나도 그중 한 사람이면 좋겠어."}, {"name": "마르다", "id": "NPC_INNKEEPER", "line": "생일 축하한다. 앞으로도 네 안부를 들으면 이렇게 마음이 반갑겠구나."}, {"name": "루디아", "id": "NPC_MERCHANT", "line": "생일 축하해. 다음에 만나면 또 네 이야기를 들려줘. 별일 없는 얘기도 좋아."}, {"name": "요안나", "id": "NPC_STOREKEEPER", "line": "생일 축하해. 앞으로도 마주치면 오늘처럼 반갑게 인사하고 싶어."}, {"name": "바룩", "id": "NPC_SCRIBE", "line": "생일 축하해. 네 이야기를 직접 들을 자리가 앞으로도 많으면 좋겠어."}, {"name": "가이오", "id": "NPC_COACHMAN", "line": "생일 축하해! 앞으로도 마주치면 인사부터 크게 할 거야. 놀라지는 말고."}, {"name": "로다", "id": "NPC_MUSICIAN", "line": "생일 축하해. 앞으로도 너랑 함께 웃는 시간이 있었으면 좋겠어."}, {"name": "디도", "id": "NPC_INSTRUCTOR", "line": "생일 축하한다. 앞으로도 편히 인사 나눌 수 있으면 좋겠군."}, {"name": "브나야", "id": "NPC_GUARD", "line": "생일 축하해. 다음에 마주칠 때도 네 안부를 묻고 싶다."}, {"name": "에단", "id": "NPC_HUNTER", "line": "생일 축하해. 또 보자. 네 얘기도 듣고 싶어."}]}, "1": {"title": "1년차 생일 — 조금 서툰 축하", "status": "OWNER APPROVED · 1년차 승인본", "script": "나레이션\n하루 일정을 마치고 돌아오니, 집 앞에서 우리야가 기다리고 있다.\n\n우리야\n잠깐! 들어가기 전에 눈 좀 감아 봐.\n\n나\n왜? 무슨 일인데?\n\n드보라\n우리야, 거기 문턱이야. 일단 안으로 들어오게 해.\n\n나레이션\n문 안쪽에서 드보라가 손짓한다. 디모데는 식탁 옆 의자를 조금 당겨 놓는다.\n\n디모데\n여기 앉아. 네 자리는 비워 뒀어.\n\n우리야\n자, 이제…… 생일 축하해!\n\n나레이션\n식탁 가운데 작은 빵이 놓여 있다. 둘러앉은 사람들 앞에서는 잔마다 김이 오른다.\n\n나\n내 생일을 알고 있었어?\n\n우리야\n그럼. 그냥 지나가면 아쉽잖아.\n\n드보라\n생일 축하해. 오늘은 네가 먼저 골라.\n\n디모데\n생일 축하해. 식기 전에 먹자. 얘기는 먹으면서 해도 되고.\n\n[참석 NPC A]\n\n[참석 NPC B]\n\n나\n다들 고마워. 같이 먹자.\n\n나레이션\n접시가 한 바퀴 돌고, 누군가 빈 잔을 다시 채운다. 작은 빵이 조금씩 줄어드는 동안 이야기는 끊이지 않는다.\n\n나레이션\n다 먹은 뒤에도 누구 하나 곧바로 일어나지 않는다.", "npcs": [{"name": "이드로", "id": "NPC_CHIEF", "line": "생일 축하하네. 오늘은 편히 있게. 축하받을 차례니까."}, {"name": "후람", "id": "NPC_BLACKSMITH", "line": "생일 축하한다. 이렇게 얼굴 보고 전하니 좋구나."}, {"name": "다비다", "id": "NPC_TAILOR", "line": "생일 축하해. 조금 놀랐니? 네가 오길 기다리고 있었어."}, {"name": "뵈뵈", "id": "NPC_HERBALIST", "line": "생일 축하해. 이 순간으로 치유되길 바래."}, {"name": "마르다", "id": "NPC_INNKEEPER", "line": "생일 축하한다. 다 같이 천천히 먹자꾸나."}, {"name": "루디아", "id": "NPC_MERCHANT", "line": "생일 축하해. 이렇게 한자리에 모이니 좋네. 오늘은 느긋하게 즐겨."}, {"name": "요안나", "id": "NPC_STOREKEEPER", "line": "생일 축하해. 다들 네가 들어오는 소리만 기다리고 있었어."}, {"name": "바룩", "id": "NPC_SCRIBE", "line": "생일 축하해. 오늘은 글로 적는 대신 직접 전하고 싶었어."}, {"name": "가이오", "id": "NPC_COACHMAN", "line": "생일 축하해! 제일 크게 해 주려고 했는데, 우리야한테 졌네."}, {"name": "로다", "id": "NPC_MUSICIAN", "line": "생일 축하해. 무슨 말을 보탤까 했는데…… 먼저 먹고 생각할게."}, {"name": "디도", "id": "NPC_INSTRUCTOR", "line": "생일 축하한다. 오늘은 나도 느긋하게 앉아 있으마."}, {"name": "브나야", "id": "NPC_GUARD", "line": "생일 축하해. 네 덕분에 나도 즐거운 자리에 왔네."}, {"name": "에단", "id": "NPC_HUNTER", "line": "축하해."}]}};const year=document.querySelector('#year'),a=document.querySelector('#a'),b=document.querySelector('#b'),memory=document.querySelector('#memory');function render(){let y=Number(year.value),d=data[y],seen=new Set();function line(id){if(!id||seen.has(id))return '';seen.add(id);let n=d.npcs.find(x=>x.id===id);return n.name+'\n'+n.line;}let text=(y===4&&memory.checked)?d.memoryScript:d.script;text=text.replace('[참석 NPC A]',line(a.value)).replace('[참석 NPC B]',line(b.value));document.querySelector('#script').textContent=text.replace(/\n{3,}/g,'\n\n');document.querySelector('#heading').textContent=d.title;const badge=document.querySelector('#status');badge.textContent=d.status;badge.classList.toggle('approved',y===1);document.querySelector('#memoryRow').style.display=y===4?'block':'none';document.querySelector('#info').textContent=a.value&&a.value===b.value?'같은 NPC는 한 번만 표시합니다.':'참석자 선택과 기억 조건은 검토용입니다. 실제 게임 상태를 확인한 결과가 아닙니다.';}year.value='2';a.value='NPC_HERBALIST';b.value='NPC_HUNTER';year.onchange=a.onchange=b.onchange=memory.onchange=render;render();
+if(new URLSearchParams(location.search).has('verify')){let count=0;const check=(v,msg)=>{if(!v)throw Error(msg);count++;};for(let y=1;y<=5;y++){year.value=String(y);render();check(!document.querySelector('#script').textContent.includes('[참석 NPC'),'unfilled slot '+y);check(document.querySelector('#heading').textContent.startsWith(y+'년차'),'year '+y);}year.value='1';render();check(document.querySelector('#script').textContent.includes('생일 축하해. 이 순간으로 치유되길 바래.'),'approved Phoebe');check(document.querySelector('#script').textContent.includes('에단\n축하해.'),'approved Ethan');year.value='4';memory.checked=false;render();const base=document.querySelector('#script').textContent;memory.checked=true;render();const changed=document.querySelector('#script').textContent;check(base!==changed&&changed.includes('처음엔 문 앞에서'),'memory swap');check(!changed.includes('그런데 왜 다들 식탁만 봐?'),'memory replaces');b.value=a.value;render();check(document.querySelector('#script').textContent.split('뵈뵈\n').length===2,'no duplicate NPC');year.value='2';memory.checked=false;a.value='NPC_HERBALIST';b.value='NPC_HUNTER';render();let p=document.createElement('pre');p.id='proof';p.textContent=JSON.stringify({status:'PASS',checks:count});document.body.append(p);}</script></html>

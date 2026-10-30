@@ -1,0 +1,22 @@
+#if UNITY_EDITOR
+using System;using System.IO;using System.Linq;using UnityEditor;using UnityEditor.Build.Reporting;using UnityEngine;
+public static class WindowsV91Build {
+ public static void Execute(){
+ string root=Path.GetFullPath(Path.Combine(Application.dataPath,"..")).Replace((char)92,'/');
+ if(!Application.isBatchMode||root!="D:/Temp/UDT3TrustQuestAudit_20261020")throw new Exception("Owned clone required");
+ string output="D:/Temp/UDT3WindowsRC1_v91/UDT3Demo_RC1.exe", report="N:/개인/0게임개발/UDT3/output/windows_release_candidate_v91_20261024/build_report.json";
+ try {
+ if(Directory.Exists(Path.GetDirectoryName(output)))throw new Exception("Fresh output required");
+ PlayerSettings.companyName="DefaultCompany";PlayerSettings.productName="UDT3_Demo_RC1";PlayerSettings.bundleVersion="0.1.0-demo.rc1";
+ EditorUserBuildSettings.development=false;EditorUserBuildSettings.allowDebugging=false;EditorUserBuildSettings.connectProfiler=false;
+ var scenes=EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).ToArray();
+ if(scenes.Length!=14||!scenes[0].EndsWith("00_Boot.unity"))throw new Exception("Boot first14 scenes required");
+ Directory.CreateDirectory(Path.GetDirectoryName(output));
+ var r=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=scenes,locationPathName=output,target=BuildTarget.StandaloneWindows64,options=BuildOptions.None});
+ File.WriteAllText(report,JsonUtility.ToJson(new Receipt{status=r.summary.result.ToString(),errors=r.summary.totalErrors,warnings=r.summary.totalWarnings,bytes=(long)r.summary.totalSize,seconds=r.summary.totalTime.TotalSeconds,output=output,scenes=scenes,company=PlayerSettings.companyName,product=PlayerSettings.productName,version=PlayerSettings.bundleVersion},true));
+ EditorApplication.Exit(r.summary.result==BuildResult.Succeeded?0:1);
+ }catch(Exception e){File.WriteAllText(report,JsonUtility.ToJson(new Receipt{status="FAIL",error=e.ToString()},true));EditorApplication.Exit(1);}
+ }
+ [Serializable]class Receipt{public string status,error,output,company,product,version;public int errors,warnings;public long bytes;public double seconds;public string[] scenes;public string options="None";public bool development=false,debugging=false,profiler=false;public string scope="Local Windows release candidate, no temporary runtime probe, three smoke entrypoints Editor-only in owned clone. Human final QA pending.";}
+}
+#endif

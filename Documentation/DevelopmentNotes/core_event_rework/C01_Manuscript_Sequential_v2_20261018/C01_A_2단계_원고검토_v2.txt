@@ -1,0 +1,255 @@
+C01 A 책임 / 1차·2차 능력 직접 사용 원고 검토 v2
+2026-10-18 / 원고 REVIEW / G1 원본·Unity 미수정 / 새 정본 자동 승격 없음
+최종 진척은 workflow_state.json 참조; 이 원고는 진척을 별도로 가산하지 않습니다.
+
+범위와 태그
+이 파일은 C01 공통 도입 뒤 A 책임을 고른 이후의 원고입니다. 공통 도입과 B/C/D 전체 원고는 새로 쓰지 않습니다. 아래 세 분기에는 A_SETUP·방법·능력 선택·결과·이름·퇴장 전문을 각각 수록합니다. J/P와 KNOWN/ASK는 조건에 맞는 하나만 표시합니다.
+G1_APPROVED_TEXT_VERBATIM_REUSE = 기존 승인 원문의 그대로 재사용. EXISTING_TEXT_DELETION_REVIEW = 기존 문장에서 중복 부분만 삭제한 검토 후보. NEW_WORDING_REVIEW_EXISTING_FACT = 기존 사실을 새 문장으로 표현한 검토 후보. NEW_DIALOGUE_REVIEW_CANDIDATE_ONE_RECOMMENDED = 새 대사 후보 1개이며 개별 전문 승인을 받은 것으로 간주하지 않음.
+새 제작 지시·scope는 NEW_PRODUCTION_*_REVIEW입니다. 아래 UI 문구는 이번 요청에 따른 검토 문구이며 원고·Unity 원본에 반영하지 않았습니다.
+
+조건표
+CRAFT<16 / 1차: 재주16 사용 잠금 노출; 기본 마무리 선택 가능 / 2차: 미출현 / 결과: BASE
+16<=CRAFT<28 / 1차: 사용/기본 마무리 선택 가능 / 2차: 1차 실제 완료 후 재주28 사용 잠금 노출; 현재 성과로 마무리 선택 가능 / 결과: 1차SKIP=BASE; 1차USE+2차SKIP=BASIC
+CRAFT>=28 / 1차: 사용/기본 마무리 선택 가능 / 2차: 1차 실제 완료 후 사용/현재 성과로 마무리 선택 가능 / 결과: 1차SKIP=BASE; 1차USE+2차SKIP=BASIC; 둘USE=DEEP
+1차 SKIP=BASE. 1차 실제 USE 뒤 2차 SKIP=BASIC. 두 단계 실제 USE=DEEP. 재주28이어도 1차를 건너뛰면 2차를 보지 않습니다. 1차 수행 뒤 2차에서 마무리하는 BASIC도 완전한 정상 성공입니다.
+재주16/28은 기존 검토값입니다. 재주28의 정상 육성 도달은 확정하지 않습니다. 능력 사용 단계는 추가 직업·성향 근거를 주지 않습니다.
+
+읽기와 선택의 묶음
+- 기본 방법 수행의 성과와 1차 선택은 같은 묶음입니다. 선택 직전 설명만을 위한 Next를 추가하지 않습니다.
+- 1차 A_BASIC01 성과와 기존 걸림 발견 A_DEEP_REVEAL_V2는 한 묶음입니다. 여기에 2차 선택을 바로 붙입니다. 단서 확인이나 두 번째 설명을 위해 Next를 따로 누르지 않습니다.
+- 중간에 A_BASIC02의 칭찬·경고를 끼우지 않습니다. 결과 반응은 최종 선택 뒤 한 개입니다. BASIC_ACK_V2는 2차에서 마무리를 고른 경우에만 나옵니다.
+- 2차에서는 가지 제거를 다시 보여 주거나 서술하지 않습니다. 핀·가이드 위치 맞춤과 한 번의 개폐가 새 행동입니다.
+- 서술과 연출을 구분합니다. 제작 연출은 플레이 대사창에 전부 표시하지 않습니다. 위 묶음은 원고 목표이며 Unity 구현·실제 읽기 시간 검증을 주장하지 않습니다.
+
+A_SETUP·제작 지시·scope 교체 전후 전문
+[NEW_PRODUCTION_DEFINITION_REVIEW] A_SCOPE_V2 / /responsibilities/0/scope
+교체 전: 안쪽 마른 발판에서 물목의 막힘을 풀고 같은 수문의 움직임을 회복한다. 물에 들어가기·수문 구조 개조·다른 구간 공사는 포함하지 않는다.
+교체 후 후보: 안쪽 마른 발판에서 잔가지와 작은 걸림을 정리해 물이 정상 방향으로 흐르게 한다. 이 기본 물길 회복으로 책임은 정상 완료된다. 남은 굵은 가지 제거는 1차 선택 숙련이며, 그 아래 드러난 기존 핀과 가이드의 위치 맞춤과 한 번의 개폐 확인은 1차를 실제 수행한 뒤의 2차 선택 숙련이다. 물에 들어가기·수문 구조 개조·다른 구간 공사는 포함하지 않는다.
+
+[EXISTING_TEXT_DELETION_REVIEW] A_SETUP_TEXT_V2 / /responsibilities/0/setup/0/player_visible/text
+교체 전: 여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자.
+교체 후 후보: 여기서 손은 닿아.
+
+[NEW_PRODUCTION_DIRECTION_REVIEW] A_SETUP_DIRECTION_V2 / /responsibilities/0/setup/0/author_direction
+교체 전: 안전한 안쪽 발판과 손으로 움직일 수 있는 잔가지를 보여준다. 굵은 가지의 걸림은 남는다. 가이오가 수레 공구를 사용할 수 있게 지렛대와 받침을 손 닿는 곳에 두었다. 수문 움직임 회복까지 같은 작업 범위임을 방법 선택 전에 실제 대사로 알린다. 재주가 높아도 첫 선택 전 정보는 같으며, 숙련 실행은 기본 물이 빠지고 가지에 걸린 압력이 줄어든 뒤로 한정한다.
+교체 후 후보: 안전한 안쪽 발판과 손으로 움직일 수 있는 잔가지를 보여준다. 굵은 가지의 걸림은 남는다. 가이오가 사용을 허락한 지렛대와 받침은 손 닿는 곳에 있다. 기본 공개 정보와 방법 선택은 능력과 무관하게 같다. 방법 수행으로 잔가지와 작은 걸림을 정리해 물이 정상 방향으로 흐르는 기본 성과를 먼저 보인다. 굵은 가지 제거와 수문 움직임 회복까지 처음부터 하겠다고 약속하지 않는다. 기본 흐름 회복으로 가지에 걸린 압력이 줄어든 뒤 1차 숙련 선택을 제시한다. 1차로 굵은 가지를 실제 제거하면 같은 수문을 안전 위치에서 가볍게 움직여, 그 아래 원래 가려져 있던 핀과 가이드의 걸림을 확인한다. 이 확인은 수리 완료나 한 번의 완전 개폐 시험이 아니다. 1차 성과와 기존 걸림의 발견을 같은 묶음에서 보여 준 뒤 2차 선택을 제시하며, 별도 진행 입력을 추가하지 않는다. 두 선택은 요구치가 부족해도 잠금 상태로 노출하고, 현재 성과로 마무리하는 대안을 유지한다. 선택하지 않은 상위 동작은 수행·회상으로 기록하지 않는다.
+
+1차 성과+2차 기존 걸림 확인 연출 후보 / 플레이 문구 아님
+1차로 굵은 가지를 실제 제거한 뒤 같은 수문을 안전 위치에서 가볍게 움직여 기존 걸림을 확인한다. 가지 아래에 원래 가려져 있던 핀·가이드의 걸림이 보일 뿐, 새 고장이나 파손을 만들지 않는다. 1차 성과 문장 A_BASIC01과 같은 묶음에서 표시하고 곧바로 2차 선택을 붙인다. 별도 Next는 추가하지 않는다.
+기존 물목이 회복되고 가지가 제거된 성과는 유효합니다. 그 아래 있던 걸림을 발견하는 것이지, 새 고장이나 새 스토리 단서를 생성하지 않습니다.
+
+==========================================================
+분기 1 / 1차에서 기본으로 마무리 / actualCompletedDepth=BASE
+==========================================================
+책임 선택 A: 막힌 물길을 뚫는다
+[EXISTING_TEXT_DELETION_REVIEW] A_SETUP_V2 / sourceBeat=A_SETUP
+디모데: 여기서 손은 닿아.
+방법 선택: 어떻게 시작할까?
+  J: 풀 순서를 정해 차례로 손본다
+  P: 한 곳을 풀고 물을 보며 이어간다
+[택한 방법 하나만 실제 수행·표시]
+[G1_APPROVED_TEXT_VERBATIM_REUSE] A_J02 / sourceBeat=A_J02
+서술: 나는 정해 둔 순서대로 막힌 곳을 열었다. 물이 제 물길로 돌아갔다.
+[G1_APPROVED_TEXT_VERBATIM_REUSE] A_P02 / sourceBeat=A_P02
+서술: 한 곳을 풀자 물이 다른 틈을 밀었다. 나는 그 흐름을 보며 막힌 곳을 이어 열었다.
+[같은 묶음에서 바로 1차 선택 / 선택 앞 별도 Next 없음]
+[선택 / A_TIER1_V2] 여기서 어떻게 마무리할까?
+  USE: [재주16] 지렛대로 굵은 가지를 빼낸다.
+  SKIP: 남은 가지에 표시를 남기고 마무리한다.
+  [제작 조건] 요구치 미달 사용 항목은 잠금으로 보인다. 마무리 항목은 선택 가능하다.
+[1차 SKIP 선택 / 사용 잠금·자발적 마무리 모두 기본 성과 존중]
+[EXISTING_TEXT_DELETION_REVIEW] A_BASE01_MARK_ONLY_V2 / sourceBeat=A_BASE01
+서술: 움직이지 않는 굵은 가지에는 표시를 남겼다.
+[G1_APPROVED_TEXT_VERBATIM_REUSE] A_BASE02 / sourceBeat=A_BASE02
+가이오: 물이 제 길로 가네. 큰 가지는 사람 불러서 보자.
+[2차는 출현하지 않음]
+[공통 세계 합류 / 미선택 일은 주민의 기여]
+[G1_APPROVED_TEXT_VERBATIM_REUSE] H01 / sourceBeat=H01
+서술: 물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.
+[이름 분기는 처음의 실제 인지 상태에 따라 하나만 표시 / 숙련과 무관]
+KNOWN:
+[G1_APPROVED_TEXT_VERBATIM_REUSE] NAME_K01 / sourceBeat=NAME_K01
+가이오: 고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.
+ASK:
+[G1_APPROVED_TEXT_VERBATIM_REUSE] NAME_A01 / sourceBeat=NAME_A01
+가이오: 그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?
+[G1_APPROVED_TEXT_VERBATIM_REUSE] NAME_A02 / sourceBeat=NAME_A02
+PLAYER: [PLAYER_NAME]요.
+[G1_APPROVED_TEXT_VERBATIM_REUSE] NAME_A03 / sourceBeat=NAME_A03
+가이오: [PLAYER_NAME]. 그래, 이제 기억할게.
+[공통 퇴장]
+[G1_APPROVED_TEXT_VERBATIM_REUSE] END01 / sourceBeat=END01
+디모데: 가자. 여기서 더 서 있으면 우리도 길 막겠다.
+[G1_APPROVED_TEXT_VERBATIM_REUSE] END02 / sourceBeat=END02
+우리야: 그건 맞아.
+[G1_APPROVED_TEXT_VERBATIM_REUSE] END03 / sourceBeat=END03
+서술: 가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.
+
+==========================================================
+분기 2 / 1차 수행 후 2차에서 마무리 / actualCompletedDepth=BASIC
+==========================================================
+책임 선택 A: 막힌 물길을 뚫는다
+[EXISTING_TEXT_DELETION_REVIEW] A_SETUP_V2 / sourceBeat=A_SETUP
+디모데: 여기서 손은 닿아.
+방법 선택: 어떻게 시작할까?
+  J: 풀 순서를 정해 차례로 손본다
+  P: 한 곳을 풀고 물을 보며 이어간다
+[택한 방법 하나만 실제 수행·표시]
+[G1_APPROVED_TEXT_VERBATIM_REUSE] A_J02 / sourceBeat=A_J02
+서술: 나는 정해 둔 순서대로 막힌 곳을 열었다. 물이 제 물길로 돌아갔다.
+[G1_APPROVED_TEXT_VERBATIM_REUSE] A_P02 / sourceBeat=A_P02
+서술: 한 곳을 풀자 물이 다른 틈을 밀었다. 나는 그 흐름을 보며 막힌 곳을 이어 열었다.
+[같은 묶음에서 바로 1차 선택 / 선택 앞 별도 Next 없음]
+[선택 / A_TIER1_V2] 여기서 어떻게 마무리할까?
+  USE: [재주16] 지렛대로 굵은 가지를 빼낸다.
+  SKIP: 남은 가지에 표시를 남기고 마무리한다.
+  [제작 조건] 요구치 미달 사용 항목은 잠금으로 보인다. 마무리 항목은 선택 가능하다.
+[1차 USE를 고른 뒤 가지 제거를 실제 완료]
+[G1_APPROVED_TEXT_VERBATIM_REUSE] A_BASIC01 / sourceBeat=A_BASIC01
+서술: 나는 받침에 지렛대를 대고 걸린 힘을 풀었다. 굵은 가지가 빠지며 물목이 시원하게 열렸다.
+[같은 묶음 / 기존 걸림 확인]
+[NEW_WORDING_REVIEW_EXISTING_FACT] A_DEEP_REVEAL_V2 / sourceBeat=N_C01_A_DEEP_GATE
+서술: 가지 아래에 가려져 있던 핀과 가이드의 걸림이 드러났다.
+[같은 묶음에 2차 선택 / 중간 ACK·별도 Next 없음]
+[선택 / A_TIER2_V2] 여기서 어떻게 마무리할까?
+  USE: [재주28] 기존 핀과 가이드를 맞춘다.
+  SKIP: 가지가 빠졌으니 여기서 마무리한다.
+  [제작 조건] 요구치 미달 사용 항목은 잠금으로 보인다. 마무리 항목은 선택 가능하다.
+[2차 SKIP / 이미 제거한 가지를 다시 설명하지 않음]
+[NEW_DIALOGUE_REVIEW_CANDIDATE_ONE_RECOMMENDED] A_BASIC_ACK_V2 / sourceBeat=A_BASIC02
+가이오: 좋아. 남은 건 점검 맡기자.
+[공통 세계 합류 / 미선택 일은 주민의 기여]
+[G1_APPROVED_TEXT_VERBATIM_REUSE] H01 / sourceBeat=H01
+서술: 물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.
+[이름 분기는 처음의 실제 인지 상태에 따라 하나만 표시 / 숙련과 무관]
+KNOWN:
+[G1_APPROVED_TEXT_VERBATIM_REUSE] NAME_K01 / sourceBeat=NAME_K01
+가이오: 고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.
+ASK:
+[G1_APPROVED_TEXT_VERBATIM_REUSE] NAME_A01 / sourceBeat=NAME_A01
+가이오: 그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?
+[G1_APPROVED_TEXT_VERBATIM_REUSE] NAME_A02 / sourceBeat=NAME_A02
+PLAYER: [PLAYER_NAME]요.
+[G1_APPROVED_TEXT_VERBATIM_REUSE] NAME_A03 / sourceBeat=NAME_A03
+가이오: [PLAYER_NAME]. 그래, 이제 기억할게.
+[공통 퇴장]
+[G1_APPROVED_TEXT_VERBATIM_REUSE] END01 / sourceBeat=END01
+디모데: 가자. 여기서 더 서 있으면 우리도 길 막겠다.
+[G1_APPROVED_TEXT_VERBATIM_REUSE] END02 / sourceBeat=END02
+우리야: 그건 맞아.
+[G1_APPROVED_TEXT_VERBATIM_REUSE] END03 / sourceBeat=END03
+서술: 가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.
+
+==========================================================
+분기 3 / 1차·2차 모두 수행 / actualCompletedDepth=DEEP
+==========================================================
+책임 선택 A: 막힌 물길을 뚫는다
+[EXISTING_TEXT_DELETION_REVIEW] A_SETUP_V2 / sourceBeat=A_SETUP
+디모데: 여기서 손은 닿아.
+방법 선택: 어떻게 시작할까?
+  J: 풀 순서를 정해 차례로 손본다
+  P: 한 곳을 풀고 물을 보며 이어간다
+[택한 방법 하나만 실제 수행·표시]
+[G1_APPROVED_TEXT_VERBATIM_REUSE] A_J02 / sourceBeat=A_J02
+서술: 나는 정해 둔 순서대로 막힌 곳을 열었다. 물이 제 물길로 돌아갔다.
+[G1_APPROVED_TEXT_VERBATIM_REUSE] A_P02 / sourceBeat=A_P02
+서술: 한 곳을 풀자 물이 다른 틈을 밀었다. 나는 그 흐름을 보며 막힌 곳을 이어 열었다.
+[같은 묶음에서 바로 1차 선택 / 선택 앞 별도 Next 없음]
+[선택 / A_TIER1_V2] 여기서 어떻게 마무리할까?
+  USE: [재주16] 지렛대로 굵은 가지를 빼낸다.
+  SKIP: 남은 가지에 표시를 남기고 마무리한다.
+  [제작 조건] 요구치 미달 사용 항목은 잠금으로 보인다. 마무리 항목은 선택 가능하다.
+[1차 USE를 고른 뒤 가지 제거를 실제 완료]
+[G1_APPROVED_TEXT_VERBATIM_REUSE] A_BASIC01 / sourceBeat=A_BASIC01
+서술: 나는 받침에 지렛대를 대고 걸린 힘을 풀었다. 굵은 가지가 빠지며 물목이 시원하게 열렸다.
+[같은 묶음 / 기존 걸림 확인]
+[NEW_WORDING_REVIEW_EXISTING_FACT] A_DEEP_REVEAL_V2 / sourceBeat=N_C01_A_DEEP_GATE
+서술: 가지 아래에 가려져 있던 핀과 가이드의 걸림이 드러났다.
+[같은 묶음에 2차 선택 / 중간 ACK·별도 Next 없음]
+[선택 / A_TIER2_V2] 여기서 어떻게 마무리할까?
+  USE: [재주28] 기존 핀과 가이드를 맞춘다.
+  SKIP: 가지가 빠졌으니 여기서 마무리한다.
+  [제작 조건] 요구치 미달 사용 항목은 잠금으로 보인다. 마무리 항목은 선택 가능하다.
+[2차 USE 뒤 핀 정렬·한 번의 완전 개폐 실제 완료]
+[EXISTING_TEXT_DELETION_REVIEW] A_DEEP01_TRIM_V2 / sourceBeat=A_DEEP01
+서술: 기존 핀을 맞췄다. 수문을 열었다 닫자, 걸리던 손잡이가 부드럽게 돌아왔다.
+[G1_APPROVED_TEXT_VERBATIM_REUSE] A_DEEP02 / sourceBeat=A_DEEP02
+가이오: 손잡이까지 돌아오네. 다음에 물 조절할 사람이 한결 편하겠어.
+[BASIC_ACK_V2와 원래 A_BASIC02는 이 경로에서 표시하지 않음]
+[공통 세계 합류 / 미선택 일은 주민의 기여]
+[G1_APPROVED_TEXT_VERBATIM_REUSE] H01 / sourceBeat=H01
+서술: 물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다.
+[이름 분기는 처음의 실제 인지 상태에 따라 하나만 표시 / 숙련과 무관]
+KNOWN:
+[G1_APPROVED_TEXT_VERBATIM_REUSE] NAME_K01 / sourceBeat=NAME_K01
+가이오: 고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게.
+ASK:
+[G1_APPROVED_TEXT_VERBATIM_REUSE] NAME_A01 / sourceBeat=NAME_A01
+가이오: 그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?
+[G1_APPROVED_TEXT_VERBATIM_REUSE] NAME_A02 / sourceBeat=NAME_A02
+PLAYER: [PLAYER_NAME]요.
+[G1_APPROVED_TEXT_VERBATIM_REUSE] NAME_A03 / sourceBeat=NAME_A03
+가이오: [PLAYER_NAME]. 그래, 이제 기억할게.
+[공통 퇴장]
+[G1_APPROVED_TEXT_VERBATIM_REUSE] END01 / sourceBeat=END01
+디모데: 가자. 여기서 더 서 있으면 우리도 길 막겠다.
+[G1_APPROVED_TEXT_VERBATIM_REUSE] END02 / sourceBeat=END02
+우리야: 그건 맞아.
+[G1_APPROVED_TEXT_VERBATIM_REUSE] END03 / sourceBeat=END03
+서술: 가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다.
+
+후속 기억 / A 3깊이 × 정비 확인·미확인 = 6본문; 이름 인사 별도
+CB_C01_A_BASE / 실제 깊이=BASE
+확인된 정비가 있을 때:
+  CB_A_BASE_01 / 가이오: 수문에 네가 남긴 표시 봤어. 남은 가지는 사람 불러서 뺐지. 물은 그 뒤로 제 길로 가고 있어.
+미확인일 때: CB_A_BASE_F / 가이오: 지난번엔 물길에서 손을 보탰지. 오늘은 출발 전에 물목부터 보고 가려고.
+CB_C01_A_BASIC / 실제 깊이=BASIC
+확인된 정비가 있을 때:
+  CB_A_BASIC_01 / 가이오: 지난번에 뺀 큰 가지 말이야. 다시 걸리지 않게 물목을 한 번 더 보고 왔어. 수문 점검도 맡겼고.
+미확인일 때: CB_A_BASIC_F / 가이오: 지난번엔 물길에서 손을 보탰지. 오늘은 출발 전에 물목부터 보고 가려고.
+CB_C01_A_DEEP / 실제 깊이=DEEP
+확인된 정비가 있을 때:
+  CB_A_DEEP_01 / 가이오: 네가 맞춘 수문 손잡이, 오늘도 잘 돌아가더라. 물 조절하러 가는 분이 한결 덜 힘들대.
+미확인일 때: CB_A_DEEP_F / 가이오: 지난번엔 물길에서 손을 보탰지. 오늘은 출발 전에 물목부터 보고 가려고.
+높은 현재 능력만 보고 과거 상위 숙련을 회상하지 않습니다. NAME_ASK에서 실제 소개한 뒤 가이오 이름 인지를 쓰며 다른 NPC의 이름 인지는 그대로 둡니다.
+
+문구 변화와 새 후보 구분 / 전후 전문
+[EXISTING_TEXT_DELETION_REVIEW] A_BASE_NARRATION_TRIM_V2
+이전 전문: 물이 빠졌다. 움직이지 않는 굵은 가지에는 표시를 남겼다.
+v2 후보 전문: 움직이지 않는 굵은 가지에는 표시를 남겼다.
+근거/차이: 물 빠짐 재서술만 삭제; 가지 표시 행동 보존
+
+[EXISTING_TEXT_DELETION_REVIEW] A_DEEP_NARRATION_TRIM_V2
+이전 전문: 가지를 빼고 기존 핀을 맞췄다. 수문을 열었다 닫자, 걸리던 손잡이가 부드럽게 돌아왔다.
+v2 후보 전문: 기존 핀을 맞췄다. 수문을 열었다 닫자, 걸리던 손잡이가 부드럽게 돌아왔다.
+근거/차이: 가지 제거 중복만 삭제; 기존 핀 정렬과 완전 개폐 보존
+
+[NEW_DIALOGUE_REVIEW_CANDIDATE_ONE_RECOMMENDED] A_BASIC_FINAL_ACK_V2
+이전 전문: 저걸 그냥 잡아당겼으면 수문까지 상했겠네. 걸린 데만 풀었구나.
+v2 후보 전문: 좋아. 남은 건 점검 맡기자.
+근거/차이: 점검 인계 의사 표현. 완료를 주장하지 않으며 최종 BASIC 마무리에만 배치
+
+[NEW_WORDING_REVIEW_EXISTING_FACT] A_DEEP_REVEAL_SHORTENED_V2
+이전 전문: 재주16으로 굵은 가지를 제거한 뒤 수문을 움직여보니, 가지가 눌러 가리고 있던 기존 하단 가이드와 핀 한쪽의 걸림이 비로소 드러난다.
+v2 후보 전문: 가지 아래에 가려져 있던 핀과 가이드의 걸림이 드러났다.
+근거/차이: 이전 본편의 기존 가림/걸림 발견을 짧게 표현; 새 고장·새 사건·새 스토리 단서 없음
+
+능력 선택 문구 전후 전문
+A_TIER1_USE / 이전: [재주16] 현장 지렛대와 받침을 이용해 걸린 힘을 풀고 굵은 가지를 수문 구조를 손상하지 않게 빼낸다. / v2: [재주16] 지렛대로 굵은 가지를 빼낸다.
+A_TIER2_USE / 이전: [재주28] 수문이 다시 부드럽게 움직이도록 기존 핀과 가이드를 맞춘다. / v2: [재주28] 기존 핀과 가이드를 맞춘다.
+A_TIER1_SKIP / 이전: 지금 상태로 작업을 마무리한다. / v2: 남은 가지에 표시를 남기고 마무리한다.
+A_TIER2_SKIP / 이전: 지금 만든 상태로 마무리한다. / v2: 가지가 빠졌으니 여기서 마무리한다.
+
+B/C/D 참조 범위
+B 라벨 참조: [체력16] 들돌을 옮겨 밑부분을 더 받친다.
+B의 2차는 만들지 않습니다. C/D 신규 능력 단계는 0입니다. C/D의 기존 Method를 능력 1·2차로 바꾸지 않습니다.
+
+근거와 보존 경계
+N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/C01_review_draft.json / SHA256=3027aabb5553a7b6219b74105df4d9ec68a0a763f88bbc3ba394b6dd99dfd09d
+D:/unity/project/UDT3/UDT3/Assets/_UDT3/Data/CoreEvents/C01_Phase7.asset / SHA256=964a63662878f92acd1c7c47c0c76351f001f1c7705ba4618ac86354ffc3c75a
+D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/CoreRework/C01_DirectPresentation.json / SHA256=209ab027be8480e9fc82d9be231c7323ee23f97736638eebeae60c7aaa23e024
+G1 A_BASIC01의 실제 가지 제거 문장, A_DEEP01의 기존 핀 정렬·개폐 문장, A_DEEP02와 이름·퇴장 전문을 재사용했습니다. 이전 본편 N_C01_A_DEEP_GATE의 가려졌던 기존 걸림 발견을 짧은 REVIEW 문장으로 옮겼습니다.
+새 보상·비용·위험·시간·능력 문턱을 정하지 않았습니다. 새 자기진단·추가 Job/Style 가산도 없습니다. C01의 미스터리 단서를 추가하지 않습니다.
+안전 조건 미충족·실행 중단은 실제 완료한 깊이로 돌아가야 합니다. 이 파일은 세 정상 완료 분기의 원고이며 중단 전용 새 대사를 만들지 않습니다. BASIC_ACK_V2를 중간이나 실패 평가로 재사용하지 않습니다.
+이전 Direct 검토본의 한 번의 최고 묶음 선택 제한은 최신 1차·2차 복원 요청에 따라 바뀌는 대상입니다. 과거 제한을 새 사용자 요청보다 우선하지 않습니다.
+최종 진척은 workflow_state.json 참조.

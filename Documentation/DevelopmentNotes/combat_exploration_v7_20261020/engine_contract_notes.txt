@@ -1,0 +1,63 @@
+전투 실제 엔진 계약 — 탐방 v7 읽기 감사 / 2026-10-20
+
+범위: D:/unity/project/UDT3/UDT3의 현재 C#·JSON을 읽었다. Unity 실행·새 런타임 테스트·본편 수정·테스트 장면 변경·사용자 저장 접근은 하지 않았다. 이 산출물은 11테마 수치 확정안이 아니다. 같은 폴더 engine_contract.json에 기계가 읽을 수 있는 계약과 읽은 소스20개의 SHA256을 기록했다.
+
+1. 재사용할 순수 계산기
+Core/CombatEncounterDefinition.cs:98-104 CreateAxisSelection은 카드/7행동/적3축/플레이어 입장여유/적 시작기세/기본3축을 각각 받는다.
+Runtime/MemoryCombatSession.cs:88 TryCreate →114 TryDecide →154 TryAdvanceTurn이 실제 판정 경로다. RunState·생활 보상·탐방 시간·파일을 건드리지 않는다.
+Runtime/CombatStatConverter.cs:20 TryCapture가9능력치를 읽는다. Runtime/CombatRunSnapshotBuilder.cs:39 TryCapture는 장착 카드의 저장된 인장을 복사해 입력을 동결하지만 현재여유 잔량을 받는 인자는 없다.
+
+2. 10~100 원능력치와1~10 전투축을 혼동하지 않는다
+실행=체력/기민/재주,통찰=지식/관찰/예측(STAT_INTUITION 유지),연결=공감/통솔/창의.
+각 축= floor((관련 세 능력치 합+15)/30). 평균을 먼저 반올림하면 안 된다. 세 합44→1,45→2,75→3이다. 범위는 기본축1~10이다.
+최대여유 M=floor(9능력치 합/9),범위10~100. 여유는 생활 기력100이나 피로가 아니다.
+카드는 환산 뒤 해당 턴의 기본축에 더하므로 강화된 대응값은10을 넘을 수 있다. 축의 원능력치 평균70을 전투축70으로 넣는 계산은 현재 엔진과 다르다.
+근거: Resources/Combat/OwnerStatConversionV1.json; Runtime/CombatStatConverter.cs:27-47; Core/CombatStatConversionDefinition.cs:33-46. 승인 원문은 Tools/CombatStatConversion_20261014/OWNER-DECISION.json의 '3축 반올림·여유 버림'이다.
+
+3. 같은 축 추론과 판정식
+적 행동축 a,내 선택축 p,내 기본축 B,카드 C,적 숨은축 E에 대해:
+대응값 R=B[p]+C[p](카드없음0),유효값 Q=(p==a ? R : 0),차이 d=Q-E[a].
+d<0이면 내 여유를 min(현재여유,-d)만큼 차감하고,d>0이면 적 기세를 min(현재기세,d)만큼 차감한다.0이면 변화 없다. 다른 축이면 높은 내 능력이나 강화가 있어도 대응0이며 선택카드는 소비된다. 별도 가위바위보 상성·명중률·치명타·방어배율은 없다.
+근거 Runtime/MemoryCombatSession.cs:114-151. Comparison enum의 SameSelectedAxis는 저장호환 필드로 남아 있지만 현재 판정에 영향을 주지 않는다. 옛 10/13 REVIEW의 자유축 비교로 계산하면 현재와 달라진다.10/17 matching patch와 현 BattleGuide의 '다른 능력으로는 대응할 수 없습니다'가 실제 규칙이다.
+
+4. 7턴과 결과5종
+최대7번 결정,여유0/기세0이면 먼저 끝난다. 결과 우선순위는 여유0→기절,한 번도 여유손실없음→완전해결,적기세0또는내여유>적기세→해결,같음→버텨냄,나머지→후퇴.
+완전해결은 적기세를0으로 만들 필요가 없다. 엔진에 회복이 없어 현재는 여유가 감소만 하지만 향후 회복을 추가해도 '종료 여유=시작 여유'와 '한 번도 손실없음'을 동일시하면 안 된다.
+근거 Runtime/MemoryCombatSession.cs:150-179. 결과별 탐방 계속/귀환/반달 스킵·아이템 보상은 Session 외부 계약이다.
+
+5. 실제 메뉴와 카드의 효과
+실제4메뉴는 실행/통찰/연결/기억카드다. 축1개선택→결정은 카드없이 가능하다. 기억메뉴→카드1장→이 기억으로 강화는 예약만 하고 턴/자원/사용여부를 바꾸지 않는다. 그 뒤 축을 고르거나 바꿔 결정할 때 카드와 판정이 한 번에 확정된다. 턴당1장,전투당각카드1회,다음턴보정해제. 별도 회복메뉴·일반강화메뉴·전투중도주·치유카드·적치유는 없다.
+근거 Debug/MemoryCombatPlayTest.FourMenus.cs:52-96,121-135; Runtime/MemoryCombatSession.cs:129-151; Debug/MemoryCombatPlayTest.cs:153-160.
+장착8칸/입장0~8장,최대7턴이므로 한 전투 실제 사용은 최대7장이다. 보유한 모든 카드를 가져오는 것이 아니라 사전 장착한 카드만 동결한다. 보유목록의 수치상 상한은 없고 CardID/장면획득ID 중복을 거부한다. 영구인벤토리는 소모하지 않는다.
+근거 Runtime/RunMemoryCollection.cs:34-82,CombatRunSnapshotBuilder.cs:51-65. 장착편집은 생활 기억카드화면에서 하며 전투중장착교체는 없다.
+인장은 획득시 경로에 정해진 값을 저장한다. 일반카드합5,귀환의날만222 합6 예외가 현재 production capture 정책이다(Core/MemoryCardContent.cs:6-21). 순수 contentVersion2 전투엔진 자체는 비음수·정수overflow 조건만 검사하므로 가상값을 넣을 수 있지만 생산카드라고 주장할 수 없다.
+실제 Resources/MemoryCards에는 귀환의날1종만 있다. NPC/친구카드,친밀도100자동획득과새인장은 기획이며 현재카드처럼 이미 구현된 것으로 계산하지 않는다. Family는메타데이터이고 별도치유/영구버프/특수효과가 없다. 추가카드효과는 명시적 벡터·획득시점을 받은 조건부시나리오로 분리한다.
+
+6. 플레이어가 알 수 있는 정보
+대응 전에 이번 적행동 제목/설명을 읽는다. 합계위협,양측현재/시작게이지,내3축과강화값,입장카드와사용상태를 본다. 적행동의 정답축·개별3축·미래7행동열은 UI에서 주지 않는다. 등장/안내 중에는 입력을 막고 다음턴행동은 직전결과반응이 끝난 뒤 표시한다.
+근거 Debug/MemoryCombatPlayTest.cs:244-281; Motion.cs:28-42,63-74; FourMenus.cs:91-95. 전투기록은내축/대응값·사용카드·관측자원변화를 보여준다. 저장재개기록은현재간략변화량만복원한다(cs:31-43).
+엔진 TryRevealEnemyValues/Actions는 종료뒤만 허용한다(Session:160-172). 독립시험 UI는 종료뒤 공개하나 runMode는종료뒤도 숨긴다(cs:375-382).10/13 인계문서의 종료뒤공개 문법과 본편표시에는 차이가 있다. 데모7턴은결과창도건너뛴다.
+C#CurrentAction/receipt는 내부정답을 노출하므로 모든행동축·분배를읽고최적으로대응하는시뮬레이션은 정보우위상한이다. 실제승률이라부르려면 문구추론정확도와의사결정정책을따로정해야한다.
+
+7. 최대여유M과탐방잔량C의차이 — 중요한 어댑터누락
+현실행은 stat평균으로 M을만들어플레이어입장M/적기세M+k로시작한다. Blueprint.Resolve는 composure 하나로양측기준을만드므로 현재잔량5를그대로넣으면적도5+k가된다(Core/OrdinaryCombatBlueprint.cs:44-50). SnapshotBuilder는현재잔량자체를받지않는다.
+탐방기획은 M=floor(9stat합/9),P0=현재C반올림,적=M+k다. 예M10/C5/k2면요구입력5/12지만기존Resolve(5,2)는5/7,기존statSnapshot은10/12다. 따라서순수CreateAxisSelection에P0와M+k를독립전달하는탐방입장어댑터가필요하다. 엔진공식변경이필요한것은아니다.
+기획자료 output/exploration_v6_20261020/source_rules.json의text §2는이구분과손실이월을사용자기준으로기록한다. C후=clamp(C+P후-P0,0,M),기절시0과양수C의입장최소1은별도운영권고다. 이번작업이구현하거나새로승인하지않았다.
+현재엔진은P0>0필수다.0<C<0.5를그냥반올림하면0이되어정의검증에실패한다. 최소1/진입불가등경계선택을명시해야한다.캠핑회복·소수잔량보존·도주선택메뉴·전투1시간은Session에없다.
+현재데모k는0~3이고RunSeed/반달/BlueprintID를혼합해한번결정한입력을저장한다(UI/DemoCombatFlow.cs:110-123). 실제Seed분포를검사하지않고동일확률측정완료라고주장하지않는다.
+
+8. 11테마·Special·UI의구현경계
+DemoFirstEncounter의311/위협5/E,E,I,E,E,C,E와귀환의날allowlist는C01첫전투전용이다. PrototypeV05의위협8/13분배Pool도별도시험자료다. 전체테마에자동전용하지않는다.
+순수일반엔진은합계위협고정값이나최대축5,3축등장/3연속금지제약이없다. 적축은비음수정수이며0도허용하고총합Int32범위·행동정확히7개를검사한다(Core/CombatEncounterDefinition.cs:114-141). 적분배·행동비율·Pool은지역기획입력이다.
+현재행동은axis/title/description뿐(Core/CombatEncounterDefinition.cs:50-59). 회복/카드잠금/숫자가림/손패섞기/연속2장/Field등11Actor Special은일반차이계산과별개로미구현이다. 공격/방어로읽히는문구가있어도지금은같은축행동일뿐추가방어/치유식이없다.
+현재ConfigureForRun은SproutV05그림과MemoryCombatPrototype제목을읽는다(Debug/MemoryCombatPlayTest.cs:31-38). 수치만다른적을순수엔진에넣는것과11상대의실제이름/그림/행동UI를통합하는것은다르다. 데모의7턴후앱종료도탐방의일반후속으로재사용하면안된다(DemoCombatFlow.cs:126-156).
+
+9. 기록된검증과이번검증의구분
+Tools/CombatMatchingAxis_20261017/REPORT.md에1350조합/8223assertions와구설정2종을통과한저장증거가있다.이번에는그검사를재실행하지않았다.이번결과는현재소스읽기와공식대조이며장면/입력/재미검수완료가아니다.
+구전투저장결정은현재규칙으로재생하고판정버전이없어과거불일치성공이바뀌거나복원거절될수있다(State/RunCombatState.cs:53-72;matching REPORT:21).이번계산계약에는현재규칙만정확히고정한다.
+
+10. 3장/8장 벤치마크에 쓸 기존 fixture와 실제 획득의 구분
+실제 생산 Library가 읽는 Resources/MemoryCards에는 귀환의 날222 한 종만 있다. 따라서 현재 등록된 생산용 일반5점 카드 수는0이다. Library 읽기 근거는 Runtime/MemoryCardLibrary.cs:19-22이며, 프롤로그 지급은 Debug/HalfMonthPlanPlayTest.cs:389-394다.
+기존 승인 독립 fixture는 Resources/CombatTests/PrototypeV05.json(testOnly=true)의 다음8장이다. 벡터 순서는 실행/통찰/연결이다.
+후람에게 배운 매듭410, 디모데와 찾은 샛길041, 마르다의 따뜻한 식사014, 물이 넘친 날320, 요안나의 작업표122, 로다와 맞춘 박자113, 에단의 흔적 읽기041, 우리야와 옮긴 상자401.
+이들은 합계5인 구체 벡터를 제공하므로 조건부3장/8장 성능 비교에 재사용할 수 있다. 단, c1~c8은 독립시험 local key이며 현재 생산 Card ID/획득 경로가 아니다. 특히 '물이 넘친 날320'을 현 C01을 완료하면 받는 카드로 표시하면 안 된다. 실제 보유·해금·사전 장착을 증명한 실전 입력과 분리해 'fixture 기반 카드 보유 가정/상한 벤치마크'라고 표시한다.

@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_HUNTER_STAGE0_ROUTINE_D",
+  "npcId": "NPC_HUNTER",
+  "activityId": "ACT_VISIT_HUNTER",
+  "openingNodeId": "N_HUNTER_STAGE0_ROUTINE_D_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_HUNTER_FIRST_VISIT",
+  "situationTitle": "소리 적은 자리",
+  "situationText": "[사용 조건]\n실제로 수레가 지나간 작업공간 앞. 초기의 편한 동석을 선행 가정하지 않는다.\n수레가 지나가는 동안 에단이 손질을 멈춘다. 바퀴 소리가 멀어진다.\n들린다.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_D_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "수레가 지나가는 동안 에단이 손질을 멈춘다. 바퀴 소리가 멀어진다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HUNTER",
+          "speakerLabel": "에단",
+          "text": "들린다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_D_CHOICE"
+    },
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_D_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_HUNTER_STAGE0_ROUTINE_D_OPTION_01",
+          "text": "숲에서도 소리를 많이 들으세요?",
+          "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_D_REPLY_01"
+        },
+        {
+          "choiceId": "CH_HUNTER_STAGE0_ROUTINE_D_OPTION_02",
+          "text": "마을에서는 어떤 소리가 먼저 들려요?",
+          "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_D_REPLY_02"
+        },
+        {
+          "choiceId": "CH_HUNTER_STAGE0_ROUTINE_D_OPTION_03",
+          "text": "이쪽은 바람 소리도 작네요.",
+          "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_D_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_D_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "숲에서도 소리를 많이 들으세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HUNTER",
+          "speakerLabel": "에단",
+          "text": "응."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_D_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "마을에서는 어떤 소리가 먼저 들려요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HUNTER",
+          "speakerLabel": "에단",
+          "text": "바퀴."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_D_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "이쪽은 바람 소리도 작네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HUNTER",
+          "speakerLabel": "에단",
+          "text": "벽."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "바람을 막는 옆벽을 가리킨다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_D_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "잎 스치는 소리 아래로 도구 닦는 소리가 다시 난다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "ETHAN-S0D",
+    "sourceTextSha256": "b7fc9173ae416bf0725c7236f52f92c1c0c9ea09b6563ab80edea76dd5a980d7",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_MARTHA_TRUST_02",
+  "npcId": "NPC_INNKEEPER",
+  "handoverSceneId": "DLG_INNKEEPER_TRUST_02_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "마르다",
+          "text": "손님이 성벽 보관대에 맡긴 짐을 여관으로 옮겨달라고 했어."
+        },
+        {
+          "speaker": "마르다",
+          "text": "남쪽 성벽에서 인수 표식이 붙은 봉인 꾸러미 하나만 받아다주겠니?"
+        },
+        {
+          "speaker": "마르다",
+          "text": "회수해도 좋다고 확인해뒀어. 표식만 맞춰보고 봉인은 그대로 두렴."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "남쪽 성벽 · 마르다가 회수를 부탁받은 손님 짐 1봉인 꾸러미"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n마르다가 회수를 부탁받은 손님 짐 1봉인 꾸러미가 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n마르다가 회수를 부탁받은 손님 짐 1봉인 꾸러미"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "부탁하신 봉인 꾸러미 하나예요."
+        },
+        {
+          "speaker": "마르다",
+          "text": "이리 놓아주렴. 표식을 볼게."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "마르다가 받은 꾸러미의 표식과 봉인을 확인해 손님 짐을 두는 자리에 놓는다."
+        },
+        {
+          "speaker": "마르다",
+          "text": "잘 받았어. 손님께 전하는 건 내가 챙길게."
+        },
+        {
+          "speaker": "마르다",
+          "text": "고마워. 이제 어디에 있는 짐인지 다시 찾아다니실 일은 없겠네."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "손님보다 먼저 돌아올 짐",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v79_OWNER_APPROVED_v80",
+    "approvedSourceSha256": "0410ab10625243c88b085d897bddba1096a9b888bf0cba9b882f8461af53d75a",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\second_trust_dialogue_approval_v80_20261024\\approved_second13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

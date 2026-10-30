@@ -1,0 +1,834 @@
+{
+  "date": "2026-10-20",
+  "status": "PROPOSAL schedule proof; no original source or Notion changes",
+  "source_path": "N:\\개인\\0게임개발\\UDT3\\output\\trust_fetch_quests_20261020\\fetch_design_calculations.json",
+  "source_sha256": "d3707a0670db18727b58491856a747f471617b00f57f2c9f8e5ed62b1e7f930b",
+  "total_quests": 39,
+  "total_successful_target_units": 51,
+  "units_by_direction": {
+    "동쪽": 16,
+    "서쪽": 13,
+    "남쪽": 17,
+    "북쪽": 5
+  },
+  "capacity_lower_bound_by_direction": {
+    "동쪽": 6,
+    "서쪽": 5,
+    "남쪽": 6,
+    "북쪽": 2
+  },
+  "lower_bound_visits": 19,
+  "proven_constructive_upper_bound_visits": 19,
+  "optimality_proven": true,
+  "optimality_gap_visits": 0,
+  "optimization_attempt": {
+    "length_tested": 19,
+    "solver_status": 0,
+    "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "witness_found": true,
+    "visit_counts_by_direction": {
+      "동쪽": 6,
+      "서쪽": 5,
+      "남쪽": 6,
+      "북쪽": 2
+    },
+    "total_target_units": 51,
+    "all_quest_demands_satisfied": true
+  },
+  "witness": {
+    "length_tested": 19,
+    "solver_status": 0,
+    "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "witness_found": true,
+    "schedule": [
+      {
+        "visit": 1,
+        "direction": "동쪽",
+        "max_depth": 3,
+        "target_count": 3,
+        "targets": [
+          {
+            "key": "브나야_1",
+            "npc": "브나야",
+            "stage": 1,
+            "theme": "호수",
+            "depth": 3,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "바룩_1",
+            "npc": "바룩",
+            "stage": 1,
+            "theme": "초장",
+            "depth": 1,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "루디아_1",
+            "npc": "루디아",
+            "stage": 1,
+            "theme": "숲길",
+            "depth": 2,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          }
+        ]
+      },
+      {
+        "visit": 2,
+        "direction": "서쪽",
+        "max_depth": 4,
+        "target_count": 3,
+        "targets": [
+          {
+            "key": "브나야_2",
+            "npc": "브나야",
+            "stage": 2,
+            "theme": "성벽",
+            "depth": 3,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "바룩_2",
+            "npc": "바룩",
+            "stage": 2,
+            "theme": "성 광장",
+            "depth": 4,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "디도_1",
+            "npc": "디도",
+            "stage": 1,
+            "theme": "숲길",
+            "depth": 2,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          }
+        ]
+      },
+      {
+        "visit": 3,
+        "direction": "동쪽",
+        "max_depth": 2,
+        "target_count": 3,
+        "targets": [
+          {
+            "key": "요안나_1",
+            "npc": "요안나",
+            "stage": 1,
+            "theme": "초장",
+            "depth": 1,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "후람_1",
+            "npc": "후람",
+            "stage": 1,
+            "theme": "숲길",
+            "depth": 2,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "에단_1",
+            "npc": "에단",
+            "stage": 1,
+            "theme": "숲길",
+            "depth": 2,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          }
+        ]
+      },
+      {
+        "visit": 4,
+        "direction": "남쪽",
+        "max_depth": 3,
+        "target_count": 3,
+        "targets": [
+          {
+            "key": "이드로_1",
+            "npc": "이드로",
+            "stage": 1,
+            "theme": "초장",
+            "depth": 1,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "루디아_2",
+            "npc": "루디아",
+            "stage": 2,
+            "theme": "갈라진 바다",
+            "depth": 3,
+            "progress_after": 1,
+            "required": 2,
+            "completed_on_this_visit": false
+          },
+          {
+            "key": "후람_2",
+            "npc": "후람",
+            "stage": 2,
+            "theme": "광야",
+            "depth": 2,
+            "progress_after": 1,
+            "required": 2,
+            "completed_on_this_visit": false
+          }
+        ]
+      },
+      {
+        "visit": 5,
+        "direction": "북쪽",
+        "max_depth": 2,
+        "target_count": 2,
+        "targets": [
+          {
+            "key": "브나야_3",
+            "npc": "브나야",
+            "stage": 3,
+            "theme": "골고다",
+            "depth": 2,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "바룩_3",
+            "npc": "바룩",
+            "stage": 3,
+            "theme": "저녁별길",
+            "depth": 1,
+            "progress_after": 1,
+            "required": 2,
+            "completed_on_this_visit": false
+          }
+        ]
+      },
+      {
+        "visit": 6,
+        "direction": "서쪽",
+        "max_depth": 1,
+        "target_count": 1,
+        "targets": [
+          {
+            "key": "가이오_1",
+            "npc": "가이오",
+            "stage": 1,
+            "theme": "초장",
+            "depth": 1,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          }
+        ]
+      },
+      {
+        "visit": 7,
+        "direction": "남쪽",
+        "max_depth": 2,
+        "target_count": 3,
+        "targets": [
+          {
+            "key": "가이오_2",
+            "npc": "가이오",
+            "stage": 2,
+            "theme": "광야",
+            "depth": 2,
+            "progress_after": 1,
+            "required": 2,
+            "completed_on_this_visit": false
+          },
+          {
+            "key": "후람_2",
+            "npc": "후람",
+            "stage": 2,
+            "theme": "광야",
+            "depth": 2,
+            "progress_after": 2,
+            "required": 2,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "에단_2",
+            "npc": "에단",
+            "stage": 2,
+            "theme": "광야",
+            "depth": 2,
+            "progress_after": 1,
+            "required": 2,
+            "completed_on_this_visit": false
+          }
+        ]
+      },
+      {
+        "visit": 8,
+        "direction": "동쪽",
+        "max_depth": 2,
+        "target_count": 3,
+        "targets": [
+          {
+            "key": "이드로_2",
+            "npc": "이드로",
+            "stage": 2,
+            "theme": "숲길",
+            "depth": 2,
+            "progress_after": 1,
+            "required": 2,
+            "completed_on_this_visit": false
+          },
+          {
+            "key": "뵈뵈_1",
+            "npc": "뵈뵈",
+            "stage": 1,
+            "theme": "초장",
+            "depth": 1,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "다비다_1",
+            "npc": "다비다",
+            "stage": 1,
+            "theme": "숲길",
+            "depth": 2,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          }
+        ]
+      },
+      {
+        "visit": 9,
+        "direction": "남쪽",
+        "max_depth": 3,
+        "target_count": 3,
+        "targets": [
+          {
+            "key": "루디아_2",
+            "npc": "루디아",
+            "stage": 2,
+            "theme": "갈라진 바다",
+            "depth": 3,
+            "progress_after": 2,
+            "required": 2,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "다비다_2",
+            "npc": "다비다",
+            "stage": 2,
+            "theme": "갈라진 바다",
+            "depth": 3,
+            "progress_after": 1,
+            "required": 2,
+            "completed_on_this_visit": false
+          },
+          {
+            "key": "에단_2",
+            "npc": "에단",
+            "stage": 2,
+            "theme": "광야",
+            "depth": 2,
+            "progress_after": 2,
+            "required": 2,
+            "completed_on_this_visit": true
+          }
+        ]
+      },
+      {
+        "visit": 10,
+        "direction": "동쪽",
+        "max_depth": 3,
+        "target_count": 3,
+        "targets": [
+          {
+            "key": "이드로_2",
+            "npc": "이드로",
+            "stage": 2,
+            "theme": "숲길",
+            "depth": 2,
+            "progress_after": 2,
+            "required": 2,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "뵈뵈_2",
+            "npc": "뵈뵈",
+            "stage": 2,
+            "theme": "호수",
+            "depth": 3,
+            "progress_after": 1,
+            "required": 2,
+            "completed_on_this_visit": false
+          },
+          {
+            "key": "로다_1",
+            "npc": "로다",
+            "stage": 1,
+            "theme": "숲길",
+            "depth": 2,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          }
+        ]
+      },
+      {
+        "visit": 11,
+        "direction": "남쪽",
+        "max_depth": 3,
+        "target_count": 3,
+        "targets": [
+          {
+            "key": "후람_3",
+            "npc": "후람",
+            "stage": 3,
+            "theme": "갈라진 바다",
+            "depth": 3,
+            "progress_after": 1,
+            "required": 2,
+            "completed_on_this_visit": false
+          },
+          {
+            "key": "다비다_2",
+            "npc": "다비다",
+            "stage": 2,
+            "theme": "갈라진 바다",
+            "depth": 3,
+            "progress_after": 2,
+            "required": 2,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "로다_2",
+            "npc": "로다",
+            "stage": 2,
+            "theme": "갈라진 바다",
+            "depth": 3,
+            "progress_after": 1,
+            "required": 2,
+            "completed_on_this_visit": false
+          }
+        ]
+      },
+      {
+        "visit": 12,
+        "direction": "동쪽",
+        "max_depth": 3,
+        "target_count": 3,
+        "targets": [
+          {
+            "key": "뵈뵈_2",
+            "npc": "뵈뵈",
+            "stage": 2,
+            "theme": "호수",
+            "depth": 3,
+            "progress_after": 2,
+            "required": 2,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "요안나_2",
+            "npc": "요안나",
+            "stage": 2,
+            "theme": "호수",
+            "depth": 3,
+            "progress_after": 1,
+            "required": 2,
+            "completed_on_this_visit": false
+          },
+          {
+            "key": "마르다_1",
+            "npc": "마르다",
+            "stage": 1,
+            "theme": "숲길",
+            "depth": 2,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          }
+        ]
+      },
+      {
+        "visit": 13,
+        "direction": "남쪽",
+        "max_depth": 3,
+        "target_count": 3,
+        "targets": [
+          {
+            "key": "가이오_2",
+            "npc": "가이오",
+            "stage": 2,
+            "theme": "광야",
+            "depth": 2,
+            "progress_after": 2,
+            "required": 2,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "디도_2",
+            "npc": "디도",
+            "stage": 2,
+            "theme": "광야",
+            "depth": 2,
+            "progress_after": 1,
+            "required": 2,
+            "completed_on_this_visit": false
+          },
+          {
+            "key": "로다_2",
+            "npc": "로다",
+            "stage": 2,
+            "theme": "갈라진 바다",
+            "depth": 3,
+            "progress_after": 2,
+            "required": 2,
+            "completed_on_this_visit": true
+          }
+        ]
+      },
+      {
+        "visit": 14,
+        "direction": "북쪽",
+        "max_depth": 4,
+        "target_count": 3,
+        "targets": [
+          {
+            "key": "가이오_3",
+            "npc": "가이오",
+            "stage": 3,
+            "theme": "죽음길",
+            "depth": 3,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "바룩_3",
+            "npc": "바룩",
+            "stage": 3,
+            "theme": "저녁별길",
+            "depth": 1,
+            "progress_after": 2,
+            "required": 2,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "로다_3",
+            "npc": "로다",
+            "stage": 3,
+            "theme": "빛의 하늘길",
+            "depth": 4,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          }
+        ]
+      },
+      {
+        "visit": 15,
+        "direction": "동쪽",
+        "max_depth": 3,
+        "target_count": 1,
+        "targets": [
+          {
+            "key": "요안나_2",
+            "npc": "요안나",
+            "stage": 2,
+            "theme": "호수",
+            "depth": 3,
+            "progress_after": 2,
+            "required": 2,
+            "completed_on_this_visit": true
+          }
+        ]
+      },
+      {
+        "visit": 16,
+        "direction": "서쪽",
+        "max_depth": 4,
+        "target_count": 3,
+        "targets": [
+          {
+            "key": "이드로_3",
+            "npc": "이드로",
+            "stage": 3,
+            "theme": "성 광장",
+            "depth": 4,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "루디아_3",
+            "npc": "루디아",
+            "stage": 3,
+            "theme": "성 광장",
+            "depth": 4,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "마르다_2",
+            "npc": "마르다",
+            "stage": 2,
+            "theme": "성벽",
+            "depth": 3,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          }
+        ]
+      },
+      {
+        "visit": 17,
+        "direction": "서쪽",
+        "max_depth": 4,
+        "target_count": 3,
+        "targets": [
+          {
+            "key": "뵈뵈_3",
+            "npc": "뵈뵈",
+            "stage": 3,
+            "theme": "성 광장",
+            "depth": 4,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "다비다_3",
+            "npc": "다비다",
+            "stage": 3,
+            "theme": "성 광장",
+            "depth": 4,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "에단_3",
+            "npc": "에단",
+            "stage": 3,
+            "theme": "성 광장",
+            "depth": 4,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          }
+        ]
+      },
+      {
+        "visit": 18,
+        "direction": "남쪽",
+        "max_depth": 3,
+        "target_count": 2,
+        "targets": [
+          {
+            "key": "후람_3",
+            "npc": "후람",
+            "stage": 3,
+            "theme": "갈라진 바다",
+            "depth": 3,
+            "progress_after": 2,
+            "required": 2,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "디도_2",
+            "npc": "디도",
+            "stage": 2,
+            "theme": "광야",
+            "depth": 2,
+            "progress_after": 2,
+            "required": 2,
+            "completed_on_this_visit": true
+          }
+        ]
+      },
+      {
+        "visit": 19,
+        "direction": "서쪽",
+        "max_depth": 4,
+        "target_count": 3,
+        "targets": [
+          {
+            "key": "요안나_3",
+            "npc": "요안나",
+            "stage": 3,
+            "theme": "성 광장",
+            "depth": 4,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "마르다_3",
+            "npc": "마르다",
+            "stage": 3,
+            "theme": "성 광장",
+            "depth": 4,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          },
+          {
+            "key": "디도_3",
+            "npc": "디도",
+            "stage": 3,
+            "theme": "성 광장",
+            "depth": 4,
+            "progress_after": 1,
+            "required": 1,
+            "completed_on_this_visit": true
+          }
+        ]
+      }
+    ],
+    "visit_counts_by_direction": {
+      "동쪽": 6,
+      "서쪽": 5,
+      "남쪽": 6,
+      "북쪽": 2
+    },
+    "total_target_units": 51,
+    "all_quest_demands_satisfied": true
+  },
+  "conditional_encounter_sensitivity": [
+    {
+      "abort_probability_given_encounter": 0.25,
+      "pre_collection_encounter_share": 0.5,
+      "lost_slots_per_interruption_assumed": 1.5,
+      "by_direction": [
+        {
+          "direction": "동쪽",
+          "successful_visits_required": 6,
+          "encounter_probability_per_visit": 0.15,
+          "pre_collection_failure_probability": 0.01875,
+          "expected_visit_attempts": 6.114649681528663,
+          "expected_encounters": 0.9171974522292994,
+          "expected_interruptions": 0.22929936305732485,
+          "expected_lost_opportunity_slots": 0.3439490445859873
+        },
+        {
+          "direction": "서쪽",
+          "successful_visits_required": 5,
+          "encounter_probability_per_visit": 0.3,
+          "pre_collection_failure_probability": 0.0375,
+          "expected_visit_attempts": 5.194805194805195,
+          "expected_encounters": 1.5584415584415583,
+          "expected_interruptions": 0.3896103896103896,
+          "expected_lost_opportunity_slots": 0.5844155844155844
+        },
+        {
+          "direction": "남쪽",
+          "successful_visits_required": 6,
+          "encounter_probability_per_visit": 0.25,
+          "pre_collection_failure_probability": 0.03125,
+          "expected_visit_attempts": 6.193548387096774,
+          "expected_encounters": 1.5483870967741935,
+          "expected_interruptions": 0.3870967741935484,
+          "expected_lost_opportunity_slots": 0.5806451612903225
+        },
+        {
+          "direction": "북쪽",
+          "successful_visits_required": 2,
+          "encounter_probability_per_visit": 0.4,
+          "pre_collection_failure_probability": 0.05,
+          "expected_visit_attempts": 2.1052631578947367,
+          "expected_encounters": 0.8421052631578947,
+          "expected_interruptions": 0.21052631578947367,
+          "expected_lost_opportunity_slots": 0.3157894736842105
+        }
+      ],
+      "expected_visit_attempts_total": 19.608266421325368,
+      "expected_encounters_total": 4.866131370602946,
+      "expected_interruptions_total": 1.2165328426507365,
+      "expected_lost_opportunity_slots_total": 1.8247992639761046,
+      "combined_slots_ONLY_if_loss_is_a_distinct_runtime_charge": 21.43306568530147
+    },
+    {
+      "abort_probability_given_encounter": 0.5,
+      "pre_collection_encounter_share": 0.5,
+      "lost_slots_per_interruption_assumed": 1.5,
+      "by_direction": [
+        {
+          "direction": "동쪽",
+          "successful_visits_required": 6,
+          "encounter_probability_per_visit": 0.15,
+          "pre_collection_failure_probability": 0.0375,
+          "expected_visit_attempts": 6.233766233766234,
+          "expected_encounters": 0.935064935064935,
+          "expected_interruptions": 0.4675324675324675,
+          "expected_lost_opportunity_slots": 0.7012987012987013
+        },
+        {
+          "direction": "서쪽",
+          "successful_visits_required": 5,
+          "encounter_probability_per_visit": 0.3,
+          "pre_collection_failure_probability": 0.075,
+          "expected_visit_attempts": 5.405405405405405,
+          "expected_encounters": 1.6216216216216215,
+          "expected_interruptions": 0.8108108108108107,
+          "expected_lost_opportunity_slots": 1.2162162162162162
+        },
+        {
+          "direction": "남쪽",
+          "successful_visits_required": 6,
+          "encounter_probability_per_visit": 0.25,
+          "pre_collection_failure_probability": 0.0625,
+          "expected_visit_attempts": 6.4,
+          "expected_encounters": 1.6,
+          "expected_interruptions": 0.8,
+          "expected_lost_opportunity_slots": 1.2000000000000002
+        },
+        {
+          "direction": "북쪽",
+          "successful_visits_required": 2,
+          "encounter_probability_per_visit": 0.4,
+          "pre_collection_failure_probability": 0.1,
+          "expected_visit_attempts": 2.2222222222222223,
+          "expected_encounters": 0.888888888888889,
+          "expected_interruptions": 0.4444444444444445,
+          "expected_lost_opportunity_slots": 0.6666666666666667
+        }
+      ],
+      "expected_visit_attempts_total": 20.261393861393863,
+      "expected_encounters_total": 5.045575445575445,
+      "expected_interruptions_total": 2.5227877227877227,
+      "expected_lost_opportunity_slots_total": 3.7841815841815842,
+      "combined_slots_ONLY_if_loss_is_a_distinct_runtime_charge": 24.045575445575448
+    }
+  ],
+  "assumptions_and_limits": [
+    "All affinity30/60/90 thresholds and regional access are already available; this does not prove they occur in an actual life schedule.",
+    "One visit chooses one direction and up to three distinct quest targets; within that direction any listed depth is reachable.",
+    "Each quest advances at most once per visit. An NPC's next stage starts only after the previous stage is complete and the visit has returned.",
+    "The baseline successful-visit requirements are the normalized proposal's1/2 values, not the obsolete universal1/2/3 stage assumption.",
+    "The19-visit optimum applies only to fixed assigned quest routes and each quest's baseline target-visit demand. It is not an absolute minimum for the live game: shared-resource leftovers or freely substituting alternate collection sites may reduce visits.",
+    "Depth and movement have no added cost or separate visits in this combinatorial model; enemy frequency and energy/fatigue are not part of the optimality proof.",
+    "Sensitivity assumes half of encounters occur before useful collection, and interruption probability conditional on encounter is25% or50%; these are scenarios, not actual win rates.",
+    "Expected visits n/(1-p*0.5*a) treats each scheduled visit as all-or-nothing and ignores partial preservation and exact route acquisition order.",
+    "Encounter counts, interruption counts, and1.5-slot opportunity loss are separate estimates. Adding opportunity loss to visits is valid only if the runtime actually charges a distinct extra loss; avoid double counting.",
+    "The existing75/105 exploration-action budgets and XP totals do not establish energy/fatigue/combat feasibility for this new schedule."
+  ]
+}

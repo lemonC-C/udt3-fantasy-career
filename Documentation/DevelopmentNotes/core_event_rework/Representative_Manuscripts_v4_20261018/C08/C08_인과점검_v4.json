@@ -1,0 +1,2210 @@
+﻿{
+  "status": "STATIC_CAUSAL_MANUSCRIPT_REVIEW_NOT_PLAYTEST",
+  "baseline": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Representative_Manuscripts_v3_20261018\\C08\\C08_review_draft_v3.json",
+  "summary": {
+    "routeCount": 14,
+    "responsibilityCount": 4,
+    "methodCount": 8,
+    "directAbilityChoices": 3,
+    "choiceNodes": 8,
+    "choiceOptions": 18,
+    "revisedNodes": 9,
+    "addedNodes": 2,
+    "unchangedNodes": 46,
+    "averageBeforeReadingScreens": 13.21,
+    "averageAfterReadingScreens": 14.36,
+    "averageBeforeBodyCharacters": 477.71,
+    "averageAfterBodyCharacters": 630,
+    "metricsPurpose": "누락 복원에 따른 변화 기록이다. 분량 증가·감소를 품질·재미·플레이 시간으로 판정하지 않는다."
+  },
+  "sourceComparison": {
+    "G1": {
+      "source": "C08",
+      "period": "Y2 겨울",
+      "form": "편지 읽기와 오늘의 창작",
+      "axis": "EI",
+      "context": "남은 말을 함께 검토하며 만들거나 초안을 먼저 정리한 뒤 확인한다",
+      "observationSafety": "승인 가사는 새 창작이며 원문 복원이 아니다. 편지를 큰 소리로 공개할 권한·원문 접근은 공통으로 확인한다.",
+      "branches": [
+        {
+          "job": "MESSENGER",
+          "responsibility": "남은 전달 내용을 읽을 수 있게 정리한다",
+          "methodA": "바룩과 구절을 주고받으며 전달 내용을 정리한다",
+          "methodB": "남은 구절을 먼저 정리한 뒤 바룩에게 확인한다",
+          "visibleDifference": "대화 중 맞춰지는 전달문 대 완성 초안 후 확인."
+        },
+        {
+          "job": "ARTISAN",
+          "responsibility": "편지를 다치지 않게 읽는 지지를 만든다",
+          "methodA": "바룩과 놓이는 모습을 보며 지지를 맞춘다",
+          "methodB": "편지의 접힘과 지지 초안을 먼저 맞춘 뒤 바룩에게 확인한다",
+          "visibleDifference": "함께 놓아 보는 과정 대 지지 초안 확인 과정. 추가 개조는 동의 범위에서만."
+        },
+        {
+          "job": "BARD",
+          "responsibility": "편지를 읽고 오늘의 노래를 만든다",
+          "methodA": "짧은 초안을 들려주며 피드백을 받아 고친다",
+          "methodB": "먼저 노래를 완성한 뒤 들려주고 확인한다",
+          "visibleDifference": "Phase6 Patch01 E 2행 초안→바룩 피드백→4행 수정, I 4행 완성→바룩 확인. 승인 정확 원고를 사용."
+        },
+        {
+          "job": "PROPHET",
+          "responsibility": "원문·보류·오늘의 해석을 구분한다",
+          "methodA": "바룩과 각 구절을 대조하며 표를 만든다",
+          "methodB": "구절의 상태를 먼저 나눈 뒤 바룩에게 확인한다",
+          "visibleDifference": "함께 채워지는 상태표 대 완성 초안 비교. 양쪽 보류를 숨기지 않는다."
+        }
+      ],
+      "return": "바룩 방문에서 실제 만든 지지·전달문·노래·상태표 중 선택한 것만 돌아온다.",
+      "status": "REVIEW",
+      "jobScoring": true,
+      "observationId": "G1_C08_EI_v1",
+      "jobOpportunityCount": 4,
+      "jobCommitPoint": "본인이 선택한 범위의 첫 실제 수행을 시작할 때; 강제·취소·범위 미성립이면 진단 근거 0",
+      "styleCommitPoint": "두 방법의 접근성이 동등하고 실제 선택 방법을 첫 수행했을 때; 단순 표시·추측·자동 실행은 관찰 0"
+    },
+    "v1": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\C08_Manuscript_v1_20261018",
+    "canon": "N:\\개인\\0게임개발\\UDT3\\tmp\\pdfs\\coreevents_20261017\\full_production_canon_20261005_extracted.txt",
+    "cb4": "D:\\unity\\project\\UDT3\\UDT3\\Tools\\NpcDialogueSourceRelease_20261003\\인물별\\05_바룩_승인원문.txt"
+  },
+  "routeReviews": [
+    {
+      "routeId": "A_E_BASE",
+      "choices": {
+        "RESPONSIBILITY": "A",
+        "A_METHOD": "E"
+      },
+      "minimumStats": {},
+      "discoveryAndReading": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE"
+      ],
+      "remainingAndMissing": [
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN"
+      ],
+      "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+      "methodPerformance": [
+        "A_E_3",
+        "A_E_2",
+        "A_E_1"
+      ],
+      "abilityPerformance": [],
+      "resultAndResponse": [
+        "A_HANDOFF_MOVE",
+        "A_HANDOFF_PLAYER",
+        "A_HANDOFF_HELPER",
+        "A_RESULT"
+      ],
+      "closing": [
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "callbackKey": "A_BASE",
+      "callbackKnowledge": "바룩은 사본 제작을 함께 확인했고, 도우미의 실제 인계는 A_RESULT의 귀환 보고로 안다. 도우미는 실제 내민 사본과 출처 설명만 안다.",
+      "causalStageNodeCoverage": true,
+      "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+    },
+    {
+      "routeId": "A_I_BASE",
+      "choices": {
+        "RESPONSIBILITY": "A",
+        "A_METHOD": "I"
+      },
+      "minimumStats": {},
+      "discoveryAndReading": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE"
+      ],
+      "remainingAndMissing": [
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN"
+      ],
+      "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+      "methodPerformance": [
+        "A_I_1",
+        "A_I_2"
+      ],
+      "abilityPerformance": [],
+      "resultAndResponse": [
+        "A_HANDOFF_MOVE",
+        "A_HANDOFF_PLAYER",
+        "A_HANDOFF_HELPER",
+        "A_RESULT"
+      ],
+      "closing": [
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "callbackKey": "A_BASE",
+      "callbackKnowledge": "바룩은 사본 제작을 함께 확인했고, 도우미의 실제 인계는 A_RESULT의 귀환 보고로 안다. 도우미는 실제 내민 사본과 출처 설명만 안다.",
+      "causalStageNodeCoverage": true,
+      "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+    },
+    {
+      "routeId": "B_E_BASE",
+      "choices": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "E",
+        "B_ABILITY_1": "SKIP"
+      },
+      "minimumStats": {},
+      "discoveryAndReading": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE"
+      ],
+      "remainingAndMissing": [
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN"
+      ],
+      "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+      "methodPerformance": [
+        "B_E_1",
+        "B_E_2",
+        "B_BASE_STATE"
+      ],
+      "abilityPerformance": [
+        "B_ABILITY_1"
+      ],
+      "resultAndResponse": [
+        "B_RESULT_BASE"
+      ],
+      "closing": [
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "callbackKey": "B_BASE",
+      "callbackKnowledge": "바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.",
+      "causalStageNodeCoverage": true,
+      "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+    },
+    {
+      "routeId": "B_E_BASIC",
+      "choices": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "E",
+        "B_ABILITY_1": "USE",
+        "B_ABILITY_2": "SKIP"
+      },
+      "minimumStats": {
+        "재주": 30
+      },
+      "discoveryAndReading": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE"
+      ],
+      "remainingAndMissing": [
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN"
+      ],
+      "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+      "methodPerformance": [
+        "B_E_1",
+        "B_E_2",
+        "B_BASE_STATE"
+      ],
+      "abilityPerformance": [
+        "B_ABILITY_1",
+        "B_USE_30",
+        "B_30_RESPONSE",
+        "B_ABILITY_2"
+      ],
+      "resultAndResponse": [
+        "B_RESULT_BASIC"
+      ],
+      "closing": [
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "callbackKey": "B_BASIC",
+      "callbackKnowledge": "바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.",
+      "causalStageNodeCoverage": true,
+      "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+    },
+    {
+      "routeId": "B_E_DEEP",
+      "choices": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "E",
+        "B_ABILITY_1": "USE",
+        "B_ABILITY_2": "USE"
+      },
+      "minimumStats": {
+        "재주": 42
+      },
+      "discoveryAndReading": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE"
+      ],
+      "remainingAndMissing": [
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN"
+      ],
+      "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+      "methodPerformance": [
+        "B_E_1",
+        "B_E_2",
+        "B_BASE_STATE"
+      ],
+      "abilityPerformance": [
+        "B_ABILITY_1",
+        "B_USE_30",
+        "B_30_RESPONSE",
+        "B_ABILITY_2",
+        "B_USE_42"
+      ],
+      "resultAndResponse": [
+        "B_RESULT_DEEP"
+      ],
+      "closing": [
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "callbackKey": "B_DEEP",
+      "callbackKnowledge": "바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.",
+      "causalStageNodeCoverage": true,
+      "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+    },
+    {
+      "routeId": "B_I_BASE",
+      "choices": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "I",
+        "B_ABILITY_1": "SKIP"
+      },
+      "minimumStats": {},
+      "discoveryAndReading": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE"
+      ],
+      "remainingAndMissing": [
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN"
+      ],
+      "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+      "methodPerformance": [
+        "B_I_1",
+        "B_BASE_STATE"
+      ],
+      "abilityPerformance": [
+        "B_ABILITY_1"
+      ],
+      "resultAndResponse": [
+        "B_RESULT_BASE"
+      ],
+      "closing": [
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "callbackKey": "B_BASE",
+      "callbackKnowledge": "바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.",
+      "causalStageNodeCoverage": true,
+      "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+    },
+    {
+      "routeId": "B_I_BASIC",
+      "choices": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "I",
+        "B_ABILITY_1": "USE",
+        "B_ABILITY_2": "SKIP"
+      },
+      "minimumStats": {
+        "재주": 30
+      },
+      "discoveryAndReading": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE"
+      ],
+      "remainingAndMissing": [
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN"
+      ],
+      "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+      "methodPerformance": [
+        "B_I_1",
+        "B_BASE_STATE"
+      ],
+      "abilityPerformance": [
+        "B_ABILITY_1",
+        "B_USE_30",
+        "B_30_RESPONSE",
+        "B_ABILITY_2"
+      ],
+      "resultAndResponse": [
+        "B_RESULT_BASIC"
+      ],
+      "closing": [
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "callbackKey": "B_BASIC",
+      "callbackKnowledge": "바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.",
+      "causalStageNodeCoverage": true,
+      "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+    },
+    {
+      "routeId": "B_I_DEEP",
+      "choices": {
+        "RESPONSIBILITY": "B",
+        "B_METHOD": "I",
+        "B_ABILITY_1": "USE",
+        "B_ABILITY_2": "USE"
+      },
+      "minimumStats": {
+        "재주": 42
+      },
+      "discoveryAndReading": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE"
+      ],
+      "remainingAndMissing": [
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN"
+      ],
+      "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+      "methodPerformance": [
+        "B_I_1",
+        "B_BASE_STATE"
+      ],
+      "abilityPerformance": [
+        "B_ABILITY_1",
+        "B_USE_30",
+        "B_30_RESPONSE",
+        "B_ABILITY_2",
+        "B_USE_42"
+      ],
+      "resultAndResponse": [
+        "B_RESULT_DEEP"
+      ],
+      "closing": [
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "callbackKey": "B_DEEP",
+      "callbackKnowledge": "바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.",
+      "causalStageNodeCoverage": true,
+      "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+    },
+    {
+      "routeId": "C_E_BASE",
+      "choices": {
+        "RESPONSIBILITY": "C",
+        "C_METHOD": "E"
+      },
+      "minimumStats": {},
+      "discoveryAndReading": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE"
+      ],
+      "remainingAndMissing": [
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN"
+      ],
+      "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+      "methodPerformance": [
+        "C_E_DRAFT",
+        "C_E_FEEDBACK",
+        "C_E_FINAL",
+        "C_E_RESPONSE"
+      ],
+      "abilityPerformance": [],
+      "resultAndResponse": [
+        "C_RESULT"
+      ],
+      "closing": [
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "callbackKey": "C_E_BASE",
+      "callbackKnowledge": "바룩은 이 방법에서 실제 들은 가사와 반응만 안다. 다른 방법의 가사나 노래를 미참석 NPC가 들었다고 쓰지 않는다.",
+      "causalStageNodeCoverage": true,
+      "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+    },
+    {
+      "routeId": "C_I_BASE",
+      "choices": {
+        "RESPONSIBILITY": "C",
+        "C_METHOD": "I"
+      },
+      "minimumStats": {},
+      "discoveryAndReading": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE"
+      ],
+      "remainingAndMissing": [
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN"
+      ],
+      "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+      "methodPerformance": [
+        "C_I_PREPARE",
+        "C_I_FINAL",
+        "C_I_RESPONSE"
+      ],
+      "abilityPerformance": [],
+      "resultAndResponse": [
+        "C_RESULT"
+      ],
+      "closing": [
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "callbackKey": "C_I_BASE",
+      "callbackKnowledge": "바룩은 이 방법에서 실제 들은 가사와 반응만 안다. 다른 방법의 가사나 노래를 미참석 NPC가 들었다고 쓰지 않는다.",
+      "causalStageNodeCoverage": true,
+      "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+    },
+    {
+      "routeId": "D_E_BASE",
+      "choices": {
+        "RESPONSIBILITY": "D",
+        "D_METHOD": "E",
+        "D_ABILITY": "SKIP"
+      },
+      "minimumStats": {},
+      "discoveryAndReading": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE"
+      ],
+      "remainingAndMissing": [
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN"
+      ],
+      "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+      "methodPerformance": [
+        "D_E_1",
+        "D_E_2",
+        "D_E_3",
+        "D_BASE_STATE"
+      ],
+      "abilityPerformance": [
+        "D_ABILITY"
+      ],
+      "resultAndResponse": [
+        "D_RESULT_BASE"
+      ],
+      "closing": [
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "callbackKey": "D_BASE",
+      "callbackKnowledge": "바룩과 받은 이력/모르는 작성·절단 시점을 나눴다. 지식30 사용 때만 안내·표기 대조와 계통 표시를 함께 알아 두 기록을 따로 세지 않는 후속으로 잇는다.",
+      "causalStageNodeCoverage": true,
+      "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+    },
+    {
+      "routeId": "D_E_BASIC",
+      "choices": {
+        "RESPONSIBILITY": "D",
+        "D_METHOD": "E",
+        "D_ABILITY": "USE"
+      },
+      "minimumStats": {
+        "지식": 30
+      },
+      "discoveryAndReading": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE"
+      ],
+      "remainingAndMissing": [
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN"
+      ],
+      "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+      "methodPerformance": [
+        "D_E_1",
+        "D_E_2",
+        "D_E_3",
+        "D_BASE_STATE"
+      ],
+      "abilityPerformance": [
+        "D_ABILITY",
+        "D_USE_30"
+      ],
+      "resultAndResponse": [
+        "D_RESULT_BASIC"
+      ],
+      "closing": [
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "callbackKey": "D_BASIC",
+      "callbackKnowledge": "바룩과 받은 이력/모르는 작성·절단 시점을 나눴다. 지식30 사용 때만 안내·표기 대조와 계통 표시를 함께 알아 두 기록을 따로 세지 않는 후속으로 잇는다.",
+      "causalStageNodeCoverage": true,
+      "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+    },
+    {
+      "routeId": "D_I_BASE",
+      "choices": {
+        "RESPONSIBILITY": "D",
+        "D_METHOD": "I",
+        "D_ABILITY": "SKIP"
+      },
+      "minimumStats": {},
+      "discoveryAndReading": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE"
+      ],
+      "remainingAndMissing": [
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN"
+      ],
+      "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+      "methodPerformance": [
+        "D_I_1",
+        "D_I_2",
+        "D_I_3",
+        "D_BASE_STATE"
+      ],
+      "abilityPerformance": [
+        "D_ABILITY"
+      ],
+      "resultAndResponse": [
+        "D_RESULT_BASE"
+      ],
+      "closing": [
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "callbackKey": "D_BASE",
+      "callbackKnowledge": "바룩과 받은 이력/모르는 작성·절단 시점을 나눴다. 지식30 사용 때만 안내·표기 대조와 계통 표시를 함께 알아 두 기록을 따로 세지 않는 후속으로 잇는다.",
+      "causalStageNodeCoverage": true,
+      "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+    },
+    {
+      "routeId": "D_I_BASIC",
+      "choices": {
+        "RESPONSIBILITY": "D",
+        "D_METHOD": "I",
+        "D_ABILITY": "USE"
+      },
+      "minimumStats": {
+        "지식": 30
+      },
+      "discoveryAndReading": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE"
+      ],
+      "remainingAndMissing": [
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN"
+      ],
+      "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+      "methodPerformance": [
+        "D_I_1",
+        "D_I_2",
+        "D_I_3",
+        "D_BASE_STATE"
+      ],
+      "abilityPerformance": [
+        "D_ABILITY",
+        "D_USE_30"
+      ],
+      "resultAndResponse": [
+        "D_RESULT_BASIC"
+      ],
+      "closing": [
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ],
+      "callbackKey": "D_BASIC",
+      "callbackKnowledge": "바룩과 받은 이력/모르는 작성·절단 시점을 나눴다. 지식30 사용 때만 안내·표기 대조와 계통 표시를 함께 알아 두 기록을 따로 세지 않는 후속으로 잇는다.",
+      "causalStageNodeCoverage": true,
+      "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+    }
+  ],
+  "checks": [
+    {
+      "name": "v3 data schema retained",
+      "passed": true,
+      "evidence": "schemaVersion=3; manuscriptVersion v4"
+    },
+    {
+      "name": "14 same route IDs choices and minimumStats",
+      "passed": true,
+      "evidence": "A2/B6/C2/D4"
+    },
+    {
+      "name": "all eight choices and all options exact",
+      "passed": true,
+      "evidence": "책임4/방법8/직접 능력 USE·SKIP6 = 옵션18"
+    },
+    {
+      "name": "canonical quotes exact",
+      "passed": true,
+      "evidence": "편지·봉투·Phase6 8개 인용"
+    },
+    {
+      "name": "protected quote READ_LETTER",
+      "passed": true,
+      "evidence": "본문/구두점/줄바꿈/출처 상태 동일"
+    },
+    {
+      "name": "protected quote READ_ENVELOPE",
+      "passed": true,
+      "evidence": "본문/구두점/줄바꿈/출처 상태 동일"
+    },
+    {
+      "name": "protected quote C_E_DRAFT",
+      "passed": true,
+      "evidence": "본문/구두점/줄바꿈/출처 상태 동일"
+    },
+    {
+      "name": "protected quote C_E_FINAL",
+      "passed": true,
+      "evidence": "본문/구두점/줄바꿈/출처 상태 동일"
+    },
+    {
+      "name": "protected quote C_I_FINAL",
+      "passed": true,
+      "evidence": "본문/구두점/줄바꿈/출처 상태 동일"
+    },
+    {
+      "name": "protected quote C_E_FEEDBACK",
+      "passed": true,
+      "evidence": "본문/구두점/줄바꿈/출처 상태 동일"
+    },
+    {
+      "name": "protected quote C_E_RESPONSE",
+      "passed": true,
+      "evidence": "본문/구두점/줄바꿈/출처 상태 동일"
+    },
+    {
+      "name": "protected quote C_I_RESPONSE",
+      "passed": true,
+      "evidence": "본문/구두점/줄바꿈/출처 상태 동일"
+    },
+    {
+      "name": "callbacks exact and conditions retained",
+      "passed": true,
+      "evidence": "CB4 두 문장 + 실제 결과별8 후보"
+    },
+    {
+      "name": "CB4 matches released source",
+      "passed": true,
+      "evidence": "D:\\unity\\project\\UDT3\\UDT3\\Tools\\NpcDialogueSourceRelease_20261003\\인물별\\05_바룩_승인원문.txt"
+    },
+    {
+      "name": "policy retained methods",
+      "passed": true,
+      "evidence": "v3 동일"
+    },
+    {
+      "name": "policy retained ability",
+      "passed": true,
+      "evidence": "v3 동일"
+    },
+    {
+      "name": "policy retained disclosure",
+      "passed": true,
+      "evidence": "v3 동일"
+    },
+    {
+      "name": "policy retained reward",
+      "passed": true,
+      "evidence": "v3 동일"
+    },
+    {
+      "name": "policy retained followup",
+      "passed": true,
+      "evidence": "v3 동일"
+    },
+    {
+      "name": "policy retained screenPolicy",
+      "passed": true,
+      "evidence": "v3 동일"
+    },
+    {
+      "name": "policy retained retiredEditorialNodes",
+      "passed": true,
+      "evidence": "v3 동일"
+    },
+    {
+      "name": "protected common close status retained",
+      "passed": true,
+      "evidence": "PREVIOUS_C08_REVIEW_WORDING_REUSED_EXACT_NOT_SEPARATELY_APPROVED"
+    },
+    {
+      "name": "all unmodified nodes exact with reasons",
+      "passed": true,
+      "evidence": "46개 각각 보존 이유 기록"
+    },
+    {
+      "name": "all nodes used and local references valid",
+      "passed": true,
+      "evidence": "편집 폐기 노드는 활성 원고에 없음"
+    },
+    {
+      "name": "no Roda or new expedition facts in edited text",
+      "passed": true,
+      "evidence": "새 원정 사실/인물 출석/절단자 추가 없음; 편지 인용은 보호"
+    },
+    {
+      "name": "A_E_BASE unique valid screens",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "A_SETUP",
+        "A_METHOD",
+        "A_E_3",
+        "A_E_2",
+        "A_E_1",
+        "A_HANDOFF_MOVE",
+        "A_HANDOFF_PLAYER",
+        "A_HANDOFF_HELPER",
+        "A_RESULT",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ]
+    },
+    {
+      "name": "A_E_BASE common discovery actual reading then choice",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY"
+      ]
+    },
+    {
+      "name": "A_E_BASE causal stages cover only chosen work",
+      "passed": true,
+      "evidence": {
+        "routeId": "A_E_BASE",
+        "choices": {
+          "RESPONSIBILITY": "A",
+          "A_METHOD": "E"
+        },
+        "minimumStats": {},
+        "discoveryAndReading": [
+          "OPEN_FIND",
+          "OPEN_SCOPE",
+          "OPEN_READ_STATE"
+        ],
+        "remainingAndMissing": [
+          "READ_LETTER",
+          "READ_ENVELOPE",
+          "OPEN_UNKNOWN"
+        ],
+        "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+        "methodPerformance": [
+          "A_E_3",
+          "A_E_2",
+          "A_E_1"
+        ],
+        "abilityPerformance": [],
+        "resultAndResponse": [
+          "A_HANDOFF_MOVE",
+          "A_HANDOFF_PLAYER",
+          "A_HANDOFF_HELPER",
+          "A_RESULT"
+        ],
+        "closing": [
+          "CLOSE_BARUCH",
+          "CLOSE_TABLE"
+        ],
+        "callbackKey": "A_BASE",
+        "callbackKnowledge": "바룩은 사본 제작을 함께 확인했고, 도우미의 실제 인계는 A_RESULT의 귀환 보고로 안다. 도우미는 실제 내민 사본과 출처 설명만 안다.",
+        "causalStageNodeCoverage": true,
+        "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+      }
+    },
+    {
+      "name": "A_E_BASE narration isolated one speaker speech",
+      "passed": true,
+      "evidence": "나레이션 화자/초상 없음; 각 대사 단일 화자"
+    },
+    {
+      "name": "A_E_BASE callback actually eligible",
+      "passed": true,
+      "evidence": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "name": "A_E_BASE movement receipt report ordered",
+      "passed": true,
+      "evidence": [
+        "A_HANDOFF_MOVE",
+        "A_HANDOFF_PLAYER",
+        "A_HANDOFF_HELPER",
+        "A_RESULT"
+      ]
+    },
+    {
+      "name": "A_E_BASE E during I after preserved",
+      "passed": true,
+      "evidence": [
+        "A_E_3",
+        "A_E_2",
+        "A_E_1"
+      ]
+    },
+    {
+      "name": "A_I_BASE unique valid screens",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "A_SETUP",
+        "A_METHOD",
+        "A_I_1",
+        "A_I_2",
+        "A_HANDOFF_MOVE",
+        "A_HANDOFF_PLAYER",
+        "A_HANDOFF_HELPER",
+        "A_RESULT",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ]
+    },
+    {
+      "name": "A_I_BASE common discovery actual reading then choice",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY"
+      ]
+    },
+    {
+      "name": "A_I_BASE causal stages cover only chosen work",
+      "passed": true,
+      "evidence": {
+        "routeId": "A_I_BASE",
+        "choices": {
+          "RESPONSIBILITY": "A",
+          "A_METHOD": "I"
+        },
+        "minimumStats": {},
+        "discoveryAndReading": [
+          "OPEN_FIND",
+          "OPEN_SCOPE",
+          "OPEN_READ_STATE"
+        ],
+        "remainingAndMissing": [
+          "READ_LETTER",
+          "READ_ENVELOPE",
+          "OPEN_UNKNOWN"
+        ],
+        "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+        "methodPerformance": [
+          "A_I_1",
+          "A_I_2"
+        ],
+        "abilityPerformance": [],
+        "resultAndResponse": [
+          "A_HANDOFF_MOVE",
+          "A_HANDOFF_PLAYER",
+          "A_HANDOFF_HELPER",
+          "A_RESULT"
+        ],
+        "closing": [
+          "CLOSE_BARUCH",
+          "CLOSE_TABLE"
+        ],
+        "callbackKey": "A_BASE",
+        "callbackKnowledge": "바룩은 사본 제작을 함께 확인했고, 도우미의 실제 인계는 A_RESULT의 귀환 보고로 안다. 도우미는 실제 내민 사본과 출처 설명만 안다.",
+        "causalStageNodeCoverage": true,
+        "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+      }
+    },
+    {
+      "name": "A_I_BASE narration isolated one speaker speech",
+      "passed": true,
+      "evidence": "나레이션 화자/초상 없음; 각 대사 단일 화자"
+    },
+    {
+      "name": "A_I_BASE callback actually eligible",
+      "passed": true,
+      "evidence": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "name": "A_I_BASE movement receipt report ordered",
+      "passed": true,
+      "evidence": [
+        "A_HANDOFF_MOVE",
+        "A_HANDOFF_PLAYER",
+        "A_HANDOFF_HELPER",
+        "A_RESULT"
+      ]
+    },
+    {
+      "name": "A_I_BASE E during I after preserved",
+      "passed": true,
+      "evidence": [
+        "A_I_1",
+        "A_I_2"
+      ]
+    },
+    {
+      "name": "B_E_BASE unique valid screens",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "B_SETUP",
+        "B_METHOD",
+        "B_E_1",
+        "B_E_2",
+        "B_BASE_STATE",
+        "B_ABILITY_1",
+        "B_RESULT_BASE",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ]
+    },
+    {
+      "name": "B_E_BASE common discovery actual reading then choice",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY"
+      ]
+    },
+    {
+      "name": "B_E_BASE causal stages cover only chosen work",
+      "passed": true,
+      "evidence": {
+        "routeId": "B_E_BASE",
+        "choices": {
+          "RESPONSIBILITY": "B",
+          "B_METHOD": "E",
+          "B_ABILITY_1": "SKIP"
+        },
+        "minimumStats": {},
+        "discoveryAndReading": [
+          "OPEN_FIND",
+          "OPEN_SCOPE",
+          "OPEN_READ_STATE"
+        ],
+        "remainingAndMissing": [
+          "READ_LETTER",
+          "READ_ENVELOPE",
+          "OPEN_UNKNOWN"
+        ],
+        "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+        "methodPerformance": [
+          "B_E_1",
+          "B_E_2",
+          "B_BASE_STATE"
+        ],
+        "abilityPerformance": [
+          "B_ABILITY_1"
+        ],
+        "resultAndResponse": [
+          "B_RESULT_BASE"
+        ],
+        "closing": [
+          "CLOSE_BARUCH",
+          "CLOSE_TABLE"
+        ],
+        "callbackKey": "B_BASE",
+        "callbackKnowledge": "바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.",
+        "causalStageNodeCoverage": true,
+        "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+      }
+    },
+    {
+      "name": "B_E_BASE narration isolated one speaker speech",
+      "passed": true,
+      "evidence": "나레이션 화자/초상 없음; 각 대사 단일 화자"
+    },
+    {
+      "name": "B_E_BASE callback actually eligible",
+      "passed": true,
+      "evidence": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "name": "B_E_BASE base before optional use",
+      "passed": true,
+      "evidence": "기본 성공부터 보존"
+    },
+    {
+      "name": "B_E_BASE direct 30 then42 only",
+      "passed": true,
+      "evidence": "미사용30→BASE/30만→BASIC/30과42→DEEP"
+    },
+    {
+      "name": "B_E_BASIC unique valid screens",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "B_SETUP",
+        "B_METHOD",
+        "B_E_1",
+        "B_E_2",
+        "B_BASE_STATE",
+        "B_ABILITY_1",
+        "B_USE_30",
+        "B_30_RESPONSE",
+        "B_ABILITY_2",
+        "B_RESULT_BASIC",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ]
+    },
+    {
+      "name": "B_E_BASIC common discovery actual reading then choice",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY"
+      ]
+    },
+    {
+      "name": "B_E_BASIC causal stages cover only chosen work",
+      "passed": true,
+      "evidence": {
+        "routeId": "B_E_BASIC",
+        "choices": {
+          "RESPONSIBILITY": "B",
+          "B_METHOD": "E",
+          "B_ABILITY_1": "USE",
+          "B_ABILITY_2": "SKIP"
+        },
+        "minimumStats": {
+          "재주": 30
+        },
+        "discoveryAndReading": [
+          "OPEN_FIND",
+          "OPEN_SCOPE",
+          "OPEN_READ_STATE"
+        ],
+        "remainingAndMissing": [
+          "READ_LETTER",
+          "READ_ENVELOPE",
+          "OPEN_UNKNOWN"
+        ],
+        "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+        "methodPerformance": [
+          "B_E_1",
+          "B_E_2",
+          "B_BASE_STATE"
+        ],
+        "abilityPerformance": [
+          "B_ABILITY_1",
+          "B_USE_30",
+          "B_30_RESPONSE",
+          "B_ABILITY_2"
+        ],
+        "resultAndResponse": [
+          "B_RESULT_BASIC"
+        ],
+        "closing": [
+          "CLOSE_BARUCH",
+          "CLOSE_TABLE"
+        ],
+        "callbackKey": "B_BASIC",
+        "callbackKnowledge": "바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.",
+        "causalStageNodeCoverage": true,
+        "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+      }
+    },
+    {
+      "name": "B_E_BASIC narration isolated one speaker speech",
+      "passed": true,
+      "evidence": "나레이션 화자/초상 없음; 각 대사 단일 화자"
+    },
+    {
+      "name": "B_E_BASIC callback actually eligible",
+      "passed": true,
+      "evidence": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "name": "B_E_BASIC base before optional use",
+      "passed": true,
+      "evidence": "기본 성공부터 보존"
+    },
+    {
+      "name": "B_E_BASIC direct 30 then42 only",
+      "passed": true,
+      "evidence": "미사용30→BASE/30만→BASIC/30과42→DEEP"
+    },
+    {
+      "name": "B_E_DEEP unique valid screens",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "B_SETUP",
+        "B_METHOD",
+        "B_E_1",
+        "B_E_2",
+        "B_BASE_STATE",
+        "B_ABILITY_1",
+        "B_USE_30",
+        "B_30_RESPONSE",
+        "B_ABILITY_2",
+        "B_USE_42",
+        "B_RESULT_DEEP",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ]
+    },
+    {
+      "name": "B_E_DEEP common discovery actual reading then choice",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY"
+      ]
+    },
+    {
+      "name": "B_E_DEEP causal stages cover only chosen work",
+      "passed": true,
+      "evidence": {
+        "routeId": "B_E_DEEP",
+        "choices": {
+          "RESPONSIBILITY": "B",
+          "B_METHOD": "E",
+          "B_ABILITY_1": "USE",
+          "B_ABILITY_2": "USE"
+        },
+        "minimumStats": {
+          "재주": 42
+        },
+        "discoveryAndReading": [
+          "OPEN_FIND",
+          "OPEN_SCOPE",
+          "OPEN_READ_STATE"
+        ],
+        "remainingAndMissing": [
+          "READ_LETTER",
+          "READ_ENVELOPE",
+          "OPEN_UNKNOWN"
+        ],
+        "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+        "methodPerformance": [
+          "B_E_1",
+          "B_E_2",
+          "B_BASE_STATE"
+        ],
+        "abilityPerformance": [
+          "B_ABILITY_1",
+          "B_USE_30",
+          "B_30_RESPONSE",
+          "B_ABILITY_2",
+          "B_USE_42"
+        ],
+        "resultAndResponse": [
+          "B_RESULT_DEEP"
+        ],
+        "closing": [
+          "CLOSE_BARUCH",
+          "CLOSE_TABLE"
+        ],
+        "callbackKey": "B_DEEP",
+        "callbackKnowledge": "바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.",
+        "causalStageNodeCoverage": true,
+        "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+      }
+    },
+    {
+      "name": "B_E_DEEP narration isolated one speaker speech",
+      "passed": true,
+      "evidence": "나레이션 화자/초상 없음; 각 대사 단일 화자"
+    },
+    {
+      "name": "B_E_DEEP callback actually eligible",
+      "passed": true,
+      "evidence": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "name": "B_E_DEEP base before optional use",
+      "passed": true,
+      "evidence": "기본 성공부터 보존"
+    },
+    {
+      "name": "B_E_DEEP direct 30 then42 only",
+      "passed": true,
+      "evidence": "미사용30→BASE/30만→BASIC/30과42→DEEP"
+    },
+    {
+      "name": "B_I_BASE unique valid screens",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "B_SETUP",
+        "B_METHOD",
+        "B_I_1",
+        "B_BASE_STATE",
+        "B_ABILITY_1",
+        "B_RESULT_BASE",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ]
+    },
+    {
+      "name": "B_I_BASE common discovery actual reading then choice",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY"
+      ]
+    },
+    {
+      "name": "B_I_BASE causal stages cover only chosen work",
+      "passed": true,
+      "evidence": {
+        "routeId": "B_I_BASE",
+        "choices": {
+          "RESPONSIBILITY": "B",
+          "B_METHOD": "I",
+          "B_ABILITY_1": "SKIP"
+        },
+        "minimumStats": {},
+        "discoveryAndReading": [
+          "OPEN_FIND",
+          "OPEN_SCOPE",
+          "OPEN_READ_STATE"
+        ],
+        "remainingAndMissing": [
+          "READ_LETTER",
+          "READ_ENVELOPE",
+          "OPEN_UNKNOWN"
+        ],
+        "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+        "methodPerformance": [
+          "B_I_1",
+          "B_BASE_STATE"
+        ],
+        "abilityPerformance": [
+          "B_ABILITY_1"
+        ],
+        "resultAndResponse": [
+          "B_RESULT_BASE"
+        ],
+        "closing": [
+          "CLOSE_BARUCH",
+          "CLOSE_TABLE"
+        ],
+        "callbackKey": "B_BASE",
+        "callbackKnowledge": "바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.",
+        "causalStageNodeCoverage": true,
+        "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+      }
+    },
+    {
+      "name": "B_I_BASE narration isolated one speaker speech",
+      "passed": true,
+      "evidence": "나레이션 화자/초상 없음; 각 대사 단일 화자"
+    },
+    {
+      "name": "B_I_BASE callback actually eligible",
+      "passed": true,
+      "evidence": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "name": "B_I_BASE base before optional use",
+      "passed": true,
+      "evidence": "기본 성공부터 보존"
+    },
+    {
+      "name": "B_I_BASE direct 30 then42 only",
+      "passed": true,
+      "evidence": "미사용30→BASE/30만→BASIC/30과42→DEEP"
+    },
+    {
+      "name": "B_I_BASIC unique valid screens",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "B_SETUP",
+        "B_METHOD",
+        "B_I_1",
+        "B_BASE_STATE",
+        "B_ABILITY_1",
+        "B_USE_30",
+        "B_30_RESPONSE",
+        "B_ABILITY_2",
+        "B_RESULT_BASIC",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ]
+    },
+    {
+      "name": "B_I_BASIC common discovery actual reading then choice",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY"
+      ]
+    },
+    {
+      "name": "B_I_BASIC causal stages cover only chosen work",
+      "passed": true,
+      "evidence": {
+        "routeId": "B_I_BASIC",
+        "choices": {
+          "RESPONSIBILITY": "B",
+          "B_METHOD": "I",
+          "B_ABILITY_1": "USE",
+          "B_ABILITY_2": "SKIP"
+        },
+        "minimumStats": {
+          "재주": 30
+        },
+        "discoveryAndReading": [
+          "OPEN_FIND",
+          "OPEN_SCOPE",
+          "OPEN_READ_STATE"
+        ],
+        "remainingAndMissing": [
+          "READ_LETTER",
+          "READ_ENVELOPE",
+          "OPEN_UNKNOWN"
+        ],
+        "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+        "methodPerformance": [
+          "B_I_1",
+          "B_BASE_STATE"
+        ],
+        "abilityPerformance": [
+          "B_ABILITY_1",
+          "B_USE_30",
+          "B_30_RESPONSE",
+          "B_ABILITY_2"
+        ],
+        "resultAndResponse": [
+          "B_RESULT_BASIC"
+        ],
+        "closing": [
+          "CLOSE_BARUCH",
+          "CLOSE_TABLE"
+        ],
+        "callbackKey": "B_BASIC",
+        "callbackKnowledge": "바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.",
+        "causalStageNodeCoverage": true,
+        "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+      }
+    },
+    {
+      "name": "B_I_BASIC narration isolated one speaker speech",
+      "passed": true,
+      "evidence": "나레이션 화자/초상 없음; 각 대사 단일 화자"
+    },
+    {
+      "name": "B_I_BASIC callback actually eligible",
+      "passed": true,
+      "evidence": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "name": "B_I_BASIC base before optional use",
+      "passed": true,
+      "evidence": "기본 성공부터 보존"
+    },
+    {
+      "name": "B_I_BASIC direct 30 then42 only",
+      "passed": true,
+      "evidence": "미사용30→BASE/30만→BASIC/30과42→DEEP"
+    },
+    {
+      "name": "B_I_DEEP unique valid screens",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "B_SETUP",
+        "B_METHOD",
+        "B_I_1",
+        "B_BASE_STATE",
+        "B_ABILITY_1",
+        "B_USE_30",
+        "B_30_RESPONSE",
+        "B_ABILITY_2",
+        "B_USE_42",
+        "B_RESULT_DEEP",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ]
+    },
+    {
+      "name": "B_I_DEEP common discovery actual reading then choice",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY"
+      ]
+    },
+    {
+      "name": "B_I_DEEP causal stages cover only chosen work",
+      "passed": true,
+      "evidence": {
+        "routeId": "B_I_DEEP",
+        "choices": {
+          "RESPONSIBILITY": "B",
+          "B_METHOD": "I",
+          "B_ABILITY_1": "USE",
+          "B_ABILITY_2": "USE"
+        },
+        "minimumStats": {
+          "재주": 42
+        },
+        "discoveryAndReading": [
+          "OPEN_FIND",
+          "OPEN_SCOPE",
+          "OPEN_READ_STATE"
+        ],
+        "remainingAndMissing": [
+          "READ_LETTER",
+          "READ_ENVELOPE",
+          "OPEN_UNKNOWN"
+        ],
+        "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+        "methodPerformance": [
+          "B_I_1",
+          "B_BASE_STATE"
+        ],
+        "abilityPerformance": [
+          "B_ABILITY_1",
+          "B_USE_30",
+          "B_30_RESPONSE",
+          "B_ABILITY_2",
+          "B_USE_42"
+        ],
+        "resultAndResponse": [
+          "B_RESULT_DEEP"
+        ],
+        "closing": [
+          "CLOSE_BARUCH",
+          "CLOSE_TABLE"
+        ],
+        "callbackKey": "B_DEEP",
+        "callbackKnowledge": "바룩이 기본 받침을 함께 올려보고, 사용한 추가 작업과 해당 읽기 결과만 현장에서 안다. 생략한 30/42는 기억하지 않는다.",
+        "causalStageNodeCoverage": true,
+        "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+      }
+    },
+    {
+      "name": "B_I_DEEP narration isolated one speaker speech",
+      "passed": true,
+      "evidence": "나레이션 화자/초상 없음; 각 대사 단일 화자"
+    },
+    {
+      "name": "B_I_DEEP callback actually eligible",
+      "passed": true,
+      "evidence": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "name": "B_I_DEEP base before optional use",
+      "passed": true,
+      "evidence": "기본 성공부터 보존"
+    },
+    {
+      "name": "B_I_DEEP direct 30 then42 only",
+      "passed": true,
+      "evidence": "미사용30→BASE/30만→BASIC/30과42→DEEP"
+    },
+    {
+      "name": "C_E_BASE unique valid screens",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "C_SETUP",
+        "C_METHOD",
+        "C_E_DRAFT",
+        "C_E_FEEDBACK",
+        "C_E_FINAL",
+        "C_E_RESPONSE",
+        "C_RESULT",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ]
+    },
+    {
+      "name": "C_E_BASE common discovery actual reading then choice",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY"
+      ]
+    },
+    {
+      "name": "C_E_BASE causal stages cover only chosen work",
+      "passed": true,
+      "evidence": {
+        "routeId": "C_E_BASE",
+        "choices": {
+          "RESPONSIBILITY": "C",
+          "C_METHOD": "E"
+        },
+        "minimumStats": {},
+        "discoveryAndReading": [
+          "OPEN_FIND",
+          "OPEN_SCOPE",
+          "OPEN_READ_STATE"
+        ],
+        "remainingAndMissing": [
+          "READ_LETTER",
+          "READ_ENVELOPE",
+          "OPEN_UNKNOWN"
+        ],
+        "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+        "methodPerformance": [
+          "C_E_DRAFT",
+          "C_E_FEEDBACK",
+          "C_E_FINAL",
+          "C_E_RESPONSE"
+        ],
+        "abilityPerformance": [],
+        "resultAndResponse": [
+          "C_RESULT"
+        ],
+        "closing": [
+          "CLOSE_BARUCH",
+          "CLOSE_TABLE"
+        ],
+        "callbackKey": "C_E_BASE",
+        "callbackKnowledge": "바룩은 이 방법에서 실제 들은 가사와 반응만 안다. 다른 방법의 가사나 노래를 미참석 NPC가 들었다고 쓰지 않는다.",
+        "causalStageNodeCoverage": true,
+        "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+      }
+    },
+    {
+      "name": "C_E_BASE narration isolated one speaker speech",
+      "passed": true,
+      "evidence": "나레이션 화자/초상 없음; 각 대사 단일 화자"
+    },
+    {
+      "name": "C_E_BASE callback actually eligible",
+      "passed": true,
+      "evidence": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "name": "C_E_BASE song draft feedback final actually ordered",
+      "passed": true,
+      "evidence": "선택한 가사·현장 반응만"
+    },
+    {
+      "name": "C_I_BASE unique valid screens",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "C_SETUP",
+        "C_METHOD",
+        "C_I_PREPARE",
+        "C_I_FINAL",
+        "C_I_RESPONSE",
+        "C_RESULT",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ]
+    },
+    {
+      "name": "C_I_BASE common discovery actual reading then choice",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY"
+      ]
+    },
+    {
+      "name": "C_I_BASE causal stages cover only chosen work",
+      "passed": true,
+      "evidence": {
+        "routeId": "C_I_BASE",
+        "choices": {
+          "RESPONSIBILITY": "C",
+          "C_METHOD": "I"
+        },
+        "minimumStats": {},
+        "discoveryAndReading": [
+          "OPEN_FIND",
+          "OPEN_SCOPE",
+          "OPEN_READ_STATE"
+        ],
+        "remainingAndMissing": [
+          "READ_LETTER",
+          "READ_ENVELOPE",
+          "OPEN_UNKNOWN"
+        ],
+        "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+        "methodPerformance": [
+          "C_I_PREPARE",
+          "C_I_FINAL",
+          "C_I_RESPONSE"
+        ],
+        "abilityPerformance": [],
+        "resultAndResponse": [
+          "C_RESULT"
+        ],
+        "closing": [
+          "CLOSE_BARUCH",
+          "CLOSE_TABLE"
+        ],
+        "callbackKey": "C_I_BASE",
+        "callbackKnowledge": "바룩은 이 방법에서 실제 들은 가사와 반응만 안다. 다른 방법의 가사나 노래를 미참석 NPC가 들었다고 쓰지 않는다.",
+        "causalStageNodeCoverage": true,
+        "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+      }
+    },
+    {
+      "name": "C_I_BASE narration isolated one speaker speech",
+      "passed": true,
+      "evidence": "나레이션 화자/초상 없음; 각 대사 단일 화자"
+    },
+    {
+      "name": "C_I_BASE callback actually eligible",
+      "passed": true,
+      "evidence": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "name": "C_I_BASE song draft feedback final actually ordered",
+      "passed": true,
+      "evidence": "선택한 가사·현장 반응만"
+    },
+    {
+      "name": "D_E_BASE unique valid screens",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "D_SETUP",
+        "D_METHOD",
+        "D_E_1",
+        "D_E_2",
+        "D_E_3",
+        "D_BASE_STATE",
+        "D_ABILITY",
+        "D_RESULT_BASE",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ]
+    },
+    {
+      "name": "D_E_BASE common discovery actual reading then choice",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY"
+      ]
+    },
+    {
+      "name": "D_E_BASE causal stages cover only chosen work",
+      "passed": true,
+      "evidence": {
+        "routeId": "D_E_BASE",
+        "choices": {
+          "RESPONSIBILITY": "D",
+          "D_METHOD": "E",
+          "D_ABILITY": "SKIP"
+        },
+        "minimumStats": {},
+        "discoveryAndReading": [
+          "OPEN_FIND",
+          "OPEN_SCOPE",
+          "OPEN_READ_STATE"
+        ],
+        "remainingAndMissing": [
+          "READ_LETTER",
+          "READ_ENVELOPE",
+          "OPEN_UNKNOWN"
+        ],
+        "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+        "methodPerformance": [
+          "D_E_1",
+          "D_E_2",
+          "D_E_3",
+          "D_BASE_STATE"
+        ],
+        "abilityPerformance": [
+          "D_ABILITY"
+        ],
+        "resultAndResponse": [
+          "D_RESULT_BASE"
+        ],
+        "closing": [
+          "CLOSE_BARUCH",
+          "CLOSE_TABLE"
+        ],
+        "callbackKey": "D_BASE",
+        "callbackKnowledge": "바룩과 받은 이력/모르는 작성·절단 시점을 나눴다. 지식30 사용 때만 안내·표기 대조와 계통 표시를 함께 알아 두 기록을 따로 세지 않는 후속으로 잇는다.",
+        "causalStageNodeCoverage": true,
+        "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+      }
+    },
+    {
+      "name": "D_E_BASE narration isolated one speaker speech",
+      "passed": true,
+      "evidence": "나레이션 화자/초상 없음; 각 대사 단일 화자"
+    },
+    {
+      "name": "D_E_BASE callback actually eligible",
+      "passed": true,
+      "evidence": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "name": "D_E_BASE sheet before second list and comparison",
+      "passed": true,
+      "evidence": "새 비교표/같은 자료묶음/서로 다른 표기"
+    },
+    {
+      "name": "D_E_BASE unknown relation only resolved after direct use",
+      "passed": true,
+      "evidence": "필수 편지 공개는 공통, 계통은 추가 정리"
+    },
+    {
+      "name": "D_E_BASIC unique valid screens",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "D_SETUP",
+        "D_METHOD",
+        "D_E_1",
+        "D_E_2",
+        "D_E_3",
+        "D_BASE_STATE",
+        "D_ABILITY",
+        "D_USE_30",
+        "D_RESULT_BASIC",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ]
+    },
+    {
+      "name": "D_E_BASIC common discovery actual reading then choice",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY"
+      ]
+    },
+    {
+      "name": "D_E_BASIC causal stages cover only chosen work",
+      "passed": true,
+      "evidence": {
+        "routeId": "D_E_BASIC",
+        "choices": {
+          "RESPONSIBILITY": "D",
+          "D_METHOD": "E",
+          "D_ABILITY": "USE"
+        },
+        "minimumStats": {
+          "지식": 30
+        },
+        "discoveryAndReading": [
+          "OPEN_FIND",
+          "OPEN_SCOPE",
+          "OPEN_READ_STATE"
+        ],
+        "remainingAndMissing": [
+          "READ_LETTER",
+          "READ_ENVELOPE",
+          "OPEN_UNKNOWN"
+        ],
+        "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+        "methodPerformance": [
+          "D_E_1",
+          "D_E_2",
+          "D_E_3",
+          "D_BASE_STATE"
+        ],
+        "abilityPerformance": [
+          "D_ABILITY",
+          "D_USE_30"
+        ],
+        "resultAndResponse": [
+          "D_RESULT_BASIC"
+        ],
+        "closing": [
+          "CLOSE_BARUCH",
+          "CLOSE_TABLE"
+        ],
+        "callbackKey": "D_BASIC",
+        "callbackKnowledge": "바룩과 받은 이력/모르는 작성·절단 시점을 나눴다. 지식30 사용 때만 안내·표기 대조와 계통 표시를 함께 알아 두 기록을 따로 세지 않는 후속으로 잇는다.",
+        "causalStageNodeCoverage": true,
+        "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+      }
+    },
+    {
+      "name": "D_E_BASIC narration isolated one speaker speech",
+      "passed": true,
+      "evidence": "나레이션 화자/초상 없음; 각 대사 단일 화자"
+    },
+    {
+      "name": "D_E_BASIC callback actually eligible",
+      "passed": true,
+      "evidence": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "name": "D_E_BASIC sheet before second list and comparison",
+      "passed": true,
+      "evidence": "새 비교표/같은 자료묶음/서로 다른 표기"
+    },
+    {
+      "name": "D_E_BASIC unknown relation only resolved after direct use",
+      "passed": true,
+      "evidence": "필수 편지 공개는 공통, 계통은 추가 정리"
+    },
+    {
+      "name": "D_I_BASE unique valid screens",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "D_SETUP",
+        "D_METHOD",
+        "D_I_1",
+        "D_I_2",
+        "D_I_3",
+        "D_BASE_STATE",
+        "D_ABILITY",
+        "D_RESULT_BASE",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ]
+    },
+    {
+      "name": "D_I_BASE common discovery actual reading then choice",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY"
+      ]
+    },
+    {
+      "name": "D_I_BASE causal stages cover only chosen work",
+      "passed": true,
+      "evidence": {
+        "routeId": "D_I_BASE",
+        "choices": {
+          "RESPONSIBILITY": "D",
+          "D_METHOD": "I",
+          "D_ABILITY": "SKIP"
+        },
+        "minimumStats": {},
+        "discoveryAndReading": [
+          "OPEN_FIND",
+          "OPEN_SCOPE",
+          "OPEN_READ_STATE"
+        ],
+        "remainingAndMissing": [
+          "READ_LETTER",
+          "READ_ENVELOPE",
+          "OPEN_UNKNOWN"
+        ],
+        "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+        "methodPerformance": [
+          "D_I_1",
+          "D_I_2",
+          "D_I_3",
+          "D_BASE_STATE"
+        ],
+        "abilityPerformance": [
+          "D_ABILITY"
+        ],
+        "resultAndResponse": [
+          "D_RESULT_BASE"
+        ],
+        "closing": [
+          "CLOSE_BARUCH",
+          "CLOSE_TABLE"
+        ],
+        "callbackKey": "D_BASE",
+        "callbackKnowledge": "바룩과 받은 이력/모르는 작성·절단 시점을 나눴다. 지식30 사용 때만 안내·표기 대조와 계통 표시를 함께 알아 두 기록을 따로 세지 않는 후속으로 잇는다.",
+        "causalStageNodeCoverage": true,
+        "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+      }
+    },
+    {
+      "name": "D_I_BASE narration isolated one speaker speech",
+      "passed": true,
+      "evidence": "나레이션 화자/초상 없음; 각 대사 단일 화자"
+    },
+    {
+      "name": "D_I_BASE callback actually eligible",
+      "passed": true,
+      "evidence": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "name": "D_I_BASE sheet before second list and comparison",
+      "passed": true,
+      "evidence": "새 비교표/같은 자료묶음/서로 다른 표기"
+    },
+    {
+      "name": "D_I_BASE unknown relation only resolved after direct use",
+      "passed": true,
+      "evidence": "필수 편지 공개는 공통, 계통은 추가 정리"
+    },
+    {
+      "name": "D_I_BASIC unique valid screens",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY",
+        "D_SETUP",
+        "D_METHOD",
+        "D_I_1",
+        "D_I_2",
+        "D_I_3",
+        "D_BASE_STATE",
+        "D_ABILITY",
+        "D_USE_30",
+        "D_RESULT_BASIC",
+        "CLOSE_BARUCH",
+        "CLOSE_TABLE"
+      ]
+    },
+    {
+      "name": "D_I_BASIC common discovery actual reading then choice",
+      "passed": true,
+      "evidence": [
+        "OPEN_FIND",
+        "OPEN_SCOPE",
+        "OPEN_READ_STATE",
+        "READ_LETTER",
+        "READ_ENVELOPE",
+        "OPEN_UNKNOWN",
+        "RESPONSIBILITY"
+      ]
+    },
+    {
+      "name": "D_I_BASIC causal stages cover only chosen work",
+      "passed": true,
+      "evidence": {
+        "routeId": "D_I_BASIC",
+        "choices": {
+          "RESPONSIBILITY": "D",
+          "D_METHOD": "I",
+          "D_ABILITY": "USE"
+        },
+        "minimumStats": {
+          "지식": 30
+        },
+        "discoveryAndReading": [
+          "OPEN_FIND",
+          "OPEN_SCOPE",
+          "OPEN_READ_STATE"
+        ],
+        "remainingAndMissing": [
+          "READ_LETTER",
+          "READ_ENVELOPE",
+          "OPEN_UNKNOWN"
+        ],
+        "choiceReason": "OPEN_UNKNOWN의 남은 말·발견 위치 보존 요청과 RESPONSIBILITY의 구체 산물. B는 손받침 상태, D는 기존 묶음의 목록을 추가로 다룬다.",
+        "methodPerformance": [
+          "D_I_1",
+          "D_I_2",
+          "D_I_3",
+          "D_BASE_STATE"
+        ],
+        "abilityPerformance": [
+          "D_ABILITY",
+          "D_USE_30"
+        ],
+        "resultAndResponse": [
+          "D_RESULT_BASIC"
+        ],
+        "closing": [
+          "CLOSE_BARUCH",
+          "CLOSE_TABLE"
+        ],
+        "callbackKey": "D_BASIC",
+        "callbackKnowledge": "바룩과 받은 이력/모르는 작성·절단 시점을 나눴다. 지식30 사용 때만 안내·표기 대조와 계통 표시를 함께 알아 두 기록을 따로 세지 않는 후속으로 잇는다.",
+        "causalStageNodeCoverage": true,
+        "storyReadResult": "표시 원고에서 발견→남은 말/빈칸→현재 할 일→선택 방법의 수행→해당 결과→보관→조건부 후속 인지가 연결됨. 정확 자료 기호·구현·실제 재미는 별도 미검증."
+      }
+    },
+    {
+      "name": "D_I_BASIC narration isolated one speaker speech",
+      "passed": true,
+      "evidence": "나레이션 화자/초상 없음; 각 대사 단일 화자"
+    },
+    {
+      "name": "D_I_BASIC callback actually eligible",
+      "passed": true,
+      "evidence": "바룩 현장 참여. A의 도우미 인계는 바룩의 직접 목격이 아닌 주인공의 위치 보고로 인지. 로다 등 미참석 NPC에게 자동 공유 없음."
+    },
+    {
+      "name": "D_I_BASIC sheet before second list and comparison",
+      "passed": true,
+      "evidence": "새 비교표/같은 자료묶음/서로 다른 표기"
+    },
+    {
+      "name": "D_I_BASIC unknown relation only resolved after direct use",
+      "passed": true,
+      "evidence": "필수 편지 공개는 공통, 계통은 추가 정리"
+    },
+    {
+      "name": "sources unchanged before rendering",
+      "passed": true,
+      "evidence": "v3/v1/G1/정본/원계약/CB4 읽기 전후 SHA256"
+    }
+  ],
+  "allPassed": true,
+  "limits": [
+    "A/B/D의 E/I 차이는 작업 중 교환과 완성 후 대조의 차이다. 실제 선택 이유·재미·심리 분류 타당성은 미검증이다.",
+    "목록의 정확 표기 기호와 안내 문면은 원자료 현물이 확정돼 있지 않다. 표시 원고에는 대조 행위와 해석 근거를 쓰되, 실제 자료 그림이 검증됐다고 주장하지 않는다.",
+    "재주30/42·지식30의 정상 육성 도달 및 실제 플레이는 미검증이다.",
+    "공통 끝 바룩 문구는 v3의 출처 상태를 그대로 보존한 이전 REVIEW 재사용이다. 신규 연결문과 전체 v4는 사용자 미승인 REVIEW이다.",
+    "작성자·사과 대상·절단 원인에 관한 작가용 설정 충돌은 그대로 보류한다. 공개 원고에서 어느 후보도 확정하지 않았다."
+  ]
+}

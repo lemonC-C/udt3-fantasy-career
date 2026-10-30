@@ -1,0 +1,45 @@
+{
+  "title": "2026-10-29 | 데모 웹 용량 개선 — 후보 C 선택·공개 검증 대기",
+  "body": "## 목적과 현재 상태\n커뮤니티 첫 테스트에서 지적된 약 500MB의 첫 로딩 부담을 줄이는 작업. 별도 웹 빌드 복제본에서 개선했고, 원본 게임 자료는 보존했다. 최종 선택 후보는 C이며, Sites 소스 저장까지 완료했다. 최종 배포와 공개 주소에서의 브라우저 검증은 아직 완료되지 않았다.\n\n## 용량과 변경 내용\n- WebGL 압축 빌드 묶음: 539,730,724 → 174,276,509바이트, 약 539.73 → 174.28MB. 365,454,215바이트, 67.7105% 감소. 이 수치는 실제 사용자별 로딩 시간이나 모든 브라우저 요청의 총량을 측정한 값은 아니다.\n- 후보 B의 약 137MB 빌드는 배경이 거칠게 보여 채택하지 않았다. 후보 C는 중요한 배경 9개의 기존 임포트 설정을 복원하고, 나머지 배경 26개의 축소와 이미지 64개의 압축을 유지했다.\n- 데모에서 사용하지 않는 탐방 자료 및 가을·겨울 생활 배경·음악의 참조를 웹 복제본에서 정리했다. 프롤로그의 겨울 자료, 봄·여름 생활 자료, C01, 초장 전투곡, NPC·기억카드는 보존했다. 필수 화면 씬 14개도 유지했다.\n- PNG 원본을 보존했다. WebP로 원본 파일 형식만 바꾸는 것으로 Unity WebGL의 실제 다운로드가 자동 감소하는 것은 아니므로, 이번 개선은 웹 임포트 설정과 빌드 포함 자료를 조정하는 방식으로 진행했다.\n\n## 확인한 내용\n- 원본 파일 3,520개 변경 없음.\n- 원고 380개 및 보호 미디어 참조 3,944개 보존 확인. 주요 실행 경로의 미디어·Resource 정적 점검 15개 통과.\n- 웹 단위 테스트 74개 통과. 기존 호스트, 한글 이름 입력 연결, 통계 참여 UI v20 및 기본 미참여 상태 유지.\n- 후보 C를 실제 브라우저에서 실행하여 타이틀, 프롤로그, 홈, 월드맵, 캐릭터 생성 화면의 한글 문자열 표시를 확인했다. 이 결과를 실제 한글 IME 조합 입력 전체 검증으로 확대하지 않는다.\n\n## 아직 확인하지 않은 내용\n- 활동 결과 화면과 저장 후 이어하기 검증: 대기.\n- C01 전체 진행, 마지막 전투, 회복·엔딩 실제 플레이 검증: 미실시. 해당 자료와 참조가 보존되었다는 정적 확인만 완료했다.\n- 최종 배포 및 공개 주소에서 새 파일·화면·진행 흐름 확인: 대기. Sites에 소스를 저장한 상태와 공개 적용 완료를 구분한다.\n\n## 유지한 결정과 다음 작업\n- 결과 이미지 애니메이션 적용은 계속 보류한다.\n- 이번 작업에는 장면별 분할 로딩·스트리밍이 포함되지 않았다. 첫 로딩은 여전히 하나의 WebGL 자료 묶음을 받는 구조다.\n- 먼저 위의 미검증 항목과 공개 배포를 확인한다. 다음 용량 개선 단계에서는 시작·프롤로그·생활·전투에 필요한 자료를 나누어, 필요한 시점에 불러오는 구조를 설계한다.\n\n## 저장 식별 정보\nSites 저장 소스 버전: 22\n저장 소스 ID: 4702372187069303931a6d2bf74ac51a716e34cc\n선택 빌드 자산 버전: 5ff5e8070c47066cff8360f8\n게임 버전: v122 / 0.1.4-demo.rc5.v122\n기록 기준일: 2026-10-29 KST\n\n이 기록은 공개 검증 전 초안이다. 대기 항목은 확인 결과와 근거를 추가한 뒤 갱신한다.",
+  "recordDateKst": "2026-10-29",
+  "draftOnly": true,
+  "notionWrittenByThisAgent": false,
+  "sitesEditedByThisAgent": false,
+  "selectedCandidate": "C",
+  "baselineBytes": 539730724,
+  "selectedBytes": 174276509,
+  "savedBytes": 365454215,
+  "reductionPercent": 67.7105,
+  "savedSourceVersion": "22",
+  "savedSourceId": "4702372187069303931a6d2bf74ac51a716e34cc",
+  "assetVersion": "5ff5e8070c47066cff8360f8",
+  "pendingFieldsForRootToUpdate": {
+    "activityResultBrowserCheck": "PENDING",
+    "saveAndContinueBrowserCheck": "PENDING",
+    "c01BattleRecoveryEndingActualPlay": "NOT_VERIFIED_STATIC_PRESERVATION_ONLY",
+    "finalDeployment": "PENDING",
+    "deploymentId": null,
+    "publicUrl": null,
+    "publicBrowserCheck": "PENDING",
+    "notionPageId": null,
+    "notionReadbackCheck": "PENDING"
+  },
+  "evidenceDirectory": "D:/unity/project/UDT3/Review/web_size_optimization_20261028",
+  "evidenceFiles": [
+    "size-comparison.json",
+    "selected-package.json",
+    "build-third-report.json",
+    "selected-c-media-independent-review.json",
+    "main-source-preservation.json",
+    "media-prune-report.json",
+    "runtime-media-readonly-verification.json",
+    "host-preservation-and-tests.json"
+  ],
+  "limitations": [
+    "This is a draft for the parent to update after remaining checks, save to Notion, and read back.",
+    "Source save is not a claim of final public deployment.",
+    "Static preservation checks are not actual C01, combat, recovery or ending gameplay verification.",
+    "Korean string display is not a claim that every physical IME composition path was tested.",
+    "No owner approval is asserted."
+  ]
+}

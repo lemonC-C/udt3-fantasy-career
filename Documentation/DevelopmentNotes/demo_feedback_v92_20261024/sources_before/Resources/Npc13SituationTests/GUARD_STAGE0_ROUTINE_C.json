@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_GUARD_STAGE0_ROUTINE_C",
+  "npcId": "NPC_GUARD",
+  "activityId": "ACT_VISIT_GUARD",
+  "openingNodeId": "N_GUARD_STAGE0_ROUTINE_C_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_GUARD_FIRST_VISIT",
+  "situationTitle": "방패를 내려놓고",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n브나야가 초소 안쪽에 방패를 세워둔다.\n지금은 손볼 데만 보는 중이야.\n만지지는 말고 이쪽에서 봐.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_GUARD_STAGE0_ROUTINE_C_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "브나야가 초소 안쪽에 방패를 세워둔다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "지금은 손볼 데만 보는 중이야."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "만지지는 말고 이쪽에서 봐."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_GUARD_STAGE0_ROUTINE_C_CHOICE"
+    },
+    {
+      "nodeId": "N_GUARD_STAGE0_ROUTINE_C_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_GUARD_STAGE0_ROUTINE_C_OPTION_01",
+          "text": "생각보다 사용한 흔적이 많네요.",
+          "nextNodeId": "N_GUARD_STAGE0_ROUTINE_C_REPLY_01"
+        },
+        {
+          "choiceId": "CH_GUARD_STAGE0_ROUTINE_C_OPTION_02",
+          "text": "장비가 불편할 때도 있어요?",
+          "nextNodeId": "N_GUARD_STAGE0_ROUTINE_C_REPLY_02"
+        },
+        {
+          "choiceId": "CH_GUARD_STAGE0_ROUTINE_C_OPTION_03",
+          "text": "저는 그냥 옆에서 구경할게요.",
+          "nextNodeId": "N_GUARD_STAGE0_ROUTINE_C_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_GUARD_STAGE0_ROUTINE_C_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "생각보다 사용한 흔적이 많네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "들고 다니는 물건이니까."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "흠 하나마다 싸움 이야기가 있는 건 아니고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_GUARD_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_GUARD_STAGE0_ROUTINE_C_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "장비가 불편할 때도 있어요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "있지. 오래 들면 손도 답답하고."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "그래서 몸에 맞는지 확인하는 거야."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_GUARD_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_GUARD_STAGE0_ROUTINE_C_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "저는 그냥 옆에서 구경할게요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "그래."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_GUARD",
+          "speakerLabel": "브나야",
+          "text": "설명 듣고 싶으면 말해. 전부 외울 일은 아니야."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_GUARD_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_GUARD_STAGE0_ROUTINE_C_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "브나야가 끈을 정리하고 장비를 제자리에 둔다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "BEN-S0C",
+    "sourceTextSha256": "3d63ab86838dea0f3639c03db071e1426af7605354af1318790aca9433fd54a8",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

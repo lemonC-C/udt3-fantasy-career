@@ -1,0 +1,527 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
+using UnityEditor;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.DebugTools;
+using UDT3.ExplorationPreview;
+
+namespace UDT3.EditorTools
+{
+    // Domain and inactive-owner API checks. These are not physical-input or rendering receipts.
+    public static class ManualExplorationV32Audit
+    {
+        const string Clone = "D:/Temp/UDT3TrustQuestAudit_20261020";
+        const string Product = "ManualExplorationV3220261022";
+        const string Output = "N:/개인/0게임개발/UDT3/output/manual_exploration_v32_20261022";
+        const string Legacy = "N:/개인/0게임개발/UDT3/output/exploration_recovery_v22_20261021/baseline/qa_recovery_inputs/v21_gui_novice_initial_moving.json";
+        static readonly BindingFlags Instance = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        static ActivityPlanCatalog catalog;
+        static LifeResourceDefinition costs;
+        static string evidence;
+        static int assertions, naturalPickupSeed, naturalEncounterSeed;
+        static RunState naturalPickupRun, naturalEncounterRun;
+        static readonly List<CaseResult> cases = new List<CaseResult>();
+        [Serializable] sealed class CaseResult { public string name, status, error; public int assertions; }
+        [Serializable] sealed class Report
+        {
+            public string status, error, evidenceDirectory;
+            public int assertions, passedCases, failedCases, maps, undirectedLinks, naturalPickupSeed, naturalEncounterSeed;
+            public bool unityExecuted, userSaveAccess, renderedPlaythrough, physicalInputTested;
+            public List<CaseResult> cases;
+        }
+        sealed class Host : IDisposable
+        {
+            public GameObject go;
+            public HalfMonthPlanPlayTest ui;
+            public RunState Run => ui.LifeRunState;
+            public void Dispose() { if (go != null) UnityEngine.Object.DestroyImmediate(go); }
+        }
+
+        static void Check(bool condition, string message)
+        {
+            assertions++;
+            if (!condition) throw new InvalidOperationException(message);
+        }
+        static void Field(object owner, string name, object value) =>
+            (owner.GetType().GetField(name, Instance) ?? throw new MissingFieldException(name)).SetValue(owner, value);
+        static object Get(object owner, string name) =>
+            (owner.GetType().GetField(name, Instance) ?? throw new MissingFieldException(name)).GetValue(owner);
+        static object Invoke(object owner, string name, params object[] values) =>
+            (owner.GetType().GetMethod(name, Instance) ?? throw new MissingMethodException(name)).Invoke(owner, values);
+        static bool Near(double a, double b) => Math.Abs(a - b) < 1e-8;
+        static string Json(RunState run)
+        {
+            Check(RunStateJsonSerializer.TrySerialize(run, out var json), "Valid owned checkpoint must serialize.");
+            return json;
+        }
+        static RunState Copy(RunState run)
+        {
+            string before = Json(run);
+            Check(RunStateJsonSerializer.TryDeserialize(before, out var copy) && copy.TryUpgradeLegacyVersion(),
+                "Valid owned checkpoint must deserialize and upgrade.");
+            var a = run.ExplorationProgress; var b = copy.ExplorationProgress;
+            Check(a.Phase == b.Phase && a.UsesManualMap == b.UsesManualMap && a.MovedTiles == b.MovedTiles &&
+                a.CollectedQuantity == b.CollectedQuantity && Near(a.ElapsedHours, b.ElapsedHours) &&
+                Near(a.CurrentMargin, b.CurrentMargin) && a.EncounterCount == b.EncounterCount,
+                "Replay must preserve exploration accounting.");
+            if (a.UsesManualMap)
+                Check(JsonUtility.ToJson(a.MapState) == JsonUtility.ToJson(b.MapState),
+                    "Replay must preserve exact manual position, survey and pickup receipts.");
+            return copy;
+        }
+        static void Case(string name, Action action)
+        {
+            int before = assertions;
+            var result = new CaseResult { name = name };
+            try { action(); result.status = "PASS"; }
+            catch (Exception error) { result.status = "FAIL"; result.error = error.ToString(); Debug.LogException(error); }
+            result.assertions = assertions - before; cases.Add(result);
+        }
+
+        // Declared initial fixture: current profile, exploration in slot 0 and three home rests.
+        // No user save or prior natural gameplay is used to construct these cases.
+        static RunState Fresh(string target = "W1", int seed = 31, bool begin = true, bool manual = true)
+        {
+            var run = RunState.CreateDebugInitialState("EV_CORE_C01", "N_C01_OPEN_00");
+            Check(run.TryInitializeProgressionProfile(ProgressionProfiles.Current), "Current fixture profile.");
+            Field(run, "runId", "OWNED_V32_SEED_" + seed.ToString(CultureInfo.InvariantCulture));
+            Field(run, "runSeed", seed);
+            var life = new HalfMonthXpProgression(new LifeCalendar(3, 5, 4), run.PlayerState,
+                catalog.IsKnownActivity, id => ProgressionActivityRules.ResolveGrowth(catalog.FindCard(id), run.PlayerState.GrowthProfile),
+                StatXpOverflowPolicy.Discard, costs.CreatePolicy(), id => costs.Resolve(catalog, id));
+            for (int slot = 0; slot < 4; slot++)
+                Check(life.Plan.TrySetSlot(slot, slot == 0 ? ExplorationSlotSession.ActivityId : "ACT_REST_HOME", out _),
+                    "Declare exploration/rest plan.");
+            run.SetLifeProgress(life.CaptureState(), 0, false);
+            Check(TrustQuestService.TrySetExplorationTarget(run, 0, target, out var targetReason), "Declare target: " + targetReason);
+            Check(life.TryConfirmPlan(out var confirmReason), "Confirm declared plan: " + confirmReason);
+            run.SetLifeProgress(life.CaptureState(), 0, false);
+            if (begin)
+            {
+                string reason;
+                bool started = manual ? ManualExplorationSession.Begin(run, 0, 72, out reason) :
+                    ExplorationSlotSession.Begin(run, 0, 72, out reason);
+                Check(started, "Begin declared outing: " + reason);
+            }
+            return run;
+        }
+        static Host Bind(RunState run, bool manual = true)
+        {
+            Check(HalfMonthXpProgression.TryRestore(new LifeCalendar(3, 5, 4), run.PlayerState,
+                catalog.IsKnownActivity, id => ProgressionActivityRules.ResolveGrowth(catalog.FindCard(id), run.PlayerState.GrowthProfile),
+                StatXpOverflowPolicy.Discard, run.LifeProgress, costs.CreatePolicy(), id => costs.Resolve(catalog, id),
+                out var life, out var reason, LifeResourceCheckpoint.AllowsCoreResourceChanges(run, run.LifeProgress)),
+                "Restore actual inactive owner: " + reason);
+            var go = new GameObject("@owned/v32-manual-api"); go.SetActive(false);
+            var ui = go.AddComponent<HalfMonthPlanPlayTest>();
+            Field(ui, "catalog", catalog); Field(ui, "resourceDefinition", costs);
+            Field(ui, "configuredResources", costs.CreatePolicy()); Field(ui, "progression", life);
+            Field(ui, "lifeRunState", run); Field(ui, "persistLifeProgress", true);
+            Field(ui, "requireChiefOnboarding", false); Field(ui, "currentScreen", PlanScreen.Exploration);
+            Field(ui, "enableManualTilemapExploration", manual);
+            Field(ui, "lifeSaveFileName", "v32_" + Guid.NewGuid().ToString("N") + ".json");
+            string path = Path.GetFullPath(ui.LifeSavePath);
+            string ownedRoot = Path.GetFullPath(Application.persistentDataPath).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            Check(path.StartsWith(ownedRoot, StringComparison.OrdinalIgnoreCase) && !File.Exists(path), "Only a fresh QA product save target is permitted.");
+            return new Host { go = go, ui = ui };
+        }
+        static Host FreshHost()
+        {
+            var host = Bind(Fresh(begin: false));
+            Check(host.ui.ApplySlotXp(0), "Owner must begin manual slot 0.");
+            Check(host.Run.ExplorationProgress.UsesManualMap, "Actual owner must select schema 4.");
+            return host;
+        }
+        static void PositionFixture(RunState run, PreviewMapId field, int x, int y)
+        {
+            var s = run.ExplorationProgress;
+            Check(s.UsesManualMap && s.CollectedQuantity == 0 && ExplorationPreviewMap.IsWalkable(field, x, y),
+                "Position fixture requires a walkable field and no acquired material.");
+            var map = s.MapState;
+            Field(map, "fieldId", (int)field); Field(map, "tileX", x); Field(map, "tileY", y);
+            Field(map, "surveyedCells", new List<string> { ExplorationMapState.CellKey((int)field, x, y) });
+            Check(ExplorationProgressState.Validate(run), "Declared position fixture must validate.");
+        }
+        static void EncounterFixture(RunState run, PreviewMapId field, int threat, bool nearZero = false)
+        {
+            PositionFixture(run, field, 20, 12);
+            var s = run.ExplorationProgress;
+            Field(s, "encounters", 1); Field(s, "phase", ExplorationPhase.Encounter);
+            Field(s.MapState, "encounterThreat", threat);
+            if (nearZero) Field(s, "marginTenths", 4);
+            Check(ExplorationProgressState.Validate(run), "Declared encounter fixture must validate.");
+        }
+        static void Step(RunState run, int dx, int dy)
+        {
+            // RNG is explicitly controlled for transition/accounting fixtures; not a natural encounter claim.
+            Field(run.ExplorationProgress, "rngState", 123456789);
+            int before = run.ExplorationProgress.MovedTiles;
+            Check(ManualExplorationSession.Move(run, dx, dy, out var reason), "Cardinal command: " + reason);
+            Check(run.ExplorationProgress.Phase == ExplorationPhase.Moving && run.ExplorationProgress.MovedTiles == before + 1,
+                "Declared safe command must complete one step.");
+            Check(ExplorationProgressState.Validate(run), "Movement must leave a valid checkpoint.");
+        }
+
+        static void LegacyAndStarts()
+        {
+            var targets = new[] { "W1", "S1", "S2", "E2" };
+            var starts = new[] { PreviewMapId.WestPasture, PreviewMapId.SouthPasture, PreviewMapId.WestPasture, PreviewMapId.EastPasture };
+            for (int n = 0; n < targets.Length; n++)
+            {
+                var manual = Fresh(targets[n]); var s = manual.ExplorationProgress;
+                Check((int)Get(s, "schemaVersion") == 4 && s.UsesRepeatedEncounters && s.MapState.Field == starts[n] &&
+                    s.MapState.TileX == 20 && s.MapState.TileY == 12 && s.MapState.SurveyedCells.Count == 1,
+                    "Each declared target must enter its approved field center.");
+                Check(s.RegionId == targets[n] && s.MovedTiles == 0 && s.ElapsedHours == 0 && s.CollectedQuantity == 0,
+                    "Starting a map must preserve the target contract without granting travel or materials.");
+                Copy(manual);
+                var legacy = Fresh(targets[n], manual: false);
+                Check((int)Get(legacy.ExplorationProgress, "schemaVersion") == 3 && !legacy.ExplorationProgress.UsesManualMap &&
+                    legacy.ExplorationProgress.MapState == null, "Historical Begin API must remain schema 3.");
+                Copy(legacy);
+            }
+        }
+        static void ApprovedTopology()
+        {
+            Check(ExplorationPreviewMap.Definitions.Count == 27, "Approved layout has 27 occupied fields.");
+            Check(ExplorationPreviewMap.TryExit(PreviewMapId.WestPasture, PreviewExit.West, out var west) && west == PreviewMapId.Wilderness,
+                "West of west pasture must be wilderness.");
+            Check(ExplorationPreviewMap.TryExit(PreviewMapId.Wilderness, PreviewExit.West, out west) && west == PreviewMapId.DividedSea,
+                "West wilderness must lead to divided sea.");
+            Check(ExplorationPreviewMap.TryExit(PreviewMapId.SouthPasture, PreviewExit.South, out var south) && south == PreviewMapId.SouthForest &&
+                ExplorationPreviewMap.TryExit(south, PreviewExit.South, out south) && south == PreviewMapId.Wall &&
+                ExplorationPreviewMap.TryExit(south, PreviewExit.South, out south) && south == PreviewMapId.CastleSquare,
+                "Southern route must be pasture, forest, wall, castle square.");
+            Check(ExplorationPreviewMap.TryExit(PreviewMapId.WestPasture, PreviewExit.South, out var bend) &&
+                ExplorationPreviewMap.TryExit(bend, PreviewExit.East, out bend) && bend == PreviewMapId.SouthPasture,
+                "South then east from west pasture must reach south pasture.");
+            var seen = new HashSet<PreviewMapId> { PreviewMapId.Village };
+            var queue = new Queue<PreviewMapId>(); queue.Enqueue(PreviewMapId.Village);
+            int directed = 0;
+            while (queue.Count > 0)
+            {
+                var field = queue.Dequeue();
+                foreach (PreviewExit exit in Enum.GetValues(typeof(PreviewExit)))
+                {
+                    if (!ExplorationPreviewMap.TryExit(field, exit, out var next)) continue;
+                    directed++;
+                    var reverse = exit == PreviewExit.North ? PreviewExit.South : exit == PreviewExit.South ? PreviewExit.North :
+                        exit == PreviewExit.West ? PreviewExit.East : PreviewExit.West;
+                    Check(ExplorationPreviewMap.TryExit(next, reverse, out var previous) && previous == field,
+                        "Every approved cardinal link must be reciprocal.");
+                    if (seen.Add(next)) queue.Enqueue(next);
+                }
+            }
+            Check(seen.Count == 27 && directed == 76, "All 27 fields must be connected by 38 reciprocal links.");
+        }
+        static void MovementAccountingAndBarriers()
+        {
+            var run = Fresh(); var s = run.ExplorationProgress;
+            Check(Near(s.TilesPerDay, 100), "Declared novice fixture must have 100 movement tiles per day.");
+            double margin = s.CurrentMargin;
+            Step(run, 1, 0);
+            Check(s.MapState.TileX == 21 && s.MapState.TileY == 12 && Near(s.ElapsedHours, .24) &&
+                Near(s.CurrentMargin, margin - .1), "One cardinal novice step costs 0.24h and 0.1 margin.");
+            string before = JsonUtility.ToJson(s);
+            Check(!ManualExplorationSession.Move(run, 0, 0, out _) && !ManualExplorationSession.Move(run, 1, 1, out _) &&
+                JsonUtility.ToJson(s) == before, "Idle and diagonal commands must not spend time, margin or RNG.");
+            var barrier = Fresh(); bool tested = false;
+            for (int y = 0; y < ExplorationPreviewMap.Height && !tested; y++)
+                for (int x = 0; x < ExplorationPreviewMap.Width && !tested; x++)
+                    if (ExplorationPreviewMap.IsWalkable(PreviewMapId.WestPasture, x, y) &&
+                        x + 1 < ExplorationPreviewMap.Width && !ExplorationPreviewMap.IsWalkable(PreviewMapId.WestPasture, x + 1, y))
+                    {
+                        PositionFixture(barrier, PreviewMapId.WestPasture, x, y);
+                        string snapshot = JsonUtility.ToJson(barrier.ExplorationProgress);
+                        Check(!ManualExplorationSession.Move(barrier, 1, 0, out _) && snapshot == JsonUtility.ToJson(barrier.ExplorationProgress),
+                            "A blocked wall command must preserve position, time, margin, RNG and receipts.");
+                        tested = true;
+                    }
+            Check(tested, "An actual walkable-to-wall boundary must be exercised.");
+            using (var owner = FreshHost())
+            {
+                string snapshot = JsonUtility.ToJson(owner.Run.ExplorationProgress);
+                for (int n = 0; n < 3; n++) Invoke(owner.ui, "TickExplorationActivity");
+                Check(snapshot == JsonUtility.ToJson(owner.Run.ExplorationProgress),
+                    "Owner ticks while idle must not auto-walk a schema 4 outing.");
+                Check(!owner.ui.AdvanceExplorationActivity() && !owner.ui.IsSaveBlocked && snapshot == JsonUtility.ToJson(owner.Run.ExplorationProgress),
+                    "Legacy unpositioned advance API must not mutate a manual outing.");
+            }
+        }
+        static void ActualCrossings()
+        {
+            var run = Fresh();
+            PositionFixture(run, PreviewMapId.WestPasture, 0, 12); Step(run, -1, 0);
+            Check(run.ExplorationProgress.MapState.Field == PreviewMapId.Wilderness && run.ExplorationProgress.MapState.TileX == 37,
+                "Crossing the west exit must enter wilderness from its east.");
+            var loop = Fresh();
+            PositionFixture(loop, PreviewMapId.WestPasture, 20, 0); Step(loop, 0, -1);
+            Check(loop.ExplorationProgress.MapState.Field == PreviewMapId.SouthwestPassage,
+                "First bend must enter the southwest connecting pasture.");
+            // Declared second exit position; the actual outward command is still exercised.
+            PositionFixture(loop, PreviewMapId.SouthwestPassage, 39, 12); Step(loop, 1, 0);
+            Check(loop.ExplorationProgress.MapState.Field == PreviewMapId.SouthPasture &&
+                loop.ExplorationProgress.MovedTiles == 2 && Near(loop.ExplorationProgress.ElapsedHours, .48),
+                "The second outward command must reach south pasture and preserve accumulated costs.");
+            Copy(loop);
+        }
+        static void GeographyMaterialBinding()
+        {
+            Check(ManualExplorationSession.TryMaterial(PreviewMapId.Wilderness, out var resource, out _, out _, out var region) &&
+                resource == TrustQuestDefinitions.ThickFiberStalksId && region == "S2", "Western wilderness must grant the existing fiber contract.");
+            Check(!ManualExplorationSession.TryMaterial(PreviewMapId.SouthForest, out _, out _, out _, out _),
+                "The southern forest must not accidentally retain the old southern-wilderness fiber binding.");
+            Check(ManualExplorationSession.TryMaterial(PreviewMapId.WestPasture, out resource, out _, out _, out region) &&
+                resource == TrustQuestDefinitions.SoftDryGrassId && region == "W1", "Western pasture grass contract.");
+            Check(ManualExplorationSession.TryMaterial(PreviewMapId.SouthPasture, out resource, out _, out _, out region) &&
+                resource == TrustQuestDefinitions.ToughGrassStalksId && region == "S1", "Southern pasture stalk contract.");
+            Check(ManualExplorationSession.TryMaterial(PreviewMapId.EastForestEasy, out resource, out _, out _, out region) &&
+                resource == TrustQuestDefinitions.ResinLumpsId && region == "E2", "Eastern forest resin contract.");
+        }
+        static void ActualSeedScan()
+        {
+            // This scan invokes real Begin/Move/RNG. No resource or encounter field is injected here.
+            for (int seed = 1; seed <= 2048 && (naturalPickupRun == null || naturalEncounterRun == null); seed++)
+            {
+                var run = Fresh(seed: seed);
+                Check(ManualExplorationSession.Move(run, 1, 0, out var reason), "Natural first command: " + reason);
+                var s = run.ExplorationProgress;
+                if (s.CollectedQuantity > 0 && naturalPickupRun == null) { naturalPickupRun = run; naturalPickupSeed = seed; }
+                if (s.EncounterPending && naturalEncounterRun == null) { naturalEncounterRun = run; naturalEncounterSeed = seed; }
+            }
+            Check(naturalPickupRun != null && naturalEncounterRun != null, "Bounded actual-moving seed scan must exercise a discovery and an encounter.");
+            var found = naturalPickupRun.ExplorationProgress;
+            Check(found.MovedTiles == 1 && found.CollectedQuantity == 1 && found.MapState.Pickups.Count == 1 &&
+                naturalPickupRun.TrustQuests.GetQuantity(TrustQuestDefinitions.SoftDryGrassId) == 1,
+                "An actual first-cell discovery must grant one unit to both map receipt and shared inventory.");
+            var encounter = naturalEncounterRun.ExplorationProgress;
+            Check(encounter.MovedTiles == 0 && encounter.MapState.TileX == 20 && Near(encounter.ElapsedHours, 0),
+                "An actual encounter must freeze the attempted move before travel costs or position change.");
+            File.WriteAllText(Path.Combine(evidence, "natural_pickup.json"), Json(naturalPickupRun));
+            File.WriteAllText(Path.Combine(evidence, "natural_encounter.json"), Json(naturalEncounterRun));
+        }
+        static void PickupReplayAndDuplicatePrevention()
+        {
+            Check(naturalPickupRun != null, "Actual-moving pickup case is required.");
+            var run = Copy(naturalPickupRun); var s = run.ExplorationProgress;
+            var pickup = s.MapState.Pickups[0]; string occurrence = pickup.OccurrenceId;
+            Check(pickup.Quantity == 1 && pickup.CellKey == ExplorationMapState.CellKey((int)PreviewMapId.WestPasture, 21, 12),
+                "Pickup receipt must identify the actual discovered cell.");
+            Step(run, -1, 0); Step(run, 1, 0);
+            Check(s.MapState.Pickups.Count == 1 && s.CollectedQuantity == 1 &&
+                run.TrustQuests.GetQuantity(pickup.ResourceId) == 1 && s.MapState.Pickups[0].OccurrenceId == occurrence,
+                "Returning to a discovered cell must not award its pickup twice.");
+            Copy(run);
+            string path = Path.Combine(evidence, "position_inventory_checkpoint.json");
+            Check(!File.Exists(path) && RunStateFileStore.TrySave(run, path, out long bytes) && bytes > 0,
+                "Real isolated save must succeed.");
+            Check(RunStateFileStore.TryLoad(path, out var loaded, out _), "Real isolated load must succeed.");
+            Check(JsonUtility.ToJson(loaded.ExplorationProgress.MapState) == JsonUtility.ToJson(s.MapState) &&
+                loaded.TrustQuests.GetQuantity(pickup.ResourceId) == 1, "Disk replay must preserve map position and single inventory grant.");
+        }
+
+        // Removes one complete JSON value without relying on Unity's missing-field defaults.
+        static string RemoveMember(string json, string name)
+        {
+            var matches = Regex.Matches(json, "\"" + Regex.Escape(name) + "\"\\s*:");
+            Check(matches.Count == 1, "Mutation requires one unique member: " + name);
+            var match = matches[0]; int start = match.Index, at = match.Index + match.Length;
+            while (at < json.Length && char.IsWhiteSpace(json[at])) at++;
+            bool quoted = false, escaped = false; int depth = 0, end = at;
+            for (; end < json.Length; end++)
+            {
+                char c = json[end];
+                if (quoted) { if (escaped) escaped = false; else if (c == '\\') escaped = true; else if (c == '"') quoted = false; continue; }
+                if (c == '"') { quoted = true; continue; }
+                if (c == '[' || c == '{') { depth++; continue; }
+                if (c == ']' || c == '}') { if (depth == 0) break; depth--; continue; }
+                if (c == ',' && depth == 0) break;
+            }
+            if (end < json.Length && json[end] == ',') end++;
+            else { int previous = start - 1; while (previous >= 0 && char.IsWhiteSpace(json[previous])) previous--; if (previous >= 0 && json[previous] == ',') start = previous; }
+            return json.Remove(start, end - start);
+        }
+        static string ReplaceUnique(string json, string before, string after)
+        {
+            int index = json.IndexOf(before, StringComparison.Ordinal);
+            Check(index >= 0 && index == json.LastIndexOf(before, StringComparison.Ordinal), "Mutation requires a unique payload.");
+            return json.Substring(0, index) + after + json.Substring(index + before.Length);
+        }
+        static void Reject(string json, string reason)
+        {
+            Check(!RunStateJsonSerializer.TryDeserialize(json, out var rejected) && rejected == null, "Raw JSON must reject " + reason);
+        }
+        static void RawManualEnvelope()
+        {
+            var run = Fresh(); string json = Json(run), map = JsonUtility.ToJson(run.ExplorationProgress.MapState);
+            Reject(RemoveMember(json, "manualMap"), "missing schema 4 manualMap");
+            Reject(ReplaceUnique(json, map, "null"), "null schema 4 manualMap");
+            foreach (string name in new[] { "layoutVersion", "fieldId", "tileX", "tileY", "encounterThreat", "surveyedCells", "pickups" })
+                Reject(ReplaceUnique(json, map, RemoveMember(map, name)), "missing map member " + name);
+            Reject(ReplaceUnique(json, map, map.Replace("\"layoutVersion\":1", "\"layoutVersion\":2")), "unknown map layout version");
+            Reject(ReplaceUnique(json, map, Regex.Replace(map, "\"fieldId\":-?[0-9]+", "\"fieldId\":999")), "unknown field id");
+            Reject(ReplaceUnique(json, map, map.Replace("\"tileX\":20", "\"tileX\":-1")), "out of bounds position");
+            Reject(ReplaceUnique(json, map, map.Replace("\"tileX\":20", "\"tileX\":20,\"tileX\":20")), "duplicate map field");
+            string cell = ExplorationMapState.CellKey((int)PreviewMapId.WestPasture, 20, 12);
+            Reject(ReplaceUnique(json, map, map.Replace("[\"" + cell + "\"]", "[]")), "empty surveyed set");
+            Reject(ReplaceUnique(json, map, map.Replace("[\"" + cell + "\"]", "[\"" + cell + "\",\"" + cell + "\"]")), "duplicate surveyed cell");
+            var legacy = Fresh(manual: false); string old = Json(legacy);
+            if (Regex.Matches(old, "\"manualMap\"\\s*:").Count == 1) old = RemoveMember(old, "manualMap");
+            var progressStart = Regex.Match(old, "\"explorationProgress\"\\s*:\\s*\\{");
+            Check(progressStart.Success, "Injection requires the actual exploration payload.");
+            Reject(old.Insert(progressStart.Index + progressStart.Length, "\"manualMap\":" + map + ","),
+                "manual map injected into schema 3");
+            Check(naturalPickupRun != null, "Raw pickup corruption requires an actual pickup receipt.");
+            var withPickup = Copy(naturalPickupRun); string awarded = Json(withPickup);
+            string pickup = JsonUtility.ToJson(withPickup.ExplorationProgress.MapState.Pickups[0]);
+            Reject(ReplaceUnique(awarded, pickup, RemoveMember(pickup, "quantity")), "missing pickup quantity");
+            Reject(ReplaceUnique(awarded, pickup, pickup.Replace("\"quantity\":1", "\"quantity\":2")), "changed pickup grant quantity");
+            Reject(ReplaceUnique(awarded, pickup, pickup.Replace("\"sourceRegionId\":\"W1\"", "\"sourceRegionId\":\"S2\"")),
+                "pickup provenance differing from shared inventory receipt");
+        }
+        static void GenuineLegacy23WithoutMap()
+        {
+            byte[] bytes = File.ReadAllBytes(Legacy);
+            string hash; using (var sha = SHA256.Create()) hash = BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
+            Check(hash == "2ee5838a21f9383ddb24251e74a46f27e2aafece3d87d84e89afb30bd0cab61b", "Read-only genuine QA fixture bytes must be unchanged.");
+            string json = Encoding.UTF8.GetString(bytes).TrimStart('\uFEFF');
+            Check(json.IndexOf("\"manualMap\"", StringComparison.Ordinal) < 0, "Genuine pre-map fixture must omit manualMap.");
+            Check(RunStateJsonSerializer.TryDeserialize(json, out var run) && run.TryUpgradeLegacyVersion(),
+                "Genuine save version 23 schema 3 without manualMap must remain loadable.");
+            Check(run.SaveVersion == 23 && (int)Get(run.ExplorationProgress, "schemaVersion") == 3 &&
+                !run.ExplorationProgress.UsesManualMap && run.ExplorationProgress.MapState == null,
+                "Loading a historical outing must preserve its schema 3 execution mode.");
+            Copy(run);
+        }
+        static void FrozenBattleReplay()
+        {
+            var run = Fresh(); EncounterFixture(run, PreviewMapId.Wilderness, 5);
+            Check(ManualExplorationSession.CurrentThreat(run) == 5, "Declared wilderness encounter threat.");
+            string position = JsonUtility.ToJson(run.ExplorationProgress.MapState);
+            Check(ExplorationSlotSession.BeginCombat(run, out var battle, out var reason), "Begin manual battle: " + reason);
+            Check(run.ExplorationProgress.EnemyThreat == 5, "Frozen battle must use current wilderness threat, even for target W1.");
+            string definition = (string)Get(run.ExplorationProgress, "definitionJson");
+            var copy = Copy(run);
+            Check(ExplorationSlotSession.RestoreCombat(copy, out var restored, out _) &&
+                restored.TurnIndex == battle.TurnIndex && copy.ExplorationProgress.EnemyThreat == 5 &&
+                (string)Get(copy.ExplorationProgress, "definitionJson") == definition,
+                "Combat reload must replay the frozen actual definition.");
+            double hours = copy.ExplorationProgress.ElapsedHours; int moved = copy.ExplorationProgress.MovedTiles;
+            Check(!ManualExplorationSession.Move(copy, 1, 0, out _) && !ManualExplorationSession.Return(copy, out _) &&
+                copy.ExplorationProgress.MovedTiles == moved && Near(copy.ExplorationProgress.ElapsedHours, hours),
+                "Movement and return must be rejected while the battle owns the outing.");
+            Check(ExplorationSlotSession.DecideCombat(copy, restored.TurnIndex, restored.CurrentAction.Axis, -1, out _, out _),
+                "Actual battle decision must apply.");
+            var after = Copy(copy);
+            Check(position == JsonUtility.ToJson(after.ExplorationProgress.MapState) &&
+                (string)Get(after.ExplorationProgress, "definitionJson") == definition,
+                "A replayed battle decision must preserve map position and frozen encounter content.");
+        }
+        static void OwnerReturnAndSettlement()
+        {
+            using (var host = FreshHost())
+            {
+                var run = host.Run; var s = run.ExplorationProgress;
+                string before = JsonUtility.ToJson(s);
+                Check(!ManualExplorationSession.Return(run, out _) && before == JsonUtility.ToJson(s),
+                    "Early return requires reaching the village.");
+                // Declared completed-travel fixture; movement costs and real pickup grants are tested separately.
+                PositionFixture(run, PreviewMapId.Village, 20, 12); Field(s, "elapsedHours", 24.0);
+                Check(ExplorationProgressState.Validate(run) && ManualExplorationSession.Return(run, out _), "Village return.");
+                int xp = s.AwardedXp;
+                Check(xp > 0 && host.ui.FinishExplorationActivity(), "Actual owner must settle a returned manual outing.");
+                Check(s.IsSettled && host.ui.Settlement.NextSlotIndex == 1 && run.HalfMonthIndex == 0 &&
+                    host.ui.Settlement.Receipts[0].TotalAwardedXp == xp, "Return settles only its slot and actual elapsed XP.");
+                Check(!host.ui.FinishExplorationActivity() && host.ui.Settlement.NextSlotIndex == 1, "Manual settlement must be idempotent.");
+                Check(RunStateFileStore.TryLoad(host.ui.LifeSavePath, out var loaded, out _) && loaded.ExplorationProgress.IsSettled &&
+                    loaded.LifeProgress.Settlement.NextSlotIndex == 1, "Actual owner checkpoint must persist the manual settlement.");
+                Copy(run);
+            }
+        }
+        static void ManualFaintRecovery()
+        {
+            using (var initial = FreshHost())
+            {
+                var run = initial.Run; EncounterFixture(run, PreviewMapId.WestPasture, 4, true);
+                Check(initial.ui.ChooseExplorationEncounter(true), "Near-zero declared encounter must enter actual owner rescue.");
+                Check(run.ExplorationProgress.Phase == ExplorationPhase.RecoveryNotice &&
+                    initial.ui.Settlement.NextSlotIndex == 1 && run.ExplorationProgress.UsesManualMap,
+                    "Manual faint must settle only its activity then show recovery notice.");
+                run = Copy(run);
+                Check(ExplorationSlotSession.AdvanceRecoveryNotice(run, out _) &&
+                    ExplorationSlotSession.CompleteRecoveryDialogue(run, out _), "Actual common recovery dialogue flow.");
+                var gain = run.TrustQuests.FindAffinityGain(ExplorationSlotSession.RecoveryNpcId, run.ExplorationProgress.RecoveryOccurrenceId);
+                Check(gain != null && !ExplorationSlotSession.CanFinishRecovery(run), "Manual recovery waits for its affinity receipt acknowledgement.");
+                Check(TrustQuestService.TryAcknowledgeAffinity(run, gain.ReceiptId, out _), "Acknowledge actual recovery affinity.");
+                run = Copy(run);
+                using (var resumed = Bind(run))
+                {
+                    Check(resumed.ui.FinishExplorationRecovery(), "Actual owner must resume from a reloaded manual recovery.");
+                    Check(run.HalfMonthIndex == 0 && resumed.ui.Settlement.NextSlotIndex == 1 &&
+                        run.LifeProgress.ActivityHistory.SkippedSlots == 0 &&
+                        run.RelationStates.GetFamiliarityOrDefault(ExplorationSlotSession.RecoveryNpcId) == 1,
+                        "Manual recovery keeps the same half, remaining plan and single affinity grant.");
+                    Check(!resumed.ui.FinishExplorationRecovery(), "Recovery must not complete twice.");
+                    Check(resumed.ui.ApplySlotXp(1) && resumed.ui.Settlement.NextSlotIndex == 2,
+                        "The next planned rest must still execute after manual recovery.");
+                    Copy(run);
+                }
+            }
+        }
+
+        public static void Execute()
+        {
+            var report = new Report { unityExecuted = true, userSaveAccess = false,
+                renderedPlaythrough = false, physicalInputTested = false };
+            try
+            {
+                string project = Path.GetFullPath(Directory.GetParent(Application.dataPath).FullName).Replace('\\', '/').TrimEnd('/');
+                if (project != Clone || Application.isPlaying || !Application.isBatchMode ||
+                    Application.companyName != "UDT3_AutomatedAudit" || Application.productName != Product)
+                    throw new InvalidOperationException("Manual v32 audit may execute only in its exact isolated QA clone/product.");
+                string persistent = Path.GetFullPath(Application.persistentDataPath).Replace('\\', '/');
+                if (!persistent.EndsWith("/UDT3_AutomatedAudit/" + Product, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException("QA persistent path must belong to the isolated company/product.");
+                catalog = AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");
+                costs = AssetDatabase.LoadAssetAtPath<LifeResourceDefinition>("Assets/_UDT3/Data/System/LifeResources_Prototype.asset");
+                Check(catalog != null && costs != null, "Actual catalog and cost assets must load.");
+                evidence = Path.Combine(Application.persistentDataPath, "V32", Guid.NewGuid().ToString("N"));
+                Directory.CreateDirectory(evidence); report.evidenceDirectory = evidence;
+                Case("Legacy API and four declared starting contracts", LegacyAndStarts);
+                Case("Approved 27-field geography and 38 reciprocal links", ApprovedTopology);
+                Case("Movement costs, walls, idle owner and old advance rejection", MovementAccountingAndBarriers);
+                Case("Actual cardinal boundary crossings from declared exit fixtures", ActualCrossings);
+                Case("Western wilderness and southern forest material binding", GeographyMaterialBinding);
+                Case("Actual-moving deterministic seed scan", ActualSeedScan);
+                Case("Actual pickup replay, revisiting prevention and isolated disk save", PickupReplayAndDuplicatePrevention);
+                Case("Raw schema 4 manual position and pickup corruption rejection", RawManualEnvelope);
+                Case("Genuine legacy version 23 checkpoint without manualMap", GenuineLegacy23WithoutMap);
+                Case("Declared manual encounter threat and frozen battle replay", FrozenBattleReplay);
+                Case("Actual owner manual return and single-slot settlement", OwnerReturnAndSettlement);
+                Case("Declared manual faint, reload, common recovery and next planned rest", ManualFaintRecovery);
+                foreach (var result in cases) if (result.status == "PASS") report.passedCases++; else report.failedCases++;
+                report.status = report.failedCases == 0 ? "PASS" : "FAIL";
+            }
+            catch (Exception error) { report.status = "FAIL"; report.error = error.ToString(); Debug.LogException(error); }
+            finally
+            {
+                report.assertions = assertions; report.cases = cases;
+                report.maps = 27; report.undirectedLinks = 38;
+                report.naturalPickupSeed = naturalPickupSeed; report.naturalEncounterSeed = naturalEncounterSeed;
+                File.WriteAllText(Path.Combine(Output, "runner_result.json"), JsonUtility.ToJson(report, true));
+                EditorApplication.Exit(report.status == "PASS" ? 0 : 1);
+            }
+        }
+    }
+}
+#endif

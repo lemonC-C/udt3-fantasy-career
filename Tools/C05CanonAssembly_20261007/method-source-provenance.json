@@ -1,0 +1,90 @@
+[
+  {
+    "node": "N_C05_MESSENGER_EXECUTE_T",
+    "source": "https://app.notion.com/p/3f05072731a78110815dce64adc8bbc0?pvs=204",
+    "approvedFields": {
+      "Immediate Action": "플레이어가 각 짐 표시에 확인됨 / 확인 전 / 모름을 같은 위치·형식으로 적는다.",
+      "Execution": "배송지 이름 표시 → 확인 근거 한 줄 → 아직 모르는 부분 별도 표시 → 운송자에게 묶음째 인계.",
+      "Response": "운송자가 한 짐을 들어 올리며 “이건 목적지는 확인됐고, 받는 사람만 현장에서 다시 보는 거지?”라고 되짚는다.",
+      "Basic Success": "운송자는 확인된 배송지와 미확인 범위를 섞지 않고 이해한다.",
+      "Residue": "모든 짐에 같은 구조의 작은 인계표가 붙는다."
+    }
+  },
+  {
+    "node": "N_C05_MESSENGER_EXECUTE_F",
+    "source": "https://app.notion.com/p/3f05072731a78110815dce64adc8bbc0?pvs=204",
+    "approvedFields": {
+      "Immediate Action": "플레이어가 첫 수레의 적재 순서를 보고 그 수레에 필요한 목적지·주의점부터 꺼낸다.",
+      "Execution": "첫 적재 묶음 정보 → 경로상 주의점 → 남은 미확인 범위 → 다음 수레 정보 순으로 전달.",
+      "Response": "운송자가 “그럼 이 둘은 먼저 싣고, 이건 확인될 때까지 남기는 거네.”라고 판단을 되짚는다.",
+      "Basic Success": "A와 동일한 사실 총량과 정확도로 인계 완료.",
+      "Guard": "B가 ‘더 친절한 설명’으로 우위가 되지 않는다."
+    }
+  },
+  {
+    "node": "N_C05_TRADER_EXECUTE_E",
+    "source": "https://app.notion.com/p/3f05072731a78110815dce64adc8bbc0?pvs=204",
+    "approvedFields": {
+      "Immediate Action": "플레이어가 첫 출고 묶음을 가운데 놓고 세 사람에게 필요한 수량·받는 시점·실을 수 있는 양을 바로 확인한다.",
+      "Execution": "수량 조정 → 적재 가능량 확인 → 수령 시점 확인 → 현장에서 묶음 확정.",
+      "Response": "운송자가 “이 정도면 한 번에 갈 수 있어.”라고 운송 조건만 확인한다.",
+      "Basic Success": "약속·수량·재고가 맞는 실제 출고 묶음이 완성된다.",
+      "Residue": "확정된 묶음 옆에 세 조건이 한 번에 체크된다."
+    }
+  },
+  {
+    "node": "N_C05_TRADER_EXECUTE_I",
+    "source": "https://app.notion.com/p/3f05072731a78110815dce64adc8bbc0?pvs=204",
+    "approvedFields": {
+      "Immediate Action": "플레이어가 약속·수량·재고를 표에 맞춰 첫 출고안을 끝까지 작성한다.",
+      "Execution": "가능한 수량 계산 → 묶음 구성 → 남은 미확인 수령 시점만 당사자에게 질문 → 출고안 확정.",
+      "Response": "받는 사람이 “그 시간만 맞으면 이 수량으로 괜찮아요.”라고 빈칸만 채운다.",
+      "Basic Success": "A와 동일.",
+      "Guard": "I가 사람 확인을 생략하는 방식으로 보이지 않는다."
+    }
+  },
+  {
+    "node": "N_C05_PROPHET_EXECUTE_S",
+    "source": "https://app.notion.com/p/3f05072731a78110815dce64adc8bbc0?pvs=204",
+    "approvedFields": {
+      "Immediate Action": "플레이어가 라벨들을 한 줄로 놓고 지워진 자리의 높이·폭·남은 자국을 각각 표시한다.",
+      "Execution": "첫 라벨 확인 → 두 번째와 직접 비교 → 짐 종류 기록 → 서로 다른 항목을 따로 남김.",
+      "Response": "주변 기록 담당자가 “같아 보이는 것도 있고, 전혀 다른 것도 있네.”라고 현재 상태만 확인한다.",
+      "Basic Success": "다음으로 더 확인하거나 격리할 짐 범위가 좁아진다.",
+      "Residue": "라벨별 차이가 보이는 비교표가 남는다."
+    }
+  },
+  {
+    "node": "N_C05_PROPHET_EXECUTE_N",
+    "source": "https://app.notion.com/p/3f05072731a78110815dce64adc8bbc0?pvs=204",
+    "approvedFields": {
+      "Immediate Action": "플레이어가 라벨의 지워진 부분과 짐 이동 순서를 함께 놓는다.",
+      "Execution": "반복되는 위치 묶기 → 같은 이동 구간 표시 → 예외 라벨 분리 → 다음 확인 범위 정리.",
+      "Response": "기록 담당자가 “이 구간을 지난 짐부터 다시 보면 되겠네.”라고 확인 범위만 되짚는다.",
+      "Basic Success": "A와 동일.",
+      "Guard": "범인·의도·‘지우는 자’를 추론하거나 공개하지 않는다."
+    }
+  },
+  {
+    "node": "N_C05_LEADER_EXECUTE_T",
+    "source": "https://app.notion.com/p/3f05072731a78110815dce64adc8bbc0?pvs=204",
+    "approvedFields": {
+      "Immediate Action": "플레이어가 멈춰 선 짐이 어느 단계에서 막혔는지 먼저 짚는다.",
+      "Execution": "확인 담당 보강 → 분류 대기 줄 정리 → 운송 인계 위치 지정.",
+      "Response": "한 작업자가 “확인 끝난 것만 이쪽으로 넘기면 되는 거죠?”라고 흐름을 확인한다.",
+      "Basic Success": "세 단계가 서로 덮어쓰지 않고 차례로 이어진다.",
+      "Residue": "짐이 단계별 대기 위치로 분리된다."
+    }
+  },
+  {
+    "node": "N_C05_LEADER_EXECUTE_F",
+    "source": "https://app.notion.com/p/3f05072731a78110815dce64adc8bbc0?pvs=204",
+    "approvedFields": {
+      "Immediate Action": "플레이어가 누가 어떤 짐의 확인 과정을 이미 알고 있는지 먼저 확인한다.",
+      "Execution": "확인 이력을 아는 사람은 분류까지 이어 맡김 → 운송 담당에게 직접 인계 → 빈 역할만 다른 사람으로 채움.",
+      "Response": "담당자가 “내가 이 묶음은 끝까지 넘길게.”라고 연결을 확인한다.",
+      "Basic Success": "A와 동일.",
+      "Guard": "사람 사정을 봐주는 ‘착한 선택’이 아니라 정보·책임 연속성 기준."
+    }
+  }
+]

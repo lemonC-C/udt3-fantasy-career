@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_STOREKEEPER_STAGE0_ROUTINE_C",
+  "npcId": "NPC_STOREKEEPER",
+  "activityId": "ACT_VISIT_STOREKEEPER",
+  "openingNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_C_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_STOREKEEPER_FIRST_VISIT",
+  "situationTitle": "있는 것과 꺼낼 것",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n주민이 물건을 받아 나간 뒤 요안나가 표를 바꾼다.\n많아 보여도 약속된 몫을 빼면 다르지.\n지금 꺼낼 수 있는 걸 따로 봐야 해.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_C_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "주민이 물건을 받아 나간 뒤 요안나가 표를 바꾼다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "많아 보여도 약속된 몫을 빼면 다르지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "지금 꺼낼 수 있는 걸 따로 봐야 해."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_C_CHOICE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_C_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_STOREKEEPER_STAGE0_ROUTINE_C_OPTION_01",
+          "text": "필요할 때 남아 있어야겠네요.",
+          "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_C_REPLY_01"
+        },
+        {
+          "choiceId": "CH_STOREKEEPER_STAGE0_ROUTINE_C_OPTION_02",
+          "text": "수량은 매번 전부 세세요?",
+          "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_C_REPLY_02"
+        },
+        {
+          "choiceId": "CH_STOREKEEPER_STAGE0_ROUTINE_C_OPTION_03",
+          "text": "사람들 요청도 잘 기억하시네요.",
+          "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_C_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_C_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "필요할 때 남아 있어야겠네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "응. 그래서 숫자보다 약속을 먼저 보는 날도 있어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "그것도 변하면 다시 확인하고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_C_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "수량은 매번 전부 세세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "움직인 것부터 맞춰."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "전부 처음부터 세면 내 손에서 길이 막히겠지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_C_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "사람들 요청도 잘 기억하시네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "언제 쓰는 물건인지 듣다 보면 사람도 기억나."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_STOREKEEPER",
+          "speakerLabel": "요안나",
+          "text": "그래서 언제 필요하냐는 걸 꼭 물어봐."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_STOREKEEPER_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_STOREKEEPER_STAGE0_ROUTINE_C_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "요안나가 출고 표식을 정리한다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "JOANNA-S0C",
+    "sourceTextSha256": "bc2589969d8dc873e6f8960fc0d71ed3f15fd884aea9caf85336acd147a2d32b",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

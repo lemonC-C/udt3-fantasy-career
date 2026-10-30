@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "G2.C01_writer_runtime_semantic_review.v1",
+  "scope": "읽기 전용 코드·원고·projection 교차 검수. Unity 화면과 실제 실행은 아직 검수하지 않음.",
+  "sourceSha256": "3027aabb5553a7b6219b74105df4d9ec68a0a763f88bbc3ba394b6dd99dfd09d",
+  "snapshots": [
+    {
+      "file": "C01ReworkPlayTest.cs",
+      "sha256": "fcb86375e20edb0eda60bceba38f46c0038119e14d5a68eb0cfd085cfdcf4360"
+    },
+    {
+      "file": "C01ReworkSession.cs",
+      "sha256": "8e787b237b6b2d31ab41216fc47b682cee0b8f22bd63c86cf6c24618713a926a"
+    },
+    {
+      "file": "C01ReworkSaveStore.cs",
+      "sha256": "74298390d6e69b2e581fdfdb2e888c521c542b157d043a1f5848e7bfe142ae07"
+    }
+  ],
+  "checks": [
+    {
+      "id": "MAIN_CART_STAYS",
+      "result": "PASS_STATIC",
+      "evidence": "주요 수레는DrawCart(980,285,false,false) 고정, 수레길 재개 상태로 이동하지 않음."
+    },
+    {
+      "id": "RESUME_NO_FLOOD_DOWNGRADE",
+      "result": "PASS_STATIC",
+      "evidence": "재개는 performedBeatIds 순서로visual재구성. O06만FLOOD를추가하고 WATER_FLOW는뒤에서 누적되므로 복구 뒤 다시 넘침으로 강등하지 않음."
+    },
+    {
+      "id": "A_LEVEL_DISTINCTION",
+      "result": "PASS_STATIC_WITH_RENDER_CHECK_PENDING",
+      "evidence": "BASE표시된굵은가지유지, BASIC굵은가지제거, DEEP기존수문핸들작동태그. 명령어를 대사로 읽히지 않음."
+    },
+    {
+      "id": "B_SCOPE",
+      "result": "PASS_STATIC_WITH_RENDER_CHECK_PENDING",
+      "evidence": "SUPPORT_SET와BANK_MARKED는기본, SUPPORT_STONE는수호BASIC에만있다. 최신UI는큰돌하나만표시한다."
+    },
+    {
+      "id": "C_SCOPE",
+      "result": "PASS_STATIC_WITH_RENDER_CHECK_PENDING",
+      "evidence": "큰수레는정차하며첫밧줄표시와씨앗손수레완료이동을구별한다. 최신UI는CARGO_SENT뒤에만작은수레를이동시킨다."
+    },
+    {
+      "id": "D_NO_UNSAFE_CORRECTION",
+      "result": "PASS_STATIC_WITH_RENDER_CHECK_PENDING",
+      "evidence": "대사와SECOND_CART_ARRIVED표시가같은새도착을반영한다. 첫정지실수나안전등급차이를주지않는다."
+    },
+    {
+      "id": "HANDOFF_NOT_PLAYER_CREDIT",
+      "result": "PASS_STATIC",
+      "evidence": "Session.PerformCurrentBeat는Outcome첫beat에서만actualActions와actualDepth설정. Handoff에는그대입없음. UIvisual신호는State.actualActions를변경하지않음."
+    },
+    {
+      "id": "STAT_SNAPSHOT",
+      "result": "PASS_STATIC",
+      "evidence": "ChooseMethod에서craft/staminaSnapshot동결. 이후PickOutcome는동결값과allowBasic/allowDeep만사용. 높은능력이어도사용허용없으면낮은실제결과."
+    },
+    {
+      "id": "NAME_SCOPE",
+      "result": "PASS_STATIC",
+      "evidence": "initialNameKnown으로원고분기를고정. NAME_A02대사의짧은Perform만으로는인지되지않고실제대사완료확인Advance뒤에만npcNameKnown. Validate는소개index초과/후속phase로일관성을검증."
+    },
+    {
+      "id": "CALLBACK_ONCE",
+      "result": "PASS_STATIC",
+      "evidence": "이벤트완료뒤LifeReady에서만BeginLifeVisit. 실제역할/actualDepth로callback조회. prefix+선택된confirmed/fallback끝에1회소비receipt."
+    },
+    {
+      "id": "ISOLATED_SAVE",
+      "result": "PASS_STATIC",
+      "evidence": "Technical/CoreRework경로만허용. family/version/sourceHash/runtimeHash와stateSHA를검증. production RunState/기존코어/자원/관계세이브는읽거나변경하지않음."
+    }
+  ],
+  "findings": [
+    {
+      "id": "VIS_SECOND_ARRIVAL",
+      "priority": "P1",
+      "status": "RESOLVED_STATIC_PENDING_RENDER",
+      "location": "C01ReworkPlayTest.DrawFarm",
+      "issue": "D_P02의 새 수레 도착 신호를 시각 코드가 아직 사용하지 않아, 반응 조정의 원인이 그림에 나타나지 않는다.",
+      "source": "D_P02: 첫 수레는 이미 안전하게 정지, 뒤 수레가 새로 도착.",
+      "suggestion": "SECOND_CART_ARRIVED 뒤에만 추가 수레를 마른 대기 범위로 나타나게 한다. 첫 정지의 실수처럼 밀어내지 않는다.",
+      "resolution": "새 도착 신호 뒤 추가 수레를 표시한다."
+    },
+    {
+      "id": "VIS_ONE_SUPPORT_STONE",
+      "priority": "P1",
+      "status": "RESOLVED_STATIC_PENDING_RENDER",
+      "location": "C01ReworkPlayTest.DrawSupport",
+      "issue": "SUPPORT_STONE에서3개 돌을 그리지만 승인 원고와 실제 수행은 같은 약한 지점에 큰 들돌1개 추가다.",
+      "source": "B_BASIC01 / MOVE_LARGE_SUPPORT_STONE_TO_LOCAL_BASE",
+      "suggestion": "기존 작은 받침은 유지하고 큰 돌 한 개만 추가한다.",
+      "resolution": "큰 돌 하나만 그리며 기존 작은 받침은 유지한다."
+    },
+    {
+      "id": "VIS_FIRST_CARGO_NOT_SEED_CART",
+      "priority": "P1",
+      "status": "RESOLVED_STATIC_PENDING_RENDER",
+      "location": "C01ReworkPlayTest.DrawFarm small handcart position",
+      "issue": "CARGO_FIRST_SENT는 첫 밧줄 전달인데 씨앗 손수레도 먼저 움직인다.",
+      "source": "C_P01은 밧줄 먼저, C_P02에서 널빤지/씨앗 전달 순서 확인, C_P03과C_BASE01에서 완료.",
+      "suggestion": "FIRST에는 첫 물자/밧줄만 대기 작업자로 움직이고 작은 손수레는 CARGO_SENT 뒤에 이동한다.",
+      "resolution": "첫 밧줄은 별도로 표시하고 작은 씨앗 손수레는CARGO_SENT뒤에만 이동한다."
+    },
+    {
+      "id": "VIS_QUEUE_BEFORE_ACTION",
+      "priority": "P2",
+      "status": "RESOLVED_STATIC_PENDING_RENDER",
+      "location": "C01ReworkPlayTest.DrawFarm",
+      "issue": "D책임 선택만으로 대기 표시와 안내판이 생겨 선택 전 포커스와 실제 표시 성과가 섞인다.",
+      "suggestion": "선택 위치 강조는 별도 포커스, 안내 표시는 실제 QUEUE_MARKED 뒤에만 그린다.",
+      "resolution": "최종 대기표시는 실제QUEUE_MARKED신호가 있을 때만 표시한다."
+    },
+    {
+      "id": "IDLE_REPEAT_PERFORM",
+      "priority": "P2",
+      "status": "RESOLVED_STATIC_PENDING_RENDER",
+      "location": "C01ReworkPlayTest.Update",
+      "issue": "이미 수행된 beat에도 매 프레임 Perform을 호출하고, Ready/Validate에서 전체catalog fingerprint 직렬화를 반복한다. 실측 성능 저하를 확인한 것은 아니다.",
+      "suggestion": "!Session.CanAdvance 같은 가벼운 조건으로 미수행 beat에 한 번만 Perform을 시도한다.",
+      "resolution": "미수행현재beat에만Perform을시도한다."
+    },
+    {
+      "id": "LIFE_RETURN_STONE_PROP",
+      "priority": "P2",
+      "status": "RESOLVED_STATIC_PENDING_RENDER",
+      "location": "C01ReworkPlayTest.DrawStable",
+      "issue": "수호 콜백은 실제depth와 후속확인 상태에 무관하게 돌2개를 그린다. BASE경로가 큰 돌을 옮긴 것처럼 보이지 않게 구별해야 한다.",
+      "suggestion": "BASE에는 통행/적재 준비, BASIC의 실제 돌 회수에는 해당1개 돌/확인 상태를 구별한다.",
+      "resolution": "수레장에 과거 큰 돌을 옮겨 놓은 그림을 없애고 오늘 사람이 설 자리를 확인하는 선으로 변경. 실제BASIC돌은원래길가에남아있다는원고와충돌하지않음."
+    },
+    {
+      "id": "JP_VISUAL_EXPLANATORY_POWER",
+      "priority": "P2",
+      "status": "PLAYTEST_REQUIRED",
+      "location": "C01ReworkPlayTest.DrawFarm Method visual",
+      "issue": "J의3점 순서 도식과P의움직이는 강조는 구별된다. 다만 실제 첫 행동 뒤 다음 범위 조정이 그림만으로 이해되는지는 아직 확인하지 않았다.",
+      "suggestion": "대표J/P 두 경로를 사용자에게 순서 설명 없이 보여 주고 무엇을 다르게 했는지 재진술 검토한다."
+    },
+    {
+      "id": "PLAYER_NAMEPLATE_SPACING",
+      "priority": "P2",
+      "status": "RESOLVED_STATIC_PENDING_RENDER",
+      "location": "DrawPerson player/Uriya near trader position",
+      "issue": "상인 플레이어659,309와우리야611,296의 이름표는폭152·높이27·높이차13이다. 실제 글자 겹침 가능성이 있으나 현재 스크린샷 확인 전이므로 발생을 단정하지 않는다.",
+      "suggestion": "기본이름과8자이상긴이름으로 실제 스크린샷을 보고 플레이어 이름표높이를 따로 두거나 발화중표시로 조정한다.",
+      "resolution": "발화중인인물만이름표를표시하고플레이어는선택창에서만추가표시. 따라서상인위치여러이름표의동시겹침을제거."
+    }
+  ],
+  "evidenceMeaning": "PASS_STATIC은코드상계약확인이며실행/시각/재미PASS가아님. Root의수정뒤해당함수와최신스크린샷을재검수해야한다.",
+  "mutations": "이 QA JSON만 작성. UI/Session/SaveStore/원고/production 자산 수정 없음.",
+  "status": "STATIC_SOURCE_SESSION_SAVE_SEMANTICS_PASS; ROOT_RENDERING_RULE_FIXES_VERIFIED; PLAYMODE_SCREENSHOT_PENDING",
+  "sessionRecheck": {
+    "firstPerformanceBeatIds": "A_J02,A_P02,B_J02,B_P02,C_J01,C_P01,D_J02,D_P01: 승인소스그대로",
+    "outcome": "첫actionbeatPerform뒤actualActions/depth;Handoff덧붙임없음",
+    "introduction": "NAME_A02 Perform뒤인지false;Advance뒤NAME_A03에서true",
+    "callback": "prefix또는마지막Perform만으로소비0;전체prefix+variant끝Advance에1회receipt",
+    "restore": "위커서/수행/완료상태를Validate와receipt로구별함",
+    "result": "PASS_STATIC;실행·화면감사는별도"
+  },
+  "remainingRenderingReview": [
+    "J/P의계획도식/반응강조가실제작업시작차이로읽히는지",
+    "최신UI실제글자맞춤·잘림·입력·저장재개",
+    "발화이름표는치환된이름이아닌raw speaker와player플래그로분리하여동명이인플레이어조건도확인"
+  ]
+}

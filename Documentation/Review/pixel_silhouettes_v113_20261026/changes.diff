@@ -1,0 +1,91 @@
+--- v112/Assets/_UDT3/Scripts/UI/ActivitySilhouetteVisuals.cs
++++ v113/Assets/_UDT3/Scripts/UI/ActivitySilhouetteVisuals.cs
+@@ -9,6 +9,7 @@
+     {
+         public const int Width = 384;
+         public const int Height = 216;
++        public const int PixelSize = 2;
+         private const string VisitKey = "ACT_VISIT_";
+         private static readonly HashSet<string> Activities = new HashSet<string>(StringComparer.Ordinal)
+         {
+@@ -46,10 +47,10 @@
+             var texture = new Texture2D(Width, Height, TextureFormat.RGBA32, false)
+             {
+                 name = "Activity silhouette · " + key + " · " + index,
+-                filterMode = FilterMode.Bilinear,
++                filterMode = FilterMode.Point,
+                 wrapMode = TextureWrapMode.Clamp
+             };
+-            texture.SetPixels32(canvas.Pixels);
++            texture.SetPixels32(PixelArtPixels(canvas));
+             texture.Apply(false, false);
+             return frames[index] = texture;
+         }
+@@ -71,9 +72,44 @@
+         private static readonly Color32 Accent = GameUiPalette.Blue;
+         private static Vector2 V(float x, float y) => new Vector2(x, y);
+ 
++        private static Color32[] PixelArtPixels(SilhouetteCanvas canvas)
++        {
++            var pixels = new Color32[Width * Height];
++            for (int y = 0; y < Height; y += PixelSize)
++            for (int x = 0; x < Width; x += PixelSize)
++            {
++                int ink = -1, accent = -1;
++                for (int dy = 0; dy < PixelSize; dy++)
++                for (int dx = 0; dx < PixelSize; dx++)
++                {
++                    int index = (y + dy) * Width + x + dx;
++                    Color32 sample = canvas.Pixels[index];
++                    byte opacity = canvas.NativeOpacity[index];
++                    if (opacity == 0 || sample.a * 2 < opacity) continue;
++                    bool blue = ColorDistance(sample, Accent) < ColorDistance(sample, Ink);
++                    // Keep small blue marks readable when a coarse cell also contains dark tools.
++                    if (blue) { if (accent < 0 || sample.a > canvas.Pixels[accent].a) accent = index; }
++                    else if (ink < 0 || sample.a > canvas.Pixels[ink].a) ink = index;
++                }
++                int chosen = accent >= 0 ? accent : ink;
++                Color32 color = chosen < 0 ? new Color32() : accent >= 0 ? Accent : Ink;
++                if (chosen >= 0) color.a = canvas.NativeOpacity[chosen];
++                for (int dy = 0; dy < PixelSize; dy++)
++                for (int dx = 0; dx < PixelSize; dx++)
++                    pixels[(y + dy) * Width + x + dx] = color;
++            }
++            return pixels;
++        }
++
++        private static int ColorDistance(Color32 a, Color32 b)
++        {
++            int r = a.r - b.r, g = a.g - b.g, blue = a.b - b.b;
++            return r * r + g * g + blue * blue;
++        }
++
+         private static void Draw(SilhouetteCanvas c, string id, bool alternate)
+         {
+-            c.Line(V(46, 22), V(338, 22), 1, new Color32(Ink.r, Ink.g, Ink.b, 38));
++            c.Line(V(46, 23), V(338, 23), 1, new Color32(Ink.r, Ink.g, Ink.b, 38));
+             switch (id)
+             {
+                 case "ACT_TRAIN_SELF_STAMINA_BASIC": BodyTraining(c, alternate); break;
+@@ -507,6 +543,7 @@
+         private sealed class SilhouetteCanvas
+         {
+             public readonly Color32[] Pixels = new Color32[Width * Height];
++            public readonly byte[] NativeOpacity = new byte[Width * Height];
+             private const float SceneScale = .84f;
+             // Compress figures and props together so every hand still meets its tool.
+             private static Vector2 ScenePoint(Vector2 point) => V(Width * .5f + (point.x - Width * .5f) * SceneScale,
+@@ -521,11 +558,13 @@
+                 // A silhouette is one filled shape; overlapping joints keep the same opacity.
+                 if (destination.r == color.r && destination.g == color.g && destination.b == color.b)
+                 {
++                    if (source >= previous) NativeOpacity[index] = color.a;
+                     Pixels[index] = new Color32(color.r, color.g, color.b,
+                         (byte)Mathf.RoundToInt(Mathf.Max(previous, source) * 255));
+                     return;
+                 }
+                 float carry = previous * (1 - source);
++                NativeOpacity[index] = (byte)Mathf.Max(NativeOpacity[index], color.a);
+                 Pixels[index] = new Color32((byte)Mathf.RoundToInt((color.r * source + destination.r * carry) / alpha),
+                     (byte)Mathf.RoundToInt((color.g * source + destination.g * carry) / alpha),
+                     (byte)Mathf.RoundToInt((color.b * source + destination.b * carry) / alpha), (byte)Mathf.RoundToInt(alpha * 255));

@@ -1,0 +1,9 @@
+v108 compact activity layout
+- Existing compact panel dimensions preserved: total width700, panel height238.
+- Heading: activity Nth day; left: title, description, actor image; right: cumulative XP, actual gold/affinity rewards and tuition cost.
+- Common footer restored: Next between activities, Continue after the plan. Enabled only after the day presentation and all existing state guards.
+- No actor image interaction; existing next-slot/plan checks and transition paths retained.
+- Paid receipt values are displayed; no additional reward grants or balance changes.
+- Read-only independent review found no actionable issues in footer routing, guards, reward lookup, and layout bounds.
+- Verification: Unity font bounds, existing day/range/XP audits, Windows release compilation.
+- Native screenshot and physical pointer interaction were not tested in this headless build session.

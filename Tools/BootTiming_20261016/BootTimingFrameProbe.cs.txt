@@ -1,0 +1,19 @@
+#if UNITY_EDITOR
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEditor;
+using UDT3.UI;
+[DefaultExecutionOrder(32000)]
+public sealed class BootTimingFrameProbe : MonoBehaviour {
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void Install(){if(!SessionState.GetBool("UDT3.BootTiming.active",false))return;var root=FlowSession.Get();if(root.GetComponent<BootTimingFrameProbe>()==null)root.gameObject.AddComponent<BootTimingFrameProbe>();}
+    void LateUpdate(){
+        var flow=Object.FindAnyObjectByType<FlowSceneController>();
+        if(flow==null||!flow.IsReady||flow.screen!=GameFlowScreen.Title||SessionState.GetBool("UDT3.BootTiming.titleLateFrame",false))return;
+        SessionState.SetBool("UDT3.BootTiming.titleLateFrame",true);
+        SessionState.SetFloat("UDT3.BootTiming.titleFirstAlpha",SceneFlowCurtain.Get().Alpha);
+        SessionState.SetBool("UDT3.BootTiming.titleRendered",true);
+        Debug.Log("[UDT3] TITLE FIRST FRAME | Alpha:"+SceneFlowCurtain.Get().Alpha+" | Step:"+flow.TransitionPlan.CurrentStep+" | Busy:"+flow.IsUiTransitioning);
+    }
+}
+#endif

@@ -1,0 +1,43 @@
+{
+  "title": "CURRENT v122 웹 경량화 — 540→174MB·Sites22 / 2026-10-29",
+  "body": "## 목적과 현재 상태\n커뮤니티 첫 테스트에서 지적된 약 500MB의 첫 로딩 부담을 줄였다. 별도 웹 복제본에서 개선하고 원본 게임 자료를 보존했다. 후보 C를 [공개 웹](https://udt3.happycurry1.chatgpt.site)에 Sites 버전22로 배포했다. 최종 배포 상태는 succeeded이며, 공개 브라우저 검증 결과는 아래 근거와 구분해 기록한다.\n\n## 용량과 변경 내용\n- WebGL 압축 빌드 묶음: 539,730,724 → 174,276,509바이트, 약 539.73 → 174.28MB. 365,454,215바이트, 67.7105% 감소. 이 수치는 실제 사용자별 로딩 시간이나 모든 브라우저 요청의 총량을 측정한 값은 아니다.\n- 후보 B의 약 137MB 빌드는 배경이 거칠게 보여 채택하지 않았다. 후보 C는 중요한 배경 9개의 기존 임포트 설정을 복원하고, 나머지 배경 26개의 축소와 이미지 64개의 압축을 유지했다.\n- 데모에서 사용하지 않는 탐방 자료 및 가을·겨울 생활 배경·음악의 참조를 웹 복제본에서 정리했다. 프롤로그의 겨울 자료, 봄·여름 생활 자료, C01, 초장 전투곡, NPC·기억카드는 보존했다. 필수 화면 씬 14개도 유지했다.\n- PNG 원본을 보존했다. WebP로 원본 파일 형식만 바꾸는 것으로 Unity WebGL의 실제 다운로드가 자동 감소하는 것은 아니므로, 이번 개선은 웹 임포트 설정과 빌드 포함 자료를 조정하는 방식으로 진행했다.\n\n## 확인한 내용\n- 원본 파일 3,520개 변경 없음.\n- 원고 380개 및 보호 미디어 참조 3,944개 보존 확인. 주요 실행 경로의 미디어·Resource 정적 점검 15개 통과.\n- 웹 단위 테스트 74개 통과. C 최종 빌드 오류0·경고0. 배포 전후 WebAssembly·framework는 기존 공개 v122와 바이트 동일하다. 기존 호스트, 한글 이름 입력 연결, 통계 참여 UI v20 및 기본 미참여 상태 유지.\n- 후보 C를 실제 브라우저에서 실행하여 타이틀, 프롤로그, 홈, 월드맵, 캐릭터 생성 화면의 한글 문자열 표시를 확인했다. 이 결과를 실제 한글 IME 조합 입력 전체 검증으로 확대하지 않는다.\n\n## 실제 진행 검수와 남은 확인 범위\n- 활동 결과·저장 이어하기 실제 검증 PASS: 온보딩 완료 후 방문·수련·혼자 쉬기2회 계획 네 칸을 등록·실행했다. 후람 방문 결과의 익명 일러스트, 친밀도0→4 게이지, 다음 버튼을 확인했다. 페이지 새로고침→타이틀 이어하기→자동 저장 선택으로 같은 결과 화면을 실제 복원했다.\n- C01 전체 진행, 마지막 전투, 회복·엔딩 실제 플레이 검증: 미실시. 해당 자료와 참조가 보존되었다는 정적 확인만 완료했다.\n- 공개 검증 PASS: 새 익명 브라우저에서 게임 실행·타이틀 렌더, 배포 manifest5ff5e8070c47066cff8360f8 일치, 네 파일의 길이·SHA256 일치, 통계 API401, 임시 업로드404, 통계 전송 시도0을 확인했다. manifest의174,276,509bytes와 별도로 공개 실행의 호스트·응답 헤더 포함 관측량은174,524,035bytes였다. 네트워크 환경별 로딩 시간 개선률을 측정한 결과로 확대하지 않는다.\n- 실제 음원 출력 동등성, 모든 활동 결과 변형, 모든 기존 사용자 저장, OS 한글 IME 조합 키 입력 전체는 이번 검수 범위가 아니다. 소유자 직접 플레이 승인과도 구분한다.\n\n## 유지한 결정과 다음 작업\n- 결과 이미지 애니메이션 적용은 계속 보류한다.\n- 이번 작업에는 장면별 분할 로딩·스트리밍이 포함되지 않았다. 첫 로딩은 여전히 하나의 WebGL 자료 묶음을 받는 구조다.\n- 후속 개선은 시작·프롤로그·생활·전투 자료를 나누어 필요한 시점에 받도록 하는 구조다. 이번 완료를 분할 로딩 구현 완료로 확대하지 않는다.\n- WebP 별도 전송·디코딩도 이 후속 단계에서 비교한다. [Unity6.6 형식 설명](https://docs.unity.com/en-us/engine/6000.6/manual/materials-and-shaders/textures/textures-getting-started/texture-compression-formats/fundamentals), [WebP 설명](https://developers.google.com/speed/webp).\n- Sites20의 첫 화면 통계 안내 제거·선택 참여/철회 동작, 신규 기본OFF·기존 동의 유지 정책은 그대로다. 테스트 중 통계 전송 시도는0이다.\n\n## 저장 식별 정보\nSites 저장 소스 버전: 22\n저장 소스 ID: 4702372187069303931a6d2bf74ac51a716e34cc\n선택 빌드 자산 버전: 5ff5e8070c47066cff8360f8\n게임 버전: v122 / 0.1.4-demo.rc5.v122\n기록 기준일: <date start=\"2026-10-29\"/> KST\n\n## 배포와 증거\n소스4702372187069303931a6d2bf74ac51a716e34cc를 먼저 저장소에 푸시한 뒤 동일 소스의 로컬 아카이브로 버전22를 저장·공개 배포했다. 공개 권한을 유지했다. 일시 업로드는 완료 후 코드에서 비활성화하고 임시 secret을 제거했다. 최종 실행 환경 revision19에는 기존 통계 소유자 해시 키만 유지한다.\n\nEvidence: `D:/unity/project/UDT3/Review/web_size_optimization_20261028`의 `size-comparison.json`, `build-third-report.json`, `selected-c-media-independent-review.json`, `runtime-media-readonly-verification.json`, `host-preservation-and-tests.json`, `upload-selected-report.json`, `browser-final-demo/findings.json`, `browser-final-demo/browser-verification.json`, `public-final/public-verification.json`.\n\n방문 결과 실제 화면은28, 저장 목록은31, 복원 결과는32번 캡처다. 30번은 파일명과 달리 타이틀이므로 저장 목록 증거로 쓰지 않는다. 로컬 대표검수의 총348,648,638bytes에는 의도한 새로고침 두 번이 포함되며 초기 다운로드로 사용하지 않는다.\n\n공개 검증기 보정: 첫 검사에서 임베디드 로더의 SHA256 ETag를 일반 파일의 X-Content-SHA256과 같게 가정했고, 다음 검사에서는 익명 /admin의 로그인 안내 HTML200을401로 가정했다. 실제 서버 계약에 맞게 수정한 뒤 별도 읽기 전용 재확인으로 PASS했다. 통계 데이터 API는 익명401이고 임시 업로드는404다. 해당 과정에서 제품 소스 수정은 필요하지 않았고 두 실행 모두 런타임 오류0이었다. 실패 영수증1·2와 최종 PASS를 모두 보존한다.\n\n이전 기준: <mention url=\"https://app.notion.com/p/4075072731a7814baa2ffa1ac4174abc\"/>. 이번 기록이 웹 용량·배포의 최신 상태이며, 이전 UI 수정·분할 설계 감사 이력은 보존한다.",
+  "source": {
+    "project_id": "appgprj_6ad61df39e388191bf77382df5839c03",
+    "checkout_path": "D:\\unity\\project\\UDT3\\Sites\\udt3-unity-demo-20261019",
+    "commit_sha": "4702372187069303931a6d2bf74ac51a716e34cc",
+    "archive": "D:/unity/project/UDT3/Review/web_size_optimization_20261028/sites-compact-final.tar.gz"
+  },
+  "version": {
+    "id": "appgprj_6ad61df39e388191bf77382df5839c03~appgver_f817d40b782c8191a0f2904135d52bf2",
+    "project_id": "appgprj_6ad61df39e388191bf77382df5839c03",
+    "version_number": 22,
+    "source": {
+      "commit_sha": "4702372187069303931a6d2bf74ac51a716e34cc"
+    },
+    "archive_storage": {
+      "archive_format": "tar",
+      "sediment_file_id": "file_0000000073bc8206ae5c7b80a03d52b4",
+      "content_hash": "sha256:344a8c213234948b008726c67a3aa138ef55d00404f99201d3f060c7003141f3",
+      "size_bytes": 798720,
+      "file_count": 4
+    },
+    "screenshot_url": null,
+    "deployment_id": null
+  },
+  "deployment": {
+    "id": "appgdep_6ae21949919081919476e9a7e832f025",
+    "project_id": "appgprj_6ad61df39e388191bf77382df5839c03",
+    "title": "내 판타지 직업은?",
+    "version_id": "appgprj_6ad61df39e388191bf77382df5839c03~appgver_f817d40b782c8191a0f2904135d52bf2",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://udt3.happycurry1.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "site---6ad61df39e388191bf77382df5839c03",
+    "failure_message": null,
+    "env_set_revision": 19,
+    "updated_at": "2026-10-28T15:48:47.086383+00:00"
+  },
+  "status": "PUBLIC_VERIFIED_NOTION_READBACK_PENDING"
+}

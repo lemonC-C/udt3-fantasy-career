@@ -1,0 +1,51 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEngine;
+using UDT3.Core;
+namespace UDT3.EditorTools {
+public static class DialogueAuthoringAudit {
+ static void Check(bool value, string message) { if (!value) throw new Exception(message); }
+ public static void Execute() {
+  try {
+   Check(Application.companyName == "UDT3_PrologueAudit", "Isolated project required");
+   int files=0, strings=0;
+   foreach(var path in Directory.GetFiles("Assets/_UDT3/Resources", "*.json", SearchOption.AllDirectories)) {
+    string json=File.ReadAllText(path); var tokens=DialogueManuscriptIO.Parse(json).Where(t=>DialogueManuscriptIO.Allowed(t.key)).ToArray();
+    Check(DialogueManuscriptIO.Patch(json,tokens.Select(t=>t.path).ToArray(),tokens.Select(t=>t.value).ToArray())==json,"No-op changed source: "+path);
+    files++; strings+=tokens.Length;
+   }
+   string sample="{\"nodeId\":\"N1\",\"text\":\"원문\",\"xp\":4,\"next\":\"N2\",\"lines\":[\"한 줄\"]}";
+   string edited=DialogueManuscriptIO.Patch(sample,new[]{"/text"},new[]{"수정 \"따옴표\"\\줄\n다음 😀"});
+   Check(edited.Contains("\"nodeId\":\"N1\"")&&edited.Contains("\"xp\":4")&&edited.Contains("\"next\":\"N2\""),"Rules changed");
+   Check(DialogueManuscriptIO.Parse(edited).Single(t=>t.path=="/text").value=="수정 \"따옴표\"\\줄\n다음 😀","Escaping");
+   bool rejected=false; try { DialogueManuscriptIO.Patch(sample,new[]{"/nodeId"},new[]{"N9"}); } catch(InvalidOperationException){rejected=true;} Check(rejected,"ID edit allowed");
+   var doc=ScriptableObject.CreateInstance<DialogueManuscriptDocument>();
+   var inspector=UnityEditor.Editor.CreateEditor(doc,typeof(DialogueManuscriptEditor));
+   var load=typeof(DialogueManuscriptEditor).GetMethod("Load",BindingFlags.NonPublic|BindingFlags.Instance);
+   var save=typeof(DialogueManuscriptEditor).GetMethod("Save",BindingFlags.NonPublic|BindingFlags.Instance);
+   string originalPath=Directory.GetFiles("Assets/_UDT3/Resources/RoutineDialogues","*.json")[0].Replace('\\','/');
+   string copyPath="Assets/_UDT3/Resources/AuthoringAuditCopy.json";
+   File.Copy(originalPath,copyPath,true);AssetDatabase.ImportAsset(copyPath);
+   load.Invoke(inspector,new object[]{AssetDatabase.LoadAssetAtPath<TextAsset>(copyPath)});
+   int index=doc.paths.FindIndex(p=>p.EndsWith("/text")); Check(index>=0,"No line");
+   string before=doc.edits[index]; Undo.RegisterCompleteObjectUndo(doc,"Audit undo"); doc.edits[index]="임시 변경";Undo.FlushUndoRecordObjects();Undo.PerformUndo();Check(doc.edits[index]==before,"Undo failed");
+   doc.edits[index]="저장 검증 문장"; save.Invoke(inspector,null);
+   var restored=RoutineDialogueDefinition.FromJson(File.ReadAllText(copyPath)); Check(restored!=null,"Runtime load");
+   Check(doc.edits[index]=="저장 검증 문장","Saved text missing");
+   File.AppendAllText(copyPath," ");doc.edits[index]="충돌";rejected=false;try{save.Invoke(inspector,null);}catch(TargetInvocationException e){rejected=e.InnerException.Message.Contains("외부");}Check(rejected,"Conflict not blocked");
+   AssetDatabase.DeleteAsset(copyPath);
+   string core="Assets/_UDT3/Data/CoreEvents/C05_Phase7.asset";
+   string coreCopy="Assets/_UDT3/Data/CoreEvents/AuthoringAuditCopy.asset";Check(AssetDatabase.CopyAsset(core,coreCopy),"Core copy");
+   var asset=AssetDatabase.LoadAssetAtPath<CoreEventDefinition>(coreCopy);string eventId=asset.EventId.Value;string node=asset.OpeningNodeId.Value;
+   load.Invoke(inspector,new object[]{asset});index=doc.paths.FindIndex(p=>p.EndsWith(".text"));Check(index>=0,"Core text missing");doc.edits[index]="코어 원고 수정";save.Invoke(inspector,null);
+   Check(asset.EventId.Value==eventId&&asset.OpeningNodeId.Value==node,"Core graph changed");Check(doc.edits[index]=="코어 원고 수정","Core save missing");AssetDatabase.DeleteAsset(coreCopy);
+   UnityEngine.Object.DestroyImmediate(inspector);UnityEngine.Object.DestroyImmediate(doc);
+   Debug.Log("DIALOGUE AUTHORING AUDIT PASS | JSON files="+files+" | allowed strings="+strings+" | LosslessNoOp | Escape | IDGuard | Undo | SaveReload | RuntimeParse | ExternalConflict | CoreSaveGraphPreserved");
+   EditorApplication.Exit(0);
+  }catch(Exception e){Debug.LogException(e);EditorApplication.Exit(1);}
+ }
+}
+}

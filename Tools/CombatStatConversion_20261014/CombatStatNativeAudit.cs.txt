@@ -1,0 +1,265 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.DebugTools;
+using UDT3.UI;
+namespace UDT3.EditorTools
+{
+    [InitializeOnLoad] public static class CombatFourMenuNativeAudit
+    {
+        private const string Key="UDT3.FourMenuNative.";
+        private static int phase,profile,kind,outcome,checks,captures,holdFrame;
+        private static double next,deadline;
+        private static int lastDraw;
+        private static SceneUiControl held;
+        private static PointerEventData pointer;
+        private static string folder,error="",saves;
+        private static bool entered;
+        private static MemoryCombatSession reservedSession;
+        static CombatFourMenuNativeAudit()
+        { if(SessionState.GetBool(Key+"Active",false))EditorApplication.delayCall+=Recover; }
+        public static void Execute()
+        {
+            RoutineDialogueAudit.RequireIsolated();
+            var args=Environment.GetCommandLineArgs();int index=Array.IndexOf(args,"-combatScreenshots");
+            Check(index>=0 && index+1<args.Length,"Screenshot folder required.");folder=args[index+1];
+            Check(Path.IsPathRooted(folder) && (!Directory.Exists(folder)||Directory.GetFileSystemEntries(folder).Length==0),"Fresh absolute screenshot folder required.");Directory.CreateDirectory(folder);
+            SessionState.SetString(Key+"Folder",folder);SessionState.SetBool(Key+"Active",true);
+            Recover(); MemoryCombatFourMenuPlayTestMenu.StartEight();
+        }
+        private static void Recover()
+        {
+            folder=SessionState.GetString(Key+"Folder","");deadline=EditorApplication.timeSinceStartup+360;
+            saves=Fingerprint();phase=profile=kind=outcome=checks=captures=0;lastDraw=-1;entered=false;
+            EditorApplication.update-=Tick;EditorApplication.update+=Tick;
+            Application.logMessageReceived-=Log;Application.logMessageReceived+=Log;
+        }
+        private static EditorWindow View()=>EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView"));
+        private static void Tick()
+        {
+            try
+            {
+                Check(error=="",error);Check(EditorApplication.timeSinceStartup<deadline,"Native audit deadline exceeded.");
+                if(EditorApplication.timeSinceStartup<next)return;
+                if(!EditorApplication.isPlaying)return;
+                Application.runInBackground=true;
+                var ui=UnityEngine.Object.FindAnyObjectByType<MemoryCombatPlayTest>();if(ui?.Session==null)return;
+                if(!entered)
+                { entered=true;ShowSize();next=EditorApplication.timeSinceStartup+.4;return; }
+                View().Repaint();EditorApplication.QueuePlayerLoopUpdate();
+                if(ui.DrawCount<=lastDraw+1)return;lastDraw=ui.DrawCount;next=EditorApplication.timeSinceStartup+.06;
+                Validate(ui);
+                switch(phase)
+                {
+                    case 0:
+                        Check(ui.HasEnemyImage,"Sprout missing.");
+                        if(ui.ShowingIntro)
+                        {
+                            Check(ui.StatSnapshot!=null && ui.StatSnapshot.StatValues.Count==9 && ui.Session.BaseValues.Execution==1 && ui.Session.BaseValues.Insight==1 && ui.Session.BaseValues.Connection==1 && ui.Session.InitialComposure==10,"Default Play did not capture canonical initial stats.");
+                            Click(ui.StartButtonRect,0);phase=100;return;
+                        }
+                        phase=100;return;
+                    case 100:
+                        Check(ui.LastPageLabels.Contains("실행 1") && ui.LastPageLabels.Contains("통찰 1") && ui.LastPageLabels.Contains("연결 1") && ui.LastPageLabels.Contains("10 / 10"),"Converted initial UI values absent.");
+                        if(!Capture("owner-stat-initial"))return;
+                        var actor=UDT3.State.PlayerState.CreateDebugInitialState();int first=0;
+                        foreach(var id in ui.StatSnapshot.StatValues.Keys)actor.SetStatValueForDebug(id,first++==0?15:16);
+                        ui.ConfigureForPlayerReview(MemoryCombatPrototype.Load().CreateEncounter(1014),1,actor);phase=101;return;
+                    case 101:
+                        Check(ui.Session.BaseValues.Execution==2 && ui.Session.BaseValues.Insight==2 && ui.Session.BaseValues.Connection==2 && ui.Session.InitialComposure==15 && ui.StatSnapshot!=null,"Axis half-up/composure floor UI wrong.");
+                        Check(ui.LastPageLabels.Contains("15 / 15"),"Fractional mean floored UI absent.");
+                        if(!Capture("owner-stat-fractional-mean-floor"))return;
+                        var cap=UDT3.State.PlayerState.CreateDebugInitialState();foreach(var id in ui.StatSnapshot.StatValues.Keys)cap.SetStatValueForDebug(id,100);
+                        ui.ConfigureForPlayerReview(MemoryCombatPrototype.Load().CreateEncounter(1014),1,cap);phase=102;return;
+                    case 102:
+                        Check(ui.LastPageLabels.Contains("실행 10") && ui.LastPageLabels.Contains("100 / 100"),"Cap stats/composure not shown.");
+                        var capLabel=UnityEngine.Object.FindObjectsByType<SceneUiControl>(FindObjectsSortMode.None).First(n=>n.label!=null&&n.label.text=="100 / 100"&&n.gameObject.activeInHierarchy);
+                        Check(capLabel.label.horizontalOverflow==UnityEngine.HorizontalWrapMode.Overflow && capLabel.label.preferredWidth<=capLabel.label.rectTransform.rect.width+1,"Cap resource label does not fit one line. Preferred:"+capLabel.label.preferredWidth+" Available:"+capLabel.label.rectTransform.rect.width+" Font:"+capLabel.label.fontSize+" Wrap:"+capLabel.label.horizontalOverflow);
+                        if(!Capture("owner-stat-cap"))return;phase=1;return;
+                    case 1:
+                        ui.ConfigureForAudit(MemoryCombatFourMenuRuleAudit.Fixture(0,new CombatVector(2,2,2),new CombatVector(3,1,3)));phase=2;return;
+                    case 2:
+                        Check(ui.LastPageLabels.Contains("실행 2") && ui.LastPageLabels.Contains("기억카드 (0장)"),"Four menus/value/count absent.");
+                        Check(!ui.ConfirmReviewPrimary(),"Unselected decision accepted.");if(!Capture("zero-actions"))return;
+                        Click(ui.MemoryMenuButtonRect,1);phase=3;return;
+                    case 3:
+                        Check(ui.MemoryMenuOpen && ui.RenderedCardCount==0 && ui.LastPageLabels.Contains("보유한 기억카드가 없습니다."),"Zero-card empty screen wrong.");
+                        Check(!ui.ConfirmReviewPrimary(),"Empty memory boosted.");if(!Capture("zero-memory-empty"))return;
+                        Click(ui.BackToActionsButtonRect,1);phase=4;return;
+                    case 4:
+                        Check(!ui.MemoryMenuOpen,"Back failed.");Click(ui.AxisButtonRects[0],1);phase=5;return;
+                    case 5:
+                        Check(ui.SelectedAxisIndex==0,"Touch axis selection failed.");Down(ui.ConfirmButtonRect,1);holdFrame=Time.frameCount;phase=6;return;
+                    case 6:
+                        Check(ui.Session.CompletedTurnCount==0,"Holding committed a turn.");
+                        Check(held.GetComponent<FlowButtonPressFeedback>().PressAmount>.9f,"Held visual feedback missing.");
+                        if(Time.frameCount-holdFrame<8)return;
+                        Release(true);phase=7;return;
+                    case 7:
+                        Check(ui.Session.CompletedTurnCount==1 && ui.Session.LastReceipt.CardIndex==-1 && ui.Session.Composure==29,"Cardless turn calculation wrong.");
+                        held.button.onClick.Invoke();Check(!ui.CommitDecision(ui.Session,0),"Duplicate committed again.");
+                        if(!Capture("zero-receipt"))return;Click(ui.AdvanceButtonRect,1);phase=8;return;
+                    case 8:
+                        Check(ui.Session.TurnIndex==1 && !ui.ResultPending && ui.PendingBoostCardIndex<0,"Next turn failed.");
+                        kind=1;phase=20;return;
+                    case 20:
+                        ui.ConfigureForAudit(MemoryCombatFourMenuRuleAudit.Fixture(kind,new CombatVector(2,2,2),new CombatVector(3,1,3)));Move(new Vector2(-900,-900));phase=21;return;
+                    case 21:
+                        Check(ui.LastPageLabels.Contains("기억카드 ("+kind+"장)"),"Memory count wrong.");
+                        Click(ui.AxisButtonRects[1],1);phase=22;return;
+                    case 22:
+                        Check(ui.SelectedAxisIndex==1,"Selected axis missing.");Click(ui.MemoryMenuButtonRect,1);phase=23;return;
+                    case 23:
+                        Check(ui.MemoryMenuOpen && ui.RenderedCardCount==kind && ui.LastCardRects.Count==kind && ui.CardTextFits,"Hand count/text wrong.");
+                        for(int i=0;i<kind;i++)Check(ui.LastPageLabels.Contains(ui.Session.Cards[i].Title),"Authored card title missing.");
+                        if(!Capture(kind+"-hand"))return;outcome=0;phase=24;return;
+                    case 24:
+                        Move(ui.LastCardRects[outcome].center);phase=25;return;
+                    case 25:
+                        Check(ui.HoveredCardIndex==outcome,"Hand hover strip wrong: "+outcome);
+                        var cardTitle=UnityEngine.Object.FindObjectsByType<SceneUiControl>(FindObjectsSortMode.None).FirstOrDefault(n=>n.kind=="Label" && n.label!=null && n.label.text==ui.Session.Cards[outcome].Title && n.gameObject.activeInHierarchy);
+                        Check(cardTitle!=null && cardTitle.transform.parent.GetComponent<SceneUiControl>()?.kind=="Panel", "Card title is not a foreground child of its visual panel.");
+                        var cardTitles=ui.Session.Cards.Select(c=>c.Title).ToArray();
+                        var foreground=UnityEngine.Object.FindObjectsByType<SceneUiControl>(FindObjectsSortMode.None).Where(n=>n.kind=="Label" && n.label!=null && cardTitles.Contains(n.label.text) && n.gameObject.activeInHierarchy).ToArray();
+                        Check(foreground.All(n=>n.transform.parent.GetSiblingIndex()<=cardTitle.transform.parent.GetSiblingIndex()),"Hovered card is not above the other cards.");
+                        if((outcome==0 || outcome==kind-1) && !Capture(kind+"-hover-"+outcome))return;
+                        outcome++;if(outcome<kind){phase=24;return;}
+                        Move(new Vector2(-900,-900));phase=26;return;
+                    case 26:
+                        Click(ui.LastCardRects[0],1);phase=27;return;
+                    case 27:
+                        Check(ui.SelectedCardIndex==0,"Touch card selection failed without hover.");if(!Capture(kind+"-selected"))return;
+                        Click(ui.ConfirmButtonRect,1);phase=28;return;
+                    case 28:
+                        reservedSession=ui.Session;
+                        Check(!ui.MemoryMenuOpen && ui.PendingBoostCardIndex==0 && ui.SelectedAxisIndex==1,"Boost return or prior axis retention wrong.");
+                        Check(!ui.Session.IsCardUsed(0) && ui.Session.CompletedTurnCount==0 && ui.Session.Composure==30 && ui.Session.EnemyVigor==30,"Boost spent early.");
+                        for(int a=0;a<3;a++)Check(ui.ReviewResponseValue((CombatAxis)a)==2+ui.Session.Cards[0].Values.Get((CombatAxis)a),"Boost vector missing.");
+                        if(!Capture(kind+"-boost-reserved"))return;Click(ui.MemoryMenuButtonRect,1);phase=29;return;
+                    case 29:
+                        Check(ui.MemoryMenuOpen && !ui.SelectCard(Math.Min(kind-1,1)) && !ui.ConfirmReviewPrimary(),"Second boost accepted.");Click(ui.BackToActionsButtonRect,1);phase=30;return;
+                    case 30:
+                        Click(ui.AxisButtonRects[2],1);phase=31;return;
+                    case 31:
+                        Check(ui.SelectedAxisIndex==2,"Post-boost axis change failed.");Down(ui.ConfirmButtonRect,1);holdFrame=Time.frameCount;phase=32;return;
+                    case 32:
+                        Check(ui.Session.CompletedTurnCount==0 && !ui.Session.IsCardUsed(0),"Holding spent reserved card.");if(Time.frameCount-holdFrame<8)return;
+                        Release(true);phase=33;return;
+                    case 33:
+                        Check(ui.Session.CompletedTurnCount==1 && ui.Session.IsCardUsed(0) && ui.Session.LastReceipt.PlayerAxis==CombatAxis.Connection && ui.Session.Composure==29,"Atomic boosted decision wrong.");
+                        Check(!ui.CommitDecision(ui.Session,0),"Duplicate decision accepted.");held.button.onClick.Invoke();
+                        if(!Capture(kind+"-receipt"))return;Click(ui.AdvanceButtonRect,1);phase=34;return;
+                    case 34:
+                        Check(ui.Session.CompletedTurnCount==1 && ui.PendingBoostCardIndex==-1 && ui.SelectedAxisIndex==-1 && ui.ReviewResponseValue(CombatAxis.Execution)==2,"Next-turn reset wrong.");
+                        Click(ui.MemoryMenuButtonRect,1);phase=35;return;
+                    case 35:
+                        Check(ui.Session.IsCardUsed(0) && !ui.SelectCard(0) && ui.LastPageLabels.Contains("사용한 기억"),"Used card enabled.");
+                        if(!Capture(kind+"-used-card"))return;Click(ui.BackToActionsButtonRect,1);phase=36;return;
+                    case 36:
+                        Check(ui.ChooseAxis(CombatAxis.Execution),"Axis after used-card list failed.");
+                        ui.OpenMemoryMenu();ui.ReturnToActions();
+                        Check(ui.SelectedAxisIndex==0,"Back discarded selected axis.");
+                        // Restart while held; obsolete controls/session must not commit the replacement.
+                        phase=37;return;
+                    case 37:
+                        Down(ui.ConfirmButtonRect,0);reservedSession=ui.Session;
+                        ui.ConfigureForAudit(MemoryCombatFourMenuRuleAudit.Fixture(kind,new CombatVector(2,2,2),new CombatVector(3,1,3)));phase=38;return;
+                    case 38:
+                        Check(ui.ChooseAxis(CombatAxis.Execution),"New source session cannot select its own axis.");
+                        Release(true);held.button.onClick.Invoke();
+                        Check(!ui.CommitDecision(reservedSession,1) && ui.Session.CompletedTurnCount==0 && ui.PendingBoostCardIndex==-1,"Held restart operated replacement.");phase=39;return;
+                    case 39:
+                        Check(ui.Session.CompletedTurnCount==0 && ui.SelectedAxisIndex==0,"Old native callback queued into replacement even after selecting a new axis.");
+                        held.button.onClick.Invoke();
+                        if(kind==1){kind=8;phase=20;return;}outcome=0;phase=50;return;
+                    case 50:
+                        int c=outcome==1?20:outcome==2?15:outcome==3?14:outcome==4?1:10;
+                        var bases=outcome==0?new CombatVector(4,4,4):new CombatVector(2,4,2);
+                        ui.ConfigureForAudit(MemoryCombatFourMenuRuleAudit.Fixture(0,bases,new CombatVector(3,1,3),c,outcome==0?20:10));phase=51;return;
+                    case 51:
+                        if(ui.Session.IsFinished){Check(ui.AdvanceTurn(),"Outcome confirmation failed.");phase=53;return;}
+                        Check(ui.ChooseAxis(outcome>0&&outcome<4&&ui.Session.TurnIndex==0?CombatAxis.Insight:CombatAxis.Execution),"Outcome axis failed.");
+                        Check(ui.CommitDecision(ui.Session,ui.Session.TurnIndex),"Outcome decision failed.");phase=52;return;
+                    case 52:
+                        if(!ui.Session.IsFinished)Check(ui.AdvanceTurn(),"Outcome advance failed.");phase=51;return;
+                    case 53:
+                        var expected=new[]{CombatOutcome.PerfectResolve,CombatOutcome.Resolve,CombatOutcome.Endure,CombatOutcome.Retreat,CombatOutcome.Faint};
+                        Check(ui.ShowingOutcome && ui.Session.Outcome==expected[outcome],"Native outcome wrong.");
+                        Check(ui.LastPageLabels.Any(x=>x.Contains("상대의 분배")) && ui.LastPageLabels.Contains("이번 행동 순서"),"Final disclosure missing.");
+                        if(!Capture("outcome-"+expected[outcome]))return;outcome++;
+                        if(outcome<5){phase=50;return;}
+                        phase=60;return;
+                    case 60:
+                        ui.ConfigureForAudit(MemoryCombatPrototype.Load().CreateEncounter(2026));Move(new Vector2(-900,-900));phase=61;return;
+                    case 61:
+                        if(!Capture("legacy-baseline"))return;
+                        ui.ConfigureForAudit(MemoryCombatReviewProfile.Load().Create(MemoryCombatPrototype.Load().CreateEncounter(2026),8));phase=62;return;
+                    case 62:
+                        if(!Capture("review-surroundings"))return;
+                        if(profile==0){profile=1;kind=0;ui.ConfigureForPlayerReview(MemoryCombatPrototype.Load().CreateEncounter(1014),8,UDT3.State.PlayerState.CreateDebugInitialState());phase=100;ShowSize();next=EditorApplication.timeSinceStartup+.5;return;}
+                        Finish(true,"");return;
+                }
+            }
+            catch(Exception e){Finish(false,e.ToString());}
+        }
+        private static void ShowSize()
+        { var view=View();view.position=profile==0?new Rect(80,60,1100,820):new Rect(80,60,800,501);view.Show();view.Focus();view.Repaint(); }
+        private static SceneUiControl Target(Rect rect)
+        {
+            var nodes=UnityEngine.Object.FindObjectsByType<SceneUiControl>(FindObjectsSortMode.None).Where(n=>n.button!=null && n.gameObject.activeInHierarchy).ToArray();
+            var node=nodes.Where(n=>Bounds(n).Contains(rect.center)).OrderBy(n=>Math.Abs(Bounds(n).width-rect.width)).FirstOrDefault();
+            Check(node!=null && node.button.IsInteractable(),"Native control absent/disabled at "+rect);return node;
+        }
+        private static Rect Bounds(SceneUiControl node)
+        { var a=new Vector3[4];node.GetComponent<RectTransform>().GetWorldCorners(a);return new Rect(a[0].x,Screen.height-a[1].y,a[2].x-a[0].x,a[1].y-a[0].y); }
+        private static void Down(Rect rect,int id)
+        {
+            held=Target(rect);pointer=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left,pointerId=id,position=new Vector2(rect.center.x,Screen.height-rect.center.y)};
+            ExecuteEvents.Execute(held.gameObject,pointer,ExecuteEvents.pointerEnterHandler);ExecuteEvents.Execute(held.gameObject,pointer,ExecuteEvents.pointerDownHandler);
+        }
+        private static void Release(bool click)
+        {
+            Check(held!=null,"Held target missing.");ExecuteEvents.Execute(held.gameObject,pointer,ExecuteEvents.pointerUpHandler);
+            if(click)ExecuteEvents.Execute(held.gameObject,pointer,ExecuteEvents.pointerClickHandler);
+        }
+        private static void Click(Rect rect,int id){Down(rect,id);Release(true);}
+        private static void Move(Vector2 point)
+        {
+            var mouse=UnityEngine.InputSystem.Mouse.current??UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Mouse>();
+            UnityEngine.InputSystem.InputSystem.QueueStateEvent(mouse,new UnityEngine.InputSystem.LowLevel.MouseState{position=new Vector2(point.x,Screen.height-point.y)});UnityEngine.InputSystem.InputSystem.Update();
+        }
+        private static void Validate(MemoryCombatPlayTest ui)
+        {
+            Check(ui.PresentationTextFits,"Native text clipped at phase "+phase);
+            foreach(var r in ui.LastEssentialUiRects)Check(r.xMin>=-1&&r.yMin>=-1&&r.xMax<=Screen.width+1&&r.yMax<=Screen.height+1,"Native UI outside viewport: "+r);
+            if(!ui.ShowingOutcome)Check(!ui.LastPageLabels.Any(x=>x.Contains("상대의 분배")),"Hidden axes leaked.");
+        }
+        private static bool Capture(string label)
+        {
+            string name="profile"+profile+"-"+label;string path=Path.Combine(folder,name+".png");
+            if(SessionState.GetString(Key+"Capture","")!=name){SessionState.SetString(Key+"Capture",name);ScreenCapture.CaptureScreenshot(path);return false;}
+            if(!File.Exists(path))return false;var bytes=File.ReadAllBytes(path);if(bytes.Length<100||bytes[bytes.Length-8]!=73)return false;captures++;return true;
+        }
+        private static string Fingerprint()
+        { if(!Directory.Exists(Application.persistentDataPath))return "ABSENT";var s=new StringBuilder();foreach(var file in Directory.GetFiles(Application.persistentDataPath,"*",SearchOption.AllDirectories).OrderBy(x=>x))using(var sha=SHA256.Create())s.Append(file).Append(Convert.ToBase64String(sha.ComputeHash(File.ReadAllBytes(file))));return s.ToString(); }
+        private static void Log(string text,string stack,LogType type){if(type==LogType.Error||type==LogType.Exception||type==LogType.Assert)error=text;}
+        private static void Check(bool yes,string why){checks++;if(!yes)throw new InvalidOperationException(why);}
+        private static void Finish(bool okay,string reason)
+        {
+            SessionState.SetBool(Key+"Active",false);EditorApplication.update-=Tick;Application.logMessageReceived-=Log;
+            if(saves!=Fingerprint()){okay=false;reason+=" Audit saves changed.";}
+            if(okay)Debug.Log("[UDT3] COMBAT STAT NATIVE AUDIT PASS | Checks:"+checks+" | Screenshots:"+captures+" | Layouts:1100x799,800x480 | Cards:0,1,8 | PointerClick:MouseAndTouchId | Hold:PASS | HoverAllCards:PASS | AtomicBoostDecision:PASS | StaleHeldRestart:PASS | Outcomes:5x2 | OwnerStatInitialFractionalAndCap:PASS | AxisRounding:HALF_UP | ComposureRounding:FLOOR | Saves:UNCHANGED");
+            else Debug.LogError("[UDT3] COMBAT STAT NATIVE AUDIT FAIL | Phase:"+phase+" | Profile:"+profile+" | Cards:"+kind+" | "+reason);
+            EditorApplication.Exit(okay?0:1);
+        }
+    }
+}
+#endif

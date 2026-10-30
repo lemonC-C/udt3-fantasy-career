@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "C01_REWARD_CONTRACT_REVIEW_V1",
+  "date": "2026-10-18",
+  "status": "READ_ONLY_POLICY_RECONCILIATION_AND_NEXT_EXPERIMENT_PROPOSAL",
+  "scope": "과거 보상 정본·후보와 G1 및 이번 입력 비교의 경계를 대조한다. 새 금액·XP·Trust·카드 수치나 대사·코드·정책을 확정 적용하지 않는다.",
+  "progress": {"productionPercent": 27, "approvalPercent": 21, "addedPoints": 0},
+  "sources": [
+    {"id": "PHASE5", "path": "N:/개인/0게임개발/UDT3/tmp/pdfs/coreevents_20261017/full_production_canon_20261005_extracted.txt", "locator": "물리165~166쪽; line6023 이후", "status": "당시 승인·잠금 정본"},
+    {"id": "REWARD_DECK", "path": "N:/개인/0게임개발/UDT3/tmp/core_flow_review_20261017/authority/3d65072731a781e69581ce354e7bae2b.txt", "url": "https://app.notion.com/p/3d65072731a781e69581ce354e7bae2b", "locator": "2026-10-06 CURRENT REWARD OVERRIDE; 보상 가치7종; 죽은 보상 금지", "status": "로컬 Notion 사본. 최신 원격 상태는 부모 작업이 별도 확인"},
+    {"id": "GROWTH_REVIEW", "path": "N:/개인/0게임개발/UDT3/tmp/core_flow_review_20261017/authority/3f85072731a78112a184c2795356de54.txt", "url": "https://app.notion.com/p/3f85072731a78112a184c2795356de54", "locator": "section5; lines68~72", "status": "10/14 Core 종료XP·생활 반환 REVIEW"},
+    {"id": "G1", "path": "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/game_blueprint.json", "locator": "rewardContract; abilityContract; C01GrowthReachability", "status": "승인 G1 구조와 남은 수급 검토를 분리"},
+    {"id": "CURRENT_COMPARISON", "path": "N:/개인/0게임개발/UDT3/output/core_event_rework/C01_Ability_20261018/comparison_contract.json", "locator": "noChanges; limits; completion", "status": "사용자 비교 대기; 정본/Unity 아님"}
+  ],
+  "policyReconciliation": [
+    {"policy": "NONE18", "authority": "PHASE5", "fact": "18개 Core마다 Gold·아이템·Access·보상 선택상자를 의무 지급하지 않는다. ADD_REWARD 기본0. Stat/Deep으로 더 큰 외재적Reward0. 자동 카드와Trust0.", "doesNotMean": "현장 결과·성과·이름·기억·생활 반응이 없어도 된다는 뜻이 아니며 전체 생활 활동의 정상 경제 정산을 없애는 정책도 아니다."},
+    {"policy": "Reward Deck", "authority": "REWARD_DECK", "fact": "EventOwner가 실제 제공할 수 있는 생활·Optional·관계·특정 사건의 보상 후보 시스템이다. 2026-10-06 override로 전 Core 공통 보상 규칙이 아님을 명시했다.", "candidates": ["Currency", "Tool/Consumable", "Access", "Opportunity", "Knowledge", "Credit/Promise", "Persistent Utility"], "reuseContract": "비Gold 보상은 획득 뒤1~2개월 안에 실제 사용 가능성이 높은 장면을 두고 핵심 보상은 사용처2개 후보와 대체 사용처를 정의한다.", "undecided": "지급량·개별 Core 적용·실습의 활동 슬롯 소비 등은 확정하지 않는다."},
+    {"policy": "Basic/Deep의 성장 반환", "authority": "PHASE5", "fact": "능력 없이 기본 책임이 완결된다. 능력을 실제 쓰면 가지 제거·기존 수문 반복 개폐·추가 돌 받침 등 산물의 기능이 달라진다.", "separation": "성능과 반복 사용성의 풍부함은 육성 보람이다. 이것을 더 큰 Gold/XP/Trust·인간 가치·직업 추가 점수로 자동 환산하지 않는다."},
+    {"policy": "Core 종료XP 후보", "authority": "GROWTH_REVIEW", "fact": "사용자가 중요한Core 뒤 생활XP/보상도 좋지 않겠느냐고 질문했고 실제 수행 행동의 소량XP + 다음 생활 NPC반응/Opportunity를 논의했다.", "status": "당시 REVIEW. 공통XP·아이템·Gold·상자 자동지급은 미승인. 높은Basic/Deep 전용 큰XP는 성장 격차 위험을 검토해야 한다."},
+    {"policy": "G1 C01 비교 시범", "authority": "G1", "fact": "즉시 변화·역할/방법/실제 숙련 반응·후속 생활 흔적을 우선한다. C01 새 자동 지급0은 비교 시범이며 전체 보상 정책의 영구 확정이 아니다.", "undecided": "완료XP/기술실습XP의 목적, 공통지급/무공통, 품삯, 도구·사용권, Trust의 실제 맡김과약속, 카드경제를 별도로 검토한다."},
+    {"policy": "이번 자동/직접 입력 비교", "authority": "CURRENT_COMPARISON", "fact": "AUTO/DIRECT 및 USE/SKIP에 새 XP/Gold/Trust/카드0을 유지한다. 능력 버튼은 기존 책임/방법 각1회 증거를 늘리지 않는다.", "reason": "먼저 입력과 성취 귀속을 비교한다. DIRECT에만 보상을 붙이면 입력 선호와 보상 선호가 섞인다.", "doesNotMean": "미래 보상 지급을 반대하거나 무보상 출시를 확정한 것이 아니다."}
+  ],
+  "trainingToPayoffChain": {
+    "chain": "실제 생활에서 준비·훈련 → 고정된 능력 자격 → 선택한 책임 안에서 실제 사용 → 눈에 보이는 산물 변화 → 실제 본 사람의 반응과 이름/기억 → 향후 보상·기회가 있다면 인과와 사용처",
+    "proofRequirements": [
+      "훈련과 생활XP 출처는 실제 완료 활동으로 확인한다. 수치 주입은 이 증거가 아니다.",
+      "능력 상한과 actualMastery를 구분한다. 고능력 SKIP 또는 실행 중단은 과거 상위 결과를 만들지 않는다.",
+      "재주28 USE는 가지 제거 후 핀 정렬과 개폐를 실제로 완료한 범위만 회수한다.",
+      "기본 성공도 물·통행·짐·전달 중 맡은 몫을 완결한다. 추가 숙련이 없다는 이유로 이름·존중을 차단하지 않는다.",
+      "직접 사용과 자동 수행이 같은 실제 행동을 마쳤다면 후속 보상 자격도 동일해야 한다. 입력 방식 자체는 지급 원인이 아니다."
+    ]
+  },
+  "threePayoffLayers": [
+    {
+      "layer": 1,
+      "name": "지금의 성취",
+      "requiredForC01Demo": true,
+      "content": "선택한 책임의 물건·공간 변화, 실제 사용한 숙련의 구체 차이, 가이오가 실제 본 기여와 이름 인지.",
+      "existingExamples": ["A: 흐름 회복/굵은 가지 제거/기존 수문 개폐", "B: 작은 받침과 표시/추가 들돌", "C: 필요한 짐이 작은 손수레로 움직임", "D: 뒤 수레는 기다리고 보행은 안쪽으로 이동"],
+      "noNewPolicy": "새 재화나 대사를 만들지 않고 원문·연출의 현재 성과로 검토한다."
+    },
+    {
+      "layer": 2,
+      "name": "생활에서 돌아오는 변화",
+      "requiredForFullCampaign": true,
+      "content": "다음 합당한 관련 만남에서 실제 역할/깊이의 기억과 가이오의 준비 행동을 회수한다. 필요하면 제공 가능한 도구·권리·초대의 인과적 후보를 별도 설계한다.",
+      "existingCallbackReuse": {"A": "출발 전 물목 확인; 실제 확인된 가지·수문 상태만 언급", "B": "짐 싣기 전 사람 설 자리·약한 길가 확인", "C": "짐을 작은 묶음으로 미리 나눔; 씨앗 도착은 확인된 경우만", "D": "출발 전에 길 사정을 다음 운전자에게 전함"},
+      "conditions": "C01완료·실제역할/깊이일치·미소비·NPC인지·후속정비/도착확인을 구분하고 미확인은 기존 대안을 쓴다.",
+      "demoLimit": "C01 뒤 전투·종료하는 데모에서 이 만남을 볼 수 있다고 가정하지 않는다. HTML 전용 미리보기는 실제 생활 실현이 아니다.",
+      "noNewPolicy": "새도구·초대는 여기서 지급하지 않는다. 제공자·사유·실제사용처가 없으면 기억반환 자체를 우선한다."
+    },
+    {
+      "layer": 3,
+      "name": "성장과 경제의 명시적 자원",
+      "requiredNow": false,
+      "status": "다음 실험 제안; 현재 지급0",
+      "content": "XP·Gold·Trust·카드 또는 소유 자산의 지급 목적과 경제 영향을 각각 정의한 뒤 비교한다.",
+      "separation": {"XP": "완료 성장인지 실제 기술 실습 성장인지 먼저 정함", "Gold": "실제 부탁과 사전 약속·지급자가 있는 노동의 품삯인지 확인", "Trust": "고마움과 별개로 실제 맡김·약속·상호 선택이 있었는지 확인", "Card": "MemoryTag와 소유카드를 구분하고 별도 획득 계약·전투경제를 확인"},
+      "noNewAmounts": true
+    }
+  ],
+  "nextRewardExperiment": {
+    "status": "PROPOSED_NOT_APPROVED_OR_IMPLEMENTED",
+    "sequence": [
+      "이번 비교에서 자동/직접 입력의 사용자 반응을 먼저 받는다.",
+      "기본 성과와 이름 인지를 고정하고 지급 없음/완료 성장/실제 기술 실습/도구 또는 기회의 후보를 목적별로 비교한다. 모든 후보를 한꺼번에 확정하지 않는다.",
+      "각 후보의 지급자·조건·분배·보존·재사용·반복 제한과 5년 총량을 문서화한다.",
+      "XP 후보는 C01 직후 전투 영향을 검산한 뒤 별도 검토한다.",
+      "검토 승인 전에는 NONE·현재 시안0과 본편 데이터를 유지한다."
+    ],
+    "fairness": [
+      "동일 실제 행동의 AUTO와DIRECT 사이 지급 차이0.",
+      "J/P 한쪽만 성장·급여·도구·관계 접근을 더 주지 않는다.",
+      "기본 완료XP 후보라면 모든 정당한 기본 역할 완료가 대상인지 먼저 결정한다. USE전용 버튼 보너스로 둔갑시키지 않는다.",
+      "기술실습XP 후보는 실제 기술과 수행량의 근거를 따로 설계한다. 고능력만 더 큰XP를 반복 획득하는 성장 격차와 C/D 참여 기회를 검토한다.",
+      "필수 진실·직업 결과·기본 이름 가치를 보상 구매나 고능력 조건 뒤에 두지 않는다.",
+      "Core XP를 생활 직업 근거로 다시 세는 중복 평가를 막도록 출처를 보존한다."
+    ],
+    "ledgerFields": ["policyId", "contentVersion", "payerOrSource", "agreedBeforeWork", "actualActionEligibility", "amountStatus", "deliveryPoint", "repeatLimit", "idempotencyKey", "nearUseCandidates", "totalCampaignBound", "styleParity", "autoDirectParity", "saveResumeProof"],
+    "toolOrOpportunityPacket": "도구/권리/초대를 택할 경우 제공 가능한NPC, 왜 제공하는지, 소유·대여·반환·소모, 실제 가까운 사용처와 대체 사용처를 먼저 작성한다. 새 아이템명이나 새 대사는 이 검수에서 만들지 않는다."
+  },
+  "xpBeforeBattleReview": {
+    "status": "REQUIRED_IF_CORE_XP_IS_PROPOSED_NOT_EXECUTED_HERE",
+    "historicalEvidence": "GROWTH_REVIEW section5는 C01 종료XP가 직후 전투축/여유의 필패 계산을 바꾸므로 당시 NONE로 전투를 먼저 검증한다고 명시한다.",
+    "requiredComparisons": [
+      "실제 C01 전후9능력·XP를 기록하여 완료XP의 대상능력·분배·지급시점을 명시한다.",
+      "기존 성장식과 정산 순서로 XP→능력 상승→전투의 세 축·여유 변환을 다시 계산한다. 현재 전투의 반올림/버림 규칙을 별도 현재 계약에서 확인한다.",
+      "아무 능력도 오르지 않는 경우와 XP 문턱을 넘는 경우, 전투축/여유 경계를 넘는 경우를 구분한다. 수치가 작다는 이유만으로 영향0을 가정하지 않는다.",
+      "C01 직후 실제 전투의 승패·연출 의도·시작 상태를 해당 Unity 담당과 검증한다. 과거 문서의 필패 의도가 현재 모든 버전에도 그대로라고 가정하지 않는다.",
+      "로드·재진입·후속 미리보기·콜백 재생으로 재지급하지 않고 같은 실제 완료에1회 지급하는지 확인한다.",
+      "휴식형·수련형·관계/일형에서 지급의 효과와 경제 기회를 비교한다."
+    ],
+    "notClaimed": "새XP의 양·대상능력·정상육성 도달률·현재 전투의 수치 변화·필패 유지 여부는 이 보고서가 확정하지 않는다."
+  },
+  "writerHandoff": {
+    "mandatoryNow": "A_SETUP의 기본 약속과 선택 숙련 범위를 결정하는 요청1건으로 줄인다.",
+    "conditionalNow": "실제 화면 비교에서 방법→숙련 메뉴의 호흡 단절이 확인될 때만 연결 발화 필요 여부를 묻는다.",
+    "later": "보상 후보의 제공자·조건·사용처와 지급정책이 결정된 뒤에만 필요한 제안·수령·재사용·콜백 문구를 요청한다. 기존7깊이 콜백과 미확인 대안을 우선 재사용한다.",
+    "notRequested": "원고 담당에게 새 보상량이나 경제·전투 판정까지 맡기거나 지금 전체 보상 대사를 새로 쓰라고 요청하지 않는다."
+  },
+  "conclusion": "이번0지급 조건은 입력 비교의 통제를 위한 시범 계약이다. 즉시 성취와 이름·구체 기억을 먼저 보이고, 이후 재사용과 경제/성장 보상을 인과·사용처·전체 수급·직후 전투 영향과 함께 구체화한다. 무보상 출시나 새로운 지급정책 어느 쪽도 여기서 확정하지 않는다.",
+  "writes": {"newReviewFilesOnly": true, "existingArtifactsChanged": false, "unityChanged": false, "canonicalDialogueChanged": false, "newPayoutAmountsDefined": false}
+}

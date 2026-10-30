@@ -1,0 +1,48 @@
+using System;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEditor.SceneManagement;
+using UDT3.UI;
+namespace UDT3.EditorTools {
+    public static class TitleFlowTimingSetup {
+        static SceneFlowDirector.Step Wait(string label,float sec)=>new SceneFlowDirector.Step{label=label,effect=SceneFlowDirector.Effect.Wait,seconds=sec};
+        static SceneFlowDirector.Step Curtain(string label,float alpha,float sec)=>new SceneFlowDirector.Step{label=label,effect=SceneFlowDirector.Effect.BlackCurtain,alpha=alpha,seconds=sec};
+        static SceneFlowDirector.Step Fade(string label,CanvasGroup group,float alpha,float sec)=>new SceneFlowDirector.Step{label=label,effect=SceneFlowDirector.Effect.FadeGroup,groups=new[]{group},alpha=alpha,seconds=sec};
+        static SceneFlowDirector.Step Active(GameObject target,bool active)=>new SceneFlowDirector.Step{label=active?"이어하기 패널 켜기":"이어하기 패널 끄기",effect=SceneFlowDirector.Effect.SetActive,objects=new[]{target},active=active,seconds=0};
+        public static void Execute(){
+            if(Application.companyName!="UDT3_PrologueAudit")throw new Exception("Isolation");
+            foreach(var screen in new[]{GameFlowScreen.Title,GameFlowScreen.CharacterCreation,GameFlowScreen.Prologue,GameFlowScreen.Life}){
+                var scene=EditorSceneManager.OpenScene(FlowSceneController.ScenePath(screen));
+                var flow=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<FlowSceneController>(true)).Single();var plan=flow.TransitionPlan;
+                if(screen==GameFlowScreen.Title){
+                    var view=flow.GetComponentInChildren<TitleScreenView>(true);var text=flow.GetComponentInChildren<TitleTextEntrance>(true);
+                    text.controlledByTransitionPlan=true;
+                    var dim=text.backgroundDim.GetComponent<CanvasGroup>();if(dim==null)dim=text.backgroundDim.gameObject.AddComponent<CanvasGroup>();dim.alpha=0;text.backgroundDim.raycastTarget=false;
+                    var note=text.backgroundDim.GetComponent<SceneFlowGroup>();if(note==null)note=text.backgroundDim.gameObject.AddComponent<SceneFlowGroup>();note.purpose="타이틀 배경 dim입니다. 목표 색은 Image, 등장 시간은00 화면 전환 편집에서 수정합니다.";
+                    var menu=view.titlePanel.transform.Find("Title Menu · 버튼").GetComponent<CanvasGroup>();
+                    var panel=view.titlePanel.GetComponent<CanvasGroup>();panel.alpha=1;panel.interactable=panel.blocksRaycasts=true;
+                    var continued=view.continuePanel.GetComponent<CanvasGroup>();continued.alpha=0;continued.interactable=continued.blocksRaycasts=false;
+                    view.continuePanel.SetActive(false);view.titlePanel.SetActive(true);
+                    plan.initiallyHidden=new[]{menu};plan.startBlack=true;
+                    plan.entrance=new[]{Wait("검정 화면 · 1초",1),Curtain("타이틀 배경 페이드 인 · 2초",0,2),Fade("배경 dim 페이드 인 · 1초",dim,1,1),Wait("dim 이후 대기 · 1초",1),
+                        new SceneFlowDirector.Step{label="타이틀 글자 효과 · 모두 나올 때까지",effect=SceneFlowDirector.Effect.TitleText,textEffect=text},Wait("타이틀 글자 완성 후 대기 · 1초",1),Fade("타이틀 메뉴 페이드 인 · 1초",menu,1,1)};
+                    plan.useSeamlessEntrance=true;plan.seamlessEntrance=new[]{Fade("타이틀 메뉴로 복귀 · 1초",menu,1,1)};
+                    plan.routes.Single(r=>r.destination==GameFlowScreen.CharacterCreation).steps=new[]{Fade("새 게임 · 타이틀 UI 페이드 아웃 · 1초",panel,0,1)};
+                    plan.routes.Single(r=>r.destination==GameFlowScreen.Life).steps=new[]{Curtain("이어갈 게임 선택 · 전체 페이드 아웃 · 2초",1,2),Wait("검정 화면 · 1초 후 인게임",1)};
+                    plan.localRoutes=new[]{
+                        new SceneFlowDirector.LocalRoute{name=view.openContinueTransition,steps=new[]{Fade("타이틀 UI 페이드 아웃 · 1초",panel,0,1),Active(view.continuePanel,true),Fade("이어하기 메뉴 페이드 인 · 1초",continued,1,1)}},
+                        new SceneFlowDirector.LocalRoute{name=view.closeContinueTransition,steps=new[]{Fade("이어하기 메뉴 페이드 아웃 · 1초",continued,0,1),Active(view.continuePanel,false),Fade("타이틀 UI 페이드 인 · 1초",panel,1,1)}}};
+                }else if(screen==GameFlowScreen.CharacterCreation){
+                    var content=flow.GetComponentInChildren<CharacterCreationView>(true).nameInput.transform.parent.GetComponent<CanvasGroup>();
+                    plan.initiallyHidden=new[]{content};plan.useSeamlessEntrance=true;plan.seamlessEntrance=new[]{Fade("캐릭터 생성 페이드 인 · 1초",content,1,1)};
+                    foreach(var s in plan.entrance.Where(s=>s.effect==SceneFlowDirector.Effect.FadeGroup))s.seconds=1;
+                    plan.routes.Single(r=>r.destination==GameFlowScreen.Prologue).steps=new[]{Curtain("캐릭터 결정 · 전체 페이드 아웃 · 2초",1,2),Wait("검정 화면 · 1초 후 프롤로그",1)};
+                }else plan.startBlack=true;
+                if(plan.ValidationError()!=null)throw new Exception(plan.ValidationError());
+                if(!EditorSceneManager.SaveScene(scene))throw new Exception("Save scene");
+            }
+            Debug.Log("[UDT3] TITLE FLOW TIMING SETUP PASS | Title7Steps | NewGame/Continue1+1 | SceneExit2+1 | NextBlack");
+        }
+    }
+}

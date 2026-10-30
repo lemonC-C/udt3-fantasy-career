@@ -1,0 +1,1267 @@
+{
+  "date": "2026-10-20",
+  "status": "CONDITIONAL_POLICY_SENSITIVITY_NOT_OPTIMAL_PLAY_NOT_MEASURED_PLAYER_WIN_RATES",
+  "reproduce": "python output/combat_exploration_v7_20261020/card_policy_sensitivity.py",
+  "script_sha256": "2bc1e3beca3d5316ef87ef23c11427c72880f5aec3c80c163ce46b21557cd73d",
+  "source_sha256_before": {
+    "combat_balance_calculate.py": "88dabf9ff376644f684c530ffc5db8d353857b89846f6304eb6b2cf61fdd5a0d",
+    "balance_proposal.json": "f5ae9469d597e99c801754d747328669aad4c5034444a6ec82abbca44dbfd867",
+    "combat_balance_results.json": "16c4ca335b584662d20f72c3168c8b537a04c0915b4ba3cc2af239136bbade06",
+    "engine_contract.json": "d1a6ff85817ba1055c7c5007f96c16b194b206da92f18c8fa533dc87660b88aa"
+  },
+  "source_sha256_after": {
+    "combat_balance_calculate.py": "88dabf9ff376644f684c530ffc5db8d353857b89846f6304eb6b2cf61fdd5a0d",
+    "balance_proposal.json": "f5ae9469d597e99c801754d747328669aad4c5034444a6ec82abbca44dbfd867",
+    "combat_balance_results.json": "16c4ca335b584662d20f72c3168c8b537a04c0915b4ba3cc2af239136bbade06",
+    "engine_contract.json": "d1a6ff85817ba1055c7c5007f96c16b194b206da92f18c8fa533dc87660b88aa"
+  },
+  "source_files_unchanged": true,
+  "policy_definitions": {
+    "least_adequate": "Same current-cue assumption. Initial each-axis estimate=ceil(public threat total/3); after a nonterminal turn infer acting-axis value only from own response and visible bar changes. Use smallest adequate unused card boost for estimated deficit, else largest positive boost; fixed deck-order tie break. No hidden vector or future order passed to card selection. Rescue: only after actual margin loss and when own visible P<=visible enemyV, also require boost>=(V-P)+1-(base-estimate); take maximum with loss-avoidance deficit. No speculative spend just because enemy survives a no-loss battle.",
+    "highest_if_needed": "Keep the same estimated deficit/rescue trigger, current-cue assumption, visible-bar learning and fixed deck-order tie break; when the trigger is positive, select the unused card with the largest positive correction on the CURRENT selected axis. This is a comparison policy, not an optimality claim.",
+    "continue": "PerfectResolve + Resolve + Endure; not synonymous with defeating the enemy.",
+    "resolve": "PerfectResolve + Resolve; excludes Endure.",
+    "stress": "Fourteen equally weighted attempted single wrong-axis responses per scripted battle (7 positions x 2 wrong axes). An early-ended fight may never reach its requested error. This is not measured player error frequency."
+  },
+  "checks": {
+    "condition_count": 10,
+    "cyclic_conditions": 8,
+    "expanded_conditions": 2,
+    "published_cyclic_baseline_metric_sets_matched": 16,
+    "baseline_match_tolerance": 1e-09,
+    "evaluated_scripted_battles_both_policies_total": 41400,
+    "chooser_input_fields": [
+      "selected_axis",
+      "own_base",
+      "estimated_enemy_axis",
+      "available_card_values",
+      "used_mask",
+      "rescue_required_boost"
+    ],
+    "hidden_values_and_future_order_noninterference_first_choice": "PASS for two encounters with identical current public inputs and different hidden vectors/future orders; this is a limited witness, not a formal proof.",
+    "first_choice_witnesses": [
+      {
+        "turn_index": 0,
+        "current_cue_axis": 1,
+        "chooser_inputs": {
+          "selected_axis": 1,
+          "own_base": 2,
+          "estimated_enemy_axis": 3,
+          "available_card_values": [
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              4,
+              1
+            ],
+            [
+              0,
+              1,
+              4
+            ]
+          ],
+          "used_mask": 0,
+          "rescue_required_boost": 0
+        },
+        "chosen_card_index": 1,
+        "visible_bars_before": [
+          20,
+          21
+        ],
+        "visible_bars_after": [
+          20,
+          18
+        ]
+      },
+      {
+        "turn_index": 0,
+        "current_cue_axis": 1,
+        "chooser_inputs": {
+          "selected_axis": 1,
+          "own_base": 2,
+          "estimated_enemy_axis": 3,
+          "available_card_values": [
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              4,
+              1
+            ],
+            [
+              0,
+              1,
+              4
+            ]
+          ],
+          "used_mask": 0,
+          "rescue_required_boost": 0
+        },
+        "chosen_card_index": 1,
+        "visible_bars_before": [
+          20,
+          21
+        ],
+        "visible_bars_after": [
+          20,
+          19
+        ]
+      }
+    ],
+    "fixture_order_and_cross_axis_spend_example": {
+      "context": "The first (410) card is already used; a remaining insight deficit of one can consume the connection-oriented 014 card.",
+      "public_inputs": {
+        "selected_axis": 1,
+        "own_base": 2,
+        "estimated_enemy_axis": 3,
+        "available_card_values": [
+          [
+            4,
+            1,
+            0
+          ],
+          [
+            0,
+            4,
+            1
+          ],
+          [
+            0,
+            1,
+            4
+          ]
+        ],
+        "used_mask": 1,
+        "rescue_required_boost": 0
+      },
+      "least_adequate_index": 2,
+      "least_adequate_card": [
+        0,
+        1,
+        4
+      ],
+      "highest_if_needed_index": 1,
+      "highest_if_needed_card": [
+        0,
+        4,
+        1
+      ]
+    }
+  },
+  "limits": [
+    "All enemy pools, regional k weights, sequence distributions and profiles are initial proposals; the outputs are exact weighted comparisons conditional on those assumptions, not measured player win rates.",
+    "Both policies assume correct interpretation of the current authored cue except the deliberately forced stress response. Neither receives hidden numeric axes or future action order for card selection.",
+    "The replay harness and battle kernel necessarily hold hidden data to resolve a turn. Only the declared public input record is passed to the alternative card chooser; published baseline uses the same public-total/bar estimator.",
+    "Neither policy is an optimal strategy or a guaranteed lower/upper bound. The highest-current-axis alternative is not being adopted as gameplay AI.",
+    "Fixture selection order is a separate limitation: ties follow the original fixed list order, and extra cards change the greedy choices. The 3-versus-8 comparison changes count, composition and ordering, so it cannot identify a guaranteed benefit from card count alone.",
+    "All 3/8-card decks here are TEST-ONLY fixture vectors; they are not registered attainable production loadouts. ReturnDay222 is the only currently production-defined card, conditional on acquisition/equipment, and is not part of these policy comparisons.",
+    "Eight conditions use only three equally weighted cyclic orders. The two expanded conditions use the proposed product weights conditioned on all three axes appearing and no three identical consecutive axes; single-error stress is not evaluated for those expanded conditions.",
+    "The original normal-action seven-turn kernel and visible-state rescue trigger are retained. REVIEW ordinary/special extra effects are not executed.",
+    "This audit does not establish five-year XP reachability, actual memory-card acquisition, human cue-reading accuracy, UI behavior or in-Unity performance."
+  ],
+  "conditions": [
+    {
+      "profile_id": "balanced20",
+      "combat_axes": [
+        2,
+        2,
+        2
+      ],
+      "M": 20,
+      "region_id": "S3",
+      "actor": "산호",
+      "deck_id": "standard3_benchmark",
+      "deck_status": "TEST-ONLY existing prototype vectors; comparison of potential future memories, no actual ownership/unlock guarantee",
+      "margin_id": "full",
+      "entry_composure": 20,
+      "sequence_model": "3_cyclic_orders_equal_weight",
+      "stress_assessed": true,
+      "policies": {
+        "least_adequate": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 0.0,
+              "Endure": 0.04166666666666667,
+              "Retreat": 0.9583333333333334,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.04166666666666667,
+            "resolve_probability": 0.0,
+            "expected": {
+              "ending_composure": 15.833333333333337,
+              "ending_enemy_vigor": 18.83333333333334,
+              "composure_lost": 4.166666666666668,
+              "completed_turns": 7.000000000000002,
+              "cards_used": 3.000000000000001,
+              "field_margin_after": 15.833333333333337,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 18
+          },
+          "one_error_stress": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 0.02083333333333339,
+              "Endure": 0.011904761904761937,
+              "Retreat": 0.9672619047619047,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.03273809523809533,
+            "resolve_probability": 0.02083333333333339,
+            "expected": {
+              "ending_composure": 13.482142857142911,
+              "ending_enemy_vigor": 18.035714285714313,
+              "composure_lost": 6.517857142857157,
+              "completed_turns": 7.000000000000001,
+              "cards_used": 3.000000000000012,
+              "field_margin_after": 13.482142857142911,
+              "stress_error_actually_injected": 1.0
+            },
+            "evaluated_scripted_battles": 252
+          }
+        },
+        "highest_if_needed": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 1.0,
+              "Endure": 0.0,
+              "Retreat": 0.0,
+              "Faint": 0.0
+            },
+            "continue_probability": 1.0,
+            "resolve_probability": 1.0,
+            "expected": {
+              "ending_composure": 16.000000000000004,
+              "ending_enemy_vigor": 12.500000000000002,
+              "composure_lost": 4.000000000000001,
+              "completed_turns": 7.000000000000002,
+              "cards_used": 3.000000000000001,
+              "field_margin_after": 16.000000000000004,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 18
+          },
+          "one_error_stress": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 0.5625000000000003,
+              "Endure": 0.053571428571428735,
+              "Retreat": 0.38392857142857195,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.616071428571429,
+            "resolve_probability": 0.5625000000000003,
+            "expected": {
+              "ending_composure": 13.672619047619103,
+              "ending_enemy_vigor": 14.208333333333378,
+              "composure_lost": 6.32738095238097,
+              "completed_turns": 7.000000000000001,
+              "cards_used": 3.000000000000012,
+              "field_margin_after": 13.672619047619103,
+              "stress_error_actually_injected": 1.0
+            },
+            "evaluated_scripted_battles": 252
+          }
+        }
+      },
+      "highest_minus_least": {
+        "no_error": {
+          "continue_percentage_points": 95.83333333333334,
+          "resolve_percentage_points": 100.0,
+          "expected_composure_lost": -0.16666666666666696
+        },
+        "one_error_stress": {
+          "continue_percentage_points": 58.33333333333337,
+          "resolve_percentage_points": 54.1666666666667,
+          "expected_composure_lost": -0.19047619047618625
+        }
+      }
+    },
+    {
+      "profile_id": "balanced20",
+      "combat_axes": [
+        2,
+        2,
+        2
+      ],
+      "M": 20,
+      "region_id": "S3",
+      "actor": "산호",
+      "deck_id": "fixture8_benchmark",
+      "deck_status": "TEST-ONLY existing PrototypeV05 vectors; technical upper-loadout comparison, no actual ownership/unlock guarantee",
+      "margin_id": "full",
+      "entry_composure": 20,
+      "sequence_model": "3_cyclic_orders_equal_weight",
+      "stress_assessed": true,
+      "policies": {
+        "least_adequate": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.5000000000000001,
+              "Resolve": 0.5000000000000001,
+              "Endure": 0.0,
+              "Retreat": 0.0,
+              "Faint": 0.0
+            },
+            "continue_probability": 1.0,
+            "resolve_probability": 1.0,
+            "expected": {
+              "ending_composure": 19.500000000000007,
+              "ending_enemy_vigor": 18.333333333333336,
+              "composure_lost": 0.5000000000000001,
+              "completed_turns": 7.000000000000002,
+              "cards_used": 6.333333333333333,
+              "field_margin_after": 19.500000000000007,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 18
+          },
+          "one_error_stress": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 0.7202380952380952,
+              "Endure": 0.04761904761904776,
+              "Retreat": 0.2321428571428578,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.767857142857143,
+            "resolve_probability": 0.7202380952380952,
+            "expected": {
+              "ending_composure": 16.607142857142883,
+              "ending_enemy_vigor": 15.532738095238123,
+              "composure_lost": 3.3928571428571503,
+              "completed_turns": 7.000000000000001,
+              "cards_used": 6.497023809523842,
+              "field_margin_after": 16.607142857142883,
+              "stress_error_actually_injected": 1.0
+            },
+            "evaluated_scripted_battles": 252
+          }
+        },
+        "highest_if_needed": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 1.0,
+              "Resolve": 0.0,
+              "Endure": 0.0,
+              "Retreat": 0.0,
+              "Faint": 0.0
+            },
+            "continue_probability": 1.0,
+            "resolve_probability": 1.0,
+            "expected": {
+              "ending_composure": 20.0,
+              "ending_enemy_vigor": 5.333333333333334,
+              "composure_lost": 0.0,
+              "completed_turns": 7.000000000000002,
+              "cards_used": 6.333333333333333,
+              "field_margin_after": 20.0,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 18
+          },
+          "one_error_stress": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 1.0,
+              "Endure": 0.0,
+              "Retreat": 0.0,
+              "Faint": 0.0
+            },
+            "continue_probability": 1.0,
+            "resolve_probability": 1.0,
+            "expected": {
+              "ending_composure": 16.964285714285726,
+              "ending_enemy_vigor": 8.250000000000018,
+              "composure_lost": 3.03571428571429,
+              "completed_turns": 7.000000000000001,
+              "cards_used": 6.303571428571463,
+              "field_margin_after": 16.964285714285726,
+              "stress_error_actually_injected": 1.0
+            },
+            "evaluated_scripted_battles": 252
+          }
+        }
+      },
+      "highest_minus_least": {
+        "no_error": {
+          "continue_percentage_points": 0.0,
+          "resolve_percentage_points": 0.0,
+          "expected_composure_lost": -0.5000000000000001
+        },
+        "one_error_stress": {
+          "continue_percentage_points": 23.214285714285698,
+          "resolve_percentage_points": 27.976190476190478,
+          "expected_composure_lost": -0.3571428571428603
+        }
+      }
+    },
+    {
+      "profile_id": "balanced30",
+      "combat_axes": [
+        3,
+        3,
+        3
+      ],
+      "M": 30,
+      "region_id": "N1",
+      "actor": "번개구름",
+      "deck_id": "standard3_benchmark",
+      "deck_status": "TEST-ONLY existing prototype vectors; comparison of potential future memories, no actual ownership/unlock guarantee",
+      "margin_id": "full",
+      "entry_composure": 30,
+      "sequence_model": "3_cyclic_orders_equal_weight",
+      "stress_assessed": true,
+      "policies": {
+        "least_adequate": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 0.0,
+              "Endure": 0.02777777777777777,
+              "Retreat": 0.9722222222222223,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.02777777777777777,
+            "resolve_probability": 0.0,
+            "expected": {
+              "ending_composure": 25.833333333333318,
+              "ending_enemy_vigor": 29.333333333333325,
+              "composure_lost": 4.166666666666667,
+              "completed_turns": 7.0,
+              "cards_used": 3.0,
+              "field_margin_after": 25.833333333333314,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 27
+          },
+          "one_error_stress": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 0.00793650793650796,
+              "Endure": 0.00793650793650796,
+              "Retreat": 0.9841269841269842,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.01587301587301592,
+            "resolve_probability": 0.00793650793650796,
+            "expected": {
+              "ending_composure": 22.482142857143018,
+              "ending_enemy_vigor": 28.535714285714405,
+              "composure_lost": 7.517857142857168,
+              "completed_turns": 7.0000000000000595,
+              "cards_used": 3.000000000000001,
+              "field_margin_after": 22.482142857143018,
+              "stress_error_actually_injected": 1.0
+            },
+            "evaluated_scripted_battles": 378
+          }
+        },
+        "highest_if_needed": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 1.0,
+              "Endure": 0.0,
+              "Retreat": 0.0,
+              "Faint": 0.0
+            },
+            "continue_probability": 1.0,
+            "resolve_probability": 1.0,
+            "expected": {
+              "ending_composure": 25.999999999999982,
+              "ending_enemy_vigor": 22.999999999999996,
+              "composure_lost": 4.0,
+              "completed_turns": 7.0,
+              "cards_used": 3.0,
+              "field_margin_after": 25.999999999999982,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 27
+          },
+          "one_error_stress": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 0.20634920634920664,
+              "Endure": 0.20039682539682563,
+              "Retreat": 0.5932539682539684,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.4067460317460323,
+            "resolve_probability": 0.20634920634920664,
+            "expected": {
+              "ending_composure": 22.664682539682705,
+              "ending_enemy_vigor": 24.72420634920648,
+              "composure_lost": 7.335317460317485,
+              "completed_turns": 7.0000000000000595,
+              "cards_used": 3.000000000000001,
+              "field_margin_after": 22.664682539682705,
+              "stress_error_actually_injected": 1.0
+            },
+            "evaluated_scripted_battles": 378
+          }
+        }
+      },
+      "highest_minus_least": {
+        "no_error": {
+          "continue_percentage_points": 97.22222222222221,
+          "resolve_percentage_points": 100.0,
+          "expected_composure_lost": -0.16666666666666696
+        },
+        "one_error_stress": {
+          "continue_percentage_points": 39.08730158730164,
+          "resolve_percentage_points": 19.841269841269867,
+          "expected_composure_lost": -0.18253968253968278
+        }
+      }
+    },
+    {
+      "profile_id": "balanced30",
+      "combat_axes": [
+        3,
+        3,
+        3
+      ],
+      "M": 30,
+      "region_id": "N1",
+      "actor": "번개구름",
+      "deck_id": "fixture8_benchmark",
+      "deck_status": "TEST-ONLY existing PrototypeV05 vectors; technical upper-loadout comparison, no actual ownership/unlock guarantee",
+      "margin_id": "full",
+      "entry_composure": 30,
+      "sequence_model": "3_cyclic_orders_equal_weight",
+      "stress_assessed": true,
+      "policies": {
+        "least_adequate": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.5,
+              "Resolve": 0.5,
+              "Endure": 0.0,
+              "Retreat": 0.0,
+              "Faint": 0.0
+            },
+            "continue_probability": 1.0,
+            "resolve_probability": 1.0,
+            "expected": {
+              "ending_composure": 29.50000000000001,
+              "ending_enemy_vigor": 28.63888888888888,
+              "composure_lost": 0.5,
+              "completed_turns": 7.0,
+              "cards_used": 6.4444444444444455,
+              "field_margin_after": 29.50000000000001,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 27
+          },
+          "one_error_stress": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 0.6587301587301588,
+              "Endure": 0.041666666666666796,
+              "Retreat": 0.29960317460317487,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.7003968253968256,
+            "resolve_probability": 0.6587301587301588,
+            "expected": {
+              "ending_composure": 25.615079365079406,
+              "ending_enemy_vigor": 25.253968253968306,
+              "composure_lost": 4.384920634920645,
+              "completed_turns": 7.0000000000000595,
+              "cards_used": 6.5952380952381215,
+              "field_margin_after": 25.615079365079406,
+              "stress_error_actually_injected": 1.0
+            },
+            "evaluated_scripted_battles": 378
+          }
+        },
+        "highest_if_needed": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 1.0,
+              "Resolve": 0.0,
+              "Endure": 0.0,
+              "Retreat": 0.0,
+              "Faint": 0.0
+            },
+            "continue_probability": 1.0,
+            "resolve_probability": 1.0,
+            "expected": {
+              "ending_composure": 29.999999999999982,
+              "ending_enemy_vigor": 15.83333333333333,
+              "composure_lost": 0.0,
+              "completed_turns": 7.0,
+              "cards_used": 6.333333333333335,
+              "field_margin_after": 29.999999999999982,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 27
+          },
+          "one_error_stress": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 1.0,
+              "Endure": 0.0,
+              "Retreat": 0.0,
+              "Faint": 0.0
+            },
+            "continue_probability": 1.0,
+            "resolve_probability": 1.0,
+            "expected": {
+              "ending_composure": 25.964285714285737,
+              "ending_enemy_vigor": 18.553571428571527,
+              "composure_lost": 4.0357142857142865,
+              "completed_turns": 7.0000000000000595,
+              "cards_used": 6.357142857142878,
+              "field_margin_after": 25.964285714285737,
+              "stress_error_actually_injected": 1.0
+            },
+            "evaluated_scripted_battles": 378
+          }
+        }
+      },
+      "highest_minus_least": {
+        "no_error": {
+          "continue_percentage_points": 0.0,
+          "resolve_percentage_points": 0.0,
+          "expected_composure_lost": -0.5
+        },
+        "one_error_stress": {
+          "continue_percentage_points": 29.96031746031744,
+          "resolve_percentage_points": 34.12698412698412,
+          "expected_composure_lost": -0.3492063492063586
+        }
+      }
+    },
+    {
+      "profile_id": "balanced30",
+      "combat_axes": [
+        3,
+        3,
+        3
+      ],
+      "M": 30,
+      "region_id": "W3",
+      "actor": "성벽바위",
+      "deck_id": "standard3_benchmark",
+      "deck_status": "TEST-ONLY existing prototype vectors; comparison of potential future memories, no actual ownership/unlock guarantee",
+      "margin_id": "full",
+      "entry_composure": 30,
+      "sequence_model": "3_cyclic_orders_equal_weight",
+      "stress_assessed": true,
+      "policies": {
+        "least_adequate": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 1.0,
+              "Endure": 0.0,
+              "Retreat": 0.0,
+              "Faint": 0.0
+            },
+            "continue_probability": 1.0,
+            "resolve_probability": 1.0,
+            "expected": {
+              "ending_composure": 28.833333333333336,
+              "ending_enemy_vigor": 23.166666666666664,
+              "composure_lost": 1.1666666666666672,
+              "completed_turns": 7.000000000000002,
+              "cards_used": 2.166666666666667,
+              "field_margin_after": 28.833333333333336,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 18
+          },
+          "one_error_stress": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 0.8422619047619047,
+              "Endure": 0.11011904761904798,
+              "Retreat": 0.04761904761904776,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.9523809523809527,
+            "resolve_probability": 0.8422619047619047,
+            "expected": {
+              "ending_composure": 25.854166666666785,
+              "ending_enemy_vigor": 23.13095238095249,
+              "composure_lost": 4.145833333333346,
+              "completed_turns": 7.000000000000001,
+              "cards_used": 2.488095238095248,
+              "field_margin_after": 25.854166666666785,
+              "stress_error_actually_injected": 1.0
+            },
+            "evaluated_scripted_battles": 252
+          }
+        },
+        "highest_if_needed": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 1.0,
+              "Endure": 0.0,
+              "Retreat": 0.0,
+              "Faint": 0.0
+            },
+            "continue_probability": 1.0,
+            "resolve_probability": 1.0,
+            "expected": {
+              "ending_composure": 28.833333333333336,
+              "ending_enemy_vigor": 22.166666666666668,
+              "composure_lost": 1.1666666666666672,
+              "completed_turns": 7.000000000000002,
+              "cards_used": 2.166666666666667,
+              "field_margin_after": 28.833333333333336,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 18
+          },
+          "one_error_stress": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 0.8869047619047618,
+              "Endure": 0.08333333333333359,
+              "Retreat": 0.029761904761904844,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.9702380952380953,
+            "resolve_probability": 0.8869047619047618,
+            "expected": {
+              "ending_composure": 25.875000000000117,
+              "ending_enemy_vigor": 22.505952380952444,
+              "composure_lost": 4.125000000000013,
+              "completed_turns": 7.000000000000001,
+              "cards_used": 2.50000000000001,
+              "field_margin_after": 25.875000000000117,
+              "stress_error_actually_injected": 1.0
+            },
+            "evaluated_scripted_battles": 252
+          }
+        }
+      },
+      "highest_minus_least": {
+        "no_error": {
+          "continue_percentage_points": 0.0,
+          "resolve_percentage_points": 0.0,
+          "expected_composure_lost": 0.0
+        },
+        "one_error_stress": {
+          "continue_percentage_points": 1.7857142857142683,
+          "resolve_percentage_points": 4.46428571428571,
+          "expected_composure_lost": -0.020833333333333037
+        }
+      }
+    },
+    {
+      "profile_id": "balanced30",
+      "combat_axes": [
+        3,
+        3,
+        3
+      ],
+      "M": 30,
+      "region_id": "W3",
+      "actor": "성벽바위",
+      "deck_id": "fixture8_benchmark",
+      "deck_status": "TEST-ONLY existing PrototypeV05 vectors; technical upper-loadout comparison, no actual ownership/unlock guarantee",
+      "margin_id": "full",
+      "entry_composure": 30,
+      "sequence_model": "3_cyclic_orders_equal_weight",
+      "stress_assessed": true,
+      "policies": {
+        "least_adequate": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 1.0,
+              "Endure": 0.0,
+              "Retreat": 0.0,
+              "Faint": 0.0
+            },
+            "continue_probability": 1.0,
+            "resolve_probability": 1.0,
+            "expected": {
+              "ending_composure": 29.0,
+              "ending_enemy_vigor": 26.000000000000004,
+              "composure_lost": 1.0,
+              "completed_turns": 7.000000000000002,
+              "cards_used": 2.3333333333333344,
+              "field_margin_after": 29.0,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 18
+          },
+          "one_error_stress": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 0.875,
+              "Endure": 0.05952380952380969,
+              "Retreat": 0.06547619047619069,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.9345238095238096,
+            "resolve_probability": 0.875,
+            "expected": {
+              "ending_composure": 26.261904761904862,
+              "ending_enemy_vigor": 24.476190476190578,
+              "composure_lost": 3.738095238095249,
+              "completed_turns": 7.000000000000001,
+              "cards_used": 2.946428571428577,
+              "field_margin_after": 26.261904761904862,
+              "stress_error_actually_injected": 1.0
+            },
+            "evaluated_scripted_battles": 252
+          }
+        },
+        "highest_if_needed": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 1.0,
+              "Endure": 0.0,
+              "Retreat": 0.0,
+              "Faint": 0.0
+            },
+            "continue_probability": 1.0,
+            "resolve_probability": 1.0,
+            "expected": {
+              "ending_composure": 29.0,
+              "ending_enemy_vigor": 21.25,
+              "composure_lost": 1.0,
+              "completed_turns": 7.000000000000002,
+              "cards_used": 2.3333333333333344,
+              "field_margin_after": 29.0,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 18
+          },
+          "one_error_stress": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 1.0,
+              "Endure": 0.0,
+              "Retreat": 0.0,
+              "Faint": 0.0
+            },
+            "continue_probability": 1.0,
+            "resolve_probability": 1.0,
+            "expected": {
+              "ending_composure": 26.261904761904862,
+              "ending_enemy_vigor": 20.9821428571429,
+              "composure_lost": 3.738095238095249,
+              "completed_turns": 7.000000000000001,
+              "cards_used": 2.8571428571428634,
+              "field_margin_after": 26.261904761904862,
+              "stress_error_actually_injected": 1.0
+            },
+            "evaluated_scripted_battles": 252
+          }
+        }
+      },
+      "highest_minus_least": {
+        "no_error": {
+          "continue_percentage_points": 0.0,
+          "resolve_percentage_points": 0.0,
+          "expected_composure_lost": 0.0
+        },
+        "one_error_stress": {
+          "continue_percentage_points": 6.547619047619035,
+          "resolve_percentage_points": 12.5,
+          "expected_composure_lost": 0.0
+        }
+      }
+    },
+    {
+      "profile_id": "balanced30",
+      "combat_axes": [
+        3,
+        3,
+        3
+      ],
+      "M": 30,
+      "region_id": "S3",
+      "actor": "산호",
+      "deck_id": "standard3_benchmark",
+      "deck_status": "TEST-ONLY existing prototype vectors; comparison of potential future memories, no actual ownership/unlock guarantee",
+      "margin_id": "full",
+      "entry_composure": 30,
+      "sequence_model": "3_cyclic_orders_equal_weight",
+      "stress_assessed": true,
+      "policies": {
+        "least_adequate": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.5000000000000001,
+              "Resolve": 0.5000000000000001,
+              "Endure": 0.0,
+              "Retreat": 0.0,
+              "Faint": 0.0
+            },
+            "continue_probability": 1.0,
+            "resolve_probability": 1.0,
+            "expected": {
+              "ending_composure": 29.416666666666668,
+              "ending_enemy_vigor": 27.33333333333334,
+              "composure_lost": 0.5833333333333334,
+              "completed_turns": 7.000000000000002,
+              "cards_used": 1.0833333333333335,
+              "field_margin_after": 29.416666666666668,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 18
+          },
+          "one_error_stress": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 0.7827380952380952,
+              "Endure": 0.08928571428571459,
+              "Retreat": 0.12797619047619088,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.8720238095238099,
+            "resolve_probability": 0.7827380952380952,
+            "expected": {
+              "ending_composure": 26.434523809523895,
+              "ending_enemy_vigor": 24.351190476190563,
+              "composure_lost": 3.5654761904762,
+              "completed_turns": 7.000000000000001,
+              "cards_used": 2.0416666666666674,
+              "field_margin_after": 26.434523809523895,
+              "stress_error_actually_injected": 1.0
+            },
+            "evaluated_scripted_battles": 252
+          }
+        },
+        "highest_if_needed": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.5000000000000001,
+              "Resolve": 0.5000000000000001,
+              "Endure": 0.0,
+              "Retreat": 0.0,
+              "Faint": 0.0
+            },
+            "continue_probability": 1.0,
+            "resolve_probability": 1.0,
+            "expected": {
+              "ending_composure": 29.416666666666668,
+              "ending_enemy_vigor": 26.83333333333334,
+              "composure_lost": 0.5833333333333334,
+              "completed_turns": 7.000000000000002,
+              "cards_used": 1.0833333333333335,
+              "field_margin_after": 29.416666666666668,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 18
+          },
+          "one_error_stress": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 0.8035714285714285,
+              "Endure": 0.07738095238095262,
+              "Retreat": 0.11904761904761943,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.8809523809523812,
+            "resolve_probability": 0.8035714285714285,
+            "expected": {
+              "ending_composure": 26.446428571428655,
+              "ending_enemy_vigor": 23.89285714285721,
+              "composure_lost": 3.5535714285714386,
+              "completed_turns": 7.000000000000001,
+              "cards_used": 2.0476190476190483,
+              "field_margin_after": 26.446428571428655,
+              "stress_error_actually_injected": 1.0
+            },
+            "evaluated_scripted_battles": 252
+          }
+        }
+      },
+      "highest_minus_least": {
+        "no_error": {
+          "continue_percentage_points": 0.0,
+          "resolve_percentage_points": 0.0,
+          "expected_composure_lost": 0.0
+        },
+        "one_error_stress": {
+          "continue_percentage_points": 0.8928571428571286,
+          "resolve_percentage_points": 2.083333333333326,
+          "expected_composure_lost": -0.011904761904761418
+        }
+      }
+    },
+    {
+      "profile_id": "balanced30",
+      "combat_axes": [
+        3,
+        3,
+        3
+      ],
+      "M": 30,
+      "region_id": "S3",
+      "actor": "산호",
+      "deck_id": "fixture8_benchmark",
+      "deck_status": "TEST-ONLY existing PrototypeV05 vectors; technical upper-loadout comparison, no actual ownership/unlock guarantee",
+      "margin_id": "full",
+      "entry_composure": 30,
+      "sequence_model": "3_cyclic_orders_equal_weight",
+      "stress_assessed": true,
+      "policies": {
+        "least_adequate": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.5000000000000001,
+              "Resolve": 0.5000000000000001,
+              "Endure": 0.0,
+              "Retreat": 0.0,
+              "Faint": 0.0
+            },
+            "continue_probability": 1.0,
+            "resolve_probability": 1.0,
+            "expected": {
+              "ending_composure": 29.5,
+              "ending_enemy_vigor": 28.79166666666667,
+              "composure_lost": 0.5000000000000001,
+              "completed_turns": 7.000000000000002,
+              "cards_used": 1.1666666666666667,
+              "field_margin_after": 29.5,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 18
+          },
+          "one_error_stress": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 0.7916666666666666,
+              "Endure": 0.06547619047619066,
+              "Retreat": 0.14285714285714327,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.8571428571428573,
+            "resolve_probability": 0.7916666666666666,
+            "expected": {
+              "ending_composure": 26.630952380952458,
+              "ending_enemy_vigor": 25.678571428571544,
+              "composure_lost": 3.369047619047626,
+              "completed_turns": 7.000000000000001,
+              "cards_used": 2.2619047619047663,
+              "field_margin_after": 26.630952380952458,
+              "stress_error_actually_injected": 1.0
+            },
+            "evaluated_scripted_battles": 252
+          }
+        },
+        "highest_if_needed": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.5000000000000001,
+              "Resolve": 0.5000000000000001,
+              "Endure": 0.0,
+              "Retreat": 0.0,
+              "Faint": 0.0
+            },
+            "continue_probability": 1.0,
+            "resolve_probability": 1.0,
+            "expected": {
+              "ending_composure": 29.5,
+              "ending_enemy_vigor": 26.33333333333334,
+              "composure_lost": 0.5000000000000001,
+              "completed_turns": 7.000000000000002,
+              "cards_used": 1.1666666666666667,
+              "field_margin_after": 29.5,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 18
+          },
+          "one_error_stress": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0,
+              "Resolve": 0.857142857142857,
+              "Endure": 0.03571428571428581,
+              "Retreat": 0.10714285714285747,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.8928571428571428,
+            "resolve_probability": 0.857142857142857,
+            "expected": {
+              "ending_composure": 26.630952380952458,
+              "ending_enemy_vigor": 23.06547619047624,
+              "composure_lost": 3.369047619047626,
+              "completed_turns": 7.000000000000001,
+              "cards_used": 2.214285714285719,
+              "field_margin_after": 26.630952380952458,
+              "stress_error_actually_injected": 1.0
+            },
+            "evaluated_scripted_battles": 252
+          }
+        }
+      },
+      "highest_minus_least": {
+        "no_error": {
+          "continue_percentage_points": 0.0,
+          "resolve_percentage_points": 0.0,
+          "expected_composure_lost": 0.0
+        },
+        "one_error_stress": {
+          "continue_percentage_points": 3.5714285714285476,
+          "resolve_percentage_points": 6.547619047619035,
+          "expected_composure_lost": 0.0
+        }
+      }
+    },
+    {
+      "profile_id": "balanced20",
+      "combat_axes": [
+        2,
+        2,
+        2
+      ],
+      "M": 20,
+      "region_id": "S3",
+      "actor": "산호",
+      "deck_id": "standard3_benchmark",
+      "deck_status": "TEST-ONLY existing prototype vectors; comparison of potential future memories, no actual ownership/unlock guarantee",
+      "margin_id": "full",
+      "entry_composure": 20,
+      "sequence_model": "1218_legal_orders_conditional_product_weight",
+      "stress_assessed": false,
+      "policies": {
+        "least_adequate": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.00019968051118211225,
+              "Resolve": 0.13365282215122778,
+              "Endure": 0.1141506922257754,
+              "Retreat": 0.751996805111832,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.24800319488818529,
+            "resolve_probability": 0.1338525026624099,
+            "expected": {
+              "ending_composure": 15.664969382321877,
+              "ending_enemy_vigor": 18.154353035144428,
+              "composure_lost": 4.335030617678276,
+              "completed_turns": 7.000000000000292,
+              "cards_used": 2.9999334398296087,
+              "field_margin_after": 15.664969382321877,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 7308
+          }
+        },
+        "highest_if_needed": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0007987220447284487,
+              "Resolve": 0.6413738019169339,
+              "Endure": 0.18503727369542478,
+              "Retreat": 0.17279020234292206,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.8272097976570871,
+            "resolve_probability": 0.6421725239616624,
+            "expected": {
+              "ending_composure": 15.807408146965043,
+              "ending_enemy_vigor": 14.437499999999915,
+              "composure_lost": 4.192591853035035,
+              "completed_turns": 7.000000000000292,
+              "cards_used": 3.0000000000000027,
+              "field_margin_after": 15.807408146965043,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 7308
+          }
+        }
+      },
+      "highest_minus_least": {
+        "no_error": {
+          "continue_percentage_points": 57.92066027689018,
+          "resolve_percentage_points": 50.83200212992524,
+          "expected_composure_lost": -0.14243876464324146
+        }
+      }
+    },
+    {
+      "profile_id": "balanced30",
+      "combat_axes": [
+        3,
+        3,
+        3
+      ],
+      "M": 30,
+      "region_id": "N1",
+      "actor": "번개구름",
+      "deck_id": "standard3_benchmark",
+      "deck_status": "TEST-ONLY existing prototype vectors; comparison of potential future memories, no actual ownership/unlock guarantee",
+      "margin_id": "full",
+      "entry_composure": 30,
+      "sequence_model": "1218_legal_orders_conditional_product_weight",
+      "stress_assessed": false,
+      "policies": {
+        "least_adequate": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.00019968051118210816,
+              "Resolve": 0.10032836350727646,
+              "Endure": 0.08339989350372663,
+              "Retreat": 0.8160720624778137,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.1839279375221852,
+            "resolve_probability": 0.10052804401845856,
+            "expected": {
+              "ending_composure": 25.66451455449009,
+              "ending_enemy_vigor": 28.63769080582105,
+              "composure_lost": 4.335485445509185,
+              "completed_turns": 6.999999999999599,
+              "cards_used": 2.99993343982948,
+              "field_margin_after": 25.66451455449009,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 10962
+          }
+        },
+        "highest_if_needed": {
+          "no_error": {
+            "outcome_probabilities": {
+              "PerfectResolve": 0.0007987220447284333,
+              "Resolve": 0.5646077387291524,
+              "Endure": 0.14689829605963686,
+              "Retreat": 0.28769524316648964,
+              "Faint": 0.0
+            },
+            "continue_probability": 0.7123047568335177,
+            "resolve_probability": 0.5654064607738808,
+            "expected": {
+              "ending_composure": 25.807219559814722,
+              "ending_enemy_vigor": 24.93787717429848,
+              "composure_lost": 4.19278044018441,
+              "completed_turns": 6.999999999999599,
+              "cards_used": 2.999999999999874,
+              "field_margin_after": 25.807219559814722,
+              "stress_error_actually_injected": 0.0
+            },
+            "evaluated_scripted_battles": 10962
+          }
+        }
+      },
+      "highest_minus_least": {
+        "no_error": {
+          "continue_percentage_points": 52.837681931133254,
+          "resolve_percentage_points": 46.48784167554222,
+          "expected_composure_lost": -0.1427050053247756
+        }
+      }
+    }
+  ]
+}

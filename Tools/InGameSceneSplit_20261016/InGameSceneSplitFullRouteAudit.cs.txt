@@ -1,0 +1,315 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+using UDT3.DebugTools;
+
+namespace UDT3.EditorTools
+{
+    /// <summary>Actual authored game route plus a second actual combat resume for retreat.</summary>
+    [InitializeOnLoad]
+    public static class InGameSceneSplitFullRouteAudit
+    {
+        private const string Key = "UDT3.InGameSplitFull.";
+        private const string Folder = "D:/unity/project/UDT3/UDT3/Tools/InGameSceneSplit_20261016/full-route";
+        private static readonly string[] Protected = { "Assets/_UDT3/Scenes/GameFlow/03_Prologue.unity", "Assets/_UDT3/Resources/Prologue/ReturnDayContent.asset" };
+        private static readonly Dictionary<string, string> checkedNative = new Dictionary<string, string>();
+        private static SavedCombatDecision[] route;
+        private static double next, observeNext;
+        private static string error = "", status = "";
+        private static int checks;
+        private static bool Active => SessionState.GetBool(Key + "Active", false);
+        private static int Stage { get => SessionState.GetInt(Key + "Stage", 0); set => SessionState.SetInt(Key + "Stage", value); }
+        private static string SavePath => FlowSceneController.SavePath;
+        static InGameSceneSplitFullRouteAudit() { if (Active) { checks = SessionState.GetInt(Key + "Checks", 0); Attach(); } }
+        private static void Attach()
+        { EditorApplication.update -= Tick; EditorApplication.update += Tick; Application.logMessageReceived -= Log; Application.logMessageReceived += Log; }
+        private static void Check(bool value, string why) { checks++; if (!value) throw new InvalidOperationException(why); }
+        private static void Set(object target, string name, object value)
+        { target?.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(target, value); }
+        private static string Digest(string path)
+        { using (var sha = SHA256.Create()) return File.Exists(path) ? Convert.ToBase64String(sha.ComputeHash(File.ReadAllBytes(path))) : "ABSENT"; }
+        private static void Note(string text) => File.AppendAllText(Path.Combine(Folder, "EVIDENCE.txt"), text + "\n");
+        private static void Log(string text, string trace, LogType type)
+        { if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) error = text + "\n" + trace; }
+        public static void Execute()
+        {
+            if (Application.companyName != "UDT3_PrologueAudit" || Application.productName != "PrologueSegmentsAudit") throw new Exception("Disposable audit project required.");
+            Directory.CreateDirectory(Folder); File.WriteAllText(Path.Combine(Folder, "EVIDENCE.txt"), "Actual game route, unchanged production content/rules.\n");
+            SessionState.SetString(Key + "PriorStart", AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+            for (int i = 0; i < Protected.Length; i++) SessionState.SetString(Key + "Protected" + i, Digest(Protected[i]));
+            for (int i = 0; i < 3; i++)
+            {
+                string path = SavePath + new[] { "", ".bak", ".tmp" }[i];
+                SessionState.SetBool(Key + "HadSave" + i, File.Exists(path));
+                if (File.Exists(path)) { File.Copy(path, Path.Combine(Folder, "isolated-before-" + i), true); File.Delete(path); }
+            }
+            var game = EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView")); game.Show(); game.Focus();
+            SessionState.SetBool(Key + "Active", true); SessionState.SetFloat(Key + "Started", (float)EditorApplication.timeSinceStartup);
+            checks = 0; SessionState.SetInt(Key + "Checks", 0);
+            foreach (string flag in new[] { "MemoryGuide", "Cutpoint", "CoreSeen", "VisitSeen", "ResultSeen", "FaintNotice", "RecoveryDialogue", "RetreatNotice" }) SessionState.SetBool(Key + flag, false);
+            Stage = 0; Attach();
+            EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Boot), OpenSceneMode.Single);
+            EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(FlowSceneController.ScenePath(GameFlowScreen.Boot));
+            EditorApplication.EnterPlaymode();
+        }
+        private static void Observe(FlowSceneController flow)
+        {
+            if (flow.screen != GameFlowScreen.Life || flow.ActiveLife == null || EditorApplication.timeSinceStartup < observeNext) return;
+            observeNext = EditorApplication.timeSinceStartup + .3;
+            var host = UnityEngine.Object.FindAnyObjectByType<InGameSceneHost>();
+            Check(host != null && host.IsReady && host.RegisteredSceneCount == 9, "Life entered before nine view scenes were ready.");
+            Check(SceneManager.GetActiveScene().path == FlowSceneController.ScenePath(GameFlowScreen.Life), "Life active scene drifted.");
+            Check(UnityEngine.Object.FindObjectsByType<HalfMonthPlanPlayTest>(FindObjectsInactive.Include, FindObjectsSortMode.None).Count(x => x.gameObject.activeInHierarchy) == 1,
+                "Duplicated active life session.");
+            foreach (var node in UnityEngine.Object.FindObjectsByType<SceneUiControl>(FindObjectsSortMode.None))
+            {
+                if (!node.gameObject.activeInHierarchy || string.IsNullOrEmpty(node.group)) continue;
+                var renderer = node.GetComponentInParent<SceneUiRenderer>(); if (renderer == null) continue;
+                string expected = InGameScreenScene.ScenePath(InGameScreenScene.Resolve(renderer.channel, node.group));
+                string identity = renderer.channel + "/" + node.group + " @ " + node.gameObject.scene.path;
+                string entity = node.GetEntityId().ToString();
+                if (checkedNative.TryGetValue(entity, out string old) && old == identity) continue;
+                Check(node.gameObject.scene.path == expected, "Native scene mismatch: " + identity + " expected " + expected);
+                checkedNative[entity] = identity;
+                if (renderer.channel == "Core" && !SessionState.GetBool(Key + "CoreSeen", false)) { SessionState.SetBool(Key + "CoreSeen", true); Note("ACTUAL CORE NATIVE | " + expected); }
+                if (node.group.StartsWith("Visit ", StringComparison.Ordinal)) SessionState.SetBool(Key + "VisitSeen", true);
+                if (node.group == "Life · Results") SessionState.SetBool(Key + "ResultSeen", true);
+            }
+        }
+        private static void Tick()
+        {
+            if (!Active) return;
+            try
+            {
+                if (Stage == 990) { if (!EditorApplication.isPlayingOrWillChangePlaymode) Finish(); return; }
+                if (error.Length != 0) throw new Exception(error);
+                if (EditorApplication.timeSinceStartup - SessionState.GetFloat(Key + "Started", 0) > 720) throw new TimeoutException(status);
+                if (EditorApplication.timeSinceStartup < next) return; next = EditorApplication.timeSinceStartup + .08;
+                if ((Stage == 900 || Stage == 901) && !EditorApplication.isPlayingOrWillChangePlaymode)
+                {
+                    ValidateEnding(Stage == 900 ? CombatOutcome.Faint : CombatOutcome.Retreat);
+                    if (Stage == 900)
+                    {
+                        for (int i = 0; i < 3; i++) { string p = SavePath + new[] { "", ".bak", ".tmp" }[i]; if (File.Exists(p)) File.Delete(p); }
+                        File.Copy(Path.Combine(Folder, "before-combat.json"), SavePath);
+                        Stage = 3; route = null; checkedNative.Clear();
+                        EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life), OpenSceneMode.Single);
+                        EditorSceneManager.playModeStartScene = null; EditorApplication.EnterPlaymode(); return;
+                    }
+                    Complete(true, ""); return;
+                }
+                if (!EditorApplication.isPlaying) return;
+                Application.runInBackground = true; EditorApplication.QueuePlayerLoopUpdate();
+                var game = EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView")); game.Focus(); game.Repaint();
+                var flow = UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();
+                if (flow == null || !flow.IsReady || FlowScreenFade.Get().IsBusy || flow.IsUiTransitioning) return;
+                Observe(flow); status = "stage=" + Stage + " screen=" + flow.screen;
+                File.WriteAllText(Path.Combine(Folder, "progress.txt"), status);
+                if (Stage == 0 && flow.screen == GameFlowScreen.Title) { Stage = 1; flow.NewGame(); return; }
+                if (Stage == 1 && flow.screen == GameFlowScreen.Title) { flow.NewGame(); return; }
+                if (Stage == 1 && flow.screen == GameFlowScreen.CharacterCreation)
+                { flow.nameInput.text = "씬분리동선검수"; flow.ConfirmCharacter(); Stage = 2; return; }
+                // Both standalone prologue and authored common dialogue are advanced through their own player.
+                var reader = UnityEngine.Object.FindObjectsByType<PrologueScreenView>(FindObjectsSortMode.None).FirstOrDefault(p => p.isActiveAndEnabled && p.PageCount > 0);
+                if (reader != null) { Set(reader, "visible", 100000f); reader.Advance(); return; }
+                if (flow.screen != GameFlowScreen.Life || flow.ActiveLife == null) return;
+                var life = flow.ActiveLife; Check(!life.IsSaveBlocked, "Life blocked: " + life.Feedback);
+                SessionState.SetString(Key + "Save", life.LifeSavePath);
+                status += " half=" + life.HalfMonthOffset + " plan=" + life.CurrentScreen + " chief=" + life.ChiefOnboardingNodeId;
+                File.WriteAllText(Path.Combine(Folder, "progress.txt"), status);
+                var notice = UnityEngine.Object.FindAnyObjectByType<MemoryAcquisitionNotice>(); if (notice != null) { notice.Dismiss(); return; }
+                var combat = UnityEngine.Object.FindAnyObjectByType<DemoCombatFlow>();
+                if (life.LifeRunState.CombatProgress != null && combat != null) { DriveCombat(life, combat); return; }
+                Set(life, "revealCount", 100000f);
+                if (life.IsChiefFirstGuidePopupOpen || life.IsChiefFreeGuidePopupOpen) { life.AcknowledgeChiefFirstGuide(); return; }
+                if (life.IsChiefOnboardingPending)
+                {
+                    if (life.ChiefOnboardingNodeId == null) { life.OpenChiefOnboardingVisitPicker(); life.StartChiefOnboarding(); return; }
+                    if (life.IsChiefOnboardingChoosing) life.ChooseChiefOnboarding(0); else life.AdvanceChiefOnboarding(); return;
+                }
+                if (life.IsMemoryGuidePending)
+                {
+                    if (life.IsScreenTransitioning) return;
+                    if (life.IsMemoryGuidePopupOpen) { life.AcknowledgeMemoryGuide(); return; }
+                    if (life.CurrentScreen != PlanScreen.MemoryCards) { Check(life.OpenHomePanel(PlanScreen.MemoryCards), "Memory guide menu did not open."); return; }
+                    if (!life.IsMemoryGuideAwaitingSave)
+                    {
+                        var card = life.LifeRunState.MemoryCards.Entries.FirstOrDefault(); Check(card != null, "Prologue did not grant its memory.");
+                        Check(life.ToggleMemoryCard(card.CardId), "Memory guide card selection failed."); return;
+                    }
+                    Check(life.SaveMemoryDeck(), "Memory guide save failed.");
+                    Check(life.LifeRunState.MemoryCards.IsEquipped("CARD_PROLOGUE_RETURN_DAY"), "First memory was not equipped.");
+                    SessionState.SetBool(Key + "MemoryGuide", true); Note("MEMORY GUIDE | actual popup > menu > owned card > save");
+                    return;
+                }
+                var core = life.CoreHost;
+                if (core != null && core.IsCoreActive)
+                {
+                    var view = core.ProductionCoreUi; var runner = core.CoreRunner; if (view == null || !view.IsSceneInteractionReady) return;
+                    Check(view.MayPresentInActiveScene, "Production Core is suppressed in split scenes.");
+                    status += " core=" + runner.RunState.CurrentNodeId.Value; File.WriteAllText(Path.Combine(Folder, "progress.txt"), status);
+                    Set(view, "shownElements", 100000f);
+                    if (view.IsChoicePopupReady)
+                    {
+                        var node = runner.CoreEvent.FindNode(runner.RunState.CurrentNodeId.Value);
+                        if (node.NodeType.Value == CoreNodeTypeIds.ResponsibilityChoice) view.TrySelectResponsibility(runner.CoreEvent.FindResponsibilityChoiceSet(node.ChoiceSetId.Value).Options[0].BranchId);
+                        else if (node.NodeType.Value == CoreNodeTypeIds.StyleChoice) view.TrySelectStyle(true); else view.TryResolveStatGate(false);
+                    }
+                    else
+                    {
+                        view.TryAdvancePresentation();
+                        if (runner.CoreEvent.FindNode(runner.RunState.CurrentNodeId.Value).NodeType.Value == CoreNodeTypeIds.Complete)
+                            foreach (var node in UnityEngine.Object.FindObjectsByType<SceneUiControl>(FindObjectsSortMode.None))
+                                if (node.gameObject.activeInHierarchy && node.button != null && node.label?.text == "계속" && node.button.IsInteractable()) node.button.onClick.Invoke();
+                    }
+                    return;
+                }
+                if (life.IsScreenTransitioning) return;
+                if (life.CurrentScreen == PlanScreen.MemoryCards) { life.ReturnHome(); return; }
+                if (life.CurrentScreen == PlanScreen.Home) { life.OpenSchedule(); return; }
+                if (life.CurrentScreen == PlanScreen.Calendar)
+                {
+                    if (life.CanExecutePlan) { life.ExecuteSelectedPlan(); return; }
+                    int slot = life.IsChiefGuidedSelectionPending ? life.ChiefGuideSlotIndex : Enumerable.Range(0, life.Plan.SlotCount).FirstOrDefault(i => string.IsNullOrEmpty(life.Plan.GetSlot(i)));
+                    life.OpenSlotPicker(slot); return;
+                }
+                if (life.CurrentScreen == PlanScreen.ActivityKinds)
+                {
+                    string mode = life.IsChiefGuidedSelectionPending ? life.ChiefActiveGuideModeId : "REST_HOME";
+                    if (!life.IsActivityPopupOpen) { life.ChooseActivityKind(mode); return; }
+                    foreach (var card in life.Catalog.Cards.Where(c => c.ModeId.Value == mode)) if (life.PickActivityAndReturn(card.ActivityId.Value)) break;
+                    return;
+                }
+                if (life.CurrentScreen == PlanScreen.Results)
+                {
+                    if (life.IsVisitPurchaseOpen) { life.CloseVisitPurchaseMenu(); return; }
+                    if (life.HasPendingVisitPrelude) { life.AdvanceVisitPrelude(); return; }
+                    if (life.RoutineDialogue != null && !life.RoutineDialogue.IsComplete)
+                    {
+                        if (life.RoutineDialogue.CurrentNode.Kind == "Choice") life.ChooseRoutineDialogueOption(life.RoutineDialogue.Choices[0].ChoiceId);
+                        else life.AdvanceRoutineDialogue(); return;
+                    }
+                    if (life.HasPendingRoutineDialogue) { life.FinishVisitPresentation(); return; }
+                    if (life.CanAdvanceActivity) { life.AdvanceActivity(); return; }
+                    if (life.IsResultReviewComplete) life.ContinueAfterResults();
+                }
+            }
+            catch (Exception exception) { Complete(false, exception + " | " + status); }
+        }
+        private static void DriveCombat(HalfMonthPlanPlayTest life, DemoCombatFlow flow)
+        {
+            var state = life.LifeRunState.CombatProgress; var battle = flow.Battle;
+            if (state.Phase == CombatFlowPhase.Battle)
+            {
+                if (battle == null) return;
+                if (!SessionState.GetBool(Key + "Cutpoint", false))
+                {
+                    Check(SessionState.GetBool(Key + "MemoryGuide", false), "Memory guide was skipped by full route.");
+                    Check(life.SaveLifeProgress("SCENE_SPLIT_FULL_BEFORE_COMBAT"), "Pre-combat checkpoint failed.");
+                    File.Copy(life.LifeSavePath, Path.Combine(Folder, "before-combat.json"), true);
+                    SessionState.SetInt(Key + "InnBefore", life.LifeRunState.RelationStates.GetOrCreate("NPC_INNKEEPER").Familiarity);
+                    SessionState.SetBool(Key + "Cutpoint", true);
+                    Note("C01 COMPLETE > ACTUAL COMBAT | half=" + life.HalfMonthOffset + " | Equipped=" + battle.Session.Cards.Count);
+                }
+                if (battle.ShowingOutcome) { flow.FinishBattle(); return; }
+                if (battle.ResultPending) { battle.AdvanceTurn(); return; }
+                if (route == null)
+                {
+                    route = FindRoute(state.Definition, Stage == 3 ? CombatOutcome.Retreat : CombatOutcome.Faint);
+                    Check(route != null, "Requested outcome has no route with actual captured stats/cards.");
+                    Note("PURE SIMULATED INPUT PLAN | " + (Stage == 3 ? "Retreat" : "Faint") + " | decisions=" + string.Join(",", route.Select(d => d.axis + ":" + d.cardIndex)));
+                }
+                var choice = route[battle.Session.TurnIndex];
+                if (choice.cardIndex >= 0 && battle.PendingBoostCardIndex < 0)
+                {
+                    Check(battle.OpenMemoryMenu(), "Combat memory menu failed.");
+                    Check(battle.SelectCard(choice.cardIndex) && battle.ConfirmMemoryBoost(battle.Session, battle.Session.TurnIndex), "Combat boost selection failed.");
+                }
+                Check(battle.ChooseAxis((CombatAxis)choice.axis) && battle.CommitDecision(battle.Session, battle.Session.TurnIndex), "Actual combat decision failed.");
+                return;
+            }
+            if (state.Phase == CombatFlowPhase.FaintNotice || state.Phase == CombatFlowPhase.RecoveryDialogue || state.Phase == CombatFlowPhase.RetreatNotice)
+            {
+                string flag = state.Phase.ToString();
+                if (!SessionState.GetBool(Key + flag, false))
+                { SessionState.SetBool(Key + flag, true); Note("ACTUAL AFTERMATH | " + flag); ScreenCapture.CaptureScreenshot(Path.Combine(Folder, flag + ".png")); }
+            }
+            Set(flow, "revealTime", 100000f);
+            if (state.Phase == CombatFlowPhase.EndingThanks)
+            {
+                if (flow.ContinuePresentation()) { SessionState.SetInt(Key + "Checks", checks); Stage = Stage == 3 ? 901 : 900; }
+                return;
+            }
+            flow.ContinuePresentation();
+        }
+        // Pure planning chooses inputs only; it never changes the production definition or saved battle.
+        private static SavedCombatDecision[] FindRoute(CombatEncounterDefinition definition, CombatOutcome target)
+        {
+            var prefix = new List<SavedCombatDecision>(); SavedCombatDecision[] found = null;
+            bool Search()
+            {
+                if (!MemoryCombatSession.TryCreate(definition, out var session, out _)) return false;
+                for (int i = 0; i < prefix.Count; i++)
+                { if (i > 0 && !session.TryAdvanceTurn(out _)) return false; var d = prefix[i]; if (!session.TryDecide(i, (CombatAxis)d.axis, d.cardIndex, out _, out _)) return false; }
+                if (session.IsFinished) { if (session.Outcome != target) return false; found = prefix.ToArray(); return true; }
+                if (prefix.Count >= CombatEncounterDefinition.TurnLimit) return false;
+                if (session.AwaitingAdvance && !session.TryAdvanceTurn(out _)) return false;
+                for (int axis = 0; axis < 3; axis++) for (int card = -1; card < session.Cards.Count; card++)
+                {
+                    if (card >= 0 && !session.CanPlayCard(card)) continue;
+                    prefix.Add(new SavedCombatDecision(axis, card)); if (Search()) return true; prefix.RemoveAt(prefix.Count - 1);
+                }
+                return false;
+            }
+            Search(); return found;
+        }
+        private static void ValidateEnding(CombatOutcome expected)
+        {
+            string path = SessionState.GetString(Key + "Save", ""); Check(RunStateFileStore.TryLoad(path, out var final, out _), "Final save unreadable.");
+            Check(final.CombatProgress.Phase == CombatFlowPhase.Completed && final.HalfMonthIndex == final.CombatProgress.SourceHalfMonth + 1, "Aftermath did not advance exactly one half-month.");
+            Check(final.EventStates.IsCompleted("EV_CORE_C01") && final.SaveVersion == 20, "C01 completion/SaveVersion changed.");
+            Check(final.CombatProgress.TryReplay(out var replay) && replay.Outcome == expected, "Wrong actual final combat outcome.");
+            Check(final.RelationStates.GetOrCreate("NPC_INNKEEPER").Familiarity == SessionState.GetInt(Key + "InnBefore", -1) + (expected == CombatOutcome.Faint ? 1 : 0), "Recovery NPC familiarity differs from the approved once-only reward.");
+            Check(SessionState.GetBool(Key + "CoreSeen", false) && SessionState.GetBool(Key + "VisitSeen", false) && SessionState.GetBool(Key + "ResultSeen", false), "Native Core/visit/result scene coverage missing.");
+            Note("ENDING VERIFIED | " + expected + " | C01 retained | SaveVersion20 | NextHalf exactly +1 | Inn familiarity +" + (expected == CombatOutcome.Faint ? 1 : 0));
+            File.Copy(path, Path.Combine(Folder, expected + "-final.json"), true);
+        }
+        private static void Complete(bool pass, string failure)
+        {
+            if (Stage == 990) return;
+            SessionState.SetBool(Key + "Pass", pass); SessionState.SetString(Key + "Failure", failure); SessionState.SetInt(Key + "Checks", checks);
+            Stage = 990; if (EditorApplication.isPlayingOrWillChangePlaymode) EditorApplication.ExitPlaymode(); else Finish();
+        }
+        private static void Finish()
+        {
+            bool pass = SessionState.GetBool(Key + "Pass", false);
+            try
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    string path = SavePath + new[] { "", ".bak", ".tmp" }[i]; if (File.Exists(path)) File.Delete(path);
+                    if (SessionState.GetBool(Key + "HadSave" + i, false)) File.Copy(Path.Combine(Folder, "isolated-before-" + i), path, true);
+                }
+                for (int i = 0; i < Protected.Length; i++) Check(Digest(Protected[i]) == SessionState.GetString(Key + "Protected" + i, ""), "Protected prologue content changed.");
+                string old = SessionState.GetString(Key + "PriorStart", ""); EditorSceneManager.playModeStartScene = string.IsNullOrEmpty(old) ? null : AssetDatabase.LoadAssetAtPath<SceneAsset>(old);
+            }
+            catch (Exception exception) { pass = false; SessionState.SetString(Key + "Failure", exception.ToString()); }
+            File.WriteAllText(Path.Combine(Folder, "RESULT.txt"), (pass ? "PASS" : "FAIL") + " | Checks:" + checks + " | Actual Boot>Title>Character>Prologue>Onboarding>life guides>memory guide>C01>Faint>Recovery>NextHalf>ending | Combat checkpoint replay>Retreat>NextHalf>ending\n" + SessionState.GetString(Key + "Failure", ""));
+            SessionState.SetBool(Key + "Active", false); EditorApplication.update -= Tick; Application.logMessageReceived -= Log;
+            EditorApplication.Exit(pass ? 0 : 1);
+        }
+    }
+}
+#endif

@@ -1,0 +1,451 @@
+{
+  "result": {
+    "status": "PASS_STATIC_REVIEW_WITH_STATED_LIMITS",
+    "manuscriptChangedByThisReview": false,
+    "counts": {
+      "events": 18,
+      "roles": 72,
+      "choicesReviewed": 314,
+      "choicesChanged": 141,
+      "choicesUnchanged": 173,
+      "narrationEdits": 19,
+      "basicUseChoices": 37,
+      "deepUseChoices": 12,
+      "comparisonPairs": 160
+    },
+    "findings": [],
+    "checks": [
+      "wording_edits 실제 항목과 canonical_choices의314개 ID·순서·before 원문이 일치하며 변경 플래그를 다시 계산했다.",
+      "verification.json·change_summary.json·실제 변경 목록의314검토/141선택수정/19나레이션수정이 일치한다. 기본37·심화12·72책임·144방법 및 요구치 접두사와 숫자도 일치한다.",
+      "최종 합본 TXT의18개 전체 본문이 원본 추출 페이지에 선언된 연출19곳과 줄 시작에 한정한 책임/방법 버튼 교체만 적용한 결과와 정확히 일치한다. 그 밖의 본문은 변경되지 않았다.",
+      "본문14~108쪽의 큰따옴표·작은따옴표·꺾쇠 인용 등 검출된279개 인용 구간을 순서까지 대조해 보존을 확인했다. 선언된 연출 수정에는 대사/가사/인용 문자열 변경이 없다.",
+      "따옴표 없는 대사·가사와 카메라/Guard/판정 메타도 허용 편집 구간 밖 전체 본문 대조로 보존을 확인했다. C08 승인 Patch01과 C14/C15/C17 Patch03 참고 부록은 원문 그대로 포함됐다.",
+      "선택지만 TXT는314개 수정 후 문장이 역할·선택 순서대로 들어 있으며 전후비교 TXT는 선택141개+연출19개의160쌍을 담는다.",
+      "publication_documents.json의18개 로컬 notionBody가 각 사건의 최종 전체 본문 변환 결과와 일치한다. 참조한 사건별 전체/선택 TXT36개도 합본과 일치한다.",
+      "141개 선택 전후와19개 연출 전후를 의미 검토했다. 새 사건·단서·감정·대사·선택 구조·능력/조건/보상 변경은 발견하지 못했다. C15 생존/동일인 미확정, C16 두 역사 병치, C18 Stat0을 유지한다.",
+      "source_baseline.json에 기록된56개 원본·원본자료·Unity 파일의 현재 SHA256을 재확인했으며 차이가 없다.",
+      "이 점검은 final_review_receipt.json만 작성했다. 원고·노션·workflow_state와 다른 파일을 수정하지 않았다."
+    ],
+    "verificationScopeAndLimits": [
+      "기존 verification.json의 대사 검사는 본문14~108쪽에서 곡선 큰따옴표와 한 줄 ASCII 큰따옴표 내부 문자열을 Counter로 비교한다. 이 검사 단독으로는 순서/화자/위치 이동이나 따옴표 없는 가사를 보증하지 않는다.",
+      "이번 최종 점검은 인용 구간 순서 및 원본+허용 편집 목록에 대한 전체 최종 본문 일치 대조로 위 한계를 보완했다. 보존 판정의 직접 기준은 pdf_pages.json에 추출된 텍스트다.",
+      "원본PDF SHA256은 확인했지만206쪽의 모든 시각문자를 육안/OCR로 전수 재검증하지 않았다. PDF 추출 누락이나 원문 자체 오류까지 없다고 판정하지 않는다.",
+      "능력 대상·조건·결과의 의미 보존은 전후 문장과 원문 맥락 검토에 근거한다. 숫자·접두사 일치만으로 의미 동치를 증명하는 것은 아니다.",
+      "정적 문구·문서 범위 점검이며 게임플레이·체감 재미·Unity 실행 검증이 아니다. publication_documents 검증은 로컬 게시용 본문 대조이며 실제 노션의 현재 게시 상태는 이번 점검 범위 밖이다."
+    ]
+  },
+  "checkedFiles": [
+    {
+      "path": "C:\\Users\\미디어사역자\\Downloads\\UDT3_Full_Production_Canon_Phase7_v1_0_OWNER_LOCKED_20261005.pdf",
+      "sha256": "19810cdd559310e04a2ae51b4ad465aab73a71ab5e669e1f5467ef8210924627"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\CoreRework\\C01_DirectPresentation.json",
+      "sha256": "209ab027be8480e9fc82d9be231c7323ee23f97736638eebeae60c7aaa23e024"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\CoreRework\\C01_DirectPresentation.json.meta",
+      "sha256": "afcb168a5aced519be4e60829a766f60c69d714d3ef31fe75691d37ef09a7bd2"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\CoreRework\\C01_G1.json",
+      "sha256": "09eb27dcb507a9fdaa0e0124eb9963d39c8788b1f824ffe179d5643bd7624eb1"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\CoreRework\\C01_G1.json.meta",
+      "sha256": "7a99e2167e800d19cbcd26162bbcaf2234fa4d91b9058e08cb92dd87ef648f5d"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\FlowOnboarding\\ChiefOnboarding.json",
+      "sha256": "0c1c8a2627315186d9beb1f180a5f5936dcec1312006173c84a6aed26bfacedb"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\FlowOnboarding\\ChiefOnboarding.json.meta",
+      "sha256": "ef0ba8fb708ebadede58f117811dc96d2eceafc7cb3af9fc5224b1b27f7426b6"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\FlowOnboarding\\SecondHalfGuide.json",
+      "sha256": "436e04f2dbfff6b7d2101dc024d5fb34b932d3dc3d9feebe76e1f31f15e36edb"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\FlowOnboarding\\SecondHalfGuide.json.meta",
+      "sha256": "682ea76edc671bd5e4b1b1761b06694200e1709b49f735b69314391b840480d0"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\Prologue\\ReturnDay.json",
+      "sha256": "d9a2b84ae7a3dea271bd4d206871797cb3f3746e5716730ed9c9b2c8365602e1"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\Prologue\\ReturnDay.json.meta",
+      "sha256": "59b8092d03176cab6c0de5ac0e84851d5da2a7b7c6595d82c3a9eb9596dd9106"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\Prologue\\ReturnDayContent.asset",
+      "sha256": "85f6df1acc2537b25d93a13e00eec456f34f90932b390ca5f14ace3fff80672c"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\Prologue\\ReturnDayContent.asset.meta",
+      "sha256": "029da687af01ee6a45cb4a408b899773f7bfb94423e4ef06ca67d355c8ab24f2"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\Prologue\\ReturnDayPortraits.asset",
+      "sha256": "14997c3db0e986e3067b6858f3e5965b4801d3fe341324eb8aa6dab78d2ac9fb"
+    },
+    {
+      "path": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\Prologue\\ReturnDayPortraits.asset.meta",
+      "sha256": "ef735be5ecacc7e73c402cbf00ab1560ff4af8307d917d599ab2a46c1d9c92d0"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\C01-C18_1차원고_나레이션_선택지_표현수정_REVIEW_20261019.txt",
+      "sha256": "e9211f0b8c86b4a08bb40dc7ea44f00c8294c561973a4454d20667aec1e4fb6a"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\C01-C18_문구_전후비교_20261019.txt",
+      "sha256": "63aa2fc3990d01997b23a6a52897dff6b64dc824e4e75c1f89bd8ee5fdb64bcc"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\C01-C18_선택지만_REVIEW_20261019.txt",
+      "sha256": "6862182ed592d77542d9d71c87a47471a2f27109fa5b423d3cf5b5ccc420083e"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\build_light_edit.py",
+      "sha256": "8de6d8126ce686351fc5357f3c1937eb3fd0a358bb887a8d80b40aaae3ffd426"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\change_summary.json",
+      "sha256": "a4115c86c42fced6595b25cc02509cd9636fbaf9dda5f052a3a254de24868106"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\editorial_contract.json",
+      "sha256": "deea34207f23dbb50cbe2d1bd5fcd39ff4d91207cc1871f3fbe1690fc2a692c6"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\edits\\C13-C18_edits.json",
+      "sha256": "8b915d488093fb079b2e70298f85851c686f4c2a96dd5bf082737d4d1beef51e"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C01_1차원고_표현수정_REVIEW.txt",
+      "sha256": "65eee171651f05397b31e614823afb76862398b4f7aae04bbf1082e4989dc10b"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C01_선택지_REVIEW.txt",
+      "sha256": "c9649d7c49f54e820fd6e202f37a0e6fdd6cc410059de25958f2005686e215fb"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C02_1차원고_표현수정_REVIEW.txt",
+      "sha256": "f5027632dd1a38e08de3f9fce390605602ebd233a104a3fd3a8236f1f7fe120a"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C02_선택지_REVIEW.txt",
+      "sha256": "d80585f1bace49952955e605cec34a4ff8ae324657f1d5c94127090d75e08fdb"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C03_1차원고_표현수정_REVIEW.txt",
+      "sha256": "c94c9c5e446ebc620232063431dca0501b92ae76388f7806ce4d6488351fcef0"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C03_선택지_REVIEW.txt",
+      "sha256": "500e620d8e9ae65ea2c6630d87ea037c7d3d2499f64b99816343d57f0bb33134"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C04_1차원고_표현수정_REVIEW.txt",
+      "sha256": "60157507a5f376d6f31a9a27d1b4309f611655a77601065b8089f9a4b309e079"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C04_선택지_REVIEW.txt",
+      "sha256": "52dae6fa7bc6ddf0abde593aa9d13e6aab557f900464b85105b21462adfa263b"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C05_1차원고_표현수정_REVIEW.txt",
+      "sha256": "1947f398821d0aa19dc2ba0ff10103c400f771037bfbcad3a8229399a9209f65"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C05_선택지_REVIEW.txt",
+      "sha256": "b3fcdabc1e43737f4577f901a0e837b0f718360bdb00fc739b23de6f15802081"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C06_1차원고_표현수정_REVIEW.txt",
+      "sha256": "0115936c305a94eb75e4a28b678bb6488214c9aac60d0559a9867c33490e8c29"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C06_선택지_REVIEW.txt",
+      "sha256": "8885ac7dde7dfb7dd0221adaae9bb494f5f850465d6db0266820964753e8f564"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C07_1차원고_표현수정_REVIEW.txt",
+      "sha256": "2e86e68fbd5d3d4ab6c7661d9bc369dd7831700c514e534bf734193fe5119ba9"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C07_선택지_REVIEW.txt",
+      "sha256": "ab272f29873316aedef24dbbaa14db8d2056fc75fe2f3fe6303fa719091c7376"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C08_1차원고_표현수정_REVIEW.txt",
+      "sha256": "0e685e918030778071bdc05546f93c25aa0aba4db0d763624059d9ca42a91c9a"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C08_선택지_REVIEW.txt",
+      "sha256": "18022ccf245ce0593dd95c591f467c0a40006e843085ce2f672d51d8d04748f7"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C09_1차원고_표현수정_REVIEW.txt",
+      "sha256": "8fbc950381cf8a3fb9ae98552f909a7ca67b741cec12120737ec11b305d23bfd"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C09_선택지_REVIEW.txt",
+      "sha256": "035ab9c71c55e1b60c3c53ad6ed616f84ec133f799d0e3af4404c04aef857e9b"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C10_1차원고_표현수정_REVIEW.txt",
+      "sha256": "0f43b81e91438f4d0613eff4480be0dafc6ade3d2faa80560c67880373703e51"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C10_선택지_REVIEW.txt",
+      "sha256": "628f6259fdf6f8f4c1a06fd52971a25bf5f346f977e325051f9921ae3e63ea41"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C11_1차원고_표현수정_REVIEW.txt",
+      "sha256": "a942972ced8a405e85f530f564b73cd9f0bc3d2e2e3cfdc9e98e241023f4aec6"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C11_선택지_REVIEW.txt",
+      "sha256": "7e76235227b152ae75e3496fd133a4cf0f7a04325bde3de238f1f50b9622627f"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C12_1차원고_표현수정_REVIEW.txt",
+      "sha256": "a688eb44b4b047c40e3b91b989ac148e627752d37bbeda59e3af31e42a0b2244"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C12_선택지_REVIEW.txt",
+      "sha256": "6ded389d043ec80628e84a954dbe57f8e484c8110773bf2d9cf92ab1536db4c9"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C13_1차원고_표현수정_REVIEW.txt",
+      "sha256": "07945652563a2098b2ffde6b6610d17807afe45bbb4d0acad810134e42db6efa"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C13_선택지_REVIEW.txt",
+      "sha256": "081b657b10e4ff38a64004c352e7223ab20b68d6cc666972719c84d27081b119"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C14_1차원고_표현수정_REVIEW.txt",
+      "sha256": "830a0d489c2e10178bc621de3499e1f766c5352add91259eb35deca14986231f"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C14_선택지_REVIEW.txt",
+      "sha256": "dcc1806946264171dc4a3b615229d0ff00557333f676dc9907a59eb2b9f787ce"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C15_1차원고_표현수정_REVIEW.txt",
+      "sha256": "60bfc2cb06dcf84aa4bb6bbe640724430b026af87ede73cf7cf01ed774f90ffd"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C15_선택지_REVIEW.txt",
+      "sha256": "39d5b5c5290c3cfd5d3eba808099fcf03ac53727f116920f712b73b1ba4f8824"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C16_1차원고_표현수정_REVIEW.txt",
+      "sha256": "2319828c5a592847fb69e152201a58dbcea5dd7d4f7322021dc4765452561eb4"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C16_선택지_REVIEW.txt",
+      "sha256": "fb00e04300f595cf22cefc8e63a8023c966739783fa9b1da76e91f1013cd259f"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C17_1차원고_표현수정_REVIEW.txt",
+      "sha256": "20933e1e12e98fac23dde00e6157d3ac4d041c226a097d1f75354369f29e7ae0"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C17_선택지_REVIEW.txt",
+      "sha256": "5da8ce75109c6b782698f284d66ef72a6a7aaaa9af902f8c3cee6227ac51605e"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C18_1차원고_표현수정_REVIEW.txt",
+      "sha256": "9bca5a680975ea60517edc0acd51f8b61d6efa9c1700940634632abbe02e9326"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\events\\C18_선택지_REVIEW.txt",
+      "sha256": "20996565d69926adf3b696de5704547c0c94b27c59feb306295259a44127a2bd"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\publication_documents.json",
+      "sha256": "82dfccd40d57102d39e11faed7ccd6d10414c0a35d71f05c653624794e921723"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\source_baseline.json",
+      "sha256": "579ca05015d921455975ba440ee972bd59f230cad19f01a8ed260105c4bc99b8"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C01_source.json",
+      "sha256": "575704294182cdec92a03d7892a9e74268d633d1432a288311508e866469d81d"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C01_source.txt",
+      "sha256": "67ff196fe709469650f2755b99ed1189a80a828dc52f1046f1464b17f54d07f2"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C02_source.json",
+      "sha256": "bdff1484673ab83dff2b1d71e25b24b3d6ac14cf8bdcff75358453a8208e5a78"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C02_source.txt",
+      "sha256": "e881e762550ae258b143f8d8527e93b46d9a35e502178c699446deef5dbdaf14"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C03_source.json",
+      "sha256": "42004c7c3388c4ff089e5ae7d11be47788676fd6ed973f0b895d896d135c86e9"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C03_source.txt",
+      "sha256": "8854e4a8e47e7059e1abf91df61f8c730e15e33debd3751bfe09ba164b015727"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C04_source.json",
+      "sha256": "ccb5027879b8f932861b453a1bc01c9c5648413186892d42cb91620ca5243382"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C04_source.txt",
+      "sha256": "f1bf721ce4f4aa2e42b6f10f9f39437c5feee881f6436b321ff23c0c084ab9fa"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C05_source.json",
+      "sha256": "caf47b2074c76a8577069858def54ee0372702a3e620e68eb8833ecec1255f42"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C05_source.txt",
+      "sha256": "ef2177673a0e742c7d7cdb8a4bd0fd0b18fea06bc15af62e2071bbaa60e0f4e1"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C06_source.json",
+      "sha256": "69370dcf38325eb260846020bbeffa04d4ffaaccbbdbe19824bdb75783c00403"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C06_source.txt",
+      "sha256": "142b656735842981e8f293a3915951b90cd734027deb8603c07edde496cef535"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C07_source.json",
+      "sha256": "39f28f224e2de5f5e769b246440ebf46b9dc983159a3915559c8f2d65d03d208"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C07_source.txt",
+      "sha256": "713857153c194aa1cebb55874738892a70aaa4c2b88d5cfbbad9e3b5545aaa79"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C08_source.json",
+      "sha256": "86f2176d071aaf8667571673ebe86c354c9a5497b549185d946e9423bf4c3370"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C08_source.txt",
+      "sha256": "25f124fb8dcf1aae2104eff66549458e5b93586a4792726823f84d0b278eac7e"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C09_source.json",
+      "sha256": "4ab802824879b6cbb4c1786cdb7fef0e790ef3818542b0819d55f409db62809f"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C09_source.txt",
+      "sha256": "bd959464a0003ddd4a6719d5cc835fa50fb84ab536722e528b591d1b3dfc5347"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C10_source.json",
+      "sha256": "7f4d5196839d6ceeca815a383e7efefbbbe126104ab7feb5d0bbe1991563d7bd"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C10_source.txt",
+      "sha256": "a19a79a28ae7ebda4906b42fc7f819790662bf0a1fc2fe6933b59df152c24498"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C11_source.json",
+      "sha256": "ff5dfc8d5e51caf5edf0755fca6fbb1ab6b3ee464f284ec3cccc56d9f007f64d"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C11_source.txt",
+      "sha256": "942be076d920f1ac3722b31a75d18dda3a911db1c45e6d71c3fe62af393b40d3"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C12_source.json",
+      "sha256": "0f7435882cc953b84ae4c7d91e5534402d7985e928a0afa5bc98a7e9f374844e"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C12_source.txt",
+      "sha256": "221950153ce4649bf7e617ea6303793ccd1979b8bc34133771fec936a87b71b4"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C13_source.json",
+      "sha256": "d15ae03cb636fb23bf07fc7f3f6f9f5b82a1ecf6b6c7948ab02dc0dc79bde486"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C13_source.txt",
+      "sha256": "ac75cb01888b89823f987d33c924824b2e11fb23f4317a948e04ef65e9f30740"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C14_source.json",
+      "sha256": "79d97783881025f86e9c3623541ebafa282c4e790f9f5ae56ab0dda75f77ef24"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C14_source.txt",
+      "sha256": "4fe08bdc924a6979d2954801f4ce52be30408113bccac009c943da2b0872d4ec"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C15_source.json",
+      "sha256": "d0006a9f55c7e3a1e854d66258bf5043ff7c84be5c11334af22ebf605dbf9fae"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C15_source.txt",
+      "sha256": "bce01362cbb58000a7cf37e5c4f6db6c51d02a80efb84af56c3bf67a401c3b00"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C16_source.json",
+      "sha256": "f906ce23eb40871b33798264b903a5e4ffab911b7b4179be521475079e3bc54a"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C16_source.txt",
+      "sha256": "955d69201a94cbfb61b64c5f67426a6bd5ed98dfa021162ff02bed640c6a5cde"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C17_source.json",
+      "sha256": "0e59074c21bb52e056cf9a0b8c2dd2db8da652c455b5a28a693b537a41d3d1ea"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C17_source.txt",
+      "sha256": "3b6e88b2feea97653a384922978df61d5a53f452c34dd0b46e85e95c97a6f1b5"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C18_source.json",
+      "sha256": "7a7649b5c6190d8635950f1f00fa963ffd5166658231b5de5d838f289d867046"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\C18_source.txt",
+      "sha256": "e0cc835633b8e18897748de3435dbbe6f00317ccfd738961a1d5fce3fb9168f4"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\canonical_choices.json",
+      "sha256": "4173a999912b8d06a415eda0b5a2252861b45135ad28d167269e9a9f680886af"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\canonical_roles.json",
+      "sha256": "028e486048a8acb4392f5379abcf9c99c088f5f5e14089a9ce8d3a1f2f14b88a"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\event_index.json",
+      "sha256": "18c91062d5d948dfcdb0b033a242878d61c06c80345745426a1c3e8299b1fd77"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\pdf_pages.json",
+      "sha256": "83db89322e2460ce5f0997251b920609b8514b45757ab9f1faaa6f0bf2ae6fe7"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\source_info.json",
+      "sha256": "971bb0fd520a991cda5271cdc24f3e7852c09dac49ccdf0204a5705d79ef8b91"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\verification.json",
+      "sha256": "ebd3a752a40660b11b664e3f82c5a639c82d9f8b9cf0f12bc28fce33ef24e8ad"
+    },
+    {
+      "path": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\wording_edits.json",
+      "sha256": "f0c0724cbf22b5110ef7e4d7c75f1b3a2ca09c56f10998f3dd5f995d4507e319"
+    }
+  ]
+}

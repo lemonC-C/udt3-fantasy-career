@@ -1,0 +1,218 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using System.Security.Cryptography;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.UI;
+
+// Copy into the owned clone's Editor folder. Called by FirstTrustV78Audit; never exits Unity itself.
+public static class CombatTextV78Audit
+{
+    const string Clone = "D:/Temp/UDT3TrustQuestAudit_20261020";
+    const string Output = "N:/개인/0게임개발/UDT3/output/first_trust_dialogue_integration_v78_20261024";
+    [Serializable] sealed class ActionPacket { public CombatActionDefinition[] actions; }
+    [Serializable] sealed class ApprovedPacket { public ApprovedRow[] records; }
+    [Serializable] sealed class ApprovedRow { public string npc; public Contract contract; }
+    [Serializable] sealed class Contract { public string item; }
+    [Serializable] sealed class CaseRow { public string name; public bool passed; public int assertions; public string error; }
+    [Serializable] sealed class Report
+    {
+        public string status, error, prototypeHash;
+        public int assertions, legacyActions, neutralActions, comparedTurns, approvedNpcContracts;
+        public bool sourceNumericalBlockUnchanged, actualResourcesLoaded, userSaveAccess, productionEditorUsed;
+        public bool explorationBeginCombatReplay, renderedPlaythrough;
+        public List<CaseRow> cases = new List<CaseRow>();
+        public string scope = "Exact legacy display aliases, live Resources loading, locked prototype preservation, source numerical block equality, original seven-turn session receipts and definition immutability. No player save, scene or play mode.";
+        public string limits = "No full exploration BeginCombat/seed replay or rendering. RNG preservation is checked by the unchanged numerical source block and unchanged pool axis/index shape. Missing/corrupt catalog behavior is tested through the pure mapper, without deleting real assets.";
+    }
+    static Report report;
+    static CombatActionDefinition[] legacy, neutral;
+    static readonly BindingFlags Fields = BindingFlags.Instance | BindingFlags.NonPublic;
+    static void Check(bool value, string why)
+    { report.assertions++; if (!value) throw new InvalidOperationException(why); }
+    static void Case(string name, Action body)
+    {
+        var row = new CaseRow { name = name }; int before = report.assertions;
+        try { body(); row.passed = true; }
+        catch (Exception e) { row.error = e.ToString(); throw; }
+        finally { row.assertions = report.assertions - before; report.cases.Add(row); }
+    }
+    public static void RunChecks()
+    {
+        report = new Report { status = "RUNNING" };
+        string root = Path.GetFullPath(Path.GetDirectoryName(Application.dataPath)).Replace('\\', '/').TrimEnd('/');
+        if (!Application.isBatchMode || Application.isPlaying || root != Clone)
+            throw new InvalidOperationException("CombatTextV78Audit requires the owned batch clone.");
+        try
+        {
+            Case("production_resources_12_actions_axis_index_and_locked_fixture", LoadAndCompareSource);
+            Case("all_12_exact_legacy_tuple_aliases_original_immutable", ExactAliases);
+            Case("unknown_partial_null_and_malformed_catalog_are_not_inferred", Rejections);
+            Case("actual_resource_loader_aliases_legacy_saved_action_text", LiveResourceAliases);
+            Case("final_12_contract_npc_and_material_names_absent_from_enemy_text", NoQuestVocabulary);
+            Case("original_seven_turn_definition_and_receipts_unchanged_by_alias", SessionImmutability);
+            report.status = "PASS";
+        }
+        catch (Exception e) { report.status = "FAIL"; report.error = e.ToString(); throw; }
+        finally
+        {
+            Directory.CreateDirectory(Output);
+            File.WriteAllText(Path.Combine(Output, "combat_validation.json"), JsonUtility.ToJson(report, true));
+            Debug.Log("[UDT3] V78 COMBAT TEXT " + report.status + " | Assertions:" + report.assertions + " | Turns:" + report.comparedTurns);
+        }
+    }
+    static string Hash(byte[] bytes)
+    { using (var h = SHA256.Create()) return BitConverter.ToString(h.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant(); }
+    static string Normalize(string s) => s.Replace("\r\n", "\n");
+    static string Slice(string source, string start, string end)
+    {
+        int left = source.IndexOf(start, StringComparison.Ordinal);
+        int right = left < 0 ? -1 : source.IndexOf(end, left + start.Length, StringComparison.Ordinal);
+        Check(left >= 0 && right > left, "Expected baseline numerical block not found.");
+        return source.Substring(left, right - left);
+    }
+    static void LoadAndCompareSource()
+    {
+        var oldAsset = Resources.Load<TextAsset>("CombatTests/PrototypeV05");
+        var newAsset = Resources.Load<TextAsset>("Combat/ExplorationSproutActions");
+        Check(oldAsset != null && newAsset != null, "Both real Resources catalogs are required.");
+        legacy = JsonUtility.FromJson<ActionPacket>(oldAsset.text).actions;
+        neutral = JsonUtility.FromJson<ActionPacket>(newAsset.text).actions;
+        Check(legacy != null && neutral != null && legacy.Length == 12 && neutral.Length == 12, "Expected twelve actions in both catalogs.");
+        report.legacyActions = legacy.Length; report.neutralActions = neutral.Length;
+        for (int i = 0; i < 12; i++)
+            Check((int)legacy[i].Axis == i / 4 && legacy[i].Axis == neutral[i].Axis,
+                "Text separation changed the random pool axis/index order: " + i);
+        string fixture = Path.Combine(Application.dataPath, "_UDT3/Resources/CombatTests/PrototypeV05.json");
+        string baseline = Path.Combine(Output, "baseline/Assets/_UDT3/Resources/CombatTests/PrototypeV05.json");
+        report.prototypeHash = Hash(File.ReadAllBytes(fixture));
+        Check(report.prototypeHash == Hash(File.ReadAllBytes(baseline)), "Locked test fixture changed.");
+        string before = Normalize(File.ReadAllText(Path.Combine(Output, "baseline/Assets/_UDT3/Scripts/Runtime/ExplorationSlotSession.cs")));
+        string after = Normalize(File.ReadAllText(Path.Combine(Application.dataPath, "_UDT3/Scripts/Runtime/ExplorationSlotSession.cs")));
+        Check(before.Contains("Resources.Load<TextAsset>(\"CombatTests/PrototypeV05\")") &&
+              after.Contains("Resources.Load<TextAsset>(\"Combat/ExplorationSproutActions\")"), "Production path was not separated from the test fixture.");
+        string start = "int rngBefore = s.rngState;", end = "s.definitionJson = JsonUtility.ToJson(definition);";
+        Check(Slice(before, start, end) == Slice(after, start, end), "RNG draws, axis distribution, bonus or definition math changed.");
+        report.sourceNumericalBlockUnchanged = true;
+    }
+    static bool Same(CombatActionDefinition a, CombatActionDefinition b) => a != null && b != null &&
+        a.Axis == b.Axis && a.Title == b.Title && a.Description == b.Description;
+    static CombatActionDefinition Copy(CombatActionDefinition a) => new CombatActionDefinition(a.Axis, a.Title, a.Description);
+    static CombatActionDefinition[] CopyPool(CombatActionDefinition[] pool)
+    { var result = new CombatActionDefinition[pool.Length]; for (int i = 0; i < pool.Length; i++) result[i] = Copy(pool[i]); return result; }
+    static void ExactAliases()
+    {
+        for (int i = 0; i < 12; i++)
+        {
+            var original = Copy(legacy[i]); string before = JsonUtility.ToJson(original);
+            Check(ExplorationCombatActionText.TryGetKnownLegacyDisplay(original, legacy, neutral, out var mapped), "Exact legacy tuple was not recognized: " + i);
+            Check(Same(mapped, neutral[i]) && mapped.Axis == original.Axis, "Alias selected a different action or axis: " + i);
+            JsonUtility.FromJsonOverwrite("{\"title\":\"owned:mutated-display-copy\"}", mapped);
+            Check(JsonUtility.ToJson(original) == before && Same(legacy[i], original), "Alias mutated original or catalog: " + i);
+        }
+    }
+    static void Reject(CombatActionDefinition action, IReadOnlyList<CombatActionDefinition> oldPool,
+        IReadOnlyList<CombatActionDefinition> newPool, string why)
+    {
+        string before = action == null ? null : JsonUtility.ToJson(action);
+        Check(!ExplorationCombatActionText.TryGetKnownLegacyDisplay(action, oldPool, newPool, out var shown), why);
+        Check(ReferenceEquals(action, shown) && (action == null || JsonUtility.ToJson(action) == before), "Rejected alias changed the original: " + why);
+    }
+    static void Rejections()
+    {
+        Reject(new CombatActionDefinition(legacy[0].Axis, "unknown", legacy[0].Description), legacy, neutral, "Unknown title inferred.");
+        Reject(new CombatActionDefinition(legacy[0].Axis, legacy[0].Title, legacy[0].Description + " "), legacy, neutral, "Partial description matched.");
+        Reject(new CombatActionDefinition(CombatAxis.Insight, legacy[0].Title, legacy[0].Description), legacy, neutral, "Different axis matched.");
+        Reject(null, legacy, neutral, "Null action mapped.");
+        Reject(legacy[0], null, neutral, "Missing old pool accepted.");
+        Reject(legacy[0], legacy, null, "Missing current pool accepted.");
+        Reject(legacy[0], legacy, new CombatActionDefinition[11], "Short current pool accepted.");
+        Reject(legacy[0], new CombatActionDefinition[11], neutral, "Short old pool accepted.");
+        var malformed = CopyPool(neutral); malformed[11] = null;
+        Reject(legacy[0], legacy, malformed, "Null catalog entry accepted.");
+        malformed = CopyPool(neutral); malformed[11] = new CombatActionDefinition(CombatAxis.Execution, neutral[11].Title, neutral[11].Description);
+        Reject(legacy[0], legacy, malformed, "Axis/index corruption accepted.");
+        malformed = CopyPool(neutral); malformed[11] = new CombatActionDefinition(neutral[11].Axis, "", neutral[11].Description);
+        Reject(legacy[0], legacy, malformed, "Empty authored title accepted.");
+        malformed = CopyPool(legacy); malformed[11] = new CombatActionDefinition(legacy[11].Axis, legacy[11].Title, "");
+        Reject(legacy[0], malformed, neutral, "Empty legacy description accepted.");
+        Check(ExplorationCombatActionText.ForDisplay(null) == null, "Live display helper rejected null by exception.");
+    }
+    static void LiveResourceAliases()
+    {
+        for (int i = 0; i < 12; i++)
+        {
+            var action = Copy(legacy[i]); string before = JsonUtility.ToJson(action);
+            Check(Same(ExplorationCombatActionText.ForDisplay(action), neutral[i]), "Real Resources alias differs: " + i);
+            Check(JsonUtility.ToJson(action) == before, "Real Resources helper changed the source action.");
+        }
+        var unknown = new CombatActionDefinition(CombatAxis.Execution, "owned:unknown", "owned:unknown");
+        Check(ReferenceEquals(unknown, ExplorationCombatActionText.ForDisplay(unknown)), "Live loader inferred an unknown action.");
+        report.actualResourcesLoaded = true;
+    }
+    static void NoQuestVocabulary()
+    {
+        var approved = JsonUtility.FromJson<ApprovedPacket>(File.ReadAllText(Path.Combine(Output, "approved_first12.json")));
+        Check(approved?.records != null && approved.records.Length == 12, "Approved first12 manifest missing.");
+        report.approvedNpcContracts = approved.records.Length;
+        var banned = new List<string> { "의뢰", "퀘스트", "약초", "바구니", "가이오", "풀줄기", "마른풀", "들박하", "꽃솜", "깃털", "짚풀", "덩굴", "산딸기", "송진", "섬유", "화살대", "열매껍질" };
+        foreach (var row in approved.records)
+        { Check(!string.IsNullOrWhiteSpace(row.npc) && !string.IsNullOrWhiteSpace(row.contract?.item), "Approved manifest row lacks NPC/material."); banned.Add(row.npc); banned.Add(row.contract.item); }
+        foreach (var action in neutral)
+            foreach (string term in banned)
+                Check((action.Title + "\n" + action.Description).IndexOf(term, StringComparison.Ordinal) < 0,
+                    "Enemy text references a quest NPC/material: " + term + " in " + action.Title);
+        // Body/terrain words such as 잎, 뿌리 and 풀 are intentionally not banned in isolation.
+    }
+    static string DefinitionJson(MemoryCombatSession session) => JsonUtility.ToJson(
+        typeof(MemoryCombatSession).GetField("definition", Fields).GetValue(session));
+    static void SessionImmutability()
+    {
+        int[] sequence = { 0, 4, 8, 3, 7, 11, 1 };
+        var actions = new CombatActionDefinition[7];
+        for (int i = 0; i < actions.Length; i++) actions[i] = Copy(legacy[sequence[i]]);
+        var cards = new[] { new CombatCardDefinition("OWNED_V78", "검사용 기억", "격리된 수치 비교", new CombatVector(2, 2, 2)) };
+        var definition = CombatEncounterDefinition.CreateAxisSelection(cards, actions, new CombatVector(2, 1, 1),
+            50, 50, new CombatVector(3, 2, 2), CombatAxisComparison.EnemyActingAxis);
+        string frozen = JsonUtility.ToJson(definition);
+        Check(MemoryCombatSession.TryCreate(definition, out var shownSession, out var reason), "Shown session: " + reason);
+        Check(MemoryCombatSession.TryCreate(definition, out var control, out reason), "Control session: " + reason);
+        for (int turn = 0; turn < 7; turn++)
+        {
+            string sessionDefinition = DefinitionJson(shownSession), originalAction = JsonUtility.ToJson(shownSession.CurrentAction);
+            int beforeComposure = shownSession.Composure, beforeVigor = shownSession.EnemyVigor;
+            var displayed = ExplorationCombatActionText.ForDisplay(shownSession.CurrentAction);
+            Check(Same(displayed, neutral[sequence[turn]]), "Saved legacy action not shown neutrally.");
+            JsonUtility.FromJsonOverwrite("{\"title\":\"owned:display-only\"}", displayed);
+            Check(DefinitionJson(shownSession) == sessionDefinition && JsonUtility.ToJson(shownSession.CurrentAction) == originalAction &&
+                shownSession.Composure == beforeComposure && shownSession.EnemyVigor == beforeVigor && shownSession.TurnIndex == turn &&
+                !shownSession.AwaitingAdvance && shownSession.Receipts.Count == turn, "Display alias altered frozen definition or session resources.");
+            var axis = turn % 2 == 0 ? shownSession.CurrentAction.Axis : (CombatAxis)(((int)shownSession.CurrentAction.Axis + 1) % 3);
+            int card = turn == 2 ? 0 : -1;
+            Check(shownSession.TryDecide(turn, axis, card, out var actual, out reason), "Shown decision: " + reason);
+            Check(control.TryDecide(turn, axis, card, out var expected, out reason), "Control decision: " + reason);
+            Check(actual.Axis == expected.Axis && actual.PlayerAxis == expected.PlayerAxis && actual.BaseAxisValue == expected.BaseAxisValue &&
+                actual.BoostAxisValue == expected.BoostAxisValue && actual.ResponseValue == expected.ResponseValue &&
+                actual.EnemyAxisValue == expected.EnemyAxisValue && actual.ComposureAfter == expected.ComposureAfter &&
+                actual.EnemyVigorAfter == expected.EnemyVigorAfter && actual.CardKey == expected.CardKey,
+                "Alias changed an actual battle receipt.");
+            Check(shownSession.Composure == control.Composure && shownSession.EnemyVigor == control.EnemyVigor &&
+                shownSession.Outcome == control.Outcome && shownSession.IsCardUsed(0) == control.IsCardUsed(0), "Alias changed battle state/card use.");
+            Check(JsonUtility.ToJson(definition) == frozen && DefinitionJson(shownSession) == frozen,
+                "Saved definition text was rewritten by the display alias.");
+            report.comparedTurns++;
+            if (turn < 6)
+            {
+                Check(!shownSession.IsFinished && !control.IsFinished, "Explicit seven-turn fixture ended early.");
+                Check(shownSession.TryAdvanceTurn(out reason) && control.TryAdvanceTurn(out reason), "Advance: " + reason);
+            }
+        }
+        Check(shownSession.IsFinished && control.IsFinished && shownSession.CompletedTurnCount == 7 && control.CompletedTurnCount == 7,
+            "Seven-turn comparison incomplete.");
+    }
+}
+#endif

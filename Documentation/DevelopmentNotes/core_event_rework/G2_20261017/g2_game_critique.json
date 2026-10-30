@@ -1,0 +1,670 @@
+{
+  "schemaVersion": "UDT3.G2.C01.game_critique.v1",
+  "createdUtc": "2026-10-17T13:35:19.746428+00:00",
+  "authorRole": "독립 게임 설계 검토: 저장된 전수 실행 보고서·승인 원고·현행 소스·직접 연 신규 캡처를 교차 확인",
+  "scope": "WF03-01 / C01_REWORK_G1_v1 / G2 사용자 검토 전 내부 비평. 이 작업은 기존 실행 결과를 읽고 새 연구 JSON만 저장했으며 Unity를 실행하거나 원본 UI·세션·감사를 수정하지 않았다.",
+  "verdict": {
+    "status": "READY_FOR_USER_G2_REVIEW_WITH_SCOPE_LIMITS",
+    "userApprovalPending": true,
+    "judgement": "선택한 몫을 두 번의 결정으로 실행하고, 실제 수행 범위와 이름·다음 만남을 연결하는 검토본은 성립했다. 가장 큰 남은 질문은 행동과 성향 차이가 화면에서 충분히 느껴지는가이다. 현재 증거로 정상 육성의 보람·전체 생활 통합·사용자 재미까지 통과라고 말할 수 없다.",
+    "confirmedStrengths": [
+      "공개 선택은 생활 행동으로 읽히고 작업 방식·능력 수치의 제작 용어를 선택지에 드러내지 않는다.",
+      "J/P는 같은 기본 성공과 능력 문턱을 공유하면서 시작 순서와 상황 조정의 대사가 다르다.",
+      "BASE의 도움도 완결되며, 상위 능력은 같은 책임 안의 추가 성과로 이어지고 이름과 후속 반응이 실제 깊이에 맞는다."
+    ],
+    "mainDesignRisk": "짧은 도형 연출과 읽기 진행이 실제 작업을 했다는 감각을 충분히 만들지 못하면, 단축한 입력 수만으로는 이전의 절차적 인상이 해소되지 않을 수 있다. 이는 현재 확인된 고장 판정이 아니라 사용자 플레이로 확인할 설계 위험이다.",
+    "funValidated": false,
+    "scopeForApproval": "C01의 상황 이해·두 선택의 체감·즉시 및 다음 만남의 여운만 G2에서 판단한다. 이 판단을 전체 코어·직업 분류·성장 경제의 승인으로 확대하지 않는다."
+  },
+  "evidence": {
+    "approvedSourceHashMatches": true,
+    "fullGuiAudit": {
+      "path": "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/gui-audit/play-audit.json",
+      "sha256": "c3cb4f3ba25ce7e2e7d411d3d6d43d90a30e30ae4d2c3477ce5c8a07221aee08",
+      "status": "PASS",
+      "scope": "28 approved routes plus two high-stat safety fallback fixtures rendered once; every beat and both decisions fit-tested in all three fixed GameViews. One default .55s animation per beat. At least three queued mouse actions; remaining traversals use public GUI actions.",
+      "contentVersion": "C01_REWORK_G1_v1",
+      "sourceSha256": "3027aabb5553a7b6219b74105df4d9ec68a0a763f88bbc3ba394b6dd99dfd09d",
+      "startedUtc": "2026-10-17T13:13:39.6582071Z",
+      "finishedUtc": "2026-10-17T13:20:01.7676207Z",
+      "routes": 28,
+      "extraSafetyRoutes": 2,
+      "renderedMainBeats": 598,
+      "renderedCallbackBeats": 60,
+      "viewportWidths": [
+        1280,
+        960,
+        800
+      ],
+      "viewportHeights": [
+        720,
+        540,
+        450
+      ],
+      "defaultAnimationSeconds": 0.550000011920929,
+      "acceleratedAnimation": false,
+      "directlyPerformedSessionBeats": false,
+      "playerFunValidated": false,
+      "pointerNexts": 1,
+      "pointerRoles": 1,
+      "pointerMethods": 1,
+      "publicNexts": 657,
+      "publicRoles": 29,
+      "publicMethods": 29,
+      "screenshots": 17,
+      "guiDiskResumePoints": [
+        {
+          "label": "role-intent",
+          "route": "C01_A_J_BASE_KNOWN",
+          "phase": "Setup",
+          "beat": "A_SETUP",
+          "stateSha256": "61f0a217bcb0ea3d3999fa8e7e3d0f1232fa332500376bba58ceed2f7b9b7261",
+          "distinctSessionObject": true,
+          "identicalState": true,
+          "actualRenderedCursor": true
+        },
+        {
+          "label": "method-intent",
+          "route": "C01_A_J_BASE_KNOWN",
+          "phase": "Method",
+          "beat": "A_J01",
+          "stateSha256": "bfd70eac13b6065fd6272160b2313c75230b3496b6b2f7c6138c6507428dbec3",
+          "distinctSessionObject": true,
+          "identicalState": true,
+          "actualRenderedCursor": true
+        },
+        {
+          "label": "first-performance",
+          "route": "C01_A_J_BASE_KNOWN",
+          "phase": "Method",
+          "beat": "A_J02",
+          "stateSha256": "c8a72fbcda7b736bbbb02f4c169c23e3c6f27609dfe2ecdf00aafd561921eb51",
+          "distinctSessionObject": true,
+          "identicalState": true,
+          "actualRenderedCursor": true
+        },
+        {
+          "label": "actual-outcome",
+          "route": "C01_A_J_BASE_KNOWN",
+          "phase": "Outcome",
+          "beat": "A_BASE01",
+          "stateSha256": "83a0b08862959172ec8769ec3bbacf9a2b5d13c41c869971c28aa3cc11e0130c",
+          "distinctSessionObject": true,
+          "identicalState": true,
+          "actualRenderedCursor": true
+        },
+        {
+          "label": "event-completed",
+          "route": "C01_A_J_BASE_KNOWN",
+          "phase": "LifeReady",
+          "beat": "",
+          "stateSha256": "426c01f566c07402da073880acd03fbea9c29e6ce91e89b2437915d9153487aa",
+          "distinctSessionObject": true,
+          "identicalState": true,
+          "actualRenderedCursor": true
+        },
+        {
+          "label": "callback-cursor",
+          "route": "C01_A_J_BASE_KNOWN",
+          "phase": "Callback",
+          "beat": "CB_NAME",
+          "stateSha256": "a6efe1f04c07cfc22761841f83954dd381734d7256917b07432759844bab1c87",
+          "distinctSessionObject": true,
+          "identicalState": true,
+          "actualRenderedCursor": true
+        }
+      ],
+      "actualQueuedMouse": [
+        {
+          "action": "Next",
+          "route": "C01_A_J_BASE_KNOWN",
+          "beforeCursor": "727254ae80a348c9a2879976ee1ed20b:C01_REWORK_G1_v1:Opening:::0:0",
+          "afterCursor": "727254ae80a348c9a2879976ee1ed20b:C01_REWORK_G1_v1:Opening:::1:1",
+          "x": 1166.0,
+          "y": 639.0,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "action": "Role",
+          "route": "C01_A_J_BASE_KNOWN",
+          "beforeCursor": "727254ae80a348c9a2879976ee1ed20b:C01_REWORK_G1_v1:RoleChoice:::0:8",
+          "afterCursor": "727254ae80a348c9a2879976ee1ed20b:C01_REWORK_G1_v1:Setup:A::0:9",
+          "x": 336.0,
+          "y": 545.0,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "action": "Method",
+          "route": "C01_A_J_BASE_KNOWN",
+          "beforeCursor": "727254ae80a348c9a2879976ee1ed20b:C01_REWORK_G1_v1:MethodChoice:A::0:10",
+          "afterCursor": "727254ae80a348c9a2879976ee1ed20b:C01_REWORK_G1_v1:Method:A:J:0:11",
+          "x": 336.0,
+          "y": 582.0,
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "callbackVariants": [
+        "CB_C01_A_BASE|confirmed",
+        "CB_C01_A_BASE|fallback",
+        "CB_C01_A_BASIC|confirmed",
+        "CB_C01_A_BASIC|fallback",
+        "CB_C01_A_DEEP|confirmed",
+        "CB_C01_A_DEEP|fallback",
+        "CB_C01_B_BASE|confirmed",
+        "CB_C01_B_BASE|fallback",
+        "CB_C01_B_BASIC|confirmed",
+        "CB_C01_B_BASIC|fallback",
+        "CB_C01_C_BASE|confirmed",
+        "CB_C01_C_BASE|fallback",
+        "CB_C01_D_BASE|confirmed",
+        "CB_C01_D_BASE|fallback"
+      ]
+    },
+    "correctedVisualSmoke": {
+      "path": "D:/CodexData/temp/UDT3-WF03-C01-20261017/Project/Tools/CoreC01Rework_20261017/play-audit/20261017_132704_142_visual-smoke/play-audit.json",
+      "sha256": "dec9db93c09fcf408c8d3d50ba11cac170d9aef0c0104f7ae5dee1c4c4f40162",
+      "status": "PASS",
+      "scope": "Visual smoke: exactly eight source-golden ASK routes, all four roles crossed with J/P; A DEEP, B BASIC, C/D BASE. Every selected beat and both decisions are compared at all three fixed GameViews with default .55s animation. Queued mouse role/method/Next and one GUI disk resume are included. Only encountered callbacks are claimed; this is not the full 28+2 GUI audit or an image-quality verdict.",
+      "contentVersion": "C01_REWORK_G1_v1",
+      "sourceSha256": "3027aabb5553a7b6219b74105df4d9ec68a0a763f88bbc3ba394b6dd99dfd09d",
+      "startedUtc": "2026-10-17T13:27:10.8849607Z",
+      "finishedUtc": "2026-10-17T13:29:00.4978337Z",
+      "routes": 8,
+      "extraSafetyRoutes": 0,
+      "renderedMainBeats": 168,
+      "renderedCallbackBeats": 16,
+      "viewportWidths": [
+        1280,
+        960,
+        800
+      ],
+      "viewportHeights": [
+        720,
+        540,
+        450
+      ],
+      "defaultAnimationSeconds": 0.550000011920929,
+      "acceleratedAnimation": false,
+      "directlyPerformedSessionBeats": false,
+      "playerFunValidated": false,
+      "pointerNexts": 1,
+      "pointerRoles": 1,
+      "pointerMethods": 1,
+      "publicNexts": 183,
+      "publicRoles": 7,
+      "publicMethods": 7,
+      "screenshots": 59,
+      "guiDiskResumePoints": [
+        {
+          "label": "method-intent",
+          "route": "C01_A_J_DEEP_ASK",
+          "phase": "Method",
+          "beat": "A_J01",
+          "stateSha256": "a620a272a38cdafb4790b4f6808abde20675f584ddca6f139bbdc177e699fd08",
+          "distinctSessionObject": true,
+          "identicalState": true,
+          "actualRenderedCursor": true
+        }
+      ],
+      "actualQueuedMouse": [
+        {
+          "action": "Next",
+          "route": "C01_A_J_DEEP_ASK",
+          "beforeCursor": "48dcc0bc47dd4d378f5959e0fdf92c56:C01_REWORK_G1_v1:Opening:::0:0",
+          "afterCursor": "48dcc0bc47dd4d378f5959e0fdf92c56:C01_REWORK_G1_v1:Opening:::1:1",
+          "x": 1166.0,
+          "y": 639.0,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "action": "Role",
+          "route": "C01_A_J_DEEP_ASK",
+          "beforeCursor": "48dcc0bc47dd4d378f5959e0fdf92c56:C01_REWORK_G1_v1:RoleChoice:::0:8",
+          "afterCursor": "48dcc0bc47dd4d378f5959e0fdf92c56:C01_REWORK_G1_v1:Setup:A::0:9",
+          "x": 336.0,
+          "y": 545.0,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "action": "Method",
+          "route": "C01_A_J_DEEP_ASK",
+          "beforeCursor": "48dcc0bc47dd4d378f5959e0fdf92c56:C01_REWORK_G1_v1:MethodChoice:A::0:10",
+          "afterCursor": "48dcc0bc47dd4d378f5959e0fdf92c56:C01_REWORK_G1_v1:Method:A:J:0:11",
+          "x": 336.0,
+          "y": 582.0,
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "callbackVariants": [
+        "CB_C01_A_DEEP|confirmed",
+        "CB_C01_A_DEEP|fallback",
+        "CB_C01_B_BASIC|confirmed",
+        "CB_C01_B_BASIC|fallback",
+        "CB_C01_C_BASE|confirmed",
+        "CB_C01_C_BASE|fallback",
+        "CB_C01_D_BASE|confirmed",
+        "CB_C01_D_BASE|fallback"
+      ]
+    },
+    "interpretation": [
+      "전수 Run03은 28 승인 경로+고능력 안전 fallback 2건의 텍스트·화자·순서·상태·저장·콜백을 검증한 증거다. 이 실행의 캡처에는 실제 선·다리 위치 오류가 있었으므로 그림 품질 통과로 사용하지 않는다.",
+      "이후 수정 UI의 smoke는 A_DEEP/B_BASIC/C_BASE/D_BASE 각각 J/P와 ASK만 고른 8경로다. 같은 28+2 전수를 다시 수행했다고 합산하지 않는다.",
+      "715700 assertions, 58841 layout checks 등은 반복 프레임·상태 표본을 포함하는 검사 카운터다. 이를 독립 테스트 수나 재미 증명으로 홍보하지 않는다.",
+      "각 실행의 실제 큐 입력은 Next·역할·방법 각 1회, 합계 3회이며 모두 Editor GameView 1280×720이다. 나머지 순회는 public UI action 호출이다. 모든 버튼·뷰포트의 실제 마우스 조작을 끝까지 검증한 것은 아니다.",
+      "전수와 smoke의 검토 시점 소스 전체 해시는 아래 manifest에 보존한다. 전수 보고서 자체는 승인 원고 hash를 담지만 당시 UI binary/source hash를 담지 않으므로 현재 UI 해시를 그림 수정 전 Run03에 소급 귀속하지 않는다."
+    ],
+    "independentReportRecheck": {
+      "status": "PASS",
+      "approvedNormalRouteIdsExact": true,
+      "fullNormalRoutes": 28,
+      "fullSafetyRoutes": 2,
+      "normalReadingGroups": [
+        {
+          "readingUnits": 19,
+          "decisions": 2,
+          "routes": 14
+        },
+        {
+          "readingUnits": 21,
+          "decisions": 2,
+          "routes": 14
+        }
+      ],
+      "roleMethodOutcomeCombinations": 14,
+      "roleDepthOutcomes": 7,
+      "mainBeatReceiptsComparedToApprovedG1AcrossTwoReports": 766,
+      "comparisonScope": "각 보고서 main 배열의 ID 순서·표시 텍스트·화자를 승인 G1 full_scene_routes와 직접 대조하고, viewportMask=7/performed 기록을 확인했다. 두 보고서에 중복된 장면도 포함하는 766개의 보고서 행이지 독립 장면 766개가 아니다. completion·callback 1회 receipt와 직업/JP 1회 근거의 해당 snapshot도 확인했다.",
+      "differences": []
+    },
+    "visualInspection": {
+      "method": "view_image로 아래 최신 smoke 캡처 11장을 실제 열어 확인했다. 그 외 48장 전수 시각 검수나 실시간 직접 조작을 했다고 주장하지 않는다.",
+      "observations": [
+        "확인한 800×450 역할·방법·결과 화면에서 이전의 선·다리·풀선이 stage 밖으로 새던 현상은 보이지 않았다.",
+        "흰 선택 버튼과 본문은 확인한 캡처에서 잘리지 않았고, 글자가 겹치지 않았다. 긴 C/D 결과문은 두 줄로 이어진다.",
+        "C의 작은 운반 수레와 D의 추가 대기 수레는 맡은 몫의 결과를 구별해 준다. 도형 수준이므로 물리적 작업 차이의 설득력은 여전히 제한적이다.",
+        "확인한 생활 만남 두 장은 confirmed/fallback 대사를 구별해 표시한다. 완성된 NPC 표정·동작·음향의 여운을 검증한 것은 아니다."
+      ],
+      "files": [
+        {
+          "path": "D:/CodexData/temp/UDT3-WF03-C01-20261017/Project/Tools/CoreC01Rework_20261017/play-audit/20261017_132704_142_visual-smoke/role-choice-800x450.png",
+          "sha256": "78b4aaad4f81e310978df8fa19ddc530957b06ed57336f3a4c569db1812cd1c6"
+        },
+        {
+          "path": "D:/CodexData/temp/UDT3-WF03-C01-20261017/Project/Tools/CoreC01Rework_20261017/play-audit/20261017_132704_142_visual-smoke/visual-method-C01_A_J_DEEP_ASK-800x450.png",
+          "sha256": "f2cde125950ef91c49b2063365c1b010b5c1a1c88b5ffbb2a4731402056f9b85"
+        },
+        {
+          "path": "D:/CodexData/temp/UDT3-WF03-C01-20261017/Project/Tools/CoreC01Rework_20261017/play-audit/20261017_132704_142_visual-smoke/visual-method-C01_A_P_DEEP_ASK-800x450.png",
+          "sha256": "9b46f81b9912536eb29a09114b765a984ad6174c5d7f5307b68dcc888af60a44"
+        },
+        {
+          "path": "D:/CodexData/temp/UDT3-WF03-C01-20261017/Project/Tools/CoreC01Rework_20261017/play-audit/20261017_132704_142_visual-smoke/visual-outcome-C01_A_J_DEEP_ASK-800x450.png",
+          "sha256": "e9926018129f89cb77226a41ae1716fa519dde65be9d7fa404e29b696d11ec88"
+        },
+        {
+          "path": "D:/CodexData/temp/UDT3-WF03-C01-20261017/Project/Tools/CoreC01Rework_20261017/play-audit/20261017_132704_142_visual-smoke/visual-outcome-C01_B_J_BASIC_ASK-800x450.png",
+          "sha256": "b90de03104c13179f2181c59b13b501fb5bf62c2b1de51e63c37b87ed449cfaa"
+        },
+        {
+          "path": "D:/CodexData/temp/UDT3-WF03-C01-20261017/Project/Tools/CoreC01Rework_20261017/play-audit/20261017_132704_142_visual-smoke/visual-method-C01_C_P_BASE_ASK-800x450.png",
+          "sha256": "96e16e31ff846b29a5f5cd7b6b181b8174e72bfe43c2a4fc8fc25189910f5330"
+        },
+        {
+          "path": "D:/CodexData/temp/UDT3-WF03-C01-20261017/Project/Tools/CoreC01Rework_20261017/play-audit/20261017_132704_142_visual-smoke/visual-outcome-C01_C_P_BASE_ASK-800x450.png",
+          "sha256": "089247a58e6c43b4254edf0f1621bf3ecce6400c51a677609755ab0e098fa9c4"
+        },
+        {
+          "path": "D:/CodexData/temp/UDT3-WF03-C01-20261017/Project/Tools/CoreC01Rework_20261017/play-audit/20261017_132704_142_visual-smoke/visual-method-C01_D_J_BASE_ASK-800x450.png",
+          "sha256": "90d09a7d425b453209e93930c4cd28c484a3f37c14e817932c36e12aff6bca55"
+        },
+        {
+          "path": "D:/CodexData/temp/UDT3-WF03-C01-20261017/Project/Tools/CoreC01Rework_20261017/play-audit/20261017_132704_142_visual-smoke/visual-outcome-C01_D_P_BASE_ASK-800x450.png",
+          "sha256": "0dbf78c3ee8515aa557f4e3f651aa2814cc35664148b0f03306eefaa0c57cfa4"
+        },
+        {
+          "path": "D:/CodexData/temp/UDT3-WF03-C01-20261017/Project/Tools/CoreC01Rework_20261017/play-audit/20261017_132704_142_visual-smoke/life-confirmed.png",
+          "sha256": "79e29c3efef4fabd7b1b58111b09d4d0c56adc8867180f09aeaede28c109baa9"
+        },
+        {
+          "path": "D:/CodexData/temp/UDT3-WF03-C01-20261017/Project/Tools/CoreC01Rework_20261017/play-audit/20261017_132704_142_visual-smoke/life-fallback.png",
+          "sha256": "7a8c666c738adf60b4c5e2f436aada5319b5784479f5ea890e9cecafcbe083c1"
+        }
+      ]
+    }
+  },
+  "designCritique": [
+    {
+      "id": "INPUT_PACING",
+      "topic": "19/21 읽기 + 결정 2회",
+      "facts": [
+        "이름을 이미 아는 경로는 19회 읽기 진행, 모르는 경로는 소개 2회가 더해져 21회다. 둘 다 역할 1회와 방법 1회만 선택한다. 전수 28경로에서 각각 14경로씩 확인되었다.",
+        "이 수치는 본 사건의 진행 21/23회다. 시작 설정·시작 버튼·저장 조작·생활 방문 버튼·후속 대사 2회를 제외한다.",
+        "첫 역할 결정 전 opening은 8 beat다. 각 beat의 .55초 기본 cue를 기다린 뒤 진행하며 능력 사용을 위한 별도 무료 예/아니오 버튼은 없다."
+      ],
+      "strength": "작업 시작을 여러 확인 질문으로 쪼개지 않고 책임과 방법 두 결정에 집중한다. 이름을 묻는 경로의 추가 읽기는 실제 관계 정보를 만든다.",
+      "risk": "총 클릭 수가 줄어도 다음 버튼의 반복은 남는다. .55초 자동 연출은 입력을 추가하지 않지만 빠르게 읽는 사용자에게 대기처럼 느껴질 수 있다. 현재는 실제 사용자 읽기 시간이나 지루함을 측정하지 않았다.",
+      "assessment": "입력 계약 충족은 확인했다. 빠르고 몰입된다는 평가는 G2 사용자 몫이다. 새 미니게임이나 확인 버튼을 늘리는 것을 전제하지 않는다.",
+      "evidence": [
+        {
+          "source": "full_gui_report",
+          "jsonPointer": "/routeResults/*/readingUnits,/decisions,/main"
+        },
+        {
+          "source": "play_ui",
+          "lines": [
+            22,
+            23,
+            98,
+            115,
+            214,
+            224
+          ]
+        },
+        {
+          "source": "approved_g1",
+          "jsonPointer": "/presentation_contract,/static_review/comparison"
+        }
+      ]
+    },
+    {
+      "id": "PUBLIC_CHOICE_UNDERSTANDING",
+      "topic": "생활 상황과 책임 선택 이해",
+      "facts": [
+        "질문은 “어디에 손을 보탤까?”이며 네 버튼은 막힌 물길·무너지는 길·필요한 짐·들어오는 수레에 대한 구체적 행동이다.",
+        "직업명·JP·스탯·BASE/BASIC/DEEP는 선택지에 표시하지 않는다. 선택 뒤 짧은 현장 setup을 듣고 방법을 고른다.",
+        "장면은 물목·길가·물자·대기 위치를 함께 그리고 역할 선택 때 네 대상을 표시한다."
+      ],
+      "strength": "상황을 해결하는 자기 몫을 먼저 고르게 하므로 직업 문항을 푸는 인상을 줄일 수 있다. 가이오는 수레를 붙잡고 친구들도 현장에 남아 있어 플레이어 혼자 모든 문제를 해결한다는 구도가 약하다.",
+      "risk": "도형 그림의 네 대상과 버튼의 대응을 처음 보는 사람이 바로 이해하는지는 확인되지 않았다. 특히 C의 “짐을 나눠 보낸다”가 단순 정리인지 기존 목적지로의 운송인지 이해되는지, D를 고르면 다른 작업은 누가 하는지 충분히 보이는지가 핵심이다.",
+      "assessment": "문구는 짧고 행동을 지시한다. 이해도는 설명을 덧붙이기 전에 첫 플레이에서 사용자가 선택한 몫을 자기 말로 설명할 수 있는지로 확인하는 편이 낫다.",
+      "evidence": [
+        {
+          "source": "runtime_projection",
+          "jsonPointer": "/responsibilityPrompt,/roles/*/button,/roles/*/setup,/handoff"
+        },
+        {
+          "source": "play_ui",
+          "lines": [
+            196,
+            212,
+            279,
+            330
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STYLE_EQUAL_VALUE",
+      "topic": "J/P의 차이와 동등한 가치",
+      "facts": [
+        "J는 범위·순서·대기 위치를 먼저 정하고, P는 첫 수행 뒤 물·흙·수령인의 반응·새 수레 도착에 맞춰 다음 작업을 조정한다.",
+        "같은 역할의 두 방법은 같은 결과 집합·스탯 문턱·기본 성공·이름 인지·후속 만남에 접근한다. D의 P도 처음부터 안전하게 수레를 세우며 실수를 고치는 선택으로 쓰이지 않는다.",
+        "전수 보고서는 7 역할/깊이×2 방법×2 초기 이름 상태의 28경로를 모두 읽었다."
+      ],
+      "strength": "한쪽을 더 똑똑하거나 더 안전한 정답으로 만들지 않으면서 실제 시작 방식은 다르게 썼다. 같은 결과를 얻는다는 이유로 의미 없는 선택이라고 단정할 수 없다.",
+      "risk": "현재 시각 차이는 계획의 세 점과 조정의 움직이는 고리 등 작은 신호에 많이 의존한다. 대사를 빠르게 넘기면 두 방법이 같은 버튼의 재표현으로 느껴질 가능성이 있다. 이는 사용자 관찰 전 추정이다.",
+      "assessment": "선행 계획과 실행 후 조정의 차이는 원고와 기록에 존재한다. 그 차이를 플레이어가 자연스럽게 체감하는지는 남았다. C01의 JP 한 번으로 MBTI·신앙·성격 전체나 최종 직업을 확정할 근거는 없다.",
+      "evidence": [
+        {
+          "source": "runtime_projection",
+          "jsonPointer": "/roles/*/methods,/roles/*/outcomes"
+        },
+        {
+          "source": "session",
+          "lines": [
+            94,
+            105,
+            115,
+            121,
+            285,
+            289
+          ]
+        },
+        {
+          "source": "play_ui",
+          "lines": [
+            315,
+            324
+          ]
+        },
+        {
+          "source": "approved_g1",
+          "jsonPointer": "/presentation_contract/method_equal_access,/presentation_contract/style_interpretation"
+        }
+      ]
+    },
+    {
+      "id": "ABILITY_AND_OUTCOMES",
+      "topic": "능력 문턱·14 조합·수행의 보람",
+      "facts": [
+        "A는 재주16 미만 BASE, 16 이상 BASIC, 28 이상 DEEP; B는 체력16 미만 BASE와 16 이상 BASIC이다. C/D는 BASE 자체로 완결된다.",
+        "역할/깊이의 물리적 결과는 7종이며 두 방법을 교차한 조합이 14개, 초기 이름 2상태까지 교차하면 28개다. 14개의 독립된 물리 세계 결과라는 뜻이 아니다.",
+        "A BASE는 흐름을 되돌리고 남은 굵은 가지에 표시한다. BASIC은 허용된 지렛대·받침으로 가지를 빼며 DEEP은 기존 핀을 맞추고 한 번 개폐한다. B BASIC은 같은 밑부분에 큰 돌 하나를 더 댄다.",
+        "방법 선택에서 능력 snapshot을 고정하고 실제 outcome cue가 수행되었을 때 actualDepth/actualActions를 기록한다. 고능력이어도 안전 허용 fixture를 끄면 BASE/BASIC으로 내려가며 실제 낮은 결과의 후속 대사를 사용한다."
+      ],
+      "strength": "낮은 능력도 쓸모 있는 도움을 완수한다. 능력이 높으면 이미 고른 책임에서 할 수 있는 일이 늘어나므로 추가 작업 여부를 공짜 선택으로 다시 묻지 않는다. C/D에 억지 능력 관문을 붙이지 않은 것도 역할의 완결성을 지킨다.",
+      "risk": "현재 수행은 버튼 선택 후 도형 cue와 대사를 읽는 방식이다. 도구를 직접 조작하거나 수문·돌의 물리 반응을 시험한 것은 아니며, gate handle의 반복 움직임은 시각 상태 표기다. 이것을 실제 작업 조작의 재미나 중복 실제 행동 기록으로 해석하지 않는다.",
+      "growthLimit": "실제 BeginReview는 abilitySource=fixture로 시작한다. 10/16/28 주입 비교는 상위 결과를 재생할 수 있다는 검증이며 정상 육성의 투자 보상을 검증하지 않는다. G1 정적 계산의 재주28 필요216XP 대비 특정 초기·해금 조건의 낙관 상한212XP는 조건부 경고다. +20 수업과 해금 변수가 있어 정상 플레이 전체에서 절대 불가능하다는 결론은 아니다.",
+      "assessment": "수행 범위와 상위 결과의 기록 계약은 확인되었다. 16/28의 최종 배치·초반 정상 성장의 도달률·상위 성과가 화면에서 충분히 눈에 띄는지는 별도 결정이다.",
+      "evidence": [
+        {
+          "source": "runtime_projection",
+          "jsonPointer": "/roles/*/outcomes"
+        },
+        {
+          "source": "session",
+          "lines": [
+            100,
+            126,
+            285,
+            289
+          ]
+        },
+        {
+          "source": "play_ui",
+          "lines": [
+            63,
+            72,
+            162,
+            172,
+            333,
+            342
+          ]
+        },
+        {
+          "source": "full_gui_report",
+          "jsonPointer": "/routeResults/28,/routeResults/29"
+        },
+        {
+          "source": "approved_g1",
+          "jsonPointer": "/ability_reachability_review"
+        }
+      ]
+    },
+    {
+      "id": "IMMEDIATE_AND_NEXT_VISIT_PAYOFF",
+      "topic": "당장의 성과·이름·다음 생활 반응",
+      "facts": [
+        "즉시 성과는 각 역할의 구체적 변화와 가이오의 반응으로 표시한다. 공동 마무리에서 다른 사람들의 작업도 끝나지만 actualActions에는 플레이어가 맡은 역할의 실제 깊이만 남는다.",
+        "모르는 이름은 NAME_A02의 소개 대사를 넘긴 뒤에야 인지된다. 이미 아는 경우는 곧바로 이름을 부른다. 모든 정상 완료 경로의 후속 만남은 실제 소개를 반영한 이름 인사로 시작한다.",
+        "콜백은 역할/실제 깊이 7종×세계 확인/미확인 2상태=14변형이다. 전수 GUI 보고서에서 모두 관찰되었으며 후속 전체 대사를 마친 뒤 1회 소비 receipt를 남긴다.",
+        "확인된 C 후속은 씨앗 도착과 다음 운송 묶음을 미리 나누는 습관을, D 후속은 출발 전 길 사정을 알리는 습관을 말한다. 미확인 대안은 확인되지 않은 정비·도착을 사실로 말하지 않는다."
+      ],
+      "strength": "칭찬 한 줄을 지급하는 데서 끝나지 않고 가이오의 준비 습관이 바뀐다. 이름 주제도 설정 해설을 반복하지 않고 실제 호명으로 남긴다. 지역의 생활을 조금 바꿨다는 소규모 여운을 만들 여지가 있다.",
+      "risk": "현재 “수레장에 들른다” 버튼은 후속 장면을 바로 재현하고 worldConfirmed는 검토 설정이다. 실제 반월 일정·NPC 방문 가능 여부·후속 정비와 도착 확인 파이프라인에서 자연스럽게 재등장한 것은 아니다. 즉시 재현은 조건 비교에는 좋지만 기다린 뒤 다시 만나는 감정의 강도를 증명하지 않는다.",
+      "rewardBoundary": "독립 review state에는 XP·Gold·Trust·카드 지급 필드가 없고 production 자원을 읽거나 바꾸지 않는다. 이번 보상은 행동의 결과와 이름·후속 반응이다. completion/기억 receipt가 있다는 사실을 재화 지급이나 전체 생활 보상 연결 완료로 바꾸어 말하지 않는다.",
+      "assessment": "당장과 다음 만남의 원고 연결·조건별 기록은 성립했다. 이름과 습관의 변화가 감정적으로 보상처럼 느껴지는지, 실제 생활 흐름에서 만났을 때 기억나는지는 사용자·후속 통합 검증이 필요하다.",
+      "evidence": [
+        {
+          "source": "runtime_projection",
+          "jsonPointer": "/handoff,/knownName,/askName,/closing,/namePrefix,/callbacks"
+        },
+        {
+          "source": "session",
+          "lines": [
+            11,
+            32,
+            123,
+            162,
+            169,
+            174,
+            275,
+            280
+          ]
+        },
+        {
+          "source": "play_ui",
+          "lines": [
+            104,
+            107,
+            226,
+            247
+          ]
+        },
+        {
+          "source": "full_gui_report",
+          "jsonPointer": "/callbackVariants,/guiDiskResumes,/routeResults/*/states"
+        }
+      ]
+    }
+  ],
+  "explicitLimitations": [
+    "자동 감사와 내부 비평은 실제 사용자의 이해도·만족도·재미를 입증하지 않는다.",
+    "Editor에서 큐에 넣은 실제 마우스 검증은 실행별 3개 동작이다. 대부분 경로는 public UI API로 순회했으며 Windows standalone 전체 입력 검증으로 확대하지 않는다.",
+    "그림 수정 후 실제 실행은 고른 8 ASK 경로만 확인했다. 전수 28+2의 모든 저능력·KNOWN·안전 fallback을 최신 그림으로 다시 검증한 것은 아니다.",
+    "능력은 주입 fixture이며 정상 생활 성장과 16/28 도달 시점·비용·밸런스는 미검증이다.",
+    "후속 만남은 전용 버튼과 검토용 확인값으로 재현한다. 전체 반월 달력·생활 일정·NPC 부재·정비/도착 확인·일반 기억 경제 통합은 미검증이다.",
+    "현재 원·사각형·선으로 인물과 현장을 나타내며 최종 아트·초상·표정·포즈·음성·효과음·배경음악을 적용한 감정·가독성 품질은 평가할 수 없다. prototype UI 소스에서 오디오 재생 경로를 찾지 못했으며 이는 전체 게임에 오디오가 없다는 뜻이 아니다.",
+    "JP는 이 장면의 시작 방식에 대한 1회 근거다. 네 축 전체 기회 균형·최종 직업 Resolver·MBTI 타당성·신앙 진단을 검증하지 않는다.",
+    "보존 검사 PASS는 기존 파일 1624개를 대상으로 한 별도 결과다. 신규 Rework 파일의 완전성·전체 production 게임 품질을 보증하지 않는다."
+  ],
+  "g2UserAssessmentMax3": [
+    {
+      "id": "U1",
+      "question": "처음 읽었을 때 상황과 네 가지 맡을 일을 쉽게 이해하고, 내가 무엇을 도왔는지 설명할 수 있는가?",
+      "watch": "첫 선택까지의 속도와 설명이 더 필요한 지점"
+    },
+    {
+      "id": "U2",
+      "question": "두 수행 방식과 능력에 따른 행동 차이가 자연스럽게 느껴지고, 어느 한 방법만 정답처럼 보이지 않는가?",
+      "watch": "계획/조정의 체감과 BASE의 완결감; 비교 주입을 정상 육성 평가로 혼동하지 않기"
+    },
+    {
+      "id": "U3",
+      "question": "도움 직후 이름을 불러 주는 순간과 다음 만남의 달라진 습관이 기억에 남고, 다음 장면을 보고 싶게 하는가?",
+      "watch": "즉시 결과와 후속 회수의 감정적 보상"
+    }
+  ],
+  "sourceManifest": [
+    {
+      "id": "approved_g1",
+      "path": "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/C01_review_draft.json",
+      "sha256": "3027aabb5553a7b6219b74105df4d9ec68a0a763f88bbc3ba394b6dd99dfd09d",
+      "bytes": 247966,
+      "role": "사용자가 승인한 완성 원고; 내부의 이전 NOT_USER_APPROVED 표기는 G1_approval.json 승인 기록으로 대체됨"
+    },
+    {
+      "id": "g1_approval",
+      "path": "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/G1_approval.json",
+      "sha256": "db83b9ebb0096a727a4aafc9a258b9702165c8b400bc0ddd522a23e48b7e3d85",
+      "bytes": 307,
+      "role": "G1 사용자 승인 범위"
+    },
+    {
+      "id": "runtime_projection",
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/CoreRework/C01_G1.json",
+      "sha256": "09eb27dcb507a9fdaa0e0124eb9963d39c8788b1f824ffe179d5643bd7624eb1",
+      "bytes": 168013,
+      "role": "승인 원고에서 생성한 실행 콘텐츠와 28 golden route"
+    },
+    {
+      "id": "full_gui_report",
+      "path": "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/gui-audit/play-audit.json",
+      "sha256": "c3cb4f3ba25ce7e2e7d411d3d6d43d90a30e30ae4d2c3477ce5c8a07221aee08",
+      "bytes": 415623,
+      "role": "Run03 전체 28+2 실제 Unity Editor GUI 감사; 그림 수정 전 실행"
+    },
+    {
+      "id": "corrected_visual_smoke",
+      "path": "D:/CodexData/temp/UDT3-WF03-C01-20261017/Project/Tools/CoreC01Rework_20261017/play-audit/20261017_132704_142_visual-smoke/play-audit.json",
+      "sha256": "dec9db93c09fcf408c8d3d50ba11cac170d9aef0c0104f7ae5dee1c4c4f40162",
+      "bytes": 138135,
+      "role": "그림 수정 뒤 8개 ASK 경로의 실제 Unity Editor GUI 감사"
+    },
+    {
+      "id": "pure_session_report",
+      "path": "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/session-audit.json",
+      "sha256": "903868684a180d8f57110a1b15b5fac5418d4f2b4728516de9701c16fe8e6232",
+      "bytes": 867,
+      "role": "순수 세션·저장 감사; 화면·재미 검증과 구분"
+    },
+    {
+      "id": "production_preservation",
+      "path": "N:/개인/0게임개발/UDT3/output/core_event_rework/G2_20261017/production_preservation_check.json",
+      "sha256": "a25b1f8019b1dc7ba01a16470e91272f257fded49e922445cd3b91c9c8528982",
+      "bytes": 150,
+      "role": "기존 1624 파일 보존 검사; 신규 Rework 파일 제외"
+    },
+    {
+      "id": "play_ui",
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Rework/C01ReworkPlayTest.cs",
+      "sha256": "ac64021d97a9348bc715eff589b34ae5fe9dca5081c092f4a52361c670a22868",
+      "bytes": 26482,
+      "role": "검토 시점의 읽기 전용 소스 스냅샷"
+    },
+    {
+      "id": "session",
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Rework/C01ReworkSession.cs",
+      "sha256": "8e787b237b6b2d31ab41216fc47b682cee0b8f22bd63c86cf6c24618713a926a",
+      "bytes": 19535,
+      "role": "검토 시점의 읽기 전용 소스 스냅샷"
+    },
+    {
+      "id": "save_store",
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Rework/C01ReworkSaveStore.cs",
+      "sha256": "9a8c88e0dfc6823a23ef1f84ea46126c499b71a0057cee3b52ab602b523fa64c",
+      "bytes": 6813,
+      "role": "검토 시점의 읽기 전용 소스 스냅샷"
+    },
+    {
+      "id": "content_parser",
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Rework/C01ReworkContent.cs",
+      "sha256": "63dca83225b94aa2497e201891f1985fa1a11eb9afa4ca0152819e2d910adc5a",
+      "bytes": 14925,
+      "role": "검토 시점의 읽기 전용 소스 스냅샷"
+    },
+    {
+      "id": "gui_audit_code",
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Editor/C01ReworkPlayAudit.cs",
+      "sha256": "57e14f396fb7fba035680ae2865711094ac6d21f587a532a297edeefad61ddfc",
+      "bytes": 37603,
+      "role": "검토 시점의 읽기 전용 소스 스냅샷"
+    },
+    {
+      "id": "session_audit_code",
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Editor/C01ReworkSessionAudit.cs",
+      "sha256": "6a2e24d38a5fbbcce85656ea39f9ccd8e441300fe96fc927f6dcc0a5c68d0e15",
+      "bytes": 16880,
+      "role": "검토 시점의 읽기 전용 소스 스냅샷"
+    },
+    {
+      "id": "review_builder",
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Editor/C01ReworkReviewEditor.cs",
+      "sha256": "2fc8ae3afb0a27a5aeea94fdd06b620f94f1e2cb621a30c7e05413293f7249db",
+      "bytes": 5989,
+      "role": "검토 시점의 읽기 전용 소스 스냅샷"
+    }
+  ],
+  "sourceBindingAtReview": {
+    "productionUiSha256": "ac64021d97a9348bc715eff589b34ae5fe9dca5081c092f4a52361c670a22868",
+    "isolatedUiSha256": "ac64021d97a9348bc715eff589b34ae5fe9dca5081c092f4a52361c670a22868",
+    "equal": true,
+    "limit": "검토 순간의 두 파일 일치만 확인했다. 빌드 또는 과거 전수 실행 시점의 artifact attestation을 대신하지 않는다."
+  }
+}

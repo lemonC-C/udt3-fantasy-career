@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_PHOEBE_TRUST_02",
+  "npcId": "NPC_HERBALIST",
+  "handoverSceneId": "DLG_HERBALIST_TRUST_02_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "뵈뵈",
+          "text": "잎을 펼쳐놔도 채반에 닿은 쪽은 자꾸 달라붙네."
+        },
+        {
+          "speaker": "뵈뵈",
+          "text": "동쪽 호수에서 마른 왕골 줄기 여덟 대만 가져다줄래?"
+        },
+        {
+          "speaker": "뵈뵈",
+          "text": "받침을 엮으려고. 잎 밑으로도 바람이 조금 들게."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "동쪽 호수 · 마른 왕골 줄기 8대"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n마른 왕골 줄기 8대가 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n마른 왕골 줄기 8대"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "마른 왕골 줄기 여덟 대예요."
+        },
+        {
+          "speaker": "뵈뵈",
+          "text": "응. 채반 옆에 놓아줘."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "뵈뵈가 받은 왕골 줄기를 가늘게 나누어, 받침을 엮을 자리를 잡는다."
+        },
+        {
+          "speaker": "나",
+          "text": "잎 밑까지 손이 가는 거였네요."
+        },
+        {
+          "speaker": "뵈뵈",
+          "text": "응. 잘 말리는 것도 손질이니까. 도와줘서 고마워."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "잎 사이에 바람이 들게",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v79_OWNER_APPROVED_v80",
+    "approvedSourceSha256": "0410ab10625243c88b085d897bddba1096a9b888bf0cba9b882f8461af53d75a",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\second_trust_dialogue_approval_v80_20261024\\approved_second13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

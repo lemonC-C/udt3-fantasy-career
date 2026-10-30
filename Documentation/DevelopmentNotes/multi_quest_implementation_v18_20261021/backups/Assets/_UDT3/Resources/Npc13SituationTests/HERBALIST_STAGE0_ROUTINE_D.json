@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_HERBALIST_STAGE0_ROUTINE_D",
+  "npcId": "NPC_HERBALIST",
+  "activityId": "ACT_VISIT_HERBALIST",
+  "openingNodeId": "N_HERBALIST_STAGE0_ROUTINE_D_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_HERBALIST_FIRST_VISIT",
+  "situationTitle": "마지막 한 다발",
+  "situationText": "Stage 0\n뵈뵈가 말린 줄기를 몇 가닥씩 모아 느슨하게 묶고 있다.\n이 다발까지만 하려고 했는데 또 하나를 꺼냈네.\n손가락을 펴고 접어본다.\n잠깐 쉬어야겠다.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_D_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "뵈뵈가 말린 줄기를 몇 가닥씩 모아 느슨하게 묶고 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "이 다발까지만 하려고 했는데 또 하나를 꺼냈네."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "손가락을 펴고 접어본다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "잠깐 쉬어야겠다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_D_CHOICE"
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_D_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_HERBALIST_STAGE0_ROUTINE_D_OPTION_01",
+          "text": "“저도 같이 잠깐 쉴게요.”",
+          "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_D_REPLY_01"
+        },
+        {
+          "choiceId": "CH_HERBALIST_STAGE0_ROUTINE_D_OPTION_02",
+          "text": "“계속 묶으면 손이 피곤하겠어요.”",
+          "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_D_REPLY_02"
+        },
+        {
+          "choiceId": "CH_HERBALIST_STAGE0_ROUTINE_D_OPTION_03",
+          "text": "“쉬면서도 약초가 신경 쓰이지 않아요?”",
+          "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_D_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_D_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "저도 같이 잠깐 쉴게요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "좋아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "저 다발은 도망 안 가니까 놔두자."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_D_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "계속 묶으면 손이 피곤하겠어요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "하나는 가벼운데 계속 잡으면 달라."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "문제는 자꾸 ‘하나만 더’가 나온다는 거지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_D_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "쉬면서도 약초가 신경 쓰이지 않아요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "보여도 안 만지는 연습을 해야지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "계속 들여다보면 쉬는 게 아니더라."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_D_CLOSE"
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_D_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "뵈뵈가 아직 묶지 않은 줄기를 손 닿지 않는 곳으로 밀어둔다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "PHOEBE-S0D",
+    "sourceTextSha256": "19e2aa0031d052b910d7c70aa3cffa39bae1cf80cbe5c195f4fd6cd743893a08",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

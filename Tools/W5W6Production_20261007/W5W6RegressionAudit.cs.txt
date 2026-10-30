@@ -1,0 +1,24 @@
+#if UNITY_EDITOR
+using System;
+using UnityEditor;
+using UnityEngine;
+namespace UDT3.EditorTools
+{
+    public static class W5W6RegressionAudit
+    {
+        public static void Execute()
+        {
+            if(!Application.isBatchMode||PlayerSettings.companyName!="UDT3_C05_Audit")throw new Exception("Disposable audit required");
+            ActivityResultAudit.Execute();
+            string company=PlayerSettings.companyName,product=PlayerSettings.productName;
+            try
+            {
+                PlayerSettings.companyName="UDT3_AutomatedAudit";PlayerSettings.productName="C02ResponsibilityConfirm";
+                LifePersistenceAudit.Execute();ActivityHistoryAudit.Execute();
+            }
+            finally{PlayerSettings.companyName=company;PlayerSettings.productName=product;}
+            Debug.Log("[UDT3] W5W6 SAVE/ACTIVITY REGRESSION PASS | Save16 | approved practice variants7 | legacy history | resources once | default saves unchanged");
+        }
+    }
+}
+#endif

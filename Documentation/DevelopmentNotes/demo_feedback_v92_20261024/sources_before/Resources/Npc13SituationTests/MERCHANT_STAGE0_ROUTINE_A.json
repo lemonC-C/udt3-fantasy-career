@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_MERCHANT_STAGE0_ROUTINE_A",
+  "npcId": "NPC_MERCHANT",
+  "activityId": "ACT_VISIT_MERCHANT",
+  "openingNodeId": "N_MERCHANT_STAGE0_ROUTINE_A_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_MERCHANT_FIRST_VISIT",
+  "situationTitle": "잘 보이는 값표",
+  "situationText": "사용 조건\nStage 0. 현재 장소와 업무에 맞을 때. 과거 발화·행동은 실제 이력을 확인한다.\n낱개 나무 단추와 여러 개를 담은 봉지가 나란히 놓여 있다. 루디아가 바짝 붙어 있던 값표를 각 물건 앞으로 벌려놓\n는다.\n이쪽은 하나 값, 저쪽은 한 봉지 값.\n너무 붙여놨더니 한 물건에 값이 둘인 줄 알았대.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_A_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "낱개 나무 단추와 여러 개를 담은 봉지가 나란히 놓여 있다. 루디아가 바짝 붙어 있던 값표를 각 물건 앞으로 벌려놓\n는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "이쪽은 하나 값, 저쪽은 한 봉지 값."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "너무 붙여놨더니 한 물건에 값이 둘인 줄 알았대."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_A_CHOICE"
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_A_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_MERCHANT_STAGE0_ROUTINE_A_OPTION_01",
+          "text": "이제 한눈에 들어와요.",
+          "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_A_REPLY_01"
+        },
+        {
+          "choiceId": "CH_MERCHANT_STAGE0_ROUTINE_A_OPTION_02",
+          "text": "묶으면 왜 가격이 달라요?",
+          "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_A_REPLY_02"
+        },
+        {
+          "choiceId": "CH_MERCHANT_STAGE0_ROUTINE_A_OPTION_03",
+          "text": "값표도 직접 쓰세요?",
+          "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_A_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_A_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "이제 한눈에 들어와요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "그래? 이쪽에 서서도 잘 보이지?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "물건 고르러 왔다가 값표부터 풀어 읽게 하면 안 되겠네."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_A_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "묶으면 왜 가격이 달라요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "한 봉지로 가져가면 하나씩 주고받는 손이 줄지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "그래도 하나만 필요하면 낱개로 고르면 돼."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_A_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "값표도 직접 쓰세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "응. 글씨는 장사 속도만큼 안 빨라."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MERCHANT",
+          "speakerLabel": "루디아",
+          "text": "이번엔 조금 크게 써야겠어. 나부터 눈을 가늘게 뜨고 읽네."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MERCHANT_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_MERCHANT_STAGE0_ROUTINE_A_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "루디아가 손님이 서는 쪽으로 돌아 나와 값표를 확인한다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "LYDIA-S0A",
+    "sourceTextSha256": "c431ab4f6b7e41b870080244e594438d143a745e5b1eeb773ebeb2e999e10a7a",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

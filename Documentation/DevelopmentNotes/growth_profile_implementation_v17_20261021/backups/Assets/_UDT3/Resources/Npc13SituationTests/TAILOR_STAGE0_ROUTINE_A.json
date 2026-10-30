@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_TAILOR_STAGE0_ROUTINE_A",
+  "npcId": "NPC_TAILOR",
+  "activityId": "ACT_VISIT_TAILOR",
+  "openingNodeId": "N_TAILOR_STAGE0_ROUTINE_A_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_TAILOR_FIRST_VISIT",
+  "situationTitle": "남겨둔 장식끈",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n다비다가 외투의 낡은 장식끈을 따로 감싸둔다.\n이건 그대로 남겨달라고 하셨어.\n오래됐다고 다 바꿀 건 아니지.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_A_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "다비다가 외투의 낡은 장식끈을 따로 감싸둔다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "이건 그대로 남겨달라고 하셨어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "오래됐다고 다 바꿀 건 아니지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_A_CHOICE"
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_A_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_TAILOR_STAGE0_ROUTINE_A_OPTION_01",
+          "text": "그분한테 중요한 물건인가 봐요.",
+          "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_A_REPLY_01"
+        },
+        {
+          "choiceId": "CH_TAILOR_STAGE0_ROUTINE_A_OPTION_02",
+          "text": "수선할 때 안 바꿀 곳도 물어보세요?",
+          "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_A_REPLY_02"
+        },
+        {
+          "choiceId": "CH_TAILOR_STAGE0_ROUTINE_A_OPTION_03",
+          "text": "저 끈은 지금도 예뻐 보여요.",
+          "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_A_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_A_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "그분한테 중요한 물건인가 봐요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "그럴 수도 있지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "안 바꾸기로 한 데는 이렇게 감싸놓고 일해."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_A_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "수선할 때 안 바꿀 곳도 물어보세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "응. 이 끈처럼 그대로 둘 데가 있거든."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "그걸 알아야 옆선을 손볼 때도 안 건드리지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_A_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "저 끈은 지금도 예뻐 보여요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "그렇지?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "이 낡은 색이 외투하고 잘 맞기도 하고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_A_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "다비다가 장식끈을 원래 자리에 놓는다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "TABITHA-S0A",
+    "sourceTextSha256": "73b3ba553add427959a0b05442a3a3c68d70f5bf7ff5883479d1e720e9c1c9cd",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

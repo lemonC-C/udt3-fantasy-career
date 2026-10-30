@@ -1,0 +1,104 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+using UDT3.UI;
+namespace UDT3.EditorTools {
+ [InitializeOnLoad] public static class PrologueTransitionAudit {
+  const string K="UDT3.PrologueTransitionAudit";
+  const string Out="D:/unity/project/UDT3/UDT3/Tools/PrologueTransitions_20261016/";
+  static IEnumerator run;static int checks;static string error;static double started;
+  static readonly BindingFlags Flags=BindingFlags.Instance|BindingFlags.NonPublic;
+  static PrologueTransitionAudit(){if(SessionState.GetBool(K,false))EditorApplication.update+=Tick;}
+  static void Check(bool ok,string why){if(!ok)throw new Exception(why);checks++;}
+  static object Get(object o,string name)=>o.GetType().GetField(name,Flags).GetValue(o);
+  static void Set(object o,string name,object value)=>o.GetType().GetField(name,Flags).SetValue(o,value);
+  static void Call(object o,string name,params object[] args)=>o.GetType().GetMethod(name,Flags).Invoke(o,args);
+  public static void Execute(){
+   if(Application.companyName!="UDT3_PrologueAudit")throw new Exception("Isolation required");
+   SessionState.SetBool(K,true);EditorApplication.update-=Tick;EditorApplication.update+=Tick;
+   EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);EditorSceneManager.playModeStartScene=null;
+   EditorApplication.EnterPlaymode();
+  }
+  static void Tick(){
+   if(!SessionState.GetBool(K,false))return;
+   if(!EditorApplication.isPlaying)return;
+   try{
+    Application.runInBackground=true;EditorApplication.QueuePlayerLoopUpdate();
+    if(run==null){started=EditorApplication.timeSinceStartup;Application.logMessageReceived+=Log;run=Run();}
+    Check(error==null,error);Check(EditorApplication.timeSinceStartup-started<100,"Timeout");
+    if(!run.MoveNext()){File.WriteAllText(Out+"RESULT.txt","PASS | Checks:"+checks+" | ActualSceneEntry | BackgroundTransitions | SameBackground | ForcedBlack | Overrides | InputGuard | AccumulatedReading | HostRegression | Crossfade3Voices | Delay | Cleanup | Validation");SessionState.SetBool(K,false);EditorApplication.Exit(0);}
+   }catch(Exception e){File.WriteAllText(Out+"RESULT.txt","FAIL "+e);SessionState.SetBool(K,false);EditorApplication.Exit(1);}
+  }
+  static void Log(string m,string t,LogType type){if(type==LogType.Error||type==LogType.Exception)error=m;}
+  static IEnumerator Wait(float seconds){double end=EditorApplication.timeSinceStartup+seconds;while(EditorApplication.timeSinceStartup<end)yield return null;}
+  static IEnumerator Run(){
+   var source=AssetDatabase.LoadAssetAtPath<PrologueManuscript>("Assets/_UDT3/Resources/Prologue/ReturnDayContent.asset");
+   Check(source.ValidationError()==null,"Owner content invalid");Check(source.detailedTransitions,"Owner transitions disabled");
+   var book=ScriptableObject.CreateInstance<PrologueManuscript>();book.backgrounds=new Sprite[2];book.letterboxHeight=.1f;book.detailedTransitions=true;
+   book.transitions=new PrologueManuscript.TransitionTiming{blackHold=.12f,backgroundFadeIn=.2f,backgroundFadeOut=.18f,backgroundHold=.12f,dimFadeIn=.16f,dimFadeOut=.14f};
+   book.pages=new[]{new PrologueScreenView.Page{section=1,background=0,text="첫 문장",continuations=new[]{"추가 문장"}},new PrologueScreenView.Page{section=1,background=0,text="같은 배경"},new PrologueScreenView.Page{section=2,background=1,text="다음 배경",overrideTransition=true,transition=new PrologueManuscript.TransitionTiming{blackHold=.22f,backgroundFadeIn=.24f,backgroundFadeOut=.2f,backgroundHold=.12f,dimFadeIn=.2f,dimFadeOut=.16f}},new PrologueScreenView.Page{section=2,background=1,text="강제 전환",forceBackgroundTransition=true}};
+   var view=new GameObject("Isolated Prologue").AddComponent<PrologueScreenView>();
+   Set(view,"session",FlowSession.Get());Call(view,"InitializeContent",book);Set(view,"sequenceMode",true);Call(view,"Build");Call(view,"ShowPage");
+   var black=(Image)Get(view,"backgroundBlack");var dim=(Image)Get(view,"dim");
+   Check(black.color.a>.999f,"First frame not black");Check(view.IsPageTransitioning,"First transition not gated");
+   // Inspector edits cannot change the running snapshot.
+   book.transitions.backgroundFadeIn=10;book.pages[0].text="Changed source";
+   bool blackFade=false,dimFade=false;
+   double t=EditorApplication.timeSinceStartup;
+   while(view.IsPageTransitioning){Check(view.PageIndex==0,"Input skipped first page");view.Advance();blackFade|=black.color.a>.02f&&black.color.a<.98f;dimFade|=dim.color.a>.02f&&dim.color.a<.68f;yield return null;}
+   Check(blackFade&&dimFade,"Fades were not interpolated");Check(EditorApplication.timeSinceStartup-t>=.55,"First timeline too short");
+   Check(view.PresentedText=="첫 문장","Snapshot text lost");Check(Mathf.Abs(dim.color.a-.7f)<.001f,"Dim not70");
+   Set(view,"visible",10000f);view.Advance();Check(view.ReadingIndex==1&&!view.IsPageTransitioning,"Continuation transitioned");Check(view.PresentedText=="첫 문장\n추가 문장","Accumulation lost");
+   Set(view,"visible",10000f);view.Advance();Check(view.PageIndex==1&&!view.IsPageTransitioning,"Same background faded");
+   Set(view,"visible",10000f);view.Advance();Check(view.IsPageTransitioning,"New background did not fade");
+   bool outFade=false,sawBlack=false,sawBackgroundOnly=false;int index=view.PageIndex;t=EditorApplication.timeSinceStartup;
+   while(view.IsPageTransitioning){outFade|=dim.color.a>.02f&&dim.color.a<.68f;sawBlack|=black.color.a>.999f;sawBackgroundOnly|=black.color.a<.001f&&dim.color.a<.001f;view.Advance();Check(view.PageIndex==index,"Click skipped transition");yield return null;}
+   Check(outFade&&sawBlack&&sawBackgroundOnly,"Outgoing/dark hold/background hold missing");Check(EditorApplication.timeSinceStartup-t>=1.02,"Per page timing ignored");
+   Set(view,"visible",10000f);view.Advance();Check(view.IsPageTransitioning,"Forced same background ignored");while(view.IsPageTransitioning)yield return null;
+   UnityEngine.Object.Destroy(view.gameObject);yield return null;
+   var host=ScriptableObject.CreateInstance<DialogueSequenceManuscript>();host.backgrounds=new Sprite[1];host.pages=new[]{new PrologueScreenView.Page{section=1,text="기존 대사",background=0}};host.detailedTransitions=true;
+   var hostView=new GameObject("Host").AddComponent<PrologueScreenView>();hostView.InitializeSequence(host,null,null,()=>{},null,true);
+   Check(!((GameObject)Get(hostView,"stage")).activeSelf,"Host overlay visible");Check(!hostView.IsPageTransitioning,"Host inherited prologue fades");Set(hostView,"visible",10000f);Check(hostView.TextComplete,"Host completion broken");UnityEngine.Object.Destroy(hostView.gameObject);yield return null;
+   var audio=new GameObject("SFX").AddComponent<NarrativeSoundPlayer>();var clip=AudioClip.Create("Test",441000,1,44100,false);
+   audio.Play(new PrologueScreenView.SoundCue{clip=clip,volume=1,fadeOutSeconds=0},1);
+   var wait=Wait(.08f);while(wait.MoveNext())yield return null;
+   audio.Play(new PrologueScreenView.SoundCue{clip=clip,volume=1,crossfadeSeconds=.5f},1);
+   wait=Wait(.1f);while(wait.MoveNext())yield return null;
+   var sources=audio.GetComponents<AudioSource>();Check(sources.Length==2,"Missing crossfade overlap");Check(sources[0].volume>.1f&&sources[0].volume<1&&sources[1].volume>0&&sources[1].volume<1,"Crossfade envelopes missing");
+   audio.Play(new PrologueScreenView.SoundCue{clip=clip,volume=1,crossfadeSeconds=.5f},1);yield return null;
+   Check(audio.GetComponents<AudioSource>().Length==3,"Third cue cut fading tail");audio.MasterVolume=0;yield return null;yield return null;Check(audio.GetComponents<AudioSource>().All(x=>x.volume==0),"Master volume ignored");
+   audio.Stop(false);yield return null;Check(audio.GetComponents<AudioSource>().Length==0,"Stopped tails leaked");UnityEngine.Object.Destroy(audio.gameObject);
+   var delayed=ScriptableObject.CreateInstance<PrologueManuscript>();delayed.backgrounds=new Sprite[1];delayed.detailedTransitions=true;
+   delayed.transitions=new PrologueManuscript.TransitionTiming{blackHold=.1f,backgroundFadeIn=.1f,backgroundFadeOut=0,backgroundHold=.1f,dimFadeIn=.1f,dimFadeOut=0};
+   delayed.pages=new[]{new PrologueScreenView.Page{section=1,background=0,text="지연",sounds=new[]{new PrologueScreenView.SoundCue{clip=clip,delay=.3f,crossfadeSeconds=.2f}}}};
+   var delayedView=new GameObject("Delayed SFX").AddComponent<PrologueScreenView>();Set(delayedView,"session",FlowSession.Get());Call(delayedView,"InitializeContent",delayed);Set(delayedView,"sequenceMode",true);Call(delayedView,"Build");Call(delayedView,"ShowPage");
+   while(delayedView.IsPageTransitioning){Check(delayedView.GetComponents<AudioSource>().Length==0,"SFX played before visual transition completed");yield return null;}
+   wait=Wait(.12f);while(wait.MoveNext()){Check(delayedView.GetComponents<AudioSource>().Length==0,"SFX delay ignored");yield return null;}
+   wait=Wait(.35f);while(wait.MoveNext())yield return null;Check(delayedView.GetComponents<AudioSource>().Length==1,"Delayed cue did not start");
+   UnityEngine.Object.Destroy(delayedView.gameObject);yield return null;
+   // Unity resumes nested coroutines on later frames even for zero-second fades.
+   // There must be no timed hold; pending cues must cancel on disable.
+   delayed.transitions=new PrologueManuscript.TransitionTiming{blackHold=0,backgroundFadeIn=0,backgroundFadeOut=0,backgroundHold=0,dimFadeIn=0,dimFadeOut=0};
+   delayedView=new GameObject("Cancelled SFX").AddComponent<PrologueScreenView>();Set(delayedView,"session",FlowSession.Get());Call(delayedView,"InitializeContent",delayed);Set(delayedView,"sequenceMode",true);Call(delayedView,"Build");Call(delayedView,"ShowPage");
+   for(int frame=0;frame<8&&delayedView.IsPageTransitioning;frame++)yield return null;
+   Check(!delayedView.IsPageTransitioning,"Zero duration transition blocked");delayedView.enabled=false;
+   wait=Wait(.45f);while(wait.MoveNext())yield return null;Check(delayedView.GetComponents<AudioSource>().Length==0,"Disabled pending cue survived");UnityEngine.Object.Destroy(delayedView.gameObject);UnityEngine.Object.Destroy(clip);
+   book.transitions.blackHold=float.NaN;Check(book.ValidationError()!=null,"NaN accepted");book.transitions.blackHold=0;book.pages[2].transition.dimFadeOut=-1;Check(book.ValidationError()!=null,"Negative page timing accepted");book.pages[2].transition.dimFadeOut=0;book.pages[0].sounds=new[]{new PrologueScreenView.SoundCue{crossfadeSeconds=float.PositiveInfinity}};Check(book.ValidationError()!=null,"Infinite crossfade accepted");
+   // Smoke the real scene under its global entrance to catch nested curtain deadlocks.
+   EditorSceneManager.LoadSceneInPlayMode(FlowSceneController.ScenePath(GameFlowScreen.Prologue),new UnityEngine.SceneManagement.LoadSceneParameters(UnityEngine.SceneManagement.LoadSceneMode.Single));
+   yield return null;yield return null;
+   PrologueScreenView real=null;
+   while(real==null){real=UnityEngine.Object.FindAnyObjectByType<PrologueScreenView>();yield return null;}
+   while(real.IsPageTransitioning)yield return null;
+   Check(((Image)Get(real,"backgroundBlack")).color.a<.001f,"Actual scene curtain stuck");Check(Mathf.Abs(((Image)Get(real,"dim")).color.a-.7f)<.001f,"Actual dim missing");Check(real.PageIndex==0,"Actual scene advanced unexpectedly");
+   Set(real,"visible",10000f);Call(real,"PaintText");
+   ScreenCapture.CaptureScreenshot(Out+"01-prologue-ready.png");wait=Wait(.3f);while(wait.MoveNext())yield return null;
+  }
+ }
+}

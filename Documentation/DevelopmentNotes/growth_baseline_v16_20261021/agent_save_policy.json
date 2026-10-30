@@ -1,0 +1,530 @@
+{
+  "integration_notice": {
+    "status": "FINAL_INTEGRATION_RECOMMENDATION_NOT_ADOPTED_OR_IMPLEMENTED",
+    "authority_files": [
+      "적용_기준표_검토안.md",
+      "baseline_contract.json"
+    ],
+    "selected_recommendation": "New runs use Discard. Existing runs retain their curve/catalog and use Discard only in plans newly confirmed after activation. Every already-frozen plan keeps its original overflow policy and receipts.",
+    "historical_note": "The legacy future-policy unresolved alternative below is retained as the state of this independent audit before integration, not a competing latest recommendation.",
+    "separate_version_axes": "Run-level curve/curriculum profile versus plan-level overflow policy.",
+    "original_numeric_checks_unchanged": true
+  },
+  "date": "2026-10-21",
+  "generated_utc": "2026-10-20T21:33:19.407182+00:00",
+  "status": "READ_ONLY_POLICY_REVIEW_AND_PYTHON_INTEGER_MODEL_PASS",
+  "implemented": false,
+  "scope": {
+    "unity_executed": false,
+    "csharp_executed": false,
+    "editor_manipulated": false,
+    "production_code_mutated": false,
+    "user_save_access": false,
+    "notion_refetched": false,
+    "only_written_files": [
+      "agent_save_policy.md",
+      "agent_save_policy.json"
+    ]
+  },
+  "recommendation": {
+    "existing_runs": "Pin legacy curve and preserve exact value, residual XP, confirmed inputs, receipts, resource projections and current v14 compatibility catalog. Do not reconvert effective XP.",
+    "new_runs_candidate": "Pin proposed1305 curve, full16/14/40 curriculum, Dido0-star exception, Discard overflow without stat redistribution. This is not applied.",
+    "legacy_cap_limit": "Current RequireDecision blocks preflight when excess occurs; future unconfirmed legacy plans changing to Discard is a separate unresolved policy, never a change to frozen plans.",
+    "legacy_catalog_warning": "Current v14 is already a mixed historical catalog including training4/2/2 and Gaius28/6/6. Preserve exact frozen rewards rather than inventing an all20 legacy.",
+    "missing_profile": "Only genuine supported pre-profile saves at source versions<=21 may be tagged legacy after original validation. Future required-profile missing/unknown/mismatched definitions must fail without writing.",
+    "profile_identity": "Proposed immutable run-level ID/version/content digest distinct from SaveVersion. No new permanent ID or next save schema is adopted by this review."
+  },
+  "numeric_model": {
+    "profiles": {
+      "legacy": {
+        "formula": "8+floor((value-10)/2)",
+        "cap_total_xp": 2700,
+        "next_xp_at_10": 8,
+        "next_xp_at_99": 52,
+        "normalized_below_cap_pairs_checked": 2700,
+        "pair_award_policy_applications": 89100,
+        "cap_state_policy_cases": 36,
+        "invalid_state_cases": 5
+      },
+      "candidate": {
+        "formula": "6+floor((value-10)/5)",
+        "cap_total_xp": 1305,
+        "next_xp_at_10": 6,
+        "next_xp_at_99": 23,
+        "normalized_below_cap_pairs_checked": 1305,
+        "pair_award_policy_applications": 43065,
+        "cap_state_policy_cases": 36,
+        "invalid_state_cases": 5
+      }
+    },
+    "assertions": 399678,
+    "award_values": [
+      0,
+      1,
+      4,
+      8,
+      14,
+      16,
+      20,
+      24,
+      28,
+      40,
+      128
+    ],
+    "old_raw_pairs_invalid_if_copied_to_new": 1395,
+    "not_a_player_probability": true,
+    "conversion_examples": [
+      {
+        "legacy_value": 10,
+        "legacy_xp": 7,
+        "old_reconstructed_effective_xp": 7,
+        "raw_pair_valid_under_candidate": false,
+        "same_effective_xp_candidate": {
+          "value": 11,
+          "xp": 1,
+          "next": 6,
+          "excess": 0
+        }
+      },
+      {
+        "legacy_value": 16,
+        "legacy_xp": 8,
+        "old_reconstructed_effective_xp": 62,
+        "raw_pair_valid_under_candidate": false,
+        "same_effective_xp_candidate": {
+          "value": 19,
+          "xp": 4,
+          "next": 7,
+          "excess": 0
+        }
+      },
+      {
+        "legacy_value": 50,
+        "legacy_xp": 27,
+        "old_reconstructed_effective_xp": 727,
+        "raw_pair_valid_under_candidate": false,
+        "same_effective_xp_candidate": {
+          "value": 72,
+          "xp": 1,
+          "next": 18,
+          "excess": 0
+        }
+      },
+      {
+        "legacy_value": 99,
+        "legacy_xp": 51,
+        "old_reconstructed_effective_xp": 2699,
+        "raw_pair_valid_under_candidate": false,
+        "same_effective_xp_candidate": {
+          "value": 100,
+          "xp": 0,
+          "next": 0,
+          "excess": 1394
+        }
+      },
+      {
+        "legacy_value": 100,
+        "legacy_xp": 0,
+        "old_reconstructed_effective_xp": 2700,
+        "raw_pair_valid_under_candidate": true,
+        "same_effective_xp_candidate": {
+          "value": 100,
+          "xp": 0,
+          "next": 0,
+          "excess": 1395
+        }
+      },
+      {
+        "legacy_value": 100,
+        "legacy_xp": 7,
+        "old_reconstructed_effective_xp": 2707,
+        "raw_pair_valid_under_candidate": true,
+        "same_effective_xp_candidate": {
+          "value": 100,
+          "xp": 0,
+          "next": 0,
+          "excess": 1402
+        }
+      }
+    ],
+    "cap_cases": [
+      {
+        "profile": "legacy",
+        "before_value": 99,
+        "before_xp": 51,
+        "award": 1,
+        "policies": {
+          "RequireDecision": {
+            "success": true,
+            "value": 100,
+            "xp": 0,
+            "discarded": 0
+          },
+          "Discard": {
+            "success": true,
+            "value": 100,
+            "xp": 0,
+            "discarded": 0
+          },
+          "Preserve": {
+            "success": true,
+            "value": 100,
+            "xp": 0,
+            "discarded": 0
+          }
+        }
+      },
+      {
+        "profile": "legacy",
+        "before_value": 99,
+        "before_xp": 51,
+        "award": 40,
+        "policies": {
+          "RequireDecision": {
+            "success": false,
+            "reason": "CapPolicyPending"
+          },
+          "Discard": {
+            "success": true,
+            "value": 100,
+            "xp": 0,
+            "discarded": 39
+          },
+          "Preserve": {
+            "success": true,
+            "value": 100,
+            "xp": 39,
+            "discarded": 0
+          }
+        }
+      },
+      {
+        "profile": "legacy",
+        "before_value": 100,
+        "before_xp": 0,
+        "award": 1,
+        "policies": {
+          "RequireDecision": {
+            "success": false,
+            "reason": "CapPolicyPending"
+          },
+          "Discard": {
+            "success": true,
+            "value": 100,
+            "xp": 0,
+            "discarded": 1
+          },
+          "Preserve": {
+            "success": true,
+            "value": 100,
+            "xp": 1,
+            "discarded": 0
+          }
+        }
+      },
+      {
+        "profile": "legacy",
+        "before_value": 100,
+        "before_xp": 2147483647,
+        "award": 1,
+        "policies": {
+          "RequireDecision": {
+            "success": false,
+            "reason": "CapPolicyPending"
+          },
+          "Discard": {
+            "success": true,
+            "value": 100,
+            "xp": 0,
+            "discarded": 2147483648
+          },
+          "Preserve": {
+            "success": false,
+            "reason": "Overflow"
+          }
+        }
+      },
+      {
+        "profile": "candidate",
+        "before_value": 99,
+        "before_xp": 22,
+        "award": 1,
+        "policies": {
+          "RequireDecision": {
+            "success": true,
+            "value": 100,
+            "xp": 0,
+            "discarded": 0
+          },
+          "Discard": {
+            "success": true,
+            "value": 100,
+            "xp": 0,
+            "discarded": 0
+          },
+          "Preserve": {
+            "success": true,
+            "value": 100,
+            "xp": 0,
+            "discarded": 0
+          }
+        }
+      },
+      {
+        "profile": "candidate",
+        "before_value": 99,
+        "before_xp": 22,
+        "award": 40,
+        "policies": {
+          "RequireDecision": {
+            "success": false,
+            "reason": "CapPolicyPending"
+          },
+          "Discard": {
+            "success": true,
+            "value": 100,
+            "xp": 0,
+            "discarded": 39
+          },
+          "Preserve": {
+            "success": true,
+            "value": 100,
+            "xp": 39,
+            "discarded": 0
+          }
+        }
+      },
+      {
+        "profile": "candidate",
+        "before_value": 100,
+        "before_xp": 0,
+        "award": 1,
+        "policies": {
+          "RequireDecision": {
+            "success": false,
+            "reason": "CapPolicyPending"
+          },
+          "Discard": {
+            "success": true,
+            "value": 100,
+            "xp": 0,
+            "discarded": 1
+          },
+          "Preserve": {
+            "success": true,
+            "value": 100,
+            "xp": 1,
+            "discarded": 0
+          }
+        }
+      },
+      {
+        "profile": "candidate",
+        "before_value": 100,
+        "before_xp": 2147483647,
+        "award": 1,
+        "policies": {
+          "RequireDecision": {
+            "success": false,
+            "reason": "CapPolicyPending"
+          },
+          "Discard": {
+            "success": true,
+            "value": 100,
+            "xp": 0,
+            "discarded": 2147483648
+          },
+          "Preserve": {
+            "success": false,
+            "reason": "Overflow"
+          }
+        }
+      }
+    ],
+    "mixed_activity": {
+      "initial": [
+        {
+          "stat": "A",
+          "value": 100,
+          "xp": 0,
+          "award": 28
+        },
+        {
+          "stat": "B",
+          "value": 10,
+          "xp": 0,
+          "award": 6
+        },
+        {
+          "stat": "C",
+          "value": 10,
+          "xp": 0,
+          "award": 6
+        }
+      ],
+      "results": {
+        "RequireDecision": {
+          "all_grant_preflight_succeeds": false,
+          "state_mutated_in_model": false,
+          "after": [
+            {
+              "stat": "A",
+              "value": 100,
+              "xp": 0,
+              "award": 28
+            },
+            {
+              "stat": "B",
+              "value": 10,
+              "xp": 0,
+              "award": 6
+            },
+            {
+              "stat": "C",
+              "value": 10,
+              "xp": 0,
+              "award": 6
+            }
+          ],
+          "awarded_total": 40,
+          "discarded_total": 0
+        },
+        "Discard": {
+          "all_grant_preflight_succeeds": true,
+          "state_mutated_in_model": true,
+          "after": [
+            {
+              "success": true,
+              "value": 100,
+              "xp": 0,
+              "discarded": 28
+            },
+            {
+              "success": true,
+              "value": 11,
+              "xp": 0,
+              "discarded": 0
+            },
+            {
+              "success": true,
+              "value": 11,
+              "xp": 0,
+              "discarded": 0
+            }
+          ],
+          "awarded_total": 40,
+          "discarded_total": 28
+        },
+        "Preserve": {
+          "all_grant_preflight_succeeds": true,
+          "state_mutated_in_model": true,
+          "after": [
+            {
+              "success": true,
+              "value": 100,
+              "xp": 28,
+              "discarded": 0
+            },
+            {
+              "success": true,
+              "value": 11,
+              "xp": 0,
+              "discarded": 0
+            },
+            {
+              "success": true,
+              "value": 11,
+              "xp": 0,
+              "discarded": 0
+            }
+          ],
+          "awarded_total": 40,
+          "discarded_total": 0
+        }
+      }
+    },
+    "limitations": [
+      "Independent Python integer model, not C# runtime equivalence proof.",
+      "No real save fixture read, copied, migrated, or written.",
+      "No gold/wage projection, five-year route, UI, Unity or disk fault execution.",
+      "No recovery of lifetime discarded XP; current value/residual is not complete history."
+    ]
+  },
+  "implementation_contract": [
+    "Resolve profile before old stat validation and before constructing first autosaved new run.",
+    "Parameterize arithmetic, validation, preview, application, wage projection and UI from the same immutable profile.",
+    "Confirmed inputs and historical receipt arithmetic take precedence over latest catalogs.",
+    "Preserve actual exploration XP and original24-XP wage projection separately.",
+    "Snapshot raw source bytes even for semantic changes within the same file schema; existing LegacySnapshots only triggers a format-version increase.",
+    "Validate detached candidate and re-read serialized candidate before atomic replace; unknown/failed sources remain untouched.",
+    "After a committed gameplay action save failure, block input and retry exactly the same snapshot without replaying rewards."
+  ],
+  "source_evidence": [
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/StatGrowthCalculator.cs",
+      "sha256": "50b8202d7827ff67ff99cf3c07f6c92370a6fe3675d6ec389bfda4a1f718d197"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/StatXpChange.cs",
+      "sha256": "7ea6d81ccf459b6a8eab0a3c78c5dcf9ce8bbaf55b29cd5e9a79f2dc55aa6ad8"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/State/StatStateEntry.cs",
+      "sha256": "dfb9c5ac39b86552fa7921fde1686f91fd7d64466a40545145224f03a3515765"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/State/PlayerState.cs",
+      "sha256": "f774419b5937242e9c20d24b33b228eb4875c3a678a9350fe43f9c511643cf1b"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/PlanGrowthPreview.cs",
+      "sha256": "56d58a77ad2df6817e5805c197f7c56765b1a9cc2cad87c5530f97125f57e1b9"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/PlanXpSettlement.cs",
+      "sha256": "f99cd3c0d344ebfaea3fc496a84250a110343dc6bab368147824813ee68e9e0d"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/State/LifeProgressState.cs",
+      "sha256": "0c644d2079d3b9755aaa4e93c5bc75e6e9d4e672238d295d05c12a0bd65ac187"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/HalfMonthXpProgression.cs",
+      "sha256": "11dce72219b3a95bd29426bd34449eb0b5da730c233e41535a2342eaa03c9aaa"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/State/ExplorationXpOutcomeState.cs",
+      "sha256": "c071657d301d6d691913ab258aedbfcd58a52d31a4c0e9dd5d412ea34f7172d2"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/RunStateJsonSerializer.cs",
+      "sha256": "78457270c30ca671c903833eee8b00d5b1feb1be59d9026a1bf470a533a0fb61"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/State/RunState.cs",
+      "sha256": "af1d07d74c9e864fb3653049f2438f0d41f426d4e757e4662373d85ddf553f87"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/RunStateFileStore.cs",
+      "sha256": "07534ed6066e074b2de1fcdf45f422e86839f2d7f4dd72c8409859ddd33d7bcf"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs",
+      "sha256": "9691bcbf3ff37ed9d1bf95dbb354c58bb8eac702c3c9e92310e08b5fcac6f2f1"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.Home.cs",
+      "sha256": "4bc6a161c6b47cb0df44af87063ed23e57692495a9db276fe7793b634a7ceac1"
+    }
+  ],
+  "future_unity_checks": [
+    "old/new profile draft and0/1/3/4 settled slots",
+    "primary-only legacy versus full multi-stat receipts",
+    "exploration actualXP plus frozen later wages",
+    "cap exact/overflow/zero and mixed rewards",
+    "frozen legacy20 versus Gaius40",
+    "missing/unknown/conflicting profile and unsupported catalog",
+    "save failure retry without duplicate XP/material/cards/affinity",
+    "raw-byte preservation and explicit migration backup"
+  ]
+}

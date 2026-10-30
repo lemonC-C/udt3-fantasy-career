@@ -1,0 +1,631 @@
+{
+  "status": "STATIC_FULL_PACK_PASS__UNITY_PENDING",
+  "defaultPaths": 14,
+  "bonusAuditPaths": 16,
+  "defaultResults": 7,
+  "bonusAuditResults": 8,
+  "negativeCases": [
+    {
+      "name": "brokenRejoin",
+      "rejected": true
+    },
+    {
+      "name": "wrongLocation",
+      "rejected": true
+    },
+    {
+      "name": "changedThreshold",
+      "rejected": true
+    },
+    {
+      "name": "extraJobReceipt",
+      "rejected": true
+    },
+    {
+      "name": "deepBeforeBasic",
+      "rejected": true
+    },
+    {
+      "name": "extraMemoryTag",
+      "rejected": true
+    },
+    {
+      "name": "lostFinal4",
+      "rejected": true
+    }
+  ],
+  "defaultRouteRows": [
+    {
+      "branch": "MESSENGER",
+      "side": 0,
+      "depth": 0,
+      "result": "RES_C05_MESSENGER_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_MESSENGER_ENTER",
+        "N_C05_MESSENGER_ANCHOR",
+        "N_C05_MESSENGER_STYLE",
+        "N_C05_MESSENGER_EXECUTE_T",
+        "N_C05_MESSENGER_RESULT_BASE",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "MESSENGER",
+      "side": 1,
+      "depth": 0,
+      "result": "RES_C05_MESSENGER_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_MESSENGER_ENTER",
+        "N_C05_MESSENGER_ANCHOR",
+        "N_C05_MESSENGER_STYLE",
+        "N_C05_MESSENGER_EXECUTE_F",
+        "N_C05_MESSENGER_RESULT_BASE",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "TRADER",
+      "side": 0,
+      "depth": 0,
+      "result": "RES_C05_TRADER_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_TRADER_ENTER",
+        "N_C05_TRADER_ANCHOR",
+        "N_C05_TRADER_STYLE",
+        "N_C05_TRADER_EXECUTE_E",
+        "N_C05_TRADER_BASIC_GATE",
+        "N_C05_TRADER_RESULT_BASE",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "TRADER",
+      "side": 0,
+      "depth": 1,
+      "result": "RES_C05_TRADER_BASIC",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_TRADER_ENTER",
+        "N_C05_TRADER_ANCHOR",
+        "N_C05_TRADER_STYLE",
+        "N_C05_TRADER_EXECUTE_E",
+        "N_C05_TRADER_BASIC_GATE",
+        "N_C05_TRADER_BASIC_ACTION",
+        "N_C05_TRADER_DEEP_GATE",
+        "N_C05_TRADER_RESULT_BASIC",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "TRADER",
+      "side": 0,
+      "depth": 2,
+      "result": "RES_C05_TRADER_DEEP",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_TRADER_ENTER",
+        "N_C05_TRADER_ANCHOR",
+        "N_C05_TRADER_STYLE",
+        "N_C05_TRADER_EXECUTE_E",
+        "N_C05_TRADER_BASIC_GATE",
+        "N_C05_TRADER_BASIC_ACTION",
+        "N_C05_TRADER_DEEP_GATE",
+        "N_C05_TRADER_DEEP_ACTION",
+        "N_C05_TRADER_RESULT_DEEP",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "TRADER",
+      "side": 1,
+      "depth": 0,
+      "result": "RES_C05_TRADER_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_TRADER_ENTER",
+        "N_C05_TRADER_ANCHOR",
+        "N_C05_TRADER_STYLE",
+        "N_C05_TRADER_EXECUTE_I",
+        "N_C05_TRADER_BASIC_GATE",
+        "N_C05_TRADER_RESULT_BASE",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "TRADER",
+      "side": 1,
+      "depth": 1,
+      "result": "RES_C05_TRADER_BASIC",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_TRADER_ENTER",
+        "N_C05_TRADER_ANCHOR",
+        "N_C05_TRADER_STYLE",
+        "N_C05_TRADER_EXECUTE_I",
+        "N_C05_TRADER_BASIC_GATE",
+        "N_C05_TRADER_BASIC_ACTION",
+        "N_C05_TRADER_DEEP_GATE",
+        "N_C05_TRADER_RESULT_BASIC",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "TRADER",
+      "side": 1,
+      "depth": 2,
+      "result": "RES_C05_TRADER_DEEP",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_TRADER_ENTER",
+        "N_C05_TRADER_ANCHOR",
+        "N_C05_TRADER_STYLE",
+        "N_C05_TRADER_EXECUTE_I",
+        "N_C05_TRADER_BASIC_GATE",
+        "N_C05_TRADER_BASIC_ACTION",
+        "N_C05_TRADER_DEEP_GATE",
+        "N_C05_TRADER_DEEP_ACTION",
+        "N_C05_TRADER_RESULT_DEEP",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "PROPHET",
+      "side": 0,
+      "depth": 0,
+      "result": "RES_C05_PROPHET_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_PROPHET_ENTER",
+        "N_C05_PROPHET_ANCHOR",
+        "N_C05_PROPHET_STYLE",
+        "N_C05_PROPHET_EXECUTE_S",
+        "N_C05_PROPHET_BASIC_GATE",
+        "N_C05_PROPHET_RESULT_BASE",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "PROPHET",
+      "side": 0,
+      "depth": 1,
+      "result": "RES_C05_PROPHET_BASIC",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_PROPHET_ENTER",
+        "N_C05_PROPHET_ANCHOR",
+        "N_C05_PROPHET_STYLE",
+        "N_C05_PROPHET_EXECUTE_S",
+        "N_C05_PROPHET_BASIC_GATE",
+        "N_C05_PROPHET_BASIC_ACTION",
+        "N_C05_PROPHET_RESULT_BASIC",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "PROPHET",
+      "side": 1,
+      "depth": 0,
+      "result": "RES_C05_PROPHET_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_PROPHET_ENTER",
+        "N_C05_PROPHET_ANCHOR",
+        "N_C05_PROPHET_STYLE",
+        "N_C05_PROPHET_EXECUTE_N",
+        "N_C05_PROPHET_BASIC_GATE",
+        "N_C05_PROPHET_RESULT_BASE",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "PROPHET",
+      "side": 1,
+      "depth": 1,
+      "result": "RES_C05_PROPHET_BASIC",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_PROPHET_ENTER",
+        "N_C05_PROPHET_ANCHOR",
+        "N_C05_PROPHET_STYLE",
+        "N_C05_PROPHET_EXECUTE_N",
+        "N_C05_PROPHET_BASIC_GATE",
+        "N_C05_PROPHET_BASIC_ACTION",
+        "N_C05_PROPHET_RESULT_BASIC",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "LEADER",
+      "side": 0,
+      "depth": 0,
+      "result": "RES_C05_LEADER_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_LEADER_ENTER",
+        "N_C05_LEADER_ANCHOR",
+        "N_C05_LEADER_STYLE",
+        "N_C05_LEADER_EXECUTE_T",
+        "N_C05_LEADER_RESULT_BASE",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "LEADER",
+      "side": 1,
+      "depth": 0,
+      "result": "RES_C05_LEADER_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_LEADER_ENTER",
+        "N_C05_LEADER_ANCHOR",
+        "N_C05_LEADER_STYLE",
+        "N_C05_LEADER_EXECUTE_F",
+        "N_C05_LEADER_RESULT_BASE",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    }
+  ],
+  "bonusRouteRows": [
+    {
+      "branch": "MESSENGER",
+      "side": 0,
+      "depth": 0,
+      "result": "RES_C05_MESSENGER_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_MESSENGER_ENTER",
+        "N_C05_MESSENGER_ANCHOR",
+        "N_C05_MESSENGER_STYLE",
+        "N_C05_MESSENGER_EXECUTE_T",
+        "N_C05_MESSENGER_RESULT_BASE",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "MESSENGER",
+      "side": 1,
+      "depth": 0,
+      "result": "RES_C05_MESSENGER_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_MESSENGER_ENTER",
+        "N_C05_MESSENGER_ANCHOR",
+        "N_C05_MESSENGER_STYLE",
+        "N_C05_MESSENGER_EXECUTE_F",
+        "N_C05_MESSENGER_RESULT_BASE",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "TRADER",
+      "side": 0,
+      "depth": 0,
+      "result": "RES_C05_TRADER_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_TRADER_ENTER",
+        "N_C05_TRADER_ANCHOR",
+        "N_C05_TRADER_STYLE",
+        "N_C05_TRADER_EXECUTE_E",
+        "N_C05_TRADER_BASIC_GATE",
+        "N_C05_TRADER_RESULT_BASE",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "TRADER",
+      "side": 0,
+      "depth": 1,
+      "result": "RES_C05_TRADER_BASIC",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_TRADER_ENTER",
+        "N_C05_TRADER_ANCHOR",
+        "N_C05_TRADER_STYLE",
+        "N_C05_TRADER_EXECUTE_E",
+        "N_C05_TRADER_BASIC_GATE",
+        "N_C05_TRADER_BASIC_ACTION",
+        "N_C05_TRADER_DEEP_GATE",
+        "N_C05_TRADER_RESULT_BASIC",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "TRADER",
+      "side": 0,
+      "depth": 2,
+      "result": "RES_C05_TRADER_DEEP",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_TRADER_ENTER",
+        "N_C05_TRADER_ANCHOR",
+        "N_C05_TRADER_STYLE",
+        "N_C05_TRADER_EXECUTE_E",
+        "N_C05_TRADER_BASIC_GATE",
+        "N_C05_TRADER_BASIC_ACTION",
+        "N_C05_TRADER_DEEP_GATE",
+        "N_C05_TRADER_DEEP_ACTION",
+        "N_C05_TRADER_RESULT_DEEP",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "TRADER",
+      "side": 1,
+      "depth": 0,
+      "result": "RES_C05_TRADER_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_TRADER_ENTER",
+        "N_C05_TRADER_ANCHOR",
+        "N_C05_TRADER_STYLE",
+        "N_C05_TRADER_EXECUTE_I",
+        "N_C05_TRADER_BASIC_GATE",
+        "N_C05_TRADER_RESULT_BASE",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "TRADER",
+      "side": 1,
+      "depth": 1,
+      "result": "RES_C05_TRADER_BASIC",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_TRADER_ENTER",
+        "N_C05_TRADER_ANCHOR",
+        "N_C05_TRADER_STYLE",
+        "N_C05_TRADER_EXECUTE_I",
+        "N_C05_TRADER_BASIC_GATE",
+        "N_C05_TRADER_BASIC_ACTION",
+        "N_C05_TRADER_DEEP_GATE",
+        "N_C05_TRADER_RESULT_BASIC",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "TRADER",
+      "side": 1,
+      "depth": 2,
+      "result": "RES_C05_TRADER_DEEP",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_TRADER_ENTER",
+        "N_C05_TRADER_ANCHOR",
+        "N_C05_TRADER_STYLE",
+        "N_C05_TRADER_EXECUTE_I",
+        "N_C05_TRADER_BASIC_GATE",
+        "N_C05_TRADER_BASIC_ACTION",
+        "N_C05_TRADER_DEEP_GATE",
+        "N_C05_TRADER_DEEP_ACTION",
+        "N_C05_TRADER_RESULT_DEEP",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "PROPHET",
+      "side": 0,
+      "depth": 0,
+      "result": "RES_C05_PROPHET_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_PROPHET_ENTER",
+        "N_C05_PROPHET_ANCHOR",
+        "N_C05_PROPHET_STYLE",
+        "N_C05_PROPHET_EXECUTE_S",
+        "N_C05_PROPHET_BASIC_GATE",
+        "N_C05_PROPHET_RESULT_BASE",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "PROPHET",
+      "side": 0,
+      "depth": 1,
+      "result": "RES_C05_PROPHET_BASIC",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_PROPHET_ENTER",
+        "N_C05_PROPHET_ANCHOR",
+        "N_C05_PROPHET_STYLE",
+        "N_C05_PROPHET_EXECUTE_S",
+        "N_C05_PROPHET_BASIC_GATE",
+        "N_C05_PROPHET_BASIC_ACTION",
+        "N_C05_PROPHET_RESULT_BASIC",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "PROPHET",
+      "side": 1,
+      "depth": 0,
+      "result": "RES_C05_PROPHET_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_PROPHET_ENTER",
+        "N_C05_PROPHET_ANCHOR",
+        "N_C05_PROPHET_STYLE",
+        "N_C05_PROPHET_EXECUTE_N",
+        "N_C05_PROPHET_BASIC_GATE",
+        "N_C05_PROPHET_RESULT_BASE",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "PROPHET",
+      "side": 1,
+      "depth": 1,
+      "result": "RES_C05_PROPHET_BASIC",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_PROPHET_ENTER",
+        "N_C05_PROPHET_ANCHOR",
+        "N_C05_PROPHET_STYLE",
+        "N_C05_PROPHET_EXECUTE_N",
+        "N_C05_PROPHET_BASIC_GATE",
+        "N_C05_PROPHET_BASIC_ACTION",
+        "N_C05_PROPHET_RESULT_BASIC",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "LEADER",
+      "side": 0,
+      "depth": 0,
+      "result": "RES_C05_LEADER_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_LEADER_ENTER",
+        "N_C05_LEADER_ANCHOR",
+        "N_C05_LEADER_STYLE",
+        "N_C05_LEADER_EXECUTE_T",
+        "N_C05_LEADER_RESULT_BASE",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "LEADER",
+      "side": 1,
+      "depth": 0,
+      "result": "RES_C05_LEADER_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_LEADER_ENTER",
+        "N_C05_LEADER_ANCHOR",
+        "N_C05_LEADER_STYLE",
+        "N_C05_LEADER_EXECUTE_F",
+        "N_C05_LEADER_RESULT_BASE",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "GUARDIAN_BONUS",
+      "side": 0,
+      "depth": 0,
+      "result": "RES_C05_GUARDIAN_BONUS_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_GUARDIAN_BONUS_ENTER",
+        "N_C05_GUARDIAN_BONUS_ANCHOR",
+        "N_C05_GUARDIAN_BONUS_STYLE",
+        "N_C05_GUARDIAN_BONUS_EXECUTE_J",
+        "N_C05_GUARDIAN_BONUS_RESULT",
+        "N_C05_GUARDIAN_BONUS_REJOIN",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    },
+    {
+      "branch": "GUARDIAN_BONUS",
+      "side": 1,
+      "depth": 0,
+      "result": "RES_C05_GUARDIAN_BONUS_BASE",
+      "nodes": [
+        "N_C05_OPEN",
+        "N_C05_RESP",
+        "N_C05_GUARDIAN_BONUS_ENTER",
+        "N_C05_GUARDIAN_BONUS_ANCHOR",
+        "N_C05_GUARDIAN_BONUS_STYLE",
+        "N_C05_GUARDIAN_BONUS_EXECUTE_P",
+        "N_C05_GUARDIAN_BONUS_RESULT",
+        "N_C05_GUARDIAN_BONUS_REJOIN",
+        "N_C05_COMMON_RESULT",
+        "N_C05_REVEAL",
+        "N_C05_COMPLETE"
+      ]
+    }
+  ],
+  "production1013Unchanged": true,
+  "saveVersion": 16,
+  "liveImportAccepted": false,
+  "fPolicyActivated": false
+}

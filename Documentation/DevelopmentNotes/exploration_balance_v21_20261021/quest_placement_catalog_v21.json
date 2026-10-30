@@ -1,0 +1,3425 @@
+{
+  "schema_version": 1,
+  "planning_version": "v21_20261021",
+  "status": "USER_RELAYED_39_PLACEMENTS_MATCH_V6; OUTPUT_DATA_ONLY_NOT_RUNTIME_REGISTRATION",
+  "user_table_source": "root relay in this delegated task; original user table is not edited here",
+  "source_catalog": "output\\exploration_v6_20261020\\quests_catalog.json",
+  "source_catalog_sha256": "c162d8e7bb2db85c8873c050740f14fc55ede2ccac3b485ad3bb853efe2c99aa",
+  "source_map_plan": "output\\exploration_v6_20261020\\map_plan.json",
+  "source_map_plan_sha256": "887e2939884d694768e385344b1b856a012a4c315ad10aeb166afcfb6e108817",
+  "runtime_definition_snapshot_sha256": "a147f86fd7633345b930af8d27ae9ab90a4c98a3b51140613e9e12435de440c7",
+  "notion_cached_source_date": "2026-10-20T11:05:49.367Z",
+  "notion_sources": {
+    "rules": "https://app.notion.com/p/3ff5072731a78198ac9ed76ef9a72595",
+    "map": "https://app.notion.com/p/3ff5072731a781aea081f13640eabecc",
+    "quests": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+  },
+  "new_user_rules": {
+    "minimum_mean_encounters_per_24_game_hours": 4,
+    "quantity_per_discovery_or_receipt_event": 1,
+    "quest_requirement_quantities_changed": false,
+    "dedicated_item_identity_and_handover_vs_nature_preserved": true,
+    "automatic_new_purchase_gold_cost_added": false,
+    "exact_threat_numbers_are_user_fixed": false
+  },
+  "summary": {
+    "npc_count": 13,
+    "quest_count": 39,
+    "currently_runtime_registered_quests": 5,
+    "remaining_unregistered_quests": 34,
+    "regions": 14,
+    "general_material_quest_count": 25,
+    "dedicated_handover_recovery_quest_count": 14,
+    "distinct_item_types": 37,
+    "shared_general_item_types": 23,
+    "dedicated_item_types": 14,
+    "currently_adopted_item_ids": 4,
+    "remaining_item_types_without_adopted_production_ids": 33,
+    "total_required_discovery_or_receipt_units_for_all_39": 140,
+    "total_general_turn_in_units": 99,
+    "total_dedicated_turn_in_units": 41
+  },
+  "validation": {
+    "relayed_39_region_and_quantity_pairs_match_v6": true,
+    "same_npc_stage_1_2_3": true,
+    "all_quantities_and_units_preserved_from_v6": true,
+    "current_five_match": true,
+    "production_files_edited": 0,
+    "runtime_registration_done_here": 0,
+    "user_original_table_modified": false
+  },
+  "current_five_comparison": [
+    {
+      "key": "이드로_1",
+      "questId": "QUEST_IDRO_TRUST_01",
+      "resourceId": "RESOURCE_TOUGH_GRASS_STALKS",
+      "regionId": "S1",
+      "quantity": 3,
+      "match": "MATCH_TO_CURRENT_REGISTERED_FIVE"
+    },
+    {
+      "key": "이드로_2",
+      "questId": "QUEST_IDRO_TRUST_02",
+      "resourceId": "RESOURCE_RESIN_LUMPS",
+      "regionId": "E2",
+      "quantity": 4,
+      "match": "MATCH_TO_CURRENT_REGISTERED_FIVE"
+    },
+    {
+      "key": "가이오_1",
+      "questId": "QUEST_GAIUS_TRUST_01",
+      "resourceId": "RESOURCE_SOFT_DRY_GRASS",
+      "regionId": "W1",
+      "quantity": 3,
+      "match": "MATCH_TO_CURRENT_REGISTERED_FIVE"
+    },
+    {
+      "key": "가이오_2",
+      "questId": "QUEST_GAIUS_TRUST_02",
+      "resourceId": "RESOURCE_THICK_FIBER_STALKS",
+      "regionId": "S2",
+      "quantity": 4,
+      "match": "MATCH_TO_CURRENT_REGISTERED_FIVE"
+    },
+    {
+      "key": "후람_1",
+      "questId": "QUEST_HURAM_TRUST_01",
+      "resourceId": "RESOURCE_RESIN_LUMPS",
+      "regionId": "E2",
+      "quantity": 2,
+      "match": "MATCH_TO_CURRENT_REGISTERED_FIVE"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "E1",
+      "direction": "동쪽",
+      "theme": "초장",
+      "order_in_direction": 1,
+      "difficulty": "쉬움",
+      "threat_grade": "낮음",
+      "enemy_threat_numeric": null,
+      "enemy_threat_numeric_status": "NOT_DECIDED_BY_USER_TABLE",
+      "quest_keys": [
+        "뵈뵈_1",
+        "바룩_1",
+        "요안나_1"
+      ],
+      "item_model_ids": [
+        "MODEL_RESOURCE_05",
+        "MODEL_RESOURCE_08",
+        "MODEL_RESOURCE_10"
+      ],
+      "historical_v6_initial_geometry": {
+        "entry_distance": 0,
+        "through_length": 70,
+        "next_boundary_distance": 70
+      },
+      "historical_v6_geometry_is_newly_approved": false,
+      "historical_v6_encounter_p100": 0.04,
+      "historical_v6_encounter_rule_is_current": false,
+      "new_encounter_goal_minimum_mean_per_24_game_hours": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "v21_initial_trial_combat": {
+        "threat_total": 3,
+        "status": "ROOT_SELECTED_INITIAL_TEST_VALUE_NOT_USER_FIXED_NUMBER",
+        "dominant_selection_probabilities": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "formula": "floor(T/3) each; add remainder starting at selected dominant axis then cyclically",
+        "axis_variants": [
+          {
+            "dominant_axis": "execution",
+            "selection_probability": 0.5,
+            "axes": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "dominant_axis": "insight",
+            "selection_probability": 0.25,
+            "axes": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "dominant_axis": "connection",
+            "selection_probability": 0.25,
+            "axes": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "distinct_axis_distribution": [
+          {
+            "axes": [
+              1,
+              1,
+              1
+            ],
+            "probability": 1.0
+          }
+        ]
+      },
+      "runtime_registered_at_review": false
+    },
+    {
+      "region_id": "E2",
+      "direction": "동쪽",
+      "theme": "숲길",
+      "order_in_direction": 2,
+      "difficulty": "쉬움",
+      "threat_grade": "낮음",
+      "enemy_threat_numeric": null,
+      "enemy_threat_numeric_status": "NOT_DECIDED_BY_USER_TABLE",
+      "quest_keys": [
+        "이드로_2",
+        "루디아_1",
+        "마르다_1",
+        "후람_1",
+        "다비다_1",
+        "에단_1",
+        "로다_1"
+      ],
+      "item_model_ids": [
+        "MODEL_RESOURCE_02",
+        "MODEL_RESOURCE_12",
+        "MODEL_RESOURCE_14",
+        "MODEL_RESOURCE_17",
+        "MODEL_RESOURCE_21",
+        "MODEL_RESOURCE_23"
+      ],
+      "historical_v6_initial_geometry": {
+        "entry_distance": 70,
+        "through_length": 100,
+        "next_boundary_distance": 170
+      },
+      "historical_v6_geometry_is_newly_approved": false,
+      "historical_v6_encounter_p100": 0.05,
+      "historical_v6_encounter_rule_is_current": false,
+      "new_encounter_goal_minimum_mean_per_24_game_hours": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "v21_initial_trial_combat": {
+        "threat_total": 4,
+        "status": "ROOT_SELECTED_INITIAL_TEST_VALUE_NOT_USER_FIXED_NUMBER",
+        "dominant_selection_probabilities": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "formula": "floor(T/3) each; add remainder starting at selected dominant axis then cyclically",
+        "axis_variants": [
+          {
+            "dominant_axis": "execution",
+            "selection_probability": 0.5,
+            "axes": [
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "dominant_axis": "insight",
+            "selection_probability": 0.25,
+            "axes": [
+              1,
+              2,
+              1
+            ]
+          },
+          {
+            "dominant_axis": "connection",
+            "selection_probability": 0.25,
+            "axes": [
+              1,
+              1,
+              2
+            ]
+          }
+        ],
+        "distinct_axis_distribution": [
+          {
+            "axes": [
+              2,
+              1,
+              1
+            ],
+            "probability": 0.5
+          },
+          {
+            "axes": [
+              1,
+              2,
+              1
+            ],
+            "probability": 0.25
+          },
+          {
+            "axes": [
+              1,
+              1,
+              2
+            ],
+            "probability": 0.25
+          }
+        ]
+      },
+      "runtime_registered_at_review": true
+    },
+    {
+      "region_id": "E3",
+      "direction": "동쪽",
+      "theme": "호수",
+      "order_in_direction": 3,
+      "difficulty": "쉬움",
+      "threat_grade": "낮음",
+      "enemy_threat_numeric": null,
+      "enemy_threat_numeric_status": "NOT_DECIDED_BY_USER_TABLE",
+      "quest_keys": [
+        "뵈뵈_2",
+        "브나야_1",
+        "요안나_2"
+      ],
+      "item_model_ids": [
+        "MODEL_RESOURCE_06",
+        "MODEL_RESOURCE_07",
+        "MODEL_RESOURCE_11"
+      ],
+      "historical_v6_initial_geometry": {
+        "entry_distance": 170,
+        "through_length": 130,
+        "next_boundary_distance": 300
+      },
+      "historical_v6_geometry_is_newly_approved": false,
+      "historical_v6_encounter_p100": 0.06,
+      "historical_v6_encounter_rule_is_current": false,
+      "new_encounter_goal_minimum_mean_per_24_game_hours": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "v21_initial_trial_combat": {
+        "threat_total": 5,
+        "status": "ROOT_SELECTED_INITIAL_TEST_VALUE_NOT_USER_FIXED_NUMBER",
+        "dominant_selection_probabilities": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "formula": "floor(T/3) each; add remainder starting at selected dominant axis then cyclically",
+        "axis_variants": [
+          {
+            "dominant_axis": "execution",
+            "selection_probability": 0.5,
+            "axes": [
+              2,
+              2,
+              1
+            ]
+          },
+          {
+            "dominant_axis": "insight",
+            "selection_probability": 0.25,
+            "axes": [
+              1,
+              2,
+              2
+            ]
+          },
+          {
+            "dominant_axis": "connection",
+            "selection_probability": 0.25,
+            "axes": [
+              2,
+              1,
+              2
+            ]
+          }
+        ],
+        "distinct_axis_distribution": [
+          {
+            "axes": [
+              2,
+              2,
+              1
+            ],
+            "probability": 0.5
+          },
+          {
+            "axes": [
+              1,
+              2,
+              2
+            ],
+            "probability": 0.25
+          },
+          {
+            "axes": [
+              2,
+              1,
+              2
+            ],
+            "probability": 0.25
+          }
+        ]
+      },
+      "runtime_registered_at_review": false
+    },
+    {
+      "region_id": "W1",
+      "direction": "서쪽",
+      "theme": "초장",
+      "order_in_direction": 1,
+      "difficulty": "중간",
+      "threat_grade": "중간~높음",
+      "enemy_threat_numeric": null,
+      "enemy_threat_numeric_status": "NOT_DECIDED_BY_USER_TABLE",
+      "quest_keys": [
+        "가이오_1"
+      ],
+      "item_model_ids": [
+        "MODEL_RESOURCE_03"
+      ],
+      "historical_v6_initial_geometry": {
+        "entry_distance": 0,
+        "through_length": 80,
+        "next_boundary_distance": 80
+      },
+      "historical_v6_geometry_is_newly_approved": false,
+      "historical_v6_encounter_p100": 0.04,
+      "historical_v6_encounter_rule_is_current": false,
+      "new_encounter_goal_minimum_mean_per_24_game_hours": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "v21_initial_trial_combat": {
+        "threat_total": 4,
+        "status": "ROOT_SELECTED_INITIAL_TEST_VALUE_NOT_USER_FIXED_NUMBER",
+        "dominant_selection_probabilities": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "formula": "floor(T/3) each; add remainder starting at selected dominant axis then cyclically",
+        "axis_variants": [
+          {
+            "dominant_axis": "execution",
+            "selection_probability": 0.5,
+            "axes": [
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "dominant_axis": "insight",
+            "selection_probability": 0.25,
+            "axes": [
+              1,
+              2,
+              1
+            ]
+          },
+          {
+            "dominant_axis": "connection",
+            "selection_probability": 0.25,
+            "axes": [
+              1,
+              1,
+              2
+            ]
+          }
+        ],
+        "distinct_axis_distribution": [
+          {
+            "axes": [
+              2,
+              1,
+              1
+            ],
+            "probability": 0.5
+          },
+          {
+            "axes": [
+              1,
+              2,
+              1
+            ],
+            "probability": 0.25
+          },
+          {
+            "axes": [
+              1,
+              1,
+              2
+            ],
+            "probability": 0.25
+          }
+        ]
+      },
+      "runtime_registered_at_review": true
+    },
+    {
+      "region_id": "W2",
+      "direction": "서쪽",
+      "theme": "숲길",
+      "order_in_direction": 2,
+      "difficulty": "중간",
+      "threat_grade": "중간~높음",
+      "enemy_threat_numeric": null,
+      "enemy_threat_numeric_status": "NOT_DECIDED_BY_USER_TABLE",
+      "quest_keys": [
+        "디도_1"
+      ],
+      "item_model_ids": [
+        "MODEL_RESOURCE_19"
+      ],
+      "historical_v6_initial_geometry": {
+        "entry_distance": 80,
+        "through_length": 110,
+        "next_boundary_distance": 190
+      },
+      "historical_v6_geometry_is_newly_approved": false,
+      "historical_v6_encounter_p100": 0.06,
+      "historical_v6_encounter_rule_is_current": false,
+      "new_encounter_goal_minimum_mean_per_24_game_hours": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "v21_initial_trial_combat": {
+        "threat_total": 5,
+        "status": "ROOT_SELECTED_INITIAL_TEST_VALUE_NOT_USER_FIXED_NUMBER",
+        "dominant_selection_probabilities": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "formula": "floor(T/3) each; add remainder starting at selected dominant axis then cyclically",
+        "axis_variants": [
+          {
+            "dominant_axis": "execution",
+            "selection_probability": 0.5,
+            "axes": [
+              2,
+              2,
+              1
+            ]
+          },
+          {
+            "dominant_axis": "insight",
+            "selection_probability": 0.25,
+            "axes": [
+              1,
+              2,
+              2
+            ]
+          },
+          {
+            "dominant_axis": "connection",
+            "selection_probability": 0.25,
+            "axes": [
+              2,
+              1,
+              2
+            ]
+          }
+        ],
+        "distinct_axis_distribution": [
+          {
+            "axes": [
+              2,
+              2,
+              1
+            ],
+            "probability": 0.5
+          },
+          {
+            "axes": [
+              1,
+              2,
+              2
+            ],
+            "probability": 0.25
+          },
+          {
+            "axes": [
+              2,
+              1,
+              2
+            ],
+            "probability": 0.25
+          }
+        ]
+      },
+      "runtime_registered_at_review": false
+    },
+    {
+      "region_id": "W3",
+      "direction": "서쪽",
+      "theme": "성벽",
+      "order_in_direction": 3,
+      "difficulty": "중간",
+      "threat_grade": "중간~높음",
+      "enemy_threat_numeric": null,
+      "enemy_threat_numeric_status": "NOT_DECIDED_BY_USER_TABLE",
+      "quest_keys": [
+        "브나야_2",
+        "마르다_2"
+      ],
+      "item_model_ids": [
+        "MODEL_PREPARED_04",
+        "MODEL_PREPARED_09"
+      ],
+      "historical_v6_initial_geometry": {
+        "entry_distance": 190,
+        "through_length": 130,
+        "next_boundary_distance": 320
+      },
+      "historical_v6_geometry_is_newly_approved": false,
+      "historical_v6_encounter_p100": 0.1,
+      "historical_v6_encounter_rule_is_current": false,
+      "new_encounter_goal_minimum_mean_per_24_game_hours": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "v21_initial_trial_combat": {
+        "threat_total": 7,
+        "status": "ROOT_SELECTED_INITIAL_TEST_VALUE_NOT_USER_FIXED_NUMBER",
+        "dominant_selection_probabilities": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "formula": "floor(T/3) each; add remainder starting at selected dominant axis then cyclically",
+        "axis_variants": [
+          {
+            "dominant_axis": "execution",
+            "selection_probability": 0.5,
+            "axes": [
+              3,
+              2,
+              2
+            ]
+          },
+          {
+            "dominant_axis": "insight",
+            "selection_probability": 0.25,
+            "axes": [
+              2,
+              3,
+              2
+            ]
+          },
+          {
+            "dominant_axis": "connection",
+            "selection_probability": 0.25,
+            "axes": [
+              2,
+              2,
+              3
+            ]
+          }
+        ],
+        "distinct_axis_distribution": [
+          {
+            "axes": [
+              3,
+              2,
+              2
+            ],
+            "probability": 0.5
+          },
+          {
+            "axes": [
+              2,
+              3,
+              2
+            ],
+            "probability": 0.25
+          },
+          {
+            "axes": [
+              2,
+              2,
+              3
+            ],
+            "probability": 0.25
+          }
+        ]
+      },
+      "runtime_registered_at_review": false
+    },
+    {
+      "region_id": "W4",
+      "direction": "서쪽",
+      "theme": "성 광장",
+      "order_in_direction": 4,
+      "difficulty": "중간",
+      "threat_grade": "중간~높음",
+      "enemy_threat_numeric": null,
+      "enemy_threat_numeric_status": "NOT_DECIDED_BY_USER_TABLE",
+      "quest_keys": [
+        "이드로_3",
+        "뵈뵈_3",
+        "바룩_2",
+        "요안나_3",
+        "루디아_3",
+        "마르다_3",
+        "다비다_3",
+        "디도_3",
+        "에단_3"
+      ],
+      "item_model_ids": [
+        "MODEL_PREPARED_01",
+        "MODEL_PREPARED_03",
+        "MODEL_PREPARED_06",
+        "MODEL_PREPARED_07",
+        "MODEL_PREPARED_08",
+        "MODEL_PREPARED_10",
+        "MODEL_PREPARED_11",
+        "MODEL_PREPARED_12",
+        "MODEL_PREPARED_13"
+      ],
+      "historical_v6_initial_geometry": {
+        "entry_distance": 320,
+        "through_length": 140,
+        "next_boundary_distance": 460
+      },
+      "historical_v6_geometry_is_newly_approved": false,
+      "historical_v6_encounter_p100": 0.08,
+      "historical_v6_encounter_rule_is_current": false,
+      "new_encounter_goal_minimum_mean_per_24_game_hours": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "v21_initial_trial_combat": {
+        "threat_total": 8,
+        "status": "ROOT_SELECTED_INITIAL_TEST_VALUE_NOT_USER_FIXED_NUMBER",
+        "dominant_selection_probabilities": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "formula": "floor(T/3) each; add remainder starting at selected dominant axis then cyclically",
+        "axis_variants": [
+          {
+            "dominant_axis": "execution",
+            "selection_probability": 0.5,
+            "axes": [
+              3,
+              3,
+              2
+            ]
+          },
+          {
+            "dominant_axis": "insight",
+            "selection_probability": 0.25,
+            "axes": [
+              2,
+              3,
+              3
+            ]
+          },
+          {
+            "dominant_axis": "connection",
+            "selection_probability": 0.25,
+            "axes": [
+              3,
+              2,
+              3
+            ]
+          }
+        ],
+        "distinct_axis_distribution": [
+          {
+            "axes": [
+              3,
+              3,
+              2
+            ],
+            "probability": 0.5
+          },
+          {
+            "axes": [
+              2,
+              3,
+              3
+            ],
+            "probability": 0.25
+          },
+          {
+            "axes": [
+              3,
+              2,
+              3
+            ],
+            "probability": 0.25
+          }
+        ]
+      },
+      "runtime_registered_at_review": false
+    },
+    {
+      "region_id": "S1",
+      "direction": "남쪽",
+      "theme": "초장",
+      "order_in_direction": 1,
+      "difficulty": "중간",
+      "threat_grade": "중간",
+      "enemy_threat_numeric": null,
+      "enemy_threat_numeric_status": "NOT_DECIDED_BY_USER_TABLE",
+      "quest_keys": [
+        "이드로_1"
+      ],
+      "item_model_ids": [
+        "MODEL_RESOURCE_01"
+      ],
+      "historical_v6_initial_geometry": {
+        "entry_distance": 0,
+        "through_length": 80,
+        "next_boundary_distance": 80
+      },
+      "historical_v6_geometry_is_newly_approved": false,
+      "historical_v6_encounter_p100": 0.05,
+      "historical_v6_encounter_rule_is_current": false,
+      "new_encounter_goal_minimum_mean_per_24_game_hours": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "v21_initial_trial_combat": {
+        "threat_total": 4,
+        "status": "ROOT_SELECTED_INITIAL_TEST_VALUE_NOT_USER_FIXED_NUMBER",
+        "dominant_selection_probabilities": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "formula": "floor(T/3) each; add remainder starting at selected dominant axis then cyclically",
+        "axis_variants": [
+          {
+            "dominant_axis": "execution",
+            "selection_probability": 0.5,
+            "axes": [
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "dominant_axis": "insight",
+            "selection_probability": 0.25,
+            "axes": [
+              1,
+              2,
+              1
+            ]
+          },
+          {
+            "dominant_axis": "connection",
+            "selection_probability": 0.25,
+            "axes": [
+              1,
+              1,
+              2
+            ]
+          }
+        ],
+        "distinct_axis_distribution": [
+          {
+            "axes": [
+              2,
+              1,
+              1
+            ],
+            "probability": 0.5
+          },
+          {
+            "axes": [
+              1,
+              2,
+              1
+            ],
+            "probability": 0.25
+          },
+          {
+            "axes": [
+              1,
+              1,
+              2
+            ],
+            "probability": 0.25
+          }
+        ]
+      },
+      "runtime_registered_at_review": true
+    },
+    {
+      "region_id": "S2",
+      "direction": "남쪽",
+      "theme": "광야",
+      "order_in_direction": 2,
+      "difficulty": "중간",
+      "threat_grade": "중간",
+      "enemy_threat_numeric": null,
+      "enemy_threat_numeric_status": "NOT_DECIDED_BY_USER_TABLE",
+      "quest_keys": [
+        "가이오_2",
+        "후람_2",
+        "디도_2",
+        "에단_2"
+      ],
+      "item_model_ids": [
+        "MODEL_RESOURCE_04",
+        "MODEL_RESOURCE_15",
+        "MODEL_RESOURCE_20",
+        "MODEL_RESOURCE_22"
+      ],
+      "historical_v6_initial_geometry": {
+        "entry_distance": 80,
+        "through_length": 150,
+        "next_boundary_distance": 230
+      },
+      "historical_v6_geometry_is_newly_approved": false,
+      "historical_v6_encounter_p100": 0.08,
+      "historical_v6_encounter_rule_is_current": false,
+      "new_encounter_goal_minimum_mean_per_24_game_hours": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "v21_initial_trial_combat": {
+        "threat_total": 5,
+        "status": "ROOT_SELECTED_INITIAL_TEST_VALUE_NOT_USER_FIXED_NUMBER",
+        "dominant_selection_probabilities": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "formula": "floor(T/3) each; add remainder starting at selected dominant axis then cyclically",
+        "axis_variants": [
+          {
+            "dominant_axis": "execution",
+            "selection_probability": 0.5,
+            "axes": [
+              2,
+              2,
+              1
+            ]
+          },
+          {
+            "dominant_axis": "insight",
+            "selection_probability": 0.25,
+            "axes": [
+              1,
+              2,
+              2
+            ]
+          },
+          {
+            "dominant_axis": "connection",
+            "selection_probability": 0.25,
+            "axes": [
+              2,
+              1,
+              2
+            ]
+          }
+        ],
+        "distinct_axis_distribution": [
+          {
+            "axes": [
+              2,
+              2,
+              1
+            ],
+            "probability": 0.5
+          },
+          {
+            "axes": [
+              1,
+              2,
+              2
+            ],
+            "probability": 0.25
+          },
+          {
+            "axes": [
+              2,
+              1,
+              2
+            ],
+            "probability": 0.25
+          }
+        ]
+      },
+      "runtime_registered_at_review": true
+    },
+    {
+      "region_id": "S3",
+      "direction": "남쪽",
+      "theme": "갈라진 바다",
+      "order_in_direction": 3,
+      "difficulty": "중간",
+      "threat_grade": "중간",
+      "enemy_threat_numeric": null,
+      "enemy_threat_numeric_status": "NOT_DECIDED_BY_USER_TABLE",
+      "quest_keys": [
+        "루디아_2",
+        "후람_3",
+        "다비다_2",
+        "로다_2"
+      ],
+      "item_model_ids": [
+        "MODEL_RESOURCE_13",
+        "MODEL_RESOURCE_16",
+        "MODEL_RESOURCE_18"
+      ],
+      "historical_v6_initial_geometry": {
+        "entry_distance": 230,
+        "through_length": 170,
+        "next_boundary_distance": 400
+      },
+      "historical_v6_geometry_is_newly_approved": false,
+      "historical_v6_encounter_p100": 0.1,
+      "historical_v6_encounter_rule_is_current": false,
+      "new_encounter_goal_minimum_mean_per_24_game_hours": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "v21_initial_trial_combat": {
+        "threat_total": 7,
+        "status": "ROOT_SELECTED_INITIAL_TEST_VALUE_NOT_USER_FIXED_NUMBER",
+        "dominant_selection_probabilities": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "formula": "floor(T/3) each; add remainder starting at selected dominant axis then cyclically",
+        "axis_variants": [
+          {
+            "dominant_axis": "execution",
+            "selection_probability": 0.5,
+            "axes": [
+              3,
+              2,
+              2
+            ]
+          },
+          {
+            "dominant_axis": "insight",
+            "selection_probability": 0.25,
+            "axes": [
+              2,
+              3,
+              2
+            ]
+          },
+          {
+            "dominant_axis": "connection",
+            "selection_probability": 0.25,
+            "axes": [
+              2,
+              2,
+              3
+            ]
+          }
+        ],
+        "distinct_axis_distribution": [
+          {
+            "axes": [
+              3,
+              2,
+              2
+            ],
+            "probability": 0.5
+          },
+          {
+            "axes": [
+              2,
+              3,
+              2
+            ],
+            "probability": 0.25
+          },
+          {
+            "axes": [
+              2,
+              2,
+              3
+            ],
+            "probability": 0.25
+          }
+        ]
+      },
+      "runtime_registered_at_review": false
+    },
+    {
+      "region_id": "N1",
+      "direction": "북쪽",
+      "theme": "저녁별길",
+      "order_in_direction": 1,
+      "difficulty": "어려움",
+      "threat_grade": "높음",
+      "enemy_threat_numeric": null,
+      "enemy_threat_numeric_status": "NOT_DECIDED_BY_USER_TABLE",
+      "quest_keys": [
+        "바룩_3"
+      ],
+      "item_model_ids": [
+        "MODEL_RESOURCE_09"
+      ],
+      "historical_v6_initial_geometry": {
+        "entry_distance": 0,
+        "through_length": 100,
+        "next_boundary_distance": 100
+      },
+      "historical_v6_geometry_is_newly_approved": false,
+      "historical_v6_encounter_p100": 0.1,
+      "historical_v6_encounter_rule_is_current": false,
+      "new_encounter_goal_minimum_mean_per_24_game_hours": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "v21_initial_trial_combat": {
+        "threat_total": 7,
+        "status": "ROOT_SELECTED_INITIAL_TEST_VALUE_NOT_USER_FIXED_NUMBER",
+        "dominant_selection_probabilities": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "formula": "floor(T/3) each; add remainder starting at selected dominant axis then cyclically",
+        "axis_variants": [
+          {
+            "dominant_axis": "execution",
+            "selection_probability": 0.5,
+            "axes": [
+              3,
+              2,
+              2
+            ]
+          },
+          {
+            "dominant_axis": "insight",
+            "selection_probability": 0.25,
+            "axes": [
+              2,
+              3,
+              2
+            ]
+          },
+          {
+            "dominant_axis": "connection",
+            "selection_probability": 0.25,
+            "axes": [
+              2,
+              2,
+              3
+            ]
+          }
+        ],
+        "distinct_axis_distribution": [
+          {
+            "axes": [
+              3,
+              2,
+              2
+            ],
+            "probability": 0.5
+          },
+          {
+            "axes": [
+              2,
+              3,
+              2
+            ],
+            "probability": 0.25
+          },
+          {
+            "axes": [
+              2,
+              2,
+              3
+            ],
+            "probability": 0.25
+          }
+        ]
+      },
+      "runtime_registered_at_review": false
+    },
+    {
+      "region_id": "N2",
+      "direction": "북쪽",
+      "theme": "골고다",
+      "order_in_direction": 2,
+      "difficulty": "어려움",
+      "threat_grade": "높음",
+      "enemy_threat_numeric": null,
+      "enemy_threat_numeric_status": "NOT_DECIDED_BY_USER_TABLE",
+      "quest_keys": [
+        "브나야_3"
+      ],
+      "item_model_ids": [
+        "MODEL_PREPARED_05"
+      ],
+      "historical_v6_initial_geometry": {
+        "entry_distance": 100,
+        "through_length": 120,
+        "next_boundary_distance": 220
+      },
+      "historical_v6_geometry_is_newly_approved": false,
+      "historical_v6_encounter_p100": 0.12,
+      "historical_v6_encounter_rule_is_current": false,
+      "new_encounter_goal_minimum_mean_per_24_game_hours": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "v21_initial_trial_combat": {
+        "threat_total": 9,
+        "status": "ROOT_SELECTED_INITIAL_TEST_VALUE_NOT_USER_FIXED_NUMBER",
+        "dominant_selection_probabilities": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "formula": "floor(T/3) each; add remainder starting at selected dominant axis then cyclically",
+        "axis_variants": [
+          {
+            "dominant_axis": "execution",
+            "selection_probability": 0.5,
+            "axes": [
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "dominant_axis": "insight",
+            "selection_probability": 0.25,
+            "axes": [
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "dominant_axis": "connection",
+            "selection_probability": 0.25,
+            "axes": [
+              3,
+              3,
+              3
+            ]
+          }
+        ],
+        "distinct_axis_distribution": [
+          {
+            "axes": [
+              3,
+              3,
+              3
+            ],
+            "probability": 1.0
+          }
+        ]
+      },
+      "runtime_registered_at_review": false
+    },
+    {
+      "region_id": "N3",
+      "direction": "북쪽",
+      "theme": "죽음길",
+      "order_in_direction": 3,
+      "difficulty": "어려움",
+      "threat_grade": "높음",
+      "enemy_threat_numeric": null,
+      "enemy_threat_numeric_status": "NOT_DECIDED_BY_USER_TABLE",
+      "quest_keys": [
+        "가이오_3"
+      ],
+      "item_model_ids": [
+        "MODEL_PREPARED_02"
+      ],
+      "historical_v6_initial_geometry": {
+        "entry_distance": 220,
+        "through_length": 130,
+        "next_boundary_distance": 350
+      },
+      "historical_v6_geometry_is_newly_approved": false,
+      "historical_v6_encounter_p100": 0.14,
+      "historical_v6_encounter_rule_is_current": false,
+      "new_encounter_goal_minimum_mean_per_24_game_hours": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "v21_initial_trial_combat": {
+        "threat_total": 11,
+        "status": "ROOT_SELECTED_INITIAL_TEST_VALUE_NOT_USER_FIXED_NUMBER",
+        "dominant_selection_probabilities": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "formula": "floor(T/3) each; add remainder starting at selected dominant axis then cyclically",
+        "axis_variants": [
+          {
+            "dominant_axis": "execution",
+            "selection_probability": 0.5,
+            "axes": [
+              4,
+              4,
+              3
+            ]
+          },
+          {
+            "dominant_axis": "insight",
+            "selection_probability": 0.25,
+            "axes": [
+              3,
+              4,
+              4
+            ]
+          },
+          {
+            "dominant_axis": "connection",
+            "selection_probability": 0.25,
+            "axes": [
+              4,
+              3,
+              4
+            ]
+          }
+        ],
+        "distinct_axis_distribution": [
+          {
+            "axes": [
+              4,
+              4,
+              3
+            ],
+            "probability": 0.5
+          },
+          {
+            "axes": [
+              3,
+              4,
+              4
+            ],
+            "probability": 0.25
+          },
+          {
+            "axes": [
+              4,
+              3,
+              4
+            ],
+            "probability": 0.25
+          }
+        ]
+      },
+      "runtime_registered_at_review": false
+    },
+    {
+      "region_id": "N4",
+      "direction": "북쪽",
+      "theme": "빛의 하늘길",
+      "order_in_direction": 4,
+      "difficulty": "어려움",
+      "threat_grade": "높음",
+      "enemy_threat_numeric": null,
+      "enemy_threat_numeric_status": "NOT_DECIDED_BY_USER_TABLE",
+      "quest_keys": [
+        "로다_3"
+      ],
+      "item_model_ids": [
+        "MODEL_PREPARED_14"
+      ],
+      "historical_v6_initial_geometry": {
+        "entry_distance": 350,
+        "through_length": 150,
+        "next_boundary_distance": 500
+      },
+      "historical_v6_geometry_is_newly_approved": false,
+      "historical_v6_encounter_p100": 0.1,
+      "historical_v6_encounter_rule_is_current": false,
+      "new_encounter_goal_minimum_mean_per_24_game_hours": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "v21_initial_trial_combat": {
+        "threat_total": 13,
+        "status": "ROOT_SELECTED_INITIAL_TEST_VALUE_NOT_USER_FIXED_NUMBER",
+        "dominant_selection_probabilities": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "formula": "floor(T/3) each; add remainder starting at selected dominant axis then cyclically",
+        "axis_variants": [
+          {
+            "dominant_axis": "execution",
+            "selection_probability": 0.5,
+            "axes": [
+              5,
+              4,
+              4
+            ]
+          },
+          {
+            "dominant_axis": "insight",
+            "selection_probability": 0.25,
+            "axes": [
+              4,
+              5,
+              4
+            ]
+          },
+          {
+            "dominant_axis": "connection",
+            "selection_probability": 0.25,
+            "axes": [
+              4,
+              4,
+              5
+            ]
+          }
+        ],
+        "distinct_axis_distribution": [
+          {
+            "axes": [
+              5,
+              4,
+              4
+            ],
+            "probability": 0.5
+          },
+          {
+            "axes": [
+              4,
+              5,
+              4
+            ],
+            "probability": 0.25
+          },
+          {
+            "axes": [
+              4,
+              4,
+              5
+            ],
+            "probability": 0.25
+          }
+        ]
+      },
+      "runtime_registered_at_review": false
+    }
+  ],
+  "items": [
+    {
+      "model_item_id": "MODEL_RESOURCE_01",
+      "production_resource_id": "RESOURCE_TOUGH_GRASS_STALKS",
+      "source_item_name": "질긴 풀줄기",
+      "unit": "묶음",
+      "region_id": "S1",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "이드로_1"
+      ],
+      "total_required_for_all_referring_quests": 3,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_02",
+      "production_resource_id": "RESOURCE_RESIN_LUMPS",
+      "source_item_name": "송진 덩이",
+      "unit": "개",
+      "region_id": "E2",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "이드로_2",
+        "후람_1"
+      ],
+      "total_required_for_all_referring_quests": 6,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_PREPARED_01",
+      "production_resource_id": null,
+      "source_item_name": "게시판용 연결쇠",
+      "unit": "개",
+      "region_id": "W4",
+      "kind": "dedicated_handover_or_recovery",
+      "quest_keys": [
+        "이드로_3"
+      ],
+      "total_required_for_all_referring_quests": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": false,
+      "dedicated_to_quest": true
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_03",
+      "production_resource_id": "RESOURCE_SOFT_DRY_GRASS",
+      "source_item_name": "부드러운 마른풀",
+      "unit": "묶음",
+      "region_id": "W1",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "가이오_1"
+      ],
+      "total_required_for_all_referring_quests": 3,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_04",
+      "production_resource_id": "RESOURCE_THICK_FIBER_STALKS",
+      "source_item_name": "두꺼운 섬유줄기",
+      "unit": "묶음",
+      "region_id": "S2",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "가이오_2"
+      ],
+      "total_required_for_all_referring_quests": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_PREPARED_02",
+      "production_resource_id": null,
+      "source_item_name": "맞춤 예비 결속띠",
+      "unit": "꾸러미",
+      "region_id": "N3",
+      "kind": "dedicated_handover_or_recovery",
+      "quest_keys": [
+        "가이오_3"
+      ],
+      "total_required_for_all_referring_quests": 1,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": false,
+      "dedicated_to_quest": true
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_05",
+      "production_resource_id": null,
+      "source_item_name": "들박하 잎",
+      "unit": "장",
+      "region_id": "E1",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "뵈뵈_1"
+      ],
+      "total_required_for_all_referring_quests": 6,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_06",
+      "production_resource_id": null,
+      "source_item_name": "마른 왕골 줄기",
+      "unit": "대",
+      "region_id": "E3",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "뵈뵈_2"
+      ],
+      "total_required_for_all_referring_quests": 8,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_PREPARED_03",
+      "production_resource_id": null,
+      "source_item_name": "교체용 약초 건조망",
+      "unit": "장",
+      "region_id": "W4",
+      "kind": "dedicated_handover_or_recovery",
+      "quest_keys": [
+        "뵈뵈_3"
+      ],
+      "total_required_for_all_referring_quests": 2,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": false,
+      "dedicated_to_quest": true
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_07",
+      "production_resource_id": null,
+      "source_item_name": "부들 꽃솜",
+      "unit": "묶음",
+      "region_id": "E3",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "브나야_1"
+      ],
+      "total_required_for_all_referring_quests": 3,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_PREPARED_04",
+      "production_resource_id": null,
+      "source_item_name": "순찰등 차광판",
+      "unit": "개",
+      "region_id": "W3",
+      "kind": "dedicated_handover_or_recovery",
+      "quest_keys": [
+        "브나야_2"
+      ],
+      "total_required_for_all_referring_quests": 2,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": false,
+      "dedicated_to_quest": true
+    },
+    {
+      "model_item_id": "MODEL_PREPARED_05",
+      "production_resource_id": null,
+      "source_item_name": "길등 맞춤 받침쇠",
+      "unit": "개",
+      "region_id": "N2",
+      "kind": "dedicated_handover_or_recovery",
+      "quest_keys": [
+        "브나야_3"
+      ],
+      "total_required_for_all_referring_quests": 1,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": false,
+      "dedicated_to_quest": true
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_08",
+      "production_resource_id": null,
+      "source_item_name": "온전한 떨어진 큰 깃털",
+      "unit": "개",
+      "region_id": "E1",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "바룩_1"
+      ],
+      "total_required_for_all_referring_quests": 3,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_PREPARED_06",
+      "production_resource_id": null,
+      "source_item_name": "표기가 없는 제본용 종이",
+      "unit": "장",
+      "region_id": "W4",
+      "kind": "dedicated_handover_or_recovery",
+      "quest_keys": [
+        "바룩_2"
+      ],
+      "total_required_for_all_referring_quests": 12,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": false,
+      "dedicated_to_quest": true
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_09",
+      "production_resource_id": null,
+      "source_item_name": "얇고 투명한 운모 조각",
+      "unit": "개",
+      "region_id": "N1",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "바룩_3"
+      ],
+      "total_required_for_all_referring_quests": 3,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_10",
+      "production_resource_id": null,
+      "source_item_name": "마른 짚풀",
+      "unit": "묶음",
+      "region_id": "E1",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "요안나_1"
+      ],
+      "total_required_for_all_referring_quests": 3,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_11",
+      "production_resource_id": null,
+      "source_item_name": "곧은 갈대",
+      "unit": "대",
+      "region_id": "E3",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "요안나_2"
+      ],
+      "total_required_for_all_referring_quests": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_PREPARED_07",
+      "production_resource_id": null,
+      "source_item_name": "습기 차단용 천",
+      "unit": "장",
+      "region_id": "W4",
+      "kind": "dedicated_handover_or_recovery",
+      "quest_keys": [
+        "요안나_3"
+      ],
+      "total_required_for_all_referring_quests": 2,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": false,
+      "dedicated_to_quest": true
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_12",
+      "production_resource_id": null,
+      "source_item_name": "물건 포장용 마른 덩굴줄기",
+      "unit": "가닥",
+      "region_id": "E2",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "루디아_1"
+      ],
+      "total_required_for_all_referring_quests": 5,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_13",
+      "production_resource_id": null,
+      "source_item_name": "거래 견본용 굵은 소금 결정",
+      "unit": "덩이",
+      "region_id": "S3",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "루디아_2"
+      ],
+      "total_required_for_all_referring_quests": 5,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_PREPARED_08",
+      "production_resource_id": null,
+      "source_item_name": "생활용 그릇 견본",
+      "unit": "개",
+      "region_id": "W4",
+      "kind": "dedicated_handover_or_recovery",
+      "quest_keys": [
+        "루디아_3"
+      ],
+      "total_required_for_all_referring_quests": 3,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": false,
+      "dedicated_to_quest": true
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_14",
+      "production_resource_id": null,
+      "source_item_name": "산딸기",
+      "unit": "작은 바구니 분량",
+      "region_id": "E2",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "마르다_1"
+      ],
+      "total_required_for_all_referring_quests": 1,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_PREPARED_09",
+      "production_resource_id": null,
+      "source_item_name": "마르다가 회수를 부탁받은 손님 짐",
+      "unit": "봉인 꾸러미",
+      "region_id": "W3",
+      "kind": "dedicated_handover_or_recovery",
+      "quest_keys": [
+        "마르다_2"
+      ],
+      "total_required_for_all_referring_quests": 1,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": false,
+      "dedicated_to_quest": true
+    },
+    {
+      "model_item_id": "MODEL_PREPARED_10",
+      "production_resource_id": null,
+      "source_item_name": "뚜껑이 있는 작은 식기",
+      "unit": "세트",
+      "region_id": "W4",
+      "kind": "dedicated_handover_or_recovery",
+      "quest_keys": [
+        "마르다_3"
+      ],
+      "total_required_for_all_referring_quests": 3,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": false,
+      "dedicated_to_quest": true
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_15",
+      "production_resource_id": null,
+      "source_item_name": "연마석 원석",
+      "unit": "개",
+      "region_id": "S2",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "후람_2"
+      ],
+      "total_required_for_all_referring_quests": 3,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_16",
+      "production_resource_id": null,
+      "source_item_name": "철모래",
+      "unit": "주머니",
+      "region_id": "S3",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "후람_3"
+      ],
+      "total_required_for_all_referring_quests": 2,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_17",
+      "production_resource_id": null,
+      "source_item_name": "질긴 덩굴 껍질 섬유",
+      "unit": "묶음",
+      "region_id": "E2",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "다비다_1"
+      ],
+      "total_required_for_all_referring_quests": 3,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_18",
+      "production_resource_id": null,
+      "source_item_name": "온전한 빈 조개껍데기",
+      "unit": "개",
+      "region_id": "S3",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "다비다_2",
+        "로다_2"
+      ],
+      "total_required_for_all_referring_quests": 10,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_PREPARED_11",
+      "production_resource_id": null,
+      "source_item_name": "예약 수선용 천",
+      "unit": "장",
+      "region_id": "W4",
+      "kind": "dedicated_handover_or_recovery",
+      "quest_keys": [
+        "다비다_3"
+      ],
+      "total_required_for_all_referring_quests": 2,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": false,
+      "dedicated_to_quest": true
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_19",
+      "production_resource_id": null,
+      "source_item_name": "곧은 나뭇가지",
+      "unit": "개",
+      "region_id": "W2",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "디도_1"
+      ],
+      "total_required_for_all_referring_quests": 4,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_20",
+      "production_resource_id": null,
+      "source_item_name": "둥근 돌",
+      "unit": "개",
+      "region_id": "S2",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "디도_2"
+      ],
+      "total_required_for_all_referring_quests": 3,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_PREPARED_12",
+      "production_resource_id": null,
+      "source_item_name": "완충용 가죽",
+      "unit": "장",
+      "region_id": "W4",
+      "kind": "dedicated_handover_or_recovery",
+      "quest_keys": [
+        "디도_3"
+      ],
+      "total_required_for_all_referring_quests": 3,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": false,
+      "dedicated_to_quest": true
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_21",
+      "production_resource_id": null,
+      "source_item_name": "화살대 연습용 곧은 마른 가지",
+      "unit": "개",
+      "region_id": "E2",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "에단_1"
+      ],
+      "total_required_for_all_referring_quests": 6,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_22",
+      "production_resource_id": null,
+      "source_item_name": "부싯돌 견본",
+      "unit": "개",
+      "region_id": "S2",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "에단_2"
+      ],
+      "total_required_for_all_referring_quests": 3,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_PREPARED_13",
+      "production_resource_id": null,
+      "source_item_name": "미리 주문한 여분 활줄",
+      "unit": "개",
+      "region_id": "W4",
+      "kind": "dedicated_handover_or_recovery",
+      "quest_keys": [
+        "에단_3"
+      ],
+      "total_required_for_all_referring_quests": 2,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": false,
+      "dedicated_to_quest": true
+    },
+    {
+      "model_item_id": "MODEL_RESOURCE_23",
+      "production_resource_id": null,
+      "source_item_name": "마른 단단한 열매껍질",
+      "unit": "개",
+      "region_id": "E2",
+      "kind": "shared_general_material",
+      "quest_keys": [
+        "로다_1"
+      ],
+      "total_required_for_all_referring_quests": 8,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": true,
+      "dedicated_to_quest": false
+    },
+    {
+      "model_item_id": "MODEL_PREPARED_14",
+      "production_resource_id": null,
+      "source_item_name": "로다에게 반환할 작은 금속 종",
+      "unit": "개",
+      "region_id": "N4",
+      "kind": "dedicated_handover_or_recovery",
+      "quest_keys": [
+        "로다_3"
+      ],
+      "total_required_for_all_referring_quests": 3,
+      "quantity_per_discovery_or_receipt_event": 1,
+      "shared_inventory": false,
+      "dedicated_to_quest": true
+    }
+  ],
+  "quests": [
+    {
+      "key": "이드로_1",
+      "npc": "이드로",
+      "job": "촌장",
+      "stage": 1,
+      "affinity_threshold": 30,
+      "previous_stars_required": 0,
+      "title": "표지가 바람에 풀리지 않게",
+      "direction": "남쪽",
+      "theme": "초장",
+      "item": "질긴 풀줄기",
+      "quantity": 3,
+      "unit": "묶음",
+      "request_source_fragment": "질긴 풀줄기 3묶음",
+      "npc_id": "NPC_CHIEF",
+      "region_id": "S1",
+      "model_item_id": "MODEL_RESOURCE_01",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": "QUEST_IDRO_TRUST_01",
+      "production_resource_id": "RESOURCE_TOUGH_GRASS_STALKS",
+      "currently_runtime_registered": true,
+      "previous_quest_key": null,
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "묶음",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 3,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도30 이상. 요청: **질긴 풀줄기 3묶음**.",
+        "destination": "**목표:** 남쪽 → 초장 / 길가 채집 구역. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 3묶음. 기준 1회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 남쪽 초장의 채집 지점에서 길고 끊어지지 않은 풀줄기를 모아 세 묶음으로 소지한다. 표지판 상태 보고만으로 대신하지 않는다.",
+        "delivery": "**완료:** 회관에서 이드로에게 세 묶음을 반납한다. 이드로는 실제 수령한 재료를 공용작업 준비물로 넘긴다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "이드로_2",
+      "npc": "이드로",
+      "job": "촌장",
+      "stage": 2,
+      "affinity_threshold": 60,
+      "previous_stars_required": 1,
+      "title": "비 맞는 게시판",
+      "direction": "동쪽",
+      "theme": "숲길",
+      "item": "송진 덩이",
+      "quantity": 4,
+      "unit": "개",
+      "request_source_fragment": "송진 덩이 4개",
+      "npc_id": "NPC_CHIEF",
+      "region_id": "E2",
+      "model_item_id": "MODEL_RESOURCE_02",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": "QUEST_IDRO_TRUST_02",
+      "production_resource_id": "RESOURCE_RESIN_LUMPS",
+      "currently_runtime_registered": true,
+      "previous_quest_key": "이드로_1",
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 2,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도60 이상 + 앞 단계 의뢰 완료. 요청: **송진 덩이 4개**.",
+        "destination": "**목표:** 동쪽 → 숲길 / 송진을 얻을 수 있는 나무 주변. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 2개. 기준 2회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 숲길의 송진 채집 지점에서 덩이 네 개를 회수한다. 재료의 가공·방수 판단은 마을에서 장인이 맡는다.",
+        "delivery": "**완료:** 이드로에게 네 개를 반납하면 수령 확인 뒤 별을 준다. 게시판 보수 완료까지 플레이어가 직접 시공할 필요는 없다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "이드로_3",
+      "npc": "이드로",
+      "job": "촌장",
+      "stage": 3,
+      "affinity_threshold": 90,
+      "previous_stars_required": 2,
+      "title": "다음 사람이 다시 쓰도록",
+      "direction": "서쪽",
+      "theme": "성 광장",
+      "item": "게시판용 연결쇠",
+      "quantity": 4,
+      "unit": "개",
+      "request_source_fragment": "게시판용 연결쇠 4개",
+      "npc_id": "NPC_CHIEF",
+      "region_id": "W4",
+      "model_item_id": "MODEL_PREPARED_01",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "이드로_2",
+      "acquisition_kind": "dedicated_handover_or_recovery",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": true,
+      "historical_v6_base_yield": 4,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도90 이상 + 앞 단계 의뢰 완료. 요청: **게시판용 연결쇠 4개**.",
+        "destination": "**목표:** 서쪽 → 성 광장 / 인계를 허락한 공방의 수령 꾸러미. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 4개. 기준 1회. 이 의뢰에 지정된 물품을 한 묶음으로 인수·회수한다.",
+        "acquisition": "**습득 장면:** 성광장 공방에서 의뢰에 등록된 연결쇠 네 개를 실제 수령한다. 탐방 경로를 지나 공방에 도달해야 하며 문구 확인이나 주문서만 가져오는 것으로 끝나지 않는다.",
+        "delivery": "**완료:** 회관에서 연결쇠 네 개를 반납하고 이드로가 후람에게 보낼 실물을 확인한다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "가이오_1",
+      "npc": "가이오",
+      "job": "마부",
+      "stage": 1,
+      "affinity_threshold": 30,
+      "previous_stars_required": 0,
+      "title": "말이 쉴 자리",
+      "direction": "서쪽",
+      "theme": "초장",
+      "item": "부드러운 마른풀",
+      "quantity": 3,
+      "unit": "묶음",
+      "request_source_fragment": "부드러운 마른풀 3묶음",
+      "npc_id": "NPC_COACHMAN",
+      "region_id": "W1",
+      "model_item_id": "MODEL_RESOURCE_03",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": "QUEST_GAIUS_TRUST_01",
+      "production_resource_id": "RESOURCE_SOFT_DRY_GRASS",
+      "currently_runtime_registered": true,
+      "previous_quest_key": null,
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "묶음",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 3,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도30 이상. 요청: **부드러운 마른풀 3묶음**.",
+        "destination": "**목표:** 서쪽 → 초장 / 볕이 드는 마른풀 채집 구역. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 3묶음. 기준 1회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 서쪽 초장에서 사용할 수 있는 마른풀 세 묶음을 채집해 소지한다. 말 상태 진단이나 사료 대체품 결정은 요구하지 않는다.",
+        "delivery": "**완료:** 수레장에서 세 묶음을 반납하면 가이오가 실제 깔짚으로 쓸 부분을 확인해 받는다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "가이오_2",
+      "npc": "가이오",
+      "job": "마부",
+      "stage": 2,
+      "affinity_threshold": 60,
+      "previous_stars_required": 1,
+      "title": "묶는 줄도 닳으니까",
+      "direction": "남쪽",
+      "theme": "광야",
+      "item": "두꺼운 섬유줄기",
+      "quantity": 4,
+      "unit": "묶음",
+      "request_source_fragment": "두꺼운 섬유줄기 4묶음",
+      "npc_id": "NPC_COACHMAN",
+      "region_id": "S2",
+      "model_item_id": "MODEL_RESOURCE_04",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": "QUEST_GAIUS_TRUST_02",
+      "production_resource_id": "RESOURCE_THICK_FIBER_STALKS",
+      "currently_runtime_registered": true,
+      "previous_quest_key": "가이오_1",
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "묶음",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 2,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도60 이상 + 앞 단계 의뢰 완료. 요청: **두꺼운 섬유줄기 4묶음**.",
+        "destination": "**목표:** 남쪽 → 광야 / 섬유성 풀줄기 채집 구역. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 2묶음. 기준 2회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 광야 채집 지점에서 두꺼운 섬유줄기를 네 묶음 확보한다. 실제 완성줄의 강도·짐 고정은 가이오와 장인이 판단한다.",
+        "delivery": "**완료:** 수레장에서 네 묶음을 반납하고 가이오가 보수용 재료로 수령한다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "가이오_3",
+      "npc": "가이오",
+      "job": "마부",
+      "stage": 3,
+      "affinity_threshold": 90,
+      "previous_stars_required": 2,
+      "title": "돌아와야 할 예비 꾸러미",
+      "direction": "북쪽",
+      "theme": "죽음길",
+      "item": "맞춤 예비 결속띠",
+      "quantity": 1,
+      "unit": "꾸러미",
+      "request_source_fragment": "맞춤 예비 결속띠 1꾸러미",
+      "npc_id": "NPC_COACHMAN",
+      "region_id": "N3",
+      "model_item_id": "MODEL_PREPARED_02",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "가이오_2",
+      "acquisition_kind": "dedicated_handover_or_recovery",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "꾸러미",
+      "dedicated_item_scoped_to_quest": true,
+      "historical_v6_base_yield": 1,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도90 이상 + 앞 단계 의뢰 완료. 요청: **맞춤 예비 결속띠 1꾸러미**.",
+        "destination": "**목표:** 북쪽 → 죽음길 / 회수 허락 표식이 있는 길목 물품함. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 1꾸러미. 기준 1회. 이 의뢰에 지정된 물품을 한 묶음으로 인수·회수한다.",
+        "acquisition": "**습득 장면:** 죽음길의 지정 물품함에서 인수 표식이 붙은 맞춤 결속띠 꾸러미 한 개를 찾아 소지한다. 물품함을 보고 위치만 전하거나 다른 흔한 줄로 대체하지 않는다.",
+        "delivery": "**완료:** 수레장에 꾸러미를 실제 반납하면 가이오가 자기가 사용하던 표식과 치수를 확인한다. 적재·운행 안전과 이후 교체는 가이오가 맡는다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "뵈뵈_1",
+      "npc": "뵈뵈",
+      "job": "약초사",
+      "stage": 1,
+      "affinity_threshold": 30,
+      "previous_stars_required": 0,
+      "title": "그림과 같은 잎",
+      "direction": "동쪽",
+      "theme": "초장",
+      "item": "들박하 잎",
+      "quantity": 6,
+      "unit": "장",
+      "request_source_fragment": "들박하 잎 6장",
+      "npc_id": "NPC_HERBALIST",
+      "region_id": "E1",
+      "model_item_id": "MODEL_RESOURCE_05",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": null,
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "장",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 6,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도30 이상. 요청: **들박하 잎 6장**.",
+        "destination": "**목표:** 동쪽 → 초장 / 동쪽 초장의 들박하 군락. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 6장. 기준 1회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 뵈뵈가 제시한 생김새와 채집 허용 범위를 안내받는다. 초장의 지정한 군락에서 같은 생김새의 잎을 모으며 모르는 식물은 섞지 않는다. 이 군락과 들박하의 분포는 신규 지역 소품 제안이다.",
+        "delivery": "**완료:** 잎 6장을 약초방 작업대에 내려놓는다. 뵈뵈가 종류와 재료 상태를 직접 확인한 뒤 수령한다. 마른 정도·약효는 플레이어가 확정하지 않는다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "뵈뵈_2",
+      "npc": "뵈뵈",
+      "job": "약초사",
+      "stage": 2,
+      "affinity_threshold": 60,
+      "previous_stars_required": 1,
+      "title": "잎 사이에 바람이 들게",
+      "direction": "동쪽",
+      "theme": "호수",
+      "item": "마른 왕골 줄기",
+      "quantity": 8,
+      "unit": "대",
+      "request_source_fragment": "마른 왕골 줄기 8대",
+      "npc_id": "NPC_HERBALIST",
+      "region_id": "E3",
+      "model_item_id": "MODEL_RESOURCE_06",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "뵈뵈_1",
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "대",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 4,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도60 이상 + 앞 단계 의뢰 완료. 요청: **마른 왕골 줄기 8대**.",
+        "destination": "**목표:** 동쪽 → 호수 / 호숫가 왕골 군락. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 4대. 기준 2회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 호숫가에서 이미 마른 왕골 줄기를 구분해 모은다. 살아 있는 포기를 뿌리째 뽑지 않고, 뵈뵈가 부탁한 길이와 상태를 비교한다. 식생·구체 채집 지점은 신규 배치 제안이다.",
+        "delivery": "**완료:** 줄기 8대를 가져오면 뵈뵈가 직접 상태를 확인하고 가늘게 나누어 받침 재료로 쓴다. 젖은 재료가 섞였다면 사용할 몫과 재확인할 몫을 NPC가 구분한다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "뵈뵈_3",
+      "npc": "뵈뵈",
+      "job": "약초사",
+      "stage": 3,
+      "affinity_threshold": 90,
+      "previous_stars_required": 2,
+      "title": "오늘은 나눠 맡겨도 되겠네",
+      "direction": "서쪽",
+      "theme": "성 광장",
+      "item": "교체용 약초 건조망",
+      "quantity": 2,
+      "unit": "장",
+      "request_source_fragment": "교체용 약초 건조망 2장",
+      "npc_id": "NPC_HERBALIST",
+      "region_id": "W4",
+      "model_item_id": "MODEL_PREPARED_03",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "뵈뵈_2",
+      "acquisition_kind": "dedicated_handover_or_recovery",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "장",
+      "dedicated_item_scoped_to_quest": true,
+      "historical_v6_base_yield": 2,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도90 이상 + 앞 단계 의뢰 완료. 요청: **교체용 약초 건조망 2장**.",
+        "destination": "**목표:** 서쪽 → 성 광장 / 성 광장 약초 도구 공방의 예약 물품 인수처. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 2장. 기준 1회. 이 의뢰에 지정된 물품을 한 묶음으로 인수·회수한다.",
+        "acquisition": "**습득 장면:** 성 광장의 공방 조달처에 뵈뵈의 주문·규격 확인서를 보여준다. 준비된 건조망 두 장과 허락된 인계 내용을 대조해 받는다. 공방·주문·건조망은 이번 신규 조달 설정이며 새 상시 NPC를 확정하지 않는다.",
+        "delivery": "**완료:** 약초방에서 두 장을 펼쳐 뵈뵈가 주문한 크기와 상태인지 확인받는다. 뵈뵈가 하나를 직접 걸고 다른 구역의 펼치는 일을 플레이어에게 맡긴 뒤 잠시 앉는 짧은 장면으로 끝난다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "브나야_1",
+      "npc": "브나야",
+      "job": "마을경비",
+      "stage": 1,
+      "affinity_threshold": 30,
+      "previous_stars_required": 0,
+      "title": "순찰등의 심지",
+      "direction": "동쪽",
+      "theme": "호수",
+      "item": "부들 꽃솜",
+      "quantity": 3,
+      "unit": "묶음",
+      "request_source_fragment": "부들 꽃솜 3묶음",
+      "npc_id": "NPC_GUARD",
+      "region_id": "E3",
+      "model_item_id": "MODEL_RESOURCE_07",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": null,
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "묶음",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 3,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도30 이상. 요청: **부들 꽃솜 3묶음**.",
+        "destination": "**목표:** 동쪽 → 호수 / 접근 가능한 물가 채집 구역. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 3묶음. 기준 1회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 허용된 호숫가에서 부들 꽃솜 세 묶음을 채집한다. 물속 깊이 들어가거나 새로운 수영 판정을 요구하지 않는다.",
+        "delivery": "**완료:** 경비소에서 세 묶음을 반납하면 브나야가 등잔 준비 재료로 받는다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "브나야_2",
+      "npc": "브나야",
+      "job": "마을경비",
+      "stage": 2,
+      "affinity_threshold": 60,
+      "previous_stars_required": 1,
+      "title": "빛이 새는 순찰등",
+      "direction": "서쪽",
+      "theme": "성벽",
+      "item": "순찰등 차광판",
+      "quantity": 2,
+      "unit": "개",
+      "request_source_fragment": "순찰등 차광판 2개",
+      "npc_id": "NPC_GUARD",
+      "region_id": "W3",
+      "model_item_id": "MODEL_PREPARED_04",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "브나야_1",
+      "acquisition_kind": "dedicated_handover_or_recovery",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": true,
+      "historical_v6_base_yield": 2,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도60 이상 + 앞 단계 의뢰 완료. 요청: **순찰등 차광판 2개**.",
+        "destination": "**목표:** 서쪽 → 성벽 / 회수 표식이 붙은 장비 정리 자리. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 2개. 기준 1회. 이 의뢰에 지정된 물품을 한 묶음으로 인수·회수한다.",
+        "acquisition": "**습득 장면:** 성벽 구역의 지정된 장비 정리 자리에서 차광판 두 개를 회수해 소지한다. 벽을 뜯거나 성벽 방어 설비를 훼손하지 않는다.",
+        "delivery": "**완료:** 경비소에 두 개를 반납하고 브나야가 장비 수량을 대조하면 완료한다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "브나야_3",
+      "npc": "브나야",
+      "job": "마을경비",
+      "stage": 3,
+      "affinity_threshold": 90,
+      "previous_stars_required": 2,
+      "title": "같은 등에 맞는 받침",
+      "direction": "북쪽",
+      "theme": "골고다",
+      "item": "길등 맞춤 받침쇠",
+      "quantity": 1,
+      "unit": "개",
+      "request_source_fragment": "길등 맞춤 받침쇠 1개",
+      "npc_id": "NPC_GUARD",
+      "region_id": "N2",
+      "model_item_id": "MODEL_PREPARED_05",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "브나야_2",
+      "acquisition_kind": "dedicated_handover_or_recovery",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": true,
+      "historical_v6_base_yield": 1,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도90 이상 + 앞 단계 의뢰 완료. 요청: **길등 맞춤 받침쇠 1개**.",
+        "destination": "**목표:** 북쪽 → 골고다 / 회수 허락 표식이 있는 길등 부속 보관함. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 1개. 기준 1회. 이 의뢰에 지정된 물품을 한 묶음으로 인수·회수한다.",
+        "acquisition": "**습득 장면:** 골고다 지정 보관함에서 포장된 맞춤 받침쇠 한 개를 실제 회수한다. 길등을 뜯거나 성스러운 빛을 채집하지 않으며, 유해·성유물은 대상이 아니다.",
+        "delivery": "**완료:** 경비소에 받침쇠를 실제 반납하면 브나야가 기존 길등의 규격과 표식을 확인해 수령한다. 길 전체의 안전 확보나 현장 설치까지 플레이어의 완료 조건으로 요구하지 않는다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "바룩_1",
+      "npc": "바룩",
+      "job": "서기관",
+      "stage": 1,
+      "affinity_threshold": 30,
+      "previous_stars_required": 0,
+      "title": "다시 쓸 깃촉",
+      "direction": "동쪽",
+      "theme": "초장",
+      "item": "온전한 떨어진 큰 깃털",
+      "quantity": 3,
+      "unit": "개",
+      "request_source_fragment": "온전한 떨어진 큰 깃털 3개",
+      "npc_id": "NPC_SCRIBE",
+      "region_id": "E1",
+      "model_item_id": "MODEL_RESOURCE_08",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": null,
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 3,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도30 이상. 요청: **온전한 떨어진 큰 깃털 3개**.",
+        "destination": "**목표:** 동쪽 → 초장 / 동쪽 초장의 큰 새 깃털이 떨어진 자리. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 3개. 기준 1회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 초장의 지정 탐방 구간에서 이미 떨어져 있는 깃털을 찾는다. 줄기가 부러지지 않은 것을 골라 별도 주머니에 넣어 돌아온다. 동물 포획이나 둥지 채취를 요구하지 않는다.",
+        "delivery": "**완료:** 깃털 3개를 기록실에 전하고 바룩이 촉으로 다듬어 쓸 재료를 직접 확인한다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "바룩_2",
+      "npc": "바룩",
+      "job": "서기관",
+      "stage": 2,
+      "affinity_threshold": 60,
+      "previous_stars_required": 1,
+      "title": "원문과 사본 사이",
+      "direction": "서쪽",
+      "theme": "성 광장",
+      "item": "표기가 없는 제본용 종이",
+      "quantity": 12,
+      "unit": "장",
+      "request_source_fragment": "표기가 없는 제본용 종이 12장",
+      "npc_id": "NPC_SCRIBE",
+      "region_id": "W4",
+      "model_item_id": "MODEL_PREPARED_06",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "바룩_1",
+      "acquisition_kind": "dedicated_handover_or_recovery",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "장",
+      "dedicated_item_scoped_to_quest": true,
+      "historical_v6_base_yield": 12,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도60 이상 + 앞 단계 의뢰 완료. 요청: **표기가 없는 제본용 종이 12장**.",
+        "destination": "**목표:** 서쪽 → 성 광장 / 성 광장 제본 공방의 예약 물품 인수처. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 12장. 기준 1회. 이 의뢰에 지정된 물품을 한 묶음으로 인수·회수한다.",
+        "acquisition": "**습득 장면:** 바룩이 미리 조달 조건을 확인한 성 광장 공방에서 제본용 종이 열두 장을 받는다. 빈 종이인지, 묶음 수량이 맞는지 확인하고 구겨지지 않게 운반한다.",
+        "delivery": "**완료:** 기록실에서 빈 종이 12장을 펼쳐 수량과 상태를 대조한다. 바룩은 원문 옆에 새 묶음을 놓고 기록 작업을 준비한다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "바룩_3",
+      "npc": "바룩",
+      "job": "서기관",
+      "stage": 3,
+      "affinity_threshold": 90,
+      "previous_stars_required": 2,
+      "title": "아직 모르는 빛",
+      "direction": "북쪽",
+      "theme": "저녁별길",
+      "item": "얇고 투명한 운모 조각",
+      "quantity": 3,
+      "unit": "개",
+      "request_source_fragment": "얇고 투명한 운모 조각 3개",
+      "npc_id": "NPC_SCRIBE",
+      "region_id": "N1",
+      "model_item_id": "MODEL_RESOURCE_09",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "바룩_2",
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 2,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도90 이상 + 앞 단계 의뢰 완료. 요청: **얇고 투명한 운모 조각 3개**.",
+        "destination": "**목표:** 북쪽 → 저녁별길 / 저녁별길에서 별빛을 받는 노출 운모층. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 2개. 기준 2회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 저녁별길의 바람을 피한 바위턱에 노출된 운모 견본을 모은다는 신규 배치안이다. 이미 떨어져 있는 얇은 조각 세 개를 종이 사이에 끼워 가져온다. 바위턱·운모 분포는 원문 확정 지형이 아니라 신규 환경 소품이다.",
+        "delivery": "**완료:** 바룩이 조각을 직접 받아 일반 생활 기록지 위에서 빛을 비교한다. 어떤 차이를 확인할 수 있는지는 그가 실험하며, 아직 모르는 부분을 그대로 남기는 반응으로 끝난다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "요안나_1",
+      "npc": "요안나",
+      "job": "창고지기",
+      "stage": 1,
+      "affinity_threshold": 30,
+      "previous_stars_required": 0,
+      "title": "상자가 덜 흔들리게",
+      "direction": "동쪽",
+      "theme": "초장",
+      "item": "마른 짚풀",
+      "quantity": 3,
+      "unit": "묶음",
+      "request_source_fragment": "마른 짚풀 3묶음",
+      "npc_id": "NPC_STOREKEEPER",
+      "region_id": "E1",
+      "model_item_id": "MODEL_RESOURCE_10",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": null,
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "묶음",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 3,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도30 이상. 요청: **마른 짚풀 3묶음**.",
+        "destination": "**목표:** 동쪽 → 초장 / 마른 짚풀 채집 구역. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 3묶음. 기준 1회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 초장에서 마른 짚풀 세 묶음을 채집해 소지한다. 창고 장부를 고치거나 위치만 보고하는 것으로 대신하지 않는다.",
+        "delivery": "**완료:** 창고에서 세 묶음을 반납하면 요안나가 실제 입고를 확인해 포장 준비에 넣는다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "요안나_2",
+      "npc": "요안나",
+      "job": "창고지기",
+      "stage": 2,
+      "affinity_threshold": 60,
+      "previous_stars_required": 1,
+      "title": "바닥에서 띄워둘 것",
+      "direction": "동쪽",
+      "theme": "호수",
+      "item": "곧은 갈대",
+      "quantity": 4,
+      "unit": "대",
+      "request_source_fragment": "곧은 갈대 4대",
+      "npc_id": "NPC_STOREKEEPER",
+      "region_id": "E3",
+      "model_item_id": "MODEL_RESOURCE_11",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "요안나_1",
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "대",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 2,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도60 이상 + 앞 단계 의뢰 완료. 요청: **곧은 갈대 4대**.",
+        "destination": "**목표:** 동쪽 → 호수 / 얕은 물가 갈대 채집 구역. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 2대. 기준 2회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 접근 가능한 호숫가에서 곧은 갈대 네 대를 채집한다. 물속 깊이 진입하거나 보관 선반을 임의 개조하지 않는다.",
+        "delivery": "**완료:** 창고에서 갈대 네 대를 반납하면 요안나가 깔개 제작용으로 받아둔다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "요안나_3",
+      "npc": "요안나",
+      "job": "창고지기",
+      "stage": 3,
+      "affinity_threshold": 90,
+      "previous_stars_required": 2,
+      "title": "비축을 지킬 덮개",
+      "direction": "서쪽",
+      "theme": "성 광장",
+      "item": "습기 차단용 천",
+      "quantity": 2,
+      "unit": "장",
+      "request_source_fragment": "습기 차단용 천 2장",
+      "npc_id": "NPC_STOREKEEPER",
+      "region_id": "W4",
+      "model_item_id": "MODEL_PREPARED_07",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "요안나_2",
+      "acquisition_kind": "dedicated_handover_or_recovery",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "장",
+      "dedicated_item_scoped_to_quest": true,
+      "historical_v6_base_yield": 2,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도90 이상 + 앞 단계 의뢰 완료. 요청: **습기 차단용 천 2장**.",
+        "destination": "**목표:** 서쪽 → 성 광장 / 의뢰 물량을 따로 둔 공방 수령 자리. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 2장. 기준 1회. 이 의뢰에 지정된 물품을 한 묶음으로 인수·회수한다.",
+        "acquisition": "**습득 장면:** 성광장의 허락된 공방에서 의뢰 표식이 붙은 천 두 장을 실물로 받는다. 다른 예약 물량을 빼앗거나 임의로 물품을 바꾸지 않는다.",
+        "delivery": "**완료:** 공동창고에서 두 장을 반납하면 요안나가 주문 물량과 실제 수령품을 대조한다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "루디아_1",
+      "npc": "루디아",
+      "job": "시장상인",
+      "stage": 1,
+      "affinity_threshold": 30,
+      "previous_stars_required": 0,
+      "title": "묶음부터 작게",
+      "direction": "동쪽",
+      "theme": "숲길",
+      "item": "물건 포장용 마른 덩굴줄기",
+      "quantity": 5,
+      "unit": "가닥",
+      "request_source_fragment": "물건 포장용 마른 덩굴줄기 5가닥",
+      "npc_id": "NPC_MERCHANT",
+      "region_id": "E2",
+      "model_item_id": "MODEL_RESOURCE_12",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": null,
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "가닥",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 5,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도30 이상. 요청: **물건 포장용 마른 덩굴줄기 5가닥**.",
+        "destination": "**목표:** 동쪽 → 숲길 / 동쪽 숲길의 마른 덩굴 채집 지점. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 5가닥. 기준 1회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 숲길의 바닥에 떨어진 질긴 덩굴줄기 중 마른 다섯 가닥을 모은다. 길게 이어진 생덩굴을 끊거나 다른 사람의 장비 끈을 가져오는 활동은 아니다.",
+        "delivery": "**완료:** 장터에서 줄기 5가닥을 건넨다. 루디아가 매듭과 물건 묶기에 쓸 수 있는 상태를 확인한다. 실제 판매 성공은 의뢰 완료와 구분한다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "루디아_2",
+      "npc": "루디아",
+      "job": "시장상인",
+      "stage": 2,
+      "affinity_threshold": 60,
+      "previous_stars_required": 1,
+      "title": "팔기 전에 먼저 보고",
+      "direction": "남쪽",
+      "theme": "갈라진 바다",
+      "item": "거래 견본용 굵은 소금 결정",
+      "quantity": 5,
+      "unit": "덩이",
+      "request_source_fragment": "거래 견본용 굵은 소금 결정 5덩이",
+      "npc_id": "NPC_MERCHANT",
+      "region_id": "S3",
+      "model_item_id": "MODEL_RESOURCE_13",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "루디아_1",
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "덩이",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 3,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도60 이상 + 앞 단계 의뢰 완료. 요청: **거래 견본용 굵은 소금 결정 5덩이**.",
+        "destination": "**목표:** 남쪽 → 갈라진 바다 / 갈라진 바다 통로 바닥에 드러난 소금 결정 지점. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 3덩이. 기준 2회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 갈라진 바다 통로의 허용된 소금 결정 채집 지점에서 비교 견본 다섯 덩이를 모은다는 신규 배치안이다. 물의 벽이나 산호를 채집 대상으로 바꾸지 않는다.",
+        "delivery": "**완료:** 루디아에게 견본 5덩이를 전달한다. 루디아가 크기·오염·보관 상태와 추가로 확인할 조건을 분리해 적고 견본 수령을 확인한다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "루디아_3",
+      "npc": "루디아",
+      "job": "시장상인",
+      "stage": 3,
+      "affinity_threshold": 90,
+      "previous_stars_required": 2,
+      "title": "세 개면 열 수 있어",
+      "direction": "서쪽",
+      "theme": "성 광장",
+      "item": "생활용 그릇 견본",
+      "quantity": 3,
+      "unit": "개",
+      "request_source_fragment": "생활용 그릇 견본 3개",
+      "npc_id": "NPC_MERCHANT",
+      "region_id": "W4",
+      "model_item_id": "MODEL_PREPARED_08",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "루디아_2",
+      "acquisition_kind": "dedicated_handover_or_recovery",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": true,
+      "historical_v6_base_yield": 3,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도90 이상 + 앞 단계 의뢰 완료. 요청: **생활용 그릇 견본 3개**.",
+        "destination": "**목표:** 서쪽 → 성 광장 / 성 광장 그릇 공방의 견본 인수처. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 3개. 기준 1회. 이 의뢰에 지정된 물품을 한 묶음으로 인수·회수한다.",
+        "acquisition": "**습득 장면:** 성 광장 공방이 견본 제공을 허락한 서로 다른 크기의 생활 그릇 세 개를 받는다. 견본의 소유·반환 또는 정식 인계 조건을 확인해 운반한다.",
+        "delivery": "**완료:** 루디아와 그릇 3개의 상태·견본 표시·인계 조건을 확인한다. 작은 진열대에 세 개만 놓고, 실제 주문은 별도 받기로 하며 마친다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "마르다_1",
+      "npc": "마르다",
+      "job": "여관주인",
+      "stage": 1,
+      "affinity_threshold": 30,
+      "previous_stars_required": 0,
+      "title": "작은 접시 한 몫",
+      "direction": "동쪽",
+      "theme": "숲길",
+      "item": "산딸기",
+      "quantity": 1,
+      "unit": "작은 바구니 분량",
+      "request_source_fragment": "산딸기 1작은 바구니 분량",
+      "npc_id": "NPC_INNKEEPER",
+      "region_id": "E2",
+      "model_item_id": "MODEL_RESOURCE_14",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": null,
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "작은 바구니 분량",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 1,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도30 이상. 요청: **산딸기 1작은 바구니 분량**.",
+        "destination": "**목표:** 동쪽 → 숲길 / 동쪽 숲길의 산딸기 덤불. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 1작은 바구니 분량. 기준 1회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 마르다가 안내한 열매 생김새와 기준을 확인하고 숲길의 허용된 군락에서 바구니 한 몫을 모은다. 다른 열매는 섞지 않는다. 군락과 오늘 수확 상태는 신규 탐방 소품 제안이다.",
+        "delivery": "**완료:** 여관 준비대에서 바구니 한 개를 건넨다. 마르다가 재료를 확인하고 손질하며, 원하는 사람에게만 곁들이겠다고 말한다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "마르다_2",
+      "npc": "마르다",
+      "job": "여관주인",
+      "stage": 2,
+      "affinity_threshold": 60,
+      "previous_stars_required": 1,
+      "title": "손님보다 먼저 돌아올 짐",
+      "direction": "서쪽",
+      "theme": "성벽",
+      "item": "마르다가 회수를 부탁받은 손님 짐",
+      "quantity": 1,
+      "unit": "봉인 꾸러미",
+      "request_source_fragment": "마르다가 회수를 부탁받은 손님 짐 1봉인 꾸러미",
+      "npc_id": "NPC_INNKEEPER",
+      "region_id": "W3",
+      "model_item_id": "MODEL_PREPARED_09",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "마르다_1",
+      "acquisition_kind": "dedicated_handover_or_recovery",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "봉인 꾸러미",
+      "dedicated_item_scoped_to_quest": true,
+      "historical_v6_base_yield": 1,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도60 이상 + 앞 단계 의뢰 완료. 요청: **마르다가 회수를 부탁받은 손님 짐 1봉인 꾸러미**.",
+        "destination": "**목표:** 서쪽 → 성벽 / 성벽 통로의 손님 짐 보관대. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 1봉인 꾸러미. 기준 1회. 이 의뢰에 지정된 물품을 한 묶음으로 인수·회수한다.",
+        "acquisition": "**습득 장면:** 손님의 회수 동의와 보관 위치·인수 표식을 확인하고 성벽 구간의 지정 인계 상자에서 봉인 꾸러미를 찾는다. 상자·표식·분실 경위는 이번 의뢰의 신규 소품 설정이다.",
+        "delivery": "**완료:** 여관에서 마르다가 표식과 봉인을 확인한 뒤 손님에게 실제 전달한다. 플레이어는 내용물을 열어보지 않는다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "마르다_3",
+      "npc": "마르다",
+      "job": "여관주인",
+      "stage": 3,
+      "affinity_threshold": 90,
+      "previous_stars_required": 2,
+      "title": "식탁 밖에도 한 자리",
+      "direction": "서쪽",
+      "theme": "성 광장",
+      "item": "뚜껑이 있는 작은 식기",
+      "quantity": 3,
+      "unit": "세트",
+      "request_source_fragment": "뚜껑이 있는 작은 식기 3세트",
+      "npc_id": "NPC_INNKEEPER",
+      "region_id": "W4",
+      "model_item_id": "MODEL_PREPARED_10",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "마르다_2",
+      "acquisition_kind": "dedicated_handover_or_recovery",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "세트",
+      "dedicated_item_scoped_to_quest": true,
+      "historical_v6_base_yield": 3,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도90 이상 + 앞 단계 의뢰 완료. 요청: **뚜껑이 있는 작은 식기 3세트**.",
+        "destination": "**목표:** 서쪽 → 성 광장 / 성 광장 식기 공방의 예약 물품 인수처. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 3세트. 기준 1회. 이 의뢰에 지정된 물품을 한 묶음으로 인수·회수한다.",
+        "acquisition": "**습득 장면:** 성 광장 공방에서 마르다의 주문대로 마련한 식기 세 세트를 받는다. 그릇과 뚜껑이 맞는지, 실제 조달 수량이 맞는지 대조해 가져온다.",
+        "delivery": "**완료:** 여관에서 마르다가 식기 3세트를 확인하고 실제 음식을 한 세트에 담아 조용한 자리로 가져갈 준비를 한다. 식사할 장소는 손님이 고른다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "후람_1",
+      "npc": "후람",
+      "job": "대장장이",
+      "stage": 1,
+      "affinity_threshold": 30,
+      "previous_stars_required": 0,
+      "title": "손잡이를 다시 잡으려면",
+      "direction": "동쪽",
+      "theme": "숲길",
+      "item": "송진 덩이",
+      "quantity": 2,
+      "unit": "개",
+      "request_source_fragment": "송진 덩이 2개",
+      "npc_id": "NPC_BLACKSMITH",
+      "region_id": "E2",
+      "model_item_id": "MODEL_RESOURCE_02",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": "QUEST_HURAM_TRUST_01",
+      "production_resource_id": "RESOURCE_RESIN_LUMPS",
+      "currently_runtime_registered": true,
+      "previous_quest_key": null,
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 2,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도30 이상. 요청: **송진 덩이 2개**.",
+        "destination": "**목표:** 동쪽 → 숲길 / 나무 아래 송진 채집 구역. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 2개. 기준 1회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 숲길에서 송진 두 덩이를 채집해 소지한다. 도끼 성능 시험이나 나무 베기 컨트롤은 없다.",
+        "delivery": "**완료:** 대장간에서 두 덩이를 반납하면 후람이 실제 보수 재료로 수령한다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "후람_2",
+      "npc": "후람",
+      "job": "대장장이",
+      "stage": 2,
+      "affinity_threshold": 60,
+      "previous_stars_required": 1,
+      "title": "날을 세울 돌",
+      "direction": "남쪽",
+      "theme": "광야",
+      "item": "연마석 원석",
+      "quantity": 3,
+      "unit": "개",
+      "request_source_fragment": "연마석 원석 3개",
+      "npc_id": "NPC_BLACKSMITH",
+      "region_id": "S2",
+      "model_item_id": "MODEL_RESOURCE_15",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "후람_1",
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 2,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도60 이상 + 앞 단계 의뢰 완료. 요청: **연마석 원석 3개**.",
+        "destination": "**목표:** 남쪽 → 광야 / 노출된 돌무더기 채집 구역. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 2개. 기준 2회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 광야 돌무더기 지점에서 의뢰 표식에 맞는 연마석 원석 세 개를 채집한다. 성능 수치는 고정하지 않고 후람이 마을에서 선별·가공한다.",
+        "delivery": "**완료:** 대장간에서 원석 세 개를 반납하면 후람이 수령하고 제작 준비를 시작한다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "후람_3",
+      "npc": "후람",
+      "job": "대장장이",
+      "stage": 3,
+      "affinity_threshold": 90,
+      "previous_stars_required": 2,
+      "title": "모래 속의 쇳감",
+      "direction": "남쪽",
+      "theme": "갈라진 바다",
+      "item": "철모래",
+      "quantity": 2,
+      "unit": "주머니",
+      "request_source_fragment": "철모래 2주머니",
+      "npc_id": "NPC_BLACKSMITH",
+      "region_id": "S3",
+      "model_item_id": "MODEL_RESOURCE_16",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "후람_2",
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "주머니",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 1,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도90 이상 + 앞 단계 의뢰 완료. 요청: **철모래 2주머니**.",
+        "destination": "**목표:** 남쪽 → 갈라진 바다 / 공개된 모래 채집 구역. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 1주머니. 기준 2회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 갈라진바다 구역에 설정할 철모래 채집 지점에서 두 주머니를 채운다. 메인 지형을 새로 갈라놓거나 봉인·성물을 부수지 않는다.",
+        "delivery": "**완료:** 대장간에 철모래 두 주머니를 반납하면 완료한다. 제련 결과나 고급 무기 제작 성공까지 별 지급 조건으로 삼지 않는다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "다비다_1",
+      "npc": "다비다",
+      "job": "재봉사",
+      "stage": 1,
+      "affinity_threshold": 30,
+      "previous_stars_required": 0,
+      "title": "먼저 시험할 한 묶음",
+      "direction": "동쪽",
+      "theme": "숲길",
+      "item": "질긴 덩굴 껍질 섬유",
+      "quantity": 3,
+      "unit": "묶음",
+      "request_source_fragment": "질긴 덩굴 껍질 섬유 3묶음",
+      "npc_id": "NPC_TAILOR",
+      "region_id": "E2",
+      "model_item_id": "MODEL_RESOURCE_17",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": null,
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "묶음",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 3,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도30 이상. 요청: **질긴 덩굴 껍질 섬유 3묶음**.",
+        "destination": "**목표:** 동쪽 → 숲길 / 동쪽 숲길의 질긴 덩굴껍질 채집 지점. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 3묶음. 기준 1회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 숲길에서 이미 떨어진 덩굴 조각의 껍질 섬유를 모으는 신규 채집안이다. 다비다가 보여준 재료와 맞는 것을 세 묶음으로 나눠 가져온다.",
+        "delivery": "**완료:** 다비다가 섬유 3묶음을 받아 자기 연습 자루에서만 꼬임과 묶임을 시험한다. 손님 물품의 품질·내구 보증은 별개로 남긴다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "다비다_2",
+      "npc": "다비다",
+      "job": "재봉사",
+      "stage": 2,
+      "affinity_threshold": 60,
+      "previous_stars_required": 1,
+      "title": "고를 수 있게 놓아둘 것",
+      "direction": "남쪽",
+      "theme": "갈라진 바다",
+      "item": "온전한 빈 조개껍데기",
+      "quantity": 4,
+      "unit": "개",
+      "request_source_fragment": "온전한 빈 조개껍데기 4개",
+      "npc_id": "NPC_TAILOR",
+      "region_id": "S3",
+      "model_item_id": "MODEL_RESOURCE_18",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "다비다_1",
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 3,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도60 이상 + 앞 단계 의뢰 완료. 요청: **온전한 빈 조개껍데기 4개**.",
+        "destination": "**목표:** 남쪽 → 갈라진 바다 / 갈라진 바다 통로 바닥의 빈 조개껍데기 지점. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 3개. 기준 2회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 갈라진 바다의 허용된 마른 통로에 남은 작고 온전한 빈 껍데기 네 개를 모은다는 신규 배치안이다. 살아 있는 조개·산호를 떼지 않는다.",
+        "delivery": "**완료:** 다비다가 4개를 받아 가공 가능한 상태를 확인하고 견본판 위에만 놓는다. 사용자가 실제로 무엇을 고를지는 나중에 묻는다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "다비다_3",
+      "npc": "다비다",
+      "job": "재봉사",
+      "stage": 3,
+      "affinity_threshold": 90,
+      "previous_stars_required": 2,
+      "title": "이미 약속한 만큼",
+      "direction": "서쪽",
+      "theme": "성 광장",
+      "item": "예약 수선용 천",
+      "quantity": 2,
+      "unit": "장",
+      "request_source_fragment": "예약 수선용 천 2장",
+      "npc_id": "NPC_TAILOR",
+      "region_id": "W4",
+      "model_item_id": "MODEL_PREPARED_11",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "다비다_2",
+      "acquisition_kind": "dedicated_handover_or_recovery",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "장",
+      "dedicated_item_scoped_to_quest": true,
+      "historical_v6_base_yield": 2,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도90 이상 + 앞 단계 의뢰 완료. 요청: **예약 수선용 천 2장**.",
+        "destination": "**목표:** 서쪽 → 성 광장 / 성 광장 포목 인수처. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 2장. 기준 1회. 이 의뢰에 지정된 물품을 한 묶음으로 인수·회수한다.",
+        "acquisition": "**습득 장면:** 성 광장 공방의 예약 물품 인수 지점에서 수선용 규격 천 두 장을 수령한다.",
+        "delivery": "**완료:** 다비다에게 예약 수선용 천 두 장을 전달하면 실물 수령을 확인하고 의뢰가 완료된다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "디도_1",
+      "npc": "디도",
+      "job": "교관",
+      "stage": 1,
+      "affinity_threshold": 30,
+      "previous_stars_required": 0,
+      "title": "연습선을 세울 가지",
+      "direction": "서쪽",
+      "theme": "숲길",
+      "item": "곧은 나뭇가지",
+      "quantity": 4,
+      "unit": "개",
+      "request_source_fragment": "곧은 나뭇가지 4개",
+      "npc_id": "NPC_INSTRUCTOR",
+      "region_id": "W2",
+      "model_item_id": "MODEL_RESOURCE_19",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": null,
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 4,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도30 이상. 요청: **곧은 나뭇가지 4개**.",
+        "destination": "**목표:** 서쪽 → 숲길 / 떨어진 가지 채집 구역. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 4개. 기준 1회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 서쪽 숲길에서 바닥에 떨어진 곧은 가지 네 개를 채집해 소지한다. 살아 있는 나무를 쓰러뜨리는 훈련으로 바꾸지 않는다.",
+        "delivery": "**완료:** 훈련장에서 네 개를 반납하면 디도가 높이·끝부분을 손봐 표식으로 사용한다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "디도_2",
+      "npc": "디도",
+      "job": "교관",
+      "stage": 2,
+      "affinity_threshold": 60,
+      "previous_stars_required": 1,
+      "title": "짐주머니를 채울 돌",
+      "direction": "남쪽",
+      "theme": "광야",
+      "item": "둥근 돌",
+      "quantity": 3,
+      "unit": "개",
+      "request_source_fragment": "둥근 돌 3개",
+      "npc_id": "NPC_INSTRUCTOR",
+      "region_id": "S2",
+      "model_item_id": "MODEL_RESOURCE_20",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "디도_1",
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 2,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도60 이상 + 앞 단계 의뢰 완료. 요청: **둥근 돌 3개**.",
+        "destination": "**목표:** 남쪽 → 광야 / 길가 둥근돌 채집 구역. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 2개. 기준 2회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 광야에서 의뢰용 둥근 돌 세 개를 채집한다. 플레이어가 무게를 정해 과한 훈련을 시키거나 바위를 드는 컨트롤은 없다.",
+        "delivery": "**완료:** 훈련장에 세 개를 반납하면 디도가 무게·사용 수량을 직접 조절한다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "디도_3",
+      "npc": "디도",
+      "job": "교관",
+      "stage": 3,
+      "affinity_threshold": 90,
+      "previous_stars_required": 2,
+      "title": "다시 시작할 수 있는 장비",
+      "direction": "서쪽",
+      "theme": "성 광장",
+      "item": "완충용 가죽",
+      "quantity": 3,
+      "unit": "장",
+      "request_source_fragment": "완충용 가죽 3장",
+      "npc_id": "NPC_INSTRUCTOR",
+      "region_id": "W4",
+      "model_item_id": "MODEL_PREPARED_12",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "디도_2",
+      "acquisition_kind": "dedicated_handover_or_recovery",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "장",
+      "dedicated_item_scoped_to_quest": true,
+      "historical_v6_base_yield": 3,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도90 이상 + 앞 단계 의뢰 완료. 요청: **완충용 가죽 3장**.",
+        "destination": "**목표:** 서쪽 → 성 광장 / 담당 공방의 허가된 수령 꾸러미. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 3장. 기준 1회. 이 의뢰에 지정된 물품을 한 묶음으로 인수·회수한다.",
+        "acquisition": "**습득 장면:** 성광장 공방에서 의뢰에 지정된 완충 가죽 세 장을 실제로 인수한다. 야생 동물 처치나 사람의 장비 강탈을 별도 필수 조건으로 붙이지 않는다.",
+        "delivery": "**완료:** 훈련장에서 세 장을 반납하면 디도가 자기 책임으로 도구에 맞춰 보수한다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "에단_1",
+      "npc": "에단",
+      "job": "사냥꾼",
+      "stage": 1,
+      "affinity_threshold": 30,
+      "previous_stars_required": 0,
+      "title": "곧은 것 여섯",
+      "direction": "동쪽",
+      "theme": "숲길",
+      "item": "화살대 연습용 곧은 마른 가지",
+      "quantity": 6,
+      "unit": "개",
+      "request_source_fragment": "화살대 연습용 곧은 마른 가지 6개",
+      "npc_id": "NPC_HUNTER",
+      "region_id": "E2",
+      "model_item_id": "MODEL_RESOURCE_21",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": null,
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 6,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도30 이상. 요청: **화살대 연습용 곧은 마른 가지 6개**.",
+        "destination": "**목표:** 동쪽 → 숲길 / 동쪽 숲길에 곧은 마른 가지가 모인 자리. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 6개. 기준 1회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 숲길에 이미 떨어진 가지에서 에단이 보여준 굵기와 상태에 맞는 여섯 개를 고른다. 살아 있는 나무를 자르거나 다른 사람의 화살을 가져오는 활동은 아니다.",
+        "delivery": "**완료:** 에단에게 가지 6개를 건넨다. 에단이 휨과 갈라짐을 직접 살피고 연습에 쓸 몫을 확인한다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "에단_2",
+      "npc": "에단",
+      "job": "사냥꾼",
+      "stage": 2,
+      "affinity_threshold": 60,
+      "previous_stars_required": 1,
+      "title": "돌아올 불씨",
+      "direction": "남쪽",
+      "theme": "광야",
+      "item": "부싯돌 견본",
+      "quantity": 3,
+      "unit": "개",
+      "request_source_fragment": "부싯돌 견본 3개",
+      "npc_id": "NPC_HUNTER",
+      "region_id": "S2",
+      "model_item_id": "MODEL_RESOURCE_22",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "에단_1",
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 2,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도60 이상 + 앞 단계 의뢰 완료. 요청: **부싯돌 견본 3개**.",
+        "destination": "**목표:** 남쪽 → 광야 / 광야의 부싯돌 노출 지점. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 2개. 기준 2회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 광야의 허용된 돌밭에서 에단이 보여준 특징의 견본 세 개를 모은다. 반짝이는 다른 돌을 대신 가져오거나 채집 범위를 임의로 넓히지 않는다. 돌밭·분포는 신규 배치안이다.",
+        "delivery": "**완료:** 마을에서 에단이 돌 3개를 직접 확인하고 도구 재료로 쓸 상태인지 판단한다. 필드에서 플레이어가 불을 피워 성능을 입증하는 절차는 넣지 않는다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "에단_3",
+      "npc": "에단",
+      "job": "사냥꾼",
+      "stage": 3,
+      "affinity_threshold": 90,
+      "previous_stars_required": 2,
+      "title": "혼자 챙기지 않아도",
+      "direction": "서쪽",
+      "theme": "성 광장",
+      "item": "미리 주문한 여분 활줄",
+      "quantity": 2,
+      "unit": "개",
+      "request_source_fragment": "미리 주문한 여분 활줄 2개",
+      "npc_id": "NPC_HUNTER",
+      "region_id": "W4",
+      "model_item_id": "MODEL_PREPARED_13",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "에단_2",
+      "acquisition_kind": "dedicated_handover_or_recovery",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": true,
+      "historical_v6_base_yield": 2,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도90 이상 + 앞 단계 의뢰 완료. 요청: **미리 주문한 여분 활줄 2개**.",
+        "destination": "**목표:** 서쪽 → 성 광장 / 성 광장 사냥 장비 공방의 주문 활줄 인수처. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 2개. 기준 1회. 이 의뢰에 지정된 물품을 한 묶음으로 인수·회수한다.",
+        "acquisition": "**습득 장면:** 성 광장의 허락된 장비 조달처에서 에단의 규격 표식과 맞는 활줄 두 개를 받는다. 성능·품질은 조달처와 에단이 확인하며 플레이어가 임의로 다른 활줄을 고르지 않는다.",
+        "delivery": "**완료:** 에단에게 활줄 2개를 건네면 그가 직접 확인해 예비 장비 주머니에 넣는다. 다음 출발은 별도 수락이며 오늘 자동 동행은 시작하지 않는다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "로다_1",
+      "npc": "로다",
+      "job": "악사",
+      "stage": 1,
+      "affinity_threshold": 30,
+      "previous_stars_required": 0,
+      "title": "흔들어볼 작은 소리",
+      "direction": "동쪽",
+      "theme": "숲길",
+      "item": "마른 단단한 열매껍질",
+      "quantity": 8,
+      "unit": "개",
+      "request_source_fragment": "마른 단단한 열매껍질 8개",
+      "npc_id": "NPC_MUSICIAN",
+      "region_id": "E2",
+      "model_item_id": "MODEL_RESOURCE_23",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": null,
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 8,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도30 이상. 요청: **마른 단단한 열매껍질 8개**.",
+        "destination": "**목표:** 동쪽 → 숲길 / 동쪽 숲길에 마른 열매껍질이 흩어진 그루터기 주변. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 8개. 기준 1회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 숲길에서 이미 속이 비고 마른 열매껍질을 모은다는 신규 채집안이다. 로다가 보여준 견본과 맞는 여덟 개를 별도 주머니에 넣는다.",
+        "delivery": "**완료:** 로다가 껍질 8개를 직접 받아 시험용 통에 넣어 흔들어본다. 악기 완성도와 관객 반응 수치는 새로 확정하지 않는다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "로다_2",
+      "npc": "로다",
+      "job": "악사",
+      "stage": 2,
+      "affinity_threshold": 60,
+      "previous_stars_required": 1,
+      "title": "작게 울려도 들리는 것",
+      "direction": "남쪽",
+      "theme": "갈라진 바다",
+      "item": "온전한 빈 조개껍데기",
+      "quantity": 6,
+      "unit": "개",
+      "request_source_fragment": "온전한 빈 조개껍데기 6개",
+      "npc_id": "NPC_MUSICIAN",
+      "region_id": "S3",
+      "model_item_id": "MODEL_RESOURCE_18",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "로다_1",
+      "acquisition_kind": "shared_general_material",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": false,
+      "historical_v6_base_yield": 3,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도60 이상 + 앞 단계 의뢰 완료. 요청: **온전한 빈 조개껍데기 6개**.",
+        "destination": "**목표:** 남쪽 → 갈라진 바다 / 갈라진 바다 통로 바닥의 빈 조개껍데기 지점. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 3개. 기준 2회. 일반 재료이며 사전 재고와 공통 자원을 사용할 수 있다.",
+        "acquisition": "**습득 장면:** 갈라진 바다 통로의 허용된 마른 자리에 남은 빈 껍데기 여섯 개를 모은다는 신규 배치안이다. 살아 있는 조개나 산호를 훼손하지 않는다.",
+        "delivery": "**완료:** 로다가 6개를 받아 서로 부딪치는 소리를 작게 시험한다. 참여를 원하는 사람만 나중에 소품을 써보게 하며, 오늘 감동·치료 효과는 만들지 않는다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    },
+    {
+      "key": "로다_3",
+      "npc": "로다",
+      "job": "악사",
+      "stage": 3,
+      "affinity_threshold": 90,
+      "previous_stars_required": 2,
+      "title": "다음 곡을 남겨두고",
+      "direction": "북쪽",
+      "theme": "빛의 하늘길",
+      "item": "로다에게 반환할 작은 금속 종",
+      "quantity": 3,
+      "unit": "개",
+      "request_source_fragment": "로다에게 반환할 작은 금속 종 3개",
+      "npc_id": "NPC_MUSICIAN",
+      "region_id": "N4",
+      "model_item_id": "MODEL_PREPARED_14",
+      "model_id_is_registered_production_id": false,
+      "production_quest_id": null,
+      "production_resource_id": null,
+      "currently_runtime_registered": false,
+      "previous_quest_key": "로다_2",
+      "acquisition_kind": "dedicated_handover_or_recovery",
+      "quantity_per_discovery_or_receipt_event": 1,
+      "one_unit_means": "개",
+      "dedicated_item_scoped_to_quest": true,
+      "historical_v6_base_yield": 3,
+      "historical_v6_yield_is_current_rule": false,
+      "source_evidence": {
+        "request": "조건: 친밀도90 이상 + 앞 단계 의뢰 완료. 요청: **로다에게 반환할 작은 금속 종 3개**.",
+        "destination": "**목표:** 북쪽 → 빛의 하늘길 / 빛의 하늘길에서 돌아오는 연주자가 정한 공연 장비 반환 지점. 세부 지점·공방·보관함·과거 물품 사연은 이번 기획에서 새로 제안한 설정이다.",
+        "yield_and_kind": "**획득량:** 정상 목표 탐색 1단위당 최소 3개. 기준 1회. 이 의뢰에 지정된 물품을 한 묶음으로 인수·회수한다.",
+        "acquisition": "**습득 장면:** 빛의 하늘길의 사전 합의된 인계함에서 로다의 표식이 있는 종 세 개를 회수하는 신규 물류 소품안이다. 인계함·반환 합의·익명 연주자는 이번 의뢰 설정이며 상시 NPC나 원정 핵심 인물로 확정하지 않는다.",
+        "delivery": "**완료:** 로다가 3개와 자신의 표식을 확인해 수령한다. 하나를 짧게 울린 뒤 나머지는 덮개에 싸고 오늘은 더 부르지 않는 마무리로 끝낸다."
+      },
+      "source_url": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de?pvs=204"
+    }
+  ],
+  "limits": [
+    "MODEL_* remain historical model IDs, never claimed as production permanent IDs.",
+    "Numeric enemy threat now has root-selected v21 initial-test values, not user-fixed numbers; encounter clock/exposure denominator and prepared-item receipt eligibility/stock logic still require runtime implementation and testing.",
+    "One receipt event grants one original unit;12paper sheets require12sheet receipt events, not1sheet requirement or1event awarding12.",
+    "Map lengths/chest placements/focus weights are historical v6 initial proposals, not promoted by this catalogue.",
+    "39 placement rows are defined; all39 quests and14 regions are not thereby implemented or play-validated."
+  ],
+  "v21_runtime_review": {
+    "scope": "read-only source snapshot while root implementation is in progress",
+    "available_runtime_regions_at_review": [
+      "E2",
+      "S1",
+      "S2",
+      "W1"
+    ],
+    "trial_threats_selected_by": "root operational initial-test mapping of user qualitative directions",
+    "legacy_schema2_old_drop_and_single_encounter_preserved": true,
+    "new_schema3_quantity_per_find": 1,
+    "new_schema3_mean_moving_hours_between_encounters": 4,
+    "total_elapsed_24h_goal_requires_simulation": true,
+    "demo_c01_threat5_3_1_1_changed_here": false
+  }
+}

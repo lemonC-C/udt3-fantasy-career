@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_COACHMAN_ORDINARY_REVISIT_03_HORSE_REST",
+  "npcId": "NPC_COACHMAN",
+  "activityId": "ACT_VISIT_COACHMAN",
+  "openingNodeId": "N_COACHMAN_ORDINARY_REVISIT_03_HORSE_REST_CLOSE",
+  "requiredStage": 0,
+  "allowHigherStages": true,
+  "requiresKnownFirstGeneralConversation": false,
+  "repeatable": true,
+  "ordinaryRevisit": true,
+  "choiceFree": true,
+  "avoidImmediateRepeat": true,
+  "requiredCompletedSceneId": "DLG_COACHMAN_FIRST_VISIT",
+  "requiredVisitOrdinal": 0,
+  "completionGlobalTagId": "",
+  "nodes": [
+    {
+      "nodeId": "N_COACHMAN_ORDINARY_REVISIT_03_HORSE_REST_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "가이오가 말이 쉬는 쪽을 살핀다. 당신이 다가오자 울타리 바깥 자리를 가리킨다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "여기서 보면 돼. 지금은 좀 쉬게 두자."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "수레가 멈춰 있을 때는 말도 쉬는 거예요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "그래. 돌아왔다고 바로 다시 나갈 수는 없지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "수레는 세워두면 되는데, 얘들은 한 번 더 봐줘야 하거든."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "가이오가 말 쪽을 다시 한번 살피고 당신 곁에 선다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "말은 쉬게 두고, 우린 얘기나 좀 하자."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "title": "수레가 쉬는 동안",
+    "sourceFileName": "N:\\개인\\0게임개발\\UDT3\\output\\gaius_trust_quest_v11_20261020\\gaius_dialogue_draft.json",
+    "sourceSha256": "3d0a37de64b8bad2cd22dc4bcffa6c576c90b6dfba5a4278c39f70a3a30ba675",
+    "sourceDraftKey": "routine_horse_rest",
+    "contentApprovalStatus": "USER_AUTHORIZED_IMPLEMENTATION_20261020",
+    "stableIdApprovalStatus": "IMPLEMENTATION_SCOPED_ADOPTION",
+    "eligibility": "Actual first general conversation completed, zero new trust stars. No C01, player-name, visit-count or old-stage gate.",
+    "completionBoundary": "One ordinary visit conversation. Common visit familiarity only; no additional item, XP, trust, quest handover or lore fact."
+  }
+}

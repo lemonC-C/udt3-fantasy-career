@@ -1,0 +1,101 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UDT3.UI;
+using UDT3.State;
+using UDT3.ExplorationPreview;
+namespace UDT3.EditorTools
+{
+ [InitializeOnLoad] public static class ExplorationBgmV45Audit
+ {
+  const string Output="N:/개인/0게임개발/UDT3/output/exploration_bgm_v45_20261023";
+  const string Prefix="UDT3.BgmV45.";
+  const string AudioFolder="Assets/_UDT3/Audio/Bgm/Exploration_v01/";
+  const string Asset="Assets/_UDT3/Resources/ExplorationMusic.asset";
+  const BindingFlags Flags=BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public;
+  [Serializable] class ClipRecord{public string name;public float seconds;public int samples,channels;public bool streaming;}
+  [Serializable] class Report{public string status="RUNNING",error="";public int assertions,fields,playChecks;public bool playModeExecuted,saveAccess=false,physicalListening=false;public List<ClipRecord> clips=new List<ClipRecord>();}
+  static Report report;static bool active=>SessionState.GetBool(Prefix+"active",false);static double started;
+  static ExplorationBgmV45Audit(){if(active){report=JsonUtility.FromJson<Report>(SessionState.GetString(Prefix+"report","{}"));Attach();}}
+  static void Check(bool value,string why){report.assertions++;if(!value)throw new InvalidOperationException(why);}
+  static void Field(object owner,string name,object value)=>owner.GetType().GetField(name,Flags).SetValue(owner,value);
+  static void Attach(){started=EditorApplication.timeSinceStartup;EditorApplication.update-=Tick;EditorApplication.update+=Tick;}
+  public static void Execute()
+  {
+   report=new Report();
+   try
+   {
+    Check(Path.GetFullPath(Path.GetDirectoryName(Application.dataPath)).Replace('\\','/').Equals("D:/Temp/UDT3TrustQuestAudit_20261020",StringComparison.OrdinalIgnoreCase)&&Application.companyName=="UDT3_AutomatedAudit"&&Application.productName=="ExplorationBgmV4520261023","Owned clone namespace required.");
+    AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+    foreach(string path in Directory.GetFiles(AudioFolder,"*.mp3"))
+    {
+     var importer=(AudioImporter)AssetImporter.GetAtPath(path);var settings=importer.defaultSampleSettings;settings.loadType=AudioClipLoadType.Streaming;importer.defaultSampleSettings=settings;importer.preloadAudioData=false;importer.loadInBackground=true;importer.SaveAndReimport();
+    }
+    Check(!File.Exists(Asset),"Preserve existing palette.");var palette=ScriptableObject.CreateInstance<ExplorationMusicPalette>();
+    var bindings=new Dictionary<string,string>{{"exploration","탐험-미지의 세계 탐방"},{"pastureBattle","초장 배틀"},{"forestBattle","숲길 배틀"},{"lakeBattle","호수 배틀"},{"wildernessBattle","광야 배틀"},{"seaBattle","갈라진 바다 배틀"},{"wallBattle","성벽 배틀"},{"castleBattle","성 광장 배틀"},{"golgothaBattle","골고다 배틀"},{"deathBattle","죽음길 배틀"},{"lightSkyBattle","빛의 하늘길 배틀"}};
+    foreach(var binding in bindings)
+    {
+     var clip=AssetDatabase.LoadAssetAtPath<AudioClip>(AudioFolder+binding.Value+".mp3");Check(clip!=null&&clip.length>1&&clip.samples>0&&clip.channels>0,"Imported playable MP3: "+binding.Value);Field(palette,binding.Key,clip);report.clips.Add(new ClipRecord{name=clip.name,seconds=clip.length,samples=clip.samples,channels=clip.channels,streaming=clip.loadType==AudioClipLoadType.Streaming});Check(clip.loadType==AudioClipLoadType.Streaming,"Long BGM must stream.");
+    }
+    AssetDatabase.CreateAsset(palette,Asset);AssetDatabase.SaveAssets();Check(palette.eveningStarBattle==null,"Owner requested evening-star slot remain empty.");
+    foreach(var map in ExplorationPreviewMap.Definitions)
+    {
+     var expected=Expected(palette,map.Id);Check(palette.ForMap(map.Id)==expected,"Map-specific battle binding: "+map.Id);report.fields++;
+     var state=State(map.Id,ExplorationPhase.Moving);Check(palette.TryForExploration(state,out var clip,out _)&&clip==palette.exploration,"Exploration track in map: "+map.Id);
+     Field(state,"phase",ExplorationPhase.Encounter);Check(palette.TryForExploration(state,out clip,out _)&&clip==palette.exploration,"Encounter decision keeps exploration music.");
+     Field(state,"phase",ExplorationPhase.Combat);Check(palette.TryForExploration(state,out clip,out _)&&clip==expected,"Battle follows current field, not outing target.");
+     Field(state,"phase",ExplorationPhase.Moving);Check(palette.TryForExploration(state,out clip,out _)&&clip==palette.exploration,"Battle retreat/victory returns exploration music.");
+    }
+    foreach(var phase in new[]{ExplorationPhase.Finished,ExplorationPhase.Settled,ExplorationPhase.RecoveryNotice,ExplorationPhase.RecoveryDialogue,ExplorationPhase.RecoveryAffinity})Check(!palette.TryForExploration(State(PreviewMapId.EastPasture,phase),out _,out _),"Release music override after return or faint recovery: "+phase);
+    Check(!palette.TryForExploration(null,out _,out _),"No outing leaves scene music alone.");
+    SessionState.SetString(Prefix+"report",JsonUtility.ToJson(report));SessionState.SetBool(Prefix+"active",true);
+    EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);Attach();EditorApplication.EnterPlaymode();
+   }
+   catch(Exception e){Finish(e);}
+  }
+  static ExplorationProgressState State(PreviewMapId map,ExplorationPhase phase)
+  {
+   var state=new ExplorationProgressState();Field(state,"schemaVersion",4);Field(state,"phase",phase);Field(state,"regionId","E2");var field=new ExplorationMapState();Field(field,"layoutVersion",3);Field(field,"fieldId",(int)map);Field(state,"manualMap",field);return state;
+  }
+  static AudioClip Expected(ExplorationMusicPalette p,PreviewMapId id)
+  {
+   if(id==PreviewMapId.EveningStarPath||id==PreviewMapId.Village)return null;
+   if(id==PreviewMapId.Golgotha)return p.golgothaBattle;if(id==PreviewMapId.DeathPath)return p.deathBattle;if(id==PreviewMapId.LightSkyPath)return p.lightSkyBattle;
+   switch(ExplorationPreviewMap.Definition(id).Biome){case PreviewBiome.Pasture:return p.pastureBattle;case PreviewBiome.Forest:return p.forestBattle;case PreviewBiome.Lake:return p.lakeBattle;case PreviewBiome.Sea:return p.seaBattle;case PreviewBiome.Wilderness:return p.wildernessBattle;case PreviewBiome.Wall:return p.wallBattle;case PreviewBiome.CastleSquare:return p.castleBattle;default:return null;}
+  }
+  static void Tick()
+  {
+   if(!active)return;
+   if(EditorApplication.timeSinceStartup-started>60){Finish(new TimeoutException("Audio play entry timeout."));return;}
+   if(!Application.isPlaying||EditorApplication.isCompiling)return;
+   try
+   {
+    report.playModeExecuted=true;var palette=Resources.Load<ExplorationMusicPalette>("ExplorationMusic");Check(palette!=null,"Runtime Resources palette.");var session=FlowSession.Get();int count=session.GetComponents<AudioSource>().Length;
+    foreach(var map in new[]{PreviewMapId.EastPasture,PreviewMapId.EastForestEasy,PreviewMapId.Lake,PreviewMapId.EveningStarPath,PreviewMapId.Golgotha})
+    {
+     foreach(var phase in new[]{ExplorationPhase.Moving,ExplorationPhase.Combat,ExplorationPhase.Moving})
+     {
+      var state=State(map,phase);Check(palette.TryForExploration(state,out var clip,out var volume),"Selected audio context.");session.PlayMusic(clip,volume);Field(session,"fadeStarted",Time.unscaledTime-2);typeof(FlowSession).GetMethod("Update",Flags).Invoke(session,null);
+      Check(session.CurrentClip==clip,"Actual FlowSession target matches route.");bool live=false;foreach(var source in session.GetComponents<AudioSource>())if(source.clip==clip&&source.isPlaying)live=true;
+      Check(clip==null?session.AudibleVolume==0:live,"Live AudioSource playback or deliberate silence.");
+      var before=session.GetComponents<AudioSource>();var times=new float[before.Length];for(int i=0;i<before.Length;i++)times[i]=before[i].time;
+      session.PlayMusic(clip,volume);Check(session.GetComponents<AudioSource>().Length==count,"Repeated presentation never allocates audio sources.");for(int i=0;i<before.Length;i++)Check(Mathf.Abs(before[i].time-times[i])<.1f,"Same-clip request does not restart source.");report.playChecks++;
+     }
+    }
+    session.SetCoreMusicSuppressed(true);session.PlayMusic(palette.exploration,.6f);Check(session.CurrentClip==null&&session.AudibleVolume==0,"Core-event silence retains priority.");
+    session.SetCoreMusicSuppressed(false);session.PlayMusic(palette.exploration,.6f);Check(session.CurrentClip==palette.exploration,"Music ownership resumes after core event.");Finish(null);
+   }
+   catch(Exception e){Finish(e);}
+  }
+  static void Finish(Exception error)
+  {
+   SessionState.SetBool(Prefix+"active",false);EditorApplication.update-=Tick;report.status=error==null?"PASS":"FAIL";report.error=error==null?"":error.ToString();File.WriteAllText(Path.Combine(Output,"audio_result.json"),JsonUtility.ToJson(report,true));if(error!=null)Debug.LogException(error);EditorApplication.Exit(error==null?0:1);
+  }
+ }
+}
+#endif

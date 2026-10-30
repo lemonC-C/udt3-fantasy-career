@@ -1,0 +1,205 @@
+6: </ancestor-path>
+7: <properties>
+8: {"title":"11-3. Runtime Data Contract v2.0 CANDIDATE — Unity 데이터·Resolver·SaveState 구현 정본"}
+9: </properties>
+10: <iconMetadata>{"type":"emoji","emoji":"🧱"}</iconMetadata>
+11: <content>
+12: <callout icon="🧱" color="blue_bg">
+13: 	**v2.0 IMPLEMENTATION CONTRACT CANDIDATE / 2026-09-11**
+14: 	이 문서는 기획 문장을 Unity 구현 단위로 번역한다. 목표는 `각 이벤트를 코드에 직접 박아 넣는 게임`이 아니라, **공통 Resolver가 데이터와 RunState를 읽어 Activity·Event·Choice·Result·Dialogue Variant를 실행하는 구조**다.
+15: 	이 문서의 스키마는 필드 이름까지 최종 API로 LOCK한 것은 아니지만, **책임 분리·데이터 경계·처리 순서·Save에 남겨야 하는 의미**는 구현 정본 후보로 사용한다.
+16: </callout>
+17: <callout icon="🔒" color="green_bg">
+18: 	**2026-09-13 CORE20 HANDOFF ADDENDUM — OWNER APPROVED / LOCKED**
+19: 	C01\~C20 서사가 모두 Owner 승인된 뒤 Core 전용 세부 계약은 하위 <mention-page url="https://app.notion.com/p/3da5072731a7811ca02ae026a536d3ec">11-3-1. Core20 Runtime · Data Handoff Contract v1.0 LOCKED — C01/C02 Reference · C19/C20 Exception</mention-page>을 우선한다. 특히 `CoreMode 3종 / Stable ID / SceneCue / EventMemory v3 / JobAffinity Opportunity 정규화 / C19 진단 중단 / C20 Finale Payoff`가 이 문서의 오래된 `scoreByJob`·일반 C19/C20 표현과 충돌하면 **11-3-1을 Current LOCKED 정본**으로 사용한다.
+22: 1. **Authoring Rule과 Runtime Rule을 분리한다.** NPC Deep Bible·Deployment Contract·Network Simulation은 대부분 제작/QA 규칙이며 런타임 AI가 읽어 자유 추론하지 않는다.
+23: 2. **데이터가 내용, 코드는 규칙.** `C01의 대사·선택지`는 데이터, `조건 검사→선택→결과 저장`은 공통 코드.
+24: 3. **같은 Save는 재현 가능해야 한다.** RunSeed와 Resolver 상태를 Save해 세이브로드 리세마라를 막는다.
+25: 4. **Job / Style / Stat / Relation을 별도 필드로 저장한다.** 하나의 선택이 여러 시스템에 결과를 줄 수 있어도 데이터 계층은 섞지 않는다.
+26: 5. **미리 작성된 Variant를 고른다.** NPC 대사를 실시간 생성하지 않는다.
+27: 6. **물리 상태와 서사 상태를 데이터로 남긴다.** 결과는 단순 점수가 아니라 다음 장면에서 읽을 WorldState가 된다.
+28: ## 1. 런타임 모듈 지도
+38: - 기력·Gold·해금 조건을 확인.
+39: ### 1-3. ActivityResolver
+40: - Activity의 XP/Gold/Fatigue/Familiarity/Memory Seed 결과 적용.
+41: - Variant NPC/Location/Season 대사 선택.
+42: - ExpandedCandidate 생성.
+43: ### 1-4. ExpandedResolver
+44: - 반달 4 Activity 종료 후 후보 일괄 수집.
+53: - 1차 Job → 2차 Style → 3차 Basic → 4차 Deep → Result 구조 처리.
+54: ### 1-7. RelationResolver
+55: - Familiarity와 TrustEvidence 별도 처리.
+56: - Stage 승급 조건 검사.
+57: ### 1-8. DialogueVariantResolver
+58: - NPC + Stage + Memory + Year + EventState를 읽어 미리 작성한 Variant 선택.
+59: ### 1-9. RewardResolver
+60: - RewardDeck 조건 검사.
+61: - Gold/Item/Access/Knowledge/Promise/Technique 등 결과 적용.
+62: ### 1-10. EndingResolver
+63: - JobEvidence / StyleObservation / Stat / Relationship / Memory를 종합.
+64: - 직업 결과 + Style 설명 + Evidence 회고 Variant 결정.
+65: ## 2. RunState v2 — 한 세이브가 기억해야 하는 것
+66: ```plain text
+67: RunState
+68: - saveVersion
+69: - runId
+70: - runSeed
+71: - currentYear          // 1..5
+72: - currentMonth         // 1..12, 표시상 3월 시작 매핑 가능
+89: - debugVersionStamp
+90: ```
+91: ### 2-1. SaveVersion
+92: - 데이터 구조 변경 시 반드시 증가.
+93: - 개발 중 ScriptableObject/Data ID가 바뀌어도 Save Migration 가능하도록 ID는 안정적으로 유지.
+94: ## 3. PlayerState
+95: ```plain text
+96: PlayerState
+97: - gold
+154: - secondaryStat?
+155: - secondaryXP?
+156: - familiarityDelta?
+157: - repeatPolicy
+158: - resultVariantSetId
+159: - expandedCandidateIds[]
+160: - rewardPreviewTags[]
+168: - 반복 감쇠 없음.
+169: ### 5-3. Visit
+170: - 같은 NPC 한 반달 1·2회만 Familiarity/Story Candidate 효과.
+171: - 3회차부터 `visitDiminished=true`로 특별 효과 0.
+172: ## 6. UnlockCondition 공통형
+173: 모든 Activity/Event/Choice/Reward에서 같은 조건 표현을 재사용한다.
+174: ```plain text
+184: - GOLD
+185: - FATIGUE
+186: - NPC_STAGE
+187: - FAMILIARITY
+188: - TRUST_EVIDENCE_COUNT
+189: - FLAG
+190: - MEMORY_TAG
+191: - EVENT_COMPLETED
+192: - EVENT_NOT_SEEN
+203: NPCRelationState
+204: - npcId
+205: - familiarity
+206: - trustEvidenceIds[]
+207: - stage                 // 0..3
+208: - memoryTags[]
+209: - completedPersonalEventIds[]
+210: - unlockedRewardIds[]
+211: - promiseStates[]
+214: ```
+215: ### 7-1. 폐기
+216: - 단일 `relationshipPoints`가 Stage를 자동 결정하는 구조 폐기.
+217: ### 7-2. Stage 계산
+218: - 0→1: Familiarity threshold.
+219: - 1→2: Familiarity threshold + TrustEvidence ≥1.
+220: - 2→3: Familiarity threshold + 복수 TrustEvidence 또는 지정 Personal/Promise condition.
+221: - 정확 Familiarity 숫자는 후속 프로토타입에서 LOCK.
+222: ### 7-3. TrustEvidence
+223: 점수 1칸이 아니라 **근거 ID**를 저장한다.
+224: 예:
+225: - TRUST_KEPT_DELIVERY_PROMISE
+226: - TRUST_HANDLED_SHARED_RESOURCE
+227: - TRUST_CORE_C05_RESPONSIBILITY
+228: 이 방식은 `왜 Stage2가 됐는지` 디버그·대사 Callback에 쓸 수 있다.
+229: ## 8. FriendState — 우리야·드보라·디모데
+230: ```plain text
+231: FriendState
+232: - friendId
+237: ```
+238: - relationship numeric field 없음.
+239: - 친밀도 경쟁 없음.
+240: ## 9. MemoryState
+241: ```plain text
+242: MemoryState
+243: - globalTags[]
+332: - whyPlayerIsPresent
+333: - whyPlayerCannotSimplyIgnore
+334: - familiarityZeroVariantAllowed
+335: - directRequestReason?
+336: ```
+337: 런타임 연산용이라기보다 QA/대본 데이터로 유지할 수 있다.
+338: ## 14. PhysicalStateData
+434: - ADD_GOLD
+435: - ADD_STAT_XP
+436: - ADD_FAMILIARITY
+437: - ADD_TRUST_EVIDENCE
+438: - ADD_MEMORY_TAG
+439: - SET_FLAG
+440: - SET_LOCATION_STATE
+441: - SET_OBJECT_STATE
+512: 6. No Event roll.
+513: 7. Weighted selection max 1.
+514: 8. Resolver result Save.
+515: ## 24. NarrativeLoadBudget
+516: 큰 사건이 몰리는 것을 막는 별도 상태.
+517: ```plain text
+518: NarrativeLoadState
+556: ```plain text
+557: DialogueVariant
+558: - requiredStage?
+559: - requiredMemoryTags[]
+560: - forbiddenMemoryTags[]
+561: - requiredYear?
+562: - requiredFlags[]
+578: - memoryOnResolve[]
+579: ```
+580: MVP에서 관계 하락은 일상 취향 차이가 아니라 명시적 약속 처리 같은 제한적 사건에서만 검토.
+581: ## 28. HistoryLog — 디버그와 엔딩의 안전망
+582: ```plain text
+583: HistoryRecord
+584: - timestampIndex
+595: - EventMemoryRecord.
+596: - Player Stat/Technique.
+597: - NPC Stage/Memory.
+598: - Friend GrowthFlag.
+599: - Festival/Return/Final flags.
+600: ### 29-2. 직업
+601: - 최종 알고리즘 수치는 20 Core JobEvidence Audit 후 LOCK.
+656: - 9 Stat + XP.
+657: - Gold/Fatigue/Energy.
+658: - NPC Familiarity/TrustEvidence/Stage.
+659: - 현재 MemoryTag/WorldFlag.
+660: - JobEvidence 10종 + Evidence source.
+661: - Style E/I/S/N/T/F/J/P.
+662: - 다음 Calendar Event 배치.
+669: - 일하기 집중형.
+670: - 배우기 집중형.
+671: - 관계/이야기 집중형.
+672: - 탐방 집중형.
+673: - 한 능력 극단 전문화.
+674: - Gold 최소 소비형.
+675: - Gold 적극 소비형.
+680: - Stat Basic/Deep 실제 진입률.
+681: - Gold 파산/과잉 잔액.
+682: - NPC Stage2/3 도달 분포.
+683: - Event 미노출률.
+684: - Expanded 빈도.
+685: - 특정 NPC 과다 Anchor.
+686: - Save/Load deterministic 재현.
+687: ## 33. ID 명명 원칙 후보
+688: - NPC_CHIEF_JETHRO / NPC_STOREKEEPER_JOANNA 같은 ID는 이름 변경 시 Save에 영향을 주므로 **기능 ID 고정**을 권장: `NPC_CHIEF`, `NPC_STOREKEEPER`.
+689: - Event: `CORE_C01`, `SEASON_Y1_SPRING_01`, `EXP_MARTHA_03`.
+690: - Memory: `MEM_C01_PRIORITIZED_SAFETY`.
+691: - Flag: `FLAG_C01_BRIDGE_TEMP_RULE`.
+692: - Reward: `RWD_HURAM_WORKBENCH_ACCESS`.
+706: - C19/C20 동일 NPC 동시 Phase 배치 → ERROR/WARN.
+707: ## 35. 구현 우선순위
+708: 1. RunState + SaveVersion.
+709: 2. Condition evaluator.
+710: 3. ResultOperation executor.
+711: 4. ActivityData/Planner.
+712: 5. Stat/Gold/Fatigue/Relation.
+719: 12. Debug Panel.
+720: 13. C01 Data Import.
+721: 14. Save/Load regression.
+722: ## 36. v2.0 EXIT 기준
+723: - C01 전체를 하드코딩 없이 데이터만으로 처음→결과까지 실행 가능.
+724: - 같은 Seed/같은 선택은 같은 Optional/Calendar 결과 재현.
+725: - 1차·2차는 Stat과 독립.
+726: - Basic/Deep 가변 깊이가 공통 Event Graph에서 작동.
+727: - 요안나 Stage/Memory 같은 NPC Variant가 공통 Dialogue Resolver로 선택됨.
+728: - Debug Panel에서 모든 숨은 판정 근거를 설명 가능.
+729: <page url="https://app.notion.com/p/3da5072731a7811ca02ae026a536d3ec">11-3-1. Core20 Runtime · Data Handoff Contract v1.0 LOCKED — C01/C02 Reference · C19/C20 Exception</page>
+730: </content>
+731: </page>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" href="data:," />
+    <title>우당탕 원정대 · 내 판타지 직업은?</title>
+    <meta name="description" content="우당탕 원정대: 내 판타지 직업은? 게임 데모" />
+    <link rel="stylesheet" href="./host.css" />
+    <script src="./telemetry-client.js" defer></script>
+    <script src="./name-input.js" defer></script>
+    <script src="./host.js" defer></script>
+  </head>
+  <body>
+    <main id="game-host" data-state="preparing" aria-busy="true">
+      <div id="game-stage">
+        <canvas id="unity-canvas" width="1280" height="720" tabindex="-1" aria-label="우당탕 원정대 게임 화면" aria-hidden="true"></canvas>
+      </div>
+
+      <section id="host-overlay" aria-labelledby="host-title">
+        <div class="host-panel">
+          <p id="host-eyebrow" class="eyebrow">우당탕 원정대</p>
+          <h1 id="host-title" tabindex="-1">내 판타지 직업은?</h1>
+          <p id="host-message" class="message" role="status" aria-live="polite">시작을 준비하고 있어요.</p>
+          <div id="loading-region">
+            <div id="loading-progress" class="progress-track" role="progressbar" aria-label="게임 불러오기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span id="progress-fill"></span>
+            </div>
+            <div class="loading-caption">
+              <span id="loading-percent">0%</span>
+              <span id="download-size"></span>
+            </div>
+          </div>
+
+          <p id="host-note" class="note" hidden></p>
+          <details id="error-details" hidden>
+            <summary>오류 정보 보기</summary>
+            <pre id="error-text"></pre>
+          </details>
+
+          <div id="host-actions" class="actions">
+            <button id="primary-action" type="button" disabled>준비 중</button>
+            <button id="fullscreen-action" class="secondary" type="button" disabled hidden>전체화면으로 시작</button>
+          </div>
+        </div>
+      </section>
+      <footer id="statistics-notice" class="statistics-start-notice" data-notice-version="2026-10-29" aria-label="플레이 통계 수집 고지">
+        <p class="statistics-notice-title">플레이 통계가 게임 운영을 위해 수집됩니다.</p>
+        <p>선택·활동·진행도·성향 결과를 회차별로 기록해 게임 개선과 밸런스 분석에 사용합니다.</p>
+        <button id="statistics-notice-details" type="button" aria-haspopup="dialog" aria-controls="statistics-settings">수집 항목·관리 안내</button>
+      </footer>
+      <button id="statistics-settings-open" class="statistics-settings-open" type="button" aria-haspopup="dialog" aria-controls="statistics-settings">통계 수집 안내</button>
+      <dialog id="statistics-settings" class="statistics-dialog" aria-labelledby="statistics-settings-title">
+        <h2 id="statistics-settings-title" tabindex="-1" autofocus>플레이 통계 수집 안내</h2>
+        <p>게임을 시작하면 선택·활동·진행도·성향 결과를 이 브라우저의 회차별 기록으로 연결해 수집합니다. 게임 개선과 밸런스 분석에 사용하며, 이름·생일·전체 저장 파일은 전송하지 않습니다.</p>
+        <p>기록은 수집 중단 또는 기록 삭제 요청 시까지 보관합니다. 수집을 중단하면 현재 연결된 통계 기록도 삭제합니다. 게임 저장은 유지되며 계속 플레이할 수 있습니다.</p>
+        <p>이전에 수집을 중단한 설정은 유지됩니다. 수집을 다시 시작하려면 아래 버튼을 눌러 주세요.</p>
+        <p id="statistics-status" role="status" aria-live="polite">현재 수집 설정을 확인하고 있습니다.</p>
+        <div class="statistics-dialog-actions">
+          <button id="statistics-enable" type="button" hidden>수집 다시 켜기</button>
+          <button id="statistics-stop" class="secondary" type="button">수집 중단</button>
+          <button id="statistics-settings-close" class="secondary" type="button">닫기</button>
+          <button id="statistics-delete" class="secondary" type="button">수집 기록 삭제</button>
+        </div>
+      </dialog>
+    </main>
+    <noscript>이 게임을 실행하려면 브라우저의 JavaScript를 켜 주세요.</noscript>
+  </body>
+</html>

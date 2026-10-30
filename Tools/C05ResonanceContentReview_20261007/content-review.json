@@ -1,0 +1,237 @@
+{
+  "date": "2026-10-07",
+  "version": "0.1",
+  "status": "C05_CONTENT_DRAFT_REVIEW__NOT_RUNTIME",
+  "authorization": {
+    "source": "Owner: C05 한 장면의 원고·연결 계약 준비 제안에 '좋아. 진행해보자.'",
+    "scope": "국소 검토 원고 작성 및 연결 계약 제안",
+    "doesNotLock": [
+      "newContent",
+      "styleAxis",
+      "numericPreset",
+      "newStableIds",
+      "productionActivation"
+    ]
+  },
+  "inheritedPacket": "../C05ResonancePilot_20261007/pilot-packet.json",
+  "eventId": "EV_CORE_C05",
+  "jobId": "JOB_GUARDIAN",
+  "effectiveFit": "R",
+  "drafts": {
+    "status": "AUTHORING_REVIEW_NOT_OWNER_LOCKED",
+    "opening": [
+      "배송지가 확인되지 않은 짐은 따로 놓여 있다.",
+      "운송자가 확인된 짐을 옮길 때, 따로 둔 짐 곁을 지나게 된다."
+    ],
+    "responsibility": "확인되지 않은 짐이 정상 출고에 섞이지 않도록, 따로 둔 구역의 분리 상태를 지켜야 한다.",
+    "confirm": "당신은 확인 전 짐이 놓인 쪽으로 자리를 옮긴다. 목적지를 확인하는 일과 출고할 묶음을 정하는 일은 각 담당자가 계속한다.",
+    "methodContext": "확인 전 짐은 따로 둔 채, 정상 출고가 움직이는 동안 분리 상태를 유지해야 한다.",
+    "trigger": "확인 전 묶음이 이미 분리되어 있고, 목적지가 확인된 첫 출고 묶음의 이동 동선이 보인다. 기본 안전을 유지한 상태에서 분리를 어떻게 이어갈지 정하는 순간.",
+    "methods": [
+      {
+        "reviewLabel": "검토안 1 · 구역 기준",
+        "button": "확인 전 짐을 둘 자리와 출고 동선을 먼저 나누고, 그 구분을 유지한다.",
+        "immediateAction": "이미 분리한 짐의 자리와 첫 출고가 지나갈 길을 먼저 살펴, 서로 섞이지 않을 범위를 정한다.",
+        "narration": [
+          "당신은 따로 둔 짐의 자리와 첫 출고가 지나갈 길을 번갈아 살핀다.",
+          "확인 전 묶음을 분리된 자리 안에 정리하고, 짐이 드나드는 동안 그 구분이 흐트러지지 않게 지킨다.",
+          "운송자는 확인된 묶음을 옮긴다. 확인 전 짐은 따로 둔 자리에 남는다."
+        ],
+        "response": "운송자가 확인된 출고 묶음을 옮기고, 확인 전 묶음은 기존 분리 구역에 남는 모습을 보여준다.",
+        "visualResidue": "미확인 짐의 위치와 첫 출고 동선의 구분이 안정된 한 화면으로 남는다."
+      },
+      {
+        "reviewLabel": "검토안 2 · 이동 접점",
+        "button": "확인 전 짐은 따로 둔 채, 출고 묶음이 움직이는 접점마다 분리 상태를 맞춘다.",
+        "immediateAction": "확인 전 짐의 분리는 유지하면서, 첫 출고 묶음이 실제로 움직이는 접점으로 위치를 옮긴다.",
+        "narration": [
+          "당신은 따로 둔 짐을 그대로 남겨 두고, 첫 출고 묶음이 움직이는 자리에 선다.",
+          "짐이 드나드는 접점마다 자리를 맞추며, 확인 전 묶음이 출고 묶음과 섞이지 않도록 분리 상태를 이어간다.",
+          "운송자는 확인된 묶음을 옮긴다. 확인 전 짐은 따로 둔 자리에 남는다."
+        ],
+        "response": "운송자가 확인된 출고 묶음을 옮기고, 확인 전 묶음은 기존 분리 구역에 남는 모습을 보여준다.",
+        "visualResidue": "접점에 맞춰 달라지는 플레이어 위치와 유지되는 미확인 짐의 분리가 보인다."
+      }
+    ],
+    "result": [
+      "목적지가 확인된 묶음은 출고되고, 확인 전 짐은 별도 구역에 남았다.",
+      "확인 작업이 끝나지 않은 짐이 정상 출고에 섞이지 않도록 분리 상태가 유지됐다."
+    ],
+    "rejoin": "당신은 분리된 짐을 남겨 두고, 따로 보관한 문제 라벨을 함께 확인하는 자리로 돌아간다."
+  },
+  "contentLock": {
+    "responsibilityText": null,
+    "triggerText": null,
+    "methodLeftText": null,
+    "methodRightText": null,
+    "executionLeft": null,
+    "executionRight": null,
+    "resultText": null,
+    "reconvergenceText": null
+  },
+  "style": {
+    "approvedAxis": null,
+    "approvedLeftSide": null,
+    "approvedRightSide": null,
+    "reviewHypothesis": "J/P",
+    "hypothesisOnly": true,
+    "comparison": "분리 기준을 사전에 구조화 / 기본 분리를 유지하며 이동 접점에 맞춰 운영 조정",
+    "cannotUseForScoring": true
+  },
+  "parameters": {
+    "status": "REVIEW",
+    "threshold": null,
+    "interestWindow": null,
+    "cooldown": null,
+    "weights": null
+  },
+  "stableBindings": {
+    "choiceId": null,
+    "displayTextKey": null,
+    "branchId": null,
+    "confirmNodeId": null,
+    "methodTriggerNodeId": null,
+    "styleChoiceSetId": null,
+    "leftChoiceId": null,
+    "rightChoiceId": null,
+    "leftExecutionNodeId": null,
+    "rightExecutionNodeId": null,
+    "leftActionDescriptionKey": null,
+    "rightActionDescriptionKey": null,
+    "resultNodeId": null,
+    "resultStateId": null,
+    "evidenceOperationId": null,
+    "styleOperationId": null,
+    "historyOperationId": null,
+    "commonReconvergenceNodeId": null
+  },
+  "preflight": {
+    "status": "NEW_LOCAL_STAGING_REVIEW",
+    "existingIsolationDecisionOwnedBy": "기존 확인 담당자",
+    "cargoAlreadySeparated": true,
+    "confirmedCargoReadyForMovement": true,
+    "routeVisibleBeforeChoice": true,
+    "baselineSafetyBothMethods": true,
+    "existingActorAllocationUnchanged": true,
+    "noNewToolRequired": true,
+    "noCulpritInference": true
+  },
+  "resultContract": {
+    "primaryEvidencePerActualChoice": 1,
+    "primaryEvidenceOnDisplay": 0,
+    "addJobOperationType": "ADD_JOB_SELECTION",
+    "methodChangesJob": false,
+    "equalBasicSuccess": true,
+    "styleScoringUntilApproval": 0,
+    "statGates": [],
+    "newGold": 0,
+    "newTrust": 0,
+    "newCards": 0,
+    "rewardPolicy": "NONE",
+    "branchReveal": null,
+    "commonRevealSourceReference": "REVEAL_C05_CURRENT_ERASURE_CONFIRMED",
+    "commonRevealStableBinding": null,
+    "claimNewRevealIdApproved": false,
+    "npcNewDialogue": []
+  },
+  "connections": [
+    {
+      "reviewLabel": "기존 공통 도입",
+      "next": [
+        "후보·표시 집합 결정"
+      ],
+      "role": "공통 상황/Actor 유지; 기존 원문 사용",
+      "newStableId": null
+    },
+    {
+      "reviewLabel": "후보·표시 집합 결정",
+      "next": [
+        "실제 책임 선택"
+      ],
+      "role": "승인 콘텐츠 whitelist와 실제 이력; snapshot 저장 성공 뒤 표시",
+      "newStableId": null
+    },
+    {
+      "reviewLabel": "실제 책임 선택",
+      "next": [
+        "책임 확인"
+      ],
+      "role": "기존4 또는 승인될 수호자1; 실제 표시된 Choice만 수락",
+      "newStableId": null
+    },
+    {
+      "reviewLabel": "책임 확인",
+      "next": [
+        "방법 선택"
+      ],
+      "role": "수호자 실제 선택의 ADD_JOB_SELECTION exactly once; 성공 checkpoint",
+      "newStableId": null
+    },
+    {
+      "reviewLabel": "방법 선택",
+      "next": [
+        "구역 기준 실행",
+        "이동 접점 실행"
+      ],
+      "role": "동등한 두 방법; 승인 축/Side/Operation을 받을 때만 Style 기록",
+      "newStableId": null
+    },
+    {
+      "reviewLabel": "구역 기준 실행",
+      "next": [
+        "수호자 결과"
+      ],
+      "role": "검토안1 실행; 추가 Job/Trust/Reward/Reveal 없음",
+      "newStableId": null
+    },
+    {
+      "reviewLabel": "이동 접점 실행",
+      "next": [
+        "수호자 결과"
+      ],
+      "role": "검토안2 실행; 추가 Job/Trust/Reward/Reveal 없음",
+      "newStableId": null
+    },
+    {
+      "reviewLabel": "수호자 결과",
+      "next": [
+        "기존 공통 결과·공개"
+      ],
+      "role": "같은 기본 보호상태; Branch 결과/History ID는 승인 뒤 연결",
+      "newStableId": null
+    },
+    {
+      "reviewLabel": "기존 공통 결과·공개",
+      "next": [
+        "기존 완료·저장"
+      ],
+      "role": "현재형 목적지 훼손 공통확인; 범인/의도 미공개",
+      "newStableId": null
+    },
+    {
+      "reviewLabel": "기존 완료·저장",
+      "next": [],
+      "role": "기존 이벤트완료; 동일회차 재개시 재지급금지",
+      "newStableId": null
+    }
+  ],
+  "runtimeReady": false,
+  "runtimeActivated": false,
+  "saveVersion": 16,
+  "remainingGaps": [
+    "OwnerContentReview",
+    "StyleAxisAndSideApproval",
+    "SharedPreflightActorLocalApproval",
+    "StableRegistryBindings",
+    "ApprovedCandidateWhitelistAndNumericPolicy",
+    "ActualExposureLedgerAndEntrySnapshotMigration",
+    "ExistingC05FullSceneRuntimeData",
+    "UnityFiveChoiceAndResumeRegression"
+  ],
+  "workflow": {
+    "stage": "W5.5",
+    "completedStages": 5,
+    "totalStages": 13,
+    "percent": 38.46
+  }
+}

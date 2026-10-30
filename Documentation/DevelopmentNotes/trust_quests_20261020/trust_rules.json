@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-20",
+  "authority": "이 대화의 최신 사용자 설명",
+  "confirmed": {
+    "trust_tiers": 3,
+    "affinity_thresholds": [30, 60, 90],
+    "threshold_comparison": ">=",
+    "trust_reward": "해당 단계 의뢰를 완수하여 신뢰 별 획득",
+    "later_quest_visible_only_after_previous_completion": true,
+    "quest_delivery_location": "의뢰 메뉴",
+    "quest_execution": "활동계획에 편성하여 실제 수행",
+    "affinity_sources": ["방문", "일하기", "배우기", "코어이벤트", "계절이벤트", "생일이벤트", "귀환이벤트", "그 밖의 모든 NPC 상호작용"],
+    "affinity_participants": "모든 사건에서 함께 있는 NPC 각각",
+    "affinity_feedback_timing": "대화·온보딩·해당 콘텐츠가 끝난 직후, 다음 계획·가이드로 넘어가기 전 팝업",
+    "onboarding_example": "이드로와 친밀도가 올랐습니다.",
+    "first_trust_quest_guide_required": true,
+    "affinity_gain_amounts": "미정: 상황별 차등 여부와 정확한 수치는 별도 설계"
+  },
+  "operational_proposals": {
+    "affinity_is_not_consumed_on_delivery": true,
+    "check_threshold_after_affinity_change_and_previous_completion": true,
+    "already_95_example": "첫 의뢰만 표시. 첫 완료 직후 둘째, 둘째 완료 직후 셋째 도착. 친밀도를 다시 쌓거나 임계값을 재통과할 필요 없음.",
+    "first_guide_scope": "전역 최초 1회, 실제 최초 도착 NPC에 맞춤. 다른 NPC는 도착 알림으로 안내",
+    "multiple_npc_popup": "함께 있는 NPC 각각 반영하고 한 장면의 팝업은 명단으로 묶어 표시할 수 있음",
+    "quest_card_fields": ["의뢰인", "부탁의 이유", "할 일", "실제 완료 조건", "활동계획 편성", "완수 시 얻는 신뢰 별"],
+    "no_auto_completion": "도착·열람·계획 편성은 완료가 아님",
+    "completion_definition": "요청한 일을 수행하고 필요한 인계·보고를 마쳐 요청의 핵심 책임이 확인된 상태",
+    "stat_role": "해결 방법과 과정의 차이를 만들되 낮은 스탯만으로 유일한 신뢰 경로를 영구 봉쇄하지 않는 방향",
+    "existing_script_mapping": "기존 EV0 후보→30 첫 의뢰 / EV1 수록 사건→60 둘째 / EV2 수록 사건→90 셋째",
+    "legacy_stage_mapping": "기존 Stage0~3 대사 체계와 신뢰 별3단계를 자동으로 동일시하지 않고 대응표 별도 작성",
+    "repeat_rewards": "같은 완료의 별·친밀·XP를 장면 재생이나 메뉴 재진입으로 중복 지급하지 않음"
+  },
+  "unresolved": [
+    "상호작용별 친밀도 증가량과 상황별 차등",
+    "반복 상호작용의 증가량 조정 여부: 현재 모든 상호작용 상승 원칙 유지",
+    "각 의뢰의 실제 활동칸 수·기력·피로·금전·XP",
+    "실패·연기·취소·재도전 처리",
+    "신뢰 단계별 구체적 생활·배우기·자료·장비 해금",
+    "현재 정본의 친밀도 상한·감소 규칙과의 대조: 이번 설명에 없는 새 정책을 추가하지 않음",
+    "기존 관계 Stage와 신뢰 별의 표시·대사 대응"
+  ],
+  "growth_budget_note": "신뢰사건이 의뢰이므로 기존 활동 의뢰XP와 별도 NPC관계사건XP의 중복 여부를 대조해야 한다. 이번 신뢰 초안은 친밀·XP·Gold 보상을 새로 확정하거나 이전 총예산에 추가하지 않는다.",
+  "implementation_status": "기획 기록. Unity 변경 없음."
+}

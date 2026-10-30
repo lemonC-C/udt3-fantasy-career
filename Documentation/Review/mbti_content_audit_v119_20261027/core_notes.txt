@@ -1,0 +1,72 @@
+v119 Core/MBTI 연결 현황 — 검토만, 게임 수정 없음
+
+현재 C01 v3: 책임 선택4 + 분기별 J/P선택8 + 능력 gate3의 수행/계속6 = 18옵션(선택그룹8).
+1회 플레이는 책임1회 + 방법1회 + 조건에 따라 능력0~2회로2~4개 그룹을 선택한다.
+책임직업4종은 제작자/수호자/교역가/전달자다. 성격과 직업은 별도 축이다.
+네 책임분기의 방법 선택은 전부 JP축이다. 이 이벤트가 끝나면 그중1개 StyleObservation만 기록되어 엔딩에 J+2 또는P+2를 공급한다.
+gate는 재주16,재주28,체력16이다. 능력/잠금/최적화에 따른 옵션이므로 추가MBTI0점을 권고한다.
+
+장편 자료와 현재 데모 구분
+04_InGame.unity는CoreEventCatalog_Full18와LifeCoreSchedule_Full18를연결한다.
+새 C01진입은C01ContentVersionResolver가SequentialV3로대체하며기존저장은그정의를유지한다.
+C02~C18의개별Phase7자료와고정/시드후보일정은존재하나현재데모는C01후첫전투7턴에서엔딩으로가므로도달하지않는다.
+18개콘텐츠의최신원고최종검수완료로확대해석하지않는다.
+
+기존 엔딩 추론
+생활 규칙은질문당한번과NPC×축cap2,Core StyleState에는coreWeight2를합산한다.
+코어선택을생활표에재등록하면이중가산이된다. 이전'생활선택지표에서코어제외'와'엔딩에서코어를배제'를구분해야한다.
+StyleState자체관찰가중치1이며fitness3은엔딩2점계산에곱해지지않는다.
+동점/미관측은?,한쪽1점만있어도현재는글자가출력된다.관찰개수최소치/확신도/백분율은없다.
+직업은JobEvidenceState의최빈책임직업이다.동률은직업가능성표시대신유보문구다.
+
+데모 마지막 전투
+실행/통찰/연결을선택하고기억카드로강화한뒤결정한다.진행/기록열람은0점이다.
+싸운다/도망친다/턴도주는탐방전투전용이며현재데모마지막전투에는없다.
+적의7행동은플레이어선택이아니며성향이나의뢰획득기록으로수집하지않는다.
+
+증거와개별선택문구전체는core_inventory.json에있다.이는선택지발췌목록이며승인원고전문대체가아니다。
+
+COUNTS {"current_demo_core_options": 18, "current_demo_core_choice_groups": 8, "current_demo_responsibility_options": 4, "current_demo_style_options": 8, "current_demo_gate_options": 6, "per_run_decision_groups_minimum": 2, "per_run_decision_groups_maximum": 4, "scheduled_catalog_events": 18, "scheduled_catalog_options": 314, "effective_catalog_options_with_current_c01": 314, "battle_player_controls": 11, "battle_enemy_actions_nonchoices": 7}
+NONZERO LIFE {"E": 3, "I": 4, "N": 1, "J": 1, "F": 1}
+현재 새 데모 회차의 편향: 생활 유득점 선택지는 E3/I4/N1/J1/F1, S/T/P는0이다. 새 C01V3는JP만공급하므로 새회차데모의현재규칙으로S와T는도출할수없다. 구형Core이력이남아있는저장은별도다.
+EFFECTIVE FULL18 AXIS SETS {"AXIS_JP": 20, "AXIS_TF": 19, "AXIS_EI": 16, "AXIS_SN": 17}
+
+현재 C01 v3 선택지 전체(분기 전체 목록이며 1회 플레이 선택 수 아님)
+CHO_C01_V3_RESP_A | responsibility_job | 막힌 물길을 뚫는다 | 기존성향: 0
+CHO_C01_V3_RESP_B | responsibility_job | 무너지는 길을 받친다 | 기존성향: 0
+CHO_C01_V3_RESP_C | responsibility_job | 필요한 짐을 나눠 보낸다 | 기존성향: 0
+CHO_C01_V3_RESP_D | responsibility_job | 들어오는 수레에 길을 알린다 | 기존성향: 0
+CHO_C01_V3_A_J | mbti_method | 풀 순서를 정해 차례로 손본다 | 기존성향: J
+CHO_C01_V3_A_P | mbti_method | 한 곳을 풀고 물을 보며 이어간다 | 기존성향: P
+CHO_C01_V3_B_J | mbti_method | 받칠 범위를 정해 차례로 놓는다 | 기존성향: J
+CHO_C01_V3_B_P | mbti_method | 한 곳을 받치고 상태를 보며 잇는다 | 기존성향: P
+CHO_C01_V3_C_J | mbti_method | 보낼 묶음과 순서를 먼저 정한다 | 기존성향: J
+CHO_C01_V3_C_P | mbti_method | 첫 묶음을 보내고 다음 것을 맞춘다 | 기존성향: P
+CHO_C01_V3_D_J | mbti_method | 알릴 순서와 대기 자리를 정한다 | 기존성향: J
+CHO_C01_V3_D_P | mbti_method | 첫 수레를 세우고 자리부터 맞춘다 | 기존성향: P
+GATE_C01_V3_A_BASIC:TAKE | stat_basic | [재주16] 지렛대로 굵은 가지를 빼낸다. | 기존성향: 0
+GATE_C01_V3_A_BASIC:CONTINUE | stat_basic | 남은 가지에 표시를 남기고 마무리한다. | 기존성향: 0
+GATE_C01_V3_A_DEEP:TAKE | stat_deep | [재주28] 기존 핀과 가이드를 맞춘다. | 기존성향: 0
+GATE_C01_V3_A_DEEP:CONTINUE | stat_deep | 가지가 빠졌으니 여기서 마무리한다. | 기존성향: 0
+GATE_C01_V3_B_BASIC:TAKE | stat_basic | [체력16] 들돌을 옮겨 밑부분을 더 받친다. | 기존성향: 0
+GATE_C01_V3_B_BASIC:CONTINUE | stat_basic | 받침과 표시를 두고 마무리한다. | 기존성향: 0
+
+장편 카탈로그 연결 정의 목록(현재 데모 도달은 C01뿐)
+EV_CORE_C01 | 물이 넘친 날 | 옵션 18 | nodes 34 | demo_current_c01_v3
+EV_CORE_C02 | 내 이름을 걸고 | 옵션 16 | nodes 41 | full18_catalog_schedule_connected_beyond_current_demo_end
+EV_CORE_C03 | 빠진 노래 | 옵션 16 | nodes 35 | full18_catalog_schedule_connected_beyond_current_demo_end
+EV_CORE_C04 | 첫눈의 손님 | 옵션 14 | nodes 32 | full18_catalog_schedule_connected_beyond_current_demo_end
+EV_CORE_C05 | 없어진 목적지 | 옵션 18 | nodes 38 | full18_catalog_schedule_connected_beyond_current_demo_end
+EV_CORE_C06 | 버려진 원정 쉼터 | 옵션 20 | nodes 43 | full18_catalog_schedule_connected_beyond_current_demo_end
+EV_CORE_C07 | 꺼진 이름 | 옵션 18 | nodes 38 | full18_catalog_schedule_connected_beyond_current_demo_end
+EV_CORE_C08 | 전해지지 못한 편지 | 옵션 18 | nodes 38 | full18_catalog_schedule_connected_beyond_current_demo_end
+EV_CORE_C09 | 옛 원정대원 하타 | 옵션 18 | nodes 38 | full18_catalog_schedule_connected_beyond_current_demo_end
+EV_CORE_C10 | 벼랑 아래의 야영지 | 옵션 20 | nodes 41 | full18_catalog_schedule_connected_beyond_current_demo_end
+EV_CORE_C11 | 한 사람 몫의 식량 | 옵션 20 | nodes 41 | full18_catalog_schedule_connected_beyond_current_demo_end
+EV_CORE_C12 | 마지막에 남은 사람 | 옵션 20 | nodes 41 | full18_catalog_schedule_connected_beyond_current_demo_end
+EV_CORE_C13 | 이름 없는 길지기 | 옵션 20 | nodes 41 | full18_catalog_schedule_connected_beyond_current_demo_end
+EV_CORE_C14 | 없어져야 할 기록 | 옵션 20 | nodes 41 | full18_catalog_schedule_connected_beyond_current_demo_end
+EV_CORE_C15 | 죽은 사람의 목격담 | 옵션 14 | nodes 32 | full18_catalog_schedule_connected_beyond_current_demo_end
+EV_CORE_C16 | 두 개의 역사 | 옵션 16 | nodes 35 | full18_catalog_schedule_connected_beyond_current_demo_end
+EV_CORE_C17 | 누가 책임질 건데? | 옵션 16 | nodes 35 | full18_catalog_schedule_connected_beyond_current_demo_end
+EV_CORE_C18 | 내 이름을 지키는 법 | 옵션 12 | nodes 29 | full18_catalog_schedule_connected_beyond_current_demo_end

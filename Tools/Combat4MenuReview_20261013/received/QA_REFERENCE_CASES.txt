@@ -1,0 +1,29 @@
+UDT3 T01 four-menu UI / QA v0.6 REVIEW
+
+A. Start with 0 equipped cards, base E/I/C 1/1/1
+   -> action cards: 실행1 / 통찰1 / 연결1 / 기억카드(0장)
+   -> memory view: empty, boost button disabled
+   -> execute action selected: [결정] enabled -> turn proceeds once, no card consumption
+
+B. Start with one memory card (1/1/1), base E/I/C 1/1/1
+   -> memory -> select -> [이 기억으로 강화] -> return to actions
+   -> displayed values become E/I/C 2/2/2
+   -> action choose 통찰 -> [결정] -> decision axis Insight, base=1, boost=1, response=2
+   -> one combat turn recorded, card unavailable for remaining 6 turns
+
+C. Select 연결 first; open memory; boost a card (1/0/2)
+   -> 선택했던 연결 유지; after boost display E2/I1/C3 when base1/1/1
+   -> user may change selected axis to 실행 before [결정]
+   -> chosen response is E2 (not C3)
+
+D. Boost only, no [결정]
+   -> turn number, enemy momentum, player composure, history MUST remain unchanged
+   -> actual spend atomic when [결정] resolves turn
+
+E. After turn is finalized, no second [결정] and no second [이 기억으로 강화]; after '다음 턴', bonus reset to zero
+
+F. Eight equipped cards show using ORIGINAL T01 hand layout, 0 cards show empty state. Zero to eight counts accepted. Spent cards disabled.
+
+G. Existing enemy 3-vector never exposed mid-combat; threat is visible. Seven-turn result, enemy acts, history and post-combat reveal are preserved. Ensure old result templates do not display an absent {card} name on cardless turns.
+
+H. Extra gameplay rule REVIEW: player chooses one action axis. Which enemy axis to compare when the selected axis differs from the enemy hidden acting axis is a meaningful new rule, not an approved v05 fixture. No extra hit/miss mechanic by default.

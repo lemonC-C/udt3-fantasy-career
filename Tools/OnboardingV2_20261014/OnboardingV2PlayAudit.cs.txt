@@ -1,0 +1,66 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UDT3.DebugTools;
+using UDT3.UI;
+using UDT3.Core;
+namespace UDT3.EditorTools {
+[InitializeOnLoad] public static class OnboardingV2PlayAudit {
+ const string K="UDT3.OnboardV2Audit";static HalfMonthPlanPlayTest life;static int route;static int phase;static double started;static string effects;
+ static OnboardingV2PlayAudit(){if(SessionState.GetBool(K,false))EditorApplication.update+=Tick;}
+ static void Check(bool b,string s){if(!b)throw new Exception(s);}
+ static object Get(object o,string n)=>o.GetType().GetField(n,BindingFlags.NonPublic|BindingFlags.Instance).GetValue(o);
+ static void Set(object o,string n,object v)=>o.GetType().GetField(n,BindingFlags.NonPublic|BindingFlags.Instance).SetValue(o,v);
+ static string Effects()=>JsonUtility.ToJson(life.Player)+JsonUtility.ToJson(life.Progression.CaptureState())+JsonUtility.ToJson(life.LifeRunState.RelationStates)+JsonUtility.ToJson(life.LifeRunState.RoutineDialogue)+JsonUtility.ToJson(life.LifeRunState.JobEvidenceState);
+ public static void Execute(){
+  Check(Application.companyName=="UDT3_PrologueAudit","Clone only");
+  var scene=EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life),OpenSceneMode.Single);
+  var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();flow.enabled=false;
+  foreach(var view in flow.GetComponentsInChildren<LifeSceneView>(true))view.enabled=false;
+  var clone=UnityEngine.Object.Instantiate(flow.lifeTemplate,flow.lifeTemplate.transform.parent);clone.name="OnboardV2AuditHost";
+  var so=new SerializedObject(clone);so.FindProperty("lifeSaveFileName").stringValue="onboard_v2_"+Guid.NewGuid().ToString("N")+".json";so.FindProperty("persistLifeProgress").boolValue=true;so.ApplyModifiedPropertiesWithoutUndo();
+  clone.ConfigureFlowOnboarding();Check(clone.ConfigureInitialIdentity("온보딩 검수",3,5),"Identity");clone.gameObject.SetActive(true);
+  EditorSceneManager.SaveScene(scene,"Assets/_UDT3/Scenes/OnboardV2Audit.unity");EditorSceneManager.playModeStartScene=null;
+  var game=EditorWindow.GetWindow(typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView"));game.Show();game.Focus();SessionState.SetBool(K,true);EditorApplication.update+=Tick;EditorApplication.EnterPlaymode();
+ }
+ static void Reload(){var old=life;old.gameObject.SetActive(false);life=UnityEngine.Object.Instantiate(old,old.transform.parent);life.name="OnboardV2AuditHost";life.gameObject.SetActive(true);UnityEngine.Object.Destroy(old.gameObject);Check(!life.IsSaveBlocked,"Disk reload blocked");}
+ static void Tick(){if(!EditorApplication.isPlaying)return;try{EditorApplication.QueuePlayerLoopUpdate();var game=EditorWindow.GetWindow(typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView"));game.Focus();game.Repaint();Application.runInBackground=true;
+  if(life==null){life=UnityEngine.Object.FindObjectsByType<HalfMonthPlanPlayTest>(FindObjectsInactive.Include,FindObjectsSortMode.None).First(x=>x.name=="OnboardV2AuditHost");started=EditorApplication.timeSinceStartup;}
+  Check(EditorApplication.timeSinceStartup-started<180,"Timeout route="+route+" phase="+phase+" node="+life.ChiefOnboardingNodeId+" transition="+life.IsDialogueSceneTransitioning);
+  if(phase==0){
+   var so=new SerializedObject(life);so.FindProperty("lifeSaveFileName").stringValue="onboard_v2_route_"+route+"_"+Guid.NewGuid().ToString("N")+".json";so.ApplyModifiedPropertiesWithoutUndo();life.ResetPlan();
+   Check(life.IsChiefOnboardingPending&&life.OpenChiefOnboardingVisitPicker()&&life.StartChiefOnboarding(),"Start");effects=Effects();phase=1;return;
+  }
+  if(phase==1){
+   var playback=life.GetComponents<CommonDialoguePlayback>().FirstOrDefault(x=>x.Active);
+   if(playback!=null&&playback.Active){Set(playback.Presentation,"visible",100000f);playback.Presentation.Advance();return;}
+   if(life.IsChiefOnboardingPending){
+    if(life.IsChiefOnboardingChoosing){if(!life.IsChoicePopupReady)return;Check(life.ChooseChiefOnboarding(life.ChiefOnboardingNodeId=="FIRST"?route/2:route%2),"Choice");}
+    else if(!life.IsDialogueSceneTransitioning){typeof(HalfMonthPlanPlayTest).GetMethod("SyncVisitTextReveal",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(life,null);Set(life,"revealCount",100000f);life.AdvanceChiefOnboarding();}
+    return;
+   }
+   if(life.IsDialogueSceneTransitioning)return;
+   Check(Effects()==effects,"Onboarding changed resources/plan/rewards");
+   Check(life.IsChiefFirstGuidePopupOpen&&life.CurrentScreen==PlanScreen.ActivityKinds,"Popup missing after exit");
+   Check(life.ChiefFirstGuideModeId==(route%2==0?"VISIT":"TRAIN_SELF"),"Wrong guide");
+   Check(!life.OpenSchedule()&&!life.SelectSlot(0)&&!life.SelectMode("REST_HOME")&&!life.CancelSchedule()&&!life.ReturnHome()&&!life.ConfirmPlan(),"Popup input bypass");
+   Reload();Check(life.IsChiefFirstGuidePopupOpen&&life.CurrentScreen==PlanScreen.ActivityKinds,"Unacked resume");
+   Check(life.AcknowledgeChiefFirstGuide(),"Ack");Reload();Check(!life.IsChiefFirstGuidePopupOpen&&life.IsChiefFirstGuidePending,"Ack resume");
+   Check(!life.ChooseActivityKind(route%2==0?"TRAIN_SELF":"VISIT"),"Other menu bypass");
+   Check(life.ChooseActivityKind(life.ChiefFirstGuideModeId),"Target menu");
+   Check(!life.IsChiefFirstGuidePending&&life.IsActivityPopupOpen,"Completion missing");Check(Effects()==effects,"Guide changed resources/plan");
+   Check(!life.LifeRunState.MemoryState.ContainsGlobalTag("TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED"),"Onboarding credited routine");
+   if(route%2==1)Check(life.LifeRunState.MemoryState.ContainsGlobalTag(HalfMonthPlanPlayTest.ChiefSelfPreparationTag)&&!life.LifeRunState.MemoryState.ContainsGlobalTag("TAG_FLOW_CHIEF_ONBOARDING_SECOND_2"),"New self rewrote legacy");
+   Reload();Check(!life.IsChiefFirstGuidePending&&life.OpenSchedule(),"Completed resume");
+   life.LifeRunState.MemoryState.SetGlobalTag(new StableId(HalfMonthPlanPlayTest.ChiefOnboardingV2CompleteTag),false,out _);
+   life.LifeRunState.MemoryState.SetGlobalTag(new StableId("TAG_FLOW_CHIEF_ONBOARDING_SECOND_3"),true,out _);Check(life.SaveLifeProgress("AUDIT_LEGACY"),"Legacy save");Reload();
+   Check(!life.IsChiefFirstGuidePending&&life.OpenSchedule()&&life.LifeRunState.MemoryState.ContainsGlobalTag("TAG_FLOW_CHIEF_ONBOARDING_SECOND_3"),"Legacy history relocked");
+   Debug.Log("ONBOARD V2 ROUTE PASS "+route);route++;phase=0;
+   if(route==6){SessionState.SetBool(K,false);Debug.Log("ONBOARD V2 PLAY PASS | 6 Routes | Actual shared UI | Guide locks | Ack/Completed disk reload | Legacy history | No costs/rewards | Save18");EditorApplication.Exit(0);}
+  }
+ }catch(Exception e){SessionState.SetBool(K,false);Debug.LogException(e);EditorApplication.Exit(1);}}
+}}

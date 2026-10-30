@@ -1,0 +1,2551 @@
+{
+  "eventId": {
+    "value": "EV_CORE_C03"
+  },
+  "coreOrder": 3,
+  "displayName": "빠진 노래",
+  "contentSchemaVersion": 2,
+  "contentVersion": 1,
+  "locationId": {
+    "value": "LOC_PLAZA_CHOIR_PRACTICE"
+  },
+  "openingNodeId": {
+    "value": "N_C03_OPEN"
+  },
+  "nodes": [
+    {
+      "nodeId": {
+        "value": "N_C03_OPEN"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C03_RESP"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_RESP"
+      },
+      "nodeType": {
+        "value": "RESPONSIBILITY_CHOICE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": "SET_C03_RESP"
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_COMMON_RESULT"
+      },
+      "nodeType": {
+        "value": "RECONVERGE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C03_REVEAL"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_REVEAL"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C03_COMPLETE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_COMPLETE"
+      },
+      "nodeType": {
+        "value": "COMPLETE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_BARD_ENTER"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C03_BARD_ADD_JOB"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C03_BARD_ANCHOR"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_BARD_ANCHOR"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C03_BARD_STYLE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_BARD_STYLE"
+      },
+      "nodeType": {
+        "value": "STYLE_CHOICE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": "SET_C03_BARD_STYLE_SN"
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_BARD_EXECUTE_S"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C03_BARD_STYLE_S"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C03_BARD_BASIC_GATE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_BARD_EXECUTE_N"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C03_BARD_STYLE_N"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C03_BARD_BASIC_GATE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_BARD_RESULT_BASE"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C03_COMMON_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_BARD_RESULT_BASIC"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C03_COMMON_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_BARD_BASIC_GATE"
+      },
+      "nodeType": {
+        "value": "STAT_GATE_BASIC"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [
+        {
+          "value": "GATE_C03_BARD_BASIC"
+        }
+      ],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_BARD_BASIC_ACTION"
+      },
+      "nodeType": {
+        "value": "STAT_ACTION_BASIC"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C03_BARD_RESULT_BASIC"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_MESSENGER_ENTER"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C03_MESSENGER_ADD_JOB"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C03_MESSENGER_ANCHOR"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_MESSENGER_ANCHOR"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C03_MESSENGER_STYLE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_MESSENGER_STYLE"
+      },
+      "nodeType": {
+        "value": "STYLE_CHOICE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": "SET_C03_MESSENGER_STYLE_SN"
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_MESSENGER_EXECUTE_S"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C03_MESSENGER_STYLE_S"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C03_MESSENGER_BASIC_GATE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_MESSENGER_EXECUTE_N"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C03_MESSENGER_STYLE_N"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C03_MESSENGER_BASIC_GATE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_MESSENGER_RESULT_BASE"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C03_COMMON_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_MESSENGER_RESULT_BASIC"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C03_COMMON_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_MESSENGER_BASIC_GATE"
+      },
+      "nodeType": {
+        "value": "STAT_GATE_BASIC"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [
+        {
+          "value": "GATE_C03_MESSENGER_BASIC"
+        }
+      ],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_MESSENGER_BASIC_ACTION"
+      },
+      "nodeType": {
+        "value": "STAT_ACTION_BASIC"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C03_MESSENGER_RESULT_BASIC"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_LEADER_ENTER"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C03_LEADER_ADD_JOB"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C03_LEADER_ANCHOR"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_LEADER_ANCHOR"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C03_LEADER_STYLE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_LEADER_STYLE"
+      },
+      "nodeType": {
+        "value": "STYLE_CHOICE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": "SET_C03_LEADER_STYLE_EI"
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_LEADER_EXECUTE_E"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C03_LEADER_STYLE_E"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C03_LEADER_RESULT_BASE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_LEADER_EXECUTE_I"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C03_LEADER_STYLE_I"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C03_LEADER_RESULT_BASE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_LEADER_RESULT_BASE"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C03_COMMON_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_ALCHEMIST_ENTER"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C03_ALCHEMIST_ADD_JOB"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C03_ALCHEMIST_ANCHOR"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_ALCHEMIST_ANCHOR"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C03_ALCHEMIST_STYLE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_ALCHEMIST_STYLE"
+      },
+      "nodeType": {
+        "value": "STYLE_CHOICE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": "SET_C03_ALCHEMIST_STYLE_EI"
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_ALCHEMIST_EXECUTE_E"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C03_ALCHEMIST_STYLE_E"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C03_ALCHEMIST_RESULT_BASE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_ALCHEMIST_EXECUTE_I"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C03_ALCHEMIST_STYLE_I"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C03_ALCHEMIST_RESULT_BASE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C03_ALCHEMIST_RESULT_BASE"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C03_COMMON_RESULT"
+      }
+    }
+  ],
+  "responsibilityChoiceSets": [
+    {
+      "choiceSetId": {
+        "value": "SET_C03_RESP"
+      },
+      "options": [
+        {
+          "choiceId": {
+            "value": "CHO_C03_RESP_BARD"
+          },
+          "branchId": "BARD",
+          "displayTextKey": {
+            "value": ""
+          },
+          "jobId": {
+            "value": "JOB_BARD"
+          },
+          "nextNodeId": {
+            "value": "N_C03_BARD_ENTER"
+          }
+        },
+        {
+          "choiceId": {
+            "value": "CHO_C03_RESP_MESSENGER"
+          },
+          "branchId": "MESSENGER",
+          "displayTextKey": {
+            "value": ""
+          },
+          "jobId": {
+            "value": "JOB_MESSENGER"
+          },
+          "nextNodeId": {
+            "value": "N_C03_MESSENGER_ENTER"
+          }
+        },
+        {
+          "choiceId": {
+            "value": "CHO_C03_RESP_LEADER"
+          },
+          "branchId": "LEADER",
+          "displayTextKey": {
+            "value": ""
+          },
+          "jobId": {
+            "value": "JOB_LEADER"
+          },
+          "nextNodeId": {
+            "value": "N_C03_LEADER_ENTER"
+          }
+        },
+        {
+          "choiceId": {
+            "value": "CHO_C03_RESP_ALCHEMIST"
+          },
+          "branchId": "ALCHEMIST",
+          "displayTextKey": {
+            "value": ""
+          },
+          "jobId": {
+            "value": "JOB_ALCHEMIST"
+          },
+          "nextNodeId": {
+            "value": "N_C03_ALCHEMIST_ENTER"
+          }
+        }
+      ]
+    }
+  ],
+  "styleChoiceSets": [
+    {
+      "choiceSetId": {
+        "value": "SET_C03_BARD_STYLE_SN"
+      },
+      "branchId": "BARD",
+      "axis": {
+        "value": "AXIS_SN"
+      },
+      "fitness": 3,
+      "optionLeft": {
+        "choiceId": {
+          "value": "CHO_C03_BARD_STYLE_S"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_S"
+        },
+        "nextNodeId": {
+          "value": "N_C03_BARD_EXECUTE_S"
+        }
+      },
+      "optionRight": {
+        "choiceId": {
+          "value": "CHO_C03_BARD_STYLE_N"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_N"
+        },
+        "nextNodeId": {
+          "value": "N_C03_BARD_EXECUTE_N"
+        }
+      }
+    },
+    {
+      "choiceSetId": {
+        "value": "SET_C03_MESSENGER_STYLE_SN"
+      },
+      "branchId": "MESSENGER",
+      "axis": {
+        "value": "AXIS_SN"
+      },
+      "fitness": 3,
+      "optionLeft": {
+        "choiceId": {
+          "value": "CHO_C03_MESSENGER_STYLE_S"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_S"
+        },
+        "nextNodeId": {
+          "value": "N_C03_MESSENGER_EXECUTE_S"
+        }
+      },
+      "optionRight": {
+        "choiceId": {
+          "value": "CHO_C03_MESSENGER_STYLE_N"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_N"
+        },
+        "nextNodeId": {
+          "value": "N_C03_MESSENGER_EXECUTE_N"
+        }
+      }
+    },
+    {
+      "choiceSetId": {
+        "value": "SET_C03_LEADER_STYLE_EI"
+      },
+      "branchId": "LEADER",
+      "axis": {
+        "value": "AXIS_EI"
+      },
+      "fitness": 3,
+      "optionLeft": {
+        "choiceId": {
+          "value": "CHO_C03_LEADER_STYLE_E"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_E"
+        },
+        "nextNodeId": {
+          "value": "N_C03_LEADER_EXECUTE_E"
+        }
+      },
+      "optionRight": {
+        "choiceId": {
+          "value": "CHO_C03_LEADER_STYLE_I"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_I"
+        },
+        "nextNodeId": {
+          "value": "N_C03_LEADER_EXECUTE_I"
+        }
+      }
+    },
+    {
+      "choiceSetId": {
+        "value": "SET_C03_ALCHEMIST_STYLE_EI"
+      },
+      "branchId": "ALCHEMIST",
+      "axis": {
+        "value": "AXIS_EI"
+      },
+      "fitness": 3,
+      "optionLeft": {
+        "choiceId": {
+          "value": "CHO_C03_ALCHEMIST_STYLE_E"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_E"
+        },
+        "nextNodeId": {
+          "value": "N_C03_ALCHEMIST_EXECUTE_E"
+        }
+      },
+      "optionRight": {
+        "choiceId": {
+          "value": "CHO_C03_ALCHEMIST_STYLE_I"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_I"
+        },
+        "nextNodeId": {
+          "value": "N_C03_ALCHEMIST_EXECUTE_I"
+        }
+      }
+    }
+  ],
+  "statGates": [
+    {
+      "gateId": {
+        "value": "GATE_C03_BARD_BASIC"
+      },
+      "stage": {
+        "value": "BASIC"
+      },
+      "statId": {
+        "value": "STAT_CREATIVITY"
+      },
+      "requiredValue": 16,
+      "displayWhenLocked": true,
+      "publicRequirementTextKey": {
+        "value": ""
+      },
+      "enabledNextNodeId": {
+        "value": "N_C03_BARD_BASIC_ACTION"
+      },
+      "lockedNextNodeId": {
+        "value": "N_C03_BARD_RESULT_BASE"
+      }
+    },
+    {
+      "gateId": {
+        "value": "GATE_C03_MESSENGER_BASIC"
+      },
+      "stage": {
+        "value": "BASIC"
+      },
+      "statId": {
+        "value": "STAT_KNOWLEDGE"
+      },
+      "requiredValue": 16,
+      "displayWhenLocked": true,
+      "publicRequirementTextKey": {
+        "value": ""
+      },
+      "enabledNextNodeId": {
+        "value": "N_C03_MESSENGER_BASIC_ACTION"
+      },
+      "lockedNextNodeId": {
+        "value": "N_C03_MESSENGER_RESULT_BASE"
+      }
+    }
+  ],
+  "resultOperations": [
+    {
+      "operationId": {
+        "value": "OP_C03_BARD_ADD_JOB"
+      },
+      "type": {
+        "value": "ADD_JOB_SELECTION"
+      },
+      "key": {
+        "value": "JOB_BARD"
+      },
+      "value": "",
+      "sourceEventId": {
+        "value": "EV_CORE_C03"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C03_RESP_BARD"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C03_BARD_STYLE_S"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_SN"
+      },
+      "value": "STYLE_S",
+      "sourceEventId": {
+        "value": "EV_CORE_C03"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C03_BARD_STYLE_S"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C03_BARD_STYLE_N"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_SN"
+      },
+      "value": "STYLE_N",
+      "sourceEventId": {
+        "value": "EV_CORE_C03"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C03_BARD_STYLE_N"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C03_MESSENGER_ADD_JOB"
+      },
+      "type": {
+        "value": "ADD_JOB_SELECTION"
+      },
+      "key": {
+        "value": "JOB_MESSENGER"
+      },
+      "value": "",
+      "sourceEventId": {
+        "value": "EV_CORE_C03"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C03_RESP_MESSENGER"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C03_MESSENGER_STYLE_S"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_SN"
+      },
+      "value": "STYLE_S",
+      "sourceEventId": {
+        "value": "EV_CORE_C03"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C03_MESSENGER_STYLE_S"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C03_MESSENGER_STYLE_N"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_SN"
+      },
+      "value": "STYLE_N",
+      "sourceEventId": {
+        "value": "EV_CORE_C03"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C03_MESSENGER_STYLE_N"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C03_LEADER_ADD_JOB"
+      },
+      "type": {
+        "value": "ADD_JOB_SELECTION"
+      },
+      "key": {
+        "value": "JOB_LEADER"
+      },
+      "value": "",
+      "sourceEventId": {
+        "value": "EV_CORE_C03"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C03_RESP_LEADER"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C03_LEADER_STYLE_E"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_EI"
+      },
+      "value": "STYLE_E",
+      "sourceEventId": {
+        "value": "EV_CORE_C03"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C03_LEADER_STYLE_E"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C03_LEADER_STYLE_I"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_EI"
+      },
+      "value": "STYLE_I",
+      "sourceEventId": {
+        "value": "EV_CORE_C03"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C03_LEADER_STYLE_I"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C03_ALCHEMIST_ADD_JOB"
+      },
+      "type": {
+        "value": "ADD_JOB_SELECTION"
+      },
+      "key": {
+        "value": "JOB_ALCHEMIST"
+      },
+      "value": "",
+      "sourceEventId": {
+        "value": "EV_CORE_C03"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C03_RESP_ALCHEMIST"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C03_ALCHEMIST_STYLE_E"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_EI"
+      },
+      "value": "STYLE_E",
+      "sourceEventId": {
+        "value": "EV_CORE_C03"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C03_ALCHEMIST_STYLE_E"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C03_ALCHEMIST_STYLE_I"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_EI"
+      },
+      "value": "STYLE_I",
+      "sourceEventId": {
+        "value": "EV_CORE_C03"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C03_ALCHEMIST_STYLE_I"
+      }
+    }
+  ],
+  "dialoguePresentationBlocks": [
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C03_OPEN"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "광장 연습 자리. 의자와 악보대가 놓이고 로다가 합창의 시작 신호를 맞춘다. 옛 반주와 현재 부르는 세 절을 맞춰보던 중 한 구간에서 모두가 멈춘다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "단원",
+              "displayRole": "",
+              "text": "여기 다음 가사가 뭐였지?"
+            },
+            {
+              "speakerId": {
+                "value": "NPC_MUSICIAN"
+              },
+              "speakerLabel": "로다",
+              "displayRole": "",
+              "text": "멜로디는 맞아. 그런데 이 절은 사본에도 비어 있어."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "두 단원이 서로 다른 단어를 기억한다고 말한다. 로다는 어느 쪽도 원문이라고 확정하지 않는다."
+            },
+            {
+              "speakerId": {
+                "value": "NPC_MUSICIAN"
+              },
+              "speakerLabel": "로다",
+              "displayRole": "",
+              "text": "아는 척하면서 채우진 말자. 공연은 이어가야 하고, 남은 건 남은 대로 제대로 남겨야 해."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "새 연습지에 음표를 옮기는 과정에서 평소 잉크가 물 한 방울과 젖은 손에 쉽게 번지는 것도 보인다. 옛 악보 사본은 별도 받침 위에 두고 새 액체를 바르지 않는다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "새 가락, 기억 인계, 파트 신호, 새 연습용 시험 잉크의 네 책임이 동시에 남는다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C03_REVEAL"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "모든 Branch가 마지막 연습으로 합류한다. 새 가락·기억 정리·신호·시험 잉크는 빠진 옛 가사의 복원이 아니다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "연습이 끝난 뒤 로다가 옛 악보 가장자리의 희미한 글자 하나를 다시 살핀다."
+            },
+            {
+              "speakerId": {
+                "value": "NPC_MUSICIAN"
+              },
+              "speakerLabel": "로다",
+              "displayRole": "",
+              "text": "여기… ‘길’이라고 읽히네."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "확인되는 것은 ‘길’ 한 글자뿐이다. 원인·범인·실명·익투스는 공개하지 않는다."
+            },
+            {
+              "speakerId": {
+                "value": "NPC_MUSICIAN"
+              },
+              "speakerLabel": "로다",
+              "displayRole": "",
+              "text": "빠진 건 빠진 대로 두자. 오늘 붙인 건 오늘 붙인 거라고 남기면 돼."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "옛 악보의 빈자리는 그대로이고, 오늘의 연습지와 새 창작·기억 기록만 별도로 남는다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C03_BARD_ANCHOR"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "앞뒤 가락을 충분히 듣고 원문이 비어 있다는 사실이 분명해져 새 창작을 시작할 수 있음."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C03_BARD_EXECUTE_S"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 빈 구간 직전 두 마디와 직후 두 마디를 짧게 다시 듣고 손가락으로 박자를 짚는다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "앞쪽 리듬 한 조각 변주 → 뒤쪽 음형 한 조각 변주 → 둘을 이어 짧은 새 간주로 연주."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "로다는 옛 가사 칸을 건드리지 않고 새 간주 부분만 다시 한번 연주해본다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "빠진 절을 복원하지 않은 채 오늘 연습을 이어갈 새 가락이 생긴다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "연습지에 옛 가사와 구분된 ‘오늘 붙인 가락’ 표시가 남는다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C03_BARD_EXECUTE_N"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 앞뒤 가락을 듣고 눈을 감거나 시선을 잠시 떼며 떠오르는 장면의 박자를 몸으로 짚는다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "장면의 움직임을 짧은 음형으로 바꿈 → 앞뒤 가락 사이에 넣어봄 → 어색한 길이만 줄여 다시 연주."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "로다는 “옛 절은 그대로 비워두고, 이건 오늘의 연결로 적자.”는 취지로 구분을 확인한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "빠진 절을 복원하지 않은 채 오늘 연습을 이어갈 새 가락이 생긴다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C03_BARD_BASIC_ACTION"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "새 간주 위에 짧은 두 성부의 무가사 화음을 얹어 전환을 한 단계 더 풍부하게 만든다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C03_MESSENGER_ANCHOR"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "둘 이상의 단원이 서로 다른 기억 조각을 실제로 말함."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C03_MESSENGER_EXECUTE_S"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 메모를 화자별 칸으로 나누고 첫 단원의 단어·음·위치를 그대로 적는다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "두 번째 화자 기록 → 확실/불확실 표시 → 화자 이름과 함께 로다에게 순서대로 전달."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "로다는 각 기록을 섞지 않고 화자별로 확인한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "누가 무엇을 기억했는지가 섞이지 않은 채 정확히 전달된다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "메모에 서로 다른 화자의 기억 조각이 분리되어 남는다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C03_MESSENGER_EXECUTE_N"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 두 메모를 나란히 두고 같은 단어·같은 박자 위치에 같은 표시를 한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "공통 부분 표시 → 서로 다른 부분 분리 → ‘공통 / 다름 / 모름’ 세 구역으로 묶어 로다에게 전달."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "로다는 공통 부분도 ‘복원된 원문’으로 확정하지 않고, 기억이 겹치는 범위로만 받아 적는다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "누가 무엇을 기억했는지가 섞이지 않은 채 정확히 전달된다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C03_MESSENGER_BASIC_ACTION"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "같은 시대 노래의 어휘와 후렴 용례를 대조해 기억 혼입 가능성만 표시한다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C03_LEADER_ANCHOR"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "첫 합주에서 빈 절 전후의 진입 신호가 파트마다 달라 합이 흔들림."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C03_LEADER_EXECUTE_E"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 첫 파트에 신호를 보여준 뒤 바로 옆 파트로 이동해 반응을 확인한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "첫 파트 신호 조정 → 두 번째 파트 진입 반응 확인 → 세 파트가 같은 전환에서 이어지는지 짧게 반복."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "각 파트가 자기 자리에서 알아본 신호를 바로 다시 맞춰본다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "로다가 정한 박자 안에서 파트별 진입 차례가 맞아 합주가 이어진다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "파트별 작은 신호 차이가 현장에서 조정된 흔적이 남는다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C03_LEADER_EXECUTE_I"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 첫 합주를 중간에 끊지 않고 끝까지 지켜본다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "흔들린 두 지점 메모 → 필요한 파트만 따로 확인 → 다음 런스루에서 해당 신호만 수정."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "로다는 전체 흐름이 끊기지 않는지 두 번째 런스루로 확인한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "로다가 정한 박자 안에서 파트별 진입 차례가 맞아 합주가 이어진다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C03_ALCHEMIST_ANCHOR"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "번짐이 재현되고 안전한 시험 재료·도구가 작업대에 갖춰짐."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C03_ALCHEMIST_EXECUTE_E"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 첫 소량 배합을 만들고 연주자 한 명에게 같은 음표를 직접 적어보게 한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "쓰기 느낌·마름 피드백 받음 → 소량 배합 수정 → 같은 종이에 재시험."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "연주자는 “이번 건 손에 묻는 건 덜하네”처럼 사용 상태만 말한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "새 연습용 악보에 써볼 만한 시험 잉크가 하나 정해진다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "시험지에 서로 다른 농도의 두 샘플과 사용 메모가 남는다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C03_ALCHEMIST_EXECUTE_I"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 같은 종이에 두세 소량 배합을 동일한 선으로 긋는다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "번짐 폭 비교 → 마름 시간 비교 → 한 후보를 골라 연주자 실제 필기 테스트."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "연주자는 선택된 한 샘플만 써보고 실사용 가능 여부를 확인한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "새 연습용 악보에 써볼 만한 시험 잉크가 하나 정해진다."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presentationTexts": [
+    {
+      "sourceId": {
+        "value": "CHO_C03_RESP_BARD"
+      },
+      "text": "남아 있는 앞뒤 가락을 살려, 빠진 절을 채우지 않은 채 오늘 연습을 이어갈 새 가락을 만들어야 한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C03_BARD_STYLE_S"
+      },
+      "text": "앞뒤 리듬과 음을 직접 변주해, 비어 있는 구간에 새 가락을 잇는다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C03_BARD_STYLE_N"
+      },
+      "text": "노래가 품은 분위기와 장면을 떠올려, 그 이미지에서 새 가락을 만든다."
+    },
+    {
+      "sourceId": {
+        "value": "GATE_C03_BARD_BASIC"
+      },
+      "text": "창의16 · 새 간주 위에 짧은 두 성부의 무가사 화음을 얹어 전환을 한 단계 더 풍부하게 만든다."
+    },
+    {
+      "sourceId": {
+        "value": "N_C03_BARD_RESULT_BASE"
+      },
+      "text": "지금 상태로 작업을 마무리한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C03_RESP_MESSENGER"
+      },
+      "text": "단원들이 기억하는 가사 조각을 모아, 누가 무엇을 기억했는지 구분해 로다에게 정확히 전해야 한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C03_MESSENGER_STYLE_S"
+      },
+      "text": "각 단원이 직접 기억한 단어·음·구간을 그대로 나눠 적는다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C03_MESSENGER_STYLE_N"
+      },
+      "text": "여러 기억에서 반복되는 부분과 다른 부분을 묶어, 공통 범위가 보이게 정리한다."
+    },
+    {
+      "sourceId": {
+        "value": "GATE_C03_MESSENGER_BASIC"
+      },
+      "text": "지식16 · 같은 시대 노래의 어휘와 후렴 용례를 대조해 기억 혼입 가능성만 표시한다."
+    },
+    {
+      "sourceId": {
+        "value": "N_C03_MESSENGER_RESULT_BASE"
+      },
+      "text": "지금 상태로 작업을 마무리한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C03_RESP_LEADER"
+      },
+      "text": "로다가 정한 박자 안에서 각 파트가 알아볼 신호와 들어올 차례를 맞춰, 빈 절이 있어도 합주가 끊기지 않게 해야 한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C03_LEADER_STYLE_E"
+      },
+      "text": "파트 사이를 오가며 바로 반응을 듣고, 신호와 들어올 차례를 맞춘다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C03_LEADER_STYLE_I"
+      },
+      "text": "한 번의 합주 흐름을 끝까지 본 뒤, 흔들린 지점만 골라 신호와 차례를 맞춘다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C03_RESP_ALCHEMIST"
+      },
+      "text": "물에 쉽게 번지지 않는 잉크를 만들어, 새로 적는 연습용 악보가 오래 읽히도록 해야 한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C03_ALCHEMIST_STYLE_E"
+      },
+      "text": "연주자에게 시험 잉크를 바로 써보게 하고, 사용 반응에 맞춰 배합을 고친다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C03_ALCHEMIST_STYLE_I"
+      },
+      "text": "시험지의 번짐과 마름을 먼저 비교한 뒤, 고른 잉크만 연주자에게 써보게 한다."
+    }
+  ],
+  "completionPayloads": [
+    {
+      "sourceResultNodeId": {
+        "value": "N_C03_BARD_RESULT_BASE"
+      },
+      "resultStateId": {
+        "value": "RES_C03_BARD_BASE"
+      },
+      "statVariantId": {
+        "value": ""
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C03_PATH_GLYPH"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    },
+    {
+      "sourceResultNodeId": {
+        "value": "N_C03_BARD_RESULT_BASIC"
+      },
+      "resultStateId": {
+        "value": "RES_C03_BARD_BASIC"
+      },
+      "statVariantId": {
+        "value": "RES_C03_BARD_BASIC"
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C03_PATH_GLYPH"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    },
+    {
+      "sourceResultNodeId": {
+        "value": "N_C03_MESSENGER_RESULT_BASE"
+      },
+      "resultStateId": {
+        "value": "RES_C03_MESSENGER_BASE"
+      },
+      "statVariantId": {
+        "value": ""
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C03_PATH_GLYPH"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    },
+    {
+      "sourceResultNodeId": {
+        "value": "N_C03_MESSENGER_RESULT_BASIC"
+      },
+      "resultStateId": {
+        "value": "RES_C03_MESSENGER_BASIC"
+      },
+      "statVariantId": {
+        "value": "RES_C03_MESSENGER_BASIC"
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C03_PATH_GLYPH"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    },
+    {
+      "sourceResultNodeId": {
+        "value": "N_C03_LEADER_RESULT_BASE"
+      },
+      "resultStateId": {
+        "value": "RES_C03_LEADER_BASE"
+      },
+      "statVariantId": {
+        "value": ""
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C03_PATH_GLYPH"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    },
+    {
+      "sourceResultNodeId": {
+        "value": "N_C03_ALCHEMIST_RESULT_BASE"
+      },
+      "resultStateId": {
+        "value": "RES_C03_ALCHEMIST_BASE"
+      },
+      "statVariantId": {
+        "value": ""
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C03_PATH_GLYPH"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    }
+  ]
+}

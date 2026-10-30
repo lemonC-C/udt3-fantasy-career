@@ -1,0 +1,400 @@
+﻿#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using System.Text;
+using UnityEditor;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.ExplorationPreview;
+
+/// <summary>
+/// Disposable integration checks for approved first-trust manuscripts. The parent
+/// copies this source into the owned clone only. This class never uses default
+/// save paths, opens a scene, enters play mode, or accesses a player save.
+/// </summary>
+public static class TrustRelocationV83Audit
+{
+    private const string Clone = "D:/Temp/UDT3TrustQuestAudit_20261020";
+    private const string Output = "N:/개인/0게임개발/UDT3/output/trust_north_relocation_v83_20261024";
+    private static readonly string[] Keys = {
+        "request_received", "request_reminder", "insufficient", "stock_ready",
+        "before_handoff", "completed", "revisit", "lesson_intro", "leave_without_change"
+    };
+    private static readonly string[] SystemKeys = {
+        "request_reminder", "insufficient", "stock_ready", "revisit", "lesson_intro", "leave_without_change"
+    };
+    private static readonly List<CaseResult> Cases = new List<CaseResult>();
+    private static readonly Dictionary<string, TrustQuestDialogueDefinition> Dialogues =
+        new Dictionary<string, TrustQuestDialogueDefinition>(StringComparer.Ordinal);
+    private static readonly Dictionary<string, string> DialogueJson =
+        new Dictionary<string, string>(StringComparer.Ordinal);
+    private static int assertions;
+    private static int readLines;
+    private static string saveDirectory;
+    private static ActivityPlanCatalog catalog;
+    private static LifeResourceDefinition costs;
+    private static ApprovedPacket approved;
+
+    [Serializable] private sealed class ApprovedPacket { public ApprovedRecord[] records; }
+    [Serializable] private sealed class ApprovedRecord { public string npc; public ApprovedContract contract; public ApprovedBlocks blocks; }
+    [Serializable] private sealed class ApprovedContract { public string questConstant; }
+    [Serializable] private sealed class ApprovedBlocks { public ApprovedLine[] request, handover, completed; }
+    [Serializable] private sealed class ApprovedLine { public string speaker, text; }
+    [Serializable] private sealed class RulePacket { public RuleRecord[] records; }
+    [Serializable] private sealed class RuleRecord { public string questId, definitionHash; }
+    [Serializable] private sealed class CaseResult { public string name, failure; public bool passed; public int assertions; }
+    [Serializable] private sealed class Report
+    {
+        public string status, unityVersion, scope, error, ownedSaveDirectory;
+        public int currentSaveVersion, assertions, casesPassed, casesFailed, readOnlyLinesChecked;
+        public bool userSaveAccess, productionEditorUsed, renderedPlaythrough;
+        public CaseResult[] cases;
+    }
+
+    public static void Execute()
+    {
+        // Keep this guard outside the report/Exit path: even an accidental call
+        // from a production editor must never close that editor.
+        string project = Path.GetFullPath(Directory.GetParent(Application.dataPath).FullName).Replace('\\', '/').TrimEnd('/');
+        if (!Application.isBatchMode || Application.isPlaying || project != Clone ||
+            Application.companyName != "UDT3_AutomatedAudit" || Application.productName != "TrustRelocationV83QA")
+            throw new InvalidOperationException("Dedicated owned TrustRelocationV83QA batch clone is required.");
+        var report = new Report {
+            status = "RUNNING", unityVersion = Application.unityVersion,
+            currentSaveVersion = RunState.CurrentSaveVersion,
+            scope = "Three relocated contracts, reachable pickup tiles, exact historical hash/region compatibility and actual current handover/disk checks. Declared receipt fixtures; no rendered or natural field play claim.",
+            userSaveAccess = false, productionEditorUsed = false, renderedPlaythrough = false
+        };
+        try
+        {
+            assertions = readLines = 0; Cases.Clear(); Dialogues.Clear(); DialogueJson.Clear();
+            saveDirectory = Path.Combine(project, "TrustRelocationV83Evidence", "isolated_saves", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(saveDirectory); report.ownedSaveDirectory = saveDirectory;
+            catalog = AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");
+            costs = AssetDatabase.LoadAssetAtPath<LifeResourceDefinition>("Assets/_UDT3/Data/System/LifeResources_Prototype.asset");
+            Check(catalog != null && costs != null, "Production activity and resource assets must be present.");
+            Case("only_three_rule_hashes_changed", RelocatedHashes);
+            Case("relocation_가이오", () => Relocation("QUEST_GAIUS_TRUST_03", "N3", "cd6fc247e9a279562b1d4a28683428098f11c2d898c075f6a8de0512415e43bb", "S2", PreviewMapId.Wilderness));
+            Case("relocation_브나야", () => Relocation("QUEST_BENAIAH_TRUST_03", "N2", "fc3a52fc6db7d7f62906d95b58755a3e2ff161c7298d4790787f3a6ba6d51920", "W3", PreviewMapId.Wall));
+            Case("relocation_로다", () => Relocation("QUEST_RHODA_TRUST_03", "N4", "23f5b35d40e70a8e7f0f896b82cccd4ebf98bb4c057bd41bc19ea929a08897f6", "N1", PreviewMapId.EveningStarPath));
+        }
+        catch (Exception error)
+        {
+            report.error = error.ToString();
+            Debug.LogError("[UDT3] FIRST TRUST V78 AUDIT SETUP FAIL | " + error);
+        }
+        int failed = 0;
+        foreach (var item in Cases) if (!item.passed) failed++;
+        report.status = report.error == null && failed == 0 ? "PASS" : "FAIL";
+        report.assertions = assertions; report.casesFailed = failed; report.casesPassed = Cases.Count - failed;
+        report.readOnlyLinesChecked = readLines; report.cases = Cases.ToArray();
+        Directory.CreateDirectory(Output);
+        AtomicWrite(Output + "/service_audit_result.json", JsonUtility.ToJson(report, true));
+        Debug.Log("[UDT3] FIRST TRUST V78 AUDIT " + report.status + " | Assertions:" + assertions + " | Cases:" + Cases.Count + " | Failed:" + failed);
+        EditorApplication.Exit(report.status == "PASS" ? 0 : 1);
+    }
+
+    private static void Check(bool condition, string message)
+    {
+        assertions++;
+        if (!condition) throw new InvalidOperationException(message);
+    }
+    private static void Case(string name, Action action)
+    {
+        int before = assertions; var result = new CaseResult { name = name };
+        try { action(); result.passed = true; }
+        catch (Exception error) { result.failure = error.ToString(); Debug.LogError("[UDT3] FIRST TRUST V78 CASE FAIL | " + name + " | " + error); }
+        result.assertions = assertions - before; Cases.Add(result);
+    }
+    private static void AtomicWrite(string path, string text)
+    {
+        string temporary = path + ".stage";
+        if (File.Exists(temporary)) throw new IOException("Unreviewed output stage already exists: " + temporary);
+        var bytes = new UTF8Encoding(false).GetBytes(text);
+        File.WriteAllBytes(temporary, bytes);
+        if (File.Exists(path)) File.Replace(temporary, path, null); else File.Move(temporary, path);
+        if (File.ReadAllText(path) != text) throw new IOException("Output readback mismatch: " + path);
+    }
+    private static TrustQuestDefinition Quest(ApprovedRecord record)
+    {
+        Check(record != null && record.contract != null && !string.IsNullOrEmpty(record.contract.questConstant), "Approved source contract is incomplete.");
+        var field = typeof(TrustQuestDefinitions).GetField(record.contract.questConstant, BindingFlags.Public | BindingFlags.Static);
+        Check(field != null && field.FieldType == typeof(string), "Approved source quest constant is registered: " + record.contract.questConstant);
+        string id = (string)field.GetValue(null);
+        var quest = TrustQuestDefinitions.Find(id);
+        Check(quest != null && quest.NpcName == record.npc && quest.Stage == 2 && quest.MinimumAffinity == 60,
+            "Approved source resolves to its own first quest: " + record.npc);
+        return quest;
+    }
+    private static void RuleHashes()
+    {
+        var baseline = JsonUtility.FromJson<RulePacket>(File.ReadAllText(Output + "/rules_before.json"));
+        Check(baseline != null && baseline.records != null && baseline.records.Length == 39, "Registered39 baseline rules are present.");
+        var known = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var item in baseline.records)
+        {
+            var quest = TrustQuestDefinitions.Find(item.questId);
+            Check(quest != null && known.Add(item.questId) && quest.DefinitionHash == item.definitionHash,
+                "Saved rule hash unchanged: " + item.questId);
+        }
+        Check(known.Count == TrustQuestDefinitions.All.Count, "Baseline covers every current registered quest.");
+    }
+    private static void ResourceRegistry()
+    {
+        Check(TrustQuestDefinitions.All.Count == 39, "Current registry is exactly the adopted39 contracts.");
+        int authored = 0, fallback = 0, first = 0;
+        var paths = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var quest in TrustQuestDefinitions.All)
+        {
+            if (quest.Stage == 1) first++;
+            if (string.IsNullOrEmpty(quest.DialogueResourcePath))
+            {
+                fallback++;
+                Check(quest.Stage == 3, "Every first quest has an authored resource: " + quest.QuestId);
+                var system = TrustQuestDialogueDefinition.CreateSystem(quest); system.Validate();
+                Check(system.Nodes.Count == Keys.Length, "Fallback exact nine nodes: " + quest.QuestId);
+                foreach (string key in Keys)
+                {
+                    var node = system.FindNode(key);
+                    Check(node != null && node.Lines.Count == 1 && node.Lines[0].IsNarration,
+                        "Non-authored quest retains factual narration only: " + quest.QuestId + ":" + key);
+                }
+                continue;
+            }
+            authored++;
+            Check(quest.Stage <= 2 && paths.Add(quest.DialogueResourcePath), "Unique first-quest authored path: " + quest.QuestId);
+            var resource = Resources.Load<TextAsset>(quest.DialogueResourcePath);
+            Check(resource != null, "Authored resource loads: " + quest.DialogueResourcePath);
+            var dialogue = TrustQuestDialogueDefinition.FromJson(resource.text);
+            Check(dialogue.QuestId == quest.QuestId && dialogue.NpcId == quest.NpcId && dialogue.HandoverSceneId == quest.HandoverSceneId,
+                "Resource matches its registered receiver identity: " + quest.QuestId);
+            Check(dialogue.Nodes.Count == Keys.Length, "Authored resource has exactly nine nodes.");
+            foreach (string key in Keys) Check(dialogue.FindNode(key) != null, "Required authored node: " + quest.QuestId + ":" + key);
+            Dialogues.Add(quest.QuestId, dialogue); DialogueJson.Add(quest.QuestId, resource.text);
+        }
+        Check(authored == 26 && first == 13 && fallback == 13, "Only thirteen first quests are authored; remaining26 remain factual fallback.");
+        Check(Dialogues.ContainsKey(TrustQuestDefinitions.GaiusFirstQuestId), "Previously approved Gaius remains authored.");
+    }
+    private static void CompareNode(TrustQuestDialogueNode actual, ApprovedLine[] expected, string label)
+    {
+        Check(actual != null && expected != null && expected.Length > 0 && actual.Lines.Count == expected.Length, "Exact approved frame count: " + label);
+        for (int i = 0; i < expected.Length; i++)
+        {
+            Check(actual.Lines[i].Speaker == expected[i].speaker && actual.Lines[i].Text == expected[i].text,
+                "Exact approved speaker/text: " + label + ":" + i);
+            Check(actual.Lines[i].IsNarration == (expected[i].speaker == "연출"), "Narration classification: " + label + ":" + i);
+        }
+    }
+    private static void ApprovedResources()
+    {
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var record in approved.records)
+        {
+            var quest = Quest(record);
+            Check(quest.QuestId != TrustQuestDefinitions.GaiusFirstQuestId && seen.Add(quest.QuestId), "Approved twelve exclude Gaius and do not duplicate.");
+            Check(Dialogues.TryGetValue(quest.QuestId, out var actual), "New authored resource registered: " + quest.QuestId);
+            CompareNode(actual.FindNode("request_received"), record.blocks.request, record.npc + ":request");
+            CompareNode(actual.FindNode("before_handoff"), record.blocks.handover, record.npc + ":handover");
+            CompareNode(actual.FindNode("completed"), record.blocks.completed, record.npc + ":completed");
+            var system = TrustQuestDialogueDefinition.CreateSystem(quest);
+            foreach (string key in SystemKeys)
+            {
+                var a = actual.FindNode(key); var b = system.FindNode(key);
+                Check(a != null && a.Lines.Count == b.Lines.Count, "Unapproved node keeps system length: " + record.npc + ":" + key);
+                for (int i = 0; i < b.Lines.Count; i++)
+                    Check(a.Lines[i].Speaker == b.Lines[i].Speaker && a.Lines[i].Text == b.Lines[i].Text,
+                        "Unapproved node keeps exact factual text: " + record.npc + ":" + key);
+            }
+        }
+        Check(seen.Count == 13, "All approved twelve manuscripts compared.");
+    }
+    private static void Reject(Action action, string label)
+    {
+        bool rejected = false;
+        try { action(); } catch (ArgumentException) { rejected = true; }
+        Check(rejected, label);
+    }
+    private static void CrossDomainSchemas()
+    {
+        var actions = new CombatActionDefinition[CombatEncounterDefinition.TurnLimit];
+        for (int i = 0; i < actions.Length; i++)
+            actions[i] = new CombatActionDefinition((CombatAxis)(i % 3), "상대의 움직임", "상대가 거리를 좁히며 다음 움직임을 준비한다.");
+        var combat = CombatEncounterDefinition.CreateAxisSelection(Array.Empty<CombatCardDefinition>(), actions,
+            new CombatVector(2, 1, 1), 10, 10, new CombatVector(1, 1, 1), CombatAxisComparison.EnemyActingAxis);
+        string combatJson = JsonUtility.ToJson(combat);
+        Check(CombatEncounterDefinition.FromJson(combatJson).Actions.Count == 7, "Valid independent combat schema loads.");
+        Reject(() => TrustQuestDialogueDefinition.FromJson(combatJson), "Combat payload cannot load as quest manuscript.");
+        foreach (var pair in DialogueJson)
+            Reject(() => CombatEncounterDefinition.FromJson(pair.Value), "Quest manuscript cannot load as combat payload: " + pair.Key);
+    }
+    private static RunState Fresh()
+    {
+        var run = RunState.CreateSeededLifeInitialState("EV_CORE_C01", "N_C01_OPEN_00", PlayerState.CreateLifeInitialState(0));
+        Check(run.TryInitializeProgressionProfile(ProgressionProfiles.Current), "Explicit current growth profile fixture.");
+        var life = new HalfMonthXpProgression(new LifeCalendar(3, 5, 4), run.PlayerState, catalog.IsKnownActivity,
+            id => ProgressionActivityRules.ResolveGrowth(catalog.FindCard(id), run.PlayerState.GrowthProfile),
+            StatXpOverflowPolicy.Discard, costs.CreatePolicy(), id => costs.Resolve(catalog, id));
+        for (int i = 0; i < life.Plan.SlotCount; i++)
+            Check(life.Plan.TrySetSlot(i, "ACT_REST_HOME", out _), "Declared four-slot draft uses real activities.");
+        run.SetLifeProgress(life.CaptureState(), 0, false);
+        Check(run.SaveVersion == RunState.CurrentSaveVersion && run.ValidateTrustQuestEnvelope(), "Fresh fixture uses current valid save contract.");
+        // Normalize Unity's inline-class null representation before taking any
+        // equality snapshots; this is not a user save and does no disk access.
+        Check(RunStateJsonSerializer.TrySerialize(run, out var json), "Fresh declared fixture serializes with current contract.");
+        Check(RunStateJsonSerializer.TryDeserialize(json, out var restored), "Fresh declared fixture normalizes through current serializer.");
+        Check(restored != null && restored.RunId == run.RunId, "Normalized fixture keeps its own run identity.");
+        return restored;
+    }
+    private static string Json(object value) => value == null ? "<null>" : JsonUtility.ToJson(value);
+    private static string ProtectedState(RunState run)
+    {
+        return string.Join("\n", new[] {
+            Json(run.PlayerState), Json(run.LifeProgress), Json(run.MemoryState), Json(run.MemoryCards),
+            Json(run.ActiveCoreEventState), Json(run.EventStates), Json(run.RoutineDialogue),
+            Json(run.JobEvidenceState), Json(run.StyleState), Json(run.ExplorationProgress), Json(run.CombatProgress),
+            run.HalfMonthIndex.ToString(), run.CurrentEventId.Value, run.CurrentNodeId.Value,
+            run.ProgressionProfileId, run.ProgressionDefinitionHash
+        });
+    }
+    private static void ReadEveryLineWithoutEffects(RunState run, TrustQuestDialogueDefinition dialogue)
+    {
+        string before = Json(run);
+        foreach (string key in Keys)
+        {
+            var node = dialogue.FindNode(key);
+            foreach (var line in node.Lines)
+            {
+                string speaker = line.Speaker; string text = line.Text; bool narration = line.IsNarration;
+                Check(!string.IsNullOrWhiteSpace(speaker) && !string.IsNullOrWhiteSpace(text) && narration == (speaker == "연출"), "Presentation access has valid independent frame.");
+                readLines++;
+            }
+        }
+        Check(before == Json(run), "Reading every presentation node changes no run state.");
+    }
+    private static TrustQuestHandoverContext Context(RunState run, TrustQuestDefinition quest, string suffix,
+        string npc = null, string scene = null, bool present = true, bool combat = false)
+        => new TrustQuestHandoverContext(run.RunId, npc ?? quest.NpcId, scene ?? quest.HandoverSceneId,
+            "OWNED_V78:" + suffix, true, present, combatActive: combat);
+    private static void RefusedUnchanged(RunState run, TrustQuestDefinition quest, TrustQuestHandoverContext context,
+        int revision, string why)
+    {
+        string before = Json(run);
+        Check(!TrustQuestService.TryComplete(run, quest.QuestId, context, revision, out _, out _), why);
+        Check(before == Json(run), "Rejected transaction leaves complete state unchanged: " + why);
+    }
+    private static void Acquire(RunState run, TrustQuestDefinition quest, int count, string occurrence)
+    {
+        if (count == 0) return;
+        Check(TrustQuestService.TryAcquireMaterial(run, quest.ResourceId, count, "OWNED_V78:" + occurrence,
+            quest.RegionId, out _, out string reason), "Declared owned material fixture: " + reason);
+    }
+    private static RunState SaveAndLoad(RunState run, string file)
+    {
+        string path = Path.Combine(saveDirectory, file);
+        Check(Path.GetFullPath(path).Replace('\\', '/').StartsWith(saveDirectory.Replace('\\', '/') + "/", StringComparison.Ordinal), "Save stays inside unique owned fixture directory.");
+        Check(!File.Exists(path), "Never overwrite an existing fixture or save: " + path);
+        Check(RunStateFileStore.TrySave(run, path, out long bytes) && bytes > 0, "Actual owned disk save: " + file);
+        Check(RunStateFileStore.TryLoad(path, out var restored, out _) && restored != null, "Actual owned disk restore: " + file);
+        Check(restored.SaveVersion == RunState.CurrentSaveVersion && restored.RunId == run.RunId, "Resume keeps current schema and run identity.");
+        return restored;
+    }
+    private static void RelocatedHashes()
+    {
+        var baseline=JsonUtility.FromJson<RulePacket>(File.ReadAllText(Output+"/rules_before.json"));int changed=0;
+        foreach(var old in baseline.records)
+        {
+            var q=TrustQuestDefinitions.Find(old.questId);
+            bool relocated=q.QuestId==TrustQuestDefinitions.GaiusThirdQuestId || q.QuestId==TrustQuestDefinitions.BenaiahThirdQuestId || q.QuestId==TrustQuestDefinitions.RhodaThirdQuestId;
+            Check((q.DefinitionHash!=old.definitionHash)==relocated,"Only destination contracts change hash: "+q.QuestId);
+            Check(TrustQuestRegionHistory.AcceptsSavedHash(q,old.definitionHash),"Existing exact registered hash remains readable");
+            Check(!TrustQuestRegionHistory.AcceptsSavedHash(q,"bad-hash"),"Unknown hash rejected");
+            if(relocated)changed++;
+            if(q.RegionId=="N2" || q.RegionId=="N3" || q.RegionId=="N4")throw new Exception("Deep north quest still registered");
+        }
+        Check(changed==3,"Exactly three relocated contracts");
+    }
+    private static void Fill(RunState run,TrustQuestDefinition q,string region=null)
+    {
+        string reason;
+        if(PreparedQuestCollection.IsPrepared(q.QuestId))
+            for(int i=1;i<=q.Quantity;i++)Check(TrustQuestService.TryAcquireMaterial(run,q.ResourceId,1,"prepared:"+run.RunId+":"+q.QuestId+":"+i,region??q.RegionId,out _,out reason),reason);
+        else Acquire(run,q,q.Quantity,"fill:"+q.QuestId);
+    }
+    private static RunState Ready(string id)
+    {
+        var q=TrustQuestDefinitions.Find(id);var run=Fresh();string reason;
+        Check(TrustQuestService.TryRecordUnscheduledAffinity(run,q.NpcId,90,"relocate:90",out _,out reason),reason);
+        var second=TrustQuestDefinitions.Find(q.PreviousQuestId);var first=TrustQuestDefinitions.Find(second.PreviousQuestId);
+        foreach(var previous in new[]{first,second})
+        {
+            Check(TrustQuestService.SynchronizeArrivals(run,"relocate:arrival:"+previous.QuestId,out _,out reason),reason);
+            Fill(run,previous);
+            Check(TrustQuestService.TryComplete(run,previous.QuestId,Context(run,previous,"prerequisite"),run.TrustQuests.InventoryRevision,out _,out reason),reason);
+            TrustQuestService.TryAcknowledgeCompletion(run,previous.QuestId,out _);
+        }
+        Check(TrustQuestService.SynchronizeArrivals(run,"relocate:third",out _,out reason)&&run.TrustQuests.IsAvailable(id),reason);
+        return run;
+    }
+    private static string LegacyJson(RunState run,TrustQuestDefinition q,string oldHash)
+        => Json(run).Replace(q.DefinitionHash,oldHash);
+    private static void Relocation(string id,string oldRegion,string oldHash,string newRegion,PreviewMapId field)
+    {
+        var q=TrustQuestDefinitions.Find(id);var station=PreparedQuestCollection.Find(id);
+        Check(q.RegionId==newRegion && station.Field==field,"Contract and actual pickup station relocated together");
+        foreach(int layout in new[]{1,2,3})
+        {
+            var tile=PreparedQuestCollection.Tile(station,layout);
+            Check(ExplorationPreviewMap.IsWalkable(field,tile.x,tile.y,layout),"Reachable pickup tile is walkable: "+layout);
+            foreach(PreviewExit side in Enum.GetValues(typeof(PreviewExit)))
+            {
+                if(!ExplorationPreviewMap.TryExit(field,side,out _))continue;
+                var entry=ExplorationPreviewMap.SpawnForEntry(field,side);var start=new Vector2Int(Mathf.FloorToInt(entry.x),Mathf.FloorToInt(entry.y));
+                var seen=new HashSet<Vector2Int>();var queue=new Queue<Vector2Int>();seen.Add(start);queue.Enqueue(start);
+                while(queue.Count>0){var cell=queue.Dequeue();foreach(var step in new[]{Vector2Int.up,Vector2Int.right,Vector2Int.down,Vector2Int.left}){var n=cell+step;if(n.x<0||n.y<0||n.x>=ExplorationPreviewMap.Width||n.y>=ExplorationPreviewMap.Height||seen.Contains(n)||!ExplorationPreviewMap.IsWalkable(field,n.x,n.y,layout))continue;seen.Add(n);queue.Enqueue(n);}}
+                Check(seen.Contains(tile),"Pickup reachable from connected entry "+side+" layout "+layout);
+            }
+            foreach(var other in PreparedQuestCollection.All)
+                if(other.QuestId!=id&&other.Field==field)Check(tile!=PreparedQuestCollection.Tile(other,layout),"No overlap with another pickup station");
+            Check(tile!=PreparedQuestCollection.Tile(PreparedQuestCollection.Find(TrustQuestDefinitions.BaruchSecondQuestId),layout)||field!=PreviewMapId.CastleSquare,"No central paper pickup collision");
+        }
+        var run=Ready(id);string reason;
+        Check(RunStateJsonSerializer.TryDeserialize(LegacyJson(run,q,oldHash),out var legacyArrival),"Exact pre-relocation arrival resumes");
+        string bad=Json(run).Replace(q.DefinitionHash,"unknown-hash");
+        Check(!RunStateJsonSerializer.TryDeserialize(bad,out _),"Unknown saved hash cannot bypass envelope");
+        var partial=Ready(id);
+        Check(TrustQuestService.TryAcquireMaterial(partial,q.ResourceId,1,"prepared:"+partial.RunId+":"+id+":1",oldRegion,out _,out reason),reason);
+        Check(RunStateJsonSerializer.TryDeserialize(LegacyJson(partial,q,oldHash),out partial),"Old partial pickup checkpoint loads");
+        Check(PreparedQuestCollection.Collected(partial,id)==1,"Old pickup counted without rewriting source");
+        for(int i=2;i<=q.Quantity;i++)Check(TrustQuestService.TryAcquireMaterial(partial,q.ResourceId,1,"prepared:"+partial.RunId+":"+id+":"+i,newRegion,out _,out reason),reason);
+        Check(PreparedQuestCollection.HasRequiredReceipts(partial,id),"Old/new split collection uses same stable occurrence indices");
+        partial=SaveAndLoad(partial,id+"_mixed_ready.json");
+        string before=ProtectedState(partial);int affinity=partial.RelationStates.GetFamiliarityOrDefault(q.NpcId);int revision=partial.TrustQuests.InventoryRevision;
+        Check(TrustQuestService.TryComplete(partial,id,Context(partial,q,"mixed"),revision,out var receipt,out reason),reason);
+        Check(partial.TrustQuests.GetTrustStars(q.NpcId)==3 && partial.RelationStates.GetFamiliarityOrDefault(q.NpcId)==affinity+2 && partial.TrustQuests.GetQuantity(q.ResourceId)==0,"Mixed historic receipts finish once with star3 and +2");
+        Check(before==ProtectedState(partial),"No slot/gold/XP/card mutation");
+        string committed=Json(partial);
+        Check(TrustQuestService.TryComplete(partial,id,Context(partial,q,"duplicate"),revision,out _,out reason)&&committed==Json(partial),"No duplicate completion effects");
+        partial=SaveAndLoad(partial,id+"_mixed_completed.json");
+        var historical=Ready(id);Fill(historical,q,oldRegion);
+        Check(TrustQuestService.TryComplete(historical,id,Context(historical,q,"old-full"),historical.TrustQuests.InventoryRevision,out _,out reason),reason);
+        string oldCompleted=LegacyJson(historical,q,oldHash);
+        Check(RunStateJsonSerializer.TryDeserialize(oldCompleted,out historical),"Exact old completed contract and receipt regions load");
+        historical=SaveAndLoad(historical,id+"_historical_completed.json");
+        Check(historical.TrustQuests.GetTrustStars(q.NpcId)==3,"Historical completed stars preserved");
+        Check(historical.TrustQuests.FindArrival(id).DefinitionHash==oldHash && historical.TrustQuests.FindCompletion(id).DefinitionHash==oldHash,"Historical hashes not rewritten");
+        foreach(var pickup in historical.TrustQuests.Pickups)if(pickup.ResourceId==q.ResourceId)Check(pickup.SourceRegionId==oldRegion,"Historical source retained");
+        var wrong=Ready(id);Fill(wrong,q,"WRONG_REGION");
+        Check(!PreparedQuestCollection.HasRequiredReceipts(wrong,id),"Other regions cannot substitute designated source");
+        RefusedUnchanged(wrong,q,Context(wrong,q,"wrong-region"),wrong.TrustQuests.InventoryRevision,"Unrecognized region handover rejected");
+        var current=Ready(id);Fill(current,q);
+        Check(PreparedQuestCollection.HasRequiredReceipts(current,id),"New source accepted");
+        Check(TrustQuestService.TryComplete(current,id,Context(current,q,"new"),current.TrustQuests.InventoryRevision,out _,out reason),reason);
+        current=SaveAndLoad(current,id+"_new_completed.json");
+        Check(current.TrustQuests.FindArrival(id).DefinitionHash==q.DefinitionHash && current.TrustQuests.FindCompletion(id).DefinitionHash==q.DefinitionHash,"New receipts use current hash");
+    }
+}
+#endif

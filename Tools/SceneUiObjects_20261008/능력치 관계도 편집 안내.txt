@@ -1,0 +1,22 @@
+﻿능력치 / 관계도 UI 편집 안내
+
+04_InGame 씬 > Life UI Objects > Life · Stats / Life · Relations
+두 그룹은 홈 진입 시 숨겨져 있습니다. 에디터 미리보기에서는 Home 그룹을 끄고 해당 그룹을 켜서 조정하세요.
+경험치 배경 / 경험치 채움 / 초상화 / 신뢰 별은 실제 Canvas UI 오브젝트입니다.
+SceneUiControl의 positionOffset, sizeOffset, fontSizeOverride로 수정하면 플레이 중에도 유지됩니다.
+0 XP의 채움 오브젝트는 폭 0이며, 실제 경험치가 오르면 자동으로 넓어집니다.
+
+NPC 초상화: Assets/_UDT3/Data/System/NpcPresentationMedia.asset
+NPC별 entries > Portrait Sprite에 스프라이트를 지정하세요.
+씬의 NPC 오브젝트에 있는 FlowNpcActor > Portrait도 사용할 수 있습니다. 이 값이 있으면 우선합니다.
+방문 완료 전에는 지정된 얼굴을 표시하지 않고 달걀 실루엣과 물음표를 표시합니다.
+일반 방문 대화 완료 또는 촌장 온보딩 대화 완료 후에 해당 NPC 얼굴을 공개합니다.
+미지정 상태에서 방문을 완료하면 임시 사람 실루엣을 표시합니다.
+방문 미완료 또는 신뢰 근거 0개인 행은 반투명하게 표시합니다.
+
+능력치: 저장된 수치 / 잔여 XP / StatGrowthCalculator.NextXp를 그대로 읽습니다.
+100에서는 MAX를 표시하고 게임의 초과 XP 저장 정책을 변경하지 않습니다.
+관계 단계: 저장 Stage 0~3을 기존 정본의 표시 후보 문구로 표시합니다.
+신뢰 별: 이번 UI 표시 방식은 저장된 신뢰 근거 1개당 별 1개입니다.
+최대 다섯 별을 보여주고, 여섯 개 이상은 +추가 개수를 표시합니다. 신뢰 상한을 5로 만들지 않습니다.
+새 승급 기준, 신뢰 지급, 이벤트/전투 효과는 추가하지 않았습니다.

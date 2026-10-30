@@ -1,0 +1,728 @@
+{
+  "document": "A",
+  "title": "🔎 코어이벤트 C01~C18 비평·선택·보상·전면 개편 방향 — 2026-10-17",
+  "url": "https://app.notion.com/p/3fc5072731a781049125e7dd1e6cbd53?pvs=204",
+  "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\Three_Analysis_Review_20261019\\sources\\source_A.json",
+  "sourceFileSha256": "4e576e94f29b5500bd1203aa22d5313630f5639f4eeb7315e93873ca00f6c674",
+  "readCoverage": {
+    "textCharacters": 52109,
+    "textLines": 1011,
+    "readAll": true,
+    "referenceConvention": "A:L번호는 source_A.json의 text 문자열을 splitlines()로 나눈 1기반 행 번호다. JSON 파일 자체의 물리 행 번호가 아니다.",
+    "validation": "A 전문 문장 대조, B/C 관련 절 발췌 대조, 현재 FirstCanon C09/C11/C14/C15/C16 본문과 72개 역할표 정적 대조. Unity 실행·사용자 플레이·입력시간·심리측정·경제 시뮬레이션은 수행하지 않았다."
+  },
+  "currentAuthority": {
+    "currentCanon": "FirstCanon_Light_Edit_20261019 전체 — 최신 사용자 지시에 따른 OWNER_LOCK",
+    "notAdopted": [
+      "Choice_Thought_Split_20261019의 표시/버튼 분리안",
+      "최근 Critique의 수정 권고",
+      "A 안의 G1/v1/v2 전면 개편·C01 비교본·축 재배치·능력 메뉴 통합·보상 재검토안"
+    ],
+    "priority": "현재 사용자 확정 원고를 기준으로 A의 진단·정정·옛 승인 이력·제안을 각각 해석한다. A 제목의 CURRENT나 과거 방향 승인만으로 현재 원고/규칙을 교체하지 않는다.",
+    "distinction": "정본 승인과 작품성·가독성·사용자 재미 검증은 다르다. 유효한 비평은 보존하되, 그 비평을 근거로 전체 개편을 자동 재채택하지 않는다."
+  },
+  "overallAssessment": "A는 근거를 제시한 비평과 유용한 정정 기록을 담지만, 초기 분석·철회된 판단·개편 제안·과거 사용자 승인·진척 장부가 한 페이지에 누적되어 있다. 현재 실행 명세로 그대로 읽기보다, 진단 기록과 역사적 설계 이력으로 분리해 사용해야 한다.",
+  "findings": [
+    {
+      "id": "A01_AUTHORITY_MIX",
+      "classification": "authority_mixed_with_history",
+      "severity": "high",
+      "references": [
+        "A:L9-L19",
+        "A:L539-L543",
+        "A:L793-L802",
+        "A:L995-L1009"
+      ],
+      "evidence": [
+        "상단 CURRENT는 10/18 실행 기준 v2 및 전체 제작27%·제작물 승인21%를 가리킨다.",
+        "본문은 v1 전체 제작31%·승인23%, 최초 G1 제출 당시 제작23%·승인0%도 보존한다.",
+        "문서의 fetch/last_edited 메타는 10/17인데 본문에는 10/18 CURRENT가 들어 있다."
+      ],
+      "judgment": "각 숫자는 당시 범위·기준선의 이력이며 10/19 현재 진척이나 현재 정본의 권위를 뜻하지 않는다. v2가 v1을 내부적으로 갱신했다는 점과, 현재 사용자가 1차 정본으로 돌아왔다는 결정은 별개의 시간층이다.",
+      "handling": "현재 진행률이나 다음 작업을 A에서 복구하지 않는다. A의 과거 승인은 당시의 승인 이력으로 보존하며 10/19 이후 현재 정본을 바꿀 실행 권한으로 사용하지 않는다."
+    },
+    {
+      "id": "A02_VALID_TEXT_DIAGNOSIS",
+      "classification": "valid_diagnostic_current_text_corroborated",
+      "severity": "medium",
+      "references": [
+        "A:L89-L140",
+        "A:L171-L191",
+        "A:L291-L299"
+      ],
+      "evidence": [
+        "C09 현행 본문은 도입의 «그 사람은 고집이 셌어 / 우리가 돌아가자고 해도 남겠다고 했지»를 공통 공개에서 다시 말한다.",
+        "C11 현행 본문은 도입에서 이름이 빠진 시점이 사망보다 앞일 수 있다고 말하고, 공통 공개에서 이름이 먼저 사라졌다는 모순을 다시 확인한다.",
+        "C14·C15도 도입의 현재 흔적/공식 기록 이후 시점과 뒤 공통 확인이 상당 부분 겹친다."
+      ],
+      "judgment": "발견보다 확인 절차가 앞설 수 있다는 지적은 1차 원고 복귀 후에도 근거가 남는다. 다만 반복이 항상 무의미한지는 실제 연출·인물 해석의 변화를 함께 봐야 하므로, 반복 존재와 재미 저하를 동일한 확정 사실로 쓰지 않는다.",
+      "handling": "현재 본문의 구체적인 검토 목록으로 보존한다. 공개 순서 재배치·대사 삭제·새 장면 추가를 자동 시행하지 않는다."
+    },
+    {
+      "id": "A03_VALID_SEPARATION_AND_PAYOFF",
+      "classification": "valid_principle",
+      "severity": "medium",
+      "references": [
+        "A:L303-L305",
+        "A:L355-L370",
+        "A:L457-L476",
+        "A:L517-L527"
+      ],
+      "evidence": [
+        "책임·성향·능력은 서로 다른 질문이며 기본 성공과 필수 진실의 접근은 동등해야 한다고 명시한다.",
+        "Basic/Deep의 보람을 실제 사용 상태·소리·짧은 반응으로 전달하고, 기본 성공을 불완전하게 만들지 말라고 권한다.",
+        "친구 농담·작은 이름 기억·현지 사람의 사정을 단순 정보가 아니라 관계와 완료감의 근거로 본다."
+      ],
+      "judgment": "분류 기록과 장면 경험을 구분하고, 무보상과 무성과를 구별한 것은 타당하다. 기존 원고의 감각·관계 장면을 함부로 줄이지 말라는 기준도 유효하다.",
+      "handling": "현 정본을 평가할 원칙으로 사용한다. 새로운 사건·감정·NPC 반응·후속 보상을 현재 사실로 추가하지 않는다."
+    },
+    {
+      "id": "A04_C08_RETRACTED",
+      "classification": "explicitly_retracted_judgment",
+      "severity": "high",
+      "references": [
+        "A:L16-L18",
+        "A:L236-L238",
+        "A:L298",
+        "A:L368",
+        "A:L529-L530",
+        "A:L768"
+      ],
+      "evidence": [
+        "A는 C08 최신 E/I 실제 가사와 바룩 반응이 승인 PDF 물리197쪽 Phase6 Patch01에 있다고 명시한다.",
+        "앞선 «가사 미완성» 판정을 철회하고, 승인 가사·반응이 현행 적용 전문에 충분히 접합되지 않은 문제로 정정했다.",
+        "오래된 사건별 표와 수정순서에는 가사 미완성/가사 완성이 남아 있으나 A가 해당 표현의 우선권을 해제했다."
+      ],
+      "judgment": "C08 가사가 없다는 결론은 사용할 수 없다. 원문 존재·적용 대본 접합·실제 표시 검증은 세 층이다. C의 Phase5 Watch도 후속 Phase6 Patch01보다 이전의 통합 과제로 읽어야 한다.",
+      "handling": "가사 새 창작이나 미완성 보완을 현재 과제로 재채택하지 않는다. 현 정본에 승인 가사가 보존되는지와 런타임에 실제 연결됐는지만 구분해 추적한다."
+    },
+    {
+      "id": "A05_C11_DATA_PENDING",
+      "classification": "unresolved_canon_data_and_unadopted_candidate",
+      "severity": "high",
+      "references": [
+        "A:L18",
+        "A:L251-L253",
+        "A:L729",
+        "A:L768",
+        "A:L1004",
+        "C:L178-L185"
+      ],
+      "evidence": [
+        "기존 승인 원고의 수량·단위·정확 날짜는 DATA_PENDING으로 남는다.",
+        "G1의 출발8·수정7·2일배분16·차이2·별도예비3은 A가 직접 «이번에 만든 새 허구 자료 후보»라고 표시했다."
+      ],
+      "judgment": "기존 자료가 미정인 문제와 과거 개편 과정에서 검토용 숫자를 만든 이력은 함께 존재할 수 있다. 후보 수치를 승인 원본에서 회수한 자료나 현재 확정 사실로 승격하면 안 된다.",
+      "handling": "DATA_PENDING을 계속 명시한다. 원고 잠금과 자료 미정의 공존을 숨기지 않으며, A의 숫자 후보를 현재 장부나 증거 자료에 이식하지 않는다."
+    },
+    {
+      "id": "A06_INPUT_COUNTS",
+      "classification": "historical_static_calculation_not_play_measurement",
+      "severity": "high",
+      "references": [
+        "A:L22",
+        "A:L143-L170",
+        "A:L667",
+        "A:L1002-L1005"
+      ],
+      "evidence": [
+        "프롤로그48, C01 선택 전25, 한 경로 읽기47~59, 선택 포함50~63은 당시 저장 원고와 표시 코드를 따라 계산한 수치다.",
+        "C01 선택 전8이하·기본 경로24이하는 비교본 제작 목표다.",
+        "G1의 첫 선택 전8읽기·전체19~21읽기·결정2회는 원고 표시 요구사항이며 Unity 입력수·시간·재미는 미검증이라고 A가 명시한다."
+      ],
+      "judgment": "과거 정적 추정, 개편 목표, 후보 원고의 요구량, 실제 플레이 측정치를 섞으면 안 된다. 현재 FirstCanon의 입력 횟수나 플레이 시간을 이 숫자로 대신할 수 없고, 클릭 감소만으로 재미 개선이 입증되지 않는다.",
+      "handling": "수치마다 대상 버전·읽기 단위·포함/제외 범위를 붙여 인용한다. «실제 50~63번 눌렀다» 또는 «개편으로 실제 입력/시간이 줄었다»라고 보고하지 않는다. 212XP/216XP 사례도 제한된 육성 가정의 미증명 기록이지 전 조건 불가능 증명이 아니다."
+    },
+    {
+      "id": "A07_STYLE_OPPORTUNITY",
+      "classification": "valid_static_risk_not_automatic_redesign_authority",
+      "severity": "high",
+      "references": [
+        "A:L319-L321",
+        "A:L361-L364",
+        "A:L371-L456",
+        "A:L644-L648",
+        "B:L72-L95",
+        "B:L101-L130"
+      ],
+      "evidence": [
+        "직업·성향 기록이 분리돼도 책임 선택이 이후 관찰 축을 결정한다는 A의 구분은 타당하다.",
+        "현재 FirstCanon 역할표72개는 EI16/SN18/TF20/JP18이며 각 축을 한 번도 만나지 않는 18-Core 경로를 정적으로 구성할 수 있다.",
+        "B는 한 회차 사건별1회·동일가중치1·전체18회를 유지하고, 보완 관찰/공통 보완/사건별 축 통일은 미정으로 둔다."
+      ],
+      "judgment": "18회 총합은 네 축의 균등·충분 관찰 보장이 아니다. 무관찰은 균형형·직업 고정관념·통계 보정으로 채울 수 없다. 반면 A의 모든 책임 공통축 재배치는 제안이므로 현재 축을 바꿀 권한이 아니다.",
+      "handling": "현행 축·18회 계약을 유지하면서 관찰 부족을 보수적으로 해석한다. 경로 존재성 검산을 실제 사용자 선택 비율이나 심리측정 검증으로 부르지 않는다."
+    },
+    {
+      "id": "A08_RETIRED_STRUCTURE_PROPOSALS",
+      "classification": "superseded_redesign_not_current_rule",
+      "severity": "high",
+      "references": [
+        "A:L539-L543",
+        "A:L595-L640",
+        "A:L644-L667",
+        "A:L767-L787",
+        "A:L1002-L1005"
+      ],
+      "evidence": [
+        "책임 수 재산정, C10~C12 병합, Reveal 재배치, 저위험 숙련의 자동 실행 흡수, Basic/Deep 무료 승인 메뉴 통합, 지급 정책 재검토를 제안한다.",
+        "G1의 C01은 각 책임에 J/P를 배치한 후보였으나 현재 FirstCanon C01은 J/P·S/N·J/P·T/F다.",
+        "A의 정확한 문언은 Basic/Deep 메뉴를 실행에 흡수·통합해 비교한다는 제안이다. «단일 능력 선택»이 현행 확정이라는 문언은 A에서 확인되지 않는다."
+      ],
+      "judgment": "10/19 1차 원고 복귀 이후 이 구조 변경들을 현재 제작 규칙으로 재사용할 수 없다. 후속 단일 능력 선택안도 현행 채택 상태로 간주하지 않는다. 방향 승인·G1 승인·당시 시범본 긍정 의견이 현 정본 변경의 영구 권한은 아니다.",
+      "handling": "현재72책임·144방법·37 Basic·12 Deep·18 Core 및 각 축·수행 순서·보상 계약을 유지한다. Choice_Thought_Split과 Critique도 미채택 검토안으로 분리한다."
+    },
+    {
+      "id": "A09_REWARD_VS_RESULT",
+      "classification": "valid_distinction_policy_change_unadopted",
+      "severity": "high",
+      "references": [
+        "A:L344-L351",
+        "A:L473-L527",
+        "A:L649-L655",
+        "C:L19-L65",
+        "C:L167-L203"
+      ],
+      "evidence": [
+        "121은 72 BASE+37 BASIC+12 DEEP의 저장 결과 깊이 상태다. 한 플레이의121회 보상이나121개 사건이 아니다.",
+        "18 Core RewardPolicy NONE·고능력 추가 Reward0·자동 Trust0·Memory Card 자동지급0과, 사건 상태 변화·History·Memory/Callback 설계는 양립한다.",
+        "A는 기록 자체와 카드·XP·Gold 획득을 구분하고, 즉시 성과와 후속 생활 반환을 먼저 보라고 권한다."
+      ],
+      "judgment": "A의 완료감 비평은 C의 NONE 정책과 직접 모순되지 않는다. C의 Wiring/Authoring 완료는 재미·화면 표현·런타임 전수 검증 완료를 뜻하지 않는다. A 후반의 품삯·XP·도구·선물 검토는 정책 후보이지 NONE 해제 기록이 아니다.",
+      "handling": "121 coverage·실제 화면의 성과·자동 지급 정책·후속 Callback 적용을 별도 항목으로 대조한다. 무보상이라는 이유로 무성과라 단정하거나 완료감 문제를 임의 재화 지급으로 해결하지 않는다."
+    },
+    {
+      "id": "A10_IMPLEMENTATION_CLAIMS",
+      "classification": "dated_scope_limited_implementation_observation",
+      "severity": "medium",
+      "references": [
+        "A:L340-L341",
+        "A:L362-L364",
+        "A:L454-L456",
+        "A:L469-L472",
+        "A:L512-L520",
+        "A:L532-L537"
+      ],
+      "evidence": [
+        "A는 최종 정규화 Resolver·성향 결과 UI 구현을 확인하지 못했다고 제한한다.",
+        "C02~C18 completionPayload의 npcMemory가 비어 있다는 조사도 다른 표현 경로의 전수 부재 판정은 아니라고 명시한다.",
+        "표시 보드·승인 Callback이 설계돼 있는 것과 실제 표시 경로에서 연결을 확인한 것은 다르다고 구분한다."
+      ],
+      "judgment": "이 제한을 지킨 구현 갭 지적은 유효한 감사 질문이다. 다만 10/17 스냅샷을 오늘의 코드 전체 부재나 다른 채팅의 미작업으로 확대할 수 없다.",
+      "handling": "문서상 승인·콘텐츠 연결·코드 적용·실제 플레이 검증을 분리한다. A의 옛 로컬 코드 경로나 다른 대화의 진척을 현재 완료/미완료 판정으로 자동 상속하지 않는다."
+    },
+    {
+      "id": "A11_IMPORTED_LONG_NARRATIVE",
+      "classification": "editorial_proposal_not_safe_restoration",
+      "severity": "high",
+      "references": [
+        "A:L126-L140",
+        "A:L572-L579",
+        "A:L761-L784"
+      ],
+      "evidence": [
+        "A는 장편의 C16 하타가 어깨를 잡아 증언을 중단시키는 행동, C11 추방 가설, 후반 실제 피해를 코어로 회복·강화하자고 권한다.",
+        "현재 확정 C16은 발화자를 밝히지 않고 하타를 과장된 반응 없이 다른 생존자와 같은 자리에 둔다."
+      ],
+      "judgment": "다른 장편/이전 문서에 존재한다는 이유만으로 현재 Core에서 누락된 오류라고 할 수 없다. 이런 이식은 인물의 의심 강도·정보 공개·동기 해석을 바꾸는 실질 원고 개정이다.",
+      "handling": "서사적 가치에 대한 비평은 유지하되, 단순 복원·오탈자 정정으로 처리하지 않는다. 현재 확정 원고를 건드리지 않고 상충하는 문맥과 제안임을 따로 적는다."
+    }
+  ],
+  "crossDocumentQuestions": [
+    {
+      "with": "B",
+      "question": "전체18회와 축별 충분성은 다른가?",
+      "answer": "다르다. A의 무관찰 반례는 B의 부족 자료 보수 해석과 양립한다. 공통 축·보완 관찰의 운영안은 미정이므로 새 축으로 전환하지 않는다.",
+      "references": [
+        "A:L371-L456",
+        "B:L85-L105",
+        "B:L124-L130"
+      ]
+    },
+    {
+      "with": "B",
+      "question": "장면 차이를 키우자는 A 권고가 공정성과 충돌하는가?",
+      "answer": "기본 성공·정보·안전·경제·관계·예상 매력이 한쪽으로 치우치지 않는 범위의 연출 차이는 허용된다. 한쪽만 재미·친밀·정보를 독점하게 만드는 보완은 B와 충돌한다.",
+      "references": [
+        "A:L183-L191",
+        "A:L365-L370",
+        "A:L584",
+        "B:L75-L84"
+      ]
+    },
+    {
+      "with": "B",
+      "question": "짧게 쓰기나 선택 후 설명이 독립성 검사를 대체하는가?",
+      "answer": "대체하지 않는다. 긴 대본 없이도 선택 전에 대상·목적·행동 차이를 이해해야 한다. 최근 선택후 독백안은 미채택이므로 현 정본의 해결책이나 실제 적용으로 세지 않는다.",
+      "references": [
+        "A:L175-L178",
+        "A:L359-L360",
+        "B:L72-L74",
+        "B:L110-L116"
+      ]
+    },
+    {
+      "with": "C",
+      "question": "NONE와 완료감 비평은 충돌하는가?",
+      "answer": "충돌하지 않는다. NONE는 자동 지급 정책이고, 상태 변화·인물 반응·기억 반환은 별도다. A의 새 재화/성장 지급 검토는 미채택이므로 C의 정책을 바꾸지 않는다.",
+      "references": [
+        "A:L473-L527",
+        "A:L649-L655",
+        "C:L38-L65"
+      ]
+    },
+    {
+      "with": "C",
+      "question": "121 Result PASS와 A의 구현 갭은 충돌하는가?",
+      "answer": "authoring/wiring coverage와 런타임 표시·사용자 체험을 분리하면 공존한다. 실제 코드 전수 부재·전체 미구현은 A의 제한된 조사로 입증되지 않는다.",
+      "references": [
+        "A:L469-L472",
+        "A:L512-L520",
+        "C:L13-L37",
+        "C:L186-L203"
+      ]
+    },
+    {
+      "with": "C",
+      "question": "C08 Watch와 C11 DATA_PENDING을 같은 미완성으로 묶을 수 있는가?",
+      "answer": "묶을 수 없다. C08은 후속 Patch01에 실제 가사가 존재해 접합/적용 과제로 정정됐고, C11의 실제 수량·단위·날짜는 미정 상태가 유지된다.",
+      "references": [
+        "A:L16-L18",
+        "A:L529-L530",
+        "A:L768",
+        "C:L178-L185"
+      ]
+    }
+  ],
+  "currentStaticChecks": {
+    "rolesSource": "N:\\개인\\0게임개발\\UDT3\\output\\core_event_rework\\FirstCanon_Light_Edit_20261019\\sources\\canonical_roles.json",
+    "roleBranches": 72,
+    "axisOpportunityCounts": {
+      "J/P": 18,
+      "S/N": 18,
+      "T/F": 20,
+      "E/I": 16
+    },
+    "jobOpportunityCounts": {
+      "수호자": 9,
+      "장인": 6,
+      "상인": 7,
+      "전령": 9,
+      "지도자": 9,
+      "음유시인": 9,
+      "연금술사": 3,
+      "치유자": 5,
+      "예언자": 9,
+      "개척자": 6
+    },
+    "zeroAxisCounterexamples": [
+      {
+        "omittedAxis": "E/I",
+        "pathExists": true,
+        "rolePath": [
+          {
+            "event": "C01",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C02",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C03",
+            "roleIndex": 1,
+            "axis": "S/N"
+          },
+          {
+            "event": "C04",
+            "roleIndex": 2,
+            "axis": "J/P"
+          },
+          {
+            "event": "C05",
+            "roleIndex": 1,
+            "axis": "T/F"
+          },
+          {
+            "event": "C06",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C07",
+            "roleIndex": 1,
+            "axis": "S/N"
+          },
+          {
+            "event": "C08",
+            "roleIndex": 1,
+            "axis": "T/F"
+          },
+          {
+            "event": "C09",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C10",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C11",
+            "roleIndex": 1,
+            "axis": "S/N"
+          },
+          {
+            "event": "C12",
+            "roleIndex": 1,
+            "axis": "S/N"
+          },
+          {
+            "event": "C13",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C14",
+            "roleIndex": 1,
+            "axis": "T/F"
+          },
+          {
+            "event": "C15",
+            "roleIndex": 2,
+            "axis": "S/N"
+          },
+          {
+            "event": "C16",
+            "roleIndex": 2,
+            "axis": "J/P"
+          },
+          {
+            "event": "C17",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C18",
+            "roleIndex": 1,
+            "axis": "T/F"
+          }
+        ],
+        "observationCounts": {
+          "J/P": 9,
+          "S/N": 5,
+          "T/F": 4
+        }
+      },
+      {
+        "omittedAxis": "S/N",
+        "pathExists": true,
+        "rolePath": [
+          {
+            "event": "C01",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C02",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C03",
+            "roleIndex": 3,
+            "axis": "E/I"
+          },
+          {
+            "event": "C04",
+            "roleIndex": 1,
+            "axis": "E/I"
+          },
+          {
+            "event": "C05",
+            "roleIndex": 1,
+            "axis": "T/F"
+          },
+          {
+            "event": "C06",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C07",
+            "roleIndex": 3,
+            "axis": "T/F"
+          },
+          {
+            "event": "C08",
+            "roleIndex": 1,
+            "axis": "T/F"
+          },
+          {
+            "event": "C09",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C10",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C11",
+            "roleIndex": 2,
+            "axis": "J/P"
+          },
+          {
+            "event": "C12",
+            "roleIndex": 2,
+            "axis": "E/I"
+          },
+          {
+            "event": "C13",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C14",
+            "roleIndex": 1,
+            "axis": "T/F"
+          },
+          {
+            "event": "C15",
+            "roleIndex": 1,
+            "axis": "E/I"
+          },
+          {
+            "event": "C16",
+            "roleIndex": 1,
+            "axis": "E/I"
+          },
+          {
+            "event": "C17",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C18",
+            "roleIndex": 1,
+            "axis": "T/F"
+          }
+        ],
+        "observationCounts": {
+          "J/P": 8,
+          "E/I": 5,
+          "T/F": 5
+        }
+      },
+      {
+        "omittedAxis": "T/F",
+        "pathExists": true,
+        "rolePath": [
+          {
+            "event": "C01",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C02",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C03",
+            "roleIndex": 1,
+            "axis": "S/N"
+          },
+          {
+            "event": "C04",
+            "roleIndex": 1,
+            "axis": "E/I"
+          },
+          {
+            "event": "C05",
+            "roleIndex": 2,
+            "axis": "E/I"
+          },
+          {
+            "event": "C06",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C07",
+            "roleIndex": 1,
+            "axis": "S/N"
+          },
+          {
+            "event": "C08",
+            "roleIndex": 3,
+            "axis": "E/I"
+          },
+          {
+            "event": "C09",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C10",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C11",
+            "roleIndex": 1,
+            "axis": "S/N"
+          },
+          {
+            "event": "C12",
+            "roleIndex": 1,
+            "axis": "S/N"
+          },
+          {
+            "event": "C13",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C14",
+            "roleIndex": 2,
+            "axis": "S/N"
+          },
+          {
+            "event": "C15",
+            "roleIndex": 1,
+            "axis": "E/I"
+          },
+          {
+            "event": "C16",
+            "roleIndex": 1,
+            "axis": "E/I"
+          },
+          {
+            "event": "C17",
+            "roleIndex": 1,
+            "axis": "J/P"
+          },
+          {
+            "event": "C18",
+            "roleIndex": 3,
+            "axis": "E/I"
+          }
+        ],
+        "observationCounts": {
+          "J/P": 7,
+          "S/N": 5,
+          "E/I": 6
+        }
+      },
+      {
+        "omittedAxis": "J/P",
+        "pathExists": true,
+        "rolePath": [
+          {
+            "event": "C01",
+            "roleIndex": 2,
+            "axis": "S/N"
+          },
+          {
+            "event": "C02",
+            "roleIndex": 2,
+            "axis": "T/F"
+          },
+          {
+            "event": "C03",
+            "roleIndex": 1,
+            "axis": "S/N"
+          },
+          {
+            "event": "C04",
+            "roleIndex": 1,
+            "axis": "E/I"
+          },
+          {
+            "event": "C05",
+            "roleIndex": 1,
+            "axis": "T/F"
+          },
+          {
+            "event": "C06",
+            "roleIndex": 2,
+            "axis": "S/N"
+          },
+          {
+            "event": "C07",
+            "roleIndex": 1,
+            "axis": "S/N"
+          },
+          {
+            "event": "C08",
+            "roleIndex": 1,
+            "axis": "T/F"
+          },
+          {
+            "event": "C09",
+            "roleIndex": 2,
+            "axis": "T/F"
+          },
+          {
+            "event": "C10",
+            "roleIndex": 3,
+            "axis": "S/N"
+          },
+          {
+            "event": "C11",
+            "roleIndex": 1,
+            "axis": "S/N"
+          },
+          {
+            "event": "C12",
+            "roleIndex": 1,
+            "axis": "S/N"
+          },
+          {
+            "event": "C13",
+            "roleIndex": 2,
+            "axis": "S/N"
+          },
+          {
+            "event": "C14",
+            "roleIndex": 1,
+            "axis": "T/F"
+          },
+          {
+            "event": "C15",
+            "roleIndex": 1,
+            "axis": "E/I"
+          },
+          {
+            "event": "C16",
+            "roleIndex": 1,
+            "axis": "E/I"
+          },
+          {
+            "event": "C17",
+            "roleIndex": 2,
+            "axis": "E/I"
+          },
+          {
+            "event": "C18",
+            "roleIndex": 1,
+            "axis": "T/F"
+          }
+        ],
+        "observationCounts": {
+          "S/N": 8,
+          "T/F": 6,
+          "E/I": 4
+        }
+      }
+    ],
+    "interpretation": "각 사건 네 책임 중 대상 축이 아닌 책임 하나씩을 고르는 정적 경로 구성이다. 플레이어의 실제 선호·빈도·측정 신뢰도를 뜻하지 않으며 최종 Resolver 실행을 검증한 것도 아니다."
+  },
+  "recommendedUse": "A의 현장감·반복 확인·선택 이해·완료감 진단은 참고한다. 정정 우선순위, 버전별 근거, 원고/구현/측정 구분을 먼저 적용한다. 새 전면 개편·단일 능력 선택·축 통일·보상 변경을 현재 제작 방침으로 재채택하지 않는다.",
+  "fileChanges": "이 findings_A.json만 새로 작성했다. 원고·기존 산출물·Unity·Notion은 수정하지 않았다."
+}

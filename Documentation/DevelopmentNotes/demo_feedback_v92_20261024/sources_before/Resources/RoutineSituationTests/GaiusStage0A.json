@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_COACHMAN_STAGE0_ROUTINE_A",
+  "npcId": "NPC_COACHMAN",
+  "activityId": "ACT_VISIT_COACHMAN",
+  "openingNodeId": "N_COACHMAN_STAGE0_ROUTINE_A_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "requiredCompletedSceneId": "DLG_COACHMAN_FIRST_VISIT",
+  "situationTitle": "오늘은 돌아서 왔어",
+  "situationText": "일반 방문을 마친 뒤의 재방문. 가이오가 운행을 마치고 돌아온 상황.\n이 장면은 비 뒤 진흙이 남은 길을 피해 돌아온 날에 사용한다. 결빙·폭설 상황에는 사용하지 않는다.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_A_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 수레 옆에서 신발에 묻은 흙을 털고 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“왔어? 오늘은 좀 돌아서 왔네.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“늘 가던 길에 진흙이 깊더라고.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_A_CHOICE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_A_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_COACHMAN_STAGE0_ROUTINE_A_SAFE_RETURN",
+          "text": "“돌아오는 길은 괜찮았어요?”",
+          "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_01"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE0_ROUTINE_A_DETOUR_REASON",
+          "text": "“어느 길로 돌아올지 금방 생각나세요?”",
+          "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_02"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE0_ROUTINE_A_DETOUR_SIGHTS",
+          "text": "“돌아가는 길에도 볼 게 있겠네요.”",
+          "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“돌아오는 길은 괜찮았어요?”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“응. 단단한 쪽으로 골라 왔지.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“조금 늦었어도 말도 수레도 멀쩡하잖아.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“난 그거면 돼.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“어느 길로 돌아올지 금방 생각나세요?”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“익숙한 길은 몇 개 떠오르지.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그래도 오늘 지나갈 만한지는 가서 봐야 알아.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“길까지 내 기억대로 있어주진 않더라고.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“돌아가는 길에도 볼 게 있겠네요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“있지. 큰길에서 못 보던 것도 보이고.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“나는 냇가 쪽을 봤는데, 얘는 자꾸 풀밭 쪽으로 가려더군.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“구경하고 싶은 게 서로 달랐어.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_A_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 흙 묻은 신발을 내려다본다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“아이고. 나는 돌아왔는데 흙은 아직 안 내려가네.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "context": "Owner-approved explicit situation test only",
+    "sourceSha256": "160dbed286d2c6b4c6f24bdcdd3ed8b01ff6f8c86326bc1c6ffc607bc62f047a",
+    "newStableIds": 0,
+    "sceneSelection": "Manual; no automatic order or probability",
+    "rewardPolicy": "No new relation/Trust/Job/Style/economic effects; ordinary activity settlement only",
+    "visitPolicy": "Routine only on first visit of the half-month; second-visit Micro remains separate"
+  }
+}

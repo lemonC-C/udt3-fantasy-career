@@ -1,0 +1,2373 @@
+{
+  "eventId": {
+    "value": "EV_CORE_C04"
+  },
+  "coreOrder": 4,
+  "displayName": "첫눈의 손님",
+  "contentSchemaVersion": 2,
+  "contentVersion": 1,
+  "locationId": {
+    "value": "LOC_INN_ENTRANCE"
+  },
+  "openingNodeId": {
+    "value": "N_C04_OPEN"
+  },
+  "nodes": [
+    {
+      "nodeId": {
+        "value": "N_C04_OPEN"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C04_RESP"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_RESP"
+      },
+      "nodeType": {
+        "value": "RESPONSIBILITY_CHOICE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": "SET_C04_RESP"
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_COMMON_RESULT"
+      },
+      "nodeType": {
+        "value": "RECONVERGE"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C04_REVEAL"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_REVEAL"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C04_COMPLETE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_COMPLETE"
+      },
+      "nodeType": {
+        "value": "COMPLETE"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_HEALER_ENTER"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C04_HEALER_ADD_JOB"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C04_HEALER_ANCHOR"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_HEALER_ANCHOR"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C04_HEALER_STYLE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_HEALER_STYLE"
+      },
+      "nodeType": {
+        "value": "STYLE_CHOICE"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": "SET_C04_HEALER_STYLE_EI"
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_HEALER_EXECUTE_E"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C04_HEALER_STYLE_E"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C04_HEALER_BASIC_GATE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_HEALER_EXECUTE_I"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C04_HEALER_STYLE_I"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C04_HEALER_BASIC_GATE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_HEALER_RESULT_BASE"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C04_COMMON_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_HEALER_RESULT_BASIC"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C04_COMMON_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_HEALER_BASIC_GATE"
+      },
+      "nodeType": {
+        "value": "STAT_GATE_BASIC"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [
+        {
+          "value": "GATE_C04_HEALER_BASIC"
+        }
+      ],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_HEALER_BASIC_ACTION"
+      },
+      "nodeType": {
+        "value": "STAT_ACTION_BASIC"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C04_HEALER_RESULT_BASIC"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_GUARDIAN_ENTER"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C04_GUARDIAN_ADD_JOB"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C04_GUARDIAN_ANCHOR"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_GUARDIAN_ANCHOR"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C04_GUARDIAN_STYLE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_GUARDIAN_STYLE"
+      },
+      "nodeType": {
+        "value": "STYLE_CHOICE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": "SET_C04_GUARDIAN_STYLE_JP"
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_GUARDIAN_EXECUTE_J"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C04_GUARDIAN_STYLE_J"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C04_GUARDIAN_RESULT_BASE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_GUARDIAN_EXECUTE_P"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C04_GUARDIAN_STYLE_P"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C04_GUARDIAN_RESULT_BASE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_GUARDIAN_RESULT_BASE"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C04_COMMON_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_TRADER_ENTER"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C04_TRADER_ADD_JOB"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C04_TRADER_ANCHOR"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_TRADER_ANCHOR"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C04_TRADER_STYLE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_TRADER_STYLE"
+      },
+      "nodeType": {
+        "value": "STYLE_CHOICE"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": "SET_C04_TRADER_STYLE_JP"
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_TRADER_EXECUTE_J"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C04_TRADER_STYLE_J"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C04_TRADER_RESULT_BASE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_TRADER_EXECUTE_P"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C04_TRADER_STYLE_P"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C04_TRADER_RESULT_BASE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_TRADER_RESULT_BASE"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": "LOC_INN_GUEST_ROOM"
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C04_COMMON_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_MESSENGER_ENTER"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C04_MESSENGER_ADD_JOB"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C04_MESSENGER_ANCHOR"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_MESSENGER_ANCHOR"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C04_MESSENGER_STYLE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_MESSENGER_STYLE"
+      },
+      "nodeType": {
+        "value": "STYLE_CHOICE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": "SET_C04_MESSENGER_STYLE_SN"
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_MESSENGER_EXECUTE_S"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C04_MESSENGER_STYLE_S"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C04_MESSENGER_RESULT_BASE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_MESSENGER_EXECUTE_N"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C04_MESSENGER_STYLE_N"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C04_MESSENGER_RESULT_BASE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C04_MESSENGER_RESULT_BASE"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C04_COMMON_RESULT"
+      }
+    }
+  ],
+  "responsibilityChoiceSets": [
+    {
+      "choiceSetId": {
+        "value": "SET_C04_RESP"
+      },
+      "options": [
+        {
+          "choiceId": {
+            "value": "CHO_C04_RESP_HEALER"
+          },
+          "branchId": "HEALER",
+          "displayTextKey": {
+            "value": ""
+          },
+          "jobId": {
+            "value": "JOB_HEALER"
+          },
+          "nextNodeId": {
+            "value": "N_C04_HEALER_ENTER"
+          }
+        },
+        {
+          "choiceId": {
+            "value": "CHO_C04_RESP_GUARDIAN"
+          },
+          "branchId": "GUARDIAN",
+          "displayTextKey": {
+            "value": ""
+          },
+          "jobId": {
+            "value": "JOB_GUARDIAN"
+          },
+          "nextNodeId": {
+            "value": "N_C04_GUARDIAN_ENTER"
+          }
+        },
+        {
+          "choiceId": {
+            "value": "CHO_C04_RESP_TRADER"
+          },
+          "branchId": "TRADER",
+          "displayTextKey": {
+            "value": ""
+          },
+          "jobId": {
+            "value": "JOB_TRADER"
+          },
+          "nextNodeId": {
+            "value": "N_C04_TRADER_ENTER"
+          }
+        },
+        {
+          "choiceId": {
+            "value": "CHO_C04_RESP_MESSENGER"
+          },
+          "branchId": "MESSENGER",
+          "displayTextKey": {
+            "value": ""
+          },
+          "jobId": {
+            "value": "JOB_MESSENGER"
+          },
+          "nextNodeId": {
+            "value": "N_C04_MESSENGER_ENTER"
+          }
+        }
+      ]
+    }
+  ],
+  "styleChoiceSets": [
+    {
+      "choiceSetId": {
+        "value": "SET_C04_HEALER_STYLE_EI"
+      },
+      "branchId": "HEALER",
+      "axis": {
+        "value": "AXIS_EI"
+      },
+      "fitness": 3,
+      "optionLeft": {
+        "choiceId": {
+          "value": "CHO_C04_HEALER_STYLE_E"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_E"
+        },
+        "nextNodeId": {
+          "value": "N_C04_HEALER_EXECUTE_E"
+        }
+      },
+      "optionRight": {
+        "choiceId": {
+          "value": "CHO_C04_HEALER_STYLE_I"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_I"
+        },
+        "nextNodeId": {
+          "value": "N_C04_HEALER_EXECUTE_I"
+        }
+      }
+    },
+    {
+      "choiceSetId": {
+        "value": "SET_C04_GUARDIAN_STYLE_JP"
+      },
+      "branchId": "GUARDIAN",
+      "axis": {
+        "value": "AXIS_JP"
+      },
+      "fitness": 3,
+      "optionLeft": {
+        "choiceId": {
+          "value": "CHO_C04_GUARDIAN_STYLE_J"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_J"
+        },
+        "nextNodeId": {
+          "value": "N_C04_GUARDIAN_EXECUTE_J"
+        }
+      },
+      "optionRight": {
+        "choiceId": {
+          "value": "CHO_C04_GUARDIAN_STYLE_P"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_P"
+        },
+        "nextNodeId": {
+          "value": "N_C04_GUARDIAN_EXECUTE_P"
+        }
+      }
+    },
+    {
+      "choiceSetId": {
+        "value": "SET_C04_TRADER_STYLE_JP"
+      },
+      "branchId": "TRADER",
+      "axis": {
+        "value": "AXIS_JP"
+      },
+      "fitness": 3,
+      "optionLeft": {
+        "choiceId": {
+          "value": "CHO_C04_TRADER_STYLE_J"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_J"
+        },
+        "nextNodeId": {
+          "value": "N_C04_TRADER_EXECUTE_J"
+        }
+      },
+      "optionRight": {
+        "choiceId": {
+          "value": "CHO_C04_TRADER_STYLE_P"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_P"
+        },
+        "nextNodeId": {
+          "value": "N_C04_TRADER_EXECUTE_P"
+        }
+      }
+    },
+    {
+      "choiceSetId": {
+        "value": "SET_C04_MESSENGER_STYLE_SN"
+      },
+      "branchId": "MESSENGER",
+      "axis": {
+        "value": "AXIS_SN"
+      },
+      "fitness": 3,
+      "optionLeft": {
+        "choiceId": {
+          "value": "CHO_C04_MESSENGER_STYLE_S"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_S"
+        },
+        "nextNodeId": {
+          "value": "N_C04_MESSENGER_EXECUTE_S"
+        }
+      },
+      "optionRight": {
+        "choiceId": {
+          "value": "CHO_C04_MESSENGER_STYLE_N"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_N"
+        },
+        "nextNodeId": {
+          "value": "N_C04_MESSENGER_EXECUTE_N"
+        }
+      }
+    }
+  ],
+  "statGates": [
+    {
+      "gateId": {
+        "value": "GATE_C04_HEALER_BASIC"
+      },
+      "stage": {
+        "value": "BASIC"
+      },
+      "statId": {
+        "value": "STAT_EMPATHY"
+      },
+      "requiredValue": 16,
+      "displayWhenLocked": true,
+      "publicRequirementTextKey": {
+        "value": ""
+      },
+      "enabledNextNodeId": {
+        "value": "N_C04_HEALER_BASIC_ACTION"
+      },
+      "lockedNextNodeId": {
+        "value": "N_C04_HEALER_RESULT_BASE"
+      }
+    }
+  ],
+  "resultOperations": [
+    {
+      "operationId": {
+        "value": "OP_C04_HEALER_ADD_JOB"
+      },
+      "type": {
+        "value": "ADD_JOB_SELECTION"
+      },
+      "key": {
+        "value": "JOB_HEALER"
+      },
+      "value": "",
+      "sourceEventId": {
+        "value": "EV_CORE_C04"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C04_RESP_HEALER"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C04_HEALER_STYLE_E"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_EI"
+      },
+      "value": "STYLE_E",
+      "sourceEventId": {
+        "value": "EV_CORE_C04"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C04_HEALER_STYLE_E"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C04_HEALER_STYLE_I"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_EI"
+      },
+      "value": "STYLE_I",
+      "sourceEventId": {
+        "value": "EV_CORE_C04"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C04_HEALER_STYLE_I"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C04_GUARDIAN_ADD_JOB"
+      },
+      "type": {
+        "value": "ADD_JOB_SELECTION"
+      },
+      "key": {
+        "value": "JOB_GUARDIAN"
+      },
+      "value": "",
+      "sourceEventId": {
+        "value": "EV_CORE_C04"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C04_RESP_GUARDIAN"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C04_GUARDIAN_STYLE_J"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_JP"
+      },
+      "value": "STYLE_J",
+      "sourceEventId": {
+        "value": "EV_CORE_C04"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C04_GUARDIAN_STYLE_J"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C04_GUARDIAN_STYLE_P"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_JP"
+      },
+      "value": "STYLE_P",
+      "sourceEventId": {
+        "value": "EV_CORE_C04"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C04_GUARDIAN_STYLE_P"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C04_TRADER_ADD_JOB"
+      },
+      "type": {
+        "value": "ADD_JOB_SELECTION"
+      },
+      "key": {
+        "value": "JOB_TRADER"
+      },
+      "value": "",
+      "sourceEventId": {
+        "value": "EV_CORE_C04"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C04_RESP_TRADER"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C04_TRADER_STYLE_J"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_JP"
+      },
+      "value": "STYLE_J",
+      "sourceEventId": {
+        "value": "EV_CORE_C04"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C04_TRADER_STYLE_J"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C04_TRADER_STYLE_P"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_JP"
+      },
+      "value": "STYLE_P",
+      "sourceEventId": {
+        "value": "EV_CORE_C04"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C04_TRADER_STYLE_P"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C04_MESSENGER_ADD_JOB"
+      },
+      "type": {
+        "value": "ADD_JOB_SELECTION"
+      },
+      "key": {
+        "value": "JOB_MESSENGER"
+      },
+      "value": "",
+      "sourceEventId": {
+        "value": "EV_CORE_C04"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C04_RESP_MESSENGER"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C04_MESSENGER_STYLE_S"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_SN"
+      },
+      "value": "STYLE_S",
+      "sourceEventId": {
+        "value": "EV_CORE_C04"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C04_MESSENGER_STYLE_S"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C04_MESSENGER_STYLE_N"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_SN"
+      },
+      "value": "STYLE_N",
+      "sourceEventId": {
+        "value": "EV_CORE_C04"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C04_MESSENGER_STYLE_N"
+      }
+    }
+  ],
+  "dialoguePresentationBlocks": [
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C04_OPEN"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "첫눈이 점점 굵어진다. 플레이어가 마지막 장작 묶음을 안으로 옮기는 동안 젖은 짐을 든 여행자들이 여관 입구로 들어온다."
+            },
+            {
+              "speakerId": {
+                "value": "NPC_INNKEEPER"
+              },
+              "speakerLabel": "여관 주인",
+              "displayRole": "",
+              "text": "이거 한 묶음만 더 안쪽으로 옮겨줘."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "문을 열 때마다 녹은 눈과 물기가 바닥에 번진다. 드보라는 유난히 지친 손님 한 사람을 먼저 앉힌다."
+            },
+            {
+              "speakerId": {
+                "value": "NPC_HERBALIST"
+              },
+              "speakerLabel": "드보라",
+              "displayRole": "",
+              "text": "여기 앉으세요. 손부터 좀 녹이고요."
+            },
+            {
+              "speakerId": {
+                "value": "NPC_INNKEEPER"
+              },
+              "speakerLabel": "여관 주인",
+              "displayRole": "",
+              "text": "길이 이 정도면 오늘은 다들 여기서 자야겠네."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "입구의 미끄럼·젖은 짐, 추위와 피로, 제한된 이불·땔감·음식, 마을에서 기다리는 사람에게 전할 소식이 한꺼번에 드러난다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C04_REVEAL"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "늦은 밤, 외지 노인 손님이 창밖 광장 쪽을 보다가 말한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "외지 노인",
+              "displayRole": "",
+              "text": "아까 광장에 이름 하나 비어 있는 자리 있더군."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "외지 노인",
+              "displayRole": "",
+              "text": "너희가 들은 이야기만 있는 건 아닐 거다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "노인은 더 자세한 설명을 하지 않는다. 어느 Branch도 이 암시를 독점하지 않는다."
+            },
+            {
+              "speakerId": {
+                "value": "NPC_INNKEEPER"
+              },
+              "speakerLabel": "여관 주인",
+              "displayRole": "",
+              "text": "오늘은 여기까지. 아침에 길부터 다시 보자."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "창밖에 첫눈이 쌓이고 여관 안의 생활 소리가 잦아든다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C04_HEALER_ANCHOR"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "물·온기·마른 자리의 공통 돌봄 뒤 첫 상태 재확인 시점."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C04_HEALER_EXECUTE_E"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 손님 곁에 앉아 춥거나 어지러운지, 움직일 수 있는지 짧게 묻는다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "답변에 따라 물·담요·휴식 위치 조정 → 잠시 뒤 다시 한 가지 상태 확인."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "손님이 “조금 나아졌지만 아직 쉬고 싶다”처럼 현재 상태를 말한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "무리해 다시 길을 나서지 않고 회복 상태에 맞는 휴식 계획이 정해진다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "손님 곁에 필요한 물·담요만 남고 불필요한 물건은 정리된다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C04_HEALER_EXECUTE_I"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 말을 걸기 전 손님의 손 움직임·호흡·일어설 때 균형을 짧게 살핀다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "눈에 보이는 변화 확인 → 필요한 한두 질문만 함 → 그 결과로 휴식·물·이동 여부 조정."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "손님은 길게 설명하지 않아도 필요한 질문에만 답하고 다시 쉰다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "무리해 다시 길을 나서지 않고 회복 상태에 맞는 휴식 계획이 정해진다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C04_HEALER_BASIC_ACTION"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "현재 상황을 짧게 설명하고 호흡과 말 속도에 맞춰, 손님이 스스로 침상에서 쉴 수 있게 안정시킨다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C04_GUARDIAN_ANCHOR"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "입구를 한번 정리한 뒤에도 사람·짐·눈이 계속 움직임."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C04_GUARDIAN_EXECUTE_J"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 문 안쪽부터 ‘젖은 짐 자리 / 사람 통로 / 미끄러운 곳’ 세 구역을 먼저 만든다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "짐 이동 → 통로 확보 → 얼음·물기 표시 → 정한 범위 유지."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "여관 주인이나 손님이 짐을 놓을 자리를 바로 이해하고 통로를 비운다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "추가로 미끄러지거나 짐에 걸리는 사고 없이 입구가 유지된다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "세 구역 경계가 한눈에 보인다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C04_GUARDIAN_EXECUTE_P"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "가장 미끄러운 문턱과 현재 들어오는 사람 사이에 먼저 짧은 경계를 만든다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "첫 짐 도착에 맞춰 짐 자리 추가 → 녹은 눈이 번지면 통로 경계 이동 → 필요 없어진 표시 제거."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "사람과 짐이 들어오는 흐름이 바뀔 때마다 경계도 같이 옮겨진다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "추가로 미끄러지거나 짐에 걸리는 사고 없이 입구가 유지된다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C04_TRADER_ANCHOR"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "손님 수·재고·밤 시간·다음 조달 시점이 모두 확인됨."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C04_TRADER_EXECUTE_J"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 이불·땔감·음식을 밤 시간대별 최소량으로 나눈다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "저녁 몫 배분 → 한밤 확인 몫 따로 둠 → 아침 전 마지막 몫 표시."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "여관 주인은 “이건 밤 확인 때 열면 되겠네.”라고 배분 시점만 확인."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "밤사이 필수 물자가 끊기지 않고 다음 조달까지 이어진다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "시간대별 묶음이 남는다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C04_TRADER_EXECUTE_P"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "가장 젖고 추운 손님에게 필요한 이불·따뜻한 음식부터 먼저 낸다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "첫 사용 뒤 남은 재고 확인 → 다음 필요가 생길 때 재배분 → 한밤 잔량을 보고 마지막 몫 조정."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "여관 주인은 현재 남은 수량을 함께 세어 다음 배분 가능량을 확인."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "밤사이 필수 물자가 끊기지 않고 다음 조달까지 이어진다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C04_MESSENGER_ANCHOR"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "길 상태·여관 체류 결정·수신 대상이 정리됨."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C04_MESSENGER_EXECUTE_S"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 ‘길 / 숙박 / 다음 확인’ 세 항목으로 짧은 전달문을 만든다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "수신자마다 같은 세 항목 전달 → 확인 질문 받음 → 누락 없이 반복."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "수신자는 “오늘은 여관에 있고 길은 내일 다시 확인하는 거지?”라고 되짚는다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "기다리는 사람들이 현재 위치와 다음 확인 시점을 정확히 안다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "세 항목이 같은 형식으로 여러 수신자에게 남는다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C04_MESSENGER_EXECUTE_N"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 손님별로 기다리는 사람·마부·다음 목적지를 연결해 본다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "같은 사람을 기다리는 두 수신자 메시지 묶음 → 체류 사실과 길 상태를 연결해서 전달 → 다음 확인 시점까지 덧붙임."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "수신자는 자신과 관계된 소식의 연결을 이해하고 불필요하게 여관으로 이동하지 않는다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "기다리는 사람들이 현재 위치와 다음 확인 시점을 정확히 안다."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presentationTexts": [
+    {
+      "sourceId": {
+        "value": "CHO_C04_RESP_HEALER"
+      },
+      "text": "춥고 지친 손님에게 먹을 것과 쉴 자리를 마련하고, 다시 움직일 수 있는 상태인지 살펴야 한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C04_HEALER_STYLE_E"
+      },
+      "text": "손님에게 바로 상태를 물으며, 반응에 맞춰 다음 돌봄을 정한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C04_HEALER_STYLE_I"
+      },
+      "text": "표정·호흡·움직임을 먼저 살핀 뒤, 필요한 것만 물어 다음 돌봄을 정한다."
+    },
+    {
+      "sourceId": {
+        "value": "GATE_C04_HEALER_BASIC"
+      },
+      "text": "공감16 · 현재 상황을 짧게 설명하고 호흡과 말 속도에 맞춰, 손님이 스스로 침상에서 쉴 수 있게 안정시킨다."
+    },
+    {
+      "sourceId": {
+        "value": "N_C04_HEALER_RESULT_BASE"
+      },
+      "text": "지금 상태로 작업을 마무리한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C04_RESP_GUARDIAN"
+      },
+      "text": "여관 입구의 얼음과 물기를 정리하고, 젖은 짐과 손님의 이동 자리를 나눠 더 다치지 않게 해야 한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C04_GUARDIAN_STYLE_J"
+      },
+      "text": "입구·짐·이동 구역을 먼저 나눠, 정한 범위 안에서 지킨다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C04_GUARDIAN_STYLE_P"
+      },
+      "text": "지금 필요한 경계만 먼저 만들고, 사람과 눈의 움직임에 맞춰 범위를 바꾼다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C04_RESP_TRADER"
+      },
+      "text": "한정된 이불·땔감·음식을 밤사이 끊기지 않도록 필요한 양으로 나눠 준비해야 한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C04_TRADER_STYLE_J"
+      },
+      "text": "밤까지 필요한 양을 먼저 나누고, 정한 시점마다 재고를 확인한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C04_TRADER_STYLE_P"
+      },
+      "text": "지금 가장 필요한 몫부터 내주고, 남은 양을 볼 때마다 다음 배분을 정한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C04_RESP_MESSENGER"
+      },
+      "text": "길이 막힌 사실과 손님이 머문다는 소식을, 마을에서 기다리는 사람에게 정확히 전해야 한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C04_MESSENGER_STYLE_S"
+      },
+      "text": "길 상태·머무는 곳·다음 확인 시간을 항목별로 그대로 정리해 전한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C04_MESSENGER_STYLE_N"
+      },
+      "text": "누가 누구를 기다리는지 연결을 따라, 서로 필요한 소식을 묶어 전한다."
+    }
+  ],
+  "completionPayloads": [
+    {
+      "sourceResultNodeId": {
+        "value": "N_C04_HEALER_RESULT_BASE"
+      },
+      "resultStateId": {
+        "value": "RES_C04_HEALER_BASE"
+      },
+      "statVariantId": {
+        "value": ""
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C04_OUTSIDER_WARNING"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    },
+    {
+      "sourceResultNodeId": {
+        "value": "N_C04_HEALER_RESULT_BASIC"
+      },
+      "resultStateId": {
+        "value": "RES_C04_HEALER_BASIC"
+      },
+      "statVariantId": {
+        "value": "RES_C04_HEALER_BASIC"
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C04_OUTSIDER_WARNING"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    },
+    {
+      "sourceResultNodeId": {
+        "value": "N_C04_GUARDIAN_RESULT_BASE"
+      },
+      "resultStateId": {
+        "value": "RES_C04_GUARDIAN_BASE"
+      },
+      "statVariantId": {
+        "value": ""
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C04_OUTSIDER_WARNING"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    },
+    {
+      "sourceResultNodeId": {
+        "value": "N_C04_TRADER_RESULT_BASE"
+      },
+      "resultStateId": {
+        "value": "RES_C04_TRADER_BASE"
+      },
+      "statVariantId": {
+        "value": ""
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C04_OUTSIDER_WARNING"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    },
+    {
+      "sourceResultNodeId": {
+        "value": "N_C04_MESSENGER_RESULT_BASE"
+      },
+      "resultStateId": {
+        "value": "RES_C04_MESSENGER_BASE"
+      },
+      "statVariantId": {
+        "value": ""
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C04_OUTSIDER_WARNING"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    }
+  ]
+}

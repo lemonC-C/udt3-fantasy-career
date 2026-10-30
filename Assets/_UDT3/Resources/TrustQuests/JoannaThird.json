@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_JOANNA_TRUST_03",
+  "npcId": "NPC_STOREKEEPER",
+  "handoverSceneId": "DLG_STOREKEEPER_TRUST_03_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "요안나",
+          "text": "깔개만 손봐서는 덮어둘 물건까지 챙길 수가 없네. 위쪽에 쓸 천도 준비해뒀어."
+        },
+        {
+          "speaker": "요안나",
+          "text": "남쪽 성 광장에서 내 몫으로 둔 습기 차단용 천 두 장을 받아다줄래?"
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "남쪽 성 광장 · 습기 차단용 천 2장"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n습기 차단용 천 2장이 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n습기 차단용 천 2장"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "습기 차단용 천 두 장이에요."
+        },
+        {
+          "speaker": "요안나",
+          "text": "내가 주문한 것부터 맞춰볼게. 이쪽으로."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "요안나가 받은 천 두 장을 주문 메모와 대조하고, 한 장의 모서리를 상자에 대본다."
+        },
+        {
+          "speaker": "요안나",
+          "text": "네가 받아오는 동안 나는 안쪽 상자를 옮겨뒀어. 이번엔 일을 덜 겹쳤네."
+        },
+        {
+          "speaker": "요안나",
+          "text": "다음에도 내가 전부 붙들고 있으면 말해줘. 손은 둘인데 자꾸 셋인 줄 알아."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "비축을 지킬 덮개",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v83_OWNER_APPROVED_v84",
+    "approvedSourceSha256": "a896e65c84dd09dab421fdbf777bcf77a6ecb04726a21eab89dc352a03a4a86d",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\third_trust_dialogue_integration_v84_20261024\\approved_third13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

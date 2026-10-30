@@ -1,0 +1,1570 @@
+--- v109/Assets/_UDT3/Data/System/ActivityPlanCatalog.asset
++++ v110/Assets/_UDT3/Data/System/ActivityPlanCatalog.asset
+@@ -79,7 +79,7 @@
+     familiarityGain: 2
+     ownerNpcId:
+       value: NPC_HERBALIST
+-    description: "플레이어가 잎과 줄기를 건조대에 나누어 펼친다."
++    description: "잎과 줄기를 나누어 펼치고 겹친 곳을 살피며 건조대를 정리한다."
+     requirementKind: 4
+     requiredEvidenceId:
+       value: ACT_VISIT_HERBALIST
+@@ -91,7 +91,7 @@
+       bands:
+       - key: result
+         texts:
+-        - "뵈뵈: 이제 잎 사이로 바람은 들어가네.\n뵈뵈: 어디까지 말랐는지는 내가 마저 볼게."
++        - "잎과 줄기가 겹치지 않게 펼쳤다. 건조 상태 확인은 뵈뵈에게 맡겼다."
+   - activityId:
+       value: ACT_WORK_TAILOR_MENDING_ASSIST
+     modeId:
+@@ -104,7 +104,7 @@
+     familiarityGain: 2
+     ownerNpcId:
+       value: NPC_TAILOR
+-    description: "옷과 자루의 기본 수선을 맡아 품삯을 받는다."
++    description: "옷과 자루의 해진 자리를 살피고 기본 바느질을 돕는다."
+     requirementKind: 4
+     requiredEvidenceId:
+       value: ACT_VISIT_TAILOR
+@@ -116,8 +116,8 @@
+       bands:
+       - key: result
+         texts:
+-        - "당기던 부분을 먼저 풀어주니 새 실밥에 힘이 덜 걸렸다."
+-        - "겉으로만 덮지 않고 안쪽 찢어진 방향까지 맞춰 다시 꿰맸다."
++        - "천이 당기는 곳을 먼저 풀고 해진 자리에 새 실을 걸었다."
++        - "안쪽 찢어진 방향을 맞춘 뒤 벌어진 부분을 다시 꿰맸다."
+   - activityId:
+       value: ACT_WORK_STOREKEEPER_DELIVERY_SORT
+     modeId:
+@@ -130,7 +130,7 @@
+     familiarityGain: 2
+     ownerNpcId:
+       value: NPC_STOREKEEPER
+-    description: "출고 물자를 목적지와 시기에 맞춰 나눈다."
++    description: "목적지와 출고 순서를 확인해 물자를 묶고 놓을 자리를 나눈다."
+     requirementKind: 4
+     requiredEvidenceId:
+       value: ACT_VISIT_STOREKEEPER
+@@ -142,8 +142,8 @@
+       bands:
+       - key: result
+         texts:
+-        - "내일 아침 먼저 나갈 묶음이 통로 가까이 모였다."
+-        - "목적지가 같은 물자를 한 줄로 맞추자 출고 동선이 짧아졌다."
++        - "먼저 나갈 물자를 확인해 통로 가까운 자리부터 채웠다."
++        - "목적지가 같은 묶음을 모으고 출고 순서대로 줄을 맞췄다."
+   - activityId:
+       value: ACT_WORK_MERCHANT_STALL_ASSIST
+     modeId:
+@@ -156,7 +156,7 @@
+     familiarityGain: 2
+     ownerNpcId:
+       value: NPC_MERCHANT
+-    description: "가판을 정리하고 손님 흐름에 맞춰 판매를 돕는다."
++    description: "물건을 용도별로 정리하고 손님이 찾는 물건을 꺼내 판매를 돕는다."
+     requirementKind: 4
+     requiredEvidenceId:
+       value: ACT_VISIT_MERCHANT
+@@ -168,8 +168,8 @@
+       bands:
+       - key: result
+         texts:
+-        - "자주 찾는 물건을 손 닿는 곳으로 옮기자 손님이 덜 엉켰다."
+-        - "비슷한 물건을 한데 두지 않고 용도별로 갈라놓으니 질문이 줄었다."
++        - "손님이 자주 찾는 물건을 앞에 두고 가판 사이 통로를 비웠다."
++        - "손님이 찾는 용도를 듣고 알맞은 물건을 꺼내 건넸다."
+   - activityId:
+       value: ACT_WORK_INNKEEPER_ROOM_TABLE_PREP
+     modeId:
+@@ -182,7 +182,7 @@
+     familiarityGain: 2
+     ownerNpcId:
+       value: NPC_INNKEEPER
+-    description: "손님방과 큰 식탁을 준비한다."
++    description: "손님이 쓸 침구와 물을 준비하고 객실과 식탁 주변을 정돈한다."
+     requirementKind: 4
+     requiredEvidenceId:
+       value: ACT_VISIT_INNKEEPER
+@@ -194,8 +194,8 @@
+       bands:
+       - key: result
+         texts:
+-        - "짐을 내려둘 자리를 먼저 비워 손님이 문 앞에 몰리지 않았다."
+-        - "늦게 온 손님이 바로 쉴 수 있도록 물과 침구를 먼저 준비했다."
++        - "짐을 내려둘 곳과 식탁 사이를 비우고 자리를 정돈했다."
++        - "늦게 온 손님이 바로 쉴 수 있도록 물과 침구를 준비했다."
+   - activityId:
+       value: ACT_WORK_MUSICIAN_PERFORMANCE_PREP
+     modeId:
+@@ -208,7 +208,7 @@
+     familiarityGain: 2
+     ownerNpcId:
+       value: NPC_MUSICIAN
+-    description: "악기·의자·악보를 정리하고 공연 준비를 돕는다."
++    description: "연주 순서에 맞춰 악보와 의자를 정리하고 공연 준비를 돕는다."
+     requirementKind: 4
+     requiredEvidenceId:
+       value: ACT_VISIT_MUSICIAN
+@@ -220,8 +220,8 @@
+       bands:
+       - key: result
+         texts:
+-        - "연주 순서대로 악보를 놓아 곡 사이 준비 시간이 줄었다."
+-        - "큰 악기를 뒤로 옮겨 앞줄 시야가 막히지 않게 했다."
++        - "연주할 순서대로 악보를 놓고 다음 곡에 쓸 자리를 표시했다."
++        - "앞줄 시야가 가리지 않도록 악기와 의자의 위치를 맞췄다."
+   - activityId:
+       value: ACT_WORK_SCRIBE_DOCUMENT_COPY
+     modeId:
+@@ -234,7 +234,7 @@
+     familiarityGain: 2
+     ownerNpcId:
+       value: NPC_SCRIBE
+-    description: "문서를 분류하고 단순 필사를 돕는다."
++    description: "문서를 날짜와 종류별로 나누고 원문을 확인하며 옮겨 적는다."
+     requirementKind: 4
+     requiredEvidenceId:
+       value: ACT_VISIT_SCRIBE
+@@ -246,8 +246,8 @@
+       bands:
+       - key: result
+         texts:
+-        - "날짜가 섞였던 문서를 다시 순서대로 묶어 찾기 쉬워졌다."
+-        - "흐린 부분은 임의로 채우지 않고 별도 표시해 원문 대조가 가능하게 남겼다."
++        - "날짜가 섞인 문서를 다시 모아 순서대로 묶었다."
++        - "흐린 글자는 임의로 채우지 않고 원문을 대조할 곳으로 표시했다."
+   - activityId:
+       value: ACT_WORK_BLACKSMITH_COLD_HORSESHOE_SORT
+     modeId:
+@@ -260,7 +260,7 @@
+     familiarityGain: 2
+     ownerNpcId:
+       value: NPC_BLACKSMITH
+-    description: "분리된 차가운 금속 말굽의 마모를 살피고 정리한다. 장착과 최종 판단은 후람이 맡는다."
++    description: "차갑게 식은 말굽의 닳은 자리를 살펴 분류한다. 재사용 판단과 장착은 후람에게 맡긴다."
+     requirementKind: 4
+     requiredEvidenceId:
+       value: ACT_VISIT_BLACKSMITH
+@@ -272,7 +272,7 @@
+       bands:
+       - key: result
+         texts:
+-        - "후람: 닳은 자리는 분명하게 찾았네.\n후람: 실제 다시 쓸 수 있는 건 내가 확인하고 장착 담당자와 맞추마."
++        - "닳은 자리를 표시한 차가운 말굽을 모아 후람에게 넘겼다."
+   - activityId:
+       value: ACT_TRAIN_SELF_STAMINA_BASIC
+     modeId:
+@@ -291,7 +291,7 @@
+         value: STAT_INTUITION
+       statLabel: "예측"
+       xp: 2
+-    description: 호흡·자세·지구력을 혼자 반복한다.
++    description: "맨몸 동작을 반복하며 호흡과 자세를 맞춘다."
+     resultDefinition:
+       rule: 1
+       selectionKey: train:train_body
+@@ -301,19 +301,19 @@
+       bands:
+       - key: first
+         texts:
+-        - 처음부터 횟수를 늘리기보다 자세가 무너지지 않는 범위를 확인했다.
++        - "천천히 몸을 움직이며 자세가 흐트러지는 지점을 확인했다."
+       - key: early
+         texts:
+-        - 호흡이 흐트러지는 지점을 전보다 조금 늦게 맞았다.
+-        - 같은 동작을 반복해도 마지막 자세가 처음보다 덜 무너졌다.
++        - "숨을 고르고 동작을 나누어 정해 둔 횟수만큼 반복했다."
++        - "자세가 무너지면 잠시 멈춘 뒤 처음 자세부터 다시 맞췄다."
+       - key: steady
+         texts:
+-        - 처음엔 의식하던 호흡과 자세가 조금씩 함께 움직이기 시작했다.
+-        - 힘을 한꺼번에 쓰지 않고 동작 사이에 힘을 나누는 감각이 생겼다.
++        - "호흡에 맞춰 몸을 움직이며 동작마다 들어가는 힘을 조절했다."
++        - "동작 사이에 중심을 바로잡고 끝까지 같은 자세를 유지해 봤다."
+       - key: skilled
+         texts:
+-        - 반복 횟수보다 움직임의 낭비를 줄이는 쪽으로 연습이 바뀌었다.
+-        - 힘든 동작 뒤에도 자세를 다시 회복하는 시간이 짧아졌다.
++        - "힘을 줄 때와 풀 때를 나누어 불필요한 움직임을 줄여 봤다."
++        - "힘든 동작 뒤에도 호흡을 고른 뒤 다음 동작으로 이어 갔다."
+   - activityId:
+       value: ACT_TRAIN_SELF_KNOWLEDGE_BASIC
+     modeId:
+@@ -332,7 +332,7 @@
+         value: STAT_CREATIVITY
+       statLabel: "창의"
+       xp: 2
+-    description: "책의 내용을 읽고 자신의 말로 다시 정리한다."
++    description: "책을 읽고 핵심과 궁금한 점을 자신의 말로 정리한다."
+     resultDefinition:
+       rule: 1
+       selectionKey: train:train_knowledge
+@@ -342,19 +342,19 @@
+       bands:
+       - key: first
+         texts:
+-        - "처음 읽는 부분은 표시만 하고, 이해한 내용과 모르는 내용을 따로 적었다."
++        - "이해한 내용과 모르는 내용을 나누어 짧게 적었다."
+       - key: early
+         texts:
+-        - "앞에서 읽은 개념이 뒤의 문장과 연결되는 부분을 하나 찾아냈다."
+-        - "문장을 그대로 베끼지 않고 짧게 바꾸어 적으니 이해하지 못한 부분이 드러났다."
++        - "이어지는 문장에서 같은 개념을 찾아 한데 묶어 적었다."
++        - "문장을 자신의 말로 줄여 쓰며 뜻이 불분명한 곳을 표시했다."
+       - key: steady
+         texts:
+-        - "서로 다른 항목을 비교해 공통 원리와 예외를 나눠 적을 수 있게 됐다."
+-        - "한 번 읽고 넘기던 부분에서 근거가 되는 문장을 다시 찾아보는 습관이 붙었다."
++        - "여러 항목을 비교하며 공통되는 설명과 예외를 나누었다."
++        - "정리한 내용 옆에 근거가 되는 문장을 찾아 덧붙였다."
+       - key: skilled
+         texts:
+-        - "내용을 외우기보다 다른 상황에 어떻게 적용할지 질문을 만들어가며 읽었다."
+-        - "기록의 주장과 근거를 분리해서 정리하는 속도가 안정됐다."
++        - "책의 설명을 다른 상황에 적용할 수 있을지 질문을 적어 봤다."
++        - "글의 주장과 근거를 나누고 빠진 설명이 없는지 다시 읽었다."
+     requirementKind: 1
+     requiredEvidenceId:
+       value: BOOK_KNOWLEDGE_PRIMER
+@@ -378,7 +378,7 @@
+         value: STAT_STAMINA
+       statLabel: "체력"
+       xp: 2
+-    description: 좁은 선과 낮은 장애물을 이용해 균형과 발놀림을 연습한다.
++    description: "선을 따라 걷고 낮은 장애물을 넘으며 발놀림과 균형을 익힌다."
+     resultDefinition:
+       rule: 1
+       selectionKey: train:train_agility
+@@ -388,19 +388,19 @@
+       bands:
+       - key: first
+         texts:
+-        - 빠르게 움직이기보다 발을 어디에 두어야 중심이 무너지지 않는지부터 확인했다.
++        - "속도를 늦추고 발을 디딜 위치와 몸의 중심부터 확인했다."
+       - key: early
+         texts:
+-        - 낮은 장애물을 넘은 뒤 다음 발을 고르는 시간이 조금 줄었다.
+-        - 같은 코스를 돌며 발이 꼬이던 지점을 하나씩 수정했다.
++        - "낮은 장애물을 넘은 뒤 다음 발을 놓을 자리를 살폈다."
++        - "발이 꼬이는 구간에서는 보폭을 바꾸어 다시 걸어 봤다."
+       - key: steady
+         texts:
+-        - 시선을 발밑에만 두지 않고 다음 두세 걸음을 미리 볼 여유가 생겼다.
+-        - 방향을 바꿀 때 크게 멈추지 않고 중심을 옮기는 동작이 자연스러워졌다.
++        - "발밑과 앞쪽을 번갈아 보며 다음 걸음을 준비했다."
++        - "방향을 바꿀 때 크게 멈추지 않고 중심을 옮겨 봤다."
+       - key: skilled
+         texts:
+-        - 속도를 높여도 발이 먼저 나가기보다 중심 이동이 먼저 따라왔다.
+-        - 좁은 구간에서도 불필요한 발걸음을 줄여 움직임이 간결해졌다.
++        - "속도를 바꾸어 가며 발과 중심이 함께 움직이도록 연습했다."
++        - "좁은 구간에서는 보폭을 줄이고 필요한 걸음만 이어 갔다."
+   - activityId:
+       value: ACT_TRAIN_SELF_CRAFT_BASIC
+     modeId:
+@@ -419,7 +419,7 @@
+         value: STAT_CREATIVITY
+       statLabel: "창의"
+       xp: 2
+-    description: 끈과 낡은 도구로 반복 손연습을 한다.
++    description: "끈을 묶고 도구를 다루며 손끝의 힘과 움직임을 조절한다."
+     resultDefinition:
+       rule: 1
+       selectionKey: train:train_craft
+@@ -429,19 +429,19 @@
+       bands:
+       - key: first
+         texts:
+-        - 매듭의 모양보다 손가락 순서를 천천히 맞추는 것부터 시작했다.
++        - "끈을 넘기는 순서를 천천히 따라 하며 매듭 하나를 묶었다."
+       - key: early
+         texts:
+-        - 한 번 풀렸던 매듭을 다시 묶으며 어느 부분에서 장력이 빠지는지 알게 됐다.
+-        - 도구를 쥐는 힘을 조금 빼자 손끝 움직임이 더 정확해졌다.
++        - "매듭을 당겨 풀리는 부분을 찾고 힘을 나누어 다시 묶었다."
++        - "도구를 너무 세게 쥐지 않고 손끝으로 움직여 봤다."
+       - key: steady
+         texts:
+-        - 같은 모양을 여러 번 만들어도 크기 차이가 전보다 줄었다.
+-        - 순서를 외우기보다 손에 걸리는 느낌으로 잘못된 부분을 알아차리기 시작했다.
++        - "같은 매듭을 여러 번 묶고 모양과 크기를 나란히 비교했다."
++        - "손에 걸리는 느낌을 살피며 순서가 틀어진 부분을 풀어냈다."
+       - key: skilled
+         texts:
+-        - 작업 중간에 틀어진 부분을 끝까지 가기 전에 바로잡을 수 있게 됐다.
+-        - 작은 오차를 줄이면서도 손을 멈추는 횟수가 줄었다.
++        - "매듭이 완성되기 전에 어긋난 부분을 찾아 바로잡았다."
++        - "손을 멈추어 확인하는 구간을 정하고 작은 오차를 줄여 봤다."
+   - activityId:
+       value: ACT_TRAIN_SELF_OBSERVATION_BASIC
+     modeId:
+@@ -460,7 +460,7 @@
+         value: STAT_CREATIVITY
+       statLabel: "창의"
+       xp: 2
+-    description: "사물과 풍경을 순서대로 관찰하고 기록한다."
++    description: "사물과 풍경을 살피고 눈에 보인 사실과 추측을 나누어 적는다."
+     resultDefinition:
+       rule: 1
+       selectionKey: train:train_observe
+@@ -470,19 +470,19 @@
+       bands:
+       - key: first
+         texts:
+-        - "책의 순서대로 `보이는 것 → 달라진 것 → 아직 모르는 것`을 나눠 기록했다."
++        - "보이는 것과 달라진 것, 아직 모르는 것을 나누어 적었다."
+       - key: early
+         texts:
+-        - "처음에는 지나쳤던 작은 차이를 두 번째 관찰에서 하나 더 찾아냈다."
+-        - "무엇을 봤는지와 무엇을 추측했는지를 따로 적는 연습이 조금 익숙해졌다."
++        - "같은 곳을 한 번 더 살펴 빠뜨렸던 작은 차이를 표시했다."
++        - "직접 본 내용과 짐작한 내용을 서로 다른 줄에 적었다."
+       - key: steady
+         texts:
+-        - "한 장면을 여러 번 볼 때 매번 같은 곳만 보지 않고 관찰 순서를 바꿀 수 있게 됐다."
+-        - "작은 변화가 생긴 위치와 시간을 함께 적어 비교하기 쉬워졌다."
++        - "관찰하는 순서를 바꾸어 한쪽만 살피지 않도록 했다."
++        - "달라진 곳의 위치와 시간을 함께 적어 두 기록을 비교했다."
+       - key: skilled
+         texts:
+-        - "눈에 띄는 변화뿐 아니라 변하지 않은 부분도 판단 근거로 남기기 시작했다."
+-        - "관찰 기록만 다시 읽어도 당시 상황을 어느 정도 재구성할 수 있게 됐다."
++        - "달라진 부분뿐 아니라 그대로 남은 부분도 기록에 넣었다."
++        - "기록만 다시 읽고 무엇을 더 확인해야 할지 짚어 봤다."
+     requirementKind: 1
+     requiredEvidenceId:
+       value: BOOK_OBSERVATION_METHOD
+@@ -506,7 +506,7 @@
+         value: STAT_KNOWLEDGE
+       statLabel: "지식"
+       xp: 2
+-    description: "실제로 나눈 대화를 떠올리며 상대가 왜 그렇게 말했는지 정리한다."
++    description: "나눈 대화를 떠올리며 상대의 말과 자신의 해석을 구분한다."
+     resultDefinition:
+       rule: 1
+       selectionKey: train:train_empathy
+@@ -516,19 +516,19 @@
+       bands:
+       - key: first
+         texts:
+-        - "내가 하고 싶었던 말보다 상대가 실제로 했던 말과 표정을 먼저 떠올렸다."
++        - "내가 하려던 말은 잠시 접고 상대의 말과 표정을 떠올렸다."
+       - key: early
+         texts:
+-        - "같은 문장도 상황에 따라 다르게 들릴 수 있다는 점을 하나씩 적어봤다."
+-        - "대화 중 내가 놓친 질문이 무엇이었는지 뒤늦게 하나 발견했다."
++        - "같은 말도 상황이 달라지면 어떻게 들릴지 적어 봤다."
++        - "대화를 되짚으며 묻지 못하고 지나친 질문을 하나 골랐다."
+       - key: steady
+         texts:
+-        - "상대의 말과 내 해석을 구분해 적으니 섣불리 단정한 부분이 줄었다."
+-        - "무엇을 도와줄지보다 먼저 무엇을 필요로 했는지 되짚는 습관이 붙었다."
++        - "상대가 한 말과 내가 붙인 뜻을 나누어 다시 읽었다."
++        - "무엇을 도울지 정하기 전에 상대가 바란 것이 무엇인지 살폈다."
+       - key: skilled
+         texts:
+-        - "서로 다른 사람의 입장을 동시에 놓고 보아도 한쪽을 쉽게 지우지 않게 됐다."
+-        - "말하지 않은 감정을 추측하기보다 확인할 수 있는 단서를 먼저 찾게 됐다."
++        - "서로 다른 두 입장을 나란히 적고 각각의 사정을 짚어 봤다."
++        - "감정을 단정하지 않고 다음에 직접 물어볼 내용을 정리했다."
+     requirementKind: 2
+     requiredEvidenceId:
+       value: TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED
+@@ -552,7 +552,7 @@
+         value: STAT_KNOWLEDGE
+       statLabel: "지식"
+       xp: 2
+-    description: "짧은 이야기나 장식 도안을 스스로 만들어본다."
++    description: "짧은 이야기나 작은 도안을 만들고 다른 표현으로 고쳐 본다."
+     resultDefinition:
+       rule: 1
+       selectionKey: train:train_creative
+@@ -562,19 +562,19 @@
+       bands:
+       - key: first
+         texts:
+-        - "완성도를 신경 쓰기보다 짧은 이야기 한 장면과 작은 도안 하나를 끝까지 만들어봤다."
++        - "짧은 이야기나 작은 도안 하나를 골라 끝까지 만들어 봤다."
+       - key: early
+         texts:
+-        - "처음 떠오른 모양을 그대로 쓰지 않고 두 번째 변형을 하나 더 만들어 비교했다."
+-        - "이야기의 시작과 끝 사이에 필요한 장면이 무엇인지 조금 보이기 시작했다."
++        - "처음 떠오른 모양을 바꾸어 두 가지 도안을 나란히 놓았다."
++        - "이야기의 시작과 끝 사이에 어떤 장면이 필요한지 적어 봤다."
+       - key: steady
+         texts:
+-        - "서로 상관없어 보이던 두 소재를 한 장면 안에서 자연스럽게 연결해봤다."
+-        - "멋있어 보이는 장식보다 실제 쓰임과 분위기를 함께 고려하기 시작했다."
++        - "서로 다른 두 소재를 한 장면 안에 넣어 이야기를 엮었다."
++        - "쓰임과 분위기를 정한 뒤 어울리는 장식만 골라 넣었다."
+       - key: skilled
+         texts:
+-        - "익숙한 형식을 일부러 한 번 비틀어도 전체 흐름이 무너지지 않게 조절할 수 있었다."
+-        - "표현을 더하는 것만큼 덜어내는 선택도 창작의 일부라는 감각이 생겼다."
++        - "익숙한 표현 하나를 바꾸고 전체 흐름에 어울리는지 살폈다."
++        - "덜어내도 뜻이 통하는 부분을 찾아 이야기와 도안을 다듬었다."
+   - activityId:
+       value: ACT_REST_HOME
+     modeId:
+@@ -990,7 +990,7 @@
+     familiarityGain: 4
+     ownerNpcId:
+       value: NPC_HERBALIST
+-    description: "약재의 상태와 보관·사용 기준을 배운다."
++    description: "약재의 색과 향, 건조 상태를 비교하며 구분하고 보관하는 기준을 배운다."
+     requirementKind: 3
+     requiredRelationStage: 2
+     lockReason: "믿고 맡기는 사이 이상 필요"
+@@ -1001,12 +1001,12 @@
+       occurrenceUpperBounds: []
+       promotionStatThreshold: 0
+       fatigueThresholds: []
+-      repeatText: "이전 수업에서 맡았던 기본 절차를 짧게 확인한 뒤, 오늘 Task의 다음 단계로 넘어갔다."
+-      bands:
+-      - key: result
+-        texts:
+-        - "비슷한 약재를 이름이 아니라 색·향·건조 상태 순서로 비교해 구분했다."
+-        - "보관 조건이 다른 두 약재를 같은 선반에 두면 안 되는 이유를 실제 예로 확인했다."
++      repeatText: "약재를 살피는 기본 순서를 다시 확인했다."
++      bands:
++      - key: result
++        texts:
++        - "비슷한 약재를 색과 향, 건조 상태 순서로 살펴 차이를 적었다."
++        - "보관 조건이 다른 약재를 나누고 같은 선반에 두기 어려운 이유를 짚었다."
+   - activityId:
+       value: ACT_LEARN_BLACKSMITH_FORGE_RING
+     modeId:
+@@ -1019,7 +1019,7 @@
+     familiarityGain: 4
+     ownerNpcId:
+       value: NPC_BLACKSMITH
+-    description: "금속을 달구고 모양을 잡는 순서를 배운다."
++    description: "후람의 지도를 받으며 금속을 달구고 고리 모양을 잡는 순서를 익힌다."
+     requirementKind: 3
+     requiredRelationStage: 2
+     lockReason: "믿고 맡기는 사이 이상 필요"
+@@ -1030,12 +1030,12 @@
+       occurrenceUpperBounds: []
+       promotionStatThreshold: 0
+       fatigueThresholds: []
+-      repeatText: "이전 수업에서 맡았던 기본 절차를 짧게 확인한 뒤, 오늘 Task의 다음 단계로 넘어갔다."
+-      bands:
+-      - key: result
+-        texts:
+-        - "금속을 두드리는 힘보다 달군 정도와 각도를 맞추는 순서를 익혔다."
+-        - "고리 모양이 틀어졌을 때 처음부터 버리지 않고 어느 지점에서 바로잡아야 하는지 배웠다."
++      repeatText: "도구를 다루는 자세와 작업 순서를 다시 짚었다."
++      bands:
++      - key: result
++        texts:
++        - "후람이 짚어 준 달군 정도와 각도에 맞춰 고리 모양을 잡아 봤다."
++        - "고리가 틀어진 부분을 살피고 어디부터 고칠지 후람과 확인했다."
+   - activityId:
+       value: ACT_LEARN_TAILOR_MAKE_TRAVEL_BAG
+     modeId:
+@@ -1048,7 +1048,7 @@
+     familiarityGain: 4
+     ownerNpcId:
+       value: NPC_TAILOR
+-    description: "사용자의 필요에 맞춰 재단·보강하는 법을 배운다."
++    description: "들고 다닐 짐과 움직임을 생각하며 가방의 모양과 보강할 곳을 정한다."
+     requirementKind: 3
+     requiredRelationStage: 2
+     lockReason: "믿고 맡기는 사이 이상 필요"
+@@ -1059,12 +1059,12 @@
+       occurrenceUpperBounds: []
+       promotionStatThreshold: 0
+       fatigueThresholds: []
+-      repeatText: "이전 수업에서 맡았던 기본 절차를 짧게 확인한 뒤, 오늘 Task의 다음 단계로 넘어갔다."
+-      bands:
+-      - key: result
+-        texts:
+-        - "쓰는 사람의 짐과 움직임을 먼저 정한 뒤 천과 끈 위치를 잡는 순서를 익혔다."
+-        - "보기 좋은 모양보다 무게가 걸리는 부분을 먼저 보강하는 이유를 직접 확인했다."
++      repeatText: "가방을 만들 때 살필 기준을 다시 확인했다."
++      bands:
++      - key: result
++        texts:
++        - "가방에 넣을 짐을 정하고 천과 끈이 놓일 자리를 그려 봤다."
++        - "무게가 걸리는 부분을 찾아 보강할 곳과 방법을 다비다와 짚었다."
+   - activityId:
+       value: ACT_LEARN_GUARD_PATROL_ROUTE
+     modeId:
+@@ -1077,7 +1077,7 @@
+     familiarityGain: 4
+     ownerNpcId:
+       value: NPC_GUARD
+-    description: "위험을 미리 보고 순찰 경로를 짜는 법을 배운다."
++    description: "주변을 살피며 걷는 연습을 하고 사각지대와 돌아올 길을 함께 확인한다."
+     requirementKind: 3
+     requiredRelationStage: 2
+     lockReason: "믿고 맡기는 사이 이상 필요"
+@@ -1088,12 +1088,12 @@
+       occurrenceUpperBounds: []
+       promotionStatThreshold: 0
+       fatigueThresholds: []
+-      repeatText: "이전 수업에서 맡았던 기본 절차를 짧게 확인한 뒤, 오늘 Task의 다음 단계로 넘어갔다."
+-      bands:
+-      - key: result
+-        texts:
+-        - "가까운 길보다 사각지대와 되돌아오는 시간을 함께 고려해 순찰 경로를 짜봤다."
+-        - "표식 하나가 안 보일 때 다음 표식까지 어떻게 연결해서 확인하는지 배웠다."
++      repeatText: "순찰 중 확인할 지점과 순서를 다시 짚었다."
++      bands:
++      - key: result
++        texts:
++        - "주변을 살피며 경로를 따라 걷고 사각지대와 돌아올 길을 확인했다."
++        - "표식이 가려진 곳에서는 주변을 확인하며 다음 지점까지 걸어 봤다."
+   - activityId:
+       value: ACT_LEARN_STOREKEEPER_LOGISTICS
+     modeId:
+@@ -1106,7 +1106,7 @@
+     familiarityGain: 4
+     ownerNpcId:
+       value: NPC_STOREKEEPER
+-    description: "무엇이 언제 어디로 나가야 하는지 읽는 법을 배운다."
++    description: "장부의 수량과 출고 시각을 대조하며 물자를 둘 자리와 나갈 순서를 정한다."
+     requirementKind: 3
+     requiredRelationStage: 2
+     lockReason: "믿고 맡기는 사이 이상 필요"
+@@ -1117,12 +1117,12 @@
+       occurrenceUpperBounds: []
+       promotionStatThreshold: 0
+       fatigueThresholds: []
+-      repeatText: "이전 수업에서 맡았던 기본 절차를 짧게 확인한 뒤, 오늘 Task의 다음 단계로 넘어갔다."
+-      bands:
+-      - key: result
+-        texts:
+-        - "수량표보다 출고 시각·목적지·보관 조건을 먼저 보는 순서를 익혔다."
+-        - "같은 물자라도 언제 필요한지에 따라 놓을 위치가 달라지는 이유를 확인했다."
++      repeatText: "출고 목록을 읽는 기본 순서를 다시 확인했다."
++      bands:
++      - key: result
++        texts:
++        - "출고 시각과 목적지, 보관 조건을 비교해 물자를 둘 자리를 정했다."
++        - "같은 물자라도 필요한 때가 다르면 놓을 위치가 달라짐을 확인했다."
+   - activityId:
+       value: ACT_LEARN_COACHMAN_CART_ROUTE
+     modeId:
+@@ -1144,7 +1144,7 @@
+     familiarityGain: 4
+     ownerNpcId:
+       value: NPC_COACHMAN
+-    description: "말·수레·길 상태를 함께 보고 판단하는 법을 배운다."
++    description: "말과 수레, 길 상태를 살피며 짐을 싣고 이동할 때의 판단을 배운다."
+     requirementKind: 5
+     requiredRelationStage: 0
+     requiredTrustStars: 1
+@@ -1156,12 +1156,12 @@
+       occurrenceUpperBounds: []
+       promotionStatThreshold: 0
+       fatigueThresholds: []
+-      repeatText: "이전 수업에서 맡았던 기본 절차를 짧게 확인한 뒤, 오늘 Task의 다음 단계로 넘어갔다."
+-      bands:
+-      - key: result
+-        texts:
+-        - "바퀴만 보지 않고 말의 반응·짐 무게·노면 상태를 함께 점검하는 순서를 배웠다."
+-        - "조금 돌아가더라도 수레가 덜 흔들리는 길이 실제로 더 빠를 수 있다는 판단 기준을 익혔다."
++      repeatText: "출발 전에 살필 항목을 다시 확인했다."
++      bands:
++      - key: result
++        texts:
++        - "말의 반응과 짐 무게, 바퀴와 노면을 차례로 살피는 연습을 했다."
++        - "두 길의 거리와 흔들림을 비교하며 수레가 지날 길을 가이오와 골랐다."
+   - activityId:
+       value: ACT_LEARN_MERCHANT_TRADE_JUDGMENT
+     modeId:
+@@ -1174,7 +1174,7 @@
+     familiarityGain: 4
+     ownerNpcId:
+       value: NPC_MERCHANT
+-    description: "가격과 필요, 대체품을 연결하는 법을 배운다."
++    description: "가격과 손님이 찾는 이유를 비교하고 같은 필요를 채울 물건을 골라 본다."
+     requirementKind: 3
+     requiredRelationStage: 2
+     lockReason: "믿고 맡기는 사이 이상 필요"
+@@ -1185,12 +1185,12 @@
+       occurrenceUpperBounds: []
+       promotionStatThreshold: 0
+       fatigueThresholds: []
+-      repeatText: "이전 수업에서 맡았던 기본 절차를 짧게 확인한 뒤, 오늘 Task의 다음 단계로 넘어갔다."
+-      bands:
+-      - key: result
+-        texts:
+-        - "원가와 가격표만 보지 않고 누가 왜 찾는지까지 함께 비교했다."
+-        - "품절 물건이 생겼을 때 같은 물건이 아니라 같은 필요를 채울 대체품을 찾는 연습을 했다."
++      repeatText: "물건과 가격을 비교하는 기준을 다시 짚었다."
++      bands:
++      - key: result
++        texts:
++        - "원가와 판매가를 살피고 손님이 그 물건을 찾는 이유를 함께 비교했다."
++        - "품절된 물건 대신 같은 용도로 쓸 수 있는 다른 물건을 골라 봤다."
+   - activityId:
+       value: ACT_LEARN_INSTRUCTOR_STAMINA_BASIC
+     modeId:
+@@ -1203,7 +1203,7 @@
+     familiarityGain: 4
+     ownerNpcId:
+       value: NPC_INSTRUCTOR
+-    description: "자세·호흡·반복 훈련을 체계적으로 배운다."
++    description: "디도의 지도를 받으며 자세와 호흡을 맞추고 자신에게 맞는 반복량을 익힌다."
+     requirementKind: 0
+     requiredRelationStage: 0
+     lockReason: ""
+@@ -1214,12 +1214,12 @@
+       occurrenceUpperBounds: []
+       promotionStatThreshold: 0
+       fatigueThresholds: []
+-      repeatText: "이전 수업에서 맡았던 기본 절차를 짧게 확인한 뒤, 오늘 Task의 다음 단계로 넘어갔다."
+-      bands:
+-      - key: result
+-        texts:
+-        - "동작 횟수보다 자세가 무너지기 전까지의 반복을 기준으로 훈련량을 잡아봤다."
+-        - "쉬는 시간을 줄이는 것보다 다음 세트의 자세를 유지하는 것이 중요한 이유를 체감했다."
++      repeatText: "준비 자세와 호흡을 다시 맞췄다."
++      bands:
++      - key: result
++        texts:
++        - "디도와 자세가 흐트러지는 지점을 살피며 반복 횟수를 정해 봤다."
++        - "쉬는 시간을 두고 다음 동작에서도 자세를 유지할 수 있는지 살폈다."
+   - activityId:
+       value: ACT_LEARN_HUNTER_READ_TRACKS
+     modeId:
+@@ -1232,7 +1232,7 @@
+     familiarityGain: 4
+     ownerNpcId:
+       value: NPC_HUNTER
+-    description: "발자국·부러진 가지·바람 흔적을 읽는 법을 배운다."
++    description: "발자국과 주변 흔적을 함께 살피며 확인한 사실과 가능한 해석을 나눈다."
+     requirementKind: 3
+     requiredRelationStage: 2
+     lockReason: "믿고 맡기는 사이 이상 필요"
+@@ -1243,12 +1243,12 @@
+       occurrenceUpperBounds: []
+       promotionStatThreshold: 0
+       fatigueThresholds: []
+-      repeatText: "이전 수업에서 맡았던 기본 절차를 짧게 확인한 뒤, 오늘 Task의 다음 단계로 넘어갔다."
+-      bands:
+-      - key: result
+-        texts:
+-        - "흔적 하나를 보고 결론내리지 않고 서로 맞지 않는 흔적부터 제외하는 순서를 배웠다."
+-        - "발자국의 선명함보다 방향·간격·주변 흔적을 함께 보는 법을 연습했다."
++      repeatText: "흔적을 비교할 때 살필 항목을 다시 짚었다."
++      bands:
++      - key: result
++        texts:
++        - "서로 맞지 않는 흔적을 골라 내고 남은 단서로 가능한 방향을 짚었다."
++        - "발자국의 방향과 간격을 주변 흔적과 함께 비교해 봤다."
+   - activityId:
+       value: ACT_LEARN_INNKEEPER_GUEST_OPERATIONS
+     modeId:
+@@ -1261,7 +1261,7 @@
+     familiarityGain: 4
+     ownerNpcId:
+       value: NPC_INNKEEPER
+-    description: "사람 상태와 공간 흐름을 함께 보는 법을 배운다."
++    description: "손님의 상태와 이동하는 길을 살피며 필요한 물건과 쉴 자리를 준비한다."
+     requirementKind: 3
+     requiredRelationStage: 2
+     lockReason: "믿고 맡기는 사이 이상 필요"
+@@ -1272,12 +1272,12 @@
+       occurrenceUpperBounds: []
+       promotionStatThreshold: 0
+       fatigueThresholds: []
+-      repeatText: "이전 수업에서 맡았던 기본 절차를 짧게 확인한 뒤, 오늘 Task의 다음 단계로 넘어갔다."
+-      bands:
+-      - key: result
+-        texts:
+-        - "손님이 요청하기 전에 물·짐자리·동선을 준비하는 순서를 익혔다."
+-        - "친절한 말보다 사람이 쉬기 좋은 상태를 먼저 만드는 운영 방식을 배웠다."
++      repeatText: "손님을 맞이하는 기본 준비를 다시 확인했다."
++      bands:
++      - key: result
++        texts:
++        - "손님이 머물 자리를 살피고 물과 짐자리, 이동할 통로를 준비했다."
++        - "손님이 쉬는 데 방해되는 물건을 치우고 머물 자리를 마르다와 정했다."
+   - activityId:
+       value: ACT_LEARN_MUSICIAN_COMPOSE_PERFORMANCE
+     modeId:
+@@ -1290,7 +1290,7 @@
+     familiarityGain: 4
+     ownerNpcId:
+       value: NPC_MUSICIAN
+-    description: "감정과 이야기 흐름을 음악으로 연결하는 법을 배운다."
++    description: "곡과 이야기의 순서를 엮고 악기 교체와 쉬는 구간까지 공연을 구성한다."
+     requirementKind: 3
+     requiredRelationStage: 2
+     lockReason: "믿고 맡기는 사이 이상 필요"
+@@ -1301,12 +1301,12 @@
+       occurrenceUpperBounds: []
+       promotionStatThreshold: 0
+       fatigueThresholds: []
+-      repeatText: "이전 수업에서 맡았던 기본 절차를 짧게 확인한 뒤, 오늘 Task의 다음 단계로 넘어갔다."
+-      bands:
+-      - key: result
+-        texts:
+-        - "곡 하나의 완성도뿐 아니라 앞뒤 곡과 사람들의 흐름을 연결하는 순서를 배웠다."
+-        - "악기 교체와 쉬는 구간까지 포함해 공연 전체가 끊기지 않게 구성해봤다."
++      repeatText: "곡과 곡을 잇는 기본 순서를 다시 짚었다."
++      bands:
++      - key: result
++        texts:
++        - "앞뒤 곡의 분위기를 비교하며 이어질 순서를 로다와 맞춰 봤다."
++        - "악기 교체와 쉬는 구간을 넣어 공연이 이어지는 흐름을 짜 봤다."
+   - activityId:
+       value: ACT_LEARN_SCRIBE_COMPARE_RECORDS
+     modeId:
+@@ -1319,7 +1319,7 @@
+     familiarityGain: 4
+     ownerNpcId:
+       value: NPC_SCRIBE
+-    description: "여러 기록의 시기·출처·내용을 비교하는 법을 배운다."
++    description: "여러 기록의 작성 시기와 출처를 대조하고 확인되지 않은 부분을 표시한다."
+     requirementKind: 3
+     requiredRelationStage: 2
+     lockReason: "믿고 맡기는 사이 이상 필요"
+@@ -1330,9 +1330,9 @@
+       occurrenceUpperBounds: []
+       promotionStatThreshold: 0
+       fatigueThresholds: []
+-      repeatText: "이전 수업에서 맡았던 기본 절차를 짧게 확인한 뒤, 오늘 Task의 다음 단계로 넘어갔다."
+-      bands:
+-      - key: result
+-        texts:
+-        - "두 기록이 다를 때 최신 기록만 믿지 않고 작성자·시기·원출처를 비교하는 순서를 익혔다."
+-        - "모르는 글자를 추측해서 채우지 않고 불확실한 부분을 남겨두는 기록 원칙을 연습했다."
++      repeatText: "기록의 출처와 시기를 살피는 순서를 다시 확인했다."
++      bands:
++      - key: result
++        texts:
++        - "내용이 다른 두 기록의 작성자와 시기, 원출처를 나란히 비교했다."
++        - "읽기 어려운 글자는 추측해 채우지 않고 다시 확인할 부분으로 남겼다."
+--- v109/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ActivityDays.cs
++++ v110/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ActivityDays.cs
+@@ -12,7 +12,7 @@
+         public const double ActivityDaySecondsPerDay = 1.1;
+         private double activityDayLastTick = -1;
+         private GUIStyle activityDayTrack, activityDayFill;
+-        private Sprite[] activityPerformerFrames;
++        private ActivitySilhouetteVisuals activitySilhouettes;
+         private readonly Dictionary<string, int> presentedActivityXp = new Dictionary<string, int>();
+         public int PresentedActivityDayNumber { get; private set; }
+         public int PresentedActivityDayCount { get; private set; }
+@@ -114,6 +114,7 @@
+             var media = new Rect(inner.x, inner.y + 25 + gap, inner.width, mediaHeight);
+             DrawActivityPerformer(media, activity, frame);
+             string narrative = frame.IsComplete ? ResultTextAt(resultActivitySlot, activity) : activity.Description;
++            if (string.IsNullOrEmpty(narrative)) narrative = activity.Description;
+             var narrativeRect = new Rect(inner.x, media.yMax + gap, inner.width, descriptionHeight);
+             var narrativeStyle = ActivityDayText(12);
+             while (narrativeStyle.fontSize > 11 && narrativeStyle.CalcHeight(new GUIContent(narrative), narrativeRect.width) > narrativeRect.height)
+@@ -232,48 +233,24 @@
+ 
+         private void DrawActivityPerformer(Rect area, PlanActivityCard activity, ActivityDayFrame frame)
+         {
++            bool alternate = !frame.IsComplete && (int)(frame.ElapsedDays * 3) % 2 == 1;
++            DrawActivitySilhouette(area, activity, alternate);
++        }
++
++        private void DrawActivitySilhouette(Rect area, PlanActivityCard activity, bool alternate)
++        {
++            EnsureActivityDayStyles();
++            if (activitySilhouettes == null) activitySilhouettes = new ActivitySilhouetteVisuals();
+             Box(area, activityDayTrack, "ActivityDayMediaFrame");
+-            if (sceneBackgroundSprite != null)
+-                SceneUiDrawing.DrawSprite(area, sceneBackgroundSprite, ScaleMode.ScaleAndCrop, "ActivityDayMediaBackground");
+-            else
+-            {
+-                var background = backgroundImage != null ? backgroundImage : ResolveActivityTexture(activity.ActivityId.Value);
+-                if (background != null) SceneUiDrawing.DrawTexture(area, background, ScaleMode.ScaleAndCrop, "ActivityDayMediaBackground");
+-            }
++            var texture = activitySilhouettes.ForActivity(activity.ActivityId.Value, alternate);
++            if (texture != null) SceneUiDrawing.DrawTexture(area, texture, ScaleMode.ScaleToFit, "ActivityActionSilhouette");
+             if (Event.current.type == EventType.Repaint) LastActivityMediaRect = ScreenRect(area);
+-            if (activityPerformerFrames == null)
+-            {
+-                var media = Resources.Load<ActivityPerformerMedia>("ActivityPerformerMedia");
+-                if (media != null && media.sheet != null && media.columns >= 3 && media.rows >= 3)
+-                {
+-                    activityPerformerFrames = new Sprite[media.columns * media.rows];
+-                    for (int row = 0; row < media.rows; row++) for (int column = 0; column < media.columns; column++)
+-                    {
+-                        int x = column * media.sheet.width / media.columns, y = row * media.sheet.height / media.rows;
+-                        int endX = (column + 1) * media.sheet.width / media.columns;
+-                        int endY = (row + 1) * media.sheet.height / media.rows;
+-                        activityPerformerFrames[row * media.columns + column] = Sprite.Create(media.sheet,
+-                            new Rect(x, y, endX - x, endY - y), new Vector2(.5f, .5f), 100, 0, SpriteMeshType.FullRect);
+-                    }
+-                }
+-                else activityPerformerFrames = Array.Empty<Sprite>();
+-            }
+-            if (activityPerformerFrames.Length == 0) return;
+-            var config = Resources.Load<ActivityPerformerMedia>("ActivityPerformerMedia");
+-            int columnIndex = activity.ModeId.Value == "TRAIN_SELF" ? 0 : 2;
+-            int rowIndex = frame.IsComplete ? 2 : (int)(frame.ElapsedDays * 5) % 3;
+-            Sprite sprite = activityPerformerFrames[rowIndex * config.columns + columnIndex];
+-            float bounce = frame.IsComplete ? 0 : Mathf.Sin((float)frame.ElapsedDays * 7) * 3;
+-            var actorArea = Inset(area, 8);
+-            actorArea.y += bounce;
+-            SceneUiDrawing.DrawSprite(actorArea, sprite, ScaleMode.ScaleToFit, "ActivityDayPerformer");
+         }
+ 
+         private void ReleaseActivityDayVisuals()
+         {
+-            if (activityPerformerFrames != null)
+-                foreach (var sprite in activityPerformerFrames) if (sprite != null) Destroy(sprite);
+-            activityPerformerFrames = null;
++            activitySilhouettes?.Dispose();
++            activitySilhouettes = null;
+             activityDayTrack = activityDayFill = null;
+         }
+     }
+--- new/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.RecoveryResults.cs
++++ v110/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.RecoveryResults.cs
+@@ -0,0 +1,130 @@
++using UnityEngine;
++using UDT3.Core;
++using UDT3.Runtime;
++
++namespace UDT3.DebugTools
++{
++    public sealed partial class HalfMonthPlanPlayTest
++    {
++        // Presentation only. Rest resources and visit affinity are already settled by their owners.
++        private bool TryDrawRecoveryResults()
++        {
++            if (currentScreen != PlanScreen.Results || settlement == null || resultActivitySlot < 0 ||
++                resultActivitySlot >= settlement.Receipts.Count) return false;
++            var receipt = settlement.Receipts[resultActivitySlot];
++            var activity = catalog?.FindCard(receipt.ActivityId);
++            if (activity == null) return false;
++            bool rest = activity.ModeId.Value == "REST_HOME";
++            bool visitNotice = visitPausedForAffinity && activity.ModeId.Value == "VISIT";
++            if (!rest && !visitNotice) return false;
++
++            EnsureActivityDayStyles();
++            float width = Mathf.Min(760, viewWidth - 80);
++            float leftWidth = (width - 10) * (49f / 75f);
++            float mediaHeight = (leftWidth - 24) * 9f / 16f;
++            const float gap = 8, descriptionHeight = 48;
++            float height = 12 + 25 + gap + mediaHeight + gap + descriptionHeight + 12;
++            var story = new Rect((viewWidth - width) * .5f, (viewHeight - height) * .5f, leftWidth, height);
++            var result = new Rect(story.xMax + 10, story.y, width - leftWidth - 10, height);
++            Box(story, glassCard, "RecoveryStoryPanel");
++            Box(result, glassCard, "RecoveryResultPanel");
++            var inner = Inset(story, 12);
++            Label(new Rect(inner.x, inner.y, inner.width, 25), rest ? activity.DisplayName : "방문 일정 마무리",
++                ActivityDayText(16, TextAnchor.MiddleCenter, true), "RecoveryTitle");
++            var media = new Rect(inner.x, inner.y + 25 + gap, inner.width, mediaHeight);
++            DrawActivitySilhouette(media, activity, false);
++
++            string narrative = visitNotice ? "방문 일정을 마쳤습니다.\n알림을 확인하면 다음 일정으로 이어집니다." :
++                IsGrowthAnimationPlaying ? activity.Description : ResultTextAt(resultActivitySlot, activity);
++            if (string.IsNullOrEmpty(narrative)) narrative = activity.Description;
++            var prose = new Rect(inner.x, media.yMax + gap, inner.width, descriptionHeight);
++            var proseStyle = ActivityDayText(12);
++            while (proseStyle.fontSize > 11 && proseStyle.CalcHeight(new GUIContent(narrative), prose.width) > prose.height)
++                proseStyle.fontSize--;
++            Label(prose, narrative, proseStyle, "RecoveryNarrative");
++
++            if (rest)
++            {
++                DrawRestResourceResult(Inset(result, 14), receipt);
++                DrawActivityDayActions(!IsGrowthAnimationPlaying);
++            }
++            else DrawVisitNoticeResult(Inset(result, 14), activity, receipt);
++
++            if (Event.current.type == EventType.Repaint)
++            {
++                resultPanelRects.Add(ScreenRect(story));
++                resultPanelRects.Add(ScreenRect(result));
++                PresentedActivityResultText = narrative;
++                SettlementDrawCount++;
++            }
++            return true;
++        }
++
++        private void DrawRestResourceResult(Rect area, PlanXpReceipt receipt)
++        {
++            Label(new Rect(area.x, area.y, area.width, 24), "휴식 결과",
++                ActivityDayText(15, TextAnchor.MiddleLeft, true), "RestResultHeading");
++            var change = receipt.HasResources ? receipt.ResourceChange : null;
++            // Later Core/resource changes must remain visible instead of replaying an older receipt.
++            bool sameEndpoint = change != null && player.Gold == change.AfterGold &&
++                player.EnergyBudgetCurrent == change.AfterEnergy && player.Fatigue == change.AfterFatigue;
++            int shownFatigue = sameEndpoint ? AnimatedResourceValue(change.BeforeFatigue, change.AfterFatigue) : player.Fatigue;
++            string fatigue = sameEndpoint ? "피로 " + change.BeforeFatigue + " → " + shownFatigue : "현재 피로 " + shownFatigue;
++            Label(new Rect(area.x, area.y + 34, area.width, 28), fatigue,
++                ActivityDayText(20, TextAnchor.MiddleLeft, true, true), "RestFatigueValue");
++
++            string status = configuredResources == null ? "" :
++                fatigueLabels[Mathf.Clamp(configuredResources.GetFatigueLevel(shownFatigue), 0, fatigueLabels.Length - 1)];
++            if (sameEndpoint)
++            {
++                int reduction = Mathf.Max(0, change.BeforeFatigue - shownFatigue);
++                status += (status.Length == 0 ? "" : " · ") + "피로 " + reduction + " 감소";
++            }
++            Label(new Rect(area.x, area.y + 68, area.width, 20), status,
++                ActivityDayText(12), "RestFatigueStatus");
++            var track = new Rect(area.x, area.y + 96, area.width, 8);
++            Box(track, activityDayTrack, "RestFatigueTrack");
++            float maximum = configuredResources == null ? 100 : configuredResources.FatigueMaximum;
++            float fraction = maximum <= 0 ? 0 : Mathf.Clamp01(shownFatigue / maximum);
++            if (fraction > 0)
++                Box(new Rect(track.x, track.y, track.width * fraction, track.height), activityDayFill, "RestFatigueFill");
++            if (!sameEndpoint)
++                Label(new Rect(area.x, area.y + 115, area.width, 36), "현재 상태를 표시합니다.",
++                    ActivityDayText(11), "RestCurrentStateNotice");
++
++            Box(new Rect(area.x, area.y + 158, area.width, 1), activityDayTrack, "RestEnergyDivider");
++            Label(new Rect(area.x, area.y + 174, area.width, 20), "현재 남은 기력",
++                ActivityDayText(13, TextAnchor.MiddleLeft, true), "RestEnergyHeading");
++            Label(new Rect(area.x, area.y + 201, area.width, 28), player.EnergyBudgetCurrent.ToString(),
++                ActivityDayText(20, TextAnchor.MiddleLeft, true, true), "RestRemainingEnergy");
++            Label(new Rect(area.x, area.y + 246, area.width, 76),
++                "휴식은 현재 남은 기력을 늘리지 않습니다.\n피로는 다음 활동계획의 기력에 영향을 줍니다.",
++                ActivityDayText(11), "RestEnergyExplanation");
++        }
++
++        private void DrawVisitNoticeResult(Rect area, PlanActivityCard activity, PlanXpReceipt receipt)
++        {
++            Label(new Rect(area.x, area.y, area.width, 24), "방문 결과",
++                ActivityDayText(15, TextAnchor.MiddleLeft, true), "VisitResultHeading");
++            Label(new Rect(area.x, area.y + 40, area.width, 20), "방문 대상",
++                ActivityDayText(12), "VisitResultNpcHeading");
++            Label(new Rect(area.x, area.y + 67, area.width, 28), TrustNpcName(activity.OwnerNpcId.Value),
++                ActivityDayText(20, TextAnchor.MiddleLeft, true, true), "VisitResultNpc");
++            // Greeting and authored routine visits use different source strings but the same scheduled index.
++            var affinity = lifeRunState?.TrustQuests?.FindScheduledAffinityGain(activity.OwnerNpcId.Value,
++                HalfMonthOffset * plan.SlotCount + receipt.SlotIndex);
++            if (affinity != null)
++            {
++                Box(new Rect(area.x, area.y + 122, area.width, 1), activityDayTrack, "VisitAffinityDivider");
++                Label(new Rect(area.x, area.y + 139, area.width, 20), "친밀도 변화",
++                    ActivityDayText(13, TextAnchor.MiddleLeft, true), "VisitAffinityHeading");
++                Label(new Rect(area.x, area.y + 167, area.width, 26),
++                    affinity.ActualDelta > 0 ? "+" + affinity.ActualDelta : "변화 없음",
++                    ActivityDayText(18, TextAnchor.MiddleLeft, true, true), "VisitActualAffinity");
++            }
++            Label(new Rect(area.x, area.y + 246, area.width, 64), "알림을 확인하면\n다음 일정으로 이어집니다.",
++                ActivityDayText(12), "VisitResultContinuation");
++            // The existing trust-notice callback owns continuation; no new acknowledgement or reward grant.
++        }
++    }
++}
+--- v109/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs
++++ v110/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs
+@@ -1677,6 +1677,7 @@
+         {
+             if (TryGetActivityDayReceipt(out var dayActivity, out var dayReceipt))
+             { DrawActivityDayScreen(dayActivity, dayReceipt); return; }
++            if (TryDrawRecoveryResults()) return;
+             PageBody("이번 달의 기록");
+             Rect frame = ContentFrame();
+             Rect content = FrameContent(frame);
+--- new/Assets/_UDT3/Scripts/UI/ActivitySilhouetteVisuals.cs
++++ v110/Assets/_UDT3/Scripts/UI/ActivitySilhouetteVisuals.cs
+@@ -0,0 +1,601 @@
++using System;
++using System.Collections.Generic;
++using UnityEngine;
++
++namespace UDT3.UI
++{
++    /// <summary>Small activity illustrations built from the same filled shapes as the menu icons.</summary>
++    public sealed class ActivitySilhouetteVisuals : IDisposable
++    {
++        public const int Width = 384;
++        public const int Height = 216;
++        private const string VisitKey = "ACT_VISIT_";
++        private static readonly HashSet<string> Activities = new HashSet<string>(StringComparer.Ordinal)
++        {
++            "ACT_TRAIN_SELF_STAMINA_BASIC", "ACT_TRAIN_SELF_KNOWLEDGE_BASIC",
++            "ACT_TRAIN_SELF_AGILITY_BASIC", "ACT_TRAIN_SELF_CRAFT_BASIC",
++            "ACT_TRAIN_SELF_OBSERVATION_BASIC", "ACT_TRAIN_SELF_EMPATHY_BASIC",
++            "ACT_TRAIN_SELF_CREATIVITY_BASIC", "ACT_WORK_HERBALIST_DRY_HERBS",
++            "ACT_WORK_TAILOR_MENDING_ASSIST", "ACT_WORK_STOREKEEPER_DELIVERY_SORT",
++            "ACT_WORK_MERCHANT_STALL_ASSIST", "ACT_WORK_INNKEEPER_ROOM_TABLE_PREP",
++            "ACT_WORK_MUSICIAN_PERFORMANCE_PREP", "ACT_WORK_SCRIBE_DOCUMENT_COPY",
++            "ACT_WORK_BLACKSMITH_COLD_HORSESHOE_SORT", "ACT_LEARN_HERBALIST_IDENTIFY_HERBS",
++            "ACT_LEARN_BLACKSMITH_FORGE_RING", "ACT_LEARN_TAILOR_MAKE_TRAVEL_BAG",
++            "ACT_LEARN_GUARD_PATROL_ROUTE", "ACT_LEARN_STOREKEEPER_LOGISTICS",
++            "ACT_LEARN_COACHMAN_CART_ROUTE", "ACT_LEARN_MERCHANT_TRADE_JUDGMENT",
++            "ACT_LEARN_INSTRUCTOR_STAMINA_BASIC", "ACT_LEARN_HUNTER_READ_TRACKS",
++            "ACT_LEARN_INNKEEPER_GUEST_OPERATIONS", "ACT_LEARN_MUSICIAN_COMPOSE_PERFORMANCE",
++            "ACT_LEARN_SCRIBE_COMPARE_RECORDS", "ACT_REST_HOME"
++        };
++        private readonly Dictionary<string, Texture2D[]> cache = new Dictionary<string, Texture2D[]>(StringComparer.Ordinal);
++        private bool disposed;
++
++        public static bool Supports(string activityId) => !string.IsNullOrEmpty(activityId) &&
++            (activityId.StartsWith(VisitKey, StringComparison.Ordinal) || Activities.Contains(activityId));
++
++        public Texture2D ForActivity(string activityId, bool alternateFrame = false)
++        {
++            if (disposed) throw new ObjectDisposedException(nameof(ActivitySilhouetteVisuals));
++            if (!Supports(activityId)) return null;
++            string key = activityId.StartsWith(VisitKey, StringComparison.Ordinal) ? VisitKey : activityId;
++            if (!cache.TryGetValue(key, out var frames)) cache.Add(key, frames = new Texture2D[2]);
++            int index = alternateFrame ? 1 : 0;
++            if (frames[index] != null) return frames[index];
++            var canvas = new SilhouetteCanvas();
++            Draw(canvas, key, alternateFrame);
++            var texture = new Texture2D(Width, Height, TextureFormat.RGBA32, false)
++            {
++                name = "Activity silhouette · " + key + " · " + index,
++                filterMode = FilterMode.Bilinear,
++                wrapMode = TextureWrapMode.Clamp
++            };
++            texture.SetPixels32(canvas.Pixels);
++            texture.Apply(false, false);
++            return frames[index] = texture;
++        }
++
++        public void Dispose()
++        {
++            if (disposed) return;
++            foreach (var frames in cache.Values)
++                foreach (var texture in frames)
++                    if (texture != null)
++                    {
++                        if (Application.isPlaying) UnityEngine.Object.Destroy(texture);
++                        else UnityEngine.Object.DestroyImmediate(texture);
++                    }
++            cache.Clear(); disposed = true;
++        }
++
++        private static readonly Color32 Ink = GameUiPalette.Navy;
++        private static readonly Color32 Accent = GameUiPalette.Blue;
++        private static Vector2 V(float x, float y) => new Vector2(x, y);
++
++        private static void Draw(SilhouetteCanvas c, string id, bool alternate)
++        {
++            c.Line(V(46, 22), V(338, 22), 1, new Color32(Ink.r, Ink.g, Ink.b, 38));
++            switch (id)
++            {
++                case "ACT_TRAIN_SELF_STAMINA_BASIC": BodyTraining(c, alternate); break;
++                case "ACT_TRAIN_SELF_KNOWLEDGE_BASIC": Reading(c, alternate); break;
++                case "ACT_TRAIN_SELF_AGILITY_BASIC": Footwork(c, alternate); break;
++                case "ACT_TRAIN_SELF_CRAFT_BASIC": Knotwork(c, alternate); break;
++                case "ACT_TRAIN_SELF_OBSERVATION_BASIC": Observation(c, alternate); break;
++                case "ACT_TRAIN_SELF_EMPATHY_BASIC": Reflection(c, alternate); break;
++                case "ACT_TRAIN_SELF_CREATIVITY_BASIC": Designing(c, alternate); break;
++                case "ACT_WORK_HERBALIST_DRY_HERBS": DryingHerbs(c, alternate); break;
++                case "ACT_WORK_TAILOR_MENDING_ASSIST": Mending(c, alternate); break;
++                case "ACT_WORK_STOREKEEPER_DELIVERY_SORT": SortingCrates(c, alternate); break;
++                case "ACT_WORK_MERCHANT_STALL_ASSIST": StallWork(c, alternate); break;
++                case "ACT_WORK_INNKEEPER_ROOM_TABLE_PREP": PreparingTable(c, alternate); break;
++                case "ACT_WORK_MUSICIAN_PERFORMANCE_PREP": PreparingPerformance(c, alternate); break;
++                case "ACT_WORK_SCRIBE_DOCUMENT_COPY": Copying(c, alternate); break;
++                case "ACT_WORK_BLACKSMITH_COLD_HORSESHOE_SORT": SortingHorseshoes(c, alternate); break;
++                case "ACT_LEARN_HERBALIST_IDENTIFY_HERBS": ComparingHerbs(c, alternate); break;
++                case "ACT_LEARN_BLACKSMITH_FORGE_RING": ForgingRing(c, alternate); break;
++                case "ACT_LEARN_TAILOR_MAKE_TRAVEL_BAG": MakingBag(c, alternate); break;
++                case "ACT_LEARN_GUARD_PATROL_ROUTE": PlanningPatrol(c, alternate); break;
++                case "ACT_LEARN_STOREKEEPER_LOGISTICS": Logistics(c, alternate); break;
++                case "ACT_LEARN_COACHMAN_CART_ROUTE": CartInspection(c, alternate); break;
++                case "ACT_LEARN_MERCHANT_TRADE_JUDGMENT": Trading(c, alternate); break;
++                case "ACT_LEARN_INSTRUCTOR_STAMINA_BASIC": CoachedExercise(c, alternate); break;
++                case "ACT_LEARN_HUNTER_READ_TRACKS": Tracking(c, alternate); break;
++                case "ACT_LEARN_INNKEEPER_GUEST_OPERATIONS": GuestService(c, alternate); break;
++                case "ACT_LEARN_MUSICIAN_COMPOSE_PERFORMANCE": PlayingMusic(c, alternate); break;
++                case "ACT_LEARN_SCRIBE_COMPARE_RECORDS": ComparingRecords(c, alternate); break;
++                case "ACT_REST_HOME": Resting(c, alternate); break;
++                default: Greeting(c, alternate); break;
++            }
++        }
++
++        private struct Pose
++        {
++            public Vector2 Head, Shoulder, Hip, LeftElbow, LeftHand, RightElbow, RightHand;
++            public Vector2 LeftKnee, LeftFoot, RightKnee, RightFoot;
++        }
++
++        private static Pose Standing(float x) => new Pose
++        {
++            Head = V(x, 157), Shoulder = V(x, 135), Hip = V(x, 88),
++            LeftElbow = V(x - 20, 113), LeftHand = V(x - 16, 91),
++            RightElbow = V(x + 22, 116), RightHand = V(x + 36, 96),
++            LeftKnee = V(x - 13, 60), LeftFoot = V(x - 20, 30),
++            RightKnee = V(x + 14, 58), RightFoot = V(x + 23, 30)
++        };
++
++        private static Pose Seated(float x) => new Pose
++        {
++            Head = V(x, 151), Shoulder = V(x + 2, 129), Hip = V(x - 7, 82),
++            LeftElbow = V(x + 20, 111), LeftHand = V(x + 48, 108),
++            RightElbow = V(x + 32, 122), RightHand = V(x + 69, 113),
++            LeftKnee = V(x + 23, 58), LeftFoot = V(x + 28, 30),
++            RightKnee = V(x + 43, 61), RightFoot = V(x + 50, 30)
++        };
++
++        private static Pose Crouched(float x) => new Pose
++        {
++            Head = V(x, 116), Shoulder = V(x + 7, 95), Hip = V(x + 28, 61),
++            LeftElbow = V(x + 43, 88), LeftHand = V(x + 90, 64),
++            RightElbow = V(x + 43, 106), RightHand = V(x + 88, 92),
++            LeftKnee = V(x + 69, 51), LeftFoot = V(x + 91, 30),
++            RightKnee = V(x + 7, 42), RightFoot = V(x - 18, 30)
++        };
++
++        private static void Figure(SilhouetteCanvas c, Pose p, Color32 color)
++        {
++            c.Line(p.Hip, p.LeftKnee, 6, color); c.Line(p.LeftKnee, p.LeftFoot, 5.5f, color);
++            c.Line(p.Hip, p.RightKnee, 6, color); c.Line(p.RightKnee, p.RightFoot, 5.5f, color);
++            c.Line(p.LeftFoot + V(-5, 0), p.LeftFoot + V(7, 0), 5.5f, color);
++            c.Line(p.RightFoot + V(-5, 0), p.RightFoot + V(7, 0), 5.5f, color);
++            c.Line(p.Shoulder, p.LeftElbow, 5.5f, color); c.Line(p.LeftElbow, p.LeftHand, 5, color);
++            c.Line(p.Shoulder, p.RightElbow, 5.5f, color); c.Line(p.RightElbow, p.RightHand, 5, color);
++            c.Line(p.Hip, p.Shoulder, 11, color);
++            c.Line(p.Shoulder, p.Head, 5, color); c.Circle(p.Head, 14, color);
++        }
++
++        private static void Chair(SilhouetteCanvas c, float x)
++        {
++            c.Line(V(x - 24, 76), V(x + 18, 76), 4, Ink);
++            c.Line(V(x - 24, 76), V(x - 24, 118), 4, Ink);
++            c.Line(V(x - 20, 76), V(x - 26, 27), 3, Ink);
++            c.Line(V(x + 14, 76), V(x + 19, 27), 3, Ink);
++        }
++
++        private static void Table(SilhouetteCanvas c, float x = 175, float top = 98, float width = 130)
++        {
++            c.RoundRect(x, top - 8, width, 8, 3, Ink);
++            c.Line(V(x + 12, top - 8), V(x + 9, 27), 3.5f, Ink);
++            c.Line(V(x + width - 12, top - 8), V(x + width - 9, 27), 3.5f, Ink);
++        }
++
++        private static void Book(SilhouetteCanvas c, float x, float y, float width = 66, float height = 39)
++        {
++            c.Polygon(Ink, V(x, y + 3), V(x + width * .5f, y), V(x + width * .5f, y + height - 4), V(x, y + height));
++            c.Polygon(Ink, V(x + width * .5f, y), V(x + width, y + 3), V(x + width, y + height), V(x + width * .5f, y + height - 4));
++            c.Line(V(x + width * .5f, y + 4), V(x + width * .5f, y + height - 6), 1.5f, Accent);
++            c.Line(V(x + 7, y + height - 12), V(x + width * .5f - 7, y + height - 15), 1, Accent);
++            c.Line(V(x + width * .5f + 7, y + height - 15), V(x + width - 7, y + height - 12), 1, Accent);
++        }
++
++        private static void Paper(SilhouetteCanvas c, float x, float y, float width = 42, float height = 34)
++        {
++            c.Frame(x, y, width, height, 2.5f, Ink);
++            c.Line(V(x + 8, y + height - 10), V(x + width - 8, y + height - 10), 1.2f, Accent);
++            c.Line(V(x + 8, y + height - 19), V(x + width - 12, y + height - 19), 1.2f, Accent);
++        }
++
++        private static void Crate(SilhouetteCanvas c, float x, float y, float width = 46, float height = 40)
++        {
++            c.RoundRect(x, y, width, height, 3, Ink);
++            c.Line(V(x + width * .5f, y + 4), V(x + width * .5f, y + height - 4), 2, Accent);
++            c.Line(V(x + 6, y + height - 11), V(x + width - 6, y + height - 11), 1, Accent);
++        }
++
++        private static void Leaf(SilhouetteCanvas c, Vector2 stem, Vector2 tip, float width, Color32 color)
++        {
++            Vector2 delta = tip - stem, side = new Vector2(-delta.y, delta.x).normalized * width;
++            Vector2 middle = stem + delta * .54f;
++            c.Polygon(color, stem, middle + side, tip, middle - side);
++        }
++
++        private static void Herb(SilhouetteCanvas c, float x, float y, float scale, Color32 color)
++        {
++            c.Line(V(x, y), V(x + 3 * scale, y + 47 * scale), 2 * scale, color);
++            Leaf(c, V(x + scale, y + 17 * scale), V(x - 17 * scale, y + 30 * scale), 5 * scale, color);
++            Leaf(c, V(x + scale, y + 25 * scale), V(x + 21 * scale, y + 37 * scale), 5 * scale, color);
++            Leaf(c, V(x + 2 * scale, y + 35 * scale), V(x - 10 * scale, y + 48 * scale), 4 * scale, color);
++        }
++
++        private static void Cup(SilhouetteCanvas c, float x, float y)
++        {
++            c.RoundRect(x, y, 19, 22, 3, Ink);
++            c.Arc(V(x + 19, y + 12), 8, -90, 90, 2.5f, Ink);
++            c.Line(V(x + 5, y + 16), V(x + 14, y + 16), 1, Accent);
++        }
++
++        private static void MusicNote(SilhouetteCanvas c, float x, float y, float scale = 1)
++        {
++            c.Ellipse(V(x, y), 6 * scale, 4 * scale, Accent);
++            c.Line(V(x + 5 * scale, y), V(x + 5 * scale, y + 24 * scale), 2 * scale, Accent);
++            c.Line(V(x + 5 * scale, y + 24 * scale), V(x + 16 * scale, y + 19 * scale), 2 * scale, Accent);
++        }
++
++        private static void BodyTraining(SilhouetteCanvas c, bool alternate)
++        {
++            float rise = alternate ? 7 : 0;
++            var p = Standing(176); p.Head += V(-3, -9 + rise); p.Shoulder += V(-2, -9 + rise); p.Hip += V(0, -4 + rise);
++            p.LeftElbow = V(141, 122 + rise); p.LeftHand = V(119, 126 + rise);
++            p.RightElbow = V(211, 122 + rise); p.RightHand = V(236, 126 + rise);
++            p.LeftKnee = V(141, 64); p.LeftFoot = V(122, 31);
++            p.RightKnee = V(211, 64); p.RightFoot = V(228, 31);
++            Figure(c, p, Ink);
++            c.Line(V(111, 25), V(243, 25), 2, Accent);
++        }
++
++        private static void Reading(SilhouetteCanvas c, bool alternate)
++        {
++            Chair(c, 115); Table(c);
++            var p = Seated(119); p.LeftHand = V(188, 116); p.RightHand = V(211 + (alternate ? 5 : 0), 117);
++            Figure(c, p, Ink); Book(c, 189, 103, 75, 40);
++            c.Line(p.RightHand, p.RightHand + V(10, 20), 1.8f, Accent);
++        }
++
++        private static void Footwork(SilhouetteCanvas c, bool alternate)
++        {
++            var p = Standing(138); p.Head = V(133, 157); p.Shoulder = V(140, 135); p.Hip = V(158, 96);
++            p.LeftElbow = V(111, 119); p.LeftHand = V(94, 139);
++            p.RightElbow = V(175, 126); p.RightHand = V(199, 141);
++            p.LeftKnee = V(191, 91 + (alternate ? 5 : 0)); p.LeftFoot = V(219, 73 + (alternate ? 5 : 0));
++            p.RightKnee = V(128, 61); p.RightFoot = V(106, 33); Figure(c, p, Ink);
++            c.Line(V(222, 28), V(222, 62), 4, Accent); c.Line(V(278, 28), V(278, 62), 4, Accent);
++            c.Line(V(218, 62), V(282, 62), 4, Accent);
++        }
++
++        private static void Knotwork(SilhouetteCanvas c, bool alternate)
++        {
++            Table(c, 182, 88, 123); var p = Standing(122);
++            p.LeftElbow = V(151, 114); p.LeftHand = V(199, 119 + (alternate ? 4 : 0));
++            p.RightElbow = V(158, 132); p.RightHand = V(229, 125); Figure(c, p, Ink);
++            c.Arc(V(217, 116), 15, 0, 360, 3, Accent);
++            c.Arc(V(235, 116), 15, 0, 360, 3, Accent);
++            c.Line(V(203, 116), V(184, 104), 3, Accent); c.Line(V(249, 116), V(271, 102), 3, Accent);
++        }
++
++        private static void Observation(SilhouetteCanvas c, bool alternate)
++        {
++            var p = Crouched(121); p.RightHand = V(209, 105 + (alternate ? 4 : 0));
++            Figure(c, p, Ink); Paper(c, 189, 87, 35, 34);
++            Herb(c, 274, 32, 1.4f, Accent);
++            c.Line(V(244, 29), V(307, 29), 2.2f, Ink);
++        }
++
++        private static void Reflection(SilhouetteCanvas c, bool alternate)
++        {
++            Chair(c, 148); var p = Seated(153);
++            p.LeftElbow = V(184, 112); p.LeftHand = V(159, 138 + (alternate ? 3 : 0));
++            p.RightElbow = V(184, 101); p.RightHand = V(204, 87); Figure(c, p, Ink);
++            c.RoundRect(221, 129, 73, 45, 12, Accent);
++            c.Polygon(Accent, V(232, 133), V(224, 117), V(253, 133));
++            c.Circle(V(242, 152), 2.5f, Ink); c.Circle(V(257, 152), 2.5f, Ink); c.Circle(V(272, 152), 2.5f, Ink);
++        }
++
++        private static void Designing(SilhouetteCanvas c, bool alternate)
++        {
++            c.Line(V(218, 28), V(254, 165), 4, Ink); c.Line(V(287, 28), V(254, 165), 4, Ink);
++            c.Frame(202, 85, 109, 79, 4, Ink); var p = Standing(121);
++            p.LeftElbow = V(158, 108); p.LeftHand = V(209, 105);
++            p.RightElbow = V(165, 138); p.RightHand = V(229 + (alternate ? 5 : 0), 135); Figure(c, p, Ink);
++            c.Line(p.RightHand, p.RightHand + V(11, 12), 1.8f, Accent);
++            c.Polygon(Accent, V(252, 111), V(270, 142), V(292, 111));
++            c.Line(V(244, 99), V(295, 99), 1.5f, Accent);
++        }
++
++        private static void DryingHerbs(SilhouetteCanvas c, bool alternate)
++        {
++            c.Line(V(187, 31), V(187, 151), 3.5f, Ink); c.Line(V(311, 31), V(311, 151), 3.5f, Ink);
++            c.Line(V(184, 95), V(314, 95), 4, Ink); c.Line(V(184, 55), V(314, 55), 4, Ink);
++            Herb(c, 223, 99, .8f, Accent); Herb(c, 270, 99, .8f, Ink); Herb(c, 248, 58, .65f, Ink);
++            var p = Standing(117); p.LeftElbow = V(151, 111); p.LeftHand = V(202, 111);
++            p.RightElbow = V(165, 133); p.RightHand = V(210 + (alternate ? 5 : 0), 134); Figure(c, p, Ink);
++        }
++
++        private static void Mending(SilhouetteCanvas c, bool alternate)
++        {
++            Chair(c, 111); Table(c); var p = Seated(116);
++            p.LeftHand = V(194, 111); p.RightHand = V(212, 122 + (alternate ? 4 : 0));
++            Figure(c, p, Ink);
++            c.Polygon(Ink, V(196, 101), V(249, 101), V(275, 116), V(264, 132), V(213, 132));
++            c.Frame(231, 107, 23, 19, 2, Accent); c.Line(p.RightHand, V(244, 135), 1.5f, Accent);
++        }
++
++        private static void SortingCrates(SilhouetteCanvas c, bool alternate)
++        {
++            Crate(c, 254, 28); Crate(c, 254, 72, 46, 34); Crate(c, 305, 28, 31, 31);
++            var p = Standing(115); p.LeftElbow = V(145, 105); p.LeftHand = V(175, 105 + (alternate ? 4 : 0));
++            p.RightElbow = V(160, 129); p.RightHand = V(207, 130 + (alternate ? 4 : 0)); Figure(c, p, Ink);
++            Crate(c, 169, 106 + (alternate ? 4 : 0), 48, 41);
++        }
++
++        private static void StallWork(SilhouetteCanvas c, bool alternate)
++        {
++            c.RoundRect(178, 49, 140, 45, 3, Ink); c.Line(V(173, 97), V(323, 97), 4, Ink);
++            c.Line(V(188, 48), V(188, 29), 3, Ink); c.Line(V(308, 48), V(308, 29), 3, Ink);
++            Crate(c, 268, 100, 33, 33); c.Circle(V(237, 108), 9, Accent); c.Circle(V(218, 108), 9, Ink);
++            var p = Standing(114); p.LeftElbow = V(155, 106); p.LeftHand = V(191, 107);
++            p.RightElbow = V(164, 137); p.RightHand = V(207 + (alternate ? 5 : 0), 126);
++            Figure(c, p, Ink); c.RoundRect(200 + (alternate ? 5 : 0), 123, 16, 22, 5, Accent);
++        }
++
++        private static void PreparingTable(SilhouetteCanvas c, bool alternate)
++        {
++            Table(c, 220, 83, 94); Cup(c, 276, 84);
++            var p = Standing(117); p.LeftElbow = V(150, 106); p.LeftHand = V(195, 109);
++            p.RightElbow = V(163, 127); p.RightHand = V(222, 103 + (alternate ? 4 : 0)); Figure(c, p, Ink);
++            c.Ellipse(V(192, 111), 38, 4, Ink); c.Ellipse(V(232, 105 + (alternate ? 4 : 0)), 20, 4, Accent);
++        }
++
++        private static void PreparingPerformance(SilhouetteCanvas c, bool alternate)
++        {
++            Chair(c, 303); c.Line(V(231, 28), V(231, 128), 4, Ink);
++            c.Line(V(231, 45), V(211, 28), 3, Ink); c.Line(V(231, 45), V(251, 28), 3, Ink);
++            var p = Standing(119); p.LeftElbow = V(160, 110); p.LeftHand = V(205, 125);
++            p.RightElbow = V(159, 138); p.RightHand = V(213, 145 + (alternate ? 3 : 0)); Figure(c, p, Ink);
++            Paper(c, 204, 127, 61, 42); MusicNote(c, 230, 137, .72f);
++        }
++
++        private static void Copying(SilhouetteCanvas c, bool alternate)
++        {
++            Chair(c, 111); Table(c); var p = Seated(116);
++            p.LeftHand = V(184, 113); p.RightHand = V(207 + (alternate ? 4 : 0), 113); Figure(c, p, Ink);
++            Paper(c, 186, 102, 41, 34); Paper(c, 242, 100, 43, 31);
++            c.Line(p.RightHand, p.RightHand + V(12, 20), 1.8f, Accent);
++            c.Line(V(184, 98), V(229, 98), 2, Ink); c.Line(V(184, 94), V(229, 94), 2, Ink);
++        }
++
++        private static void Horseshoe(SilhouetteCanvas c, float x, float y, Color32 color)
++        {
++            c.Arc(V(x, y), 15, 180, 360, 4, color);
++            c.Line(V(x - 15, y), V(x - 15, y + 19), 4, color);
++            c.Line(V(x + 15, y), V(x + 15, y + 19), 4, color);
++        }
++
++        private static void SortingHorseshoes(SilhouetteCanvas c, bool alternate)
++        {
++            Table(c, 184, 87, 132); var p = Standing(116);
++            p.LeftElbow = V(153, 111); p.LeftHand = V(201, 109);
++            p.RightElbow = V(161, 137); p.RightHand = V(218, 132 + (alternate ? 4 : 0)); Figure(c, p, Ink);
++            Horseshoe(c, 223, 109, Accent); Horseshoe(c, 282, 109, Ink);
++        }
++
++        private static void ComparingHerbs(SilhouetteCanvas c, bool alternate)
++        {
++            Table(c, 181, 85, 133); Herb(c, 277, 88, 1.15f, Ink);
++            var p = Standing(115); p.LeftElbow = V(149, 113); p.LeftHand = V(196, 116);
++            p.RightElbow = V(155, 146); p.RightHand = V(202, 151 + (alternate ? 4 : 0)); Figure(c, p, Ink);
++            Herb(c, 207, 111, .95f, Accent);
++        }
++
++        private static void ForgingRing(SilhouetteCanvas c, bool alternate)
++        {
++            c.Polygon(Ink, V(215, 86), V(301, 86), V(320, 105), V(215, 105));
++            c.RoundRect(246, 40, 31, 47, 3, Ink); c.RoundRect(230, 29, 63, 12, 3, Ink);
++            var p = Standing(115); p.LeftElbow = V(154, 112); p.LeftHand = V(207, 117);
++            p.RightElbow = V(159, alternate ? 142 : 159); p.RightHand = V(193, alternate ? 155 : 177); Figure(c, p, Ink);
++            c.Line(p.RightHand, p.RightHand + V(18, 4), 3, Ink);
++            c.RoundRect(p.RightHand.x + 11, p.RightHand.y - 4, 29, 14, 3, Ink);
++            c.Line(p.LeftHand, V(253, 117), 2, Ink);
++            c.Line(V(251, 117), V(259, 123), 1.8f, Ink); c.Line(V(251, 117), V(259, 111), 1.8f, Ink);
++            c.Arc(V(269, 120), 13, 0, 360, 4, Accent);
++        }
++
++        private static void MakingBag(SilhouetteCanvas c, bool alternate)
++        {
++            Chair(c, 111); Table(c); var p = Seated(116);
++            p.LeftHand = V(192, 111); p.RightHand = V(225, 127 + (alternate ? 4 : 0)); Figure(c, p, Ink);
++            c.Polygon(Accent, V(187, 101), V(222, 101), V(231, 127), V(192, 127));
++            c.RoundRect(244, 100, 52, 42, 6, Ink);
++            c.Arc(V(270, 143), 13, 0, 180, 3.5f, Ink);
++            c.Line(V(250, 129), V(290, 129), 1.5f, Accent); c.RoundRect(262, 112, 16, 10, 2, Accent);
++        }
++
++        private static void PlanningPatrol(SilhouetteCanvas c, bool alternate)
++        {
++            c.Frame(207, 77, 112, 96, 4, Ink); c.Line(V(221, 77), V(215, 28), 3, Ink); c.Line(V(305, 77), V(311, 28), 3, Ink);
++            c.Line(V(228, 95), V(249, 121), 2.8f, Accent); c.Line(V(249, 121), V(282, 109), 2.8f, Accent);
++            c.Line(V(282, 109), V(299, 151), 2.8f, Accent);
++            foreach (var point in new[] { V(228, 95), V(249, 121), V(282, 109), V(299, 151) }) c.Circle(point, 5, Accent);
++            var p = Standing(118); p.LeftElbow = V(151, 112); p.LeftHand = V(184, 98);
++            p.RightElbow = V(161, 145); p.RightHand = V(198, alternate ? 141 : 145); Figure(c, p, Ink);
++            c.Line(p.RightHand, alternate ? V(282, 109) : V(249, 121), 1.6f, Accent);
++        }
++
++        private static void Logistics(SilhouetteCanvas c, bool alternate)
++        {
++            Table(c, 181, 98, 104); Crate(c, 286, 28, 44, 40); Crate(c, 286, 72, 44, 34);
++            var p = Standing(114); p.LeftElbow = V(150, 113); p.LeftHand = V(190, 118);
++            p.RightElbow = V(162, 137); p.RightHand = V(213 + (alternate ? 5 : 0), 127); Figure(c, p, Ink);
++            Book(c, 190, 103, 79, 39); c.Line(p.RightHand, V(247, 145), 1.8f, Accent);
++        }
++
++        private static void CartInspection(SilhouetteCanvas c, bool alternate)
++        {
++            c.RoundRect(225, 100, 108, 10, 3, Ink); c.Frame(234, 110, 96, 30, 3, Ink);
++            c.Arc(V(271, 65), 35, 0, 360, 5, Ink); c.Arc(V(271, 65), 25, 0, 360, 2, Accent);
++            c.Line(V(238, 65), V(304, 65), 2.5f, Ink); c.Line(V(271, 32), V(271, 98), 2.5f, Ink);
++            c.Line(V(247, 41), V(295, 89), 2.5f, Ink); c.Line(V(247, 89), V(295, 41), 2.5f, Ink);
++            var p = Crouched(123); p.LeftHand = V(238, alternate ? 65 : 83); p.RightHand = V(241, 105); Figure(c, p, Ink);
++        }
++
++        private static void Trading(SilhouetteCanvas c, bool alternate)
++        {
++            Chair(c, 109); Table(c); c.Line(V(250, 100), V(250, 156), 3.5f, Ink);
++            c.Line(V(215, 150), V(285, 150), 3, Ink); c.Line(V(236, 100), V(264, 100), 3, Ink);
++            c.Line(V(218, 150), V(207, 120), 1.8f, Ink); c.Line(V(218, 150), V(229, 120), 1.8f, Ink);
++            c.Line(V(282, 150), V(271, 120), 1.8f, Ink); c.Line(V(282, 150), V(293, 120), 1.8f, Ink);
++            c.Ellipse(V(218, 119), 14, 4, Ink); c.Ellipse(V(282, 119), 14, 4, Ink);
++            c.Circle(V(218, 127), 7, Accent); c.RoundRect(275, 123, 14, 12, 2, Accent);
++            var p = Seated(113); p.LeftHand = V(191, 112); p.RightHand = V(211, 136 + (alternate ? 4 : 0)); Figure(c, p, Ink);
++        }
++
++        private static void CoachedExercise(SilhouetteCanvas c, bool alternate)
++        {
++            var teacher = Standing(285); teacher.LeftElbow = V(250, 126); teacher.LeftHand = V(221, 142);
++            teacher.RightHand = V(301, 94); Figure(c, teacher, new Color32(Ink.r, Ink.g, Ink.b, 180));
++            var p = Standing(137); p.LeftElbow = V(113, 158); p.LeftHand = V(135, 184 + (alternate ? 4 : 0));
++            p.RightElbow = V(174, 150); p.RightHand = V(174, 179); p.LeftFoot = V(109, 30); p.RightFoot = V(169, 30); Figure(c, p, Ink);
++            c.Line(V(100, 24), V(177, 24), 2, Accent);
++        }
++
++        private static void Footprint(SilhouetteCanvas c, float x, float y, bool mirrored)
++        {
++            float direction = mirrored ? -1 : 1;
++            c.Ellipse(V(x, y), 8, 16, Accent); c.Circle(V(x + direction * 3, y + 23), 5, Accent);
++        }
++
++        private static void Tracking(SilhouetteCanvas c, bool alternate)
++        {
++            Footprint(c, 258, 45, false); Footprint(c, 298, 75, true);
++            var p = Crouched(123); p.LeftHand = V(220, 55 + (alternate ? 4 : 0)); p.RightHand = V(208, 91); Figure(c, p, Ink);
++        }
++
++        private static void GuestService(SilhouetteCanvas c, bool alternate)
++        {
++            Chair(c, 289); var guest = Seated(282); guest.LeftHand = V(258, 109); guest.RightHand = V(269, 101);
++            Figure(c, guest, new Color32(Ink.r, Ink.g, Ink.b, 180)); Table(c, 229, 85, 46); Cup(c, 241, 87);
++            var p = Standing(112); p.LeftElbow = V(151, 116); p.LeftHand = V(185, 120);
++            p.RightElbow = V(163, 143); p.RightHand = V(211, 132 + (alternate ? 4 : 0)); Figure(c, p, Ink); Paper(c, 166, 106, 37, 38);
++        }
++
++        private static void PlayingMusic(SilhouetteCanvas c, bool alternate)
++        {
++            Chair(c, 129); c.Line(V(290, 29), V(290, 131), 3.5f, Ink); Paper(c, 266, 132, 55, 40);
++            var p = Seated(135); p.LeftHand = V(231, 130); p.RightHand = V(191 + (alternate ? 4 : 0), 99); Figure(c, p, Ink);
++            c.Ellipse(V(193, 96), 26, 34, Ink); c.Line(V(202, 110), V(241, 143), 7, Ink);
++            c.Circle(V(194, 100), 9, Accent); c.Line(V(183, 78), V(231, 133), 1, Accent); MusicNote(c, 286, 144, .75f);
++        }
++
++        private static void ComparingRecords(SilhouetteCanvas c, bool alternate)
++        {
++            Chair(c, 109); Table(c, 178, 98, 143); var p = Seated(113);
++            p.LeftHand = V(195, 118); p.RightHand = V(225 + (alternate ? 6 : 0), 122); Figure(c, p, Ink);
++            Paper(c, 190, 103, 52, 48); Paper(c, 259, 103, 52, 48);
++            c.Line(V(239, 129), V(263, 129), 1.8f, Accent);
++            c.Line(V(258, 134), V(264, 129), 1.8f, Accent); c.Line(V(258, 124), V(264, 129), 1.8f, Accent);
++        }
++
++        private static void Resting(SilhouetteCanvas c, bool alternate)
++        {
++            c.RoundRect(82, 54, 236, 13, 4, Ink); c.Line(V(90, 57), V(90, 29), 4, Ink); c.Line(V(310, 57), V(310, 29), 4, Ink);
++            c.Line(V(82, 61), V(82, 116), 4, Ink); c.RoundRect(97, 68, 45, 20, 7, Accent);
++            c.Circle(V(128, 94), 14, Ink); c.Line(V(143, 82), V(225, 80), 12, Ink); c.Line(V(220, 80), V(289, 75), 8, Ink);
++            c.Polygon(Accent, V(165, 65), V(298, 65), V(286, 99 + (alternate ? 2 : 0)), V(213, 111 + (alternate ? 2 : 0)), V(165, 94));
++            c.Line(V(148, 83), V(187, 82), 5, Ink);
++        }
++
++        private static void Greeting(SilhouetteCanvas c, bool alternate)
++        {
++            c.Frame(304, 29, 32, 142, 3, Ink); c.Circle(V(310, 100), 2, Accent);
++            var first = Standing(118); first.RightElbow = V(159, 126); first.RightHand = V(194, 134 + (alternate ? 4 : 0));
++            var second = Standing(265); second.LeftElbow = V(229, 128); second.LeftHand = V(211, 139);
++            Figure(c, second, new Color32(Ink.r, Ink.g, Ink.b, 180)); Figure(c, first, Ink);
++            c.RoundRect(177, 161, 51, 26, 8, Accent); c.Polygon(Accent, V(187, 165), V(184, 153), V(204, 165));
++        }
++
++        private sealed class SilhouetteCanvas
++        {
++            public readonly Color32[] Pixels = new Color32[Width * Height];
++
++            private void Paint(int x, int y, Color32 color, float coverage = 1)
++            {
++                float source = color.a / 255f * Mathf.Clamp01(coverage);
++                if (source <= 0) return;
++                int index = y * Width + x; Color32 destination = Pixels[index];
++                float previous = destination.a / 255f, alpha = source + previous * (1 - source);
++                float carry = previous * (1 - source);
++                Pixels[index] = new Color32((byte)Mathf.RoundToInt((color.r * source + destination.r * carry) / alpha),
++                    (byte)Mathf.RoundToInt((color.g * source + destination.g * carry) / alpha),
++                    (byte)Mathf.RoundToInt((color.b * source + destination.b * carry) / alpha), (byte)Mathf.RoundToInt(alpha * 255));
++            }
++
++            public void Line(Vector2 a, Vector2 b, float radius, Color32 color)
++            {
++                int x0 = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(a.x, b.x) - radius - 1));
++                int x1 = Mathf.Min(Width - 1, Mathf.CeilToInt(Mathf.Max(a.x, b.x) + radius + 1));
++                int y0 = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(a.y, b.y) - radius - 1));
++                int y1 = Mathf.Min(Height - 1, Mathf.CeilToInt(Mathf.Max(a.y, b.y) + radius + 1));
++                Vector2 delta = b - a; float length = delta.sqrMagnitude;
++                for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++)
++                {
++                    Vector2 point = V(x + .5f, y + .5f);
++                    float t = length > 0 ? Mathf.Clamp01(Vector2.Dot(point - a, delta) / length) : 0;
++                    Paint(x, y, color, radius + .5f - Vector2.Distance(point, a + delta * t));
++                }
++            }
++
++            public void Circle(Vector2 center, float radius, Color32 color) => Line(center, center, radius, color);
++
++            public void Ellipse(Vector2 center, float radiusX, float radiusY, Color32 color)
++            {
++                int x0 = Mathf.Max(0, Mathf.FloorToInt(center.x - radiusX - 1)), x1 = Mathf.Min(Width - 1, Mathf.CeilToInt(center.x + radiusX + 1));
++                int y0 = Mathf.Max(0, Mathf.FloorToInt(center.y - radiusY - 1)), y1 = Mathf.Min(Height - 1, Mathf.CeilToInt(center.y + radiusY + 1));
++                float edge = Mathf.Min(radiusX, radiusY);
++                for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++)
++                {
++                    float dx = (x + .5f - center.x) / radiusX, dy = (y + .5f - center.y) / radiusY;
++                    Paint(x, y, color, .5f + edge * (1 - Mathf.Sqrt(dx * dx + dy * dy)));
++                }
++            }
++
++            public void RoundRect(float x, float y, float width, float height, float radius, Color32 color)
++            {
++                radius = Mathf.Min(radius, Mathf.Min(width, height) * .5f);
++                int x0 = Mathf.Max(0, Mathf.FloorToInt(x - 1)), x1 = Mathf.Min(Width - 1, Mathf.CeilToInt(x + width + 1));
++                int y0 = Mathf.Max(0, Mathf.FloorToInt(y - 1)), y1 = Mathf.Min(Height - 1, Mathf.CeilToInt(y + height + 1));
++                Vector2 middle = V(x + width * .5f, y + height * .5f), half = V(width * .5f - radius, height * .5f - radius);
++                for (int py = y0; py <= y1; py++) for (int px = x0; px <= x1; px++)
++                {
++                    Vector2 d = V(Mathf.Abs(px + .5f - middle.x) - half.x, Mathf.Abs(py + .5f - middle.y) - half.y);
++                    float distance = V(Mathf.Max(d.x, 0), Mathf.Max(d.y, 0)).magnitude + Mathf.Min(Mathf.Max(d.x, d.y), 0) - radius;
++                    Paint(px, py, color, .5f - distance);
++                }
++            }
++
++            public void Frame(float x, float y, float width, float height, float radius, Color32 color)
++            {
++                Line(V(x, y), V(x + width, y), radius, color); Line(V(x, y + height), V(x + width, y + height), radius, color);
++                Line(V(x, y), V(x, y + height), radius, color); Line(V(x + width, y), V(x + width, y + height), radius, color);
++            }
++
++            public void Arc(Vector2 center, float radius, float fromDegrees, float toDegrees, float stroke, Color32 color)
++            {
++                int segments = Mathf.Max(8, Mathf.CeilToInt(Mathf.Abs(toDegrees - fromDegrees) / 12));
++                Vector2 previous = center + V(Mathf.Cos(fromDegrees * Mathf.Deg2Rad), Mathf.Sin(fromDegrees * Mathf.Deg2Rad)) * radius;
++                for (int i = 1; i <= segments; i++)
++                {
++                    float angle = Mathf.Lerp(fromDegrees, toDegrees, (float)i / segments) * Mathf.Deg2Rad;
++                    Vector2 next = center + V(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
++                    Line(previous, next, stroke, color); previous = next;
++                }
++            }
++
++            public void Polygon(Color32 color, params Vector2[] points)
++            {
++                float minimumX = points[0].x, maximumX = minimumX, minimumY = points[0].y, maximumY = minimumY;
++                foreach (var point in points)
++                { minimumX = Mathf.Min(minimumX, point.x); maximumX = Mathf.Max(maximumX, point.x); minimumY = Mathf.Min(minimumY, point.y); maximumY = Mathf.Max(maximumY, point.y); }
++                int x0 = Mathf.Max(0, Mathf.FloorToInt(minimumX)), x1 = Mathf.Min(Width - 1, Mathf.CeilToInt(maximumX));
++                int y0 = Mathf.Max(0, Mathf.FloorToInt(minimumY)), y1 = Mathf.Min(Height - 1, Mathf.CeilToInt(maximumY));
++                for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++)
++                {
++                    float px = x + .5f, py = y + .5f; bool inside = false;
++                    for (int i = 0, j = points.Length - 1; i < points.Length; j = i++)
++                    {
++                        Vector2 a = points[i], b = points[j];
++                        if ((a.y > py) != (b.y > py) && px < (b.x - a.x) * (py - a.y) / (b.y - a.y) + a.x) inside = !inside;
++                    }
++                    if (inside) Paint(x, y, color);
++                }
++            }
++        }
++    }
++}

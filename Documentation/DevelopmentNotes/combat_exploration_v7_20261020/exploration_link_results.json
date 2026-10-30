@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-20",
+  "status": "KERNEL_AVAILABLE_SEPARATE_BRIDGE_VALIDATION_OWNS_EXPLORATION_RECALCULATION",
+  "v6_reference": "../exploration_v6_20261020/simulation_v6.py",
+  "inputs": {
+    "field_margin": "fractional current margin, integer tenths in the v6 analysis",
+    "entry_composure": "max(1, half_up(current_margin))",
+    "player_combat_axes": "half_up(sum(each raw-stat triad)/30)",
+    "maximum_margin": "floor(sum(raw9stats)/9)",
+    "enemy_vigor_proposed": "maximum_margin+k, separate from rounded current entry"
+  },
+  "margin_return": "Faint ->0; otherwise clamp(original fractional margin + (B1-B0),0,M). No rounding energy gain.",
+  "required_outcome_mapping": {
+    "continue": [
+      "PerfectResolve",
+      "Resolve",
+      "Endure"
+    ],
+    "return_next_activity": [
+      "Retreat"
+    ],
+    "skip_remaining_half": [
+      "Faint"
+    ]
+  },
+  "encounter_order": "v6 prospective tile hazard before entry; outcome first, then tile movement and automatic collection if allowed.",
+  "limits": [
+    "No v6 expected travel or quest probabilities have been recomputed yet.",
+    "Encounter menu fight/escape is chosen on site, not an added departure UI.",
+    "Actual engine outcomes will replace fixed-loss0/2/5 sensitivities; actual legal owned cards must be supplied."
+  ],
+  "kernel_api": {
+    "path": "combat_balance_calculate.py",
+    "types": [
+      "Card",
+      "Encounter"
+    ],
+    "functions": [
+      "visible_policy_replay",
+      "field_entry",
+      "field_after_battle",
+      "weighted_action_orders",
+      "proposed_cards",
+      "proposed_margin_tenths"
+    ]
+  }
+}

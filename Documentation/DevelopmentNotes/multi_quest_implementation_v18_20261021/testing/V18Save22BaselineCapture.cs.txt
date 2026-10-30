@@ -1,0 +1,84 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using System.Security.Cryptography;
+using UnityEditor;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+namespace UDT3.EditorTools
+{
+    // Capture genuine serialized Save22 under the already compiled v17 rules. Never syncs production.
+    public static class V18Save22BaselineCapture
+    {
+        const string Clone="D:/Temp/UDT3TrustQuestAudit_20261020";
+        const string Lesson="ACT_LEARN_COACHMAN_CART_ROUTE",Rest="ACT_REST_HOME";
+        static int assertions;static string folder;static ActivityPlanCatalog catalog;static LifeResourceDefinition costs;
+        [Serializable] sealed class Item { public string file,sha256,profile,profileHash,scope;public int saveVersion,stars,stock,inventoryRevision,gold,frozenTotal; }
+        [Serializable] sealed class Report { public string status,sourceScope;public int assertions;public bool productionEdited,userSaveAccess;public List<Item> fixtures=new List<Item>(); }
+        public static void Execute()
+        {
+            if(!Application.isBatchMode||Application.isPlaying||Application.companyName!="UDT3_AutomatedAudit"||Application.productName!="MultiQuestBaseline20261021"||
+                Path.GetFullPath(Directory.GetParent(Application.dataPath).FullName).Replace('\\','/').TrimEnd('/')!=Clone||RunState.CurrentSaveVersion!=22)
+                throw new InvalidOperationException("Owned unchanged v17/Save22 clone is required.");
+            folder=Path.Combine(Clone,"V18Save22BaselineEvidence");Directory.CreateDirectory(folder);
+            catalog=AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");
+            costs=AssetDatabase.LoadAssetAtPath<LifeResourceDefinition>("Assets/_UDT3/Data/System/LifeResources_Prototype.asset");
+            var report=new Report{status="PASS",sourceScope="Unchanged v17 clone, real Save22 serializer and file store. No natural progression or user data."};
+            var legacy=Fresh(false,"BASELINE_V17_LEGACY_FROZEN20");Set(legacy.PlayerState,"gold",120);
+            Func<string,ActivityGrowthInput> frozen=id=>id==Lesson?new ActivityGrowthInput(id,"STAT_AGILITY",20):catalog.FindCard(id).CreateGrowthInput();
+            var oldLife=Confirm(legacy,frozen,StatXpOverflowPolicy.RequireDecision);
+            report.fixtures.Add(Save(legacy,"genuine-v17-save22-legacy-frozen-gaius20.json",20,
+                "Explicit authored historical frozen20 input, same as the preexisting FrozenLegacyLesson regression; no claim of earning old trust naturally."));
+            var current=Fresh(true,"BASELINE_V17_CURRENT_FROZEN40");Set(current.PlayerState,"gold",120);Complete(current);
+            var nowLife=Confirm(current,id=>ProgressionActivityRules.ResolveGrowth(catalog.FindCard(id),current.PlayerState.GrowthProfile),StatXpOverflowPolicy.Discard);
+            report.fixtures.Add(Save(current,"genuine-v17-save22-current-frozen-gaius40.json",40,
+                "Current profile; actual v17 Gaius arrival, pickup and completion grant star1, followed by the real40XP course frozen before execution."));
+            var completed=Fresh(false,"BASELINE_V17_GAIUS_COMPLETED");Complete(completed);
+            report.fixtures.Add(Save(completed,"genuine-v17-save22-gaius-completed.json",0,
+                "Actual v17 first Gaius quest completion ledger, stock0 after one pickup3 and consume3, star1 and familiarity32."));
+            report.assertions=assertions;File.WriteAllText(Path.Combine(folder,"capture_report.json"),JsonUtility.ToJson(report,true));
+            Debug.Log("[UDT3] SAVE22 BASELINE CAPTURE PASS | Fixtures:"+report.fixtures.Count+" | Assertions:"+assertions);
+            EditorApplication.Exit(0);
+        }
+        static RunState Fresh(bool current,string id)
+        {
+            var run=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00");
+            if(current)Check(run.TryInitializeProgressionProfile(ProgressionProfiles.Current),"Fresh Current binding failed.");
+            Set(run,"runId",id);Check(run.ValidateProgressionProfile(),"Profile invalid.");return run;
+        }
+        static void Complete(RunState run)
+        {
+            Check(run.RelationStates.GetOrCreate(TrustQuestService.GaiusNpcId).TryAddFamiliarity(30,0),"Initial relationship fixture failed.");
+            Check(TrustQuestService.SynchronizeArrival(run,"baseline:v17:affinity30",out bool issued,out _)&&issued,"Arrival failed.");
+            Check(TrustQuestService.TryAcquireMaterial(run,TrustQuestService.SoftDryGrassId,3,"baseline:v17:pickup3","W1",out _,out _),"Pickup failed.");
+            var context=new TrustQuestHandoverContext(run.RunId,TrustQuestService.GaiusNpcId,TrustQuestService.GaiusHandoverSceneId,"baseline:v17:receiver",true,true);
+            Check(TrustQuestService.TryCompleteGaius(run,context,run.TrustQuests.InventoryRevision,out _,out _),"Completion failed.");
+            Check(run.TrustQuests.GetTrustStars(TrustQuestService.GaiusNpcId)==1&&run.TrustQuests.GetQuantity(TrustQuestService.SoftDryGrassId)==0,"Completion baseline differs.");
+        }
+        static HalfMonthXpProgression Confirm(RunState run,Func<string,ActivityGrowthInput> resolver,StatXpOverflowPolicy policy)
+        {
+            var life=new HalfMonthXpProgression(new LifeCalendar(3,5,4),run.PlayerState,catalog.IsKnownActivity,resolver,policy,costs.CreatePolicy(),id=>costs.Resolve(catalog,id));
+            for(int n=0;n<4;n++)Check(life.Plan.TrySetSlot(n,n==0?Lesson:Rest,out _),"Plan selection failed.");
+            Check(life.TryConfirmPlan(out _),"Actual plan confirmation failed.");run.SetLifeProgress(life.CaptureState(),0,false);return life;
+        }
+        static Item Save(RunState run,string file,int total,string scope)
+        {
+            string target=Path.Combine(folder,file);Check(!File.Exists(target),"Preserve existing baseline fixture.");
+            Check(RunStateFileStore.TrySave(run,target,out _),"Real Save22 file store failed.");
+            byte[] bytes=File.ReadAllBytes(target);Check(RunStateJsonSerializer.TryDeserialize(System.Text.Encoding.UTF8.GetString(bytes),out var again)&&again.SaveVersion==22,"Generated Save22 did not deserialize.");
+            Check(again.ProgressionProfileId==run.ProgressionProfileId&&again.ProgressionDefinitionHash==run.ProgressionDefinitionHash,"Profile changed.");
+            int frozenTotal=0;if(again.LifeProgress?.Settlement!=null){var entry=again.LifeProgress.Settlement.Entries[0];frozenTotal=entry.PrimaryXp;foreach(var extra in entry.AdditionalXpInputs)frozenTotal+=extra.Xp;}
+            Check(frozenTotal==total,"Frozen reward differs.");
+            string hash;using(var sha=SHA256.Create())hash=BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();
+            return new Item{file=file,sha256=hash,profile=run.ProgressionProfileId,profileHash=run.ProgressionDefinitionHash,scope=scope,saveVersion=run.SaveVersion,
+                stars=run.TrustQuests.GetTrustStars(TrustQuestService.GaiusNpcId),stock=run.TrustQuests.GetQuantity(TrustQuestService.SoftDryGrassId),inventoryRevision=run.TrustQuests.InventoryRevision,gold=run.PlayerState.Gold,frozenTotal=total};
+        }
+        static void Set(object obj,string name,object value)=>obj.GetType().GetField(name,BindingFlags.Instance|BindingFlags.NonPublic).SetValue(obj,value);
+        static void Check(bool condition,string message){assertions++;if(!condition)throw new InvalidOperationException(message);}
+    }
+}
+#endif

@@ -1,0 +1,36 @@
+--- 
++++ 
+@@ -101,6 +101,8 @@
+             if(!CombatStatConverter.TryCapture(player,homeStatRules,out var snapshot,out _))return;
+             var headingStyle=new GUIStyle(centeredSection){name="UDT3.StatHeading",fontSize=20};
+             var xpStyle=new GUIStyle(centeredSmall){name="UDT3.StatXp",fontSize=10,alignment=TextAnchor.MiddleCenter,padding=new RectOffset()};
++            var statNameStyle=new GUIStyle(body){name="UDT3.StatDetail",fontSize=19,wordWrap=false,padding=new RectOffset()};
++            var statValueStyle=new GUIStyle(statNameStyle){alignment=TextAnchor.MiddleLeft};
+             GameGuiTheme.SetTextColors(headingStyle,GameUiPalette.Navy);
+             GameGuiTheme.SetTextColors(xpStyle,Color.white);
+             string[] names={"실행","통찰","연결"};
+@@ -115,8 +117,10 @@
+                     for(int row=0;row<mapping.StatIds.Count;row++){
+                         string id=mapping.StatIds[row];player.TryGetStatProgress(id,out int value,out int xp);
+                         float y=inner.y+44+row*rowHeight;
+-                        Label(new Rect(x,y,66,38),HomeStatLabel(id),body,"HomeStatName_"+id);
+-                        Label(new Rect(x+66,y,30,38),value.ToString(),centeredBody,"HomeStatValue_"+id);
++                        string statName=HomeStatLabel(id);
++                        float nameWidth=statNameStyle.CalcSize(new GUIContent(statName)).x;
++                        Label(new Rect(x,y,nameWidth,38),statName,statNameStyle,"HomeStatName_"+id);
++                        Label(new Rect(x+nameWidth+6,y,36,38),value.ToString(),statValueStyle,"HomeStatValue_"+id);
+                         var valueBar=new Rect(x+104,y+3,columnWidth-104,17);
+                         Box(valueBar,gaugeTrack);Box(new Rect(valueBar.x,valueBar.y,valueBar.width*Mathf.Clamp01((float)value/StatGrowthCalculator.MaximumValue),valueBar.height),homeValueFill);
+                         bool capped=value>=StatGrowthCalculator.MaximumValue;
+@@ -128,6 +132,11 @@
+                     }
+                 }
+             }
++            Color previous=GUI.color;GUI.color=previous*GameUiPalette.Alpha(GameUiPalette.Navy,.22f);
++            for(int column=1;column<3;column++)
++                SceneUiDrawing.DrawTexture(new Rect(inner.x+column*(columnWidth+gap)-gap*.5f,inner.y+4,1,inner.height-52),Texture2D.whiteTexture,ScaleMode.StretchToFill,"HomeStatColumnDivider_"+column);
++            SceneUiDrawing.DrawTexture(new Rect(inner.x,inner.yMax-48,inner.width,1),Texture2D.whiteTexture,ScaleMode.StretchToFill,"HomeStatMarginDivider");
++            GUI.color=previous;
+             Label(new Rect(inner.x,inner.yMax-34,inner.width,34),"여유 "+snapshot.InitialComposure,headingStyle,"HomeStatComposure");
+         }
+         private Texture2D HomeTrustStar()

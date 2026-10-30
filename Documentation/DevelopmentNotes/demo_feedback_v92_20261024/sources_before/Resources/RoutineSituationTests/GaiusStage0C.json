@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_COACHMAN_STAGE0_ROUTINE_C",
+  "npcId": "NPC_COACHMAN",
+  "activityId": "ACT_VISIT_COACHMAN",
+  "openingNodeId": "N_COACHMAN_STAGE0_ROUTINE_C_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "requiredCompletedSceneId": "DLG_COACHMAN_FIRST_VISIT",
+  "situationTitle": "이쪽은 아직 식사 중",
+  "situationText": "마구간에서 말이 먹이를 먹고 있으며, 급한 운행이나 이상 징후가 없는 때.\n말의 이름·소유 관계·특별한 과거는 새로 정하지 않는다.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_C_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "울타리 밖에서 가이오와 마주친다. 말은 먹이통 앞에 서 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“왔구나. 난 다 챙겼는데, 이쪽은 아직 식사 중이네.”"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 서두르지 않고 울타리 옆에 선다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_C_CHOICE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_C_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_COACHMAN_STAGE0_ROUTINE_C_WAIT",
+          "text": "“천천히 먹게 둬요. 저도 급한 일 없어요.”",
+          "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_01"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE0_ROUTINE_C_HORSE_FAMILIARITY",
+          "text": "“오래 같이 다니면 말이랑도 서로 익숙해져요?”",
+          "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_02"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE0_ROUTINE_C_NONTRAVEL_DAY",
+          "text": "“운행 안 하는 날에도 여기 오세요?”",
+          "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“천천히 먹게 둬요. 저도 급한 일 없어요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그럼 잘됐네. 나도 잠깐 쉬지 뭐.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“먹는 사람 앞에서 출발 얘기만 하면 싫잖아.”"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 말을 한번 바라본다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“이쪽도 비슷한 것 같더라고.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“오래 같이 다니면 말이랑도 서로 익숙해져요?”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그럼. 오늘 걸음이 평소랑 다른지는 눈에 들어와.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그렇다고 무슨 생각인지 다 아는 건 아니고.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“가끔은 얘가 나를 더 잘 아나 싶긴 해.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“운행 안 하는 날에도 여기 오세요?”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“와야지. 수레는 세워두면 되지만 얘는 밥을 먹잖아.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“물도 보고, 불편한 데는 없는지도 보고.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그래도 짐 안 싣는 날엔 나도 발걸음이 좀 가볍지.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE0_ROUTINE_C_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "먹이를 씹던 말이 잠깐 고개를 든다. 가이오가 그쪽을 보며 웃는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“알았어. 네 얘기는 여기까지.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "context": "Owner-approved explicit situation test only",
+    "sourceSha256": "160dbed286d2c6b4c6f24bdcdd3ed8b01ff6f8c86326bc1c6ffc607bc62f047a",
+    "newStableIds": 0,
+    "sceneSelection": "Manual; no automatic order or probability",
+    "rewardPolicy": "No new relation/Trust/Job/Style/economic effects; ordinary activity settlement only",
+    "visitPolicy": "Routine only on first visit of the half-month; second-visit Micro remains separate"
+  }
+}

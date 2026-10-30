@@ -1,0 +1,423 @@
+{
+    "visitAbsences": [],
+    "saveVersion": 11,
+    "runId": "DEBUG_U2",
+    "runSeed": 0,
+    "halfMonthIndex": 2,
+    "hasLifeProgress": true,
+    "lifeProgress": {
+        "halfMonthOffset": 2,
+        "activityIds": [
+            "ACT_VISIT_INSTRUCTOR",
+            "ACT_VISIT_INSTRUCTOR",
+            "ACT_REST_HOME",
+            "ACT_VISIT_INSTRUCTOR"
+        ],
+        "confirmed": true,
+        "hasSettlement": true,
+        "settlement": {
+            "overflowPolicy": 0,
+            "nextSlotIndex": 1,
+            "entries": [
+                {
+                    "activityId": "ACT_VISIT_INSTRUCTOR",
+                    "statId": "",
+                    "primaryXp": 0
+                },
+                {
+                    "activityId": "ACT_VISIT_INSTRUCTOR",
+                    "statId": "",
+                    "primaryXp": 0
+                },
+                {
+                    "activityId": "ACT_REST_HOME",
+                    "statId": "",
+                    "primaryXp": 0
+                },
+                {
+                    "activityId": "ACT_VISIT_INSTRUCTOR",
+                    "statId": "",
+                    "primaryXp": 0
+                }
+            ],
+            "receipts": [
+                {
+                    "slotIndex": 0,
+                    "activityId": "ACT_VISIT_INSTRUCTOR",
+                    "statId": "",
+                    "awardedXp": 0,
+                    "beforeValue": 0,
+                    "beforeXp": 0,
+                    "afterValue": 0,
+                    "afterXp": 0,
+                    "discardedXp": 0,
+                    "hasResources": true,
+                    "resources": {
+                        "beforeGold": 60,
+                        "beforeEnergy": 100,
+                        "beforeFatigue": 2,
+                        "afterGold": 60,
+                        "afterEnergy": 90,
+                        "afterFatigue": 4
+                    }
+                }
+            ],
+            "expectedStats": [],
+            "resourceInputs": [
+                {
+                    "activityId": "ACT_VISIT_INSTRUCTOR",
+                    "efficiencyStatId": "",
+                    "goldDeltaBase": 0,
+                    "energyCost": 10,
+                    "fatigueDelta": 2,
+                    "isWage": false
+                },
+                {
+                    "activityId": "ACT_VISIT_INSTRUCTOR",
+                    "efficiencyStatId": "",
+                    "goldDeltaBase": 0,
+                    "energyCost": 10,
+                    "fatigueDelta": 2,
+                    "isWage": false
+                },
+                {
+                    "activityId": "ACT_REST_HOME",
+                    "efficiencyStatId": "",
+                    "goldDeltaBase": 0,
+                    "energyCost": 0,
+                    "fatigueDelta": -50,
+                    "isWage": false
+                },
+                {
+                    "activityId": "ACT_VISIT_INSTRUCTOR",
+                    "efficiencyStatId": "",
+                    "goldDeltaBase": 0,
+                    "energyCost": 10,
+                    "fatigueDelta": 2,
+                    "isWage": false
+                }
+            ],
+            "resourceStart": {
+                "gold": 60,
+                "energy": 100,
+                "fatigue": 2
+            }
+        },
+        "resourceMode": 2,
+        "resources": {
+            "energyBudgetLimit": 100,
+            "policy": {
+                "baseEnergyBudget": 100,
+                "fatigueMinimum": 0,
+                "fatigueMaximum": 100,
+                "fatiguePenaltyStep": 30,
+                "energyPenaltyPerStep": 10,
+                "maximumEnergyPenalty": 30,
+                "efficiencyBonusPerTierPercent": 5,
+                "wageYearPercents": [
+                    100,
+                    108,
+                    116,
+                    124,
+                    132
+                ],
+                "efficiencyThresholds": [
+                    20,
+                    40,
+                    60,
+                    80
+                ],
+                "fatiguePolicyVersion": 1,
+                "usesExplicitFatigueThresholds": true,
+                "fatigueThresholds": [
+                    30,
+                    60,
+                    80
+                ]
+            }
+        },
+        "activityHistory": {
+            "historySchemaVersion": 1,
+            "historyKnownFromOffset": 0,
+            "counts": [
+                {
+                    "activityId": "ACT_REST_HOME",
+                    "count": 2
+                },
+                {
+                    "activityId": "ACT_VISIT_INSTRUCTOR",
+                    "count": 6
+                }
+            ]
+        },
+        "previousPlanActivityIds": [
+            "ACT_VISIT_INSTRUCTOR",
+            "ACT_VISIT_INSTRUCTOR",
+            "ACT_REST_HOME",
+            "ACT_VISIT_INSTRUCTOR"
+        ]
+    },
+    "lifeCoreVisitActive": false,
+    "routineDialogue": {
+        "schemaVersion": 2,
+        "historyKnown": true,
+        "hasActive": true,
+        "active": {
+            "sceneId": "DLG_INSTRUCTOR_STAGE0_ROUTINE_D",
+            "contentVersion": 1,
+            "halfMonthOffset": 2,
+            "slotIndex": 0,
+            "activityId": "ACT_VISIT_INSTRUCTOR",
+            "npcId": "NPC_INSTRUCTOR",
+            "nodeId": "N_INSTRUCTOR_STAGE0_ROUTINE_D_CLOSE",
+            "lineIndex": 0,
+            "choiceId": "CH_INSTRUCTOR_STAGE0_ROUTINE_D_OPTION_02",
+            "usesConditionalOpening": false,
+            "completionCommitted": true,
+            "repeatable": true,
+            "situation": {
+                "sceneId": "DLG_INSTRUCTOR_STAGE0_ROUTINE_D",
+                "contentVersion": 1,
+                "confirmedText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n가벼운 연습용 물건이 놓여 있다.\n처음엔 이걸 써.\n처음 연습할 때 부담을 줄이게 만든 거야.",
+                "explicitlySelectedForTest": true
+            }
+        },
+        "completed": [
+            {
+                "sceneId": "DLG_INSTRUCTOR_FIRST_VISIT",
+                "contentVersion": 1,
+                "halfMonthOffset": 0,
+                "slotIndex": 0,
+                "activityId": "ACT_VISIT_INSTRUCTOR",
+                "npcId": "NPC_INSTRUCTOR",
+                "choiceId": "CH_INSTRUCTOR_FIRST_VISIT_LESSONS",
+                "completionGlobalTagId": "TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED",
+                "repeatable": false,
+                "situation": {
+                    "sceneId": "",
+                    "contentVersion": 0,
+                    "confirmedText": "",
+                    "explicitlySelectedForTest": false
+                }
+            },
+            {
+                "sceneId": "DLG_INSTRUCTOR_STAGE0_ROUTINE_D",
+                "contentVersion": 1,
+                "halfMonthOffset": 1,
+                "slotIndex": 0,
+                "activityId": "ACT_VISIT_INSTRUCTOR",
+                "npcId": "NPC_INSTRUCTOR",
+                "choiceId": "CH_INSTRUCTOR_STAGE0_ROUTINE_D_OPTION_01",
+                "completionGlobalTagId": "",
+                "repeatable": true,
+                "situation": {
+                    "sceneId": "DLG_INSTRUCTOR_STAGE0_ROUTINE_D",
+                    "contentVersion": 1,
+                    "confirmedText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n가벼운 연습용 물건이 놓여 있다.\n처음엔 이걸 써.\n처음 연습할 때 부담을 줄이게 만든 거야.",
+                    "explicitlySelectedForTest": true
+                }
+            },
+            {
+                "sceneId": "DLG_INSTRUCTOR_STAGE0_ROUTINE_D",
+                "contentVersion": 1,
+                "halfMonthOffset": 2,
+                "slotIndex": 0,
+                "activityId": "ACT_VISIT_INSTRUCTOR",
+                "npcId": "NPC_INSTRUCTOR",
+                "choiceId": "CH_INSTRUCTOR_STAGE0_ROUTINE_D_OPTION_02",
+                "completionGlobalTagId": "",
+                "repeatable": true,
+                "situation": {
+                    "sceneId": "DLG_INSTRUCTOR_STAGE0_ROUTINE_D",
+                    "contentVersion": 1,
+                    "confirmedText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n가벼운 연습용 물건이 놓여 있다.\n처음엔 이걸 써.\n처음 연습할 때 부담을 줄이게 만든 거야.",
+                    "explicitlySelectedForTest": true
+                }
+            }
+        ]
+    },
+    "currentEventId": {
+        "value": "EV_CORE_C01"
+    },
+    "currentNodeId": {
+        "value": "N_C01_OPEN_00"
+    },
+    "activeCoreEventState": {
+        "eventId": {
+            "value": "EV_CORE_C01"
+        },
+        "chosenResponsibilityId": {
+            "value": ""
+        },
+        "primaryJobId": {
+            "value": ""
+        },
+        "chosenStyleChoiceId": {
+            "value": ""
+        },
+        "styleAxis": {
+            "value": ""
+        },
+        "styleSide": {
+            "value": ""
+        },
+        "statDepthReached": {
+            "value": "NONE"
+        },
+        "statIdUsed": {
+            "value": ""
+        },
+        "resultNodeId": {
+            "value": ""
+        }
+    },
+    "eventStates": {
+        "completedEventIds": []
+    },
+    "playerState": {
+        "gold": 60,
+        "fatigue": 4,
+        "energyBudgetCurrent": 90,
+        "playerName": "테스트",
+        "stats": [
+            {
+                "statId": {
+                    "value": "STAT_STAMINA"
+                },
+                "value": 10,
+                "xp": 0
+            },
+            {
+                "statId": {
+                    "value": "STAT_KNOWLEDGE"
+                },
+                "value": 10,
+                "xp": 0
+            },
+            {
+                "statId": {
+                    "value": "STAT_AGILITY"
+                },
+                "value": 10,
+                "xp": 0
+            },
+            {
+                "statId": {
+                    "value": "STAT_CRAFT"
+                },
+                "value": 10,
+                "xp": 0
+            },
+            {
+                "statId": {
+                    "value": "STAT_OBSERVATION"
+                },
+                "value": 10,
+                "xp": 0
+            },
+            {
+                "statId": {
+                    "value": "STAT_EMPATHY"
+                },
+                "value": 10,
+                "xp": 0
+            },
+            {
+                "statId": {
+                    "value": "STAT_LEADERSHIP"
+                },
+                "value": 10,
+                "xp": 0
+            },
+            {
+                "statId": {
+                    "value": "STAT_CREATIVITY"
+                },
+                "value": 10,
+                "xp": 0
+            },
+            {
+                "statId": {
+                    "value": "STAT_INTUITION"
+                },
+                "value": 10,
+                "xp": 0
+            }
+        ],
+        "inventoryIds": [],
+        "accessIds": [],
+        "techniqueIds": [],
+        "knowledgeIds": [],
+        "birthday": ""
+    },
+    "memoryState": {
+        "globalTags": [
+            {
+                "value": "TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED"
+            }
+        ],
+        "eventMemoryRecords": [],
+        "npcMemoryTagsByNpc": [],
+        "friendMemoryTagsByFriend": [],
+        "callbackConsumedIds": []
+    },
+    "relationStates": {
+        "npcRelations": []
+    },
+    "jobEvidenceState": {
+        "primarySelections": []
+    },
+    "styleState": {
+        "counts": [
+            {
+                "styleSide": {
+                    "value": "STYLE_E"
+                },
+                "count": 0
+            },
+            {
+                "styleSide": {
+                    "value": "STYLE_I"
+                },
+                "count": 0
+            },
+            {
+                "styleSide": {
+                    "value": "STYLE_S"
+                },
+                "count": 0
+            },
+            {
+                "styleSide": {
+                    "value": "STYLE_N"
+                },
+                "count": 0
+            },
+            {
+                "styleSide": {
+                    "value": "STYLE_T"
+                },
+                "count": 0
+            },
+            {
+                "styleSide": {
+                    "value": "STYLE_F"
+                },
+                "count": 0
+            },
+            {
+                "styleSide": {
+                    "value": "STYLE_J"
+                },
+                "count": 0
+            },
+            {
+                "styleSide": {
+                    "value": "STYLE_P"
+                },
+                "count": 0
+            }
+        ],
+        "observations": []
+    }
+}

@@ -1,0 +1,258 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
+using UnityEditor;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.DebugTools;
+
+namespace UDT3.EditorTools
+{
+    // Disposable initial fixtures. This is an API/replay audit, never a natural-growth or rendered-play claim.
+    public static class ExplorationBalanceV21Audit
+    {
+        const string Clone="D:/Temp/UDT3TrustQuestAudit_20261020";
+        const string Product="ExplorationBalanceV2120261021";
+        const string Input="N:/개인/0게임개발/UDT3/output/exploration_balance_v21_20261021";
+        const string VectorHash="94e53e506ba33fa1fed00af29e3fad90ae5f9464b452f6725f77c2d08ccdd389";
+        static readonly BindingFlags Flags=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
+        static readonly string[] Stats={"STAT_STAMINA","STAT_KNOWLEDGE","STAT_AGILITY","STAT_CRAFT","STAT_OBSERVATION","STAT_EMPATHY","STAT_LEADERSHIP","STAT_CREATIVITY","STAT_INTUITION"};
+        static readonly List<CaseResult> results=new List<CaseResult>();
+        static readonly List<ObservedVector> observed=new List<ObservedVector>();
+        static ActivityPlanCatalog catalog;static LifeResourceDefinition costs;static string evidence;static int assertions;
+        [Serializable] sealed class CaseResult { public string name,error;public bool passed;public int assertions; }
+        [Serializable] sealed class Report {
+            public string status,scope,company,product,project,unityVersion,evidencePath,expectedVectorsSha256;
+            public int assertions,passed,failed,saveVersion;public bool renderedPlaythrough,userSaveAccess,productionEditorUsed;
+            public CaseResult[] cases;public ObservedVector[] vectors;
+        }
+        [Serializable] sealed class VectorSet { public string status,modelSha256;public Vector[] vectors; }
+        [Serializable] sealed class Vector {
+            public int seed,hours,stat,encounters,moved,camps,collected,battles,escapes;
+            public string region,mode,outcome;public bool campSafe;public double elapsed;
+        }
+        [Serializable] sealed class ObservedVector {
+            public Vector expected;public bool matched;public int encounters,moved,camps,collected,battles,escapes;
+            public double elapsed;public string actualPhase,actualLastOutcome,initialFixture;
+        }
+        [Serializable] sealed class RawExploration { public int schemaVersion,rngState,encounters;public string definitionJson;public double elapsedHours; }
+        [Serializable] sealed class RawRun { public RawExploration explorationProgress; }
+
+        public static bool Run()
+        {
+            string project=Path.GetFullPath(Directory.GetParent(Application.dataPath).FullName).Replace('\\','/').TrimEnd('/');
+            if(project!=Clone||!Application.isBatchMode||Application.isPlaying||Application.companyName!="UDT3_AutomatedAudit"||Application.productName!=Product)
+                throw new InvalidOperationException("Exact disposable v21 clone/edit-mode/company/product are required. This audit never changes them.");
+            catalog=AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");
+            costs=AssetDatabase.LoadAssetAtPath<LifeResourceDefinition>("Assets/_UDT3/Data/System/LifeResources_Prototype.asset");
+            if(catalog==null||costs==null)throw new InvalidOperationException("Actual catalog/resources are required.");
+            evidence=Path.Combine(Application.persistentDataPath,"V21",Guid.NewGuid().ToString("N").Substring(0,8));
+            if(Directory.Exists(evidence))throw new IOException("Refusing to overwrite an audit output.");Directory.CreateDirectory(evidence);
+            results.Clear();observed.Clear();assertions=0;
+            Case("new_schema3_probability_direction_threat_and_unit_one",Contract);
+            Case("invalid_probability_inputs_reject",InvalidProbability);
+            Case("fresh_combat_ledger_and_used_card_reset_on_second_encounter",MultipleBattles);
+            Case("multiple_escape_pending_save_resume_without_reroll",RepeatedEscape);
+            Case("100_independent_python_vectors_actual_engine_72_96h",IndependentVectors);
+            Case("legacy_schema2_four_region_original_vectors_unchanged",LegacyVectors);
+            Case("genuine_save20_21_22_migrations_and_frozen_active_battle",GenuineSnapshots);
+            Case("current_and_legacy_malformed_encounter_schema_fail_closed",StrictCounts);
+            Case("real_owner_unit_pickups_replay_idempotency_and_actual24xp",OwnerPickups);
+            Case("early_retreat_partial_xp_actual_settlement_no_duplicate",PartialXp);
+            int failed=0;foreach(var r in results)if(!r.passed)failed++;
+            var report=new Report{status=failed==0?"PASS":"FAIL",company=Application.companyName,product=Application.productName,
+                project=project,unityVersion=Application.unityVersion,evidencePath=evidence,expectedVectorsSha256=VectorHash,
+                assertions=assertions,passed=results.Count-failed,failed=failed,saveVersion=RunState.CurrentSaveVersion,
+                renderedPlaythrough=false,userSaveAccess=false,productionEditorUsed=false,cases=results.ToArray(),vectors=observed.ToArray(),
+                scope="Declared all10/all20 initial fixtures and selected seeds; real exploration/combat/serializer/owner/settlement APIs. Independent100 vectors; genuine prior QA-only snapshots. No original Editor/user save access. Does not prove natural upbringing, 39 quests/14 live regions, native input or the real remaining-three-slots faint screen flow."};
+            File.WriteAllText(Path.Combine(evidence,"report.json"),JsonUtility.ToJson(report,true),new UTF8Encoding(false));
+            Debug.Log("[UDT3] V21 EXPLORATION AUDIT "+report.status+" | "+evidence+" | Groups:"+results.Count+" | Assertions:"+assertions+" | Failed:"+failed);
+            return failed==0;
+        }
+        static void Case(string name,Action body){int before=assertions;var r=new CaseResult{name=name};try{body();r.passed=true;Debug.Log("[UDT3] V21 CASE PASS | "+name);}catch(Exception e){while(e is TargetInvocationException&&e.InnerException!=null)e=e.InnerException;r.error=e.ToString();Debug.LogError("[UDT3] V21 CASE FAIL | "+name+" | "+e);}r.assertions=assertions-before;results.Add(r);}
+        static void Check(bool okay,string message){assertions++;if(!okay)throw new InvalidOperationException(message);}
+        static void Field(object target,string name,object value){(target.GetType().GetField(name,Flags)??throw new MissingFieldException(name)).SetValue(target,value);}
+        static string Hash(byte[] bytes){using(var hash=SHA256.Create())return BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();}
+        static string Json(RunState run){Check(RunStateJsonSerializer.TrySerialize(run,out var json),"Valid checkpoint serialization failed.");return json;}
+        static RunState Copy(RunState run){string original=Json(run);Check(RunStateJsonSerializer.TryDeserialize(original,out var copy)&&copy.TryUpgradeLegacyVersion(),"Checkpoint replay failed.");Check(Json(copy)==original,"Checkpoint round trip changed bytes.");return copy;}
+        static RunState Fixture(int seed,string region="W1",int stat=10,bool card=false,int duration=96,bool legacy=false)
+        {
+            var run=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00");
+            Check(run.TryInitializeProgressionProfile(ProgressionProfiles.Current),"Fresh Current profile failed.");
+            Field(run,"runId","OWNED_V21_"+Guid.NewGuid().ToString("N"));Field(run,"runSeed",seed);
+            foreach(string id in Stats)Check(run.PlayerState.SetStatValueForDebug(id,stat),"Declared initial stat fixture failed.");
+            if(card){var content=MemoryCardLibrary.Find("CARD_PROLOGUE_RETURN_DAY");Check(content!=null&&run.MemoryCards.TryCapture(content,"ROUTE_PROLOGUE_RETURN_DAY_COMPLETE","V21_INITIAL_RETURN_DAY","V21_INITIAL_COMPLETE",out _)==MemoryCaptureResult.Captured&&run.MemoryCards.TryToggle(content.Id),"Declared initial ReturnDay222 fixture failed.");}
+            var life=new HalfMonthXpProgression(new LifeCalendar(3,5,4),run.PlayerState,catalog.IsKnownActivity,
+                id=>ProgressionActivityRules.ResolveGrowth(catalog.FindCard(id),run.PlayerState.GrowthProfile),StatXpOverflowPolicy.Discard,costs.CreatePolicy(),id=>costs.Resolve(catalog,id));
+            for(int n=0;n<4;n++)Check(life.Plan.TrySetSlot(n,n==0?ExplorationSlotSession.ActivityId:"ACT_REST_HOME",out _),"Initial activity plan failed.");
+            run.SetLifeProgress(life.CaptureState(),0,false);Check(TrustQuestService.TrySetExplorationTarget(run,0,region,out _),"Initial region target failed.");
+            Check(life.TryConfirmPlan(out _),"Initial plan confirmation failed.");run.SetLifeProgress(life.CaptureState(),0,false);
+            Check(ExplorationSlotSession.Begin(run,0,duration,out var reason),"Initial exploration begin failed: "+reason);
+            // Explicit compatibility fixture, selected BEFORE any exploration input. Never relabel a real saved outing.
+            if(legacy)Field(run.ExplorationProgress,"schemaVersion",2);
+            Check(ExplorationProgressState.Validate(run),"Initial exploration state invalid.");return run;
+        }
+        static void Contract()
+        {
+            Check(RunState.CurrentSaveVersion==23,"v21 must not silently change the outer Save23 version.");
+            Check(ExplorationSlotSession.AvailableRegions.Count==4,"Do not pretend all14 regions are implemented.");
+            foreach(var row in new[]{new[]{"W1","4","4","0","3"},new[]{"S1","4","4","0","3"},new[]{"S2","4","5","80","2"},new[]{"E2","3","4","70","2"}}){
+                Check(ExplorationSlotSession.TryGetRegion(row[0],out var region)&&region.DropQuantity==1&&region.LegacyDropQuantity==int.Parse(row[4])&&region.EntryDistance==int.Parse(row[3]),"Region/drop/legacy quantity changed: "+row[0]);
+                Check(ExplorationSlotSession.ThreatAt(row[0],0)==int.Parse(row[1])&&ExplorationSlotSession.ThreatAt(row[0],region.EntryDistance)==int.Parse(row[2]),"Direction/entry threat differs: "+row[0]);
+                var run=Fixture(1,row[0]);Check(run.ExplorationProgress.UsesRepeatedEncounters&&run.ExplorationProgress.EnemyThreat==int.Parse(row[1]),"Fresh exploration not schema3 or wrong threat.");Copy(run);
+            }
+            foreach(double dt in new[]{.24,24/115d,24/235d}){double p=ExplorationSlotSession.EncounterProbabilityForStep(dt);Check(Math.Abs((1-p)/p*dt-4)<1e-12,"Expected failed moving steps do not equal4 hours.");}
+            Check(TrustQuestDefinitions.All.Count==5,"Balance patch registered unapproved additional quests.");
+        }
+        static void InvalidProbability(){foreach(double invalid in new[]{0d,-1d,double.NaN,double.PositiveInfinity,double.NegativeInfinity}){bool threw=false;try{ExplorationSlotSession.EncounterProbabilityForStep(invalid);}catch(ArgumentOutOfRangeException){threw=true;}Check(threw,"Invalid encounter-step duration accepted.");}}
+        static void ToEncounter(RunState run,bool safeCamp=true)
+        {
+            int limit=10000;while(run.ExplorationProgress.Phase==ExplorationPhase.Moving&&--limit>0){
+                bool safe=safeCamp&&run.ExplorationProgress.CurrentMargin<.5;
+                Check(safe?ExplorationSlotSession.Camp(run,out _):ExplorationSlotSession.Advance(run,out _),"Movement/camp before encounter failed.");
+            }
+            Check(limit>0&&run.ExplorationProgress.EncounterPending,"Expected deterministic encounter did not appear before ending.");
+        }
+        static int FinishFight(RunState run,bool useCard=false)
+        {
+            Check(ExplorationSlotSession.RestoreCombat(run,out var battle,out _),"Battle restore failed.");int turns=0;
+            while(!battle.IsFinished&&turns++<8){
+                if(battle.AwaitingAdvance){Check(ExplorationSlotSession.AdvanceCombatTurn(run,out _),"Receipt acknowledgement failed.");Check(ExplorationSlotSession.RestoreCombat(run,out battle,out _),"Acknowledged battle replay failed.");}
+                int card=useCard&&battle.TurnIndex==0?0:-1;
+                Check(ExplorationSlotSession.DecideCombat(run,battle.TurnIndex,battle.CurrentAction.Axis,card,out _,out _),"Matched response failed.");
+                Check(ExplorationSlotSession.RestoreCombat(run,out battle,out _),"Committed response replay failed.");
+            }
+            Check(turns<=7&&battle.IsFinished,"Seven-turn outcome did not resolve.");Check(ExplorationSlotSession.CompleteCombat(run,out _),"Finished battle owner commit failed.");return turns;
+        }
+        static void MultipleBattles()
+        {
+            var run=Fixture(1,"W1",20,true);ToEncounter(run);Check(run.ExplorationProgress.EncounterCount==1,"First encounter count incorrect.");
+            double before=run.ExplorationProgress.ElapsedHours;Check(ExplorationSlotSession.BeginCombat(run,out var battle,out _),"First battle begin failed.");
+            Check(Math.Abs(run.ExplorationProgress.ElapsedHours-before-1)<1e-9&&battle.TurnIndex==0&&!battle.IsCardUsed(0),"First battle timing/card state invalid.");
+            Check(ExplorationSlotSession.DecideCombat(run,0,battle.CurrentAction.Axis,0,out _,out _),"First card use failed.");
+            run=Copy(run);Check(ExplorationSlotSession.RestoreCombat(run,out battle,out _)&&battle.IsCardUsed(0)&&battle.AwaitingAdvance,"Used card/receipt lost on save.");
+            string saved=Json(run);Check(!ExplorationSlotSession.DecideCombat(run,0,battle.CurrentAction.Axis,0,out _,out _)&&Json(run)==saved,"Duplicate action consumed twice.");
+            FinishFight(run);Check(run.ExplorationProgress.Phase==ExplorationPhase.Moving,"all20 matched first battle should continue.");run=Copy(run);
+            ToEncounter(run);Check(run.ExplorationProgress.EncounterCount==2,"Repeated encounter count not2.");
+            Check(run.ExplorationProgress.LastOutcome==CombatOutcome.Pending&&!run.ExplorationProgress.TryReplayCombat(out _),"Second encounter retained old battle payload.");
+            run=Copy(run);var twin=Copy(run);Check(ExplorationSlotSession.BeginCombat(run,out battle,out _)&&ExplorationSlotSession.BeginCombat(twin,out var other,out _),"Second battle begin/replay failed.");
+            Check(JsonUtility.ToJson(run.ExplorationProgress)==JsonUtility.ToJson(twin.ExplorationProgress),"New encounter definition rerolled after save.");
+            Check(battle.TurnIndex==0&&battle.Receipts.Count==0&&!battle.IsCardUsed(0)&&battle.CanPlayCard(0),"Second battle did not own a fresh card ledger.");
+            Check(battle.EnemyThreatTotal==4&&battle.InitialComposure==(int)Math.Floor(run.ExplorationProgress.CurrentMargin+.5),"Second battle composure/threat mismatch.");
+            Check(ExplorationSlotSession.DecideCombat(run,0,battle.CurrentAction.Axis,0,out _,out _),"Previous-battle card could not be reused in second battle.");Copy(run);
+        }
+        static void RepeatedEscape()
+        {
+            bool found=false;for(int seed=1;seed<=100&&!found;seed++){
+                var run=Fixture(seed,"W1",20);ToEncounter(run);var twin=Copy(run);double at=run.ExplorationProgress.ElapsedHours;
+                bool escaped=false,escapedTwin=false;Check(ExplorationSlotSession.TryEscape(run,out escaped,out _)&&ExplorationSlotSession.TryEscape(twin,out escapedTwin,out _),"Escape command failed.");
+                Check(escaped==escapedTwin&&JsonUtility.ToJson(run.ExplorationProgress)==JsonUtility.ToJson(twin.ExplorationProgress),"Escape changed on save/retry.");
+                Check(Math.Abs(run.ExplorationProgress.ElapsedHours-at-(escaped ? .25 : 1.25))<1e-9,"Escape time must be.25 or1.25h.");
+                if(!escaped)continue;ToEncounter(run);Check(run.ExplorationProgress.EncounterCount==2,"Successful escape still permanently capped this slot at one encounter.");Copy(run);found=true;
+            }Check(found,"No declared seed1..100 had the successful escape fixture.");
+        }
+        static ObservedVector Drive(Vector expected)
+        {
+            var run=Fixture(expected.seed,expected.region,expected.stat,expected.mode=="first_turn_222",expected.hours);int battles=0,escapes=0,limit=10000;
+            while(run.ExplorationProgress.IsActive&&--limit>0){var s=run.ExplorationProgress;
+                if(s.Phase==ExplorationPhase.Moving){int before=s.CollectedQuantity,moved=s.MovedTiles;
+                    Check(expected.campSafe&&s.CurrentMargin<.5?ExplorationSlotSession.Camp(run,out _):ExplorationSlotSession.Advance(run,out _),"Vector move failed.");
+                    int delta=s.CollectedQuantity-before;Check(delta==0||delta==1,"Fresh discovery event granted more than one unit.");
+                    if(s.MovedTiles<=s.TargetEntryDistance)Check(s.CollectedQuantity==0,"Target material appeared before arrival.");
+                    if(s.MovedTiles==moved)Check(delta==0,"Discovery occurred without a moved tile.");
+                }else if(s.EncounterPending){
+                    if(expected.mode=="escape_first"){Check(ExplorationSlotSession.TryEscape(run,out bool escaped,out _),"Vector escape failed.");if(escaped){escapes++;continue;}battles++;}
+                    else{Check(ExplorationSlotSession.BeginCombat(run,out _,out _),"Vector fight begin failed.");battles++;}
+                    if(s.InCombat)FinishFight(run,expected.mode=="first_turn_222");
+                }else throw new InvalidOperationException("Unhandled live vector phase.");
+            }
+            var final=run.ExplorationProgress;Check(limit>0&&final.IsFinished,"Vector did not finish within a finite bound.");
+            bool terminal=expected.outcome=="TimedReturn"?Math.Abs(final.ElapsedHours-expected.hours)<1e-7:
+                final.LastOutcome==(expected.outcome=="Retreat"?CombatOutcome.Retreat:CombatOutcome.Faint);
+            var row=new ObservedVector{expected=expected,encounters=final.EncounterCount,elapsed=final.ElapsedHours,moved=final.MovedTiles,camps=final.CampCount,collected=final.CollectedQuantity,battles=battles,escapes=escapes,
+                actualPhase=final.Phase.ToString(),actualLastOutcome=final.LastOutcome.ToString(),initialFixture="all9stats="+expected.stat+"; seed="+expected.seed+"; Current; initial0/1 card; never natural-growth evidence"};
+            row.matched=terminal&&row.encounters==expected.encounters&&Math.Abs(row.elapsed-expected.elapsed)<1e-7&&row.moved==expected.moved&&row.camps==expected.camps&&row.collected==expected.collected&&row.battles==expected.battles&&row.escapes==expected.escapes;
+            observed.Add(row);Check(row.matched,"Independent vector mismatch: "+JsonUtility.ToJson(row));
+            Check(run.TrustQuests.Pickups.Count==0,"Pure engine granted inventory outside the owning transaction.");Copy(run);return row;
+        }
+        static void IndependentVectors()
+        {
+            var bytes=File.ReadAllBytes(Path.Combine(Input,"engine_expected_vectors.json"));Check(Hash(bytes)==VectorHash,"Independent expected vectors changed.");
+            var vectors=JsonUtility.FromJson<VectorSet>(Encoding.UTF8.GetString(bytes));Check(vectors?.vectors?.Length==100,"Expected100 declared vectors.");foreach(var vector in vectors.vectors)Drive(vector);
+        }
+        static void LegacyVectors()
+        {
+            foreach(var row in new[]{new[]{"W1","3","18"},new[]{"S1","3","18"},new[]{"S2","4","8"},new[]{"E2","3","6"}}){
+                var run=Fixture(int.Parse(row[1]),row[0],10,false,96,true);run=Copy(run);Check(!run.ExplorationProgress.UsesRepeatedEncounters,"Saved schema2 was silently upgraded to new balancing.");
+                int limit=1000;while(run.ExplorationProgress.IsActive&&--limit>0){Check(!run.ExplorationProgress.EncounterPending&&ExplorationSlotSession.Advance(run,out _),"Original seed no-encounter vector changed.");}
+                var s=run.ExplorationProgress;Check(limit>0&&s.IsFinished&&s.ElapsedHours==96&&s.MovedTiles==325&&s.CampCount==3&&s.EncounterCount==0&&s.CollectedQuantity==int.Parse(row[2]),"Original schema2 325tile/3camp/drop vector changed: "+row[0]);Copy(run);
+            }
+        }
+        static void GenuineSnapshots()
+        {
+            var files=new[]{new[]{"genuine-save20-v12.json","f0f8f16100f5aba00354c861ffa14fee478b8e425037a20078edb21302952e84"},new[]{"genuine-save21-v14.json","83305fb1e50c8712255f7b6aa2a9a9b4879b873733ca3a7978532d9cfcd6c0f2"},
+                new[]{"genuine-v17-save22-active-w1-combat.json","c768a858beb5cf4955965e59a61608a3cb1764539999abeb775445d8a534d42d"},new[]{"genuine-v17-save22-current-frozen-gaius40.json","d3d3500b5ca2f87a2f42fc9d438239a010b90918d54f26e8a7c94a20d636c8cc"},
+                new[]{"genuine-v17-save22-gaius-completed.json","7140397b98c553d9fd115bc50198c15aea9f03d59f8df0bc12e0d239f9bcbb24"},new[]{"genuine-v17-save22-legacy-frozen-gaius20.json","5303059d10bcd656bcd924e4106998a8411ef6c063594810b1266eb9e1aa5477"}};
+            foreach(var item in files){string path=Path.Combine(Input,"baseline/existing_fixture_copies",item[0]);byte[] bytes=File.ReadAllBytes(path);if(item[1]!="")Check(Hash(bytes)==item[1],"Genuine QA fixture hash differs: "+item[0]);
+                string raw=Encoding.UTF8.GetString(bytes).TrimStart('\uFEFF');Check(RunStateJsonSerializer.TryDeserialize(raw,out var run)&&run.TryUpgradeLegacyVersion(),"Genuine previous save could not migrate: "+item[0]);
+                Check(run.SaveVersion==23,"Genuine outer version migration failed.");
+                if(item[0].Contains("active-w1")){var original=JsonUtility.FromJson<RawRun>(raw).explorationProgress;var s=run.ExplorationProgress;
+                    Check(!s.UsesRepeatedEncounters&&s.RegionId=="W1"&&s.EnemyThreat==4&&s.EncounterCount==1&&s.InCombat,"Genuine active old battle was retuned.");
+                    var loaded=JsonUtility.FromJson<RawRun>(Json(run)).explorationProgress;Check(loaded.schemaVersion==2&&loaded.definitionJson==original.definitionJson&&loaded.rngState==original.rngState&&loaded.elapsedHours==original.elapsedHours,"Legacy definition/RNG/time rerolled during migration.");
+                    Check(ExplorationSlotSession.RestoreCombat(run,out var battle,out _)&&battle.CompletedTurnCount==1&&battle.IsCardUsed(0),"Legacy decision/card use lost.");
+                    var current23=Copy(run);Check(!current23.ExplorationProgress.UsesRepeatedEncounters&&JsonUtility.ToJson(current23.ExplorationProgress)==JsonUtility.ToJson(run.ExplorationProgress),"Saved current23/schema2 silently became schema3.");
+                }Copy(run);Check(Hash(File.ReadAllBytes(path))==Hash(bytes),"Read-only prior fixture changed.");
+            }
+        }
+        static string Corrupt(RunState run,string pattern,string replacement)
+        {
+            string json=Json(run),before=JsonUtility.ToJson(run.ExplorationProgress);string after=new Regex(pattern).Replace(before,replacement,1);
+            Check(before!=after&&json.Contains(before),"Negative fixture mutation did not find the intended exploration payload.");return json.Replace(before,after);
+        }
+        static void StrictCounts()
+        {
+            var run=Fixture(1,"W1",20);ToEncounter(run);Check(!RunStateJsonSerializer.TryDeserialize(Corrupt(run,"\"encounters\":1","\"encounters\":1000"),out _),"Unbounded encounter count accepted.");
+            Check(!RunStateJsonSerializer.TryDeserialize(Corrupt(run,"\"schemaVersion\":3","\"schemaVersion\":4"),out _),"Unknown exploration schema accepted.");
+            Check(!RunStateJsonSerializer.TryDeserialize(Corrupt(run,"\"encounters\":1","\"encounters\":0"),out _),"EncounterPending without an encounter accepted.");
+            var legacy=Fixture(101,"W1",10,false,96,true);ToEncounter(legacy);Check(!RunStateJsonSerializer.TryDeserialize(Corrupt(legacy,"\"encounters\":1","\"encounters\":2"),out _),"Legacy schema2 accepted a second encounter.");
+            Check(!RunStateJsonSerializer.TryDeserialize(Corrupt(legacy,"\"collectedQuantity\":0","\"collectedQuantity\":1"),out _),"Legacy batch divisibility weakened.");
+        }
+        static void OwnerPickups()
+        {
+            var run=Fixture(1,"E2",20);Check(HalfMonthXpProgression.TryRestore(new LifeCalendar(3,5,4),run.PlayerState,catalog.IsKnownActivity,
+                id=>ProgressionActivityRules.ResolveGrowth(catalog.FindCard(id),run.PlayerState.GrowthProfile),StatXpOverflowPolicy.Discard,run.LifeProgress,costs.CreatePolicy(),id=>costs.Resolve(catalog,id),out var life,out _),"Actual owner life restore failed.");
+            var go=new GameObject("@owned/v21-region-owner");go.SetActive(false);var ui=go.AddComponent<HalfMonthPlanPlayTest>();
+            try{Field(ui,"catalog",catalog);Field(ui,"resourceDefinition",costs);Field(ui,"configuredResources",costs.CreatePolicy());Field(ui,"progression",life);Field(ui,"lifeRunState",run);Field(ui,"persistLifeProgress",false);Field(ui,"currentScreen",PlanScreen.Exploration);
+                int limit=10000;while(run.ExplorationProgress.IsActive&&--limit>0){var s=run.ExplorationProgress;
+                    if(s.Phase==ExplorationPhase.Moving){if(s.CurrentMargin<.5)Check(ExplorationSlotSession.Camp(run,out _),"Owner chosen early camp failed.");else Check(ui.AdvanceExplorationActivity(),"Actual owner step failed.");}
+                    else if(s.EncounterPending){Check(ExplorationSlotSession.BeginCombat(run,out _,out _),"Owner engine fight begin failed.");if(s.InCombat)FinishFight(run);}
+                    else throw new InvalidOperationException("Unexpected owner phase.");
+                }
+                Check(limit>0&&run.ExplorationProgress.IsFinished&&run.ExplorationProgress.ElapsedHours==96,"Actual owner exploration did not finish96h.");
+                int sum=0;foreach(var receipt in run.TrustQuests.Pickups){Check(receipt.Quantity==1,"Actual owner pickup receipt granted more than one unit.");sum+=receipt.Quantity;string before=Json(run);Check(TrustQuestService.TryAcquireMaterial(run,receipt.ResourceId,receipt.Quantity,receipt.OccurrenceId,receipt.SourceRegionId,out _,out _)&&Json(run)==before,"Duplicate owner pickup was not idempotent.");}
+                Check(sum>0&&sum==run.ExplorationProgress.CollectedQuantity&&sum==run.TrustQuests.GetQuantity(run.ExplorationProgress.ResourceId),"Owner inventory/engine discovery ledger disagree.");
+                Check(ui.FinishExplorationActivity()&&run.ExplorationProgress.IsSettled&&life.Settlement.Receipts[0].TotalAwardedXp==24,"Actual owner settlement24XP failed.");
+                string settled=Json(run);Check(!ui.FinishExplorationActivity()&&Json(run)==settled,"Repeated finish duplicated XP/loot.");Copy(run);
+            }finally{UnityEngine.Object.DestroyImmediate(go);}
+        }
+        static void PartialXp()
+        {
+            var run=Fixture(1);ToEncounter(run,false);Check(ExplorationSlotSession.BeginCombat(run,out _,out _),"Early retreat fight failed.");if(run.ExplorationProgress.InCombat)FinishFight(run);
+            var s=run.ExplorationProgress;Check(s.IsFinished&&s.LastOutcome==CombatOutcome.Retreat&&s.ElapsedHours<96,"Novice actual retreat fixture did not end early.");
+            int expected=(int)Math.Floor(24*s.ElapsedHours/96+1e-9);Check(s.AwardedXp==expected,"Partial XP was not proportional to actual elapsed time.");run=Copy(run);
+            Check(HalfMonthXpProgression.TryRestore(new LifeCalendar(3,5,4),run.PlayerState,catalog.IsKnownActivity,id=>ProgressionActivityRules.ResolveGrowth(catalog.FindCard(id),run.PlayerState.GrowthProfile),StatXpOverflowPolicy.Discard,run.LifeProgress,costs.CreatePolicy(),id=>costs.Resolve(catalog,id),out var life,out _),"Partial settlement restore failed.");
+            Check(!ExplorationSlotSession.MarkSettled(run,out _),"Exploration settled before the actual activity receipt.");
+            Check(life.Settlement.TryResolveExplorationSlot(0,expected,out _)&&life.TryApplySlot(life.Plan,0,out var receipt,out _)&&receipt.TotalAwardedXp==expected,"Real partial settlement receipt differs.");
+            run.SetLifeProgress(life.CaptureState(),0,false);Check(ExplorationSlotSession.MarkSettled(run,out _),"Actual partial receipt did not allow settlement.");Copy(run);
+            Check(!ExplorationSlotSession.Begin(run,0,96,out _),"Already settled exploration restarted.");
+        }
+    }
+}
+#endif

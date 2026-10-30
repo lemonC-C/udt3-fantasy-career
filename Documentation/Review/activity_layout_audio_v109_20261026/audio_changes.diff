@@ -1,0 +1,329 @@
+--- before/Debug/HalfMonthPlanPlayTest.cs
++++ after/Debug/HalfMonthPlanPlayTest.cs
+@@ -2271,7 +2271,7 @@
+             }
+             buttonVisuals.Add(new ButtonVisual { Area = rect, Amount = amount });
+             GUI.enabled = guideEnabled;
+-            return clicked;
++            return DialogueAdvanceAudio.Click(clicked);
+         }
+         private bool BottomButton(Rect rect, string text, GUIStyle style, [System.Runtime.CompilerServices.CallerMemberName]string caller="")
+         {
+--- before/Debug/HalfMonthPlanPlayTest.Home.cs
++++ after/Debug/HalfMonthPlanPlayTest.Home.cs
+@@ -47,7 +47,7 @@
+             {
+                 float visitWidth=Mathf.Min(160,area.width-64);Rect visit=new Rect(area.center.x-visitWidth/2,area.center.y-104,visitWidth,208);
+                 RegisterChiefGuideTarget(visit);
+-                if(Button(visit,"",homeStyles[3])) { DialogueAdvanceAudio.Play();QueueView(()=>OpenChiefOnboardingVisitPicker()); }
++                if(Button(visit,"",homeStyles[3])) { QueueView(()=>OpenChiefOnboardingVisitPicker()); }
+                 DrawHomeMenuIcon(visit,5);
+                 Label(new Rect(visit.x,visit.y+136,visit.width,30),"방문",centeredBody);
+                 DrawActivityMenuBadge(new Rect(visit.center.x-12,visit.yMax-32,24,24),"VISIT");
+@@ -64,7 +64,7 @@
+                     new Rect(x+(i-1)*(w+gap),y+scheduleHeight+rowGap,w,smallHeight);
+                 if (i == 0 && ChiefGuideStartsFromHome && !IsChiefFirstGuidePopupOpen) RegisterChiefGuideTarget(rect);
+                 if(i==4 && IsMemoryGuidePending && !IsMemoryGuidePopupOpen)RegisterChiefGuideTarget(rect);
+-                if(Button(rect,"",homeStyles[i])) { DialogueAdvanceAudio.Play(); var target=screens[i];QueueView(()=> { if(target==PlanScreen.Calendar)OpenSchedule();else OpenHomePanel(target); }); }
++                if(Button(rect,"",homeStyles[i])) { var target=screens[i];QueueView(()=> { if(target==PlanScreen.Calendar)OpenSchedule();else OpenHomePanel(target); }); }
+                 if(i==0)
+                 {
+                     DrawHomeMenuIcon(new Rect(rect.center.x-110,rect.center.y-28,68,56),i,56,0);
+--- before/Debug/MemoryCombatPlayTest.cs
++++ after/Debug/MemoryCombatPlayTest.cs
+@@ -528,7 +528,7 @@
+                 GUI.matrix=prior*Matrix4x4.Translate(new Vector3(rect.center.x,rect.center.y+2,0))*
+                     Matrix4x4.Scale(new Vector3(.97f,.97f,1))*Matrix4x4.Translate(-new Vector3(rect.center.x,rect.center.y,0));
+             if(text!="")Label(rect,text,new GUIStyle(center){fontSize=style.fontSize>0?style.fontSize:center.fontSize,normal={textColor=GUI.enabled?style.normal.textColor:combatMuted}});
+-            GUI.matrix=prior;return result;
++            GUI.matrix=prior;return DialogueAdvanceAudio.Click(result);
+         }
+ 
+         private void EnsureStyles()
+--- before/ExplorationPreview/ExplorationDirectionalPad.cs
++++ after/ExplorationPreview/ExplorationDirectionalPad.cs
+@@ -136,6 +136,8 @@
+             PendingDirection = key.Direction;
+             PendingPressedAt = pressedAt;
+             RefreshDirection();
++            // This control acts on a new press; holding it repeats movement, not clicks.
++            DialogueAdvanceAudio.Play();
+             NewPress?.Invoke();
+         }
+ 
+--- before/ExplorationPreview/ExplorationTilemapPreview.cs
++++ after/ExplorationPreview/ExplorationTilemapPreview.cs
+@@ -656,6 +656,7 @@
+             var mapButton=Panel("전체 지도 열기",new Vector2(1,1),new Vector2(-150,-60),new Vector2(210,64),new Color(.99f,.97f,.90f,.95f));
+             mapButton.GetComponent<Image>().raycastTarget=true;
+             mapButton.gameObject.AddComponent<Button>().onClick.AddListener(ToggleWorldMap);
++            mapButton.gameObject.AddComponent<FlowButtonPressFeedback>();
+             Label(mapButton,"전체 지도 · M",20,Vector2.zero,new Vector2(190,55));
+             worldMapPanel=Panel("전체 필드 지도",new Vector2(.5f,.5f),Vector2.zero,new Vector2(1460,940),new Color(.99f,.97f,.90f,.99f));
+             worldMapPanel.GetComponent<Image>().raycastTarget=true;
+@@ -681,6 +682,7 @@
+             choice.GetComponent<Image>().raycastTarget=true;
+             var button=choice.gameObject.AddComponent<Button>();button.navigation=new Navigation{mode=Navigation.Mode.None};
+             button.onClick.AddListener(()=>ConfirmReturnForReview(accept));
++            choice.gameObject.AddComponent<FlowButtonPressFeedback>();
+             Label(choice,caption,22,Vector2.zero,new Vector2(180,52));
+         }
+         public void ToggleWorldMap()
+@@ -714,6 +716,7 @@
+             }
+             var close=Panel("전체 지도 닫기",new Vector2(.5f,.5f),new Vector2(0,-425),new Vector2(210,48),new Color(.88f,.90f,.82f),worldMapPanel);
+             close.GetComponent<Image>().raycastTarget=true;close.gameObject.AddComponent<Button>().onClick.AddListener(ToggleWorldMap);
++            close.gameObject.AddComponent<FlowButtonPressFeedback>();
+             Label(close,"닫기 · M",19,Vector2.zero,new Vector2(195,44));
+         }
+         private RectTransform Panel(string title,Vector2 anchor,Vector2 position,Vector2 size,Color color,Transform parent=null)
+--- before/UI/CoreEventMinimalUiController.cs
++++ after/UI/CoreEventMinimalUiController.cs
+@@ -26,6 +26,11 @@
+         public int DrawCount { get; private set; }
+         public GameTypography Typography => typography;
+ 
++        private static bool SoundButton(string caption,params GUILayoutOption[] options) =>
++            DialogueAdvanceAudio.Click(GUILayout.Button(caption,options));
++        private static bool SoundButton(string caption,GUIStyle style,params GUILayoutOption[] options) =>
++            DialogueAdvanceAudio.Click(GUILayout.Button(caption,style,options));
++
+         public void BindTypography(GameTypography value)
+         {
+             if (value == null) throw new ArgumentNullException(nameof(value));
+@@ -674,7 +679,7 @@
+                 if (dialogueLineIndex <
+                     variant.Lines.Count - 1)
+                 {
+-                    if (GUILayout.Button(
++                    if (SoundButton(
+                         "다음 대사",
+                         GUILayout.Height(
+                             Screen.height < 600
+@@ -913,7 +918,7 @@
+                 dialogueLineIndex <
+                     dialogueVariant.Lines.Count - 1)
+             {
+-                if (GUILayout.Button(
++                if (SoundButton(
+                     "다음 대사",
+                     GUILayout.Height(
+                         Screen.height < 600
+@@ -995,7 +1000,7 @@
+                     GUILayout.MinHeight(70f));
+ 
+                 if (onCompleted != null && HasCompletedCurrentEvent() &&
+-                    GUILayout.Button("생활로 돌아가기", GUILayout.Height(46f)))
++                    SoundButton("생활로 돌아가기", GUILayout.Height(46f)))
+                     completionCallbackQueued = true;
+ 
+                 return;
+@@ -1004,7 +1009,7 @@
+             if (!string.IsNullOrWhiteSpace(
+                 node.NextNodeId.Value))
+             {
+-                if (GUILayout.Button(
++                if (SoundButton(
+                     "다음",
+                     GUILayout.Height(Screen.height < 600 ? 36f : 46f)))
+                 {
+@@ -1052,7 +1057,7 @@
+                             ? $"선택 {i + 1}"
+                             : option.DisplayTextKey.Value);
+ 
+-                if (GUILayout.Button(
++                if (SoundButton(
+                     label,
+                     StoryChoiceStyle(),
+                     GUILayout.Height(
+@@ -1119,7 +1124,7 @@
+                         ? "선택"
+                         : option.DisplayTextKey.Value);
+ 
+-            if (GUILayout.Button(
++            if (SoundButton(
+                 label,
+                 StoryChoiceStyle(),
+                 GUILayout.Height(Screen.height < 600 ? 42f : 58f)))
+@@ -1187,7 +1192,7 @@
+                 previousEnabled &&
+                 enabled;
+ 
+-            if (GUILayout.Button(
++            if (SoundButton(
+                 enabled
+                     ? "이 행동을 한다"
+                     : "현재 능력치로는 선택할 수 없음",
+@@ -1200,7 +1205,7 @@
+             GUI.enabled =
+                 previousEnabled;
+ 
+-            if (GUILayout.Button(
++            if (SoundButton(
+                 PresentationTextResolver.Resolve(
+                     runner.CoreEvent,
+                     gate.LockedNextNodeId.Value,
+--- before/UI/DialogueAdvanceAudio.cs
++++ after/UI/DialogueAdvanceAudio.cs
+@@ -2,14 +2,23 @@
+ namespace UDT3.UI {
+     [CreateAssetMenu(menuName="UDT3/오디오/대화 다음 효과음",fileName="DialogueAdvanceAudio")]
+     public sealed class DialogueAdvanceAudio : ScriptableObject {
+-        [Header("대화·나레이션을 읽고 다음으로 넘어갈 때")]
+-        [Tooltip("비워두면 무음입니다. 모든 대화·나레이션의 다음 넘기기에 공통 적용합니다.")]
++        [Header("공통 버튼 클릭 · 대화·나레이션 다음 효과음")]
++        [Tooltip("비워두면 무음입니다. 버튼 클릭과 대화·나레이션의 다음 넘기기에 공통 적용합니다.")]
+         public AudioClip clip;
+         [Range(0,1)] public float volume=.5f;
++        private static int lastPlayedFrame=-1;
++        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
++        private static void ResetPlayback() { lastPlayedFrame=-1; }
++        public static bool Click(bool activated) { if(activated)Play();return activated; }
+         public static void Play() {
++            // One accepted input can pass through a native button and a dialogue action.
++            // Both use this sound, but the user should hear that input only once.
++            if(!Application.isPlaying || lastPlayedFrame==Time.frameCount)return;
+             var settings=Resources.Load<DialogueAdvanceAudio>("DialogueAdvanceAudio");
+-            if(settings!=null && settings.clip!=null && settings.volume>0)
++            if(settings!=null && settings.clip!=null && settings.volume>0) {
++                lastPlayedFrame=Time.frameCount;
+                 FlowSession.Get().PlayEffect(settings.clip,settings.volume);
++            }
+         }
+     }
+ }
+--- before/UI/DialogueReaderUI.cs
++++ after/UI/DialogueReaderUI.cs
+@@ -66,11 +66,11 @@
+    confirm=Overlay("스킵 확인 팝업");var panel=Panel("스킵 확인",confirm.transform,new Vector2(.31f,.39f),new Vector2(.69f,.62f));Label("다음 선택지까지 대화를 넘길까요?",panel.transform,new Vector2(.06f,.49f),new Vector2(.94f,.94f),28,TextAnchor.MiddleCenter);TextButton("스킵",panel.transform,new Vector2(.09f,.1f),new Vector2(.47f,.4f),()=>{Suppress();AutoOn=false;Skipping=true;nextSkip=Time.unscaledTime+.1f;confirm.SetActive(false);});TextButton("취소",panel.transform,new Vector2(.53f,.1f),new Vector2(.91f,.4f),CloseModal);
+    log.SetActive(false);confirm.SetActive(false);
+   }
+-  Image IconButton(string name,RectTransform parent,int index,Action action){var r=Rect("대화 · "+name,parent,Vector2.zero,Vector2.zero);r.pivot=Vector2.zero;r.anchoredPosition=new Vector2(index*64,0);r.sizeDelta=new Vector2(51.2f,51.2f);var image=r.gameObject.AddComponent<Image>();image.sprite=panelSprite;image.type=Image.Type.Sliced;image.color=GameUiPalette.Alpha(Color.white,.96f);var b=r.gameObject.AddComponent<Button>();BlueBackgroundForeground.Attach(r.gameObject);b.onClick.AddListener(()=>action());var icon=Rect("아이콘 · "+name,r,new Vector2(.16f,.16f),new Vector2(.84f,.84f));var ii=icon.gameObject.AddComponent<Image>();var texture=DialogueVisuals.Icon(index,true);ownedTextures.Add(texture);var sprite=Sprite.Create(texture,new Rect(0,0,96,96),new Vector2(.5f,.5f));ownedSprites.Add(sprite);ii.sprite=sprite;ii.color=GameUiPalette.Navy;ii.raycastTarget=false;return image;}
++  Image IconButton(string name,RectTransform parent,int index,Action action){var r=Rect("대화 · "+name,parent,Vector2.zero,Vector2.zero);r.pivot=Vector2.zero;r.anchoredPosition=new Vector2(index*64,0);r.sizeDelta=new Vector2(51.2f,51.2f);var image=r.gameObject.AddComponent<Image>();image.sprite=panelSprite;image.type=Image.Type.Sliced;image.color=GameUiPalette.Alpha(Color.white,.96f);var b=r.gameObject.AddComponent<Button>();BlueBackgroundForeground.Attach(r.gameObject);r.gameObject.AddComponent<FlowButtonPressFeedback>();b.onClick.AddListener(()=>action());var icon=Rect("아이콘 · "+name,r,new Vector2(.16f,.16f),new Vector2(.84f,.84f));var ii=icon.gameObject.AddComponent<Image>();var texture=DialogueVisuals.Icon(index,true);ownedTextures.Add(texture);var sprite=Sprite.Create(texture,new Rect(0,0,96,96),new Vector2(.5f,.5f));ownedSprites.Add(sprite);ii.sprite=sprite;ii.color=GameUiPalette.Navy;ii.raycastTarget=false;return image;}
+   GameObject Overlay(string name){var r=Rect(name,transform,Vector2.zero,Vector2.one);var image=r.gameObject.AddComponent<Image>();image.color=new Color(0,0,0,.65f);return r.gameObject;}
+   Image Panel(string name,Transform parent,Vector2 min,Vector2 max){var r=Rect(name,parent,min,max);var i=r.gameObject.AddComponent<Image>();i.sprite=panelSprite;i.type=Image.Type.Sliced;i.color=new Color(.98f,.97f,.94f,1);return i;}
+   Text Label(string value,Transform parent,Vector2 min,Vector2 max,int size,TextAnchor anchor){var r=Rect(value,parent,min,max);var text=r.gameObject.AddComponent<Text>();text.font=font;text.text=value;text.fontSize=size;text.color=GameGuiTheme.Ink;text.alignment=anchor;text.raycastTarget=false;return text;}
+-  void TextButton(string value,Transform parent,Vector2 min,Vector2 max,Action action){var p=Panel(value,parent,min,max);p.color=GameGuiTheme.ButtonColor;BlueBackgroundForeground.Attach(p.gameObject);p.gameObject.AddComponent<Button>().onClick.AddListener(()=>action());Label(value,p.transform,Vector2.zero,Vector2.one,25,TextAnchor.MiddleCenter);}
++  void TextButton(string value,Transform parent,Vector2 min,Vector2 max,Action action){var p=Panel(value,parent,min,max);p.color=GameGuiTheme.ButtonColor;BlueBackgroundForeground.Attach(p.gameObject);p.gameObject.AddComponent<Button>().onClick.AddListener(()=>action());p.gameObject.AddComponent<FlowButtonPressFeedback>();Label(value,p.transform,Vector2.zero,Vector2.one,25,TextAnchor.MiddleCenter);}
+   static RectTransform Rect(string name,Transform parent,Vector2 min,Vector2 max){var r=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();r.SetParent(parent,false);r.anchorMin=min;r.anchorMax=max;r.offsetMin=r.offsetMax=Vector2.zero;return r;}
+   void RebuildLog(){for(int i=content.childCount-1;i>=0;i--){content.GetChild(i).gameObject.SetActive(false);Destroy(content.GetChild(i).gameObject);}if(History.Count==0)LogLine("아직 읽은 대화가 없습니다.");foreach(var entry in History){string name=string.IsNullOrEmpty(entry.speaker)?"나레이션":entry.speaker;LogLine("<b>"+Escape(name)+"</b>\n"+Escape(entry.text));}Canvas.ForceUpdateCanvases();content.anchoredPosition=Vector2.zero;if(logScroll!=null)logScroll.verticalNormalizedPosition=0;}
+   void LogLine(string value){var r=Rect("기록",content,Vector2.zero,Vector2.one);var t=r.gameObject.AddComponent<Text>();t.font=font;t.fontSize=25;t.color=GameGuiTheme.Ink;t.text=value;t.supportRichText=true;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Overflow;t.raycastTarget=false;}
+--- before/UI/FlowButtonPressFeedback.cs
++++ after/UI/FlowButtonPressFeedback.cs
+@@ -8,14 +8,21 @@
+     {
+         [Range(.8f,1)] public float pressedScale=.965f;
+         [Min(1)] public float releaseSpeed=12;
++        public bool playClickAudio=true;
+         private Button button;
+         private Vector3 restingScale;
+         private bool held, inside;
+         private float amount, pulseUntil;
+         private int pointer;
+         public float PressAmount => amount;
+-        private void Awake() { button=GetComponent<Button>(); UiAccentPalette.Apply(transform);BlueBackgroundForeground.Attach(gameObject); }
+-        private void OnEnable() { restingScale=transform.localScale; }
++        private void Awake() { button=GetComponent<Button>(); UiAccentPalette.Apply(transform);BlueBackgroundForeground.Attach(gameObject);BindClickAudio(); }
++        private void OnEnable() { restingScale=transform.localScale;BindClickAudio(); }
++        public void BindClickAudio() { if(button==null)button=GetComponent<Button>();button.onClick.RemoveListener(PlayClickAudio);button.onClick.AddListener(PlayClickAudio); }
++        private void PlayClickAudio() {
++            // SceneUiRenderer validates queued native input when its action is consumed.
++            // Other native Buttons have already passed Button.Press's input checks here.
++            if(playClickAudio && GetComponent<SceneUiControl>()==null)DialogueAdvanceAudio.Play();
++        }
+         public void OnPointerDown(PointerEventData e) { if(e.button!=PointerEventData.InputButton.Left || !button.IsInteractable()) return; pointer=e.pointerId; held=inside=true; amount=1; transform.localScale=restingScale*pressedScale; }
+         public void OnPointerUp(PointerEventData e) { if(e.pointerId==pointer) held=false; }
+         public void OnPointerEnter(PointerEventData e) { inside=true; }
+@@ -29,5 +36,6 @@
+         }
+         private void OnApplicationFocus(bool focus) { if(!focus) held=false; }
+         private void OnDisable() { held=inside=false; amount=pulseUntil=0; transform.localScale=restingScale; }
++        private void OnDestroy() { if(button!=null)button.onClick.RemoveListener(PlayClickAudio); }
+     }
+ }
+--- before/UI/FlowSaveSlotPanel.cs
++++ after/UI/FlowSaveSlotPanel.cs
+@@ -21,6 +21,9 @@
+                 captions[i].text=FlowSaveSlots.Caption(choice);
+                 slots[i].interactable=saving || FlowSaveSlots.Read(choice,out _);
+                 slots[i].onClick.RemoveAllListeners();slots[i].onClick.AddListener(()=>chosen?.Invoke(choice));
++                var feedback=slots[i].GetComponent<FlowButtonPressFeedback>();
++                if(feedback==null)feedback=slots[i].gameObject.AddComponent<FlowButtonPressFeedback>();
++                feedback.BindClickAudio();
+             }
+         }
+     }
+--- before/UI/GameGuiTheme.cs
++++ after/UI/GameGuiTheme.cs
+@@ -96,7 +96,7 @@
+                 style.Draw(rect, new GUIContent(text), hover, held && hover, false, false);
+                 GUI.matrix = matrix; GUI.color = color;
+             }
+-            return clicked;
++            return DialogueAdvanceAudio.Click(clicked);
+         }
+ 
+         public static void SetTextColors(GUIStyle style, Color color) =>
+--- before/UI/LifeMenuView.cs
++++ after/UI/LifeMenuView.cs
+@@ -36,7 +36,7 @@
+         private static void Connect(Button target,UnityEngine.Events.UnityAction action,bool bind)
+         {
+             if(target==null)return;
+-            target.onClick.RemoveListener(action);if(bind)target.onClick.AddListener(action);
++            target.onClick.RemoveListener(action);if(bind){target.onClick.AddListener(action);var feedback=target.GetComponent<FlowButtonPressFeedback>();if(feedback==null)feedback=target.gameObject.AddComponent<FlowButtonPressFeedback>();feedback.BindClickAudio();}
+         }
+         private void ConnectListeners(bool bind)
+         {
+--- before/UI/MemoryAcquisitionNotice.cs
++++ after/UI/MemoryAcquisitionNotice.cs
+@@ -8,7 +8,7 @@
+         private HalfMonthPlanPlayTest preparingLife;private bool prepared;
+         private Action completed;private double ready,end;private bool dismissed;private Texture2D texture;private Sprite sprite;
+         public bool Visible=>gameObject.activeSelf;
+-        public void Dismiss(){if(Time.realtimeSinceStartupAsDouble>=ready)dismissed=true;}
++        public void Dismiss(){if(!dismissed&&Time.realtimeSinceStartupAsDouble>=ready){DialogueAdvanceAudio.Play();dismissed=true;}}
+         public static void Show(MonoBehaviour caller,HalfMonthPlanPlayTest life,Action done){var root=new GameObject("Memory Acquisition Notice",typeof(RectTransform),typeof(Canvas),typeof(GraphicRaycaster));var c=root.GetComponent<Canvas>();c.renderMode=RenderMode.ScreenSpaceOverlay;c.sortingOrder=30000;var n=root.AddComponent<MemoryAcquisitionNotice>();n.completed=done;n.preparingLife=life;n.Build(life.sceneUi!=null?life.sceneUi.fallbackFont:null);}
+         private void Build(Font font){
+             var root=GetComponent<RectTransform>();var black=Box("Black",root,Vector2.zero,Vector2.one,Color.black);black.raycastTarget=true;var b=black.gameObject.AddComponent<Button>();b.targetGraphic=black;b.onClick.AddListener(Dismiss);
+--- before/UI/MemoryDeckView.cs
++++ after/UI/MemoryDeckView.cs
+@@ -37,7 +37,7 @@
+         }
+         private void ClearCells(){foreach(var cell in cells){cell.SetActive(false);Destroy(cell);}cells.Clear();storageCards.Clear();}
+         private RectTransform Cell(string name,Transform parent,float x,float y,float w,float h){var r=Rect(name,parent);Area(r,x,y,w,h);cells.Add(r.gameObject);return r;}
+-        private void Button(RectTransform r,Color color,Action click,bool storageCard=false){var image=Box(r,color);image.sprite=cardSprite;var b=r.gameObject.AddComponent<Button>();b.targetGraphic=image;var colors=b.colors;colors.highlightedColor=new Color(.95f,1,.95f);colors.pressedColor=new Color(.82f,.9f,.82f);b.colors=colors;b.interactable=!owner.IsMemoryGuidePending || (storageCard&&!owner.IsMemoryGuideAwaitingSave&&!owner.IsMemoryGuidePopupOpen);b.onClick.AddListener(()=>{if(owner!=null&&owner.isActiveAndEnabled&&owner.CurrentScreen==PlanScreen.MemoryCards&&!owner.IsScreenTransitioning&&(!owner.IsMemoryGuidePending || (storageCard&&!owner.IsMemoryGuideAwaitingSave&&!owner.IsMemoryGuidePopupOpen)))click();});r.gameObject.AddComponent<FlowButtonPressFeedback>();}
++        private void Button(RectTransform r,Color color,Action click,bool storageCard=false){var image=Box(r,color);image.sprite=cardSprite;var b=r.gameObject.AddComponent<Button>();b.targetGraphic=image;var colors=b.colors;colors.highlightedColor=new Color(.95f,1,.95f);colors.pressedColor=new Color(.82f,.9f,.82f);b.colors=colors;b.interactable=!owner.IsMemoryGuidePending || (storageCard&&!owner.IsMemoryGuideAwaitingSave&&!owner.IsMemoryGuidePopupOpen);b.onClick.AddListener(()=>{if(owner!=null&&owner.isActiveAndEnabled&&owner.CurrentScreen==PlanScreen.MemoryCards&&!owner.IsScreenTransitioning&&(!owner.IsMemoryGuidePending || (storageCard&&!owner.IsMemoryGuideAwaitingSave&&!owner.IsMemoryGuidePopupOpen))){DialogueAdvanceAudio.Play();click();}});r.gameObject.AddComponent<FlowButtonPressFeedback>().playClickAudio=false;}
+         private string Title(string id)=>MemoryCardLibrary.Find(id)?.Title??"기억카드";
+         public static Color BorderColor(int execution,int insight,int connection){
+             string hex=execution>insight&&execution>connection?"#F15F5F":insight>execution&&insight>connection?"#4BA0FF":connection>execution&&connection>insight?"#F2CB61":"#47C83E";
+@@ -117,7 +117,7 @@
+             if(saveNotice!=null){saveNotice.SetActive(false);Destroy(saveNotice);}
+             var overlay=Rect("Memory Save Toast",root.transform);overlay.anchorMin=Vector2.zero;overlay.anchorMax=Vector2.one;overlay.offsetMin=overlay.offsetMax=Vector2.zero;
+             saveNotice=overlay.gameObject;var blocker=overlay.gameObject.AddComponent<Image>();blocker.color=Color.clear;
+-            var dismiss=overlay.gameObject.AddComponent<Button>();dismiss.transition=Selectable.Transition.None;dismiss.targetGraphic=blocker;dismiss.onClick.AddListener(()=>{if(Time.realtimeSinceStartupAsDouble>=saveNoticeReady)HideSavedNotice();});
++            var dismiss=overlay.gameObject.AddComponent<Button>();dismiss.transition=Selectable.Transition.None;dismiss.targetGraphic=blocker;dismiss.onClick.AddListener(()=>{if(Time.realtimeSinceStartupAsDouble>=saveNoticeReady){DialogueAdvanceAudio.Play();HideSavedNotice();}});
+             var panel=Rect("Save Toast Panel",overlay);panel.anchorMin=panel.anchorMax=panel.pivot=new Vector2(.5f,.5f);panel.anchoredPosition=Vector2.zero;panel.sizeDelta=new Vector2(Mathf.Min(Screen.width-32,520*scale),54*scale);
+             var image=Box(panel,new Color(.99f,.98f,.94f,.98f));image.raycastTarget=false;
+             var label=Text(panel,"카드 편성을 저장했습니다.",20);label.horizontalOverflow=HorizontalWrapMode.Overflow;
+--- before/UI/SceneUiDrawing.cs
++++ after/UI/SceneUiDrawing.cs
+@@ -34,6 +34,6 @@
+         { if(SceneUiRenderer.Current!=null) { SceneUiRenderer.Current.Box(r,style,caller); if(!string.IsNullOrEmpty(text.text))SceneUiRenderer.Current.Label(r,text.text,style,caller); } else GUI.Box(r,text,style); }
+         public static void Box(Rect r,string text,[CallerMemberName]string caller="") => Box(r,new GUIContent(text),GUI.skin.box,caller);
+         public static bool Button(Rect r,string text,[CallerMemberName]string caller="")
+-        { return SceneUiRenderer.Current!=null ? SceneUiRenderer.Current.Button(r,text,GUI.skin.button,caller) : GUI.Button(r,text); }
++        { return SceneUiRenderer.Current!=null ? SceneUiRenderer.Current.Button(r,text,GUI.skin.button,caller) : DialogueAdvanceAudio.Click(GUI.Button(r,text)); }
+     }
+ }
+--- before/UI/SceneUiRenderer.cs
++++ after/UI/SceneUiRenderer.cs
+@@ -367,7 +367,7 @@
+                 var captionStyle=style;if(hovering){captionStyle=new GUIStyle(style);captionStyle.normal.textColor=style.hover.textColor;}PaintText(node,text,captionStyle);
+                 buttonAreas.Add(new KeyValuePair<Rect,SceneUiControl>(rect,node)); Capture(node,null);
+             }
+-            return activated;
++            return DialogueAdvanceAudio.Click(activated);
+         }
+         public void Label(Rect rect,string text,GUIStyle style,[CallerMemberName]string caller="")
+         {

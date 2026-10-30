@@ -1,0 +1,33 @@
+9能力 실제분배 검증 — 고정480모드일정+제안curriculum MILP
+2026-10-20
+
+기존7수련/신규2수련추가를비교. 일·배움등보상은새제안이며원게임사실이아니다.
+균등사건/타깃한정사건은각각고정64보상벡터이며최적화중바꾸지않는다.
+타깃한정사건은유리한별도보상설계시나리오이며이미확정된사건분배로해석하면안된다.
+
+old7train_normal_execution3_uniform9: caps가능=True, 최종=[100, 100, 100, 71, 89, 49, 36, 29, 80], 추가필요XP=0, cap낭비=3
+old7train_normal_execution3_target_only: caps가능=True, 최종=[100, 100, 100, 70, 99, 57, 23, 18, 73], 추가필요XP=0, cap낭비=3
+old7train_normal_crossfield3_uniform9: caps가능=True, 최종=[100, 67, 39, 74, 61, 100, 64, 100, 64], 추가필요XP=0, cap낭비=1
+old7train_normal_crossfield3_target_only: caps가능=True, 최종=[100, 51, 11, 84, 79, 100, 41, 100, 79], 추가필요XP=0, cap낭비=3
+old7train_tight_physical_insight6_uniform9: caps가능=True, 최종=[100, 100, 100, 100, 100, 100, 32, 28, 72], 추가필요XP=0, cap낭비=3
+old7train_tight_physical_insight6_target_only: caps가능=True, 최종=[100, 100, 100, 100, 100, 100, 16, 18, 83], 추가필요XP=0, cap낭비=6
+old7train_tight_physical_insight5_uniform9: caps가능=True, 최종=[100, 100, 100, 100, 100, 75, 36, 41, 90], 추가필요XP=0, cap낭비=3
+old7train_tight_physical_insight5_target_only: caps가능=True, 최종=[100, 100, 100, 100, 100, 68, 25, 40, 99], 추가필요XP=0, cap낭비=5
+new9train_normal_execution3_uniform9: caps가능=True, 최종=[100, 100, 100, 71, 86, 60, 44, 33, 67], 추가필요XP=0, cap낭비=3
+new9train_normal_execution3_target_only: caps가능=True, 최종=[100, 100, 100, 87, 88, 66, 21, 10, 65], 추가필요XP=0, cap낭비=3
+new9train_normal_crossfield3_uniform9: caps가능=True, 최종=[100, 69, 57, 65, 72, 100, 56, 100, 51], 추가필요XP=0, cap낭비=1
+new9train_normal_crossfield3_target_only: caps가능=True, 최종=[100, 99, 33, 62, 60, 100, 45, 100, 59], 추가필요XP=0, cap낭비=3
+new9train_tight_physical_insight6_uniform9: caps가능=True, 최종=[100, 100, 100, 100, 100, 100, 32, 36, 68], 추가필요XP=0, cap낭비=3
+new9train_tight_physical_insight6_target_only: caps가능=True, 최종=[100, 100, 100, 100, 100, 100, 30, 17, 78], 추가필요XP=0, cap낭비=6
+new9train_tight_physical_insight5_uniform9: caps가능=True, 최종=[100, 100, 100, 100, 100, 68, 36, 38, 96], 추가필요XP=0, cap낭비=3
+new9train_tight_physical_insight5_target_only: caps가능=True, 최종=[100, 100, 100, 100, 100, 75, 49, 28, 88], 추가필요XP=0, cap낭비=5
+
+Each existing 480-action mode schedule remains fixed, with exactly the same mode XP totals.
+Work/learning/friend/explore/request curricula are NEW proposed rewards, not facts about current runtime templates.
+Old training means current secondary pattern with rewards scaled to 8/4/4. New training adds only two specific options.
+Events are 64 fixed vectors per catalog totaling1200, cannot be retargeted by the optimizer.
+Uniform9 is a synthetic uniform control catalog; target_only is an alternative specialization-restricted catalog, not an approved narrative reward map.
+A status0 solution with zero target deficit proves final caps under this exact curriculum. A positive minimal deficit gives an exact missing-XP lower bound for this model.
+NPC-specific wages, available activities, skill unlocks, relationship gates and actual event timing are NOT proven.
+XP capping is min(1305,total awards), so final XP and cap waste commute over event/action order. CSV replays actions then events for that end-state check only.
+Annual rank goals need separate event dates and NPC/player growth traces; this end-state MILP does not validate annual festival outcomes.

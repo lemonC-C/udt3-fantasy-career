@@ -1,0 +1,70 @@
+{
+  "status": "ACTUAL_HTTP503_RETRY_HOME_RECOVERY_PASS",
+  "package": "D:/CodexData/temp/UDT3-Sites-Web-20261019/PackageProgressiveRetry_20261029",
+  "manifestVersion": "d7c0e0e33fe116e30b968bbb",
+  "freshAnonymousContext": true,
+  "strictAutoplay": true,
+  "baselineEligible": false,
+  "gameStateInjected": false,
+  "ownerProfileUsed": false,
+  "browserAndOwnedServerClosed": true,
+  "procedure": [
+    "Prepared base/prologue without LIFE requests or document activation.",
+    "Installed an exact-manifest LIFE hold rule and pressed actual Start. The LIFE request was held while the title remained available.",
+    "Changed hold to persistent HTTP503 failure, including the already-paused request.",
+    "After correcting an early ignored New Game input, entered a native test name and actually played all37 prologue pages using normal held pointer events.",
+    "Life scene entry retried while the503 rule remained active, then displayed the actual blocking Retry gate.",
+    "Captured the gate, waited an additional1000ms, captured again and checkpointed before allowing the network.",
+    "Turned the LIFE fault rule off and clicked the actual Retry button.",
+    "Observed successful LIFE response and78%/90% preparation, then the normal Home scene with the visit guide restored."
+  ],
+  "gateObservation": {
+    "explicitExtraWaitMs": 1000,
+    "recentMaximumPlayingFrameGapMs": 106.7001953125,
+    "interpretation": "The retry gate persisted across substantially more than4frame intervals before Retry."
+  },
+  "network": {
+    "lifeResponsesInOrder": [503, 503, 200],
+    "successfulLifeEncodedBytesIncludingHeaders": 100284871,
+    "lifeHeldRequestCount": 1,
+    "telemetryAttempts": 0
+  },
+  "restoredHome": {
+    "backgroundRendered": true,
+    "qaNameRendered": true,
+    "energy": "100/100",
+    "fatigue": "0 · 양호",
+    "gold": "0 G",
+    "visitGuideRendered": true,
+    "activitiesExecuted": 0,
+    "limit": "These are visible UI observations; private game state or saves were not inspected."
+  },
+  "unexpectedBindingWarnings": 0,
+  "unexpectedRuntimeExceptions": 0,
+  "expectedConsoleHttp503Errors": 2,
+  "statisticsConsentAndAllowedRemainedFalse": true,
+  "screenshots": {
+    "actualCharacterEntry": "06-character-entry-check.png",
+    "actualPrologueEntry": "07-actual-prologue-entry.png",
+    "actualRetryGate": "09-actual-gate-check.png",
+    "gateAfterAdditionalWait": "10-gate-waited.png",
+    "retryProgress": "11-retry-progress.png",
+    "retryAt90Percent": "12-retry-completion-check.png",
+    "actualRecoveredHome": "13-retry-home-check.png"
+  },
+  "harnessInputIssue": {
+    "count": 1,
+    "message": "Initial native name-input locator timed out because an earlier New Game click occurred before the title accepted input.",
+    "recovery": "The title screenshot was inspected, New Game was clicked again, the actual character screen was captured, and name/prologue input then succeeded.",
+    "integrity": "Raw receipt retains the timeout and the rejected early operations. Earlier screenshots01..05 do not prove prologue or gate progress; the verified mapping above uses the actual later screens."
+  },
+  "rawReceipt": "browser-verification.json",
+  "rawReceiptStatus": "REVIEW_REQUIRED",
+  "rawStatusExplanation": "The raw command timeout and deliberately injected503 console errors remain present. Manual findings distinguish those from the completed actual recovery and verify no recurrence of the prior FindTransform failure.",
+  "limits": [
+    "Fault-run loading times are not normal performance measurements.",
+    "This context tested late LIFE load and Retry to initial Home; it did not execute activities or C01/combat/ending.",
+    "Normal visit-result and browser-save restoration were tested separately in browser-retry-fixed-main.",
+    "AudioContext activation is observable browser-state evidence, not an audible-output quality measurement."
+  ]
+}

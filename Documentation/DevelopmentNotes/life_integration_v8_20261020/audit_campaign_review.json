@@ -1,0 +1,143 @@
+{
+  "date": "2026-10-20",
+  "status": "READ_ONLY_CAMPAIGN_ADAPTER_AUDIT_NO_OPEN_HIGH_SEVERITY_FINDING",
+  "source_sha256": {
+    "campaign_model.py": "dd8fbce766db154c0f0b2060864e70cff65e0896c09f8e79782313e9d77b5889",
+    "check_campaign.py": "7a3b04f3b657a45fab8d17d665ba96656fb4392b2dc98cde37e0803d5683b8a6"
+  },
+  "campaign_source_unchanged_during_final_checks": true,
+  "source_files_modified_by_auditor": false,
+  "review_scope": [
+    "calendar/slot timing",
+    "named wage/fatigue and half energy",
+    "quest stages/inventory hand-in",
+    "card acquisition/equip scope",
+    "fractional field composure andM+k",
+    "unentered tile loot",
+    "faint remaining-half skip"
+  ],
+  "resolved_findings": [
+    {
+      "id": "FESTIVAL_CHECKPOINT_KO",
+      "severity": "medium_report_integrity",
+      "before": "A KO at scheduled festival sequence12 deferred the event but omitted its snapshot;56events eventually awarded,0pending,4festival snapshots(Y2-Y5).",
+      "root_fix": "Create the snapshot while dispatching the actual pending festival, with scheduled_year/sequence retained.",
+      "after": "Injected KO at12 now records all5festival snapshots; first scheduled12/actual13.",
+      "status": "FIX_VERIFIED"
+    }
+  ],
+  "checks": {
+    "fractional_field_carry": {
+      "status": "PASS",
+      "raw5_6_entry6_loses2_returns": 3.6,
+      "raw0_4_no_loss_returns": 0.4,
+      "faint_forces0": true
+    },
+    "low_positive_margin_before_move": {
+      "status": "PASS",
+      "battle": {
+        "region": "E1",
+        "field_before": 0.1,
+        "maximum": 10,
+        "cards_owned": 1,
+        "cards_equipped": 1,
+        "entry": 1,
+        "enemy_vigor": 10,
+        "outcome": "PerfectResolve",
+        "ending_composure": 1,
+        "composure_lost": 0,
+        "cards_used": 0,
+        "completed_turns": 7
+      },
+      "tiles": 100,
+      "field_after_tile": 0.0,
+      "fixture": "Synthetic100-tile corridor; hazard only at tile100. This is not a sampled production route or a probability estimate."
+    },
+    "battle_time_no_unentered_loot": {
+      "status": "PASS",
+      "seed": 3,
+      "moved_tiles": 927,
+      "target_reached": false,
+      "parcel_received": false,
+      "chest_opened": false,
+      "elapsed_hours": 95.92234042553191,
+      "battle": {
+        "region": "E3",
+        "field_before": 7.3,
+        "maximum": 100,
+        "cards_owned": 1,
+        "cards_equipped": 1,
+        "entry": 7,
+        "enemy_vigor": 100,
+        "outcome": "PerfectResolve",
+        "ending_composure": 7,
+        "composure_lost": 0,
+        "cards_used": 0,
+        "completed_turns": 7
+      },
+      "fixture": "Synthetic927-tile prefix and one target tile. Seed search only exercises failed-escape time boundary; it estimates no success rate."
+    },
+    "faint_skips_exact_remaining_half": {
+      "status": "PASS",
+      "first5_statuses": [
+        "completed",
+        "skipped_faint",
+        "skipped_faint",
+        "skipped_faint",
+        "completed"
+      ],
+      "fixture": "InjectedFaint isolates scheduler; no claim of a sampled ordinary battle."
+    },
+    "deferred_festival_checkpoint_after_fix": {
+      "status": "PASS",
+      "events_awarded": 56,
+      "pending_events": 0,
+      "festival_snapshots": 5,
+      "festival_years": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "first_festival_scheduled_sequence": 12,
+      "first_festival_actual_sequence": 13,
+      "fixture": "InjectedFaint at sequence12; checkpoint now recorded with deferred festival at sequence13."
+    },
+    "common_events_once_no_automatic_success_xp": {
+      "status": "PASS",
+      "events": 56,
+      "allocated_xp": 930,
+      "gold": 0,
+      "reserved_slots": 480,
+      "note": "This validates the declared synthetic common event budget, not authored-event participation or production reward policies."
+    }
+  },
+  "reviewed_consistent_transitions": [
+    "daily2=170+sum(exec3); one tile172800ticks;6h camp21600*daily2; battle1h3600*daily2; failed escape total1.25h4500*daily2.",
+    "Threat check occurs before entry with positive field margin and minimum time. The raw margin stays in tenths; battle entry uses minimum1 half-up and enemy vigor uses maximumM+k.",
+    "The field carryback subtracts the actual battle loss from the original fractional field margin; Faint forces0. A battle-ending stop occurs before tile movement/loot.",
+    "Only entered tiles award ordinary resources, parcels and chests. Chest attempts are per outing and opened nodes persist; camping does not reset those sets.",
+    "Quest hand-in consumes actual inventory and advances one current stage before rechecking the next. No separate hand-in XP is added.",
+    "Faint skips only subsequent slots in the same global half; skipped slots give no activity XP/resources. Pending synthetic events defer rather than disappear, except unresolved events remaining after final slot are counted.",
+    "NPC memory awards occur once at affinity100 and are not conditioned on stars. Disabled NPC-card control prevents equipment use while ownership can still be recorded.",
+    "The current source uses real named base wages/fatigue; ignoring efficiency wage bonuses is an explicit conservative model, not an incorrect application of the actual full wage formula."
+  ],
+  "explicit_operating_assumptions_not_bugs": [
+    "디도 자유40XP는신규커리큘럼대응가정이다.현행디도체력20XP카드를그대로재현했다고주장하지않음.",
+    "lesson_stars2 또는1은현행Stage2에대한검증용대응가정이다.고급수업해금구현증명이아님.",
+    "ReturnDay222는시나리오시작전에이미캡처/장착됐다고가정.신규13NPC카드벡터와획득순첫8장편성은제안.",
+    "인계는탐방귀환뿐아니라모든완료활동과안전한반달경계에서자동호출된다.이광범위한마을안전경계0칸인계를정본에명시할필요가있다.",
+    "탐방중조기후퇴/KO에한해사용시간비례24XP를버림정수화하며일반활동은예약칸전체를사용한것으로본다.활동기력32/피로9는전액비용이다.",
+    "56이벤트와930XP는기존샘플캐스트/고정통제시나리오이며실제승인원고출석과달력해금이검증된것이아니다.후반2Core캐스트는미정으로보상을추정하지않는다.",
+    "연2이후adaptive_training은현재XP결손으로기존제안9커리큘럼중선택한다.각16XP를추가로증액하지않으며최적플랜증명은아님."
+  ],
+  "experimental_and_coverage_limits": [
+    "64seed 등최종캠페인통계는이감사에서생성/재실행하지않았다.감사경계주입결과를실제조우확률이나플레이어승률로해석하지않는다.",
+    "한탐방내위험/도주/발견/선택은동일PRNG를소비한다.활동별seed분리로다음활동난수는보호하지만combat off/on또는정책차이가같은seed에서동일획득주사위를보장하지않는다.",
+    "반달말KO등으로마지막슬롯이후에도pending_events가남으면아직지급되지않은것으로보고해야한다.모든모드에서56장면완료를자동보장하지않는다.",
+    "정적계획이잠긴수업/일을방문으로바꾸거나기력/현금부족으로집휴식으로바꾼경우,all_slot_and_xp_gold_checks PASS는계획한행동전부성공을뜻하지않는다.",
+    "본감사는읽기검토와작은경계실행이다.UnityUI,Save원자성,실제수업/퀘스트원고와장면캐스트는검증하지않았다."
+  ],
+  "open_high_severity_findings": []
+}

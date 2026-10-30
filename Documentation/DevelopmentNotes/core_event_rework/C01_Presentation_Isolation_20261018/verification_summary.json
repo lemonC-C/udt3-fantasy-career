@@ -1,0 +1,126 @@
+{
+  "status": "IMPLEMENTED_AND_INTERNALLY_VERIFIED_AWAITING_USER_REVIEW",
+  "date": "2026-10-18",
+  "scope": "C01 existing demo presentation correction; no new manuscript, scene, graph, reward, ID or save schema changes.",
+  "presentationPolicy": {
+    "narration": "Keep the existing background. Show only the central narration panel; hide character portraits, dialogue panel, speaker and prior speech.",
+    "consecutiveNarration": "Adjacent narration source items may share a screen.",
+    "dialogue": "Exactly one source dialogue item from one speaker per screen, including consecutive speech from the same person.",
+    "portrait": "Only the current NPC with existing art; no invented art for the player or unnamed incidental speakers.",
+    "choices": "Keep the latest single display context and the existing popup design; hide character portraits.",
+    "confirmation": "Final visible source segment must be fully revealed and actually repainted before node performance/name evidence confirmation.",
+    "resume": "Existing node-based save is unchanged; mid-node resume may reread from its first display segment."
+  },
+  "gui": {
+    "status": "PASS",
+    "routes": 10,
+    "displayedGroups": 186,
+    "widths": [
+      1280,
+      1920
+    ],
+    "heights": [
+      720,
+      1080
+    ],
+    "assertions": 71880,
+    "narrationOnlyChecks": 61,
+    "singleDialogueChecks": 125,
+    "groupedNarrationChecks": 5,
+    "popupIsolationChecks": 33,
+    "intermediatePerformanceGuards": 110,
+    "defaultEquivalentScreens": 2,
+    "ownerOverrideCases": 2,
+    "backgroundChecks": 438
+  },
+  "guiLimits": "Eight representative v3 C01 routes through actual CorePresentationView Update/OnGUI, two fixed GameViews, queued GameView IMGUI choice events. Public text-reveal guards; no hardware input, normal-growth, owner-save or full end-to-end combat rendering claim. Optional owner cases inject only in-memory presentation assets: multi-page/continuation first fragment, explicitly omitted last fragment, and an unchanged one-page default-equivalent narration binding. Source Assets/cache are restored; owner defaults are not rewritten.",
+  "windows": {
+    "status": "PASS_REPRESENTATIVE_MEMORY_UI_AFTER_BOOT_TITLE",
+    "fixture": "A28_J_DEEP_ASK",
+    "contentVersion": 3,
+    "displayedGroups": 20,
+    "readingAdvances": 20,
+    "choiceInputs": 4,
+    "abilityMenus": 2,
+    "exitCallbacks": 1,
+    "runtimeErrors": 0,
+    "drawCount": 519,
+    "narrationOnlyScreens": 7,
+    "singleDialogueScreens": 13,
+    "groupedNarrationScreens": 1,
+    "popupIsolationScreens": 4,
+    "intermediatePerformanceGuards": 10,
+    "bootObserved": true,
+    "titleObserved": true,
+    "diskSaveFilesUnchanged": true,
+    "flowSessionProfileUnchanged": true,
+    "fullDemoNavigationVerified": false,
+    "nativeDeviceInputVerified": false,
+    "normalStatGrowthVerified": false
+  },
+  "windowsScreenshots": 15,
+  "windowsLimits": "Actual Windows player: observe the original Boot-to-Title, then replace the visible scene with a separate in-memory A/J/DEEP/name-unknown C01 fixture using the real CorePresentationView public UI APIs and Repaint guards. Not ordinary Boot-to-C01 navigation, native device input, all routes, normal-growth reachability, combat coverage or a fun verdict.",
+  "build": {
+    "buildResult": "Succeeded",
+    "errors": 0,
+    "warnings": 0,
+    "rawStatus": "BUILD_OR_SOURCE_VERIFICATION_FAILED",
+    "rawReportPreserved": true,
+    "postExitStatus": "PASS",
+    "protectedFilesChecked": 69,
+    "graphShaMatchesPlayer": true,
+    "exeSha256": "a4c71b1bfc3e42d02f2f129fe04adef3ebf2343a662884e4b99598e9dfc90e7d",
+    "note": "Separate verification after the isolated Editor exits. Raw report preserved; settings mismatch observed during build is not assigned a cause."
+  },
+  "preservation": {
+    "baselineFiles": 2497,
+    "unchangedFiles": 2493,
+    "changedFiles": [
+      "Assets/_UDT3/Scripts/Debug/C01SequentialPlayerSmoke.cs",
+      "Assets/_UDT3/Scripts/Editor/C01SequentialDemoPlayAudit.cs",
+      "Assets/_UDT3/Scripts/UI/CorePresentationView.cs",
+      "Assets/_UDT3/Scripts/UI/CorePresentationView.Sequential.cs"
+    ],
+    "unexpected": []
+  },
+  "package": {
+    "files": 236,
+    "bytes": 840624437,
+    "allHashesMatch": true,
+    "nonDistributableSymbolFilesExcluded": 1
+  },
+  "progress": {
+    "activeWorkflow": "WF03",
+    "workflowProductionPercent": 40,
+    "coreReworkProductionPercent": 31,
+    "artifactApprovalPercent": 22,
+    "addedPoints": 0,
+    "wholeGameCompletion": false
+  },
+  "notionUrl": "https://app.notion.com/p/3fd5072731a781a9adefd5777401094f",
+  "visualQA": {
+    "status": "PASS",
+    "reviewer": "root",
+    "reviewedEditorScreens": [
+      "OPEN_WATER narration/Timothy",
+      "OPEN_FRIEND_JOKE Uriya/Timothy",
+      "A_RESULT_DEEP narration/Gaius",
+      "NAME_INTRODUCTION player/Gaius"
+    ],
+    "reviewedBuiltScreens": [
+      "A_FIRST_RESULT_AND_DISCOVERY two narrations",
+      "OPEN_FRIEND_JOKE Timothy",
+      "A_RESULT_DEEP narration",
+      "NAME_INTRODUCTION Gaius"
+    ],
+    "findings": "No character/dialogue panel retained on narration; no prior speaker/image retained; two narration lines remain grouped. Background retained."
+  },
+  "limits": [
+    "Not normal-growth reachability evidence.",
+    "No full persistent Boot-to-demo-end traversal claim.",
+    "No all-routes Windows execution claim.",
+    "No new per-screen save checkpoint.",
+    "Not user fun/flow approval or whole Registry PASS."
+  ],
+  "notionReadbackStatus": "PASS"
+}

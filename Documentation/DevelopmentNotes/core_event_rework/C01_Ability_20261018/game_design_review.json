@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "C01_ABILITY_GAME_DESIGN_REVIEW_V1",
+  "date": "2026-10-18",
+  "status": "INDEPENDENT_SOURCE_REVIEW_COMPLETE_USER_COMPARISON_PENDING",
+  "scope": "현재 비교 HTML·생성기·비교 계약·작가 검수·실행 계약의 읽기 전용 기획 검수. 이 파일과 별도 reward_contract_review.json만 신규 작성하며 기존 파일·G1 원문·Unity는 변경하지 않는다.",
+  "progress": {"productionPercent": 27, "approvalPercent": 21, "addedProductionPoints": 0, "addedApprovalPoints": 0},
+  "sourceBinding": [
+    {"path": "build_ability_review.py", "sha256": "6828b5301b3774f661031eaa18039f95dd5927c307c26c5368832b437f77e59b"},
+    {"path": "index.html", "sha256": "8d06fbfb311659ed9e2822d13a5fda39295d90ef4795c2e9a98cd009b4002a7c"},
+    {"path": "comparison_contract.json", "sha256": "0ce25fd96853f5dbe9681ce3df57791f877f60e4dbd75fabe4fd07805afe56cd"},
+    {"path": "literary_review.json", "sha256": "a10390740e9b51fa8d42b976bc4fc06aea3cc7a4ab5174612c73ca1cae4d8ffd"},
+    {"path": "runtime_contract_review.json", "sha256": "9c951436a7c9034e374a7c0c82cfb27f44e962853e2e05fce243c7e4611b82b0"}
+  ],
+  "verdict": {
+    "comparisonValue": "조건부 직접 사용1회는 비교할 가치가 있다. 무료이고 안전한 선택도 키운 능력을 지금 직접 쓰겠다는 주도권과 성취 귀속을 만들 수 있다.",
+    "strategicChoice": "현재 USE/SKIP는 손익이나 자원 배분을 다루는 전략적 갈등이 약하다. USE가 더 풍부한 실제 결과를 만들고 대가·위험·다른 기여 포기가 없으므로 많은 플레이어에게 추가 확인처럼 느껴질 가능성이 있다. 이를 사용자 관찰 없이 확정하지 않는다.",
+    "honestName": "이 시안은 숙련 사용 승인과 성취 귀속의 비교다. 전략적 선택의 깊이가 검증되었다고 부르지 않는다.",
+    "noForcedCostFix": "선택을 의미 있게 보이게 하려고 새 피로·시간·Gold·실패 확률·위험을 발명하지 않는다.",
+    "adoption": "자동/직접 어느 쪽도 최종 채택하지 않는다. 실제 사용자 비교와 A_SETUP의 약속 범위 검토가 남았다."
+  },
+  "verifiedSourceFacts": [
+    "AUTO는 책임·방법2선택이고, DIRECT는 A/B의 상위 숙련 자격이 있을 때만 USE/SKIP1선택이 더해진다.",
+    "C/D와 능력 부족에는 가짜 능력 메뉴를 만들지 않는다.",
+    "DIRECT는 최대 적격 숙련 묶음과 기본 마무리를 비교한다. 재주28에서 BASIC만 선택하는 중간 선택은 없다.",
+    "고능력 SKIP는 원본 BASE 결과로 가며 현재 능력이 과거 실제 수행을 대신하지 않는다.",
+    "재주28 USE는 가지 제거를 선행하여 기존 핀 정렬·한 번의 개폐로 이어지는 한 묶음이다. BASIC/DEEP 재확인 질문을 나누지 않는다.",
+    "HTML은 읽기 확인으로 행동 완료를 모사한다. 물리 조작·정상 육성·Unity 저장·실제 생활 일정 연결은 이번 검수의 실행 사실이 아니다.",
+    "양쪽 모드의 XP/Gold/Trust/카드 신규 지급은0이고 능력 선택의 직업/성향 추가 증거도0이다.",
+    "후속 기억은 실제 수행 깊이에 따른 미리보기이며 실제 생활의 콜백 소비로 기록하지 않는다."
+  ],
+  "findings": [
+    {
+      "id": "GD01_CONFIRMATION_OR_OWNERSHIP",
+      "severity": "USER_COMPARISON_REQUIRED",
+      "evidence": ["comparison_contract.json/noChanges", "build_ability_review.py/pickAbility", "build_ability_review.py/render"],
+      "finding": "USE는 추가 실제 성과를 얻고 SKIP는 기본 성공으로 마친다. 양쪽 모두 안전·무비용이므로 서로 다른 손익을 저울질할 근거는 적다.",
+      "interpretation": "무조건 불필요하다는 뜻은 아니다. 한 번의 직접 사용이 육성 성취를 분명하게 만드는지가 입력1회 추가를 정당화할 수 있다.",
+      "acceptance": "사용자가 추가 설명 없이 어떤 능력이 어떤 물건 상태를 바꿨는지 말할 수 있고, 직접 사용을 항상 눌러야 하는 절차보다 내가 능력을 쓴 순간으로 받아들이는지 확인한다.",
+      "rejectionCondition": "직접 입력이 있어도 결과·육성 인지는 같고 추가 절차라는 의견만 남으면 자동 수행을 유지한다."
+    },
+    {
+      "id": "GD02_COMPARISON_CUES_EQUALIZED",
+      "severity": "SOURCE_FIX_CONFIRMED_VISUAL_CHECK_PENDING",
+      "evidence": ["build_ability_review.py/render/scene-caption", "build_ability_review.py/CSS .ability-use,.ability-skip"],
+      "initialConcern": "능력 원인 표시가 DIRECT에만 강하거나 USE만 녹색 강조이면 입력 방식과 표시·추천 효과를 혼동할 수 있다.",
+      "observedFix": "검수 시점의 생성기에서 양 모드 같은 scene-caption 위치에 능력 자격 상태를 표시하고 USE/SKIP의 배경색과 테두리를 같게 둔 것을 확인했다.",
+      "remainingLimit": "DIRECT에는 행동별 버튼과 능력 보조문구가 추가되므로 완전히 동일한 정보 노출량의 통제 실험은 아니다. 현재는 동일 조건의 사용자 비교용 시안이며 통계적 효과 분리를 주장하지 않는다. 최종 브라우저 가독성 확인은 부모 작업의 실행 결과에 따른다."
+    },
+    {
+      "id": "GD03_DIRECT_EXECUTION_IS_STILL_PRESENTATION",
+      "severity": "CLAIM_BOUNDARY",
+      "evidence": ["build_ability_review.py/pickAbility", "build_ability_review.py/diagram", "comparison_contract.json/completion"],
+      "finding": "직접 사용은 한 번의 선택 뒤 원문 결과와 도식으로 이어진다. 도구 위치·힘·작업 순서를 플레이어가 직접 조작하는 과제는 아니다.",
+      "acceptance": "직접 사용의 주도권 체감만 비교하고 직접 수문 작업의 조작 재미가 검증됐다고 말하지 않는다. 선택 직후 가지 유무·수문 움직임·추가 돌처럼 결과가 같은 위치에서 식별되어야 한다."
+    },
+    {
+      "id": "GD04_SKIP_PRESERVES_A_COMPLETE_CONTRIBUTION",
+      "severity": "REQUIRED_CONTRACT",
+      "evidence": ["literary_review.json/criticalFindings/DO_NOT_PLAY_BASE_THEN_UPPER", "runtime_contract_review.json/offerAndResolutionContract/conditionalSkip"],
+      "finding": "고능력 SKIP도 이미 수행한 기본 책임·방법과 이름 반응을 유지한다. 기본 결과를 실패·게으름·잘못된 성향으로 바꾸지 않는 것이 타당하다.",
+      "acceptance": "SKIP를 능력 부족이나 도덕 평가와 합치지 않고 실제 기본 작업·후속 BASE 기억을 보여준다. USE 유도를 위해 새 사고나 낮은 능력의 기본 실패를 만들지 않는다."
+    },
+    {
+      "id": "GD05_A_SCOPE_NEEDS_ONE_AUTHOR_DECISION",
+      "severity": "BEFORE_CANON_ADOPTION",
+      "evidence": ["G1 C01/A_SETUP", "literary_review.json/criticalFindings/A_PROMISED_GATE_RESTORATION"],
+      "finding": "A_SETUP은 수문을 다시 움직이게 하자는 약속을 포함한다. 이를 이미 약속한 일의 수행인지, 기본 성공 뒤 선택적 추가 기여인지 명확히 해야 한다.",
+      "acceptance": "원고 담당이 기본 완료 범위와 선택 숙련의 경계를 하나로 정한다. 지금은 원문을 보존한 제어 방식 비교이며 새 책임의 완성 원고가 아니다."
+    },
+    {
+      "id": "GD06_MAX_BUNDLE_REDUCES_ONE_KIND_OF_AGENCY",
+      "severity": "DECLARED_TRADEOFF",
+      "evidence": ["comparison_contract.json/limits", "runtime_contract_review.json/designCritique"],
+      "finding": "재주28은 전부 사용 또는 기본 마무리이며 가지 제거만 하는 BASIC 중간 선택은 없다.",
+      "acceptance": "한 번의 입력을 위한 범위 축소임을 검토 자료에 밝힌다. 사용자에게 중간 수준을 선택할 실제 필요가 생기는지 확인한 뒤에만 선택 폭을 재검토하며 지금 추가 메뉴를 만들지 않는다."
+    },
+    {
+      "id": "GD07_FIRST_PLAY_REWARD_MUST_BE_VISIBLE_NOW",
+      "severity": "DEMO_ACCEPTANCE",
+      "evidence": ["G1 C01/outcomes", "G1 C01/name_variants", "build_ability_review.py/previewCallback"],
+      "finding": "가이오 후속 기억 미리보기는 조건에 따른 문안 비교다. 현재 데모의 C01 뒤 전투·종료 경계 안에서 자연스럽게 실제 생활 콜백이 보인다는 증거가 아니다.",
+      "acceptance": "데모의 보람은 즉시 산물 변화·가이오의 구체 관찰·이름 인지로 판정한다. 후속 반환은 정식 생활 통합의 별도 목표로 남긴다."
+    },
+    {
+      "id": "GD08_FIXTURE_AND_GROWTH_ARE_DIFFERENT",
+      "severity": "LATER_UNITY_VERIFICATION",
+      "evidence": ["comparison_contract.json/limits", "G1 game_blueprint.json/C01GrowthReachability"],
+      "finding": "재주16/28·체력16 설정으로 결과를 비교할 수 있지만 C01 이전 실제 생활 투자로 각 능력을 얻었는지는 이 시안이 입증하지 않는다.",
+      "acceptance": "육성 루프 검증은 실제 시작 상태·해금·24활동·XP와 피로/기력 조건으로 수행한다. 재주28의 조건부 도달성 문제를 절대 불가능이나 이미 해결로 바꾸어 말하지 않는다."
+    }
+  ],
+  "minimumValidComparison": {
+    "fixedBetweenModes": ["역할", "J/P", "시작 이름 인지", "능력 스냅샷", "원문 결과와 반응", "신규 재화 지급0"],
+    "primaryContrast": "AUTO와 동일 조건의 DIRECT USE를 먼저 비교하여 결과를 같게 두고 입력과 소유감 차이를 본다.",
+    "skipCheck": "DIRECT SKIP는 별도 확인으로 기본 기여 존중과 실제 낮은 결과·기억의 정직성을 본다. AUTO 상위 결과와 SKIP 기본 결과의 선호 차이를 입력 방식 효과라고 부르지 않는다.",
+    "practicalControls": "가능하면 비교 순서를 바꾸거나 반대 순서에서도 같은 의견인지 확인한다. 전 경로를 사용자에게 반복시켜 피로를 검사 결과로 혼동하지 않는다.",
+    "successNotDefinedBy": ["USE를 누른 비율", "정적68경로 통과", "버튼이 한 개 늘어난 사실", "재주28 fixture 화면이 열린 사실"],
+    "userQuestionsMax3": [
+      "두 방식에서 어떤 능력이 어떤 결과를 만들었는지 설명할 수 있는가?",
+      "직접 사용1회는 내가 능력을 쓴 순간으로 느껴지는가, 늘 눌러야 하는 추가 확인으로 느껴지는가?",
+      "기본으로 마쳐도 기여가 완결되며, 그 차이를 보고 어느 방식을 유지하고 싶은가?"
+    ]
+  },
+  "writerHandoffMinimal": [
+    {"id": "W1_SCOPE", "need": "직접 방식 정본 채택 전 필수", "request": "A_SETUP·A_BASE·A_BASIC/DEEP의 기본 약속과 선택 숙련 범위를 한 의미로 정리한다. 새 대사 전체 재작성이나28경로 재창작은 요청하지 않는다."},
+    {"id": "W2_BRIDGE_IF_NEEDED", "need": "사용자 검토에서 호흡 단절이 확인될 때만", "request": "방법의 기본 수행→선택 숙련 사이에 새 연결 발화가 필요한지만 검토한다. BASE의 인계·마무리를 먼저 재생한 뒤 상위 결과로 뒤집지 않는다. 연결이 없어도 읽히면 새 대사를 추가하지 않는다."},
+    {"id": "W3_REWARD_LATER", "need": "보상 정책의 인과·사용처가 결정된 뒤", "request": "기존7개 실제 깊이 콜백과 미확인 대안을 우선 재사용한다. 도구·초대·XP 지급 대사는 소유자·제공 사유·조건·실제 사용처가 정해지기 전 작성 의무로 넘기지 않는다."}
+  ],
+  "notRequestedNow": ["C/D에 능력 메뉴 신설", "새 위험·비용·실패 확률", "수레 정식 통행 재개", "새 보상량", "능력 버튼의 직업/성향 가산", "본편 데이터 또는 정본 대사 변경"],
+  "verificationLimits": ["이 보고서는 소스·계약 검수다. 새 브라우저 실행 검증이나 사용자 재미 검증이 아니다.", "원고·화면 시안의 최종 사용자 승인은 아직 없다.", "Unity와 정상 육성, 데모 전투, 실제 NPC 생활 연결은 별도 실행 단계다."]
+}

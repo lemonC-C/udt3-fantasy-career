@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-20",
+  "page_url": "https://app.notion.com/p/3ff5072731a78198ac9ed76ef9a72595",
+  "updated_existing_page": true,
+  "title": "탐방·관계 기획v3 — 이동시간·캠핑6/8h·자동습득·최대여유 기세",
+  "checks": {
+    "title_v3": true,
+    "all_10_sections": true,
+    "search_zero_and_auto": true,
+    "auto_return_zero": true,
+    "battle_one_hour": true,
+    "enemy_uses_max": true,
+    "round_half_up": true,
+    "chests_once": true,
+    "fixed_results": true,
+    "growth_results": true,
+    "recommendations_not_adopted": true,
+    "affinity_preserved": true,
+    "catalogue_preserved": true,
+    "map_paths_preserved": true
+  },
+  "actual_pointer_updates": {
+    "mapEdits": [
+      {
+        "old_str": "**최신 탐방 실행 기획v2:**",
+        "new_str": "**최신 탐방 실행 기획v3:**"
+      },
+      {
+        "old_str": "탐방은4일/3일 활동1칸이며,현재 여유1당10타일 이동·고정시간 캠핑·테마별 배틀상대·능력치와 무관한 조우율을 사용한다.",
+        "new_str": "탐방은4일96시간/3일72시간 활동1칸이며 기본100타일/24시간·전투1시간·수색0시간·시간종료자동귀환을 사용한다. 물품은 이동중 랜덤위치의 팝업으로 자동습득하며,적기세는 최대여유·플레이어 전투진입여유는 현재값 반올림이다. 캠핑6시간과 최대여유별 속도성장은v3의 계산권고다."
+      },
+      {
+        "old_str": "구간 길이·이동시간·캠핑시간·귀환비용은v2의 다음 구체화 항목이다.",
+        "new_str": "고정상자는 회차내1회 개봉으로 기록했다. 다음은 권고속도·캠핑시간 선택과14구간 길이를 정하는 단계다. 수색과 자동귀환에 시간을 추가하지 않는다."
+      }
+    ],
+    "catEdits": [
+      {
+        "old_str": "**최신 탐방·관계 기획v2:**",
+        "new_str": "**최신 탐방·관계 기획v3:**"
+      },
+      {
+        "old_str": "탐방1슬롯은4일 또는 마지막3일이며,여유1당10타일을 이동하고 캠핑은 고정시간을 써 최대여유를 회복한다.",
+        "new_str": "탐방1슬롯은4일96시간 또는 마지막3일72시간이다. 기본100타일/24시간·전투1시간·수색0시간·시간종료자동귀환을 사용한다. 의뢰품은 이동중 랜덤위치의 팝업으로 자동습득하므로 아래의 별도수색행동·수색시간 표현을 대체한다. 현재여유는 조우시 반올림하고 적기세는 최대여유M+k다. 캠핑은 고정시간을 써 최대여유를 회복하며6시간을 초기 권고한다."
+      },
+      {
+        "old_str": "친밀도 활동별 단가는v2의 계산 제안이며 최종 확정값이 아니다.",
+        "new_str": "친밀도 활동별 단가는 여전히 계산 제안이며 최종 확정값이 아니다. 회차내상자1회개봉은 사용자채택사항이고,캠핑6시간과완만한속도성장식은v3의 계산권고다."
+      }
+    ]
+  },
+  "note": "The whole native-mention pointer replacements in notion_updates.json were rejected without applying. They were completed with smaller text edits saved here. All requested page changes were fetched and verified.",
+  "math_verification": "passed: exact rational-time feasibility, segment capacity and reserve checks; independent distance-by-distance minimum-camp enumeration for fixed and alpha0.015 models",
+  "status": "100tile/24h baseline and user2-5 reflected;camp6h and Vday=100+1.5(M-10) remain recommendations. No1000tile cap. Tables omit battle damage and rounding-induced resource gains.",
+  "unity_changes": false
+}

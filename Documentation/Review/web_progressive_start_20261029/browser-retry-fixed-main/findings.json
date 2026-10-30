@@ -1,0 +1,82 @@
+{
+  "status": "NORMAL_FLOW_AND_CONTINUE_PASS",
+  "package": "D:/CodexData/temp/UDT3-Sites-Web-20261019/PackageProgressiveRetry_20261029",
+  "manifestVersion": "d7c0e0e33fe116e30b968bbb",
+  "browserAndOwnedServerClosed": true,
+  "gameStateInjected": false,
+  "ownerProfileUsed": false,
+  "strictAutoplay": true,
+  "normalChecks": [
+    "Cold preparation began without user activation, with Start disabled and Unity canvas visually/input hidden.",
+    "Ready loaded base plus prologue only. LIFE was not requested before actual Start.",
+    "Actual Start reused the prepared Unity instance and resumed native Unity audio, separately observed from the host-unlock context.",
+    "Native Korean name input accepted a test name;37 prologue pages advanced through normal held pointer events.",
+    "Home, world map confirmation, chief choices, guided visit/training registration, solo rests and plan execution rendered normally.",
+    "Huram portrait/dialogue and the completed visit result illustration, affinity0 to4 and Next button rendered.",
+    "Browser reload, title Continue and actual automatic-save selection restored the same completed Huram result.",
+    "A further reload using short repeated normal clicks accepted the menu/save selection promptly and restored the result again without the previous FindTransform warning."
+  ],
+  "screenshots": {
+    "preparedWithoutInput": "01-prepared-no-input.png",
+    "titleAfterStart": "02-after-start.png",
+    "home": "09-home-check.png",
+    "worldMapConfirmation": "10-actual-map-confirm.png",
+    "calendar": "15-filled-calendar.png",
+    "npcPortrait": "16-huram-portrait.png",
+    "actualVisitResult": "18-visit-result.png",
+    "actualSaveList": "22-actual-save-slots.png",
+    "restoredVisitResult": "23-actual-continue-progress.png",
+    "quickEntryTransition": "26-held-fast-continue-entry.png",
+    "quicklyRestoredResult": "27-held-gate-after-wait.png",
+    "finalRestoredResult": "28-after-life-release.png"
+  },
+  "timingMs": {
+    "coldPointerReleaseToHostPlaying": 55.9,
+    "coldPointerReleaseToFirstVisibleRaf": 1477.2,
+    "coldPointerReleaseToSecondVisibleRaf": 2424.6,
+    "firstWarmPointerReleaseToHostPlaying": 39.1,
+    "firstWarmPointerReleaseToFirstVisibleRaf": 1408.6,
+    "firstWarmPointerReleaseToSecondVisibleRaf": 1836.0,
+    "limit": "The CSS playing transition is not the first rendered frame. Local software WebGL still has approximately1.4..2.4seconds to observed visible animation frames. No zero-time visual-start claim is supported."
+  },
+  "network": {
+    "packagedStartupBytes": 75141493,
+    "coldPreparedEncodedBytesIncludingHostAndHeaders": 75194927,
+    "firstWarmPreparedEncodedBytesIncludingHostAndHeaders": 51510,
+    "prestartLifeRequestsAllNavigations": 0,
+    "extraUnityInstanceCreatedAtStart": false,
+    "note": "Per-navigation counters are authoritative. Whole-session sums include deliberate reloads."
+  },
+  "audio": {
+    "beforeActualStart": "Native Unity context suspended; no document user activation",
+    "afterActualStart": "Same native Unity context running; host-unlock context distinguished separately",
+    "diagnosticUserGesture": false,
+    "noGestureAutoplayBypass": false,
+    "limit": "AudioContext state verifies browser activation, not audible-output or clip-quality measurement."
+  },
+  "lateLoadCoverageLimit": {
+    "lifeHoldAttempted": true,
+    "heldRequestCount": 0,
+    "releasedRequestCount": 0,
+    "reason": "Warm Unity cache bypassed the LIFE HTTP request.",
+    "claim": "Normal and promptly accepted Continue restore passed. A deliberately held LIFE gate was not proven in this warm context; the separate fresh503/Retry experiment must cover the actual late-load gate."
+  },
+  "baselineClassification": {
+    "coldAndInitialWarmNavigations": "Clean observations before any fault rule; no prestart input or game injection",
+    "wholeContextBaselineEligible": false,
+    "reason": "A LIFE hold rule was later enabled for the final reload. That rule captured no request, but the raw context remains flagged as a fault experiment."
+  },
+  "errors": 0,
+  "bindingWarnings": 0,
+  "harnessFailures": 0,
+  "telemetryAttempts": 0,
+  "consentAndAllowedRemainedFalse": true,
+  "limits": [
+    "C01, combat, ending, other activity types and complete NPC-expression coverage were not played.",
+    "Korean text acceptance was checked through the real native input; OS IME composition keystrokes were not automated.",
+    "Headline screenshot names from early attempts may describe intended targets; the evidence mapping above identifies actual verified screens.",
+    "Only one software WebGL browser context ran at a time in this corrected-package verification."
+  ],
+  "rawReceipt": "browser-verification.json",
+  "separateRequiredGateVerification": "../browser-retry-fixed-fault/findings.json"
+}

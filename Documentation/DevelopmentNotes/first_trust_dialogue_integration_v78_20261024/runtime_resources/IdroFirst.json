@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_IDRO_TRUST_01",
+  "npcId": "NPC_CHIEF",
+  "handoverSceneId": "DLG_CHIEF_TRUST_01_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "이드로",
+          "text": "길 표지를 바로 세워도, 바람이 불면 또 돌아가더구나."
+        },
+        {
+          "speaker": "이드로",
+          "text": "남쪽 초장에서 질긴 풀줄기 세 묶음만 가져다줄래? 표지를 다시 묶어야겠어."
+        },
+        {
+          "speaker": "이드로",
+          "text": "묶는 일은 여기서 맡을 테니, 재료를 부탁하마."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "남쪽 초장 · 질긴 풀줄기 3묶음"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n질긴 풀줄기 3묶음이 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n질긴 풀줄기 3묶음"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "부탁하신 풀줄기 세 묶음이에요."
+        },
+        {
+          "speaker": "이드로",
+          "text": "그래. 여기 놓아주면 돼."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "이드로가 받은 풀줄기를 공용 작업 준비물 위에 얹는다."
+        },
+        {
+          "speaker": "이드로",
+          "text": "네가 재료를 구해줬으니, 나머지는 내가 챙기마. 고맙다."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "표지가 바람에 풀리지 않게",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v77",
+    "approvedSourceSha256": "88718c347e9c2420bdcfb0348b1ba2aee538829185441b451376ef9bb4c6ab90",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\first_trust_dialogue_integration_v78_20261024\\approved_first12.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

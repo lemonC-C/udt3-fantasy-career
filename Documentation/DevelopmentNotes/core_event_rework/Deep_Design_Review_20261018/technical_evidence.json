@@ -1,0 +1,169 @@
+{
+  "date": "2026-10-18",
+  "scope": "Read-only source feasibility; no Unity run or implementation.",
+  "existing": [
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/PrologueManuscript.cs",
+      "lines": [
+        7,
+        27,
+        28,
+        55
+      ],
+      "supports": "공통 원고에 배경 Sprite 목록과 페이지가 이미 있다.",
+      "limit": "Dedicated clue overlay/journal field is not present in this schema."
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/PrologueScreenView.cs",
+      "lines": [
+        28,
+        46,
+        118,
+        239,
+        242,
+        390
+      ],
+      "supports": "페이지별 배경·하단 대사/중앙 나레이션·NPC 초상·누적 문장·BGM/효과음을 표시한다.",
+      "limit": "portraitOverride is a character slot, suppressed for narration; it is not a general illustration slot."
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/DialogueSequenceManuscript.cs",
+      "lines": [
+        4,
+        17,
+        35
+      ],
+      "supports": "Common editor sequence returns to original dialogue cursor/rules and checks original text connection.",
+      "limit": "Source text edits can invalidate authoring connection; changing presentation must not silently remap branches/rewards."
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/CorePresentationView.cs",
+      "lines": [
+        47,
+        145,
+        490,
+        503
+      ],
+      "supports": "Current core host draws authored page backgrounds and only confirms completed visible final source frame.",
+      "limit": "Image changes and overlay input must preserve completion gate and choice ownership."
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/CorePresentationView.Sequential.cs",
+      "lines": [
+        22,
+        45,
+        92,
+        121
+      ],
+      "supports": "Current C01 sequential view isolates narration/dialogue and detects editor presentation overrides.",
+      "limit": "A new overlay must be added consistently to the authored and grouped views, not only the old standalone C01 review."
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Editor/PrologueManuscriptEditor.cs",
+      "lines": [
+        40,
+        49,
+        78,
+        83
+      ],
+      "supports": "Inspector already exposes custom page background/transition fields; warns resume rereads original line's first page.",
+      "limit": "No promise of exact subpage resume without additional state work."
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Core/DialoguePresentationLine.cs",
+      "lines": [
+        8,
+        12,
+        15
+      ],
+      "supports": "Source displayRole/text are separate from saved identity/evidence.",
+      "limit": "Visual asset cues should remain presentation metadata rather than job/style score operations."
+    }
+  ],
+  "tiers": [
+    {
+      "id": "A",
+      "name": "기존 페이지의 배경을 이용한 자료 확대",
+      "relativeComplexity": "low",
+      "newRuntimeSubsystem": false,
+      "description": "Existing editor can show a letter/ledger/scene diagram as page background; add assets and authored page connections.",
+      "work": [
+        "Define exactly what the player has learned by that line",
+        "Create readable static image with separate text labels",
+        "Assign image/page in common editor; use restrained transition",
+        "Verify branch return, source-text synchronization, narration/portrait rule, save replay"
+      ],
+      "limits": [
+        "Full-background illustration rather than scene+small concurrent clue card",
+        "Defaultdim70%/crop/central text can obstruct documents; actual legibility still needs checking",
+        "Existing line-based resume may reread page sequence"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "재사용하는 공통 증거 표시창",
+      "relativeComplexity": "medium",
+      "recommended": true,
+      "newRuntimeSubsystem": true,
+      "description": "One reusable evidence/detail overlay called from manuscript cues, with optional zoom/reopen after source conversation.",
+      "work": [
+        "Add presentation data:asset/source-line/caption/reveal condition/show-close timing",
+        "Build one shared renderer with readable safe framing and zoom",
+        "Expose inspector fields and missing-asset preview",
+        "Integrate authored and grouped core/visit hosts",
+        "Consume overlay input so close click does not also advance/select",
+        "Derive discovered state from actual conversation completion; preserve one-time effects",
+        "Verify retained dialogue/narration policy, source version, save resume and spoiler gates"
+      ],
+      "limits": [
+        "Viewing a picture is not automatically a new evidence/job/style grant",
+        "Persistent journal requires an additional library/list and discovery conditions; optional transient overlay does not inherently require SaveVersion increase",
+        "Do not reuse NPC portrait slot to imitate a document"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "비교·배치·연결하는 조사 화면",
+      "relativeComplexity": "high",
+      "newRuntimeSubsystem": true,
+      "description": "Player compares ledger rows, independent testimony or task board entries and changes state by selecting/connecting.",
+      "work": [
+        "Define actual evidence dataset and equally available facts first",
+        "Define legal interactions, no-answer states, feedback and alternative valid approaches",
+        "Create board UI/editor/state transitions and scoring boundaries",
+        "Persist interaction state/version or explicitly resume from scene boundary",
+        "Validate each role/method/basic/deep route and old saves",
+        "Prevent guessing clicks from multiplying style/job observations"
+      ],
+      "limits": [
+        "Not just more images; it is a separate gameplay system",
+        "Different C14/C15/C17 boards may share renderer but their evidence/independence/operations rules differ",
+        "Not required to implement for all18core events"
+      ]
+    }
+  ],
+  "recommendedPilot": [
+    {
+      "event": "C01",
+      "asset": "simple sluice/path positional diagram",
+      "purpose": "understand a physical bottleneck with minimal narration",
+      "status": "newproposal_notcanon; nooriginalartgenerated"
+    },
+    {
+      "event": "C08",
+      "asset": "letter body/envelope front-back detail",
+      "purpose": "let everyone read identical approved text without revealing cut actor or implied missing phrase",
+      "status": "newvisualproposal_existingapprovedtext"
+    },
+    {
+      "event": "C11",
+      "asset": "small ledger/name-list comparison with text-rendered rows",
+      "purpose": "prove the smallest evidence display supports actual discovery",
+      "status": "datasetmustbewrittenfirst_REVIEW"
+    }
+  ],
+  "policy": "Narration remains without character/speech overlays. Evidence can use a distinct view mode; dialogue can optionally show one small evidence item if adopted as an explicit presentation extension. No character collage or multitalker panel.",
+  "artAuthoring": "AI can generate parchment/scene texture or non-factual illustration. Exact Korean letters, dates, amounts, arrow labels and clue content should be separately authored and rendered from data; a generated bitmap is not source-of-truth.",
+  "effort": "No day/hour promise: existing image use is content authoring plus checks; shared overlay adds a modest common feature and host/editor/input work; interactive boards add rules/data/persistent state and a branch QA burden.",
+  "limits": "No original artwork, manuscript or Unity files changed."
+}

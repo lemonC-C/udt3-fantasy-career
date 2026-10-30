@@ -1,0 +1,1365 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7476812eb8440f49967841fb3a9ca8e, type: 3}
+  m_Name: ActivityPlanCatalog
+  m_EditorClassIdentifier:
+  modes:
+  - modeId:
+      value: TRAIN_SELF
+    displayName: 개인수련
+  - modeId:
+      value: WORK
+    displayName: 일하기
+  - modeId:
+      value: LEARN
+    displayName: 배우기
+  - modeId:
+      value: VISIT
+    displayName: 방문
+  - modeId:
+      value: REST_HOME
+    displayName: 혼자 쉬기
+  - modeId:
+      value: REST_FRIEND
+    displayName: 친구와 쉬기
+  - modeId:
+      value: EXPLORE
+    displayName: 탐방
+  - modeId:
+      value: REQUEST_WORK
+    displayName: 의뢰·공동작업
+  cards:
+  - activityId:
+      value: ACT_EXPLORE_WEST_PASTURE
+    modeId:
+      value: EXPLORE
+    primaryStatId:
+      value: STAT_STAMINA
+    displayName: "서쪽 초장 탐방"
+    primaryStatLabel: "체력"
+    primaryXp: 4
+    secondaryXpRewards:
+    - statId:
+        value: STAT_OBSERVATION
+      statLabel: "관찰"
+      xp: 12
+    - statId:
+        value: STAT_INTUITION
+      statLabel: "예측"
+      xp: 8
+    familiarityGain: 0
+    effectiveVisitsPerHalfMonth: 0
+    description: "서쪽 초장을 돌아다니며 재료를 찾는다. 이동과 발견은 능력치로 판정하고 적 조우 시 싸움과 도주를 선택한다."
+    requirementKind: 0
+    resultDefinition:
+      rule: 4
+      selectionKey: explore:west:pasture
+      bands:
+      - key: result
+        texts:
+        - "탐방을 마치고 마을로 돌아왔다."
+  - activityId:
+      value: ACT_WORK_HERBALIST_DRY_HERBS
+    modeId:
+      value: WORK
+    primaryStatId:
+      value: STAT_OBSERVATION
+    displayName: "약초 말리기"
+    primaryStatLabel: "관찰"
+    primaryXp: 10
+    familiarityGain: 2
+    ownerNpcId:
+      value: NPC_HERBALIST
+    description: "플레이어가 잎과 줄기를 건조대에 나누어 펼친다."
+    executionDescription: "잎과 줄기를 나누어 펼치고 겹친 곳을 살피며 건조대를 정리한다."
+    requirementKind: 4
+    requiredEvidenceId:
+      value: ACT_VISIT_HERBALIST
+    lockReason: "뵈뵈와 실제 만남 이후 다음 반달부터 가능"
+    unlockHint: "뵈뵈와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: work:herbalist:basic
+      bands:
+      - key: result
+        texts:
+        - "잎과 줄기가 겹치지 않게 펼쳤다. 건조 상태 확인은 뵈뵈에게 맡겼다."
+  - activityId:
+      value: ACT_WORK_TAILOR_MENDING_ASSIST
+    modeId:
+      value: WORK
+    primaryStatId:
+      value: STAT_CRAFT
+    displayName: "수선 보조"
+    primaryStatLabel: "재주"
+    primaryXp: 10
+    familiarityGain: 2
+    ownerNpcId:
+      value: NPC_TAILOR
+    description: "옷과 자루의 기본 수선을 맡아 품삯을 받는다."
+    executionDescription: "옷과 자루의 해진 자리를 살피고 기본 바느질을 돕는다."
+    requirementKind: 4
+    requiredEvidenceId:
+      value: ACT_VISIT_TAILOR
+    lockReason: "다비다와 실제 만남 이후 다음 반달부터 가능"
+    unlockHint: "다비다와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: work:tailor:basic
+      bands:
+      - key: result
+        texts:
+        - "천이 당기는 곳을 먼저 풀고 해진 자리에 새 실을 걸었다."
+        - "안쪽 찢어진 방향을 맞춘 뒤 벌어진 부분을 다시 꿰맸다."
+  - activityId:
+      value: ACT_WORK_STOREKEEPER_DELIVERY_SORT
+    modeId:
+      value: WORK
+    primaryStatId:
+      value: STAT_INTUITION
+    displayName: "배송물자 분류"
+    primaryStatLabel: "예측"
+    primaryXp: 10
+    familiarityGain: 2
+    ownerNpcId:
+      value: NPC_STOREKEEPER
+    description: "출고 물자를 목적지와 시기에 맞춰 나눈다."
+    executionDescription: "목적지와 출고 순서를 확인해 물자를 묶고 놓을 자리를 나눈다."
+    requirementKind: 4
+    requiredEvidenceId:
+      value: ACT_VISIT_STOREKEEPER
+    lockReason: "요안나와 실제 만남 이후 다음 반달부터 가능"
+    unlockHint: "요안나와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: work:storekeeper:basic
+      bands:
+      - key: result
+        texts:
+        - "먼저 나갈 물자를 확인해 통로 가까운 자리부터 채웠다."
+        - "목적지가 같은 묶음을 모으고 출고 순서대로 줄을 맞췄다."
+  - activityId:
+      value: ACT_WORK_MERCHANT_STALL_ASSIST
+    modeId:
+      value: WORK
+    primaryStatId:
+      value: STAT_INTUITION
+    displayName: "가판 정리·판매 보조"
+    primaryStatLabel: "예측"
+    primaryXp: 10
+    familiarityGain: 2
+    ownerNpcId:
+      value: NPC_MERCHANT
+    description: "가판을 정리하고 손님 흐름에 맞춰 판매를 돕는다."
+    executionDescription: "물건을 용도별로 정리하고 손님이 찾는 물건을 꺼내 판매를 돕는다."
+    requirementKind: 4
+    requiredEvidenceId:
+      value: ACT_VISIT_MERCHANT
+    lockReason: "루디아와 실제 만남 이후 다음 반달부터 가능"
+    unlockHint: "루디아와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: work:merchant:basic
+      bands:
+      - key: result
+        texts:
+        - "손님이 자주 찾는 물건을 앞에 두고 가판 사이 통로를 비웠다."
+        - "손님이 찾는 용도를 듣고 알맞은 물건을 꺼내 건넸다."
+  - activityId:
+      value: ACT_WORK_INNKEEPER_ROOM_TABLE_PREP
+    modeId:
+      value: WORK
+    primaryStatId:
+      value: STAT_EMPATHY
+    displayName: "객실·식탁 준비"
+    primaryStatLabel: "공감"
+    primaryXp: 10
+    familiarityGain: 2
+    ownerNpcId:
+      value: NPC_INNKEEPER
+    description: "손님방과 큰 식탁을 준비한다."
+    executionDescription: "손님이 쓸 침구와 물을 준비하고 객실과 식탁 주변을 정돈한다."
+    requirementKind: 4
+    requiredEvidenceId:
+      value: ACT_VISIT_INNKEEPER
+    lockReason: "마르다와 실제 만남 이후 다음 반달부터 가능"
+    unlockHint: "마르다와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: work:innkeeper:basic
+      bands:
+      - key: result
+        texts:
+        - "짐을 내려둘 곳과 식탁 사이를 비우고 자리를 정돈했다."
+        - "늦게 온 손님이 바로 쉴 수 있도록 물과 침구를 준비했다."
+  - activityId:
+      value: ACT_WORK_MUSICIAN_PERFORMANCE_PREP
+    modeId:
+      value: WORK
+    primaryStatId:
+      value: STAT_CREATIVITY
+    displayName: "공연 준비 보조"
+    primaryStatLabel: "창의"
+    primaryXp: 10
+    familiarityGain: 2
+    ownerNpcId:
+      value: NPC_MUSICIAN
+    description: "악기·의자·악보를 정리하고 공연 준비를 돕는다."
+    executionDescription: "연주 순서에 맞춰 악보와 의자를 정리하고 공연 준비를 돕는다."
+    requirementKind: 4
+    requiredEvidenceId:
+      value: ACT_VISIT_MUSICIAN
+    lockReason: "로다와 실제 만남 이후 다음 반달부터 가능"
+    unlockHint: "로다와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: work:musician:basic
+      bands:
+      - key: result
+        texts:
+        - "연주할 순서대로 악보를 놓고 다음 곡에 쓸 자리를 표시했다."
+        - "앞줄 시야가 가리지 않도록 악기와 의자의 위치를 맞췄다."
+  - activityId:
+      value: ACT_WORK_SCRIBE_DOCUMENT_COPY
+    modeId:
+      value: WORK
+    primaryStatId:
+      value: STAT_KNOWLEDGE
+    displayName: "문서 분류·필사 보조"
+    primaryStatLabel: "지식"
+    primaryXp: 10
+    familiarityGain: 2
+    ownerNpcId:
+      value: NPC_SCRIBE
+    description: "문서를 분류하고 단순 필사를 돕는다."
+    executionDescription: "문서를 날짜와 종류별로 나누고 원문을 확인하며 옮겨 적는다."
+    requirementKind: 4
+    requiredEvidenceId:
+      value: ACT_VISIT_SCRIBE
+    lockReason: "바룩와 실제 만남 이후 다음 반달부터 가능"
+    unlockHint: "바룩와 일반 방문 대화를 마치면 다음 반달부터 선택할 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: work:scribe:basic
+      bands:
+      - key: result
+        texts:
+        - "날짜가 섞인 문서를 다시 모아 순서대로 묶었다."
+        - "흐린 글자는 임의로 채우지 않고 원문을 대조할 곳으로 표시했다."
+  - activityId:
+      value: ACT_WORK_BLACKSMITH_COLD_HORSESHOE_SORT
+    modeId:
+      value: WORK
+    primaryStatId:
+      value: STAT_CRAFT
+    displayName: "말굽 고치기 보조"
+    primaryStatLabel: "재주"
+    primaryXp: 10
+    familiarityGain: 2
+    ownerNpcId:
+      value: NPC_BLACKSMITH
+    description: "분리된 차가운 금속 말굽의 마모를 살피고 정리한다. 장착과 최종 판단은 후람이 맡는다."
+    executionDescription: "차갑게 식은 말굽의 닳은 자리를 살펴 분류한다. 재사용 판단과 장착은 후람에게 맡긴다."
+    requirementKind: 4
+    requiredEvidenceId:
+      value: ACT_VISIT_BLACKSMITH
+    lockReason: "후람과 실제 만남 이후 다음 반달부터 가능"
+    unlockHint: "대장간을 방문해 후람과 첫 대화를 마치세요. 기본 보조 업무는 다음 반달 계획부터 선택할 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: HURAM-T1
+      bands:
+      - key: result
+        texts:
+        - "닳은 자리를 표시한 차가운 말굽을 모아 후람에게 넘겼다."
+  - activityId:
+      value: ACT_TRAIN_SELF_STAMINA_BASIC
+    modeId:
+      value: TRAIN_SELF
+    primaryStatId:
+      value: STAT_STAMINA
+    displayName: 맨몸 기초 단련
+    primaryStatLabel: 체력
+    primaryXp: 4
+    secondaryXpRewards:
+    - statId:
+        value: STAT_AGILITY
+      statLabel: "기민"
+      xp: 2
+    - statId:
+        value: STAT_INTUITION
+      statLabel: "예측"
+      xp: 2
+    description: "호흡·자세·지구력을 혼자 반복한다."
+    executionDescription: "맨몸 동작을 반복하며 호흡과 자세를 맞춘다."
+    resultDefinition:
+      rule: 1
+      selectionKey: train:train_body
+      occurrenceUpperBounds: [1, 3, 7]
+      promotionStatThreshold: 24
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "천천히 몸을 움직이며 자세가 흐트러지는 지점을 확인했다."
+      - key: early
+        texts:
+        - "숨을 고르고 동작을 나누어 정해 둔 횟수만큼 반복했다."
+        - "자세가 무너지면 잠시 멈춘 뒤 처음 자세부터 다시 맞췄다."
+      - key: steady
+        texts:
+        - "호흡에 맞춰 몸을 움직이며 동작마다 들어가는 힘을 조절했다."
+        - "동작 사이에 중심을 바로잡고 끝까지 같은 자세를 유지해 봤다."
+      - key: skilled
+        texts:
+        - "힘을 줄 때와 풀 때를 나누어 불필요한 움직임을 줄여 봤다."
+        - "힘든 동작 뒤에도 호흡을 고른 뒤 다음 동작으로 이어 갔다."
+  - activityId:
+      value: ACT_TRAIN_SELF_KNOWLEDGE_BASIC
+    modeId:
+      value: TRAIN_SELF
+    primaryStatId:
+      value: STAT_KNOWLEDGE
+    displayName: "읽고 요약하기"
+    primaryStatLabel: "지식"
+    primaryXp: 4
+    secondaryXpRewards:
+    - statId:
+        value: STAT_OBSERVATION
+      statLabel: "관찰"
+      xp: 2
+    - statId:
+        value: STAT_CREATIVITY
+      statLabel: "창의"
+      xp: 2
+    description: "책의 내용을 읽고 자신의 말로 다시 정리한다."
+    executionDescription: "책을 읽고 핵심과 궁금한 점을 자신의 말로 정리한다."
+    resultDefinition:
+      rule: 1
+      selectionKey: train:train_knowledge
+      occurrenceUpperBounds: [1, 3, 7]
+      promotionStatThreshold: 24
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "이해한 내용과 모르는 내용을 나누어 짧게 적었다."
+      - key: early
+        texts:
+        - "이어지는 문장에서 같은 개념을 찾아 한데 묶어 적었다."
+        - "문장을 자신의 말로 줄여 쓰며 뜻이 불분명한 곳을 표시했다."
+      - key: steady
+        texts:
+        - "여러 항목을 비교하며 공통되는 설명과 예외를 나누었다."
+        - "정리한 내용 옆에 근거가 되는 문장을 찾아 덧붙였다."
+      - key: skilled
+        texts:
+        - "책의 설명을 다른 상황에 적용할 수 있을지 질문을 적어 봤다."
+        - "글의 주장과 근거를 나누고 빠진 설명이 없는지 다시 읽었다."
+    requirementKind: 1
+    requiredEvidenceId:
+      value: BOOK_KNOWLEDGE_PRIMER
+    lockReason: "책 필요 · 《기초 학문 입문서》"
+    unlockHint: "시장상인 방문 대화: 32G / 서기관 Stage 1 이상 방문 대화: 18G"
+  - activityId:
+      value: ACT_TRAIN_SELF_AGILITY_BASIC
+    modeId:
+      value: TRAIN_SELF
+    primaryStatId:
+      value: STAT_AGILITY
+    displayName: 발놀림·균형 연습
+    primaryStatLabel: 기민
+    primaryXp: 4
+    secondaryXpRewards:
+    - statId:
+        value: STAT_CREATIVITY
+      statLabel: "창의"
+      xp: 2
+    - statId:
+        value: STAT_STAMINA
+      statLabel: "체력"
+      xp: 2
+    description: "좁은 선과 낮은 장애물을 이용해 균형과 발놀림을 연습한다."
+    executionDescription: "선을 따라 걷고 낮은 장애물을 넘으며 발놀림과 균형을 익힌다."
+    resultDefinition:
+      rule: 1
+      selectionKey: train:train_agility
+      occurrenceUpperBounds: [1, 3, 7]
+      promotionStatThreshold: 24
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "속도를 늦추고 발을 디딜 위치와 몸의 중심부터 확인했다."
+      - key: early
+        texts:
+        - "낮은 장애물을 넘은 뒤 다음 발을 놓을 자리를 살폈다."
+        - "발이 꼬이는 구간에서는 보폭을 바꾸어 다시 걸어 봤다."
+      - key: steady
+        texts:
+        - "발밑과 앞쪽을 번갈아 보며 다음 걸음을 준비했다."
+        - "방향을 바꿀 때 크게 멈추지 않고 중심을 옮겨 봤다."
+      - key: skilled
+        texts:
+        - "속도를 바꾸어 가며 발과 중심이 함께 움직이도록 연습했다."
+        - "좁은 구간에서는 보폭을 줄이고 필요한 걸음만 이어 갔다."
+  - activityId:
+      value: ACT_TRAIN_SELF_CRAFT_BASIC
+    modeId:
+      value: TRAIN_SELF
+    primaryStatId:
+      value: STAT_CRAFT
+    displayName: 매듭·손기술 연습
+    primaryStatLabel: 재주
+    primaryXp: 4
+    secondaryXpRewards:
+    - statId:
+        value: STAT_OBSERVATION
+      statLabel: "관찰"
+      xp: 2
+    - statId:
+        value: STAT_CREATIVITY
+      statLabel: "창의"
+      xp: 2
+    description: "끈과 낡은 도구로 반복 손연습을 한다."
+    executionDescription: "끈을 묶고 도구를 다루며 손끝의 힘과 움직임을 조절한다."
+    resultDefinition:
+      rule: 1
+      selectionKey: train:train_craft
+      occurrenceUpperBounds: [1, 3, 7]
+      promotionStatThreshold: 24
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "끈을 넘기는 순서를 천천히 따라 하며 매듭 하나를 묶었다."
+      - key: early
+        texts:
+        - "매듭을 당겨 풀리는 부분을 찾고 힘을 나누어 다시 묶었다."
+        - "도구를 너무 세게 쥐지 않고 손끝으로 움직여 봤다."
+      - key: steady
+        texts:
+        - "같은 매듭을 여러 번 묶고 모양과 크기를 나란히 비교했다."
+        - "손에 걸리는 느낌을 살피며 순서가 틀어진 부분을 풀어냈다."
+      - key: skilled
+        texts:
+        - "매듭이 완성되기 전에 어긋난 부분을 찾아 바로잡았다."
+        - "손을 멈추어 확인하는 구간을 정하고 작은 오차를 줄여 봤다."
+  - activityId:
+      value: ACT_TRAIN_SELF_OBSERVATION_BASIC
+    modeId:
+      value: TRAIN_SELF
+    primaryStatId:
+      value: STAT_OBSERVATION
+    displayName: "관찰기록법 따라하기"
+    primaryStatLabel: "관찰"
+    primaryXp: 4
+    secondaryXpRewards:
+    - statId:
+        value: STAT_EMPATHY
+      statLabel: "공감"
+      xp: 2
+    - statId:
+        value: STAT_CREATIVITY
+      statLabel: "창의"
+      xp: 2
+    description: "사물과 풍경을 순서대로 관찰하고 기록한다."
+    executionDescription: "사물과 풍경을 살피고 눈에 보인 사실과 추측을 나누어 적는다."
+    resultDefinition:
+      rule: 1
+      selectionKey: train:train_observe
+      occurrenceUpperBounds: [1, 3, 7]
+      promotionStatThreshold: 24
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "보이는 것과 달라진 것, 아직 모르는 것을 나누어 적었다."
+      - key: early
+        texts:
+        - "같은 곳을 한 번 더 살펴 빠뜨렸던 작은 차이를 표시했다."
+        - "직접 본 내용과 짐작한 내용을 서로 다른 줄에 적었다."
+      - key: steady
+        texts:
+        - "관찰하는 순서를 바꾸어 한쪽만 살피지 않도록 했다."
+        - "달라진 곳의 위치와 시간을 함께 적어 두 기록을 비교했다."
+      - key: skilled
+        texts:
+        - "달라진 부분뿐 아니라 그대로 남은 부분도 기록에 넣었다."
+        - "기록만 다시 읽고 무엇을 더 확인해야 할지 짚어 봤다."
+    requirementKind: 1
+    requiredEvidenceId:
+      value: BOOK_OBSERVATION_METHOD
+    lockReason: "책 필요 · 《관찰 기록법》"
+    unlockHint: "시장상인 방문 대화: 32G / 서기관 Stage 1 이상 방문 대화: 18G"
+  - activityId:
+      value: ACT_TRAIN_SELF_EMPATHY_BASIC
+    modeId:
+      value: TRAIN_SELF
+    primaryStatId:
+      value: STAT_EMPATHY
+    displayName: "대화 되짚어보기"
+    primaryStatLabel: "공감"
+    primaryXp: 4
+    secondaryXpRewards:
+    - statId:
+        value: STAT_OBSERVATION
+      statLabel: "관찰"
+      xp: 2
+    - statId:
+        value: STAT_KNOWLEDGE
+      statLabel: "지식"
+      xp: 2
+    description: "실제로 나눈 대화를 떠올리며 상대가 왜 그렇게 말했는지 정리한다."
+    executionDescription: "나눈 대화를 떠올리며 상대의 말과 자신의 해석을 구분한다."
+    resultDefinition:
+      rule: 1
+      selectionKey: train:train_empathy
+      occurrenceUpperBounds: [1, 3, 7]
+      promotionStatThreshold: 24
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "내가 하려던 말은 잠시 접고 상대의 말과 표정을 떠올렸다."
+      - key: early
+        texts:
+        - "같은 말도 상황이 달라지면 어떻게 들릴지 적어 봤다."
+        - "대화를 되짚으며 묻지 못하고 지나친 질문을 하나 골랐다."
+      - key: steady
+        texts:
+        - "상대가 한 말과 내가 붙인 뜻을 나누어 다시 읽었다."
+        - "무엇을 도울지 정하기 전에 상대가 바란 것이 무엇인지 살폈다."
+      - key: skilled
+        texts:
+        - "서로 다른 두 입장을 나란히 적고 각각의 사정을 짚어 봤다."
+        - "감정을 단정하지 않고 다음에 직접 물어볼 내용을 정리했다."
+    requirementKind: 2
+    requiredEvidenceId:
+      value: TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED
+    lockReason: "대화 경험 필요"
+    unlockHint: "온보딩 이후 일반 생활 대화 1회. 첫 촌장 필수 대화·Core 완료는 제외."
+  - activityId:
+      value: ACT_TRAIN_SELF_CREATIVITY_BASIC
+    modeId:
+      value: TRAIN_SELF
+    primaryStatId:
+      value: STAT_CREATIVITY
+    displayName: "짧은 이야기·도안 만들기"
+    primaryStatLabel: "창의"
+    primaryXp: 4
+    secondaryXpRewards:
+    - statId:
+        value: STAT_INTUITION
+      statLabel: "예측"
+      xp: 2
+    - statId:
+        value: STAT_KNOWLEDGE
+      statLabel: "지식"
+      xp: 2
+    description: "짧은 이야기나 장식 도안을 스스로 만들어본다."
+    executionDescription: "짧은 이야기나 작은 도안을 만들고 다른 표현으로 고쳐 본다."
+    resultDefinition:
+      rule: 1
+      selectionKey: train:train_creative
+      occurrenceUpperBounds: [1, 3, 7]
+      promotionStatThreshold: 24
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "짧은 이야기나 작은 도안 하나를 골라 끝까지 만들어 봤다."
+      - key: early
+        texts:
+        - "처음 떠오른 모양을 바꾸어 두 가지 도안을 나란히 놓았다."
+        - "이야기의 시작과 끝 사이에 어떤 장면이 필요한지 적어 봤다."
+      - key: steady
+        texts:
+        - "서로 다른 두 소재를 한 장면 안에 넣어 이야기를 엮었다."
+        - "쓰임과 분위기를 정한 뒤 어울리는 장식만 골라 넣었다."
+      - key: skilled
+        texts:
+        - "익숙한 표현 하나를 바꾸고 전체 흐름에 어울리는지 살폈다."
+        - "덜어내도 뜻이 통하는 부분을 찾아 이야기와 도안을 다듬었다."
+  - activityId:
+      value: ACT_REST_HOME
+    modeId:
+      value: REST_HOME
+    primaryStatId:
+      value:
+    displayName: 집에서 푹 쉬기
+    primaryStatLabel:
+    primaryXp: 0
+    description: 아무 일도 맡지 않고 충분히 쉰다.
+    resultDefinition:
+      rule: 2
+      selectionKey:
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: [30, 60]
+      bands:
+      - key: low
+        texts:
+        - 아직 크게 지치진 않았지만 다음 일정에 여유를 남기기 위해 일찍 쉬었다.
+      - key: medium
+        texts:
+        - 몸이 무거워지기 시작한 시점에 일정을 비우고 길게 쉬었다.
+      - key: high
+        texts:
+        - 피로가 많이 쌓여 있어, 한동안 아무 일정도 잡지 않고 충분히 잤다.
+  - activityId:
+      value: ACT_VISIT_CHIEF
+    modeId:
+      value: VISIT
+    primaryStatId:
+      value:
+    displayName: "촌장"
+    primaryStatLabel:
+    primaryXp: 0
+    ownerNpcId:
+      value: NPC_CHIEF
+    effectiveVisitsPerHalfMonth: 2
+    description: "마을 광장"
+    resultDefinition:
+      rule: 3
+      selectionKey:
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "“급한 일은 아니면 잠깐 앉게. 요즘 마을 돌아가는 건 어때 보이나?”"
+      - key: repeat
+        texts:
+        - "“지난번 얘기한 뒤 달라진 게 있으면 말해봐. 내가 못 보는 데가 있을 수도 있으니까.”"
+      - key: limited
+        texts:
+        - "“오늘은 벌써 몇 번 봤네. 특별한 일 없으면 다음에 얘기하자. 나도 하던 일을 마저 해야 해서.”"
+  - activityId:
+      value: ACT_VISIT_GUARD
+    modeId:
+      value: VISIT
+    primaryStatId:
+      value:
+    displayName: "마을 경비"
+    primaryStatLabel:
+    primaryXp: 0
+    ownerNpcId:
+      value: NPC_GUARD
+    effectiveVisitsPerHalfMonth: 2
+    description: "경비초소"
+    resultDefinition:
+      rule: 3
+      selectionKey:
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "“순찰 나가기 전이라 오래는 못 있어. 그래도 한두 마디는 괜찮아.”"
+      - key: repeat
+        texts:
+        - "“또 들렀네. 요즘 외곽길에서 신경 쓰이는 건 없어?”"
+      - key: limited
+        texts:
+        - "“오늘은 벌써 몇 번 봤네. 특별한 일 없으면 다음에 얘기하자. 나도 하던 일을 마저 해야 해서.”"
+  - activityId:
+      value: ACT_VISIT_SCRIBE
+    modeId:
+      value: VISIT
+    primaryStatId:
+      value:
+    displayName: "서기관"
+    primaryStatLabel:
+    primaryXp: 0
+    ownerNpcId:
+      value: NPC_SCRIBE
+    effectiveVisitsPerHalfMonth: 2
+    description: "도서관"
+    resultDefinition:
+      rule: 3
+      selectionKey:
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "“열람할 기록이 없어도 찾아오는군. 조용히만 하면 잠깐 이야기해도 좋다.”"
+      - key: repeat
+        texts:
+        - "“또 왔나. 지난번 질문에서 이어지는 게 있으면 먼저 그걸 말해보게.”"
+      - key: limited
+        texts:
+        - "“오늘은 벌써 몇 번 봤네. 특별한 일 없으면 다음에 얘기하자. 나도 하던 일을 마저 해야 해서.”"
+  - activityId:
+      value: ACT_VISIT_STOREKEEPER
+    modeId:
+      value: VISIT
+    primaryStatId:
+      value:
+    displayName: "창고지기"
+    primaryStatLabel:
+    primaryXp: 0
+    ownerNpcId:
+      value: NPC_STOREKEEPER
+    effectiveVisitsPerHalfMonth: 2
+    description: "공동창고"
+    resultDefinition:
+      rule: 3
+      selectionKey:
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "“오늘은 물건 찾으러 온 건 아니지? 장부 덮기 전에 잠깐은 괜찮아.”"
+      - key: repeat
+        texts:
+        - "“이번엔 무슨 얘기야? 출고 시간만 안 놓치면 들을 수 있어.”"
+      - key: limited
+        texts:
+        - "“오늘은 벌써 몇 번 봤네. 특별한 일 없으면 다음에 얘기하자. 나도 하던 일을 마저 해야 해서.”"
+  - activityId:
+      value: ACT_VISIT_MERCHANT
+    modeId:
+      value: VISIT
+    primaryStatId:
+      value:
+    displayName: "시장 상인"
+    primaryStatLabel:
+    primaryXp: 0
+    ownerNpcId:
+      value: NPC_MERCHANT
+    effectiveVisitsPerHalfMonth: 2
+    description: "시장"
+    resultDefinition:
+      rule: 3
+      selectionKey:
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "“살 거 없어도 둘러보는 건 공짜지. 대신 길은 막지 말고.”"
+      - key: repeat
+        texts:
+        - "“또 왔네. 이번엔 물건보다 사람 구경하러 온 얼굴인데?”"
+      - key: limited
+        texts:
+        - "“오늘은 벌써 몇 번 봤네. 특별한 일 없으면 다음에 얘기하자. 나도 하던 일을 마저 해야 해서.”"
+  - activityId:
+      value: ACT_VISIT_HERBALIST
+    modeId:
+      value: VISIT
+    primaryStatId:
+      value:
+    displayName: "약초사"
+    primaryStatLabel:
+    primaryXp: 0
+    ownerNpcId:
+      value: NPC_HERBALIST
+    effectiveVisitsPerHalfMonth: 2
+    description: "약방"
+    resultDefinition:
+      rule: 3
+      selectionKey:
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "“손에 흙 안 묻히고 온 날도 있네. 오늘은 무슨 얘기가 궁금해?”"
+      - key: repeat
+        texts:
+        - "“약초 얘기 아니어도 괜찮아. 요즘 네가 자주 보는 게 뭔지 들어보자.”"
+      - key: limited
+        texts:
+        - "“오늘은 벌써 몇 번 봤네. 특별한 일 없으면 다음에 얘기하자. 나도 하던 일을 마저 해야 해서.”"
+  - activityId:
+      value: ACT_VISIT_INNKEEPER
+    modeId:
+      value: VISIT
+    primaryStatId:
+      value:
+    displayName: "여관주인"
+    primaryStatLabel:
+    primaryXp: 0
+    ownerNpcId:
+      value: NPC_INNKEEPER
+    effectiveVisitsPerHalfMonth: 2
+    description: "여관"
+    resultDefinition:
+      rule: 3
+      selectionKey:
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "“손님 아니어도 물 한 잔은 줄 수 있지. 빈자리 앉아.”"
+      - key: repeat
+        texts:
+        - "“또 왔네. 오늘은 여행자들 얘기 들으러 왔어, 네 얘기 하러 왔어?”"
+      - key: limited
+        texts:
+        - "“오늘은 벌써 몇 번 봤네. 특별한 일 없으면 다음에 얘기하자. 나도 하던 일을 마저 해야 해서.”"
+  - activityId:
+      value: ACT_VISIT_BLACKSMITH
+    modeId:
+      value: VISIT
+    primaryStatId:
+      value:
+    displayName: "대장장이"
+    primaryStatLabel:
+    primaryXp: 0
+    ownerNpcId:
+      value: NPC_BLACKSMITH
+    effectiveVisitsPerHalfMonth: 2
+    description: "대장간"
+    resultDefinition:
+      rule: 3
+      selectionKey:
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "“오늘은 일감 들고 온 얼굴은 아니네. 불 가까이는 조심하고, 할 말 있으면 해.”"
+      - key: repeat
+        texts:
+        - "“또 왔군. 망치 소리 시끄러워도 괜찮으면 옆에서 얘기해.”"
+      - key: limited
+        texts:
+        - "“오늘은 벌써 몇 번 봤네. 특별한 일 없으면 다음에 얘기하자. 나도 하던 일을 마저 해야 해서.”"
+  - activityId:
+      value: ACT_VISIT_TAILOR
+    modeId:
+      value: VISIT
+    primaryStatId:
+      value:
+    displayName: "재봉사"
+    primaryStatLabel:
+    primaryXp: 0
+    ownerNpcId:
+      value: NPC_TAILOR
+    effectiveVisitsPerHalfMonth: 2
+    description: "가죽 공방"
+    resultDefinition:
+      rule: 3
+      selectionKey:
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "“수선할 것 없이 온 건 오랜만이네. 천은 정리하면서 들을 수 있어.”"
+      - key: repeat
+        texts:
+        - "“지난번보다 표정이 좀 다르네. 무슨 일 있었어?”"
+      - key: limited
+        texts:
+        - "“오늘은 벌써 몇 번 봤네. 특별한 일 없으면 다음에 얘기하자. 나도 하던 일을 마저 해야 해서.”"
+  - activityId:
+      value: ACT_VISIT_INSTRUCTOR
+    modeId:
+      value: VISIT
+    primaryStatId:
+      value:
+    displayName: "교관"
+    primaryStatLabel:
+    primaryXp: 0
+    ownerNpcId:
+      value: NPC_INSTRUCTOR
+    effectiveVisitsPerHalfMonth: 2
+    description: "훈련장"
+    resultDefinition:
+      rule: 3
+      selectionKey:
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "“훈련하러 온 게 아니면 벽 쪽에 있어. 끝나고 잠깐 얘기하지.”"
+      - key: repeat
+        texts:
+        - "“또 왔군. 구경만 해도 보이는 게 있으면 말해봐.”"
+      - key: limited
+        texts:
+        - "“오늘은 벌써 몇 번 봤네. 특별한 일 없으면 다음에 얘기하자. 나도 하던 일을 마저 해야 해서.”"
+  - activityId:
+      value: ACT_VISIT_HUNTER
+    modeId:
+      value: VISIT
+    primaryStatId:
+      value:
+    displayName: "사냥꾼"
+    primaryStatLabel:
+    primaryXp: 0
+    ownerNpcId:
+      value: NPC_HUNTER
+    effectiveVisitsPerHalfMonth: 2
+    description: "오두막"
+    resultDefinition:
+      rule: 3
+      selectionKey:
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "“숲 안 들어가고 찾아오는 날도 있네. 무슨 일이지?”"
+      - key: repeat
+        texts:
+        - "“또 왔군. 흔적 얘기 말고도 궁금한 게 있나?”"
+      - key: limited
+        texts:
+        - "“오늘은 벌써 몇 번 봤네. 특별한 일 없으면 다음에 얘기하자. 나도 하던 일을 마저 해야 해서.”"
+  - activityId:
+      value: ACT_VISIT_MUSICIAN
+    modeId:
+      value: VISIT
+    primaryStatId:
+      value:
+    displayName: "악사"
+    primaryStatLabel:
+    primaryXp: 0
+    ownerNpcId:
+      value: NPC_MUSICIAN
+    effectiveVisitsPerHalfMonth: 2
+    description: "광장 무대"
+    resultDefinition:
+      rule: 3
+      selectionKey:
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "“연습 끊긴 김에 잠깐은 괜찮아. 어떤 소리가 요즘 귀에 남아?”"
+      - key: repeat
+        texts:
+        - "“또 왔네. 지난번처럼 듣기만 할래, 이번엔 네 얘기도 할래?”"
+      - key: limited
+        texts:
+        - "“오늘은 벌써 몇 번 봤네. 특별한 일 없으면 다음에 얘기하자. 나도 하던 일을 마저 해야 해서.”"
+  - activityId:
+      value: ACT_VISIT_COACHMAN
+    modeId:
+      value: VISIT
+    primaryStatId:
+      value:
+    displayName: "마부"
+    primaryStatLabel:
+    primaryXp: 0
+    ownerNpcId:
+      value: NPC_COACHMAN
+    effectiveVisitsPerHalfMonth: 2
+    description: "마구간"
+    resultDefinition:
+      rule: 3
+      selectionKey:
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      bands:
+      - key: first
+        texts:
+        - "“수레 안 타도 찾아오네. 말 놀라게만 안 하면 여기 앉아도 돼.”"
+      - key: repeat
+        texts:
+        - "“또 왔어? 길 얘기면 새로 들은 게 하나 있긴 하지.”"
+      - key: limited
+        texts:
+        - "“오늘은 벌써 몇 번 봤네. 특별한 일 없으면 다음에 얘기하자. 나도 하던 일을 마저 해야 해서.”"
+  - activityId:
+      value: ACT_LEARN_HERBALIST_IDENTIFY_HERBS
+    modeId:
+      value: LEARN
+    primaryStatId:
+      value: STAT_OBSERVATION
+    displayName: "약재 판별 배우기"
+    primaryStatLabel: "관찰"
+    primaryXp: 20
+    familiarityGain: 4
+    ownerNpcId:
+      value: NPC_HERBALIST
+    description: "약재의 상태와 보관·사용 기준을 배운다."
+    executionDescription: "약재의 색과 향, 건조 상태를 비교하며 구분하고 보관하는 기준을 배운다."
+    requirementKind: 3
+    requiredRelationStage: 2
+    lockReason: "믿고 맡기는 사이 이상 필요"
+    unlockHint: "약초사와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: "learnResult:약초사"
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      repeatText: "약재를 살피는 기본 순서를 다시 확인했다."
+      bands:
+      - key: result
+        texts:
+        - "비슷한 약재를 색과 향, 건조 상태 순서로 살펴 차이를 적었다."
+        - "보관 조건이 다른 약재를 나누고 같은 선반에 두기 어려운 이유를 짚었다."
+  - activityId:
+      value: ACT_LEARN_BLACKSMITH_FORGE_RING
+    modeId:
+      value: LEARN
+    primaryStatId:
+      value: STAT_CRAFT
+    displayName: "철제 고리 제작 배우기"
+    primaryStatLabel: "재주"
+    primaryXp: 20
+    familiarityGain: 4
+    ownerNpcId:
+      value: NPC_BLACKSMITH
+    description: "금속을 달구고 모양을 잡는 순서를 배운다."
+    executionDescription: "후람의 지도를 받으며 금속을 달구고 고리 모양을 잡는 순서를 익힌다."
+    requirementKind: 3
+    requiredRelationStage: 2
+    lockReason: "믿고 맡기는 사이 이상 필요"
+    unlockHint: "대장장이와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: "learnResult:대장장이"
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      repeatText: "도구를 다루는 자세와 작업 순서를 다시 짚었다."
+      bands:
+      - key: result
+        texts:
+        - "후람이 짚어 준 달군 정도와 각도에 맞춰 고리 모양을 잡아 봤다."
+        - "고리가 틀어진 부분을 살피고 어디부터 고칠지 후람과 확인했다."
+  - activityId:
+      value: ACT_LEARN_TAILOR_MAKE_TRAVEL_BAG
+    modeId:
+      value: LEARN
+    primaryStatId:
+      value: STAT_CREATIVITY
+    displayName: "여행용 가방 제작 배우기"
+    primaryStatLabel: "창의"
+    primaryXp: 20
+    familiarityGain: 4
+    ownerNpcId:
+      value: NPC_TAILOR
+    description: "사용자의 필요에 맞춰 재단·보강하는 법을 배운다."
+    executionDescription: "들고 다닐 짐과 움직임을 생각하며 가방의 모양과 보강할 곳을 정한다."
+    requirementKind: 3
+    requiredRelationStage: 2
+    lockReason: "믿고 맡기는 사이 이상 필요"
+    unlockHint: "재봉사와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: "learnResult:재봉사"
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      repeatText: "가방을 만들 때 살필 기준을 다시 확인했다."
+      bands:
+      - key: result
+        texts:
+        - "가방에 넣을 짐을 정하고 천과 끈이 놓일 자리를 그려 봤다."
+        - "무게가 걸리는 부분을 찾아 보강할 곳과 방법을 다비다와 짚었다."
+  - activityId:
+      value: ACT_LEARN_GUARD_PATROL_ROUTE
+    modeId:
+      value: LEARN
+    primaryStatId:
+      value: STAT_AGILITY
+    displayName: "경계·순찰 동선 배우기"
+    primaryStatLabel: "기민"
+    primaryXp: 20
+    familiarityGain: 4
+    ownerNpcId:
+      value: NPC_GUARD
+    description: "위험을 미리 보고 순찰 경로를 짜는 법을 배운다."
+    executionDescription: "주변을 살피며 걷는 연습을 하고 사각지대와 돌아올 길을 함께 확인한다."
+    requirementKind: 3
+    requiredRelationStage: 2
+    lockReason: "믿고 맡기는 사이 이상 필요"
+    unlockHint: "마을경비와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: "learnResult:마을경비"
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      repeatText: "순찰 중 확인할 지점과 순서를 다시 짚었다."
+      bands:
+      - key: result
+        texts:
+        - "주변을 살피며 경로를 따라 걷고 사각지대와 돌아올 길을 확인했다."
+        - "표식이 가려진 곳에서는 주변을 확인하며 다음 지점까지 걸어 봤다."
+  - activityId:
+      value: ACT_LEARN_STOREKEEPER_LOGISTICS
+    modeId:
+      value: LEARN
+    primaryStatId:
+      value: STAT_INTUITION
+    displayName: "물류·장부 흐름 배우기"
+    primaryStatLabel: "예측"
+    primaryXp: 20
+    familiarityGain: 4
+    ownerNpcId:
+      value: NPC_STOREKEEPER
+    description: "무엇이 언제 어디로 나가야 하는지 읽는 법을 배운다."
+    executionDescription: "장부의 수량과 출고 시각을 대조하며 물자를 둘 자리와 나갈 순서를 정한다."
+    requirementKind: 3
+    requiredRelationStage: 2
+    lockReason: "믿고 맡기는 사이 이상 필요"
+    unlockHint: "창고지기와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: "learnResult:창고지기"
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      repeatText: "출고 목록을 읽는 기본 순서를 다시 확인했다."
+      bands:
+      - key: result
+        texts:
+        - "출고 시각과 목적지, 보관 조건을 비교해 물자를 둘 자리를 정했다."
+        - "같은 물자라도 필요한 때가 다르면 놓을 위치가 달라짐을 확인했다."
+  - activityId:
+      value: ACT_LEARN_COACHMAN_CART_ROUTE
+    modeId:
+      value: LEARN
+    primaryStatId:
+      value: STAT_AGILITY
+    displayName: "수레·길 판단 배우기"
+    primaryStatLabel: "기민"
+    primaryXp: 28
+    secondaryXpRewards:
+    - statId:
+        value: STAT_OBSERVATION
+      statLabel: "관찰"
+      xp: 6
+    - statId:
+        value: STAT_INTUITION
+      statLabel: "예측"
+      xp: 6
+    familiarityGain: 4
+    ownerNpcId:
+      value: NPC_COACHMAN
+    description: "말·수레·길 상태를 함께 보고 판단하는 법을 배운다."
+    executionDescription: "말과 수레, 길 상태를 살피며 짐을 싣고 이동할 때의 판단을 배운다."
+    requirementKind: 5
+    requiredRelationStage: 0
+    requiredTrustStars: 1
+    lockReason: "가이오 신뢰 ★1 필요"
+    unlockHint: "가이오의 첫 신뢰 의뢰 ‘말이 쉴 자리’를 마치면 배울 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: "learnResult:마부"
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      repeatText: "출발 전에 살필 항목을 다시 확인했다."
+      bands:
+      - key: result
+        texts:
+        - "말의 반응과 짐 무게, 바퀴와 노면을 차례로 살피는 연습을 했다."
+        - "두 길의 거리와 흔들림을 비교하며 수레가 지날 길을 가이오와 골랐다."
+  - activityId:
+      value: ACT_LEARN_MERCHANT_TRADE_JUDGMENT
+    modeId:
+      value: LEARN
+    primaryStatId:
+      value: STAT_INTUITION
+    displayName: "가격·교역 판단 배우기"
+    primaryStatLabel: "예측"
+    primaryXp: 20
+    familiarityGain: 4
+    ownerNpcId:
+      value: NPC_MERCHANT
+    description: "가격과 필요, 대체품을 연결하는 법을 배운다."
+    executionDescription: "가격과 손님이 찾는 이유를 비교하고 같은 필요를 채울 물건을 골라 본다."
+    requirementKind: 3
+    requiredRelationStage: 2
+    lockReason: "믿고 맡기는 사이 이상 필요"
+    unlockHint: "시장상인과 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: "learnResult:시장상인"
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      repeatText: "물건과 가격을 비교하는 기준을 다시 짚었다."
+      bands:
+      - key: result
+        texts:
+        - "원가와 판매가를 살피고 손님이 그 물건을 찾는 이유를 함께 비교했다."
+        - "품절된 물건 대신 같은 용도로 쓸 수 있는 다른 물건을 골라 봤다."
+  - activityId:
+      value: ACT_LEARN_INSTRUCTOR_STAMINA_BASIC
+    modeId:
+      value: LEARN
+    primaryStatId:
+      value: STAT_STAMINA
+    displayName: "기초 체력훈련 배우기"
+    primaryStatLabel: "체력"
+    primaryXp: 20
+    familiarityGain: 4
+    ownerNpcId:
+      value: NPC_INSTRUCTOR
+    description: "자세·호흡·반복 훈련을 체계적으로 배운다."
+    executionDescription: "디도의 지도를 받으며 자세와 호흡을 맞추고 자신에게 맞는 반복량을 익힌다."
+    requirementKind: 0
+    requiredRelationStage: 0
+    lockReason: ""
+    unlockHint: ""
+    resultDefinition:
+      rule: 4
+      selectionKey: "learnResult:교관"
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      repeatText: "준비 자세와 호흡을 다시 맞췄다."
+      bands:
+      - key: result
+        texts:
+        - "디도와 자세가 흐트러지는 지점을 살피며 반복 횟수를 정해 봤다."
+        - "쉬는 시간을 두고 다음 동작에서도 자세를 유지할 수 있는지 살폈다."
+  - activityId:
+      value: ACT_LEARN_HUNTER_READ_TRACKS
+    modeId:
+      value: LEARN
+    primaryStatId:
+      value: STAT_OBSERVATION
+    displayName: "흔적 읽기 배우기"
+    primaryStatLabel: "관찰"
+    primaryXp: 20
+    familiarityGain: 4
+    ownerNpcId:
+      value: NPC_HUNTER
+    description: "발자국·부러진 가지·바람 흔적을 읽는 법을 배운다."
+    executionDescription: "발자국과 주변 흔적을 함께 살피며 확인한 사실과 가능한 해석을 나눈다."
+    requirementKind: 3
+    requiredRelationStage: 2
+    lockReason: "믿고 맡기는 사이 이상 필요"
+    unlockHint: "사냥꾼과 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: "learnResult:사냥꾼"
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      repeatText: "흔적을 비교할 때 살필 항목을 다시 짚었다."
+      bands:
+      - key: result
+        texts:
+        - "서로 맞지 않는 흔적을 골라 내고 남은 단서로 가능한 방향을 짚었다."
+        - "발자국의 방향과 간격을 주변 흔적과 함께 비교해 봤다."
+  - activityId:
+      value: ACT_LEARN_INNKEEPER_GUEST_OPERATIONS
+    modeId:
+      value: LEARN
+    primaryStatId:
+      value: STAT_EMPATHY
+    displayName: "손님 응대·운영 배우기"
+    primaryStatLabel: "공감"
+    primaryXp: 20
+    familiarityGain: 4
+    ownerNpcId:
+      value: NPC_INNKEEPER
+    description: "사람 상태와 공간 흐름을 함께 보는 법을 배운다."
+    executionDescription: "손님의 상태와 이동하는 길을 살피며 필요한 물건과 쉴 자리를 준비한다."
+    requirementKind: 3
+    requiredRelationStage: 2
+    lockReason: "믿고 맡기는 사이 이상 필요"
+    unlockHint: "여관주인과 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: "learnResult:여관주인"
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      repeatText: "손님을 맞이하는 기본 준비를 다시 확인했다."
+      bands:
+      - key: result
+        texts:
+        - "손님이 머물 자리를 살피고 물과 짐자리, 이동할 통로를 준비했다."
+        - "손님이 쉬는 데 방해되는 물건을 치우고 머물 자리를 마르다와 정했다."
+  - activityId:
+      value: ACT_LEARN_MUSICIAN_COMPOSE_PERFORMANCE
+    modeId:
+      value: LEARN
+    primaryStatId:
+      value: STAT_CREATIVITY
+    displayName: "연주·이야기 구성 배우기"
+    primaryStatLabel: "창의"
+    primaryXp: 20
+    familiarityGain: 4
+    ownerNpcId:
+      value: NPC_MUSICIAN
+    description: "감정과 이야기 흐름을 음악으로 연결하는 법을 배운다."
+    executionDescription: "곡과 이야기의 순서를 엮고 악기 교체와 쉬는 구간까지 공연을 구성한다."
+    requirementKind: 3
+    requiredRelationStage: 2
+    lockReason: "믿고 맡기는 사이 이상 필요"
+    unlockHint: "악사와 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: "learnResult:악사"
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      repeatText: "곡과 곡을 잇는 기본 순서를 다시 짚었다."
+      bands:
+      - key: result
+        texts:
+        - "앞뒤 곡의 분위기를 비교하며 이어질 순서를 로다와 맞춰 봤다."
+        - "악기 교체와 쉬는 구간을 넣어 공연이 이어지는 흐름을 짜 봤다."
+  - activityId:
+      value: ACT_LEARN_SCRIBE_COMPARE_RECORDS
+    modeId:
+      value: LEARN
+    primaryStatId:
+      value: STAT_KNOWLEDGE
+    displayName: "기록 대조 배우기"
+    primaryStatLabel: "지식"
+    primaryXp: 20
+    familiarityGain: 4
+    ownerNpcId:
+      value: NPC_SCRIBE
+    description: "여러 기록의 시기·출처·내용을 비교하는 법을 배운다."
+    executionDescription: "여러 기록의 작성 시기와 출처를 대조하고 확인되지 않은 부분을 표시한다."
+    requirementKind: 3
+    requiredRelationStage: 2
+    lockReason: "믿고 맡기는 사이 이상 필요"
+    unlockHint: "서기관과 충분히 익숙해지고 실제 신뢰를 쌓아야 배울 수 있어요."
+    resultDefinition:
+      rule: 4
+      selectionKey: "learnResult:서기관"
+      occurrenceUpperBounds: []
+      promotionStatThreshold: 0
+      fatigueThresholds: []
+      repeatText: "기록의 출처와 시기를 살피는 순서를 다시 확인했다."
+      bands:
+      - key: result
+        texts:
+        - "내용이 다른 두 기록의 작성자와 시기, 원출처를 나란히 비교했다."
+        - "읽기 어려운 글자는 추측해 채우지 않고 다시 확인할 부분으로 남겼다."

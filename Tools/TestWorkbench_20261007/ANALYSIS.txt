@@ -1,0 +1,150 @@
+UDT3 Unity 테스트 자료 분석 · 2026-10-07
+현재 프로젝트의 씬/메뉴/데이터/기존 검증 기록을 조사했습니다. 발견한 기존 PASS는 이번에 재실행한 PASS와 구분합니다.
+실행 메뉴 28개 / 기존 전용 씬 21개 / 근거 파일 9328개
+
+1. 최신 통합: Full18
+120반달·480활동·18Core·방법 이후18회 실제 Play 재시작·생활 복귀의 최종 기록 PASS.
+Seed 달력1024개·43292검사·구달력11283검사. 이 수는 현재 저장된 검사 기록입니다.
+Full18 완주는 생활과 코어의 기술 통합이며 전체8모드·관계·기억·전투·엔딩 완성이 아닙니다.
+
+2. 생활 데이터
+{'TRAIN_SELF': 7, 'REST_HOME': 1, 'VISIT': 13, 'LEARN': 12}
+WORK/REST_FRIEND/EXPLORE/REQUEST_WORK 실행카드0. Mode와 비용표의 존재를 콘텐츠 구현으로 계산하지 않습니다.
+
+3. NPC 테스트
+첫 방문/Stage0/자동 선정/업무 도입/부재/책 거래/Stage1을 각각 확인할 수 있습니다.
+Stage1 테스트는 명시적 fixture이며 자연 승급 경로를 검증하지 않습니다.
+상황 fixture는 실제 날씨·업무·참석 상태를 생성한 증거가 아닙니다.
+
+4. 전투
+T01은 독립 예시8카드·7턴·3축·5결과 테스트입니다. 본편 획득/편성/조우/저장/정산은 별도입니다.
+
+5. 원문과 packet
+원문 브라우저는 내용 확인 도구입니다. C03~C05 packet 검수는 해시 고정 JSON을 읽습니다.
+사용자가 편집한 Core asset은 새 작업실의 선택 Core 테스트에서 실행합니다.
+
+6. 편집/테스트 순서
+UDT3 > 테스트 작업실 → 데이터 편집 → Core/생활/달력 자산 선택 → 수정 → 선택 자산 저장 → Play.
+씬 열기 버튼으로 Hierarchy/Inspector/Scene에서 기존 테스트 씬을 직접 편집합니다.
+Play 중 작업실 데이터 편집은 읽기 전용입니다. Stop 후 수정하고 재실행합니다.
+선택 Core 테스트는 Technical/TestWorkbench 전용 슬롯만 사용하고 새 검수 시 이전 슬롯을 백업합니다.
+원문 확인/JSON 자료는 근거 탭에서 외부 편집기로 열 수 있습니다.
+체감 메모는 Tools/TestWorkbench_20261007/review-notes.json에 저장합니다.
+
+7. 검증 범위
+작업실의 현재 데이터 검사는 구조 검사이며 기존 정본 해시 승인/전경로/실기기 QA를 대신하지 않습니다.
+과거 audit 중에는 자산 재생성/Unity 종료를 수행하는 것이 있습니다. 작업실은 이들을 자동 실행하지 않습니다.
+
+전체 실행 메뉴
+[최신 통합] 최신 생활·C01~C18 통합 테스트
+  씬: Assets/_UDT3/Scenes/HalfMonthFull18PlayTest.unity / 저장: life_phase7_full18_owner.json
+  범위: 생활480활동·Core18·저장/재개/복귀. 프롤로그 이후 기술 테스트.
+  소스: Assets/_UDT3/Scripts/Editor/CoreProductionImport.cs
+[NPC/방문] 13 NPC Stage0 통합 테스트 실행
+  씬: Assets/_UDT3/Scenes/Npc13SituationPlayTest.unity / 저장: npc13_stage0_slot0.json
+  범위: 기존 전용 테스트. 자연 본편 진행과 별도 검수 범위를 구분합니다.
+  소스: Assets/_UDT3/Scripts/Editor/Npc13SituationPlayTestMenu.cs
+[NPC/방문] 13 NPC 대화 자동 선정 테스트 실행
+  씬: Assets/_UDT3/Scenes/Npc13AutomaticPlayTest.unity / 저장: npc13_auto_slot0.json
+  범위: 기존 전용 테스트. 자연 본편 진행과 별도 검수 범위를 구분합니다.
+  소스: Assets/_UDT3/Scripts/Editor/Npc13AutomaticPlayTestMenu.cs
+[NPC/방문] 13 NPC 첫 일반 방문 테스트 실행
+  씬: Assets/_UDT3/Scenes/NpcFirstVisitPlayTest.unity / 저장: npc_first_visit_slot0.json
+  범위: 기존 전용 테스트. 자연 본편 진행과 별도 검수 범위를 구분합니다.
+  소스: Assets/_UDT3/Scripts/Editor/NpcFirstVisitPlayTestMenu.cs
+[NPC/방문] NPC 업무 도입 테스트 실행 (첫 방문 활동)
+  씬: Assets/_UDT3/Scenes/NpcVisitWorkPlayTest.unity / 저장: npc_work_slot0.json
+  범위: 기존 전용 테스트. 자연 본편 진행과 별도 검수 범위를 구분합니다.
+  소스: Assets/_UDT3/Scripts/Editor/NpcVisitWorkPlayTestMenu.cs
+[NPC/방문] 가이오 Stage0 재방문 테스트 실행
+  씬: Assets/_UDT3/Scenes/RoutineSituationPlayTest.unity / 저장: routine_situation_slot0.json
+  범위: 기존 전용 테스트. 자연 본편 진행과 별도 검수 범위를 구분합니다.
+  소스: Assets/_UDT3/Scripts/Editor/RoutineSituationPlayTestMenu.cs
+[NPC/방문] 가이오 Stage1 일반 대화 테스트 실행 (별도 관계 설정)
+  씬: Assets/_UDT3/Scenes/Stage1RoutinePlayTest.unity / 저장: stage1_routine_slot0.json
+  범위: 별도 관계/상황 fixture. 자연적인 Stage 승급 완료를 뜻하지 않습니다.
+  소스: Assets/_UDT3/Scripts/Editor/Stage1RoutinePlayTestMenu.cs
+[NPC/방문] 가이오 Stage1 짧은 방문 테스트 실행 (별도 상황 설정)
+  씬: Assets/_UDT3/Scenes/Stage1MicroPlayTest.unity / 저장: stage1_micro_slot0.json
+  범위: 별도 관계/상황 fixture. 자연적인 Stage 승급 완료를 뜻하지 않습니다.
+  소스: Assets/_UDT3/Scripts/Editor/Stage1MicroPlayTestMenu.cs
+[NPC/방문] 가이오 Stage1 첫 선택 기억 테스트 실행 (별도 저장)
+  씬: Assets/_UDT3/Scenes/Stage1MemoryPlayTest.unity / 저장: stage1_memory_slot0.json
+  범위: 별도 관계/상황 fixture. 자연적인 Stage 승급 완료를 뜻하지 않습니다.
+  소스: Assets/_UDT3/Scripts/Editor/Stage1MemoryPlayTestMenu.cs
+[NPC/방문] 가이오 Stage1 첫 인사 테스트 실행 (최초 1회)
+  씬: Assets/_UDT3/Scenes/Stage1EntryPlayTest.unity / 저장: stage1_entry_slot0.json
+  범위: 별도 관계/상황 fixture. 자연적인 Stage 승급 완료를 뜻하지 않습니다.
+  소스: Assets/_UDT3/Scripts/Editor/Stage1EntryPlayTestMenu.cs
+[NPC/방문] 가이오 첫 방문 테스트 실행
+  씬: Assets/_UDT3/Scenes/GaiusFirstVisitPlayTest.unity / 저장: gaius_first_visit_slot0.json
+  범위: 가이오 첫 일반 방문·생활 복귀·별도 저장 검수.
+  소스: Assets/_UDT3/Scripts/Editor/HalfMonthPlanPlayTestMenu.cs
+[NPC/방문] 방문 책 구입·수련 해금 테스트 (별도 저장·240G)
+  씬: Assets/_UDT3/Scenes/VisitPurchasePlayTest.unity / 저장: visit_purchase_slot0.json
+  범위: 별도240G fixture·방문 거래·수련 해금·중복 정산/재개.
+  소스: Assets/_UDT3/Scripts/Editor/VisitPurchasePlayTestMenu.cs
+[NPC/방문] 방문 헛걸음 테스트 실행 (첫 활동 부재)
+  씬: Assets/_UDT3/Scenes/NpcVisitAbsencePlayTest.unity / 저장: npc_absence_slot0.json
+  범위: 기존 전용 테스트. 자연 본편 진행과 별도 검수 범위를 구분합니다.
+  소스: Assets/_UDT3/Scripts/Editor/NpcVisitAbsencePlayTestMenu.cs
+[고정 Packet 검수] C03 정본/4책임 새 검수
+  씬: Play 시 동적 생성 / 저장: 실행 소스에서 확인
+  범위: Tools의 고정 JSON packet을 읽습니다. .asset 편집 결과는 이 메뉴에 반영되지 않습니다. 데이터 탭의 선택 Core 테스트를 사용하세요.
+  소스: Assets/_UDT3/Scripts/Editor/C03CandidateRehearsalMenu.cs
+[고정 Packet 검수] C03 정본/직전 검수 이어하기
+  씬: Play 시 동적 생성 / 저장: 실행 소스에서 확인
+  범위: Tools의 고정 JSON packet을 읽습니다. .asset 편집 결과는 이 메뉴에 반영되지 않습니다. 데이터 탭의 선택 Core 테스트를 사용하세요.
+  소스: Assets/_UDT3/Scripts/Editor/C03CandidateRehearsalMenu.cs
+[고정 Packet 검수] C04 정본/4책임 새 검수
+  씬: Play 시 동적 생성 / 저장: 실행 소스에서 확인
+  범위: Tools의 고정 JSON packet을 읽습니다. .asset 편집 결과는 이 메뉴에 반영되지 않습니다. 데이터 탭의 선택 Core 테스트를 사용하세요.
+  소스: Assets/_UDT3/Scripts/Editor/C04CandidateRehearsalMenu.cs
+[고정 Packet 검수] C04 정본/직전 검수 이어하기
+  씬: Play 시 동적 생성 / 저장: 실행 소스에서 확인
+  범위: Tools의 고정 JSON packet을 읽습니다. .asset 편집 결과는 이 메뉴에 반영되지 않습니다. 데이터 탭의 선택 Core 테스트를 사용하세요.
+  소스: Assets/_UDT3/Scripts/Editor/C04CandidateRehearsalMenu.cs
+[고정 Packet 검수] C05 정본/기본 4책임 새 검수
+  씬: Play 시 동적 생성 / 저장: 실행 소스에서 확인
+  범위: Tools의 고정 JSON packet을 읽습니다. .asset 편집 결과는 이 메뉴에 반영되지 않습니다. 데이터 탭의 선택 Core 테스트를 사용하세요.
+  소스: Assets/_UDT3/Scripts/Editor/CoreCandidateRehearsalMenu.cs
+[고정 Packet 검수] C05 정본/수호자 포함 5책임 새 검수
+  씬: Play 시 동적 생성 / 저장: 실행 소스에서 확인
+  범위: Tools의 고정 JSON packet을 읽습니다. .asset 편집 결과는 이 메뉴에 반영되지 않습니다. 데이터 탭의 선택 Core 테스트를 사용하세요.
+  소스: Assets/_UDT3/Scripts/Editor/CoreCandidateRehearsalMenu.cs
+[고정 Packet 검수] C05 정본/직전 검수 이어하기
+  씬: Play 시 동적 생성 / 저장: 실행 소스에서 확인
+  범위: Tools의 고정 JSON packet을 읽습니다. .asset 편집 결과는 이 메뉴에 반영되지 않습니다. 데이터 탭의 선택 Core 테스트를 사용하세요.
+  소스: Assets/_UDT3/Scripts/Editor/CoreCandidateRehearsalMenu.cs
+[독립 전투] 기억 전투 T01 테스트 (독립·저장 없음)
+  씬: Assets/_UDT3/Scenes/MemoryCombatPlayTest.unity / 저장: 저장 없음
+  범위: 예시8카드·7턴·5결과. 생활 획득/전투 저장/보상 미연결.
+  소스: Assets/_UDT3/Scripts/Editor/MemoryCombatPlayTestMenu.cs
+[부분 통합] 최신 C01 C02 통합 테스트
+  씬: Assets/_UDT3/Scenes/CorePhase7PlayTest.unity / 저장: core_phase7_owner.json
+  범위: 생활 없는 C01/C02 정본 검수.
+  소스: Assets/_UDT3/Scripts/Editor/CoreProductionImport.cs
+[부분 통합] 최신 생활·C01 C02 통합 테스트
+  씬: Assets/_UDT3/Scenes/HalfMonthPhase7SeedPlayTest.unity / 저장: life_phase7_seed_owner.json
+  범위: C01/C02 여름 Seed 달력. 전체18Core 검수와 구분.
+  소스: Assets/_UDT3/Scripts/Editor/CoreProductionImport.cs
+[부분 통합] 최신 생활·C01 통합 테스트
+  씬: Assets/_UDT3/Scenes/HalfMonthPhase7PlayTest.unity / 저장: life_phase7_owner.json
+  범위: 이전 C01 생활 연결 기준선.
+  소스: Assets/_UDT3/Scripts/Editor/CoreProductionImport.cs
+[생활/시간] 반달 활동 계획 테스트 실행
+  씬: Assets/_UDT3/Scenes/HalfMonthPlanPlayTest.unity / 저장: 실행 소스에서 확인
+  범위: 기존 전용 테스트. 자연 본편 진행과 별도 검수 범위를 구분합니다.
+  소스: Assets/_UDT3/Scripts/Editor/HalfMonthPlanPlayTestMenu.cs
+[생활/시간] 시간 흐름 테스트 실행
+  씬: Assets/_UDT3/Scenes/CalendarPlayTest.unity / 저장: 실행 소스에서 확인
+  범위: 기존 전용 테스트. 자연 본편 진행과 별도 검수 범위를 구분합니다.
+  소스: Assets/_UDT3/Scripts/Editor/LifeCalendarPlayTestMenu.cs
+[원문 확인] 13인 생활대화 승인 원문 확인
+  씬: Assets/_UDT3/Scenes/NpcManuscriptReview.unity / 저장: 실행 소스에서 확인
+  범위: 읽기/원문 검토 도구. 플레이 시스템 완성 검증과 구분.
+  소스: Assets/_UDT3/Scripts/Editor/NpcManuscriptReviewMenu.cs
+[원문 확인] 가이오 전체 대화 원고 검토
+  씬: Assets/_UDT3/Scenes/GaiusDialogueRehearsal.unity / 저장: 저장 없음
+  범위: 읽기/원문 검토 도구. 플레이 시스템 완성 검증과 구분.
+  소스: Assets/_UDT3/Scripts/Editor/HalfMonthPlanPlayTestMenu.cs

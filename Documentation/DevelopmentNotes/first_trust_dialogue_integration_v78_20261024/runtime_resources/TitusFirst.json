@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_TITUS_TRUST_01",
+  "npcId": "NPC_INSTRUCTOR",
+  "handoverSceneId": "DLG_INSTRUCTOR_TRUST_01_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "디도",
+          "text": "발 놓는 자리를 말로만 짚어주니, 움직이고 나면 다시 헷갈리는 모양이야."
+        },
+        {
+          "speaker": "디도",
+          "text": "바닥에 표식을 놓으려고 해. 서쪽 숲길에서 곧은 나뭇가지 네 개만 주워 와."
+        },
+        {
+          "speaker": "디도",
+          "text": "떨어진 가지면 돼. 끝은 여기서 다듬지."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "서쪽 숲길 · 곧은 나뭇가지 4개"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n곧은 나뭇가지 4개가 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n곧은 나뭇가지 4개"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "가지 네 개 가져왔어요."
+        },
+        {
+          "speaker": "디도",
+          "text": "여기 바닥에 나란히 놓아줘."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "디도가 받은 가지의 끝을 손봐 훈련장 바닥에 간격을 두고 놓는다."
+        },
+        {
+          "speaker": "디도",
+          "text": "이제 발이 어디서 벗어났는지 바로 보이겠군."
+        },
+        {
+          "speaker": "디도",
+          "text": "덕분에 같은 자리를 말로만 설명할 일은 줄겠어. 수고했다."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "디도의 기본수업을 새 계획에 넣을 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "연습선을 세울 가지",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v77",
+    "approvedSourceSha256": "88718c347e9c2420bdcfb0348b1ba2aee538829185441b451376ef9bb4c6ab90",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\first_trust_dialogue_integration_v78_20261024\\approved_first12.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

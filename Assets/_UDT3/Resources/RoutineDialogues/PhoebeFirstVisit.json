@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_HERBALIST_FIRST_VISIT",
+  "npcId": "NPC_HERBALIST",
+  "activityId": "ACT_VISIT_HERBALIST",
+  "openingNodeId": "N_HERBALIST_FIRST_VISIT_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": true,
+  "completionGlobalTagId": "TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED",
+  "nodes": [
+    {
+      "nodeId": "N_HERBALIST_FIRST_VISIT_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "문 가까이에 갓 채집해온 풀 몇 다발이 놓여 있다. 뵈뵈가 뿌리에 묻은 마른 흙을 가볍게 털어\n낸다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "어서 와. 발밑 조심해. 오늘 들어온 게 아직 자리를 못 잡았어."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "뵈뵈가 잎 하나를 들어 상태를 보고 넓은 채반에 펼친다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "다친 데가 있어서 왔니, 아니면 그냥 들른 거니?"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_FIRST_VISIT_CHOICE"
+    },
+    {
+      "nodeId": "N_HERBALIST_FIRST_VISIT_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_HERBALIST_FIRST_VISIT_TALK",
+          "text": "“오늘은 이야기하러 왔어요.”",
+          "nextNodeId": "N_HERBALIST_FIRST_VISIT_REPLY_01"
+        },
+        {
+          "choiceId": "CH_HERBALIST_FIRST_VISIT_FRESH_HERBS",
+          "text": "“이 풀들은 방금 가져오신 거예요?”",
+          "nextNodeId": "N_HERBALIST_FIRST_VISIT_REPLY_02"
+        },
+        {
+          "choiceId": "CH_HERBALIST_FIRST_VISIT_LOOK_AROUND",
+          "text": "“구경해도 돼요?”",
+          "nextNodeId": "N_HERBALIST_FIRST_VISIT_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_HERBALIST_FIRST_VISIT_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "오늘은 이야기하러 왔어요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "그럼 이쪽에 앉아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "풀 정리한다고 풀 얘기만 해야 하는 건 아니니까."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_HERBALIST_FIRST_VISIT_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "이 풀들은 방금 가져오신 거예요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "응. 아침에 들어왔어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "흙부터 털고, 상한 잎 골라내고, 그다음에 말릴 걸 나누는 중이야."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_HERBALIST_FIRST_VISIT_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "구경해도 돼요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "좋아."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "아직 이름 모르는 건 손대지 말고, 궁금한 건 물어봐."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_FIRST_VISIT_CLOSE"
+    },
+    {
+      "nodeId": "N_HERBALIST_FIRST_VISIT_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "연출",
+          "text": "뵈뵈가 풀을 한쪽으로 옮겨 사람이 지날 길을 만든다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "아픈 날이 아니어도 와도 돼."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "title": "문턱에 들어온 풀 향",
+    "stableIdApprovalStatus": "OWNER_APPROVED",
+    "contentApprovalStatus": "OWNER_APPROVED_CONTENT_LOCK_20260930",
+    "sourceLabel": "PHOEBE-F",
+    "sourceIndexSha256": "0b7d7e930a20b79b4e33bbdbf5dbdb455c8fb925a1fb094cf29f9a14408d8021",
+    "sourceApprovalPages": [
+      339,
+      602
+    ],
+    "productionEnabled": true,
+    "requiresIndependentPromotionAfterOwnerIdAdoption": false,
+    "presentationLocalSpeakerKeys": [],
+    "localSpeakerKeyContract": "LOCAL:resident is a scene-local presentation role. It is never registered as a global NPC or written to relation, memory, or Save identity. Display speakerLabel only; do not resolve its portrait through the NPC registry.",
+    "requiredContext": "Actual first general conversation after onboarding, Stage 0, NPC present/not urgent, authored setting true. No inferred past history.",
+    "saveVersionChange": false,
+    "stableIdsApprovedOn": "2026-10-03",
+    "ownerStableIdApproval": "120개 ID 채택 승인",
+    "stableIdApprovalLedger": "Tools/NPC13-FIRST-VISIT-STABLE-ID-ADDENDUM.json",
+    "historicalCandidateFile": "Tools/NpcRuntimeConnectionReview_20261003/herbalist-first-visit.CANDIDATE.json",
+    "historicalCandidateSha256": "98d47b8597b90d6681e4a383f71bdd8afe6cb253621c312d943b4b56f46d52da",
+    "sourceConnections": "Tools/NpcRuntimeConnectionReview_20261003/first-visit-connections.json",
+    "runtimeConnectionScope": "First general conversation in the existing post-prologue life host; authored setting and availability remain explicit context inputs."
+  }
+}

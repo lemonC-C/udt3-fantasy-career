@@ -1,0 +1,1005 @@
+{
+  "schemaVersion": "C01_ABILITY_LITERARY_REVIEW_V1",
+  "date": "2026-10-18",
+  "status": "PRESENTATION_COMPARISON_ONLY_NOT_CANON_REVISION",
+  "sources": [
+    {
+      "path": "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/C01_review_draft.json",
+      "sha256": "3027aabb5553a7b6219b74105df4d9ec68a0a763f88bbc3ba394b6dd99dfd09d",
+      "role": "승인 G1 원문·수행·조건·이름·후속 기억의 기준"
+    },
+    {
+      "path": "N:/개인/0게임개발/UDT3/output/core_event_rework/C01_Pacing_20261018/presentation_candidate.json",
+      "sha256": "7e88ff81ac62e7e313124efa3dfaa188fc72e7e153bc9c9f38539bf546238c73",
+      "role": "28개 결과 경로와 화면 묶음의 재사용 기준"
+    }
+  ],
+  "boundaries": {
+    "gameMutation": false,
+    "g1Mutation": false,
+    "pacingMutation": false,
+    "newCanonicalDialogue": false,
+    "parentProgressMarkerPreserved": "27/21",
+    "parentProgressMarkerReinterpreted": false,
+    "abilityDecisionAddsJobEvidence": 0,
+    "abilityDecisionAddsStyleEvidence": 0,
+    "newCostRiskTimeOrPayoutDefined": false,
+    "optionalUseIsNewPrototypeControlSemantics": true,
+    "note": "27/21은 부모 작업의 진행 표기를 그대로 보존한다. 이를 직업·성향·능력 점수로 새 해석하지 않는다."
+  },
+  "recommendation": {
+    "comparison": "자동 숙련 0회 대 조건 충족 시 능력 직접 사용 여부 1회",
+    "optionalDecisionPlacement": "A/B의 방법 수행 그룹 직후, 결과 그룹 진입 전",
+    "placementGroups": [
+      "A_J_ACTION",
+      "A_P_ACTION",
+      "B_J_ACTION",
+      "B_P_ACTION"
+    ],
+    "maxAdditionalDecisionCount": 1,
+    "semantics": "현 원문을 그대로 재사용하는 비교안에서는 추가 책임보다 기존 책임 안의 숙련을 직접 사용할지 고르는 실험으로 명명한다.",
+    "use": "해당 능력으로 가능한 최고 수행 묶음을 한 번 실행한다. 실제 완료 후 그 수준의 원본 결과 그룹만 재생한다.",
+    "skip": "기본 수행으로 마치며 BASE 원본 결과 그룹만 재생한다. 높은 능력 보유 사실을 과거 행동이나 숙련 회상으로 바꾸지 않는다.",
+    "notOffered": "원문에 상위 수행이 없거나 능력 자격을 갖추지 않은 경우 선택 메뉴를 만들지 않는다.",
+    "manuscriptBoundary": "정식 추가 기여로 채택하려면 A_SETUP의 원래 약속과 기본 완료 범위를 원고 담당이 먼저 정리해야 한다."
+  },
+  "criticalFindings": [
+    {
+      "id": "A_PROMISED_GATE_RESTORATION",
+      "severity": "MANUSCRIPT_REQUEST",
+      "evidence": [
+        "/responsibilities/0/scope",
+        "/responsibilities/0/setup/0"
+      ],
+      "fact": "A_SETUP은 수문도 다시 움직이게 하자고 이미 말하고, scope에도 같은 수문의 움직임 회복을 포함한다.",
+      "interpretation": "상위 수문 정렬을 원래 약속 밖의 새로운 기여라고 부르면 현재 안내와 충돌한다. 선택적 사용 여부의 비교는 가능하지만 이를 새 책임 선택이라고 단정할 수 없다.",
+      "prototypeAction": "A_SETUP을 보존하고 선택의 추가 기여 해석이 미확정임을 검토 메타데이터에 표시한다. 새로운 정본 대사는 쓰지 않는다.",
+      "manuscriptRequest": "기본 물길 회복·남은 표시와 숙련의 가지 제거·수문 회복 중 무엇을 처음 약속하는지 정리한다. 기본 완료 뒤 선택적으로 더 맡는 구조인지, 같은 책임의 도구·능력 사용 승인인지 한 의미로 통일한다."
+    },
+    {
+      "id": "DO_NOT_PLAY_BASE_THEN_UPPER",
+      "severity": "BLOCKING_IF_SEQUENCED_WRONGLY",
+      "evidence": [
+        "A_BASE01",
+        "A_BASE02",
+        "A_BASIC01",
+        "A_DEEP01"
+      ],
+      "fact": "A_BASE01은 남은 가지에 표시를 남기며 A_BASE02는 큰 가지를 사람 불러서 보자고 한다. BASIC/DEEP은 그 가지를 지금 제거한다.",
+      "interpretation": "BASE 결과 전체를 먼저 보여 준 뒤 상위 수행을 재생하면 마무리와 인계 약속을 바로 뒤집고 결과 확인도 두 번 읽게 된다.",
+      "prototypeAction": "공통 방법 수행으로 기본 흐름 회복을 보여 준 뒤 선택을 둔다. BASE/BASIC/DEEP 결과는 배타적으로 한 묶음만 재생한다.",
+      "manuscriptRequest": "상위 수행 전에 기본 성과를 확인하는 짧은 공통 연결이 실제로 필요하면 BASE 결과의 인계 문장 전체를 재사용하지 말고 별도 원고 작업으로 요청한다."
+    },
+    {
+      "id": "CAPACITY_IS_NOT_COMPLETION",
+      "severity": "STATE_AND_MEMORY",
+      "evidence": [
+        "/presentation_contract/safe_execution_fallback",
+        "/presentation_contract/stat_snapshot_rule",
+        "/full_scene_routes/*/stat_condition",
+        "/full_scene_routes/*/route_match"
+      ],
+      "fact": "G1은 실제 완료 깊이와 능력 자격을 구분한다. BASE의 원래 stat_condition 상한은 낮은 능력의 정상 경로를 나타내며 고능력의 자발적 건너뛰기를 정의하지 않는다.",
+      "interpretation": "고능력 SKIP에 BASE 표시·기억을 재사용할 수 있지만 BASE의 낮은 stat 상한을 새 비교안의 능력 자격 검사로 사용하면 경로가 사라진다.",
+      "prototypeAction": "capacityDepth, abilityDecision, actualCompletedDepth를 별도로 둔다. 고능력 SKIP의 actualCompletedDepth는 BASE이며 원문 BASE 경로는 결과 템플릿으로만 재사용한다.",
+      "manuscriptRequest": "자발적 사용 생략과 안전 조건 미충족을 다른 사유로 보존한다. 둘을 능력 부족·실패·무책임의 발화로 합치지 않는다."
+    },
+    {
+      "id": "DEEP_NEEDS_ACTUAL_BASIC",
+      "severity": "STAGING",
+      "evidence": [
+        "/presentation_contract/safe_execution_requirements/A_DEEP",
+        "A_DEEP01"
+      ],
+      "fact": "A_DEEP은 A_BASIC 실제 완료가 선행 조건이다. DEEP은 가지 제거·핀 위치 맞춤·한 번의 개폐를 포함한다.",
+      "interpretation": "재주28은 장면 실행을 대신하지 않는다. 직접 사용 한 번으로 최고 묶음을 택해도 내부 수행 순서는 남아야 한다.",
+      "prototypeAction": "한 번의 USE 안에서 가지 제거 뒤 핀 정렬과 개폐를 실행한다. BASIC·DEEP 두 메뉴를 연달아 만들지 않는다. 도중 BASIC만 실제 완료됐다면 그 깊이로 결과·기억을 낮춘다.",
+      "manuscriptRequest": "DEEP 한 번의 원문 장면에서 지렛대·받침 사용과 공동 확인이 충분히 보이는지 연출 담당과 확인한다."
+    },
+    {
+      "id": "B_EXTRA_STONE_IS_SAME_LOCAL_JOB",
+      "severity": "EXPERIENCE_REVIEW",
+      "evidence": [
+        "B_SETUP",
+        "B_BASE01",
+        "B_BASE02",
+        "B_BASIC01",
+        "B_BASIC02"
+      ],
+      "fact": "B의 기본 결과만으로 현재 쓸림과 보행 동선은 해결된다. 상위 수행은 같은 구간 밑에 돌 하나를 더 받치는 것이며 수레 통행을 재개하지 않는다.",
+      "interpretation": "별도 사용 의지는 성립하지만 원문상 추가 효과는 국소 받침이다. 더 넓은 안전 보증이나 새 복구 효과를 붙이면 원문 밖이다.",
+      "prototypeAction": "USE는 돌을 옮긴 행동과 돌이 남는 결과로 구별한다. SKIP도 기존 보행 성과·존중·이름 인지를 유지한다.",
+      "manuscriptRequest": "돌이 실제로 더 받치는 부분을 눈으로 구별하게 한다. 기본 결과를 임시 실패처럼 약화하거나 새 위험·내구 수치를 발명하지 않는다."
+    },
+    {
+      "id": "C_D_HAVE_NO_UPPER_ABILITY_BRANCH",
+      "severity": "SCOPE",
+      "evidence": [
+        "/responsibilities/2/outcomes",
+        "/responsibilities/3/outcomes"
+      ],
+      "fact": "C와 D는 BASE 한 수준뿐이며 stat_condition이 null이다. BASIC/DEEP 능력 수행과 별도 능력 문구가 없다.",
+      "interpretation": "두 역할까지 능력 선택을 맞추려면 새 행동·조건·효과를 써야 한다. 현재 비교안에서 임의로 만들 수 없다.",
+      "prototypeAction": "C/D에는 능력 메뉴를 표시하지 않는다. 기존 완수와 반응·이름·후속 기억을 그대로 유지한다.",
+      "manuscriptRequest": "추후 모든 역할의 육성 보람을 확장하려면 C/D의 실제 문제·기술·달라지는 산물을 별도 설계한다. 이번 시안의 결손을 가짜 선택으로 메우지 않는다."
+    },
+    {
+      "id": "NAME_RECOGNITION_IS_NOT_UPPER_REWARD",
+      "severity": "NAME_AND_DIGNITY",
+      "evidence": [
+        "NAME_K01",
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03",
+        "/route_contract/name_variant_evaluation"
+      ],
+      "fact": "이름 분기는 시작 당시 가이오의 이름 인지 상태로 결정되며 숙련 결과 조건이 아니다.",
+      "interpretation": "사용 거절·능력 부족 때문에 이름 소개나 감사가 사라지면 기본 기여를 무효로 만들고 상위 능력을 관계 보상의 문턱으로 바꾼다.",
+      "prototypeAction": "모든 실제 완료 결과 뒤 원래 KNOWN/ASK 분기를 유지한다. ASK의 소개 후에만 가이오 이름 인지를 갱신하며 다른 NPC의 이름 인지는 바꾸지 않는다.",
+      "manuscriptRequest": "능력 사용을 칭찬하는 새 평가·비난 발화를 붙이지 않는다. 새 이름 보상이나 신뢰 가산은 별도 승인 없이 만들지 않는다."
+    },
+    {
+      "id": "CALLBACK_MATCHES_ACTION_AND_WORLD_CONFIRMATION",
+      "severity": "MEMORY",
+      "evidence": [
+        "/life_returns",
+        "/life_return_name_prefix",
+        "/route_contract/callback_commit",
+        "/route_contract/fallback_limits"
+      ],
+      "fact": "후속 회상은 실제 책임·실제 깊이·후속 정비 또는 도착 확인을 조회한다. 현재 능력 수치가 과거 숙련의 근거는 아니다.",
+      "interpretation": "고능력 SKIP 뒤 상위 회상을 재생하거나 미확인 도착·정비를 확정하면 선택이 무효화된다.",
+      "prototypeAction": "SKIP은 해당 BASE 콜백만 허용한다. USE도 실제 완료한 깊이의 콜백만 허용한다. referenced_world_followup_confirmed가 없으면 원래 _F 문구를 사용한다.",
+      "manuscriptRequest": "비교안에 기억 미리보기를 붙일 경우 실제 후속 만남을 실행·소비한 것으로 쓰지 않는다. 실제 생활 만남·소모 조건은 유지한다."
+    }
+  ],
+  "roleCases": [
+    {
+      "responsibility": "A",
+      "setupBeatIds": [
+        "A_SETUP"
+      ],
+      "availableDepths": [
+        "BASE",
+        "BASIC",
+        "DEEP"
+      ],
+      "cases": [
+        {
+          "capacityDepth": "BASE",
+          "abilityDecision": "NOT_OFFERED",
+          "actualCompletedDepth": "BASE",
+          "resultGroupId": "A_RESULT_BASE",
+          "resultBeatIds": [
+            "A_BASE01",
+            "A_BASE02"
+          ],
+          "callbackId": "CB_C01_A_BASE",
+          "sourceStatCondition": {
+            "stat": "CRAFT",
+            "min": null,
+            "max_exclusive": 16
+          },
+          "callbackConfirmedBeatIds": [
+            "CB_A_BASE_01"
+          ],
+          "callbackUnconfirmedBeatId": "CB_A_BASE_F",
+          "callbackAdditionalRequirements": [
+            "C01_COMPLETED",
+            "C01_CALLBACK_NOT_CONSUMED",
+            "saved_actual_role_depth_matches",
+            "referenced_world_followup_confirmed"
+          ]
+        },
+        {
+          "capacityDepth": "BASIC",
+          "sourceCapacityCondition": {
+            "stat": "CRAFT",
+            "min": 16,
+            "max_exclusive": 28
+          },
+          "abilityDecision": "USE",
+          "actualCompletedDepth": "BASIC",
+          "resultGroupId": "A_RESULT_BASIC",
+          "resultBeatIds": [
+            "A_BASIC01",
+            "A_BASIC02"
+          ],
+          "actualActions": [
+            "CLEAR_LOOSE_TWIGS",
+            "CLEAR_SMALL_STONES",
+            "RESTORE_BASIC_WATER_FLOW",
+            "REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT"
+          ],
+          "callbackId": "CB_C01_A_BASIC",
+          "upperActionsMustNotBeCredited": [],
+          "sourceBaseConditionIsNotSkipEligibility": false,
+          "callbackConfirmedBeatIds": [
+            "CB_A_BASIC_01"
+          ],
+          "callbackUnconfirmedBeatId": "CB_A_BASIC_F",
+          "callbackAdditionalRequirements": [
+            "C01_COMPLETED",
+            "C01_CALLBACK_NOT_CONSUMED",
+            "saved_actual_role_depth_matches",
+            "referenced_world_followup_confirmed"
+          ]
+        },
+        {
+          "capacityDepth": "BASIC",
+          "sourceCapacityCondition": {
+            "stat": "CRAFT",
+            "min": 16,
+            "max_exclusive": 28
+          },
+          "abilityDecision": "SKIP",
+          "actualCompletedDepth": "BASE",
+          "resultGroupId": "A_RESULT_BASE",
+          "resultBeatIds": [
+            "A_BASE01",
+            "A_BASE02"
+          ],
+          "actualActions": [
+            "CLEAR_LOOSE_TWIGS",
+            "CLEAR_SMALL_STONES",
+            "RESTORE_BASIC_WATER_FLOW",
+            "MARK_REMAINING_HEAVY_BRANCH"
+          ],
+          "callbackId": "CB_C01_A_BASE",
+          "upperActionsMustNotBeCredited": [
+            "REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT"
+          ],
+          "sourceBaseConditionIsNotSkipEligibility": true,
+          "callbackConfirmedBeatIds": [
+            "CB_A_BASE_01"
+          ],
+          "callbackUnconfirmedBeatId": "CB_A_BASE_F",
+          "callbackAdditionalRequirements": [
+            "C01_COMPLETED",
+            "C01_CALLBACK_NOT_CONSUMED",
+            "saved_actual_role_depth_matches",
+            "referenced_world_followup_confirmed"
+          ]
+        },
+        {
+          "capacityDepth": "DEEP",
+          "sourceCapacityCondition": {
+            "stat": "CRAFT",
+            "min": 28,
+            "max_exclusive": null
+          },
+          "abilityDecision": "USE",
+          "actualCompletedDepth": "DEEP",
+          "resultGroupId": "A_RESULT_DEEP",
+          "resultBeatIds": [
+            "A_DEEP01",
+            "A_DEEP02"
+          ],
+          "actualActions": [
+            "CLEAR_LOOSE_TWIGS",
+            "CLEAR_SMALL_STONES",
+            "RESTORE_BASIC_WATER_FLOW",
+            "REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT",
+            "ALIGN_EXISTING_GATE_PIN_GUIDE",
+            "TEST_ONE_GATE_OPEN_CLOSE"
+          ],
+          "callbackId": "CB_C01_A_DEEP",
+          "upperActionsMustNotBeCredited": [],
+          "sourceBaseConditionIsNotSkipEligibility": false,
+          "callbackConfirmedBeatIds": [
+            "CB_A_DEEP_01"
+          ],
+          "callbackUnconfirmedBeatId": "CB_A_DEEP_F",
+          "callbackAdditionalRequirements": [
+            "C01_COMPLETED",
+            "C01_CALLBACK_NOT_CONSUMED",
+            "saved_actual_role_depth_matches",
+            "referenced_world_followup_confirmed"
+          ]
+        },
+        {
+          "capacityDepth": "DEEP",
+          "sourceCapacityCondition": {
+            "stat": "CRAFT",
+            "min": 28,
+            "max_exclusive": null
+          },
+          "abilityDecision": "SKIP",
+          "actualCompletedDepth": "BASE",
+          "resultGroupId": "A_RESULT_BASE",
+          "resultBeatIds": [
+            "A_BASE01",
+            "A_BASE02"
+          ],
+          "actualActions": [
+            "CLEAR_LOOSE_TWIGS",
+            "CLEAR_SMALL_STONES",
+            "RESTORE_BASIC_WATER_FLOW",
+            "MARK_REMAINING_HEAVY_BRANCH"
+          ],
+          "callbackId": "CB_C01_A_BASE",
+          "upperActionsMustNotBeCredited": [
+            "REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT",
+            "ALIGN_EXISTING_GATE_PIN_GUIDE",
+            "TEST_ONE_GATE_OPEN_CLOSE"
+          ],
+          "sourceBaseConditionIsNotSkipEligibility": true,
+          "callbackConfirmedBeatIds": [
+            "CB_A_BASE_01"
+          ],
+          "callbackUnconfirmedBeatId": "CB_A_BASE_F",
+          "callbackAdditionalRequirements": [
+            "C01_COMPLETED",
+            "C01_CALLBACK_NOT_CONSUMED",
+            "saved_actual_role_depth_matches",
+            "referenced_world_followup_confirmed"
+          ]
+        }
+      ],
+      "upperMenuCount": 1,
+      "newCanonNeededForUpperBranches": false
+    },
+    {
+      "responsibility": "B",
+      "setupBeatIds": [
+        "B_SETUP"
+      ],
+      "availableDepths": [
+        "BASE",
+        "BASIC"
+      ],
+      "cases": [
+        {
+          "capacityDepth": "BASE",
+          "abilityDecision": "NOT_OFFERED",
+          "actualCompletedDepth": "BASE",
+          "resultGroupId": "B_RESULT_BASE",
+          "resultBeatIds": [
+            "B_BASE01",
+            "B_BASE02"
+          ],
+          "callbackId": "CB_C01_B_BASE",
+          "sourceStatCondition": {
+            "stat": "STAMINA",
+            "min": null,
+            "max_exclusive": 16
+          },
+          "callbackConfirmedBeatIds": [
+            "CB_B_BASE_01"
+          ],
+          "callbackUnconfirmedBeatId": "CB_B_BASE_F",
+          "callbackAdditionalRequirements": [
+            "C01_COMPLETED",
+            "C01_CALLBACK_NOT_CONSUMED",
+            "saved_actual_role_depth_matches",
+            "referenced_world_followup_confirmed"
+          ]
+        },
+        {
+          "capacityDepth": "BASIC",
+          "sourceCapacityCondition": {
+            "stat": "STAMINA",
+            "min": 16,
+            "max_exclusive": null
+          },
+          "abilityDecision": "USE",
+          "actualCompletedDepth": "BASIC",
+          "resultGroupId": "B_RESULT_BASIC",
+          "resultBeatIds": [
+            "B_BASIC01",
+            "B_BASIC02"
+          ],
+          "actualActions": [
+            "TEMPORARY_SMALL_SUPPORTS",
+            "MARK_NO_STEP_RANGE",
+            "PRESERVE_INSIDE_FOOT_ROUTE",
+            "MOVE_LARGE_SUPPORT_STONE_TO_LOCAL_BASE"
+          ],
+          "callbackId": "CB_C01_B_BASIC",
+          "upperActionsMustNotBeCredited": [],
+          "sourceBaseConditionIsNotSkipEligibility": false,
+          "callbackConfirmedBeatIds": [
+            "CB_B_BASIC_01"
+          ],
+          "callbackUnconfirmedBeatId": "CB_B_BASIC_F",
+          "callbackAdditionalRequirements": [
+            "C01_COMPLETED",
+            "C01_CALLBACK_NOT_CONSUMED",
+            "saved_actual_role_depth_matches",
+            "referenced_world_followup_confirmed"
+          ]
+        },
+        {
+          "capacityDepth": "BASIC",
+          "sourceCapacityCondition": {
+            "stat": "STAMINA",
+            "min": 16,
+            "max_exclusive": null
+          },
+          "abilityDecision": "SKIP",
+          "actualCompletedDepth": "BASE",
+          "resultGroupId": "B_RESULT_BASE",
+          "resultBeatIds": [
+            "B_BASE01",
+            "B_BASE02"
+          ],
+          "actualActions": [
+            "TEMPORARY_SMALL_SUPPORTS",
+            "MARK_NO_STEP_RANGE",
+            "PRESERVE_INSIDE_FOOT_ROUTE"
+          ],
+          "callbackId": "CB_C01_B_BASE",
+          "upperActionsMustNotBeCredited": [
+            "MOVE_LARGE_SUPPORT_STONE_TO_LOCAL_BASE"
+          ],
+          "sourceBaseConditionIsNotSkipEligibility": true,
+          "callbackConfirmedBeatIds": [
+            "CB_B_BASE_01"
+          ],
+          "callbackUnconfirmedBeatId": "CB_B_BASE_F",
+          "callbackAdditionalRequirements": [
+            "C01_COMPLETED",
+            "C01_CALLBACK_NOT_CONSUMED",
+            "saved_actual_role_depth_matches",
+            "referenced_world_followup_confirmed"
+          ]
+        }
+      ],
+      "upperMenuCount": 1,
+      "newCanonNeededForUpperBranches": false
+    },
+    {
+      "responsibility": "C",
+      "setupBeatIds": [
+        "C_SETUP"
+      ],
+      "availableDepths": [
+        "BASE"
+      ],
+      "cases": [
+        {
+          "capacityDepth": "BASE",
+          "abilityDecision": "NOT_OFFERED",
+          "actualCompletedDepth": "BASE",
+          "resultGroupId": "C_RESULT_BASE",
+          "resultBeatIds": [
+            "C_BASE01",
+            "C_BASE02"
+          ],
+          "callbackId": "CB_C01_C_BASE",
+          "sourceStatCondition": null,
+          "callbackConfirmedBeatIds": [
+            "CB_C_BASE_01"
+          ],
+          "callbackUnconfirmedBeatId": "CB_C_BASE_F",
+          "callbackAdditionalRequirements": [
+            "C01_COMPLETED",
+            "C01_CALLBACK_NOT_CONSUMED",
+            "saved_actual_role_depth_matches",
+            "referenced_world_followup_confirmed"
+          ]
+        }
+      ],
+      "upperMenuCount": 0,
+      "newCanonNeededForUpperBranches": true
+    },
+    {
+      "responsibility": "D",
+      "setupBeatIds": [
+        "D_SETUP"
+      ],
+      "availableDepths": [
+        "BASE"
+      ],
+      "cases": [
+        {
+          "capacityDepth": "BASE",
+          "abilityDecision": "NOT_OFFERED",
+          "actualCompletedDepth": "BASE",
+          "resultGroupId": "D_RESULT_BASE",
+          "resultBeatIds": [
+            "D_BASE01",
+            "D_BASE02"
+          ],
+          "callbackId": "CB_C01_D_BASE",
+          "sourceStatCondition": null,
+          "callbackConfirmedBeatIds": [
+            "CB_D_BASE_01"
+          ],
+          "callbackUnconfirmedBeatId": "CB_D_BASE_F",
+          "callbackAdditionalRequirements": [
+            "C01_COMPLETED",
+            "C01_CALLBACK_NOT_CONSUMED",
+            "saved_actual_role_depth_matches",
+            "referenced_world_followup_confirmed"
+          ]
+        }
+      ],
+      "upperMenuCount": 0,
+      "newCanonNeededForUpperBranches": true
+    }
+  ],
+  "sharedPreservation": {
+    "methods": "J/P의 자격·기본 성공·보상·이름 접근은 동일하다. 능력 선택은 JP를 재측정하지 않는다.",
+    "firstPerformanceBeatIds": {
+      "A_J": "A_J02",
+      "A_P": "A_P02",
+      "B_J": "B_J02",
+      "B_P": "B_P02",
+      "C_J": "C_J01",
+      "C_P": "C_P01",
+      "D_J": "D_J02",
+      "D_P": "D_P01"
+    },
+    "nameKnownBeats": [
+      "NAME_K01"
+    ],
+    "nameAskBeats": [
+      "NAME_A01",
+      "NAME_A02",
+      "NAME_A03"
+    ],
+    "worldHandoffBeat": "H01",
+    "closingBeats": [
+      "END01",
+      "END02",
+      "END03"
+    ],
+    "cartReopened": false,
+    "unselectedResponsibilityCredit": [],
+    "callbackConsume": "합당한 생활 만남에서 실제 표시한 뒤 1회 소비한다.",
+    "automaticRewardDelta": {
+      "gold": 0,
+      "xp": 0,
+      "trust": 0,
+      "card": null
+    },
+    "rewardPolicyStatus": "G1 비교본의 현행 0을 보존한다. 전체 코어 보상 지급량의 확정이 아니다."
+  },
+  "writerRequests": [
+    {
+      "id": "WR_A_SCOPE",
+      "priority": "BEFORE_CANON_ADOPTION",
+      "sourceBeatIds": [
+        "A_SETUP",
+        "A_BASE01",
+        "A_BASE02",
+        "A_BASIC01",
+        "A_DEEP01"
+      ],
+      "request": "A의 기본 약속과 선택 가능한 숙련의 경계를 결정한다. 현 비교 HTML은 기존 책임 안의 직접 사용 여부만 비교하며 추가 책임의 완성 원고로 주장하지 않는다."
+    },
+    {
+      "id": "WR_BRANCH_BRIDGE",
+      "priority": "IF_NEW_BRIDGE_IS_REQUIRED",
+      "sourceBeatIds": [
+        "A_J02",
+        "A_P02",
+        "B_J02",
+        "B_P02"
+      ],
+      "request": "방법 수행 뒤 바로 능력 메뉴를 두는 호흡이 끊기는지 검토한다. 새 연결 발화가 필요하면 원고 담당이 작성·승인하며 이 리뷰는 새 대사를 쓰지 않는다."
+    },
+    {
+      "id": "WR_DECLINE_RESPECT",
+      "priority": "BEFORE_CANON_ADOPTION",
+      "sourceBeatIds": [
+        "A_BASE01",
+        "A_BASE02",
+        "B_BASE01",
+        "B_BASE02",
+        "NAME_K01",
+        "NAME_A03"
+      ],
+      "request": "기본으로 마치는 선택을 정당한 완료로 보존한다. 고능력인 사람이 선택하지 않았다는 사실을 무능·실패·나쁜 마음으로 바꾸지 않는다."
+    },
+    {
+      "id": "WR_ONE_DECISION",
+      "priority": "COMPARISON_ONLY",
+      "sourceBeatIds": [
+        "A_BASIC01",
+        "A_DEEP01",
+        "B_BASIC01"
+      ],
+      "request": "재주28은 최고 수행 묶음 사용 또는 기본으로 마침의 한 번 선택으로 검토한다. BASIC 사용 뒤 DEEP 재승인을 요구하는 계단은 만들지 않는다."
+    },
+    {
+      "id": "WR_B_VISIBLE_BENEFIT",
+      "priority": "STAGING_REVIEW",
+      "sourceBeatIds": [
+        "B_BASE01",
+        "B_BASIC01",
+        "B_BASIC02"
+      ],
+      "request": "돌을 더 받친 구체 변화가 기본 성공과 구별되는지 확인한다. 수레 재개·완전 안전·새 내구 수치를 추가하지 않는다."
+    },
+    {
+      "id": "WR_C_D_FUTURE",
+      "priority": "OUT_OF_CURRENT_COMPARISON",
+      "sourceBeatIds": [
+        "C_BASE01",
+        "C_BASE02",
+        "D_BASE01",
+        "D_BASE02"
+      ],
+      "request": "C/D의 BASIC/DEEP은 원문에 없다. 모든 역할의 능력 보람을 확장하려면 새 작업 원고·조건·결과를 별도 요청한다."
+    }
+  ],
+  "routeCoverageNote": {
+    "originalOutcomeTemplates": 28,
+    "conditionalUseInputContexts": 40,
+    "newSkipContexts": 12,
+    "derivation": "A의 능력자격3종에서 기본1+중간사용/건너뛰기2+상위사용/건너뛰기2 =5; B는 기본1+사용/건너뛰기2=3; C1+D1. (5+3+1+1)×J/P2×이름2=40. 새 원문 결과를 40개 만들었다는 뜻이 아니다.",
+    "scope": "능력 자격은 기존 비교 문턱을 사용한 fixture 범주다. 정상 육성 도달 가능성을 증명하지 않는다."
+  },
+  "reusableBeats": {
+    "A_SETUP": {
+      "sourcePath": "/responsibilities/0/setup/0",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "디모데",
+        "text": "여기서 손은 닿아. 걸린 걸 빼고, 수문도 다시 움직이게 하자."
+      },
+      "pacingGroupId": "A_SETUP"
+    },
+    "B_SETUP": {
+      "sourcePath": "/responsibilities/1/setup/0",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "우리야",
+        "text": "사람들은 안쪽으로 돌렸어. 여기만 더 쓸리지 않게 받치자."
+      },
+      "pacingGroupId": "B_SETUP"
+    },
+    "C_SETUP": {
+      "sourcePath": "/responsibilities/2/setup/0",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "저쪽엔 밧줄하고 널빤지. 아래 밭엔 씨앗. 들고 갈 만큼씩 나눠 줘."
+      },
+      "pacingGroupId": "C_SETUP"
+    },
+    "D_SETUP": {
+      "sourcePath": "/responsibilities/3/setup/0",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "디모데",
+        "text": "안쪽으론 걸어갈 수 있어. 수레는 마른 데서 기다려야 해. 언제 열릴지는 아직 몰라."
+      },
+      "pacingGroupId": "D_SETUP"
+    },
+    "H01": {
+      "sourcePath": "/world_handoff/0",
+      "playerVisible": {
+        "mode": "narration",
+        "speaker": "",
+        "text": "물소리가 잦아들었다. 농로에는 다시 발소리가 이어졌고, 수레는 마른 쪽에 남았다."
+      },
+      "pacingGroupId": "WORLD_HANDOFF"
+    },
+    "NAME_K01": {
+      "sourcePath": "/name_variants/0/beats/0",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "고마워, [PLAYER_NAME]. 다음엔 내가 길부터 한 번 더 볼게."
+      },
+      "pacingGroupId": "NAME_KNOWN"
+    },
+    "NAME_A01": {
+      "sourcePath": "/name_variants/1/beats/0",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "그러고 보니 이름을 제대로 못 물었네. 자네 이름이 뭐였지?"
+      },
+      "pacingGroupId": "NAME_ASK"
+    },
+    "NAME_A02": {
+      "sourcePath": "/name_variants/1/beats/1",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "PLAYER",
+        "text": "[PLAYER_NAME]요."
+      },
+      "pacingGroupId": "NAME_INTRODUCTION"
+    },
+    "NAME_A03": {
+      "sourcePath": "/name_variants/1/beats/2",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "[PLAYER_NAME]. 그래, 이제 기억할게."
+      },
+      "pacingGroupId": "NAME_INTRODUCTION"
+    },
+    "END01": {
+      "sourcePath": "/closing/0",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "디모데",
+        "text": "가자. 여기서 더 서 있으면 우리도 길 막겠다."
+      },
+      "pacingGroupId": "CLOSE_FRIEND_EXIT"
+    },
+    "END02": {
+      "sourcePath": "/closing/1",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "우리야",
+        "text": "그건 맞아."
+      },
+      "pacingGroupId": "CLOSE_FRIEND_EXIT"
+    },
+    "END03": {
+      "sourcePath": "/closing/2",
+      "playerVisible": {
+        "mode": "narration",
+        "speaker": "",
+        "text": "가이오가 부른 내 이름이, 돌아가는 길에도 귀에 남았다."
+      },
+      "pacingGroupId": "CLOSE_NAME_ECHO"
+    },
+    "A_BASE01": {
+      "sourcePath": "/responsibilities/0/outcomes/0/beats/0",
+      "playerVisible": {
+        "mode": "narration",
+        "speaker": "",
+        "text": "물이 빠졌다. 움직이지 않는 굵은 가지에는 표시를 남겼다."
+      },
+      "pacingGroupId": "A_RESULT_BASE"
+    },
+    "A_BASE02": {
+      "sourcePath": "/responsibilities/0/outcomes/0/beats/1",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "물이 제 길로 가네. 큰 가지는 사람 불러서 보자."
+      },
+      "pacingGroupId": "A_RESULT_BASE"
+    },
+    "A_BASIC01": {
+      "sourcePath": "/responsibilities/0/outcomes/1/beats/0",
+      "playerVisible": {
+        "mode": "narration",
+        "speaker": "",
+        "text": "나는 받침에 지렛대를 대고 걸린 힘을 풀었다. 굵은 가지가 빠지며 물목이 시원하게 열렸다."
+      },
+      "pacingGroupId": "A_RESULT_BASIC"
+    },
+    "A_BASIC02": {
+      "sourcePath": "/responsibilities/0/outcomes/1/beats/1",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "저걸 그냥 잡아당겼으면 수문까지 상했겠네. 걸린 데만 풀었구나."
+      },
+      "pacingGroupId": "A_RESULT_BASIC"
+    },
+    "A_DEEP01": {
+      "sourcePath": "/responsibilities/0/outcomes/2/beats/0",
+      "playerVisible": {
+        "mode": "narration",
+        "speaker": "",
+        "text": "가지를 빼고 기존 핀을 맞췄다. 수문을 열었다 닫자, 걸리던 손잡이가 부드럽게 돌아왔다."
+      },
+      "pacingGroupId": "A_RESULT_DEEP"
+    },
+    "A_DEEP02": {
+      "sourcePath": "/responsibilities/0/outcomes/2/beats/1",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "손잡이까지 돌아오네. 다음에 물 조절할 사람이 한결 편하겠어."
+      },
+      "pacingGroupId": "A_RESULT_DEEP"
+    },
+    "B_BASE01": {
+      "sourcePath": "/responsibilities/1/outcomes/0/beats/0",
+      "playerVisible": {
+        "mode": "narration",
+        "speaker": "",
+        "text": "길가의 흙이 더는 쓸려가지 않았다. 주민들은 표시 안쪽으로 짐을 들고 건넜다."
+      },
+      "pacingGroupId": "B_RESULT_BASE"
+    },
+    "B_BASE02": {
+      "sourcePath": "/responsibilities/1/outcomes/0/beats/1",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "사람들 발 디딜 곳은 지켰네. 수레는 여기서 기다릴게."
+      },
+      "pacingGroupId": "B_RESULT_BASE"
+    },
+    "B_BASIC01": {
+      "sourcePath": "/responsibilities/1/outcomes/1/beats/0",
+      "playerVisible": {
+        "mode": "narration",
+        "speaker": "",
+        "text": "나는 들돌 하나를 옮겨 같은 밑부분을 더 받쳤다. 흙을 누르던 작은 받침도 제자리에 남았다."
+      },
+      "pacingGroupId": "B_RESULT_BASIC"
+    },
+    "B_BASIC02": {
+      "sourcePath": "/responsibilities/1/outcomes/1/beats/1",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "밑에 돌도 하나 더 댔네. 오늘 수레는 저 선 넘지 않을게."
+      },
+      "pacingGroupId": "B_RESULT_BASIC"
+    },
+    "C_BASE01": {
+      "sourcePath": "/responsibilities/2/outcomes/0/beats/0",
+      "playerVisible": {
+        "mode": "narration",
+        "speaker": "",
+        "text": "수레가 멈춘 자리에서 짐은 다시 움직였다. 씨앗 자루를 실은 작은 손수레가 밭 쪽으로 내려갔다."
+      },
+      "pacingGroupId": "C_RESULT_BASE"
+    },
+    "C_BASE02": {
+      "sourcePath": "/responsibilities/2/outcomes/0/beats/1",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "수레는 못 가도 짐은 갔네. 받는 사람들 오늘은 빈손으로 안 기다리겠어."
+      },
+      "pacingGroupId": "C_RESULT_BASE"
+    },
+    "D_BASE01": {
+      "sourcePath": "/responsibilities/3/outcomes/0/beats/0",
+      "playerVisible": {
+        "mode": "narration",
+        "speaker": "",
+        "text": "수레는 젖은 길 앞에서 멈췄다. 걷는 사람들은 안쪽으로 지나갔고, 같은 말이 다음 수레에도 전해졌다."
+      },
+      "pacingGroupId": "D_RESULT_BASE"
+    },
+    "D_BASE02": {
+      "sourcePath": "/responsibilities/3/outcomes/0/beats/1",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "뒤 수레도 멈췄네. 말들이 젖은 데로 안 들어와서 다행이야."
+      },
+      "pacingGroupId": "D_RESULT_BASE"
+    },
+    "CB_A_BASE_01": {
+      "sourcePath": "/life_returns/0/beats/0",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "수문에 네가 남긴 표시 봤어. 남은 가지는 사람 불러서 뺐지. 물은 그 뒤로 제 길로 가고 있어."
+      },
+      "pacingGroupId": "CB_C01_A_BASE_CONFIRMED"
+    },
+    "CB_A_BASE_F": {
+      "sourcePath": "/life_returns/0/if_followup_not_confirmed",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "지난번엔 물길에서 손을 보탰지. 오늘은 출발 전에 물목부터 보고 가려고."
+      },
+      "pacingGroupId": "CB_C01_A_BASE_UNCONFIRMED"
+    },
+    "CB_A_BASIC_01": {
+      "sourcePath": "/life_returns/1/beats/0",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "지난번에 뺀 큰 가지 말이야. 다시 걸리지 않게 물목을 한 번 더 보고 왔어. 수문 점검도 맡겼고."
+      },
+      "pacingGroupId": "CB_C01_A_BASIC_CONFIRMED"
+    },
+    "CB_A_BASIC_F": {
+      "sourcePath": "/life_returns/1/if_followup_not_confirmed",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "지난번엔 물길에서 손을 보탰지. 오늘은 출발 전에 물목부터 보고 가려고."
+      },
+      "pacingGroupId": "CB_C01_A_BASIC_UNCONFIRMED"
+    },
+    "CB_A_DEEP_01": {
+      "sourcePath": "/life_returns/2/beats/0",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "네가 맞춘 수문 손잡이, 오늘도 잘 돌아가더라. 물 조절하러 가는 분이 한결 덜 힘들대."
+      },
+      "pacingGroupId": "CB_C01_A_DEEP_CONFIRMED"
+    },
+    "CB_A_DEEP_F": {
+      "sourcePath": "/life_returns/2/if_followup_not_confirmed",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "지난번엔 물길에서 손을 보탰지. 오늘은 출발 전에 물목부터 보고 가려고."
+      },
+      "pacingGroupId": "CB_C01_A_DEEP_UNCONFIRMED"
+    },
+    "CB_B_BASE_01": {
+      "sourcePath": "/life_returns/3/beats/0",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "네가 둘러 둔 선 덕에 수레는 밖에서 기다렸지. 내릴 짐부터 내려놓으니 서두를 일도 줄더라."
+      },
+      "pacingGroupId": "CB_C01_B_BASE_CONFIRMED"
+    },
+    "CB_B_BASE_F": {
+      "sourcePath": "/life_returns/3/if_followup_not_confirmed",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "지난번엔 길가를 받쳤지. 오늘도 짐 싣기 전에 사람 설 곳부터 봤어."
+      },
+      "pacingGroupId": "CB_C01_B_BASE_UNCONFIRMED"
+    },
+    "CB_B_BASIC_01": {
+      "sourcePath": "/life_returns/4/beats/0",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "네가 받친 돌은 그대로 있어. 그래도 비 온 날엔 길부터 다시 보려고. 오늘도 짐 싣기 전에 보고 왔어."
+      },
+      "pacingGroupId": "CB_C01_B_BASIC_CONFIRMED"
+    },
+    "CB_B_BASIC_F": {
+      "sourcePath": "/life_returns/4/if_followup_not_confirmed",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "지난번엔 길가를 받쳤지. 오늘도 짐 싣기 전에 사람 설 곳부터 봤어."
+      },
+      "pacingGroupId": "CB_C01_B_BASIC_UNCONFIRMED"
+    },
+    "CB_C_BASE_01": {
+      "sourcePath": "/life_returns/5/beats/0",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "지난번 씨앗 자루는 제때 갔대. 오늘은 들고 갈 묶음부터 나눴어. 수레가 멈춰도 짐은 보낼 수 있게."
+      },
+      "pacingGroupId": "CB_C01_C_BASE_CONFIRMED"
+    },
+    "CB_C_BASE_F": {
+      "sourcePath": "/life_returns/5/if_followup_not_confirmed",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "지난번엔 짐을 나눠 보냈지. 오늘도 들고 갈 묶음부터 나눠 놨어."
+      },
+      "pacingGroupId": "CB_C01_C_BASE_UNCONFIRMED"
+    },
+    "CB_D_BASE_01": {
+      "sourcePath": "/life_returns/6/beats/0",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "지난번 뒤 수레까지 말이 닿았지. 오늘은 내가 출발 전에 길 사정부터 전했어. 모퉁이에서 몰리지 않게."
+      },
+      "pacingGroupId": "CB_C01_D_BASE_CONFIRMED"
+    },
+    "CB_D_BASE_F": {
+      "sourcePath": "/life_returns/6/if_followup_not_confirmed",
+      "playerVisible": {
+        "mode": "dialogue",
+        "speaker": "가이오",
+        "text": "지난번엔 오는 수레에 길을 알렸지. 오늘은 내가 출발 전에 전하려고."
+      },
+      "pacingGroupId": "CB_C01_D_BASE_UNCONFIRMED"
+    }
+  },
+  "validation": {
+    "reusableBeatCount": 40,
+    "reusableTextExactMatch": true,
+    "allResultGroupReferencesExist": true,
+    "roleCaseCount": 10,
+    "sourceHashesRecorded": true,
+    "originalFilesWritten": false
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_HUNTER_STAGE0_ROUTINE_A",
+  "npcId": "NPC_HUNTER",
+  "activityId": "ACT_VISIT_HUNTER",
+  "openingNodeId": "N_HUNTER_STAGE0_ROUTINE_A_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_HUNTER_FIRST_VISIT",
+  "situationTitle": "같은 흙 다른 날",
+  "situationText": "[사용 조건]\n실제로 밤비가 온 다음 날. 에단 자신의 전날 관찰이며 플레이어의 전날 방문을 요구하지 않는다.\n에단이 신발 밑의 젖은 흙을 살핀다.\n밤비.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_A_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "에단이 신발 밑의 젖은 흙을 살핀다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HUNTER",
+          "speakerLabel": "에단",
+          "text": "밤비."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_A_CHOICE"
+    },
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_A_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_HUNTER_STAGE0_ROUTINE_A_OPTION_01",
+          "text": "바닥도 매일 달라지겠네요.",
+          "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_A_REPLY_01"
+        },
+        {
+          "choiceId": "CH_HUNTER_STAGE0_ROUTINE_A_OPTION_02",
+          "text": "흔적 하나로 다 알 수 있어요?",
+          "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_A_REPLY_02"
+        },
+        {
+          "choiceId": "CH_HUNTER_STAGE0_ROUTINE_A_OPTION_03",
+          "text": "저는 비 온 뒤 냄새가 좋아요.",
+          "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_A_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_A_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "바닥도 매일 달라지겠네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HUNTER",
+          "speakerLabel": "에단",
+          "text": "매일."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_A_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "흔적 하나로 다 알 수 있어요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HUNTER",
+          "speakerLabel": "에단",
+          "text": "아니."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "한 자국에서 눈을 떼고 주변 흙도 살핀다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_A_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "저는 비 온 뒤 냄새가 좋아요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HUNTER",
+          "speakerLabel": "에단",
+          "text": "나도."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HUNTER_STAGE0_ROUTINE_A_CLOSE"
+    },
+    {
+      "nodeId": "N_HUNTER_STAGE0_ROUTINE_A_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "에단이 흙을 턴다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "ETHAN-S0A",
+    "sourceTextSha256": "5580757378bce451b76fefd3da0b41cea6e4756313ea497dddd7c9ccdd881210",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

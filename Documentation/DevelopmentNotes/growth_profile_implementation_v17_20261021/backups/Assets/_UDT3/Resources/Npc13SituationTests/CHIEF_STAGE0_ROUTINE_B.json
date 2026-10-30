@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_CHIEF_STAGE0_ROUTINE_B",
+  "npcId": "NPC_CHIEF",
+  "activityId": "ACT_VISIT_CHIEF",
+  "openingNodeId": "N_CHIEF_STAGE0_ROUTINE_B_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_CHIEF_FIRST_VISIT",
+  "situationTitle": "사람을 알아가는 중",
+  "situationText": "《사람을 알아가는 중》\n마을회관 앞을 지나는데 이드로가 밖에 나와 누군가와\n짧게 이야기를 나누고 있다.\n이야기를 마친 이드로가 당신을 발견한다.\n“또 만났네.”\n“이제 얼굴 익은 사람도 좀 생겼나?”",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_B_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "마을회관 앞을 지나는데 이드로가 밖에 나와 누군가와\n짧게 이야기를 나누고 있다."
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "이야기를 마친 이드로가 당신을 발견한다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“또 만났네.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“이제 얼굴 익은 사람도 좀 생겼나?”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_B_CHOICE"
+    },
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_B_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_CHIEF_STAGE0_ROUTINE_B_OPTION_01",
+          "text": "“네. 누가 무슨 일을 하는지도 조금씩 알겠어요.”",
+          "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_B_REPLY_01"
+        },
+        {
+          "choiceId": "CH_CHIEF_STAGE0_ROUTINE_B_OPTION_02",
+          "text": "“얼굴은 익는데 아직 이름이랑 일이 자꾸 헷갈려요.”",
+          "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_B_REPLY_02"
+        },
+        {
+          "choiceId": "CH_CHIEF_STAGE0_ROUTINE_B_OPTION_03",
+          "text": "“몇 번 이야기해보니까 처음 봤을 때랑 느낌이 다른 사\n람도 있어요.”",
+          "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_B_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_B_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“네. 누가 무슨 일을 하는지도 조금씩 알겠어요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“그럼 꽤 돌아다녔나 보네.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“직책만 알 때하고 실제 일하는 걸 볼 때는 또 다르지.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“같은 사람도 바쁜 날과 한가한 날이 다르고.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“조금 더 보다 보면 하는 일보다 그 사람이 일을 어떻게\n하는지도 보일 거야.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_B_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“얼굴은 익는데 아직 이름이랑 일이 자꾸 헷갈려요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "그 정도면 정상이지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "처음부터 마을 사람 이름을 죄다 외우고 다니는 쪽이 더 이상해."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "몇 번 마주치다 보면 자연스럽게 붙을 거야."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "이름보다 그 사람이 뭘 하고 있었는지가 먼저 기억날 수도 있고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_B_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“몇 번 이야기해보니까 처음 봤을 때랑 느낌이 다른 사\n람도 있어요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“그럴 수 있지.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“사람이 한두 마디로 다 보이면 세상 살기가 꽤 쉬웠을\n텐데.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“같이 있는 시간이 조금씩 쌓여야 보이는 것도 있으니\n까.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“처음 인상하고 다르다고 너무 이상하게 생각하진 마.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_CHIEF_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_CHIEF_STAGE0_ROUTINE_B_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_CHIEF",
+          "speakerLabel": "이드로",
+          "text": "“어차피 앞으로 자주 마주칠 사람들이잖아.”"
+        },
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "이드로가 다시 광장 쪽으로 걸음을 옮긴다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "IDRO-S0B",
+    "sourceTextSha256": "e8862688305d4dac54f489f1190bfd5c2cd35ab58c87c2a3d90f61816355de4c",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

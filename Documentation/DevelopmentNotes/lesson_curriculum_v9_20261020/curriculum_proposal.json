@@ -1,0 +1,1401 @@
+{
+  "date": "2026-10-20",
+  "status": "INITIAL v9 content-aligned fixed XP curriculum proposal; no Unity/Notion writes",
+  "stat_order": [
+    "STA",
+    "AGI",
+    "DEX",
+    "KNOW",
+    "OBS",
+    "PRED",
+    "EMP",
+    "LEAD",
+    "CREA"
+  ],
+  "stat_id_map": {
+    "STAT_STAMINA": "STA",
+    "STAT_AGILITY": "AGI",
+    "STAT_CRAFT": "DEX",
+    "STAT_KNOWLEDGE": "KNOW",
+    "STAT_OBSERVATION": "OBS",
+    "STAT_INTUITION": "PRED",
+    "STAT_EMPATHY": "EMP",
+    "STAT_LEADERSHIP": "LEAD",
+    "STAT_CREATIVITY": "CREA"
+  },
+  "npc_map_from_actual_presentation": {
+    "NPC_CHIEF": {
+      "id": "NPC_CHIEF",
+      "name": "이드로",
+      "role": "촌장"
+    },
+    "NPC_GUARD": {
+      "id": "NPC_GUARD",
+      "name": "브나야",
+      "role": "마을 경비"
+    },
+    "NPC_SCRIBE": {
+      "id": "NPC_SCRIBE",
+      "name": "바룩",
+      "role": "서기관"
+    },
+    "NPC_STOREKEEPER": {
+      "id": "NPC_STOREKEEPER",
+      "name": "요안나",
+      "role": "창고지기"
+    },
+    "NPC_MERCHANT": {
+      "id": "NPC_MERCHANT",
+      "name": "루디아",
+      "role": "시장 상인"
+    },
+    "NPC_HERBALIST": {
+      "id": "NPC_HERBALIST",
+      "name": "뵈뵈",
+      "role": "약초사"
+    },
+    "NPC_INNKEEPER": {
+      "id": "NPC_INNKEEPER",
+      "name": "마르다",
+      "role": "여관주인"
+    },
+    "NPC_BLACKSMITH": {
+      "id": "NPC_BLACKSMITH",
+      "name": "후람",
+      "role": "대장장이"
+    },
+    "NPC_TAILOR": {
+      "id": "NPC_TAILOR",
+      "name": "다비다",
+      "role": "재봉사"
+    },
+    "NPC_INSTRUCTOR": {
+      "id": "NPC_INSTRUCTOR",
+      "name": "디도",
+      "role": "교관"
+    },
+    "NPC_HUNTER": {
+      "id": "NPC_HUNTER",
+      "name": "에단",
+      "role": "사냥꾼"
+    },
+    "NPC_MUSICIAN": {
+      "id": "NPC_MUSICIAN",
+      "name": "로다",
+      "role": "악사"
+    },
+    "NPC_COACHMAN": {
+      "id": "NPC_COACHMAN",
+      "name": "가이오",
+      "role": "마부"
+    }
+  },
+  "options": [
+    {
+      "name": "뵈뵈_일하기",
+      "mode": "work",
+      "owner": "뵈뵈",
+      "owner_npc_id": "NPC_HERBALIST",
+      "activity_id": "ACT_WORK_HERBALIST_DRY_HERBS",
+      "title": "약초 말리기",
+      "description": "플레이어가 잎과 줄기를 건조대에 나누어 펼친다.",
+      "main_stat": "OBS",
+      "main_stat_id": "STAT_OBSERVATION",
+      "xp": [
+        0,
+        0,
+        0,
+        4,
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "OBS": 10,
+        "KNOW": 4
+      },
+      "rationales": {
+        "OBS": "잎·줄기와 건조 상태를 구분하는 관찰이 주행동이다.",
+        "KNOW": "약초의 보관·건조 기준을 익히는 지식을 보조로 둔다."
+      },
+      "current_main_xp": 10,
+      "current_gate": {
+        "requirement_kind": 4,
+        "stage": 0,
+        "evidence": "ACT_VISIT_HERBALIST"
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "다비다_일하기",
+      "mode": "work",
+      "owner": "다비다",
+      "owner_npc_id": "NPC_TAILOR",
+      "activity_id": "ACT_WORK_TAILOR_MENDING_ASSIST",
+      "title": "수선 보조",
+      "description": "옷과 자루의 기본 수선을 맡아 품삯을 받는다.",
+      "main_stat": "DEX",
+      "main_stat_id": "STAT_CRAFT",
+      "xp": [
+        0,
+        0,
+        10,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "DEX": 10,
+        "OBS": 4
+      },
+      "rationales": {
+        "DEX": "찢어진 방향에 맞춰 실밥을 풀고 꿰매는 손기술을 평가한다.",
+        "OBS": "찢어진 위치·실밥 장력을 살피는 관찰을 보조로 둔다."
+      },
+      "current_main_xp": 10,
+      "current_gate": {
+        "requirement_kind": 4,
+        "stage": 0,
+        "evidence": "ACT_VISIT_TAILOR"
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "요안나_일하기",
+      "mode": "work",
+      "owner": "요안나",
+      "owner_npc_id": "NPC_STOREKEEPER",
+      "activity_id": "ACT_WORK_STOREKEEPER_DELIVERY_SORT",
+      "title": "배송물자 분류",
+      "description": "출고 물자를 목적지와 시기에 맞춰 나눈다.",
+      "main_stat": "PRED",
+      "main_stat_id": "STAT_INTUITION",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        10,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "PRED": 10,
+        "OBS": 4
+      },
+      "rationales": {
+        "PRED": "목적지와 출고시기에 따라 먼저 나갈 물자를 배치한다.",
+        "OBS": "표식·수량·통로 상태를 확인하는 관찰을 보조로 둔다."
+      },
+      "current_main_xp": 10,
+      "current_gate": {
+        "requirement_kind": 4,
+        "stage": 0,
+        "evidence": "ACT_VISIT_STOREKEEPER"
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "루디아_일하기",
+      "mode": "work",
+      "owner": "루디아",
+      "owner_npc_id": "NPC_MERCHANT",
+      "activity_id": "ACT_WORK_MERCHANT_STALL_ASSIST",
+      "title": "가판 정리·판매 보조",
+      "description": "가판을 정리하고 손님 흐름에 맞춰 판매를 돕는다.",
+      "main_stat": "PRED",
+      "main_stat_id": "STAT_INTUITION",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        4,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "PRED": 10,
+        "EMP": 4
+      },
+      "rationales": {
+        "PRED": "손님 흐름과 쓰임을 예상해 가판과 물건 순서를 정한다.",
+        "EMP": "질문·필요를 파악하는 공감을 보조로 둔다."
+      },
+      "current_main_xp": 10,
+      "current_gate": {
+        "requirement_kind": 4,
+        "stage": 0,
+        "evidence": "ACT_VISIT_MERCHANT"
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "마르다_일하기",
+      "mode": "work",
+      "owner": "마르다",
+      "owner_npc_id": "NPC_INNKEEPER",
+      "activity_id": "ACT_WORK_INNKEEPER_ROOM_TABLE_PREP",
+      "title": "객실·식탁 준비",
+      "description": "손님방과 큰 식탁을 준비한다.",
+      "main_stat": "EMP",
+      "main_stat_id": "STAT_EMPATHY",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        10,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "EMP": 10,
+        "OBS": 4
+      },
+      "rationales": {
+        "EMP": "늦게 온 손님이 바로 쉬도록 필요를 먼저 준비한다.",
+        "OBS": "방과 짐자리·동선 상태를 살피는 관찰을 보조로 둔다."
+      },
+      "current_main_xp": 10,
+      "current_gate": {
+        "requirement_kind": 4,
+        "stage": 0,
+        "evidence": "ACT_VISIT_INNKEEPER"
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "로다_일하기",
+      "mode": "work",
+      "owner": "로다",
+      "owner_npc_id": "NPC_MUSICIAN",
+      "activity_id": "ACT_WORK_MUSICIAN_PERFORMANCE_PREP",
+      "title": "공연 준비 보조",
+      "description": "악기·의자·악보를 정리하고 공연 준비를 돕는다.",
+      "main_stat": "CREA",
+      "main_stat_id": "STAT_CREATIVITY",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        10
+      ],
+      "reward_parts": {
+        "CREA": 10,
+        "OBS": 4
+      },
+      "rationales": {
+        "CREA": "악보·악기·의자 배치를 공연 흐름에 맞게 구성한다.",
+        "OBS": "앞줄 시야와 악보 순서를 확인하는 관찰을 보조로 둔다."
+      },
+      "current_main_xp": 10,
+      "current_gate": {
+        "requirement_kind": 4,
+        "stage": 0,
+        "evidence": "ACT_VISIT_MUSICIAN"
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "바룩_일하기",
+      "mode": "work",
+      "owner": "바룩",
+      "owner_npc_id": "NPC_SCRIBE",
+      "activity_id": "ACT_WORK_SCRIBE_DOCUMENT_COPY",
+      "title": "문서 분류·필사 보조",
+      "description": "문서를 분류하고 단순 필사를 돕는다.",
+      "main_stat": "KNOW",
+      "main_stat_id": "STAT_KNOWLEDGE",
+      "xp": [
+        0,
+        0,
+        0,
+        10,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "KNOW": 10,
+        "OBS": 4
+      },
+      "rationales": {
+        "KNOW": "문서를 날짜·내용에 따라 분류하고 정확히 필사한다.",
+        "OBS": "흐린 부분과 서로 다른 기록을 찾는 관찰을 보조로 둔다."
+      },
+      "current_main_xp": 10,
+      "current_gate": {
+        "requirement_kind": 4,
+        "stage": 0,
+        "evidence": "ACT_VISIT_SCRIBE"
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "후람_일하기",
+      "mode": "work",
+      "owner": "후람",
+      "owner_npc_id": "NPC_BLACKSMITH",
+      "activity_id": "ACT_WORK_BLACKSMITH_COLD_HORSESHOE_SORT",
+      "title": "말굽 고치기 보조",
+      "description": "분리된 차가운 금속 말굽의 마모를 살피고 정리한다. 장착과 최종 판단은 후람이 맡는다.",
+      "main_stat": "DEX",
+      "main_stat_id": "STAT_CRAFT",
+      "xp": [
+        0,
+        0,
+        10,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "DEX": 10,
+        "OBS": 4
+      },
+      "rationales": {
+        "DEX": "차가운 말굽을 다루고 분류하는 세밀한 손작업이다.",
+        "OBS": "마모 위치를 살피는 관찰을 보조로 둔다. 뜨거운 단조나 최종장착을 플레이어가 했다고 바꾸지 않는다."
+      },
+      "current_main_xp": 10,
+      "current_gate": {
+        "requirement_kind": 4,
+        "stage": 0,
+        "evidence": "ACT_VISIT_BLACKSMITH"
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "뵈뵈_배우기",
+      "mode": "learn",
+      "owner": "뵈뵈",
+      "owner_npc_id": "NPC_HERBALIST",
+      "activity_id": "ACT_LEARN_HERBALIST_IDENTIFY_HERBS",
+      "title": "약재 판별 배우기",
+      "description": "약재의 상태와 보관·사용 기준을 배운다.",
+      "main_stat": "OBS",
+      "main_stat_id": "STAT_OBSERVATION",
+      "xp": [
+        0,
+        0,
+        6,
+        6,
+        28,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "OBS": 28,
+        "KNOW": 6,
+        "DEX": 6
+      },
+      "rationales": {
+        "OBS": "색·향·건조상태를 비교하는 판별 관찰을 주28로 유지한다.",
+        "KNOW": "약재의 보관·사용 분류 기준을 이해한다.",
+        "DEX": "비슷한 약재를 손상 없이 나누고 다루는 작은 판별 과제를 보조로 둔다."
+      },
+      "current_main_xp": 20,
+      "current_gate": {
+        "requirement_kind": 3,
+        "stage": 2,
+        "evidence": ""
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "후람_배우기",
+      "mode": "learn",
+      "owner": "후람",
+      "owner_npc_id": "NPC_BLACKSMITH",
+      "activity_id": "ACT_LEARN_BLACKSMITH_FORGE_RING",
+      "title": "철제 고리 제작 배우기",
+      "description": "금속을 달구고 모양을 잡는 순서를 배운다.",
+      "main_stat": "DEX",
+      "main_stat_id": "STAT_CRAFT",
+      "xp": [
+        6,
+        0,
+        28,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "DEX": 28,
+        "STA": 6,
+        "OBS": 6
+      },
+      "rationales": {
+        "DEX": "달군 금속의 각도와 모양을 맞추는 제작 손기술이 주행동이다.",
+        "STA": "자세와 반복 두드림을 유지하는 체력을 보조로 둔다.",
+        "OBS": "달군 정도와 틀어진 부분을 확인하는 관찰을 보조로 둔다."
+      },
+      "current_main_xp": 20,
+      "current_gate": {
+        "requirement_kind": 3,
+        "stage": 2,
+        "evidence": ""
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "다비다_배우기",
+      "mode": "learn",
+      "owner": "다비다",
+      "owner_npc_id": "NPC_TAILOR",
+      "activity_id": "ACT_LEARN_TAILOR_MAKE_TRAVEL_BAG",
+      "title": "여행용 가방 제작 배우기",
+      "description": "사용자의 필요에 맞춰 재단·보강하는 법을 배운다.",
+      "main_stat": "CREA",
+      "main_stat_id": "STAT_CREATIVITY",
+      "xp": [
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        6,
+        0,
+        28
+      ],
+      "reward_parts": {
+        "CREA": 28,
+        "DEX": 6,
+        "EMP": 6
+      },
+      "rationales": {
+        "CREA": "사용자의 짐·움직임에 맞는 가방 구조와 보강 위치를 설계한다.",
+        "DEX": "재단·바느질·보강의 손작업을 보조로 둔다.",
+        "EMP": "쓰는 사람의 필요를 파악하는 공감을 보조로 둔다."
+      },
+      "current_main_xp": 20,
+      "current_gate": {
+        "requirement_kind": 3,
+        "stage": 2,
+        "evidence": ""
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "브나야_배우기",
+      "mode": "learn",
+      "owner": "브나야",
+      "owner_npc_id": "NPC_GUARD",
+      "activity_id": "ACT_LEARN_GUARD_PATROL_ROUTE",
+      "title": "경계·순찰 동선 배우기",
+      "description": "위험을 미리 보고 순찰 경로를 짜는 법을 배운다.",
+      "main_stat": "AGI",
+      "main_stat_id": "STAT_AGILITY",
+      "xp": [
+        0,
+        28,
+        0,
+        0,
+        6,
+        6,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "AGI": 28,
+        "OBS": 6,
+        "PRED": 6
+      },
+      "rationales": {
+        "AGI": "현행 기민 주축을 유지한다. 경계동선을 실제로 걸으며 반응·위치 전환을 연습하는 과제로 구체화해야 한다.",
+        "OBS": "사각지대와 표식·위험을 살피는 관찰이다.",
+        "PRED": "되돌아오는 시간과 다음 표식 연결을 예상한다."
+      },
+      "current_main_xp": 20,
+      "current_gate": {
+        "requirement_kind": 3,
+        "stage": 2,
+        "evidence": ""
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "요안나_배우기",
+      "mode": "learn",
+      "owner": "요안나",
+      "owner_npc_id": "NPC_STOREKEEPER",
+      "activity_id": "ACT_LEARN_STOREKEEPER_LOGISTICS",
+      "title": "물류·장부 흐름 배우기",
+      "description": "무엇이 언제 어디로 나가야 하는지 읽는 법을 배운다.",
+      "main_stat": "PRED",
+      "main_stat_id": "STAT_INTUITION",
+      "xp": [
+        0,
+        0,
+        0,
+        6,
+        6,
+        28,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "PRED": 28,
+        "KNOW": 6,
+        "OBS": 6
+      },
+      "rationales": {
+        "PRED": "출고시각·목적지·보관조건을 읽어 다음 배치를 예상한다.",
+        "KNOW": "장부·물류 규칙과 보관 조건을 이해한다.",
+        "OBS": "물자와 수량표·현장 상태를 대조한다."
+      },
+      "current_main_xp": 20,
+      "current_gate": {
+        "requirement_kind": 3,
+        "stage": 2,
+        "evidence": ""
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "가이오_배우기",
+      "mode": "learn",
+      "owner": "가이오",
+      "owner_npc_id": "NPC_COACHMAN",
+      "activity_id": "ACT_LEARN_COACHMAN_CART_ROUTE",
+      "title": "수레·길 판단 배우기",
+      "description": "말·수레·길 상태를 함께 보고 판단하는 법을 배운다.",
+      "main_stat": "AGI",
+      "main_stat_id": "STAT_AGILITY",
+      "xp": [
+        0,
+        28,
+        0,
+        0,
+        6,
+        6,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "AGI": 28,
+        "OBS": 6,
+        "PRED": 6
+      },
+      "rationales": {
+        "AGI": "현행 기민 주축을 유지한다. 길을 읽는 설명만으로 끝내지 않고 속도·진로 조절을 실제 연습하는 장면이 필요하다.",
+        "OBS": "바퀴·말의 반응·노면 상태를 확인한다.",
+        "PRED": "짐과 길 상태에 따른 흔들림·안전한 경로를 예상한다."
+      },
+      "current_main_xp": 20,
+      "current_gate": {
+        "requirement_kind": 3,
+        "stage": 2,
+        "evidence": ""
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "루디아_배우기",
+      "mode": "learn",
+      "owner": "루디아",
+      "owner_npc_id": "NPC_MERCHANT",
+      "activity_id": "ACT_LEARN_MERCHANT_TRADE_JUDGMENT",
+      "title": "가격·교역 판단 배우기",
+      "description": "가격과 필요, 대체품을 연결하는 법을 배운다.",
+      "main_stat": "PRED",
+      "main_stat_id": "STAT_INTUITION",
+      "xp": [
+        0,
+        0,
+        0,
+        6,
+        0,
+        28,
+        6,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "PRED": 28,
+        "KNOW": 6,
+        "EMP": 6
+      },
+      "rationales": {
+        "PRED": "가격·필요·대체품을 연결해 거래 상황을 판단한다.",
+        "KNOW": "가격표·원가·대체품의 정보를 이해한다.",
+        "EMP": "누가 왜 찾는지를 듣고 필요를 파악한다."
+      },
+      "current_main_xp": 20,
+      "current_gate": {
+        "requirement_kind": 3,
+        "stage": 2,
+        "evidence": ""
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "디도_배우기",
+      "mode": "learn",
+      "owner": "디도",
+      "owner_npc_id": "NPC_INSTRUCTOR",
+      "activity_id": "ACT_LEARN_INSTRUCTOR_STAMINA_BASIC",
+      "title": "기초 체력훈련 배우기",
+      "description": "자세·호흡·반복 훈련을 체계적으로 배운다.",
+      "main_stat": "STA",
+      "main_stat_id": "STAT_STAMINA",
+      "xp": [
+        28,
+        6,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "STA": 28,
+        "AGI": 6,
+        "OBS": 6
+      },
+      "rationales": {
+        "STA": "기초 체력훈련의 자세·호흡·반복 유지가 주28이다.",
+        "AGI": "균형과 동작 연결을 보조로 둔다.",
+        "OBS": "자세가 무너지기 전 징후를 확인하는 관찰을 보조로 둔다."
+      },
+      "current_main_xp": 20,
+      "current_gate": {
+        "requirement_kind": 0,
+        "stage": 0,
+        "evidence": ""
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "에단_배우기",
+      "mode": "learn",
+      "owner": "에단",
+      "owner_npc_id": "NPC_HUNTER",
+      "activity_id": "ACT_LEARN_HUNTER_READ_TRACKS",
+      "title": "흔적 읽기 배우기",
+      "description": "발자국·부러진 가지·바람 흔적을 읽는 법을 배운다.",
+      "main_stat": "OBS",
+      "main_stat_id": "STAT_OBSERVATION",
+      "xp": [
+        0,
+        0,
+        0,
+        6,
+        28,
+        6,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "OBS": 28,
+        "PRED": 6,
+        "KNOW": 6
+      },
+      "rationales": {
+        "OBS": "발자국·가지·바람 흔적을 함께 읽고 모순을 제외한다.",
+        "PRED": "흔적 방향·간격으로 다음 이동을 예상한다.",
+        "KNOW": "흔적의 종류와 생성 조건에 대한 지식을 보조로 둔다."
+      },
+      "current_main_xp": 20,
+      "current_gate": {
+        "requirement_kind": 3,
+        "stage": 2,
+        "evidence": ""
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "마르다_배우기",
+      "mode": "learn",
+      "owner": "마르다",
+      "owner_npc_id": "NPC_INNKEEPER",
+      "activity_id": "ACT_LEARN_INNKEEPER_GUEST_OPERATIONS",
+      "title": "손님 응대·운영 배우기",
+      "description": "사람 상태와 공간 흐름을 함께 보는 법을 배운다.",
+      "main_stat": "EMP",
+      "main_stat_id": "STAT_EMPATHY",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        6,
+        6,
+        28,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "EMP": 28,
+        "OBS": 6,
+        "PRED": 6
+      },
+      "rationales": {
+        "EMP": "말보다 손님의 상태와 필요에 맞춰 응대하는 공감을 주로 둔다.",
+        "OBS": "공간·짐자리·사람 상태를 확인한다.",
+        "PRED": "사람이 몰릴 시각과 다음 준비를 예상하는 보조 과제를 둔다. 역할배치 없는 기본수업을 통솔훈련으로 간주하지 않는다."
+      },
+      "current_main_xp": 20,
+      "current_gate": {
+        "requirement_kind": 3,
+        "stage": 2,
+        "evidence": ""
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "로다_배우기",
+      "mode": "learn",
+      "owner": "로다",
+      "owner_npc_id": "NPC_MUSICIAN",
+      "activity_id": "ACT_LEARN_MUSICIAN_COMPOSE_PERFORMANCE",
+      "title": "연주·이야기 구성 배우기",
+      "description": "감정과 이야기 흐름을 음악으로 연결하는 법을 배운다.",
+      "main_stat": "CREA",
+      "main_stat_id": "STAT_CREATIVITY",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        6,
+        0,
+        28
+      ],
+      "reward_parts": {
+        "CREA": 28,
+        "EMP": 6,
+        "OBS": 6
+      },
+      "rationales": {
+        "CREA": "감정·이야기·곡 사이 흐름을 음악으로 구성한다.",
+        "EMP": "곡의 감정과 사람들의 반응을 이해한다.",
+        "OBS": "악기교체·쉬는 구간·관객 흐름을 살피는 보조 과제를 둔다. 합주 지휘를 실제로 맡는 수업은 별도다."
+      },
+      "current_main_xp": 20,
+      "current_gate": {
+        "requirement_kind": 3,
+        "stage": 2,
+        "evidence": ""
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "바룩_배우기",
+      "mode": "learn",
+      "owner": "바룩",
+      "owner_npc_id": "NPC_SCRIBE",
+      "activity_id": "ACT_LEARN_SCRIBE_COMPARE_RECORDS",
+      "title": "기록 대조 배우기",
+      "description": "여러 기록의 시기·출처·내용을 비교하는 법을 배운다.",
+      "main_stat": "KNOW",
+      "main_stat_id": "STAT_KNOWLEDGE",
+      "xp": [
+        0,
+        0,
+        0,
+        28,
+        6,
+        6,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "KNOW": 28,
+        "OBS": 6,
+        "PRED": 6
+      },
+      "rationales": {
+        "KNOW": "시기·출처·작성자·원문을 대조하는 지식을 주로 둔다.",
+        "OBS": "서로 다른 기록과 불확실한 부분을 찾는다.",
+        "PRED": "출처와 시기 관계를 통해 누락 원인·순서를 추론하는 확장 과제를 보조로 명시해야 한다."
+      },
+      "current_main_xp": 20,
+      "current_gate": {
+        "requirement_kind": 3,
+        "stage": 2,
+        "evidence": ""
+      },
+      "status": "v9 proposal: main matches actual card, new14/40XP fixed split not implemented"
+    },
+    {
+      "name": "기존_기초체력",
+      "mode": "train",
+      "owner": null,
+      "owner_npc_id": null,
+      "activity_id": "ACT_TRAIN_SELF_STAMINA_BASIC",
+      "title": "맨몸 기초 단련",
+      "description": "호흡·자세·지구력을 혼자 반복한다.",
+      "main_stat": "STA",
+      "main_stat_id": "STAT_STAMINA",
+      "xp": [
+        8,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "STA": 8,
+        "AGI": 4,
+        "PRED": 4
+      },
+      "rationales": {
+        "policy": "Keep current main4+secondary2+2 identities; apply already proposed8+4+4. Existing secondary semantics are retained,not silently rewritten."
+      },
+      "current_gate": {
+        "requirement_kind": 0,
+        "stage": 0,
+        "evidence": ""
+      },
+      "status": "existing7training combinations at previously proposed16XP,not applied"
+    },
+    {
+      "name": "기존_서책읽기",
+      "mode": "train",
+      "owner": null,
+      "owner_npc_id": null,
+      "activity_id": "ACT_TRAIN_SELF_KNOWLEDGE_BASIC",
+      "title": "읽고 요약하기",
+      "description": "책의 내용을 읽고 자신의 말로 다시 정리한다.",
+      "main_stat": "KNOW",
+      "main_stat_id": "STAT_KNOWLEDGE",
+      "xp": [
+        0,
+        0,
+        0,
+        8,
+        4,
+        0,
+        0,
+        0,
+        4
+      ],
+      "reward_parts": {
+        "KNOW": 8,
+        "OBS": 4,
+        "CREA": 4
+      },
+      "rationales": {
+        "policy": "Keep current main4+secondary2+2 identities; apply already proposed8+4+4. Existing secondary semantics are retained,not silently rewritten."
+      },
+      "current_gate": {
+        "requirement_kind": 1,
+        "stage": 0,
+        "evidence": "BOOK_KNOWLEDGE_PRIMER"
+      },
+      "status": "existing7training combinations at previously proposed16XP,not applied"
+    },
+    {
+      "name": "기존_민첩몸풀기",
+      "mode": "train",
+      "owner": null,
+      "owner_npc_id": null,
+      "activity_id": "ACT_TRAIN_SELF_AGILITY_BASIC",
+      "title": "발놀림·균형 연습",
+      "description": "좁은 선과 낮은 장애물을 이용해 균형과 발놀림을 연습한다.",
+      "main_stat": "AGI",
+      "main_stat_id": "STAT_AGILITY",
+      "xp": [
+        4,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "reward_parts": {
+        "STA": 4,
+        "AGI": 8,
+        "CREA": 4
+      },
+      "rationales": {
+        "policy": "Keep current main4+secondary2+2 identities; apply already proposed8+4+4. Existing secondary semantics are retained,not silently rewritten."
+      },
+      "current_gate": {
+        "requirement_kind": 0,
+        "stage": 0,
+        "evidence": ""
+      },
+      "status": "existing7training combinations at previously proposed16XP,not applied"
+    },
+    {
+      "name": "기존_손끝훈련",
+      "mode": "train",
+      "owner": null,
+      "owner_npc_id": null,
+      "activity_id": "ACT_TRAIN_SELF_CRAFT_BASIC",
+      "title": "매듭·손기술 연습",
+      "description": "끈과 낡은 도구로 반복 손연습을 한다.",
+      "main_stat": "DEX",
+      "main_stat_id": "STAT_CRAFT",
+      "xp": [
+        0,
+        0,
+        8,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4
+      ],
+      "reward_parts": {
+        "DEX": 8,
+        "OBS": 4,
+        "CREA": 4
+      },
+      "rationales": {
+        "policy": "Keep current main4+secondary2+2 identities; apply already proposed8+4+4. Existing secondary semantics are retained,not silently rewritten."
+      },
+      "current_gate": {
+        "requirement_kind": 0,
+        "stage": 0,
+        "evidence": ""
+      },
+      "status": "existing7training combinations at previously proposed16XP,not applied"
+    },
+    {
+      "name": "기존_둘러보기",
+      "mode": "train",
+      "owner": null,
+      "owner_npc_id": null,
+      "activity_id": "ACT_TRAIN_SELF_OBSERVATION_BASIC",
+      "title": "관찰기록법 따라하기",
+      "description": "사물과 풍경을 순서대로 관찰하고 기록한다.",
+      "main_stat": "OBS",
+      "main_stat_id": "STAT_OBSERVATION",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        4,
+        0,
+        4
+      ],
+      "reward_parts": {
+        "OBS": 8,
+        "EMP": 4,
+        "CREA": 4
+      },
+      "rationales": {
+        "policy": "Keep current main4+secondary2+2 identities; apply already proposed8+4+4. Existing secondary semantics are retained,not silently rewritten."
+      },
+      "current_gate": {
+        "requirement_kind": 1,
+        "stage": 0,
+        "evidence": "BOOK_OBSERVATION_METHOD"
+      },
+      "status": "existing7training combinations at previously proposed16XP,not applied"
+    },
+    {
+      "name": "기존_대화되짚기",
+      "mode": "train",
+      "owner": null,
+      "owner_npc_id": null,
+      "activity_id": "ACT_TRAIN_SELF_EMPATHY_BASIC",
+      "title": "대화 되짚어보기",
+      "description": "실제로 나눈 대화를 떠올리며 상대가 왜 그렇게 말했는지 정리한다.",
+      "main_stat": "EMP",
+      "main_stat_id": "STAT_EMPATHY",
+      "xp": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        0,
+        8,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "KNOW": 4,
+        "OBS": 4,
+        "EMP": 8
+      },
+      "rationales": {
+        "policy": "Keep current main4+secondary2+2 identities; apply already proposed8+4+4. Existing secondary semantics are retained,not silently rewritten."
+      },
+      "current_gate": {
+        "requirement_kind": 2,
+        "stage": 0,
+        "evidence": "TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED"
+      },
+      "status": "existing7training combinations at previously proposed16XP,not applied"
+    },
+    {
+      "name": "기존_아이디어스케치",
+      "mode": "train",
+      "owner": null,
+      "owner_npc_id": null,
+      "activity_id": "ACT_TRAIN_SELF_CREATIVITY_BASIC",
+      "title": "짧은 이야기·도안 만들기",
+      "description": "짧은 이야기나 장식 도안을 스스로 만들어본다.",
+      "main_stat": "CREA",
+      "main_stat_id": "STAT_CREATIVITY",
+      "xp": [
+        0,
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        0,
+        8
+      ],
+      "reward_parts": {
+        "KNOW": 4,
+        "PRED": 4,
+        "CREA": 8
+      },
+      "rationales": {
+        "policy": "Keep current main4+secondary2+2 identities; apply already proposed8+4+4. Existing secondary semantics are retained,not silently rewritten."
+      },
+      "current_gate": {
+        "requirement_kind": 0,
+        "stage": 0,
+        "evidence": ""
+      },
+      "status": "existing7training combinations at previously proposed16XP,not applied"
+    },
+    {
+      "name": "신규_반복작업",
+      "mode": "train",
+      "owner": null,
+      "owner_npc_id": null,
+      "activity_id": null,
+      "title": "반복작업",
+      "main_stat": "STA",
+      "xp": [
+        8,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "STA": 8,
+        "AGI": 4,
+        "DEX": 4
+      },
+      "rationales": {
+        "scene": "반복 운반·정리 작업에서 버티는 체력,몸을 옮기는 기민,물건을 맞춰 다루는 재주를 함께 사용한다."
+      },
+      "status": "previously proposed training addition; not an actual card/StableID; year2release is a separate campaign assumption"
+    },
+    {
+      "name": "신규_현장가설",
+      "mode": "train",
+      "owner": null,
+      "owner_npc_id": null,
+      "activity_id": null,
+      "title": "현장가설",
+      "main_stat": "PRED",
+      "xp": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        8,
+        0,
+        0,
+        0
+      ],
+      "reward_parts": {
+        "KNOW": 4,
+        "OBS": 4,
+        "PRED": 8
+      },
+      "rationales": {
+        "scene": "관측한 사실과 지식으로 다음 변화·위치를 가정하고 확인한다. 통찰3능력의 현장 실습이다."
+      },
+      "status": "previously proposed training addition; not an actual card/StableID; year2release is a separate campaign assumption"
+    }
+  ],
+  "cooperative_options_optional": [
+    {
+      "name": "마르다_공동준비",
+      "mode": "work",
+      "owner": "마르다",
+      "owner_npc_id": "NPC_INNKEEPER",
+      "activity_id": null,
+      "draft_activity_id": "ACT_WORK_INNKEEPER_COORDINATE_SHARED_PREP",
+      "title": "공동 식탁·객실 준비",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        10,
+        0
+      ],
+      "reward_parts": {
+        "LEAD": 10,
+        "EMP": 4
+      },
+      "required_scene": "플레이어가 실제 동료들과 식탁·객실 준비를 함께 하며 맡을 일과 준비 순서를 조율한다.",
+      "rationale": "기본 객실·식탁 준비의 공감 주축은 유지하고, 실제 참여자의 역할을 나누는 별도 변형에서만 통솔을 부여한다.",
+      "status": "Separate proposed unregistered action; excluded from base29 and base numerical diagnostics",
+      "configuration_tags_proposed": [
+        "V9_PROPOSED_COOPERATIVE",
+        "REQUIRES_TRUST_STAR_2",
+        "REQUIRES_REAL_SHARED_SCENE"
+      ],
+      "minimum_trust_stars_proposal": 2,
+      "first_successful_owner_visit_required_for_work_proposal": true,
+      "earliest_after_visit": "following half-month, matching basic work rule",
+      "needs_real_other_participants": true,
+      "cast_authored": false,
+      "gold_income_base": 12,
+      "gold_cost": 0,
+      "fatigue_delta": 6,
+      "energy_cost": 23,
+      "proposed_affinity_gain": 2,
+      "current_related_basic_card_affinity_gain": 1,
+      "resource_policy": "Same base wage, fee, energy and fatigue as the related existing basic action; no extra XP multiplier"
+    },
+    {
+      "name": "로다_합동리허설",
+      "mode": "work",
+      "owner": "로다",
+      "owner_npc_id": "NPC_MUSICIAN",
+      "activity_id": null,
+      "draft_activity_id": "ACT_WORK_MUSICIAN_GROUP_REHEARSAL",
+      "title": "합동 리허설 준비",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        4
+      ],
+      "reward_parts": {
+        "LEAD": 10,
+        "CREA": 4
+      },
+      "required_scene": "플레이어가 실제 연주·노래 참여자들의 들어오는 순서와 신호를 맞춰 리허설을 진행한다.",
+      "rationale": "악기·의자·악보 정리만으로 통솔을 주지 않는다. 함께 하는 사람의 시작·교대·마무리를 조율하는 별도 일이다.",
+      "status": "Separate proposed unregistered action; excluded from base29 and base numerical diagnostics",
+      "configuration_tags_proposed": [
+        "V9_PROPOSED_COOPERATIVE",
+        "REQUIRES_TRUST_STAR_2",
+        "REQUIRES_REAL_SHARED_SCENE"
+      ],
+      "minimum_trust_stars_proposal": 2,
+      "first_successful_owner_visit_required_for_work_proposal": true,
+      "earliest_after_visit": "following half-month, matching basic work rule",
+      "needs_real_other_participants": true,
+      "cast_authored": false,
+      "gold_income_base": 11,
+      "gold_cost": 0,
+      "fatigue_delta": 4,
+      "energy_cost": 23,
+      "proposed_affinity_gain": 2,
+      "current_related_basic_card_affinity_gain": 1,
+      "resource_policy": "Same base wage, fee, energy and fatigue as the related existing basic action; no extra XP multiplier"
+    },
+    {
+      "name": "마르다_준비역할배우기",
+      "mode": "learn",
+      "owner": "마르다",
+      "owner_npc_id": "NPC_INNKEEPER",
+      "activity_id": null,
+      "draft_activity_id": "ACT_LEARN_INNKEEPER_PREP_ROLE_ASSIGNMENT",
+      "title": "공동 준비의 역할 나누기 배우기",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        6,
+        28,
+        0
+      ],
+      "reward_parts": {
+        "LEAD": 28,
+        "EMP": 6,
+        "OBS": 6
+      },
+      "required_scene": "공동 준비에 참여한 사람들의 상태와 공간 동선을 보고 일을 나눈 뒤 함께 점검한다.",
+      "rationale": "역할·순서 조율이 통솔, 참여자의 상태 파악이 공감, 공간과 준비 상태 확인이 관찰이다.",
+      "status": "Separate proposed unregistered action; excluded from base29 and base numerical diagnostics",
+      "configuration_tags_proposed": [
+        "V9_PROPOSED_COOPERATIVE",
+        "REQUIRES_TRUST_STAR_2",
+        "REQUIRES_REAL_SHARED_SCENE"
+      ],
+      "minimum_trust_stars_proposal": 2,
+      "first_successful_owner_visit_required_for_work_proposal": false,
+      "earliest_after_visit": null,
+      "needs_real_other_participants": true,
+      "cast_authored": false,
+      "gold_income_base": 0,
+      "gold_cost": 60,
+      "fatigue_delta": 6,
+      "energy_cost": 24,
+      "proposed_affinity_gain": 4,
+      "current_related_basic_card_affinity_gain": 1,
+      "resource_policy": "Same base wage, fee, energy and fatigue as the related existing basic action; no extra XP multiplier"
+    },
+    {
+      "name": "로다_공동후렴배우기",
+      "mode": "learn",
+      "owner": "로다",
+      "owner_npc_id": "NPC_MUSICIAN",
+      "activity_id": null,
+      "draft_activity_id": "ACT_LEARN_MUSICIAN_GROUP_CHORUS",
+      "title": "함께 부르는 후렴 맞추기 배우기",
+      "xp": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        28,
+        6
+      ],
+      "reward_parts": {
+        "LEAD": 28,
+        "EMP": 6,
+        "CREA": 6
+      },
+      "required_scene": "실제 참여자와 함께 후렴의 들어오는 순서·호흡·신호를 정하고 시연해 본다.",
+      "rationale": "집단의 시작과 신호 조율이 통솔, 참여자의 호흡·감정 읽기가 공감, 후렴 변주의 구성이 창의다.",
+      "status": "Separate proposed unregistered action; excluded from base29 and base numerical diagnostics",
+      "configuration_tags_proposed": [
+        "V9_PROPOSED_COOPERATIVE",
+        "REQUIRES_TRUST_STAR_2",
+        "REQUIRES_REAL_SHARED_SCENE"
+      ],
+      "minimum_trust_stars_proposal": 2,
+      "first_successful_owner_visit_required_for_work_proposal": false,
+      "earliest_after_visit": null,
+      "needs_real_other_participants": true,
+      "cast_authored": false,
+      "gold_income_base": 0,
+      "gold_cost": 60,
+      "fatigue_delta": 6,
+      "energy_cost": 24,
+      "proposed_affinity_gain": 4,
+      "current_related_basic_card_affinity_gain": 1,
+      "resource_policy": "Same base wage, fee, energy and fatigue as the related existing basic action; no extra XP multiplier"
+    }
+  ],
+  "xp_totals": {
+    "work": 14,
+    "learn": 40,
+    "train": 16
+  },
+  "lesson_gold_current_and_comparison_default": 60,
+  "gate_scenarios": {
+    "runtime_current": "Dido NPC_INSTRUCTOR basic lesson RequirementNone; other 11 require old RelationStage>=2 with valid Trust evidence. This is not proof of equivalence to two new trust stars. Actual work requires a successful visit in an earlier half-month.",
+    "recommended_v9_foundation_one_star": {
+      "status": "Initial operational proposal, not implemented or user-finalized",
+      "default_other_11_minimum_stars": 1,
+      "first_trust_fetch_actual_hand_in_required": true,
+      "Dido_basic_minimum_stars": 0,
+      "Dido_basic_relation_independent": true,
+      "Dido_prior_visit_requirement_added": false,
+      "lesson_xp": 40,
+      "lesson_gold": 60,
+      "basic_work_rule": "Keep actual prior successful visit; available from next half-month, without an added trust-star gate"
+    },
+    "comparison_two_star_bridge": {
+      "status": "Research comparator only; do not copy old Stage2 into two stars as fact",
+      "default_other_11_minimum_stars": 2,
+      "Dido_basic_minimum_stars": 0,
+      "lesson_xp": 40,
+      "lesson_gold": 60
+    },
+    "second_star": "Applied lesson/content variants retain 40 XP. Four optional cooperative actions are recommended at two stars; basic action primary axes remain unchanged.",
+    "third_star": "Closing manuscript, role payoff or mastery content; no automatic XP multiplier, free tuition or thirteenth unconditional Idro lesson."
+  },
+  "leadership_supply": {
+    "base29_primary_or_secondary_entries": 0,
+    "interpretation": "Base actual-task-aligned 29 contains no LEAD reward. Optional four cooperative actions are separate proposed unregistered content and are not counted in base29 or its base diagnostics.",
+    "Idro_unconditional_lesson_added": false
+  },
+  "limits": [
+    "Fixed14/40/16are inherited redesign numbers; actual runtime work10/learn20/train8stillunchanged.",
+    "Secondary rewards are proposals justified by tasks,not existing asset fields.",
+    "Guard/coachman AGImain retained from actual card;lesson scene needs actual movement/adjustment practice rather than only verbal route theory.",
+    "Scholar PREDsecondary is an explicitly added source/sequence inference task; without that actual task,do not grant it automatically.",
+    "Optional cooperative entries require real group actions and authored casts;not a new UI,free stat selector or implicit extra lesson slot.",
+    "Gate1vs2comparison retains40XPand60G;newstars do not silently inherit oldStage/Trust equivalence.",
+    "Old v8 fixed choices/campaign/adaptive success claims require replay or reoptimization after changing vectors."
+  ],
+  "affinity_gain_policy": {
+    "current_runtime_work": 1,
+    "current_runtime_learn": 1,
+    "planned_work": 2,
+    "planned_learn": 4,
+    "status": "Planned relationship economy differs from current basic card familiarityGain; not implemented by this audit"
+  },
+  "optional_cooperative_cast_policy": "Every relationship NPC participating in the shared scene receives affinity, including non-speaking participants. Offscene residents do not. Casts remain unauthored and must not be inferred from village residency.",
+  "base29_options_semantic_sha256": "bf6426ee246d164d1a962417ba2d6f5cd1c04be1d99d1c7c296c2502ce86418d"
+}

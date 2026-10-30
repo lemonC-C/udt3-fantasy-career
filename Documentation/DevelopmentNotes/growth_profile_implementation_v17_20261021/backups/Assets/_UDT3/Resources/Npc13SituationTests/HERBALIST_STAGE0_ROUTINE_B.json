@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_HERBALIST_STAGE0_ROUTINE_B",
+  "npcId": "NPC_HERBALIST",
+  "activityId": "ACT_VISIT_HERBALIST",
+  "openingNodeId": "N_HERBALIST_STAGE0_ROUTINE_B_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_HERBALIST_FIRST_VISIT",
+  "situationTitle": "창가의 새순",
+  "situationText": "Stage 0\n창가에 작은 화분들이 줄지어 있다. 한 포기에서 연한 새잎이 막 올라왔다.\n이건 며칠 전까지만 해도 아무것도 안 보였는데.\n아침에 보니까 새잎이 올라왔네.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_B_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "창가에 작은 화분들이 줄지어 있다. 한 포기에서 연한 새잎이 막 올라왔다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "이건 며칠 전까지만 해도 아무것도 안 보였는데."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "아침에 보니까 새잎이 올라왔네."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_B_CHOICE"
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_B_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_HERBALIST_STAGE0_ROUTINE_B_OPTION_01",
+          "text": "“매일 달라지는지 보세요?”",
+          "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_B_REPLY_01"
+        },
+        {
+          "choiceId": "CH_HERBALIST_STAGE0_ROUTINE_B_OPTION_02",
+          "text": "“직접 기르는 약초도 많아요?”",
+          "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_B_REPLY_02"
+        },
+        {
+          "choiceId": "CH_HERBALIST_STAGE0_ROUTINE_B_OPTION_03",
+          "text": "“창가가 제일 잘 자라요?”",
+          "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_B_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_B_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "매일 달라지는지 보세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "매일 똑같이 들여다보진 않아도 눈에 들어와."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "어제 없던 게 생기면 금방 보이거든."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_B_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "직접 기르는 약초도 많아요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "가까이 두고 쓰는 건 조금씩 길러."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "바깥에서만 자라는 건 때 맞춰 나가서 보고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_B_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "창가가 제일 잘 자라요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "풀마다 달라."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_HERBALIST",
+          "speakerLabel": "뵈뵈",
+          "text": "볕 좋아하는 애도 있고, 여기 두면 금방 축 처지는 애도 있어."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_HERBALIST_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_HERBALIST_STAGE0_ROUTINE_B_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "뵈뵈가 햇빛 쪽으로 너무 기운 화분 하나를 살짝 돌려놓는다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "PHOEBE-S0B",
+    "sourceTextSha256": "4a31664d53d3a47bdf684089aeb66b69f5647dca11772214e6a4ffe6ad4027be",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

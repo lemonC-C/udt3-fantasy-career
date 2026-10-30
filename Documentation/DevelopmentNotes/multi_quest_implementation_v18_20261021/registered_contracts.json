@@ -1,0 +1,592 @@
+{
+  "documentSchemaVersion": 1,
+  "capturedUtc": "2026-10-21T00:48:57.3485986Z",
+  "purpose": "Production definition and generated system-text extraction only; no new Unity test execution.",
+  "extractionMethod": "Actual registered C# definitions and CreateSystem evaluated in an isolated document-extraction assembly. Only SerializeField/unused JsonUtility type stubs are supplied; no Unity Editor, run state, game save or service is invoked.",
+  "scope": {
+    "plannedQuestCount": 39,
+    "registeredRepresentativeQuestCount": 5,
+    "preservedExistingQuestCount": 1,
+    "newlyRegisteredQuestCount": 4,
+    "remainingUnimplementedQuestCount": 34,
+    "expandedNewSystemNodeCount": 36
+  },
+  "authority": "New permanent quest/material/handover IDs were adopted within the user-delegated ID authority and approved C representative-scope implementation; MODEL_* research IDs are not production IDs.",
+  "policies": {
+    "requiredAffinityNotConsumed": true,
+    "previousQuestRequiresActualCompletion": true,
+    "handoverConsumesActualQuantity": true,
+    "completionAffinityRequested": 2,
+    "actualAffinityGain": "min(2, max(0,100-currentAffinity))",
+    "noStageBasedAffinityMultiplier": true,
+    "noRegisteredIntermediateOrAdvancedLessons": true,
+    "newNpcDialogueInvented": false,
+    "nodeListingIsConditionalPresentationDataNotNineMandatorySequentialScreens": true,
+    "productionSourcesModifiedByThisExtraction": false,
+    "unityTestsAddedByThisExtraction": false,
+    "userSavesAccessed": false
+  },
+  "observation": "Latest CreateSystem uses the final Hangul syllable to select 이/가 and 을/를. Expanded text is preserved verbatim from that source; no NPC dialogue has been authored.",
+  "sources": [
+    {
+      "absolutePath": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scripts\\Core\\TrustQuestDefinition.cs",
+      "sha256": "a147f86fd7633345b930af8d27ae9ab90a4c98a3b51140613e9e12435de440c7"
+    },
+    {
+      "absolutePath": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scripts\\Core\\TrustQuestDialogueDefinition.cs",
+      "sha256": "31a8d32ceeb4fc56afd692afd46b47213ec740c3fefbb5d61481efcd3217148c"
+    },
+    {
+      "absolutePath": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\TrustQuests\\GaiusFirstTrust.json",
+      "sha256": "45081fa4635467aba78eee4896ea095f669eade71e6c7aa05343c94af0c0ed89"
+    },
+    {
+      "absolutePath": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Data\\System\\ActivityPlanCatalog.asset",
+      "sha256": "a387a26dac0858594aecdc376a77f12f3f82284955a307e027bfaa9e3d6c71c6"
+    }
+  ],
+  "canonicalPlanningUrl": "https://app.notion.com/p/3ff5072731a78194ba68d6456a9546de",
+  "quests": [
+    {
+      "definition": {
+        "QuestId": "QUEST_GAIUS_TRUST_01",
+        "NpcId": "NPC_COACHMAN",
+        "NpcName": "가이오",
+        "Title": "말이 쉴 자리",
+        "ResourceId": "RESOURCE_SOFT_DRY_GRASS",
+        "ResourceName": "부드러운 마른풀",
+        "Unit": "묶음",
+        "Quantity": 3,
+        "RegionId": "W1",
+        "RegionName": "서쪽 초장",
+        "Stage": 1,
+        "MinimumAffinity": 30,
+        "AffinityThreshold": 30,
+        "PreviousQuestId": null,
+        "HandoverSceneId": "DLG_COACHMAN_TRUST_01_HANDOVER",
+        "DialogueResourcePath": "TrustQuests/GaiusFirstTrust",
+        "RequestText": "부드러운 마른풀 3묶음",
+        "LessonDescription": "수레·길 판단 배우기",
+        "DefinitionVersion": 1,
+        "DefinitionHash": "bb0c6e467ff569c918353bfc6c5c23de45d053f74cafa95ed51ba8133dc2882b",
+        "CompletionAffinityGain": 2
+      },
+      "existingBasicLessonActivityId": "ACT_LEARN_COACHMAN_CART_ROUTE",
+      "hasExistingBasicLesson": true,
+      "hasRegisteredIntermediateOrAdvancedLesson": false,
+      "presentation": {
+        "mode": "preserved_resource_reference",
+        "resourcePath": "TrustQuests/GaiusFirstTrust",
+        "absolutePath": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Resources\\TrustQuests\\GaiusFirstTrust.json",
+        "sha256": "45081fa4635467aba78eee4896ea095f669eade71e6c7aa05343c94af0c0ed89",
+        "baselineSha256": "45081fa4635467aba78eee4896ea095f669eade71e6c7aa05343c94af0c0ed89",
+        "preservedBytesMatch": true,
+        "fullDialogueCopied": false
+      }
+    },
+    {
+      "definition": {
+        "QuestId": "QUEST_GAIUS_TRUST_02",
+        "NpcId": "NPC_COACHMAN",
+        "NpcName": "가이오",
+        "Title": "묶는 줄도 닳으니까",
+        "ResourceId": "RESOURCE_THICK_FIBER_STALKS",
+        "ResourceName": "두꺼운 섬유줄기",
+        "Unit": "묶음",
+        "Quantity": 4,
+        "RegionId": "S2",
+        "RegionName": "남쪽 광야",
+        "Stage": 2,
+        "MinimumAffinity": 60,
+        "AffinityThreshold": 60,
+        "PreviousQuestId": "QUEST_GAIUS_TRUST_01",
+        "HandoverSceneId": "DLG_COACHMAN_TRUST_02_HANDOVER",
+        "DialogueResourcePath": null,
+        "RequestText": "두꺼운 섬유줄기 4묶음",
+        "LessonDescription": null,
+        "DefinitionVersion": 1,
+        "DefinitionHash": "9730d9a0af01c8972147f7df078dc77ebfc83abd67fea9bc3ee1f41963b4921d",
+        "CompletionAffinityGain": 2
+      },
+      "existingBasicLessonActivityId": null,
+      "hasExistingBasicLesson": false,
+      "hasRegisteredIntermediateOrAdvancedLesson": false,
+      "presentation": {
+        "mode": "source_CreateSystem_expansion",
+        "contentVersion": 1,
+        "schemaVersion": 1,
+        "completionTextFromDefinition": null,
+        "nodes": [
+          {
+            "key": "request_received",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "가이오의 의뢰 「묶는 줄도 닳으니까」\n남쪽 광야에서 두꺼운 섬유줄기 4묶음 확보",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "request_reminder",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "남쪽 광야 · 두꺼운 섬유줄기 4묶음",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "insufficient",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "인계할 물품이 부족합니다.\n두꺼운 섬유줄기 4묶음이 필요합니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "stock_ready",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "필요한 물품을 보유하고 있습니다.\n두꺼운 섬유줄기 4묶음",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "before_handoff",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "가이오에게 두꺼운 섬유줄기 4묶음을 인계합니다.\n인계한 물품은 보관 수량에서 차감됩니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "completed",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "의뢰 「묶는 줄도 닳으니까」를 완료했습니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "revisit",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "완료한 의뢰입니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "lesson_intro",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "leave_without_change",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "물품을 인계하지 않았습니다.",
+                "isNarration": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "definition": {
+        "QuestId": "QUEST_HURAM_TRUST_01",
+        "NpcId": "NPC_BLACKSMITH",
+        "NpcName": "후람",
+        "Title": "손잡이를 다시 잡으려면",
+        "ResourceId": "RESOURCE_RESIN_LUMPS",
+        "ResourceName": "송진 덩이",
+        "Unit": "개",
+        "Quantity": 2,
+        "RegionId": "E2",
+        "RegionName": "동쪽 숲길",
+        "Stage": 1,
+        "MinimumAffinity": 30,
+        "AffinityThreshold": 30,
+        "PreviousQuestId": null,
+        "HandoverSceneId": "DLG_BLACKSMITH_TRUST_01_HANDOVER",
+        "DialogueResourcePath": null,
+        "RequestText": "송진 덩이 2개",
+        "LessonDescription": "철제 고리 제작 배우기",
+        "DefinitionVersion": 1,
+        "DefinitionHash": "66f9a5c4649355bae640f9547fad5bded46f5e5b6d12f2e7d3f6f4d3f4578903",
+        "CompletionAffinityGain": 2
+      },
+      "existingBasicLessonActivityId": "ACT_LEARN_BLACKSMITH_FORGE_RING",
+      "hasExistingBasicLesson": true,
+      "hasRegisteredIntermediateOrAdvancedLesson": false,
+      "presentation": {
+        "mode": "source_CreateSystem_expansion",
+        "contentVersion": 1,
+        "schemaVersion": 1,
+        "completionTextFromDefinition": null,
+        "nodes": [
+          {
+            "key": "request_received",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "후람의 의뢰 「손잡이를 다시 잡으려면」\n동쪽 숲길에서 송진 덩이 2개 확보",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "request_reminder",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "동쪽 숲길 · 송진 덩이 2개",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "insufficient",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "인계할 물품이 부족합니다.\n송진 덩이 2개가 필요합니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "stock_ready",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "필요한 물품을 보유하고 있습니다.\n송진 덩이 2개",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "before_handoff",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "후람에게 송진 덩이 2개를 인계합니다.\n인계한 물품은 보관 수량에서 차감됩니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "completed",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "의뢰 「손잡이를 다시 잡으려면」를 완료했습니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "revisit",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "완료한 의뢰입니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "lesson_intro",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "후람의 기본수업을 새 계획에 넣을 수 있습니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "leave_without_change",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "물품을 인계하지 않았습니다.",
+                "isNarration": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "definition": {
+        "QuestId": "QUEST_IDRO_TRUST_01",
+        "NpcId": "NPC_CHIEF",
+        "NpcName": "이드로",
+        "Title": "표지가 바람에 풀리지 않게",
+        "ResourceId": "RESOURCE_TOUGH_GRASS_STALKS",
+        "ResourceName": "질긴 풀줄기",
+        "Unit": "묶음",
+        "Quantity": 3,
+        "RegionId": "S1",
+        "RegionName": "남쪽 초장",
+        "Stage": 1,
+        "MinimumAffinity": 30,
+        "AffinityThreshold": 30,
+        "PreviousQuestId": null,
+        "HandoverSceneId": "DLG_CHIEF_TRUST_01_HANDOVER",
+        "DialogueResourcePath": null,
+        "RequestText": "질긴 풀줄기 3묶음",
+        "LessonDescription": null,
+        "DefinitionVersion": 1,
+        "DefinitionHash": "c7543956c9d2d84ebcb16bd09442a41c3cc714ef911b4faf459080a151d884dd",
+        "CompletionAffinityGain": 2
+      },
+      "existingBasicLessonActivityId": null,
+      "hasExistingBasicLesson": false,
+      "hasRegisteredIntermediateOrAdvancedLesson": false,
+      "presentation": {
+        "mode": "source_CreateSystem_expansion",
+        "contentVersion": 1,
+        "schemaVersion": 1,
+        "completionTextFromDefinition": null,
+        "nodes": [
+          {
+            "key": "request_received",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "이드로의 의뢰 「표지가 바람에 풀리지 않게」\n남쪽 초장에서 질긴 풀줄기 3묶음 확보",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "request_reminder",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "남쪽 초장 · 질긴 풀줄기 3묶음",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "insufficient",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "인계할 물품이 부족합니다.\n질긴 풀줄기 3묶음이 필요합니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "stock_ready",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "필요한 물품을 보유하고 있습니다.\n질긴 풀줄기 3묶음",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "before_handoff",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "이드로에게 질긴 풀줄기 3묶음을 인계합니다.\n인계한 물품은 보관 수량에서 차감됩니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "completed",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "의뢰 「표지가 바람에 풀리지 않게」를 완료했습니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "revisit",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "완료한 의뢰입니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "lesson_intro",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "leave_without_change",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "물품을 인계하지 않았습니다.",
+                "isNarration": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "definition": {
+        "QuestId": "QUEST_IDRO_TRUST_02",
+        "NpcId": "NPC_CHIEF",
+        "NpcName": "이드로",
+        "Title": "비 맞는 게시판",
+        "ResourceId": "RESOURCE_RESIN_LUMPS",
+        "ResourceName": "송진 덩이",
+        "Unit": "개",
+        "Quantity": 4,
+        "RegionId": "E2",
+        "RegionName": "동쪽 숲길",
+        "Stage": 2,
+        "MinimumAffinity": 60,
+        "AffinityThreshold": 60,
+        "PreviousQuestId": "QUEST_IDRO_TRUST_01",
+        "HandoverSceneId": "DLG_CHIEF_TRUST_02_HANDOVER",
+        "DialogueResourcePath": null,
+        "RequestText": "송진 덩이 4개",
+        "LessonDescription": null,
+        "DefinitionVersion": 1,
+        "DefinitionHash": "cf9db4756ae503a0854bdcbe3e2bf59dc453434852f9875ed577f6c4e5b1966e",
+        "CompletionAffinityGain": 2
+      },
+      "existingBasicLessonActivityId": null,
+      "hasExistingBasicLesson": false,
+      "hasRegisteredIntermediateOrAdvancedLesson": false,
+      "presentation": {
+        "mode": "source_CreateSystem_expansion",
+        "contentVersion": 1,
+        "schemaVersion": 1,
+        "completionTextFromDefinition": null,
+        "nodes": [
+          {
+            "key": "request_received",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "이드로의 의뢰 「비 맞는 게시판」\n동쪽 숲길에서 송진 덩이 4개 확보",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "request_reminder",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "동쪽 숲길 · 송진 덩이 4개",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "insufficient",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "인계할 물품이 부족합니다.\n송진 덩이 4개가 필요합니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "stock_ready",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "필요한 물품을 보유하고 있습니다.\n송진 덩이 4개",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "before_handoff",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "이드로에게 송진 덩이 4개를 인계합니다.\n인계한 물품은 보관 수량에서 차감됩니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "completed",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "의뢰 「비 맞는 게시판」를 완료했습니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "revisit",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "완료한 의뢰입니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "lesson_intro",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다.",
+                "isNarration": true
+              }
+            ]
+          },
+          {
+            "key": "leave_without_change",
+            "lines": [
+              {
+                "speaker": "연출",
+                "text": "물품을 인계하지 않았습니다.",
+                "isNarration": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

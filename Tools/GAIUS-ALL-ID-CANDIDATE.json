@@ -1,0 +1,2244 @@
+{
+  "status": "CANDIDATE_OWNER_APPROVAL_REQUIRED",
+  "artifactKind": "SourceInventoryAndStableIdProposal",
+  "preparedOn": "2026-10-02",
+  "authority": "Research/proposal only. No runtime or Notion registration. Not an approval record.",
+  "scope": "Gaius eight local manuscripts; first visit existing approved ten IDs excluded.",
+  "sourceHashManifest": "Tools/GaiusApprovedSources/SHA256.txt",
+  "sourceHashVerification": "All eight copied source files matched supplied SHA256 on 2026-10-02.",
+  "contentUnits": {
+    "authoredGroupsIncludingFirstVisit": 41,
+    "concreteVariantsIncludingFirstVisit": 43,
+    "existingFirstVisit": 1,
+    "newSceneOrInsertContainers": 42
+  },
+  "counts": {
+    "newScenes": 42,
+    "newNodes": 198,
+    "newChoices": 72,
+    "total": 312
+  },
+  "nodePolicy": "Regular 3-choice scenes use OPEN/CHOICE/REPLY_01..03/CLOSE. Linear content uses one BODY. Authored repeat/conditional text has explicit candidate node IDs to freeze the selected text on resume, not extra scenes. Scene-local background speakers need no new permanent NPC IDs.",
+  "existingApprovedIdAddendum": "Tools/GAIUS-FIRST-VISIT-STABLE-ID-ADDENDUM.json",
+  "knownGaps": [
+    "EV2 final participation buttons have no authored player sentences; approval of IDs does not approve invented dialogue.",
+    "Trust event slot/stamina/fatigue/Gold/XP/scheduling/cancellation/recurrence/thresholds and actual Trust operation IDs require canonical bindings.",
+    "Cameo probability/cooldown/exact bonuses/paid-rental settlement are not fixed in the TXT files.",
+    "Exact state bindings for weather/time/availability/urgent work/horse-cart constraints and relation variants are needed; do not fabricate evidence.",
+    "Callback priority descriptions differ between common rules and section09; resolve against latest canonical rule.",
+    "C01_COMPLETE / C01_PRIMARY_JOB are authoring placeholders, not new IDs. Verify actual completed responsibility and NPC knowledge using the confirmed IDs in canonicalReferences.",
+    "EV1 inaccessible settlement and EV2 changed-context/late-delivery failure branches are incomplete.",
+    "Current single-choice first-visit save model needs graph progress, multiple decisions, conditional node selection, repeated occurrence history and pending quest/cameo phases before full execution.",
+    "Latest 2026-09-30 relationship override forbids first Trust or Stage2 solely from C01. Stage thresholds and first non-C01 Trust path remain open."
+  ],
+  "canonicalReferences": {
+    "approvalUrl": "https://app.notion.com/p/3e35072731a781478f8ecc7320bbd117",
+    "approvalFinding": "v1.6 last section approves all Callback8 v0_1.txt, priority/reuse/Knowledge Guard on 2026-09-22. Internal CANDIDATE is historical. This approval does not approve these new Stable IDs.",
+    "existingC01KnowledgeIds": [
+      "MEM_NPC_COACHMAN_C01_ARTISAN",
+      "MEM_NPC_COACHMAN_C01_GUARDIAN",
+      "MEM_NPC_COACHMAN_C01_TRADER",
+      "MEM_NPC_COACHMAN_C01_MESSENGER"
+    ],
+    "memoryMapping": "Manuscript GAIUS_MEM_C01_* aliases map to the four existing MEM_NPC_COACHMAN_C01_* IDs above. No new Memory IDs are proposed.",
+    "existingCoreDialogueOptions": [
+      "DLG_COACHMAN_C01_CALLBACK_ARTISAN",
+      "DLG_COACHMAN_C01_CALLBACK_GUARDIAN",
+      "DLG_COACHMAN_C01_CALLBACK_TRADER",
+      "DLG_COACHMAN_C01_CALLBACK_MESSENGER",
+      "DLG_COACHMAN_C01_CALLBACK_NONE"
+    ],
+    "corePolicy": "New CALLBACK_01..04 scene containers do not rename or override existing C01 Core DialogueOption IDs or source lines."
+  },
+  "collisionCheck": {
+    "checkedOn": "2026-10-02",
+    "scope": "rg all repository searchable text excluding this proposal, inventory and generated Library/Temp/Logs/obj/UserSettings.",
+    "candidateIdsAlreadyPresent": 0
+  },
+  "entries": [
+    {
+      "id": "DLG_COACHMAN_STAGE0_ROUTINE_A",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "오늘은 돌아서 왔어 — 비 뒤 흙길·운행 귀환; 눈/빙판에는 사용하지 않음"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_A_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_A_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_A_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_A_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE0_ROUTINE_A_SAFE_RETURN",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE0_ROUTINE_A_DETOUR_REASON",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE0_ROUTINE_A_DETOUR_SIGHTS",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_STAGE0_ROUTINE_B",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "남겨둔 빈칸 — 적재 전; 빈칸은 돌아올 짐을 위한 공간"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_B_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_B_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_B_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_B_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE0_ROUTINE_B_SUPPLIES",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE0_ROUTINE_B_HEAVY_FIRST",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE0_ROUTINE_B_EMPTY_SPACE",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_STAGE0_ROUTINE_C",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "이쪽은 아직 식사 중 — 말 식사·비긴급·울타리 밖"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_C_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_C_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_C_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_C_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE0_ROUTINE_C_WAIT",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE0_ROUTINE_C_HORSE_FAMILIARITY",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE0_ROUTINE_C_NONTRAVEL_DAY",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_STAGE0_ROUTINE_D",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "05",
+      "purpose": "마부도 쉬는 시간 — 운행과 정리 완료; 휴식 보상 없음"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_D_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "05",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_D_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "05",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "05",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "05",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_D_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "05",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE0_ROUTINE_D_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "05",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE0_ROUTINE_D_REST_TOGETHER",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "05",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE0_ROUTINE_D_WATCHING_CART",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "05",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE0_ROUTINE_D_ROAD_MEAL",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_FirstVisit_Stage0_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "05",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_STAGE1_ENTRY",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "먼저 부르는 이름 — 실제 Stage1 진입 최초1회; 이름 인지 필요"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ENTRY_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ENTRY_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ENTRY_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ENTRY_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ENTRY_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ENTRY_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ENTRY_HERE_COMFORT",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ENTRY_RECOGNITION",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ENTRY_WORK_FINISHED",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_STAGE1_ROUTINE_A_TALK",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-1",
+      "purpose": "짐 얘기 말고 — 실제 첫방문 TALK 선택 이력 필요"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-1",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-1",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-1",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-1",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-1",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-1",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ROUTINE_A_TALK_QUIET",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-1",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ROUTINE_A_TALK_ROAD_COMPANY",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-1",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ROUTINE_A_TALK_FUNNY_STORY",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-1",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_STAGE1_ROUTINE_A_WORK",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-2",
+      "purpose": "오늘은 끈을 바꾸는 날 — 실제 첫방문 WORK 선택 이력 필요"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-2",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-2",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-2",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-2",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-2",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_WORK_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-2",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ROUTINE_A_WORK_REASSURANCE",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-2",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ROUTINE_A_WORK_DISCARD_ROPE",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-2",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ROUTINE_A_WORK_SELF_REPAIR",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-2",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_STAGE1_ROUTINE_A_HORSE",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-3",
+      "purpose": "오늘은 졸고 있네 — 실제 첫방문 HORSE 선택 이력 필요"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_HORSE_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-3",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_HORSE_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-3",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_HORSE_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-3",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_HORSE_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-3",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_HORSE_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-3",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_A_HORSE_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-3",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ROUTINE_A_HORSE_QUIET",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-3",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ROUTINE_A_HORSE_RECOGNITION",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-3",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ROUTINE_A_HORSE_TEMPERAMENT",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02 A-3",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_STAGE1_ROUTINE_B",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "네 쪽에서는 보였구나 — 정지·빈 수레·고임목·말 분리; 달그락 효과음"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_B_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_B_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_B_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_B_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_B_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_B_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ROUTINE_B_LOOK_TOGETHER",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ROUTINE_B_COVER_RING",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ROUTINE_B_ATTENTIVE",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_STAGE1_ROUTINE_C",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "네가 챙긴다면 — 도시락 준비; 가상 취향 대화이며 물품 소비 없음"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_C_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_C_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_C_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_C_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_C_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ROUTINE_C_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ROUTINE_C_BREAD",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ROUTINE_C_WARM_FOOD",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE1_ROUTINE_C_FAVORITE_SNACK",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_STAGE2_ENTRY",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "같이 준비하는 사람 — 실제 Stage2 및 Trust 근거; C01 기억=새 Trust 지급으로 해석 금지"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ENTRY_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ENTRY_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ENTRY_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ENTRY_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ENTRY_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ENTRY_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE2_ENTRY_PREPARE_TOGETHER",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE2_ENTRY_BUSY_ALONE",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE2_ENTRY_CLARIFY_ROLE",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_STAGE2_ROUTINE_A",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "꺼낼 사람의 자리 — 안전한 준비물 바구니 정리; 별도 노동/수련 아님"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_A_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_A_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_A_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_A_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_A_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_A_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE2_ROUTINE_A_ARRANGE_TOGETHER",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE2_ROUTINE_A_REMEMBER_POSITIONS",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE2_ROUTINE_A_WHEN_USED",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_STAGE2_ROUTINE_C",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "이번엔 후람한테 — 수레는 실제 후람에게 수리 중; 가이오는 마구간에 있음"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_C_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_C_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_C_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_C_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_C_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_C_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE2_ROUTINE_C_REST",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE2_ROUTINE_C_NOISE",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE2_ROUTINE_C_NONTRAVEL_DAY",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_STAGE3_ENTRY",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "같이 길을 보는 사람 — 실제 Stage3 진입 최초1회; 과거 동행 횟수를 가정하지 않음"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ENTRY_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ENTRY_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ENTRY_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ENTRY_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ENTRY_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ENTRY_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE3_ENTRY_THINK_TOGETHER",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE3_ENTRY_DISAGREEMENT",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE3_ENTRY_COMPANIONSHIP",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_STAGE3_ROUTINE_A",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "쉬어갈 자리 — 다음 길의 희망 대화; 출발/식사/피로회복 자동 처리 없음"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ROUTINE_A_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ROUTINE_A_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ROUTINE_A_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ROUTINE_A_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ROUTINE_A_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ROUTINE_A_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE3_ROUTINE_A_VILLAGE_VIEW",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE3_ROUTINE_A_SHADE_REASON",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE3_ROUTINE_A_MEAL_TOGETHER",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_STAGE3_ROUTINE_B",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "오늘은 내가 좀 지쳤네 — 당일 실제2회 나눠 운송·돌봄 완료·비긴급; 수정 승인된 2번 사용"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ROUTINE_B_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ROUTINE_B_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ROUTINE_B_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ROUTINE_B_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ROUTINE_B_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_ROUTINE_B_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE3_ROUTINE_B_TELL_STORY",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE3_ROUTINE_B_ACKNOWLEDGE_TIREDNESS",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE3_ROUTINE_B_SIT_QUIETLY",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_STAGE3_PERSONAL",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "괜찮다는 말 — Stage3+C01 실제 완료; 최초 깊은 개인 대화1회"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_PERSONAL_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_PERSONAL_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_PERSONAL_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_PERSONAL_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_PERSONAL_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE3_PERSONAL_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE3_PERSONAL_HELD_REINS",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE3_PERSONAL_MAIN_WORRY",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE3_PERSONAL_STILL_REMEMBER",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage3_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_MICRO_08",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "08",
+      "purpose": "오늘도 이 자리 — Stage2+·실제 누적/최근 방문·함께 앉은 이력; 횟수 임계값 미정"
+    },
+    {
+      "id": "N_COACHMAN_MICRO_08_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "08",
+      "purpose": "공통 도입"
+    },
+    {
+      "id": "N_COACHMAN_MICRO_08_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "08",
+      "purpose": "원문3선택"
+    },
+    {
+      "id": "N_COACHMAN_MICRO_08_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "08",
+      "purpose": "원문1번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_MICRO_08_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "08",
+      "purpose": "원문2번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_MICRO_08_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "08",
+      "purpose": "원문3번 선택 반응"
+    },
+    {
+      "id": "N_COACHMAN_MICRO_08_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "08",
+      "purpose": "공통 종료"
+    },
+    {
+      "id": "CH_COACHMAN_MICRO_08_SEE_YOU",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "08",
+      "purpose": "원문 1번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_MICRO_08_COMFORTABLE_PLACE",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "08",
+      "purpose": "원문 2번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "CH_COACHMAN_MICRO_08_SHARE_MY_STORY",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "08",
+      "purpose": "원문 3번 선택; 한국어 원문 그대로 연결"
+    },
+    {
+      "id": "DLG_COACHMAN_STAGE2_ROUTINE_B",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "말을 데려가기 전에 — 방문 초대 — 초대3 → 별도수락2; EV1 현장과 상태를 구분"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_B_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "공통 초대; Trust 원문1-1과 동일하여 재등록/재생하지 않음"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_B_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "초대3선택"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_B_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "참여 의사 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_B_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "역할 질문 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_B_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "말동무 제안 반응"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_B_CONFIRM",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "시간·슬롯·비용·진행 시점 안내 뒤 별도2선택; 수치 미정"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_B_ACCEPT",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "준비되면 부르자. 말은 여기 두고 가는 거야. — 예약 후 현장 Scene으로"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ROUTINE_B_DECLINE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "다녀올게. — 불이익 없이 방문 종료"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE2_ROUTINE_B_JOIN",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문1번: 네. 같이 보러가요."
+    },
+    {
+      "id": "CH_COACHMAN_STAGE2_ROUTINE_B_ASK_ROLE",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문2번: 제가 가면 어떤 걸 살펴보면 될까요?"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE2_ROUTINE_B_OFFER_COMPANY",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문3번: 오늘은 제가 말동무 해드릴게요."
+    },
+    {
+      "id": "CH_COACHMAN_STAGE2_ROUTINE_B_ACCEPT",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "참여확인: 함께 갈게요"
+    },
+    {
+      "id": "CH_COACHMAN_STAGE2_ROUTINE_B_DECLINE",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "참여확인: 이번엔 동행하지 않을게요"
+    },
+    {
+      "id": "DLG_COACHMAN_CAMEO_A",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "돌아갈 땐 같이 타 — 체력 수련 후·동일 귀가 방향·안전한 빈자리"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_A_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "귀갓길 탑승 제안"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_A_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "탑승 수락/사양"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_A_ACCEPT",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "실제 탑승·원래 귀가; 보너스 조건 충족 시만 정산"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_A_DECLINE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "걸어서 귀가; 기본 결과 유지"
+    },
+    {
+      "id": "CH_COACHMAN_CAMEO_A_ACCEPT",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문1번: 좋아요. 돌아가는 길은 좀 편하게 갈게요."
+    },
+    {
+      "id": "CH_COACHMAN_CAMEO_A_DECLINE",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문2번: 고마워요. 오늘은 걸어서 들어갈게요."
+    },
+    {
+      "id": "DLG_COACHMAN_CAMEO_B",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "이쪽은 바퀴로 옮기자 — 공동창고 일하기의 남은 운반; 실제 손수레 여유"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_B_BODY",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문 선형 대화·연출 전체"
+    },
+    {
+      "id": "DLG_COACHMAN_CAMEO_C",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "아까 걸어봤는데 — 탐방 접근로2개 이용 가능·당일 실제 걸어본 구간"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_C_BODY",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문 선형 대화·연출 전체"
+    },
+    {
+      "id": "DLG_COACHMAN_CAMEO_E",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "05",
+      "purpose": "이 덮개 같이 쓰자 — 가랑비 공동작업·남은 보호작업·덮개 여유"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_E_BODY",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "05",
+      "purpose": "원문 선형 대화·연출 전체"
+    },
+    {
+      "id": "DLG_COACHMAN_CAMEO_F",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "06",
+      "purpose": "끈만 당기지 말고 — 남은 이동 전·감당 가능한 짐 재배치·실제 동의"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_F_BODY",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "06",
+      "purpose": "원문 선형 대화·연출 전체"
+    },
+    {
+      "id": "DLG_COACHMAN_CAMEO_D",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "오늘 쓸 거면 빌려줄게 — 실제 대여료 일부 절감; 차용/귀환 시점 분리"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_D_LOAN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "실제 기본끈 유료대여 항목이 있을 때 차용 대화"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_D_RETURN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "같은 활동의 실제 정상 귀환 뒤 반환 연출; 자동 귀환 간주 금지"
+    },
+    {
+      "id": "DLG_COACHMAN_MICRO_01",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "걸상만 한 칸 — Stage0+·낮볕·여유 있는 그늘"
+    },
+    {
+      "id": "N_COACHMAN_MICRO_01_BODY",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "원문 선형 대화·연출 전체"
+    },
+    {
+      "id": "DLG_COACHMAN_MICRO_02",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "오늘은 빗소리가 더 크네 — Stage0+·실제 비·안전한 지붕·보호 완료"
+    },
+    {
+      "id": "N_COACHMAN_MICRO_02_BODY",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "원문 선형 대화·연출 전체"
+    },
+    {
+      "id": "DLG_COACHMAN_MICRO_03",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "수레는 깨끗한데 — Stage1+·수레 외부 흙 닦기 완료"
+    },
+    {
+      "id": "N_COACHMAN_MICRO_03_BODY",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "03",
+      "purpose": "원문 선형 대화·연출 전체"
+    },
+    {
+      "id": "DLG_COACHMAN_MICRO_04",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "노래는 거기까지 — Stage1+·정리 후 콧노래; C03 단서 아님"
+    },
+    {
+      "id": "N_COACHMAN_MICRO_04_BODY",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "원문 선형 대화·연출 전체"
+    },
+    {
+      "id": "DLG_COACHMAN_MICRO_05",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "05",
+      "purpose": "물부터 한 모금 — Stage2+·말 돌봄 완료·가이오 물잔"
+    },
+    {
+      "id": "N_COACHMAN_MICRO_05_BODY",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "05",
+      "purpose": "원문 선형 대화·연출 전체"
+    },
+    {
+      "id": "DLG_COACHMAN_MICRO_06",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "06",
+      "purpose": "수레 없이 걷는 길 — Stage1+·운행/돌봄 완료·귀가 동선 겹침"
+    },
+    {
+      "id": "N_COACHMAN_MICRO_06_BODY",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "06",
+      "purpose": "원문 선형 대화·연출 전체"
+    },
+    {
+      "id": "DLG_COACHMAN_MICRO_07",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "07",
+      "purpose": "지붕 위에 남은 해 — Stage2+·일과 끝·실제 저녁빛"
+    },
+    {
+      "id": "N_COACHMAN_MICRO_07_BODY",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "07",
+      "purpose": "원문 선형 대화·연출 전체"
+    },
+    {
+      "id": "DLG_COACHMAN_TRUST_01_FIELD",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "01 / 1-2~1-4",
+      "purpose": "말을 데려가기 전에 — 현장 — Stage2+·별도수락·현장실행·실제귀환; 초대는 STAGE2_ROUTINE_B 재사용"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_01_FIELD_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "01 / 1-2~1-4",
+      "purpose": "안전한 마른 자리 도착; 관찰3선택 공통 사실"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_01_FIELD_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "01 / 1-2~1-4",
+      "purpose": "현장 관찰3선택"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_01_FIELD_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "01 / 1-2~1-4",
+      "purpose": "젖은 구간 범위 관찰"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_01_FIELD_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "01 / 1-2~1-4",
+      "purpose": "실제 통행 주민에게 질문"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_01_FIELD_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "01 / 1-2~1-4",
+      "purpose": "두 바퀴의 폭 확인"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_01_FIELD_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "01 / 1-2~1-4",
+      "purpose": "공통 판단·귀환; 이후 선택별 결과1줄"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_01_FIELD_INACCESSIBLE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "01 / 1-2~1-4",
+      "purpose": "마른 자리도 없는 경우 접근 중지 원문; 완료/보수/Trust 미확정"
+    },
+    {
+      "id": "CH_COACHMAN_TRUST_01_FIELD_WET_EXTENT",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "01 / 1-2~1-4",
+      "purpose": "현장1번: 젖은 범위"
+    },
+    {
+      "id": "CH_COACHMAN_TRUST_01_FIELD_ASK_PASSERBY",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "01 / 1-2~1-4",
+      "purpose": "현장2번: 주민의 보행 경험"
+    },
+    {
+      "id": "CH_COACHMAN_TRUST_01_FIELD_WHEEL_WIDTH",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "01 / 1-2~1-4",
+      "purpose": "현장3번: 두 바퀴 폭"
+    },
+    {
+      "id": "DLG_COACHMAN_TRUST_02",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "돌아올 짐까지 — Stage3; 초대3 → 수락2 → 현장3, 후속 미완료와 완료 구분"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_INVITE_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "방문 중 동행 초대"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_INVITE_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "초대3선택"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_INVITE_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "함께 맡기 반응"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_INVITE_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "역할 질문 반응"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_INVITE_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "동행 기대 반응"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_CONFIRM",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "진행 시점·슬롯·비용·보상 안내 후 별도 참여확인; 최종 플레이어 버튼 문구 Gap"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_ACCEPT",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "참여확정 가이오 반응; 실제 현장 시점까지 대기"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_DECLINE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "사양 가이오 반응; 불이익 없음"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_FIELD_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "제분소 공통 사실·수량4+2·허용/시간/운반비"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_FIELD_CHOICE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "예상되는 차이를 먼저 보여준 현장3선택"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_FIELD_REPLY_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "기다렸다가6자루 수령·귀환"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_FIELD_REPLY_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "4자루 먼저·2자루 다음 날 후속 운송 확인"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_FIELD_REPLY_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "4자루 먼저·2자루 다른 운송인 인계 예정"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "공통 귀환·선택별1줄·공통 마지막 대화"
+    },
+    {
+      "id": "CH_COACHMAN_TRUST_02_INVITE_JOIN",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "초대1번: 좋아요. 받는 것부터 같이 챙겨봐요."
+    },
+    {
+      "id": "CH_COACHMAN_TRUST_02_INVITE_ROLE",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "초대2번: 제가 어떤 부분을 맡으면 좋을까요?"
+    },
+    {
+      "id": "CH_COACHMAN_TRUST_02_INVITE_COMPANIONSHIP",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "초대3번: 함께 다녀오는 길도 기대되네요."
+    },
+    {
+      "id": "CH_COACHMAN_TRUST_02_ACCEPT",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "참여확정 동작 후보; 실제 플레이어 문장/버튼 문구 미확정"
+    },
+    {
+      "id": "CH_COACHMAN_TRUST_02_DECLINE",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "사양 동작 후보; 실제 플레이어 문장/버튼 문구 미확정"
+    },
+    {
+      "id": "CH_COACHMAN_TRUST_02_WAIT",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "현장1번: 기다렸다가6자루 함께 받기"
+    },
+    {
+      "id": "CH_COACHMAN_TRUST_02_SPLIT_DAYS",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "현장2번:4자루 먼저·2자루 다음 날"
+    },
+    {
+      "id": "CH_COACHMAN_TRUST_02_HANDOFF",
+      "kind": "DialogueChoice",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-1~2-5",
+      "purpose": "현장3번:다른 운송인에게2자루 인계"
+    },
+    {
+      "id": "DLG_COACHMAN_CALLBACK_01",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 01",
+      "purpose": "물소리가 제자리로 돌아오던 날 — C01 ARTISAN 실제 책임·완료·해당 가이오 Memory; 독립 새 방문/사건으로 세지 않는 삽입 콘텐츠"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_01_BODY",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 01",
+      "purpose": "원문 선형 회수"
+    },
+    {
+      "id": "DLG_COACHMAN_CALLBACK_02",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 02",
+      "purpose": "가장자리가 더 무너지지 않게 — C01 GUARDIAN 실제 책임·완료·해당 가이오 Memory; 독립 새 방문/사건으로 세지 않는 삽입 콘텐츠"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_02_BODY",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 02",
+      "purpose": "원문 선형 회수"
+    },
+    {
+      "id": "DLG_COACHMAN_CALLBACK_03",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 03",
+      "purpose": "수레는 멈춰도 짐은 움직였지 — C01 TRADER 실제 책임·완료·해당 가이오 Memory; 독립 새 방문/사건으로 세지 않는 삽입 콘텐츠"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_03_BODY",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 03",
+      "purpose": "원문 선형 회수"
+    },
+    {
+      "id": "DLG_COACHMAN_CALLBACK_04",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 04",
+      "purpose": "내가 못 움직일 때 네가 움직였지 — C01 MESSENGER 실제 책임·완료·해당 가이오 Memory; 독립 새 방문/사건으로 세지 않는 삽입 콘텐츠"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_04_BODY",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 04",
+      "purpose": "원문 선형 회수"
+    },
+    {
+      "id": "DLG_COACHMAN_CALLBACK_05",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 05",
+      "purpose": "같이 본 건 같이 말한다 — Trust01 현장 실제완료·실제 선택1개만; 독립 새 방문/사건으로 세지 않는 삽입 콘텐츠"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_05_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 05",
+      "purpose": "선택별 Variant 뒤의 공통 Closing"
+    },
+    {
+      "id": "DLG_COACHMAN_CALLBACK_06",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 06",
+      "purpose": "받는 방법도 하나는 아니었지 — Trust02 실제완료·실제 운송/인계상태·실제 선택1개만; 독립 새 방문/사건으로 세지 않는 삽입 콘텐츠"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_06_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 06",
+      "purpose": "선택별 Variant 뒤의 공통 Closing"
+    },
+    {
+      "id": "DLG_COACHMAN_CALLBACK_07",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 07",
+      "purpose": "내가 괜찮다고 해도 — Stage3 개인대화완료 + 현재 작은 이상을 실제 발견해 말함; 독립 새 방문/사건으로 세지 않는 삽입 콘텐츠"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_07_BODY",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 07",
+      "purpose": "원문 선형 회수"
+    },
+    {
+      "id": "DLG_COACHMAN_CALLBACK_08",
+      "kind": "DialogueScene",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 08",
+      "purpose": "오늘은 먼저 말할게 — Stage3 RoutineB 실제완료 + 현재 피곤한 상황; 독립 새 방문/사건으로 세지 않는 삽입 콘텐츠"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_08_BODY",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 08",
+      "purpose": "원문 선형 회수"
+    },
+    {
+      "id": "N_COACHMAN_STAGE1_ENTRY_C01_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "05",
+      "purpose": "조건/반복 원문 부품: C01 이후 첫 일반방문 인사; 이름 인사와 중복 재생하지 않음"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ENTRY_MEMORY_C01_ARTISAN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "조건/반복 원문 부품: 실제 ARTISAN 책임에 맞는 회수1줄. 이것만으로 Trust/Stage를 만들지 않음; 최신 관계정본과 binding 확인 필요"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ENTRY_MEMORY_C01_GUARDIAN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "조건/반복 원문 부품: 실제 GUARDIAN 책임에 맞는 회수1줄. 이것만으로 Trust/Stage를 만들지 않음; 최신 관계정본과 binding 확인 필요"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ENTRY_MEMORY_C01_TRADER",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "조건/반복 원문 부품: 실제 TRADER 책임에 맞는 회수1줄. 이것만으로 Trust/Stage를 만들지 않음; 최신 관계정본과 binding 확인 필요"
+    },
+    {
+      "id": "N_COACHMAN_STAGE2_ENTRY_MEMORY_C01_MESSENGER",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Stage2_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "조건/반복 원문 부품: 실제 MESSENGER 책임에 맞는 회수1줄. 이것만으로 Trust/Stage를 만들지 않음; 최신 관계정본과 binding 확인 필요"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_A_REPEAT",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "07",
+      "purpose": "조건/반복 원문 부품: 이미 본 동일 Cameo의 짧은 재등장 대사; 원문 도움과 A의2선택은 유지"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_B_REPEAT",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "07",
+      "purpose": "조건/반복 원문 부품: 이미 본 동일 Cameo의 짧은 재등장 대사; 원문 도움과 A의2선택은 유지"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_C_REPEAT",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "07",
+      "purpose": "조건/반복 원문 부품: 이미 본 동일 Cameo의 짧은 재등장 대사; 원문 도움과 A의2선택은 유지"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_D_REPEAT",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "07",
+      "purpose": "조건/반복 원문 부품: 이미 본 동일 Cameo의 짧은 재등장 대사; 원문 도움과 A의2선택은 유지"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_E_REPEAT",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "07",
+      "purpose": "조건/반복 원문 부품: 이미 본 동일 Cameo의 짧은 재등장 대사; 원문 도움과 A의2선택은 유지"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_F_REPEAT",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "07",
+      "purpose": "조건/반복 원문 부품: 이미 본 동일 Cameo의 짧은 재등장 대사; 원문 도움과 A의2선택은 유지"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_B_KNOWN_VISIT_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "02",
+      "purpose": "조건/반복 원문 부품: 수레장에 실제 머문 이력 때만 대체 마지막 말"
+    },
+    {
+      "id": "N_COACHMAN_CAMEO_D_CLOSE_RELATION_GUIDANCE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Affinity_Cameo_6_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "04",
+      "purpose": "조건/반복 원문 부품: 가까운 사이 대체 반환 안내1줄; 원 안내와 중복 금지; 정확 관계 조건 확인 필요"
+    },
+    {
+      "id": "N_COACHMAN_MICRO_01_CLOSE_RELATION_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "01",
+      "purpose": "조건/반복 원문 부품: Stage2+ 및 실제 함께 앉은 이력; 원 첫말과 뒤 그늘 설명2개를 대체"
+    },
+    {
+      "id": "N_COACHMAN_MICRO_05_STAGE3_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "05",
+      "purpose": "조건/반복 원문 부품: Stage3 대체 마지막 말; 추가질문 없음"
+    },
+    {
+      "id": "N_COACHMAN_MICRO_08_REPEAT_OPEN",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Micro_Visit_8_Dialogue_v1_0_LOCKED.txt",
+      "sourceSection": "08",
+      "purpose": "조건/반복 원문 부품: 이미 본 이력과 최근 잦은 방문 유지; 원3선택으로 연결"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_01_REPEAT",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 01",
+      "purpose": "조건/반복 원문 부품: 원문에 실제 작성된 짧은 재회수"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_02_REPEAT",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 02",
+      "purpose": "조건/반복 원문 부품: 원문에 실제 작성된 짧은 재회수"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_03_REPEAT",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 03",
+      "purpose": "조건/반복 원문 부품: 원문에 실제 작성된 짧은 재회수"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_04_REPEAT",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 04",
+      "purpose": "조건/반복 원문 부품: 원문에 실제 작성된 짧은 재회수"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_08_REPEAT",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 08",
+      "purpose": "조건/반복 원문 부품: 원문에 실제 작성된 짧은 재회수"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_05_VARIANT_A",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 05",
+      "purpose": "조건/반복 원문 부품: 실제 선택한 A 결과만 회수 → 공통 CLOSE. 새 플레이어 선택 아님"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_05_VARIANT_B",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 05",
+      "purpose": "조건/반복 원문 부품: 실제 선택한 B 결과만 회수 → 공통 CLOSE. 새 플레이어 선택 아님"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_05_VARIANT_C",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 05",
+      "purpose": "조건/반복 원문 부품: 실제 선택한 C 결과만 회수 → 공통 CLOSE. 새 플레이어 선택 아님"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_06_VARIANT_A",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 06",
+      "purpose": "조건/반복 원문 부품: 실제 선택한 A 결과만 회수 → 공통 CLOSE. 새 플레이어 선택 아님"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_06_VARIANT_B",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 06",
+      "purpose": "조건/반복 원문 부품: 실제 선택한 B 결과만 회수 → 공통 CLOSE. 새 플레이어 선택 아님"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_06_VARIANT_C",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 06",
+      "purpose": "조건/반복 원문 부품: 실제 선택한 C 결과만 회수 → 공통 CLOSE. 새 플레이어 선택 아님"
+    },
+    {
+      "id": "N_COACHMAN_CALLBACK_07_CHECKED_CLEAR",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Core_Life_Memory_Callback_8_v0_1.txt",
+      "sourceSection": "Callback 07",
+      "purpose": "조건/반복 원문 부품: 실제 확인 결과 문제 없었던 경우에만 붙이는2줄"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_01_FIELD_RESULT_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "01 / 1-4",
+      "purpose": "조건/반복 원문 부품: 현장01 선택 완료 뒤의 결과 대사1줄"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_01_FIELD_RESULT_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "01 / 1-4",
+      "purpose": "조건/반복 원문 부품: 현장02 선택 완료 뒤의 결과 대사1줄"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_01_FIELD_RESULT_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "01 / 1-4",
+      "purpose": "조건/반복 원문 부품: 현장03 선택 완료 뒤의 결과 대사1줄"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_RETURN_01",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-4",
+      "purpose": "조건/반복 원문 부품: 실제 현장01 운송방식의 귀환1줄"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_RETURN_02",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-4",
+      "purpose": "조건/반복 원문 부품: 실제 현장02 운송방식의 귀환1줄"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_RETURN_03",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-4",
+      "purpose": "조건/반복 원문 부품: 실제 현장03 운송방식의 귀환1줄"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_PERSONAL_CLOSE",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-4",
+      "purpose": "조건/반복 원문 부품: 괜찮다는 말 실제완료 때만 다음에도... 1줄을 대체"
+    },
+    {
+      "id": "N_COACHMAN_TRUST_02_CHANGED_CONTEXT",
+      "kind": "DialogueNode",
+      "sourceFile": "Tools/GaiusApprovedSources/Gaius_Trust_Optional_Personal_Events_2_v1_0_LOCKED.txt",
+      "sourceSection": "02 / 2-5",
+      "purpose": "조건/반복 원문 부품: 상황변경 시 가이오 말투3줄만 존재. 완성된 예외분기/정산으로 사용 불가"
+    }
+  ]
+}

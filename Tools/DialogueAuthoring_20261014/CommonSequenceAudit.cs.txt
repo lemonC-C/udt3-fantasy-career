@@ -1,0 +1,57 @@
+using System;
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UDT3.UI;
+namespace UDT3.EditorTools {
+[InitializeOnLoad] public static class CommonSequenceAudit {
+ const string K="UDT3.CommonSequenceAudit";
+ static CommonSequenceAudit(){if(SessionState.GetBool(K,false))EditorApplication.update+=Tick;}
+ static void Check(bool b,string message){if(!b)throw new Exception(message);}
+ public static void Execute(){
+  Check(Application.companyName=="UDT3_PrologueAudit","Clone only");
+  int supported=0;
+  foreach(string file in Directory.GetFiles("Assets/_UDT3/Resources","*.json",SearchOption.AllDirectories)){
+   var source=AssetDatabase.LoadAssetAtPath<TextAsset>(file.Replace('\\','/'));
+   int checkedLines=0; foreach(var token in DialogueManuscriptIO.Parse(File.ReadAllText(file))){ if(!token.path.EndsWith("/text"))continue;if(checkedLines++>=3)break;
+    var key=DialogueSequenceAuthoring.Target(source,token.path,out var speaker,out var npc,out var spoken);
+    if(key!=null){supported++;Check(token.path.EndsWith("/text")||key.StartsWith("chief:"),"Wrong field binding");}
+   }
+  }
+  Check(supported>100,"Missing JSON binding coverage");
+  var core=AssetDatabase.LoadAssetAtPath<UDT3.Core.CoreEventDefinition>("Assets/_UDT3/Data/CoreEvents/C05_Phase7.asset");
+  Check(DialogueSequenceAuthoring.Target(core,"dialoguePresentationBlocks.Array.data[0].variants.Array.data[0].lines.Array.data[0].text",out _,out _,out _)!=null,"Core key missing");
+  var src=Resources.Load<TextAsset>("RoutineDialogues/GaiusFirstVisit");
+  string path="/nodes[0]/lines[0]/text";string original=null;foreach(var t in DialogueManuscriptIO.Parse(src.text))if(t.path==path)original=t.value;
+  DialogueSequenceAuthoring.Open(src,path,original);
+  var asset=(DialogueSequenceManuscript)Selection.activeObject;
+  Check(asset.sourceText==original,"Original anchor changed");
+  DialogueSequenceAuthoring.Open(src,path,original);Check(Selection.activeObject==asset,"Duplicate asset created");
+  asset.pages=new[]{new PrologueScreenView.Page{section=1,background=0,text="첫 문장",continuations=new[]{"추가 문장"}},new PrologueScreenView.Page{section=1,background=0,text="마지막 대사",dialogue=true,speaker="가이오",npcId="NPC_COACHMAN"}};
+  Check(asset.ValidationError()==null,"Sequence invalid");EditorUtility.SetDirty(asset);AssetDatabase.SaveAssets();
+  SessionState.SetString(K+"key",asset.targetKey);SessionState.SetString(K+"source",original);SessionState.SetBool(K,true);
+  EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);EditorSceneManager.playModeStartScene=null;
+  EditorApplication.update+=Tick;EditorApplication.EnterPlaymode();
+ }
+ static void Tick(){if(!EditorApplication.isPlaying)return;try{
+  SessionState.SetBool(K,false);EditorApplication.update-=Tick;
+  string key=SessionState.GetString(K+"key","");string source=SessionState.GetString(K+"source","");
+  DialogueSequenceManuscript.Reload();bool rejected=false;try{DialogueSequenceManuscript.Find(key,"changed");}catch{rejected=true;}Check(rejected,"Anchor mismatch accepted");
+  var outer=new GameObject("Life Canvas",typeof(RectTransform),typeof(Canvas));outer.GetComponent<Canvas>().renderMode=RenderMode.ScreenSpaceOverlay;var host=new GameObject("Audit host",typeof(RectTransform)).AddComponent<CommonDialoguePlayback>();host.transform.SetParent(outer.transform,false);((RectTransform)host.transform).sizeDelta=new Vector2(100,100);int callbacks=0;
+  Check(!host.Present("no asset","none","none",null,null,()=>callbacks++),"Legacy passthrough failed");
+  Check(host.Present(key,source,"first",null,null,()=>callbacks++),"Not started");
+  var view=host.GetComponentInChildren<PrologueScreenView>();Check(view!=null&&view.PageCount==2,"Pages missing");
+  var stage=(GameObject)typeof(PrologueScreenView).GetField("stage",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(view);Check(stage.transform.parent==null&&stage.GetComponent<Canvas>().isRootCanvas,"Nested canvas shrank presentation");Canvas.ForceUpdateCanvases();Check(stage.GetComponent<RectTransform>().rect.width>500,"Canvas not full screen");Debug.Log("NESTED HOST FULLSCREEN PASS");view.Advance();Check(view.PageIndex==0&&view.ReadingIndex==0,"Unread text skipped");
+  var visible=typeof(PrologueScreenView).GetField("visible",BindingFlags.Instance|BindingFlags.NonPublic);
+  visible.SetValue(view,10000f);view.Advance();Check(view.PageIndex==0&&view.ReadingIndex==1&&view.PresentedText=="첫 문장\n추가 문장","Cumulative failed");
+  visible.SetValue(view,10000f);view.Advance();Check(view.PageIndex==1,"Page advance failed");
+  visible.SetValue(view,10000f);view.Advance();view.Advance();Check(callbacks==1&&!host.Active&&!stage.activeSelf,"Completion leaked overlay");
+  Check(host.LastText=="마지막 대사"&&host.LastSpeaker=="가이오"&&host.LastDialogue,"Final context lost");
+  Check(!host.Present(key,source,"first",null,null,()=>callbacks++),"Replayed same line");
+  host.ResetContext();Check(host.Present(key,source,"resume",null,null,()=>callbacks++),"Resume failed");
+  Check(host.GetComponentInChildren<PrologueScreenView>().PageIndex==0,"Resume not first page");host.ResetContext();
+  host.PresentInHost=true;Check(host.Present(key,source,"host-ui",null,null,()=>{}),"Host start failed");var hp=host.Presentation;var hs=(GameObject)typeof(PrologueScreenView).GetField("stage",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(hp);Check(!hs.activeSelf,"Overlay covered host UI");visible.SetValue(hp,2f);Check(hp.RevealedText.Length==2,"Host typewriter unavailable");host.ResetContext();Debug.Log("SHARED HOST UI PASS");var omitted=DialogueSequenceManuscript.Find(key,source);omitted.omitted=true;int skips=0;Check(host.Present(key,source,"omitted",null,null,()=>skips++),"Omitted did not advance");Check(skips==1&&!host.Active&&host.LastText=="","Omitted displayed or duplicated");Check(!host.Present(key,source,"omitted",null,null,()=>skips++),"Omitted replayed");omitted.omitted=false;host.ResetContext();Check(host.Present(key,source,"restored",null,null,()=>{}),"Restore failed");Check(host.Active,"Restored not displayed");host.ResetContext();Debug.Log("DELETE RESTORE PASS");Debug.Log("COMMON SEQUENCE PASS | JSON/Core bindings | AssetCreateReuse | OriginalPreserved | AnchorGuard | LegacyPassthrough | UnreadGuard | Cumulative | Pages | ExactlyOnce | FinalContext | Resume | Cleanup");EditorApplication.Exit(0);
+ }catch(Exception e){Debug.LogException(e);EditorApplication.Exit(1);}}
+}}

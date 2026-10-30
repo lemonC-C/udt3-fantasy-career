@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_LYDIA_TRUST_03",
+  "npcId": "NPC_MERCHANT",
+  "handoverSceneId": "DLG_MERCHANT_TRUST_03_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "루디아",
+          "text": "그릇을 들여볼까 해. 크기마다 쓰는 사람이 다를 테니, 우선 세 개만 놓아보려고."
+        },
+        {
+          "speaker": "루디아",
+          "text": "남쪽 성 광장에 내 몫으로 준비된 생활용 그릇 견본 세 개가 있어. 받아다줄래?"
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "남쪽 성 광장 · 생활용 그릇 견본 3개"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n생활용 그릇 견본 3개가 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n생활용 그릇 견본 3개"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "생활용 그릇 견본 세 개, 가져왔어요."
+        },
+        {
+          "speaker": "루디아",
+          "text": "좋아. 표시랑 상태부터 같이 보자."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "루디아가 받은 그릇의 견본 표시와 인계 메모를 확인하고 작은 진열대에 나란히 놓는다."
+        },
+        {
+          "speaker": "루디아",
+          "text": "실제 주문은 따로 받고, 지금은 이 셋만 보여줄 거야."
+        },
+        {
+          "speaker": "루디아",
+          "text": "난 저 큰 게 먼저 눈에 들어오는데, 넌 어느 쪽을 더 자주 쓰겠어? 잠깐 네 눈도 빌려줘."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "얻은 신뢰는 관계도에서 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "세 개면 열 수 있어",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v83_OWNER_APPROVED_v84",
+    "approvedSourceSha256": "a896e65c84dd09dab421fdbf777bcf77a6ecb04726a21eab89dc352a03a4a86d",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\third_trust_dialogue_integration_v84_20261024\\approved_third13.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

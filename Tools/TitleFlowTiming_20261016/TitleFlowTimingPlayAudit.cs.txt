@@ -1,0 +1,74 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UDT3.UI;
+using UDT3.Runtime;
+namespace UDT3.EditorTools {
+    [InitializeOnLoad]public static class TitleFlowTimingPlayAudit {
+        const string K="UDT3.TitleTiming.";const string Folder="D:/unity/project/UDT3/UDT3/Tools/TitleFlowTiming_20261016";static string error="";
+        static TitleFlowTimingPlayAudit(){if(SessionState.GetBool(K+"active",false))Attach();}
+        static void Attach(){EditorApplication.update-=Tick;EditorApplication.update+=Tick;Application.logMessageReceived-=Log;Application.logMessageReceived+=Log;}
+        static void Check(bool ok,string why){if(!ok)throw new Exception(why);SessionState.SetInt(K+"checks",SessionState.GetInt(K+"checks",0)+1);}
+        static void TimeAt(string key){if(!SessionState.GetBool(K+key,false)){SessionState.SetBool(K+key,true);SessionState.SetFloat(K+key+".time",(float)EditorApplication.timeSinceStartup);}}
+        static double Elapsed(string key)=>EditorApplication.timeSinceStartup-SessionState.GetFloat(K+key+".time",0);
+        static void Shot(string name){if(SessionState.GetBool(K+name,false))return;SessionState.SetBool(K+name,true);ScreenCapture.CaptureScreenshot(Folder+"/"+name+".png");}
+        public static void Execute(){
+            if(Application.companyName!="UDT3_PrologueAudit")throw new Exception("Isolation");
+            Check(FlowSaveSlots.Read(0,out var fixture),"Isolated real life save missing");
+            // The previous QA save intentionally completed the demo and therefore quits on resume.
+            // Make only the isolated manual fixture a normal post-Core life state for UI resume testing.
+            typeof(UDT3.State.RunState).GetField("hasCombatProgress",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(fixture,false);
+            typeof(UDT3.State.RunState).GetField("combatProgress",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(fixture,null);
+            Check(RunStateFileStore.TrySave(fixture,FlowSaveSlots.PathFor(1),out _),"Isolated manual fixture");
+            SessionState.SetString(K+"savedName",fixture.PlayerState.PlayerName);
+            var view=EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView"));view.position=new Rect(40,40,1100,700);view.Show();view.Focus();
+            SessionState.SetBool(K+"active",true);SessionState.SetFloat(K+"started",(float)EditorApplication.timeSinceStartup);SessionState.SetInt(K+"stage",0);Attach();
+            EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Title));EditorSceneManager.playModeStartScene=AssetDatabase.LoadAssetAtPath<SceneAsset>(FlowSceneController.ScenePath(GameFlowScreen.Title));EditorApplication.EnterPlaymode();
+        }
+        static void Log(string message,string trace,LogType type){if(type==LogType.Error||type==LogType.Exception)error=message;}
+        static void Tick(){
+            if(!SessionState.GetBool(K+"active",false))return;
+            try{
+                Check(error=="",error);Check(EditorApplication.timeSinceStartup-SessionState.GetFloat(K+"started",0)<180,"Deadline");
+                int stage=SessionState.GetInt(K+"stage",0);
+                if(stage==99&&!EditorApplication.isPlayingOrWillChangePlaymode){SessionState.SetBool(K+"active",false);EditorApplication.Exit(0);return;}
+                if(!EditorApplication.isPlaying)return;Application.runInBackground=true;EditorApplication.QueuePlayerLoopUpdate();
+                var flow=UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();if(flow==null||!flow.IsReady)return;
+                var plan=flow.TransitionPlan;Check(plan.ValidationError()==null,"Plan error");
+                if(stage==0&&flow.screen==GameFlowScreen.Title){
+                    var title=flow.GetComponentInChildren<TitleScreenView>(true);var text=flow.GetComponentInChildren<TitleTextEntrance>(true);
+                    var menu=title.titlePanel.transform.Find("Title Menu · 버튼").GetComponent<CanvasGroup>();var dim=text.backgroundDim.GetComponent<CanvasGroup>();int s=plan.CurrentStep;
+                    if(s>=0&&s<7){TimeAt("step"+s);
+                        if(s<4){Check(text.expeditionTitle.text==""&&text.gameTitle.text=="","Text started early");Check(menu.alpha<.001f,"Menu early");}
+                        if(s==0){Check(SceneFlowCurtain.Get().Alpha>.999f,"Initial title black");if(Elapsed("step0")>.15)Shot("01-title-black");}
+                        if(s==1)Check(dim.alpha<.001f,"Dim before background");
+                        if(s==2&&dim.alpha<.02f)Shot("02-background");
+                        if(s==3){Check(dim.alpha>.999f,"Dim not complete");Shot("03-dim");}
+                        if(s==5){Check(text.IsFinished&&menu.alpha<.001f,"Text completion wait mismatch");Shot("04-title-text");}
+                        if(s==6&&menu.alpha>.02f&&menu.alpha<.98f)SessionState.SetBool(K+"menuFades",true);
+                    }
+                    if(!plan.EntranceFinished||title.IsMenuTransitioning)return;
+                    Check(SessionState.GetFloat(K+"first.Title.alpha",0)>.999f,"First Title frame not black");
+                    for(int i=0;i<7;i++)Check(SessionState.GetBool(K+"step"+i,false),"Missing entrance step"+i);
+                    float[] expected={1,2,1,1};for(int i=0;i<4;i++)Check(Mathf.Abs((SessionState.GetFloat(K+"step"+(i+1)+".time",0)-SessionState.GetFloat(K+"step"+i+".time",0))-expected[i])<.45f,"Entrance timing drift "+i);
+                    Check(Mathf.Abs(SessionState.GetFloat(K+"step6.time",0)-SessionState.GetFloat(K+"step5.time",0)-1)<.45f,"Text wait timing");Check(SessionState.GetBool(K+"menuFades",false),"Menu not interpolated");
+                    Shot("05-menu");TimeAt("newGame");SessionState.SetInt(K+"stage",1);title.NewGame();title.NewGame();return;
+                }
+                if(stage==1&&flow.screen==GameFlowScreen.Title){Check(SceneFlowCurtain.Get().Alpha<.001f,"NewGame used black curtain");return;}
+                if(stage==1&&flow.screen==GameFlowScreen.CharacterCreation){Check(Elapsed("newGame")>.85,"Menu exit skipped");TimeAt("characterEntry");SessionState.SetInt(K+"stage",2);return;}
+                if(stage==2&&flow.screen==GameFlowScreen.CharacterCreation){if(flow.IsUiTransitioning)return;Check(Elapsed("characterEntry")>.75,"Character fade skipped");Check(SceneFlowCurtain.Get().Alpha<.001f&&flow.SeamlessEntry,"Character background lost");flow.nameInput.text="타이틀검수";TimeAt("confirm");SessionState.SetInt(K+"stage",3);flow.ConfirmCharacter();return;}
+                if(stage==3&&flow.screen==GameFlowScreen.CharacterCreation){if(plan.CurrentStep==1)Check(SceneFlowCurtain.Get().Alpha>.999f,"Confirmation black hold missing");return;}
+                if(stage==3&&flow.screen==GameFlowScreen.Prologue){Check(Elapsed("confirm")>2.85,"Character exit2+1 skipped");if(flow.IsUiTransitioning)return;Check(SessionState.GetFloat(K+"first.Prologue.alpha",0)>.999f,"Prologue first frame not black");SessionState.SetInt(K+"stage",4);flow.BackToCharacter();return;}
+                if(stage==4&&flow.screen==GameFlowScreen.CharacterCreation&&!flow.IsUiTransitioning){SessionState.SetInt(K+"stage",5);flow.ShowTitle();return;}
+                if(stage==5&&flow.screen==GameFlowScreen.Title){var title=flow.GetComponentInChildren<TitleScreenView>(true);if(title.IsMenuTransitioning)return;Check(flow.SeamlessEntry,"Title return lost");TimeAt("continueOpen");SessionState.SetInt(K+"stage",6);title.ShowContinueScreen();title.ShowContinueScreen();return;}
+                if(stage==6&&flow.screen==GameFlowScreen.Title){var title=flow.GetComponentInChildren<TitleScreenView>(true);if(title.IsMenuTransitioning)return;Check(Elapsed("continueOpen")>1.85,"Continue open1+1 skipped");Check(title.continuePanel.activeSelf&&title.continuePanel.GetComponent<CanvasGroup>().alpha>.999f,"Continue not visible");Check(title.titlePanel.GetComponent<CanvasGroup>().alpha<.001f,"Title overlaps continue slots");Check(title.slotPanel.slots[1].IsInteractable(),"Fixture slot disabled");Shot("06-continue");TimeAt("chooseSave");SessionState.SetInt(K+"stage",7);title.slotPanel.slots[1].onClick.Invoke();return;}
+                if(stage==7&&flow.screen==GameFlowScreen.Title){if(plan.CurrentStep==1)Check(SceneFlowCurtain.Get().Alpha>.999f,"Resume black hold missing");return;}
+                if(stage==7&&flow.screen==GameFlowScreen.Life){Check(Elapsed("chooseSave")>2.85,"Resume exit2+1 skipped");if(flow.IsUiTransitioning)return;Check(SessionState.GetFloat(K+"first.Life.alpha",0)>.999f,"Life first frame not black");Check(flow.ActiveLife.LifeRunState.PlayerState.PlayerName==SessionState.GetString(K+"savedName",""),"Wrong resumed player");
+                    File.WriteAllText(Folder+"/RESULT.txt","PASS | Title7Steps | TextCompletionOrdered | NewGame1+1 | Continue1+1 | BothExits2+1 | NextScenesBlack | ActualManualSaveResume | Checks:"+SessionState.GetInt(K+"checks",0));SessionState.SetInt(K+"stage",99);EditorApplication.ExitPlaymode();}
+            }catch(Exception ex){SessionState.SetBool(K+"active",false);File.WriteAllText(Folder+"/RESULT.txt","FAIL | "+ex);Debug.LogException(ex);EditorApplication.Exit(1);}
+        }
+    }
+}

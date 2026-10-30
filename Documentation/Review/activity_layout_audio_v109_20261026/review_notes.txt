@@ -1,0 +1,10 @@
+v109 activity presentation and common click audio
+- Activity day presentation is centered independently of footer. Shared geometry: left490/right260/gap10/body375.125/header32+gap8.
+- Left: title, 466x262.125 (16:9) scene/actor viewport, explanation. Actor preserves aspect and stays inside viewport while bouncing.
+- Right: narrower panel with stacked XP total, three separated XP rows, actual rewards on separate lines, tuition as cost.
+- General activity result panels are also centered; dialogue and visit scenes retain their dialogue layout.
+- Native accepted button clicks, deferred SceneUiRenderer clicks, common IMGUI paths and directional pad presses reuse existing home/dialogue audio asset and effects volume.
+- Disabled, hover, rejected/cancelled input remains silent. Same-frame dedup prevents dialogue/button double playback.
+- Independent read-only review found no result layout clipping/overlap; audited authored and runtime-built production button coverage.
+- Empty-scene Play Mode input/audio audit passed without gameplay save or settings writes.
+- Verification scope: synthetic input, text bounds, geometry, day/XP existing audit and Windows release compilation. Native screenshots and physical pointer play-through are not part of this headless session.

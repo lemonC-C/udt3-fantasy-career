@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_COACHMAN_STAGE1_ROUTINE_A_TALK",
+  "npcId": "NPC_COACHMAN",
+  "activityId": "ACT_VISIT_COACHMAN",
+  "openingNodeId": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_OPEN",
+  "requiredStage": 1,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "requiredCompletedSceneId": "DLG_COACHMAN_FIRST_VISIT",
+  "situationTitle": "짐 얘기 말고",
+  "situationText": "첫 일반 방문에서 “오늘은 그냥 이야기하러 왔어요.”를 실제로 선택했다.\n운행을 마친 가이오가 수레장 그늘에서 쉬고 있다.\n아래 운행 중 해프닝은 이번 대본의 새 생활 일화 후보이며, 승인된 과거 사건을 대신하지 않는다.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 그늘 아래에서 당신을 보고 자리를 조금 비켜준다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“처음엔 그냥 이야기하러 왔다고 했었지.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“오늘은 나도 손 비었어. 짐 얘기 말고 다른 얘기 해도 돼.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_CHOICE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_COACHMAN_STAGE1_ROUTINE_A_TALK_QUIET",
+          "text": "“오늘은 특별한 얘기 없이 좀 앉아 있고 싶어요.”",
+          "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_REPLY_01"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE1_ROUTINE_A_TALK_ROAD_COMPANY",
+          "text": "“길에서는 누구랑 제일 많이 얘기하세요?”",
+          "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_REPLY_02"
+        },
+        {
+          "choiceId": "CH_COACHMAN_STAGE1_ROUTINE_A_TALK_FUNNY_STORY",
+          "text": "“오늘 길에서 재미있는 일 없었어요?”",
+          "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“오늘은 특별한 얘기 없이 좀 앉아 있고 싶어요.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“좋지. 나도 좀 앉아 있으려고.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“올 때마다 얘깃거리까지 챙겨 올 필요는 없지.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“오늘은 말이 풀 씹는 소리나 듣자.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“길에서는 누구랑 제일 많이 얘기하세요?”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“말이지. 나 혼자 떠드는 거라고 해야 하나.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“대답은 안 해도 가끔 귀는 이쪽으로 돌려주거든.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“그래서 다음 말도 하게 돼.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "“오늘 길에서 재미있는 일 없었어요?”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“출발 전에 덮개를 묶는데 줄이 자꾸 안 따라오는 거야.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“한참 당기다가 봤더니 내 발로 밟고 있더라고.”"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“말은 가만있는데 마부 혼자 바빴지.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_CLOSE"
+    },
+    {
+      "nodeId": "N_COACHMAN_STAGE1_ROUTINE_A_TALK_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "가이오가 등을 기대며 당신 쪽으로 몸을 조금 돌린다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_COACHMAN",
+          "speakerLabel": "가이오",
+          "text": "“여기선 출발 서두를 사람도 없고. 편히 있다 가.”"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "requiredPriorChoiceId": "CH_COACHMAN_FIRST_VISIT_TALK",
+  "requiredPriorOpeningMode": "BASE",
+  "authoringMetadata": {
+    "scope": "Explicit isolated Stage1 situation test only; not natural entry progression",
+    "sourceFile": "Gaius_Stage1_Dialogue_v1_0_LOCKED.txt",
+    "sourceSha256": "391910f88ba6cd900846b623a9558033d0f33eab6dd5203f742b50fc890fab1a",
+    "sourceLines": [
+      120,
+      121,
+      122,
+      127,
+      128,
+      129,
+      134,
+      135,
+      136,
+      137,
+      142,
+      143,
+      144,
+      145,
+      150,
+      151,
+      152,
+      153,
+      158,
+      159
+    ],
+    "stableIds": "Existing OWNER_APPROVED ledger",
+    "soundCuePolicy": "Central text placeholder, no audio asset"
+  }
+}

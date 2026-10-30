@@ -1,0 +1,164 @@
+20: ## 최신 제작 인계 — 기억 카드 본편 연결 준비 / 2026-10-05
+21: <mention-page url="https://app.notion.com/p/3ef5072731a7819f8485f70a06930805">13-9-5. CURRENT 기억 카드 연결 준비 — Phase7 접수 · 능력 경로 · Canon Gap · 2026-10-06</mention-page>에 최신 코드/정본 대조와 Canon Handoff Gap을 정리했다. P0-1·P0-1B·P0-2 공통 규칙은 LOCKED다. 실제 비Core 카드의 승인 Capture Route/Imprint/영구 ID 연결표는 이번 조사에서 확인되지 않아 생활 자동 지급은 아직 연결하지 않았다. 다음 최소 단위는 본편과 분리한 기억 보유·중복 방지 공통부 검증이며 실제 지급에는 카드1장의 확정 연결표가 필요하다.
+22: **직업 정본 주의:** 아래 8직업 override는 과거 상태다. <mention-page url="https://app.notion.com/p/3ef5072731a781ff8a74e1ae6f9073c2"/>에서 현행10직업·Core18 책임72개가 OWNER APPROVED/LOCKED로 확정됐다. Style/Stat/Runtime migration까지 완료됐다는 뜻은 아니며, 이번 조사에서 Core·Save14를 수정하지 않았다. 카드 축과 직업의 직접 환산 금지는 유지한다.
+23: T01 UI 최신 근거는 하위13-9-4/04의2026-10-05 기록과 CombatBadge_20261005/play-01의44화면 PASS다. 아래40화면 보고는 이전 스냅샷으로 보존한다.
+24: ## 최신 Unity 구현 — T01 독립 기억 전투 / 2026-10-04
+25: <mention-page url="https://app.notion.com/p/3ef5072731a781c9b7d2ccef179ebbb4">13-9-4. CURRENT Unity 기억 전투 T01 — 독립 계산·7턴 테스트 2026-10-04</mention-page>: 승인 v05의8장·7턴·3축·5결과를 독립 Unity 메뉴로 구현했다. 최종 계산832대결·1,028seed, HTML 체험 연결 후 실제 가로2크기·40화면·5결과×2 통과. C#오류/경고0, 기존 생활·Core835파일 및 저장 불변, Save14 유지. **Owner 전투 플레이 확인 대기**다.
+26: 전문은 T01 하위01, 최신 구현/검증은 <mention-page url="https://app.notion.com/p/3ef5072731a78197a816f6b5841def27"/>, 계산·정본 계약은03에 보존한다. 이전02 보고는 HISTORICAL 하위로 이동했다. 초기 재로드·입력 검사 문제의 수정 이력도 기록했다. 승인 도입·원본 새싹 이미지·공격/피격 반응·원문 턴 결과·7턴 기록·종료 후 전체 행동 순서를 표시한다. 예시 카드는 실제 생활 획득 기록이 아니고 보상·조우·전투 저장·8직업 기억분포를 연결하지 않았다. 아래 현재 전투 설계·승인 이력은 그대로 유효하며 T01은 그중 독립 계산 시험 범위다.
+27: <callout icon="🃏" color="green_bg">
+28: 	**2026-10-04 CURRENT JOB OVERRIDE — 8직업**
+29: 	기억 카드 Combat의 실행·통찰·연결 3축, 7턴·여유/기세·숨은 분배 정본은 유지한다.
+39: - 현행 5년 구조·Combat 빈도·연차는 <mention-page url="https://app.notion.com/p/3d85072731a781b995f5ef16000eefbb"/>을 유지한다.
+40: - **일반 Combat/위험 Encounter는 Y3 이후**, 3\~5년차 전체에서 **총 6\~10회**를 기준으로 한다.
+41: - 과거 Macro Calendar의 세부 사건명은 현행 지워진 이름 서사와 충돌할 경우 사용하지 않는다. 다만 **Y1\~Y2 생활·관계 축적 → Y3부터 드문 전투 해금**이라는 리듬은 유지한다.
+42: - 전투는 Core/Seasonal/Return Expedition보다 우선하지 않으며, 전투 RPG로 장르가 바뀌지 않게 한다.
+43: ## 2. 기억 카드의 역할
+44: - 플레이어는 **Y1\~Y2부터** 활동·사건·NPC 관계·Familiarity/Trust·공동 기억 등 조건을 통해 기억 카드를 얻을 수 있다.
+45: - 카드에는 전투 전에는 의미를 완전히 알 수 없는 **숫자/기호 정보**가 표시될 수 있다.
+46: - 플레이어는 초반에는 카드를 5년의 경험과 기억을 수집하는 요소로 받아들이고, Y3의 첫 전투에서 이 카드들이 실제 위기 해결 자원이라는 사실을 체험하게 하는 방향을 우선 검토한다.
+47: - 카드 획득량·카드 성능이 **직업 판정을 직접 결정하지 않는다**. 직업은 기존대로 Core에서 반복해서 맡은 Primary Responsibility의 흔적으로 판정한다.
+48: - 같은 최종 직업이라도 어떤 활동·관계·능력을 쌓았는지에 따라 보유한 기억 카드와 전투 방식이 달라질 수 있어야 한다.
+49: ## 3. 전투 조우와 11종 세계 존재
+50: - 《달려라 달려》의 **캐릭터화된 하단 장애물 11종**을 1편의 드문 Encounter 대상 후보로 사용한다.
+51: - 최신 디자인 기준의 계보는 `T01 새싹 → T02 그루터기 → T03 선인장 → T04 산호 → T05 성벽바위 → T06 기둥 → T07 호수 목재 구조물/이정표 계열 → T08 번개구름 → T09 해골더미 → T10 검은암석 → T11 물방울구름`으로 본다. 정확 표시명은 별도 Asset/Theme SSOT와 재대조해 LOCK한다.
+52: - 이들은 반드시 악한 몬스터일 필요가 없다. 같은 세계에 살아가는 작은 존재·현상·길의 방해자로 보고, 활동 중 영역·물자·환경 때문에 충돌할 수 있다.
+62: - **일하기 / 탐방 / 의뢰·공동작업 / 특정 Core·Optional Event** 안에서 자연스럽게 발생하는 Encounter로 둔다.
+63: - 예: 약초방 일하기 → 초장 약초 채집 → 특정 연차/계절/History 조건 충족 → 새싹 조우.
+64: - 단순 확률 랜덤 몬스터 소환은 금지한다. 장소 + 연차 + 활동 + 세계 상태 + 미체험 여부 + 필요 시 관계/능력/History를 통과한 후보 중 Resolver가 결정하는 방향을 우선한다.
+65: - 한 회차에서 11종 전부를 반드시 만나게 하지 않는다. 재회차마다 다른 조우가 살아남아야 한다.
+66: ## 6. CURRENT LOCK과 남은 미결정 분리
+67: ### LOCKED Core Loop
+68: 1. 카드의 3축은 **실행 / 통찰 / 연결**.
+78: 1. 전체 보유 카드 수 / 실제 덱·손패·드로우 UI를 둘지 여부.
+79: 2. 기억 카드의 획득 조건·분배 생성 규칙·중복·깊어짐/효과 부여 방식.
+80: 3. 9능력치·NPC 관계·장비·피로가 카드전투에 어디까지 연결되는지.
+81: 4. 11종 Actor별 위협 범위·분배 Pool·기세·특수행동·다수전.
+82: 5. Encounter 정확 확률·Cooldown·Budget 수치.
+83: 6. 결과별 보상 수치.
+84: 7. C20 Finale가 일반 규칙을 어떻게 확장하는지.
+90: ### Gate C — 숫자와 덱 구조
+91: Reference Encounter를 실제로 돌려본 뒤 카드 숫자 의미, 손패, 드로우, 승리 조건을 결정한다. 숫자를 먼저 정하고 이야기를 끼워 맞추지 않는다.
+92: ### Gate D — 직업·능력·관계 연결
+93: 카드게임이 직업 판정을 오염시키지 않는지 검증한 뒤 9능력치·10직업·13 NPC 관계를 연결한다.
+94: ### Gate E — 11종 확대와 C20
+95: T01이 재미있고 이해 가능할 때만 T02\~T11로 확장한다. C20은 일반 전투 규칙이 잠긴 뒤 별도 Final Payoff 설계를 진행한다.
+96: ## 8. 현재 가장 작은 Reference 질문
+97: > **플레이어가 2년 넘게 모아 온 카드 6\~10장 중 몇 장을 손에 들고, T01 새싹의 행동을 읽으며 3\~5턴 동안 무엇을 판단하면 재미있는가?**
+103: <callout icon="🔒" color="green_bg">
+104: 	**P0-1 기억 카드 생성·획득 문법 LOCK**
+105: 	기억 카드는 활동 보상이나 별도 성장 스탯이 아니라, 플레이어가 실제로 살아낸 구체적인 **Memory Beat**가 응결된 것이다. 카드 획득·3축·직업·능력치·관계는 아래 경계를 유지한다.
+106: </callout>
+107: 1. **Memory Tag와 Memory Card를 분리한다.** 모든 중요한 경험은 Memory/Callback으로 남을 수 있지만 모든 기억이 전투 카드일 필요는 없다.
+108: 2. **카드는 활동 완료 보상이 아니라 구체적인 Memory Beat에서 생성한다.** 장면에 이름을 붙일 수 있고, 플레이어가 실제로 한 행동이 있으며, 기존 기억과 구별되는 경험일 때 카드 후보가 된다.
+109: 3. **Memory Beat를 실제로 경험했다면 카드 획득 자체에는 별도 드롭 RNG를 두지 않는다.** 다회차 랜덤은 카드 드롭이 아니라 Memory Beat가 어떤 회차에서 등장하는가에 둔다.
+110: 4. **단순 반복 횟수만으로 카드를 지급하지 않는다.** 같은 일하기·배우기·탐방을 반복했다는 이유만으로 카드가 쌓이지 않는다. 반복은 기존 XP·Gold·Familiarity·피로·해금 구조를 따른다.
+111: 5. **같은 Memory Family에서 동일 Base Card를 중복 생성하지 않는다.** 비슷한 경험의 반복은 새 카드보다 후속 Variant·Callback·깊어짐 후보로 처리한다.
+112: 6. **Familiarity/Trust는 카드의 힘이나 자동 획득 보상이 아니다.** 관계는 Memory Beat가 생길 수 있는 새로운 장면·부탁·Access를 여는 조건으로 사용한다.
+113: 7. **성공·부분성공·실패 모두 기억 카드가 될 수 있다.** 실패했다고 약한 카드가 되는 구조를 만들지 않는다.
+114: 8. **Y3 첫 일반 Encounter 이전 자연 보장 목표는 Base Memory 약 10장, 기술적 안전선은 8장**으로 둔다. 8장 미만이면 기본 카드를 임의 지급하기보다 자연스러운 Memory Beat를 먼저 보장한다.
+115: 9. **한 회차 Base Memory 총량은 약 18\~24장을 1차 제작 목표로 검토한다.** 하드 인벤토리 제한은 두지 않으며 정확 수량은 전체 콘텐츠 Pool 설계 후 튜닝한다.
+116: 10. **실행/통찰/연결은 9능력치를 압축해 표현할 수 있지만 능력치 수치에서 자동 계산하지 않는다.** 기본 친연성은 실행↔체력·기민·재주 / 통찰↔지식·관찰·직감 / 연결↔공감·통솔·창의지만 실제 카드 분배는 해당 장면에서 무엇을 했는가를 우선한다.
+117: 11. **어떤 직업도 특정 기억 축을 전용으로 가지지 않는다.** 10직업 모두 실행·통찰·연결 세 방식으로 표현될 수 있다.
+118: 12. **Y3\~Y4부터 드러나는 직업 흔적은 카드 숫자를 직접 올리지 않는다.** 직업적 성장은 `길의 습관 / 직업적 개입`처럼 위기에서 기억을 사용하는 방식과 상황 처리의 표현을 바꾸는 방향을 우선한다.
+119: 13. **다회차 확률은 카드 드롭 확률이 아니라 Memory Beat Resolver에 둔다.** 조건을 통과한 후보 Beat 중 RunSeed·계절·관계·History·최근 기억 Family 등에 따라 가중 선택하고, 실제 Beat를 경험하면 해당 카드는 확정 획득한다.
+120: ### 역할 경계
+121: - **9능력치:** 무엇을 잘할 수 있는가.
+122: - **기억 3축:** 그 경험에서 무엇을 했는가.
+123: - **10직업:** 여러 Core에서 반복해서 무엇을 책임졌는가.
+124: - **Familiarity/Trust:** 누구와 얼마나 함께 살았고 왜 서로 믿는가.
+125: - **Memory Card:** 실제로 살아낸 어떤 순간이 이후 위기에서 다시 떠오르는가.
+126: 직업 판정은 계속 기존 Core Responsibility/JobEvidence가 담당하며 Memory Card 획득량·분포·성능은 JobEvidence를 직접 증가시키지 않는다.
+127: ## 10. 2026-09-26 OWNER LOCK — Memory Candidate Library · 다회차 획득 구조
+128: <callout icon="🔒" color="green_bg">
+143: - 한 회차 실제 Base Memory 획득 목표는 **약 18\~24장**으로 둔다.
+144: - 81\~83장은 도감 완성 의무가 아니라 **세계에 존재하는 기억 가능성의 Pool**이다.
+145: - 정상 플레이 한 회차에서 모든 후보를 얻을 수 없으며, 다른 RunSeed·생활 선택·관계·History·계절·사건 분기로 다음 회차에서 다른 Memory Beat가 등장할 수 있어야 한다.
+146: - 카드 획득량을 JobEvidence나 직업 판정에 사용하지 않는다.
+147: ### 획득 확률 해석 LOCK
+148: - `특정 활동 → 카드 N% 드롭` 구조를 사용하지 않는다.
+149: - 먼저 `Year / Season / Activity / Location / NPC·Friend 관계 / Trust·Familiarity / History / Core·Seasonal Flag / RunSeed / 최근 Memory Family` 등을 이용해 **Memory Beat 후보의 등장 가능성·Weight**를 계산한다.
+150: - Memory Beat가 실제로 등장하더라도 플레이어가 해당 장면·조건을 끝까지 경험하지 않으면 카드가 남지 않을 수 있다.
+151: - **해당 Memory Beat를 실제로 완결해서 경험했다면 카드 획득은 확정**한다.
+152: - 같은 활동을 반복해서 카드 드롭을 노리는 파밍 구조를 만들지 않는다.
+153: ### Candidate와 획득의 분리
+154: - **NPC 13명 모두 카드 후보는 존재**하지만 13명 모두 최고 관계를 만들어야 하는 공략은 아니다.
+155: - **9능력 카드 후보는 Stat 수치 달성 업적 카드가 아니다.** 충분히 성장한 능력이 실제 Activity/Event 장면에서 사용되어 기억할 만한 Beat가 성립해야 한다.
+156: - **Core20 모두 후보는 존재**하지만 Core 완료 = 카드 자동 획득이 아니다.
+157: - Festival / Seasonal / Return / Birthday 역시 사건 참석·발생만으로 자동 획득하지 않는다.
+158: - 이번 회차에 얻지 못한 후보는 다음 회차의 다른 조건·RunSeed·History에서 다시 획득 가능성이 생길 수 있다.
+163: <callout icon="🔒" color="green_bg">
+164: 	**기억 카드는 별도 이벤트가 아니다.**
+165: 	이미 진행 중인 Activity·Core·Seasonal·Festival·Return·Birthday·관계 장면에서 실제로 지나온 한 순간을 게임이 **사진처럼 포착해 남기는 것**으로 정의한다. 카드 획득을 위해 별도의 컷신·퀘스트·대화 이벤트를 추가하는 것을 기본값으로 삼지 않는다.
+166: </callout>
+167: ### Memory Beat 재정의
+168: - `Memory Beat`는 독립 콘텐츠 단위가 아니라 **기존 장면이 기억으로 남을 조건 묶음**이다.
+169: - 기존 Activity/Event의 본래 결과 처리가 끝난 뒤 Memory Resolver가 해당 장면의 Activity/NPC/관계/선택/History/Callback/연차·계절 조건을 검사한다.
+170: - 조건이 성립하면 다음 활동 또는 결과 화면으로 넘어가는 전환에서 중앙 알림 등 짧은 UI로 `《카드명》 기억 카드를 획득했습니다.`를 표시한다.
+171: - 플레이어 체감은 `카드를 얻기 위한 이벤트를 했다`가 아니라 `방금 지나온 일이 기억으로 남았다`여야 한다.
+172: ### NPC Memory 기본 문법
+173: - NPC 13인의 대표 기억은 **Familiarity + Trust + 실제 공동 장면**을 기본 조건으로 한다.
+174: - Familiarity 또는 Trust 임계에 도달했다는 이유만으로 즉시 카드를 지급하지 않는다.
+175: - 둘이 충분한 상태에서 개인수련 중 Cameo, 일하기, 배우기, 탐방, 의뢰·공동작업, Core 등 **기존 콘텐츠 안에서 해당 NPC와 실제로 함께한 장면**이 성립했을 때 Capture할 수 있다.
+176: - 따라서 관계 수치는 카드 화폐가 아니라 **기억으로 남을 장면이 자연스럽게 일어날 수 있는 관계 상태**다.
+177: ### 중복·반복
+178: - 동일 Base Memory Card는 **한 회차 1회만 획득**한다.
+179: - 같은 활동·같은 NPC·비슷한 행동을 반복해도 동일 Base Card를 다시 만들지 않는다.
+180: - 반복 경험은 기존 XP/Gold/Familiarity 등 원래 Activity 결과를 유지하며, 필요 시 P0-3의 Callback/깊어짐 조건으로만 사용한다.
+181: ### Callback의 획득 참여
+182: - 과거 Core/Seasonal/Activity 선택, NPC Memory Tag, Friend Memory Tag, Promise/Trust Evidence, 이미 보유한 기억 등은 이후 장면의 Memory Capture 조건으로 사용할 수 있다.
+183: - 따라서 어떤 카드는 현재 장면만으로 만들어지지 않고 **과거 사건 + 현재 사건이 이어졌을 때** 비로소 남을 수 있다.
+184: - Callback은 신규 Base Card의 획득 조건과 이후 기존 기억의 깊어짐 조건 양쪽에 사용할 수 있다.
+185: ### 한 장면 한 사진
+186: - 한 Activity/Event 종료에서 **신규 Base Memory Card는 원칙적으로 최대 1장**만 획득한다.
+193: - 혼자 쉬기처럼 카드화가 부자연스러운 Mode는 기본 Capture 빈도를 0 또는 매우 낮게 둘 수 있다.
+194: ### Runtime 기본 흐름
+195: `기존 Activity/Event 진행 → 기존 결과·관계·MemoryTag/History 기록 → 종료 시 Memory Resolver 검사 → 미획득 후보 조건 판정 → 신규 Base Card 최대 1장 Capture → 짧은 획득 알림 → 다음 활동/장면`
+196: 이 섹션은 앞의 P0-1 및 Candidate Library LOCK을 구체화하는 현행 해석으로 사용한다.
+197: ## 12. 2026-09-26 OWNER LOCK — P0-1B Memory Capture Resolver · Foundation Capture
+198: <callout icon="🔒" color="green_bg">
+199: 	**P0-1B Memory Capture Resolver LOCK**
+200: 	기억카드는 기존 Activity/Event 안에서 포착하며, 후보군별 조건과 한 장면 한 사진 원칙을 유지한다. 단, C01·C02처럼 관계·History·Callback·성장 조건이 아직 존재하기 어려운 초반 Core에는 **Foundation Capture**를 허용한다.
+201: </callout>
+202: ### 1. Capture Hook
+203: - 모든 콘텐츠에 카드를 자동 부착하지 않는다. Memory Card 후보가 실제로 가능한 Activity/Event에만 `Memory Capture Hook`을 둔다.
+204: - 종료 시 해당 장면과 연결된 미획득 후보만 검사한다.
+205: ### 2. 후보군별 기본 문법
+206: - **NPC Memory:** Familiarity + Trust + 실제 공동 장면.
+207: - **Ability Memory:** 충분히 성장한 능력이 실제 장면에서 의미 있게 사용되어 결과를 만들었을 때.
+208: - **Core Memory:** 해당 Core 내부 선택·결과·관계·History 조합. 단 초반 Foundation Core는 외부 조건 없이 내부 경로만으로 가능.
+209: - **Friend Memory:** friendMemoryTag / growthFlag + 실제 공동 장면.
+210: - **Festival / Seasonal / Return / Birthday:** 참석·발생만으로 지급하지 않고 해당 장면의 선택·결과·History·Callback이 Capture 조건을 만족할 때.
+211: ### 3. Capture Strength
+212: - 같은 종료 시점에 여러 Base Memory 후보가 성립하면 `Signature > Qualified > Ambient` 순으로 우선한다.
+214: - Core·Seasonal 등 다시 돌아오지 않는 **일회성 Event의 Signature Memory**는 반복 가능한 Ability/NPC 후보보다 우선 보호한다.
+215: ### 4. Foundation Capture — 초반 무전제 Core 예외
+216: - C01·C02처럼 초반이라 외부 관계·Trust·Callback·고능력치 History를 요구하기 어려운 Core는 **해당 사건 안에서 플레이어가 실제로 만든 경로 자체**를 Memory Capture 조건으로 사용할 수 있다.
+217: - Foundation Capture는 `Core 완료 = 자동 카드`가 아니다. 최소한 **Responsibility / 방법 선택 / 사건 결과·행동 흔적** 중 지정된 내부 증거가 성립해야 한다.
+218: - 외부 조건이 없어도 `이 사건에서 나는 무엇을 맡고, 어떻게 행동했는가`만으로 충분히 기억할 만한 장면이면 Capture 가능하다.
+219: - 하나의 정답 선택지를 만들지 않는다. 같은 Core Memory에 복수의 내부 Capture Route를 둘 수 있으며 서로 다른 Responsibility·방법 조합으로도 같은 기억을 남길 수 있다.
+220: - 초기 Core의 목적은 관계 공략 보상이 아니라 **플레이어가 게임 초반부터 '지나온 사건이 기억 카드로 남는다'는 문법을 체험하게 하는 것**이다.
+221: - Foundation Capture는 C01·C02를 중심으로 사용하고, 이후 연차에는 관계·Ability·History·Callback 조건이 자연스럽게 늘어나므로 남용하지 않는다.
+222: ### 5. Early Memory Safety
+223: - C01·C02는 Y1 초반 Memory Pool의 중요한 Seed이므로, 카드 획득 기회가 외부 조건 부족 때문에 구조적으로 막히지 않아야 한다.
+224: - 필요하면 C01 또는 C02 중 최소 하나는 거의 모든 정상 분기에서 Foundation Capture 후보가 성립하도록 설계할 수 있다. 다만 구체적으로 어느 Core를 사실상 첫 카드 보장점으로 삼을지는 개별 Core 카드 제작 때 결정한다.
+225: - 이 보장은 `무료 지급`이 아니라 **정상적인 사건 내부 경로가 충분히 넓게 Capture 조건을 만족하도록 설계하는 것**으로 구현한다.
+226: ### 6. Callback
+227: - 과거 Core/Seasonal/Activity 선택, NPC Memory Tag, Friend Memory Tag, Promise/Trust Evidence, 이미 보유한 기억은 이후 Capture Eligibility·Strength·Deepening 조건으로 사용할 수 있다.
+228: ### 7. Y3 이전 Memory Opportunity
+229: - Y3 첫 일반 Encounter 이전 자연 보장 목표 약 10장을 유지한다.
+230: - 카드가 부족하면 조건을 무시해 지급하지 않고, 이미 조건을 만족한 Memory Opportunity의 등장 Weight를 조정한다.
+231: 이 섹션은 앞의 Memory Capture 사진 원칙을 구체화하는 P0-1B 현행 정본이다.
+264: - Style 축에서 기억 축을 직접 변환하지 않는다. `J=실행`, `F=연결` 같은 표를 금지한다.
+265: - Stat 수치·Gate 통과에서 기억 숫자를 직접 더하지 않는다.
+266: - Familiarity/Trust가 기억 숫자를 직접 더하지 않는다.
+267: - 순서는 항상 `조건/선택 → 실제 장면 변화 → Axis Evidence → Imprint`다.
+268: ### 6. Capture Route는 Designer-authored
+269: - 런타임이 자유 산술로 5점을 계산하지 않는다.
+270: - 카드마다 서사적으로 가능한 Capture Route와 그 Route의 Imprint를 미리 작성하고 QA한다.
+277: ### 8. Base Imprint 고정
+278: - 획득 시 확정된 5점 Imprint는 해당 Run에서 끝까지 원본 사진으로 보존한다.
+279: - 이후 능력 성장·직업 윤곽·관계 상승으로 3축 숫자를 직접 증가시키지 않는다.
+280: - P0-3의 Deepening은 Callback·고유효과·사용 방식·설명 변화 등을 우선하며 Base Imprint 숫자 자체는 보존하는 방향을 기준으로 한다.
+281: ### 9. 메타 도감과 Run 기억첩 분리
+282: - 메타 Library는 `이 기억을 발견했는가`를 기록한다.
+283: - 3축 Imprint는 현재 Run의 기억첩에 속한다.

@@ -1,0 +1,3413 @@
+{
+  "eventId": {
+    "value": "EV_CORE_C05"
+  },
+  "coreOrder": 5,
+  "displayName": "없어진 목적지",
+  "contentSchemaVersion": 2,
+  "contentVersion": 1,
+  "locationId": {
+    "value": "LOC_COMMON_WAREHOUSE_DISPATCH"
+  },
+  "openingNodeId": {
+    "value": "N_C05_OPEN"
+  },
+  "nodes": [
+    {
+      "nodeId": {
+        "value": "N_C05_OPEN"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_RESP"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_RESP"
+      },
+      "nodeType": {
+        "value": "RESPONSIBILITY_CHOICE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": "SET_C05_RESP"
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_COMMON_RESULT"
+      },
+      "nodeType": {
+        "value": "RECONVERGE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_REVEAL"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_REVEAL"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_COMPLETE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_COMPLETE"
+      },
+      "nodeType": {
+        "value": "COMPLETE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_MESSENGER_ENTER"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C05_MESSENGER_ADD_JOB"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C05_MESSENGER_ANCHOR"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_MESSENGER_ANCHOR"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_MESSENGER_STYLE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_MESSENGER_STYLE"
+      },
+      "nodeType": {
+        "value": "STYLE_CHOICE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": "SET_C05_MESSENGER_STYLE_TF"
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_MESSENGER_EXECUTE_T"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C05_MESSENGER_STYLE_T"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C05_MESSENGER_RESULT_BASE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_MESSENGER_EXECUTE_F"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C05_MESSENGER_STYLE_F"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C05_MESSENGER_RESULT_BASE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_MESSENGER_RESULT_BASE"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_COMMON_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_TRADER_ENTER"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C05_TRADER_ADD_JOB"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C05_TRADER_ANCHOR"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_TRADER_ANCHOR"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_TRADER_STYLE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_TRADER_STYLE"
+      },
+      "nodeType": {
+        "value": "STYLE_CHOICE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": "SET_C05_TRADER_STYLE_EI"
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_TRADER_EXECUTE_E"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C05_TRADER_STYLE_E"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C05_TRADER_BASIC_GATE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_TRADER_EXECUTE_I"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C05_TRADER_STYLE_I"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C05_TRADER_BASIC_GATE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_TRADER_RESULT_BASE"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_COMMON_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_TRADER_RESULT_BASIC"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_COMMON_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_TRADER_RESULT_DEEP"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_COMMON_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_TRADER_BASIC_GATE"
+      },
+      "nodeType": {
+        "value": "STAT_GATE_BASIC"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [
+        {
+          "value": "GATE_C05_TRADER_BASIC"
+        }
+      ],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_TRADER_BASIC_ACTION"
+      },
+      "nodeType": {
+        "value": "STAT_ACTION_BASIC"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_TRADER_DEEP_GATE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_TRADER_DEEP_GATE"
+      },
+      "nodeType": {
+        "value": "STAT_GATE_DEEP"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [
+        {
+          "value": "GATE_C05_TRADER_DEEP"
+        }
+      ],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_TRADER_DEEP_ACTION"
+      },
+      "nodeType": {
+        "value": "STAT_ACTION_DEEP"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_TRADER_RESULT_DEEP"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_PROPHET_ENTER"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C05_PROPHET_ADD_JOB"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C05_PROPHET_ANCHOR"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_PROPHET_ANCHOR"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_PROPHET_STYLE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_PROPHET_STYLE"
+      },
+      "nodeType": {
+        "value": "STYLE_CHOICE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": "SET_C05_PROPHET_STYLE_SN"
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_PROPHET_EXECUTE_S"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C05_PROPHET_STYLE_S"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C05_PROPHET_BASIC_GATE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_PROPHET_EXECUTE_N"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C05_PROPHET_STYLE_N"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C05_PROPHET_BASIC_GATE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_PROPHET_RESULT_BASE"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_COMMON_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_PROPHET_RESULT_BASIC"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_COMMON_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_PROPHET_BASIC_GATE"
+      },
+      "nodeType": {
+        "value": "STAT_GATE_BASIC"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [
+        {
+          "value": "GATE_C05_PROPHET_BASIC"
+        }
+      ],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_PROPHET_BASIC_ACTION"
+      },
+      "nodeType": {
+        "value": "STAT_ACTION_BASIC"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_PROPHET_RESULT_BASIC"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_LEADER_ENTER"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C05_LEADER_ADD_JOB"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C05_LEADER_ANCHOR"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_LEADER_ANCHOR"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_LEADER_STYLE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_LEADER_STYLE"
+      },
+      "nodeType": {
+        "value": "STYLE_CHOICE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": "SET_C05_LEADER_STYLE_TF"
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_LEADER_EXECUTE_T"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C05_LEADER_STYLE_T"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C05_LEADER_RESULT_BASE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_LEADER_EXECUTE_F"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C05_LEADER_STYLE_F"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C05_LEADER_RESULT_BASE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_LEADER_RESULT_BASE"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_COMMON_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_ENTER"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C05_GUARDIAN_BONUS_ADD_JOB"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_ANCHOR"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_ANCHOR"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_STYLE"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_STYLE"
+      },
+      "nodeType": {
+        "value": "STYLE_CHOICE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": "SET_C05_GUARDIAN_BONUS_STYLE_JP"
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": ""
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_EXECUTE_J"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C05_GUARDIAN_BONUS_STYLE_J"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_EXECUTE_P"
+      },
+      "nodeType": {
+        "value": "SCENE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [
+        {
+          "value": "OP_C05_GUARDIAN_BONUS_STYLE_P"
+        }
+      ],
+      "nextNodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_RESULT"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_RESULT"
+      },
+      "nodeType": {
+        "value": "RESULT"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_REJOIN"
+      }
+    },
+    {
+      "nodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_REJOIN"
+      },
+      "nodeType": {
+        "value": "RECONVERGE"
+      },
+      "sceneLocationId": {
+        "value": ""
+      },
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sceneCueIds": [],
+      "choiceSetId": {
+        "value": ""
+      },
+      "conditionRoutes": [],
+      "resultOperationIds": [],
+      "nextNodeId": {
+        "value": "N_C05_COMMON_RESULT"
+      }
+    }
+  ],
+  "responsibilityChoiceSets": [
+    {
+      "choiceSetId": {
+        "value": "SET_C05_RESP"
+      },
+      "options": [
+        {
+          "choiceId": {
+            "value": "CHO_C05_RESP_MESSENGER"
+          },
+          "branchId": "MESSENGER",
+          "displayTextKey": {
+            "value": ""
+          },
+          "jobId": {
+            "value": "JOB_MESSENGER"
+          },
+          "nextNodeId": {
+            "value": "N_C05_MESSENGER_ENTER"
+          }
+        },
+        {
+          "choiceId": {
+            "value": "CHO_C05_RESP_TRADER"
+          },
+          "branchId": "TRADER",
+          "displayTextKey": {
+            "value": ""
+          },
+          "jobId": {
+            "value": "JOB_TRADER"
+          },
+          "nextNodeId": {
+            "value": "N_C05_TRADER_ENTER"
+          }
+        },
+        {
+          "choiceId": {
+            "value": "CHO_C05_RESP_PROPHET"
+          },
+          "branchId": "PROPHET",
+          "displayTextKey": {
+            "value": ""
+          },
+          "jobId": {
+            "value": "JOB_PROPHET"
+          },
+          "nextNodeId": {
+            "value": "N_C05_PROPHET_ENTER"
+          }
+        },
+        {
+          "choiceId": {
+            "value": "CHO_C05_RESP_LEADER"
+          },
+          "branchId": "LEADER",
+          "displayTextKey": {
+            "value": ""
+          },
+          "jobId": {
+            "value": "JOB_LEADER"
+          },
+          "nextNodeId": {
+            "value": "N_C05_LEADER_ENTER"
+          }
+        },
+        {
+          "choiceId": {
+            "value": "CHO_C05_RESP_GUARDIAN_BONUS"
+          },
+          "branchId": "GUARDIAN_BONUS",
+          "displayTextKey": {
+            "value": "TXT_C05_GUARDIAN_BONUS_RESP"
+          },
+          "jobId": {
+            "value": "JOB_GUARDIAN"
+          },
+          "nextNodeId": {
+            "value": "N_C05_GUARDIAN_BONUS_ENTER"
+          }
+        }
+      ]
+    }
+  ],
+  "styleChoiceSets": [
+    {
+      "choiceSetId": {
+        "value": "SET_C05_MESSENGER_STYLE_TF"
+      },
+      "branchId": "MESSENGER",
+      "axis": {
+        "value": "AXIS_TF"
+      },
+      "fitness": 3,
+      "optionLeft": {
+        "choiceId": {
+          "value": "CHO_C05_MESSENGER_STYLE_T"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_T"
+        },
+        "nextNodeId": {
+          "value": "N_C05_MESSENGER_EXECUTE_T"
+        }
+      },
+      "optionRight": {
+        "choiceId": {
+          "value": "CHO_C05_MESSENGER_STYLE_F"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_F"
+        },
+        "nextNodeId": {
+          "value": "N_C05_MESSENGER_EXECUTE_F"
+        }
+      }
+    },
+    {
+      "choiceSetId": {
+        "value": "SET_C05_TRADER_STYLE_EI"
+      },
+      "branchId": "TRADER",
+      "axis": {
+        "value": "AXIS_EI"
+      },
+      "fitness": 3,
+      "optionLeft": {
+        "choiceId": {
+          "value": "CHO_C05_TRADER_STYLE_E"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_E"
+        },
+        "nextNodeId": {
+          "value": "N_C05_TRADER_EXECUTE_E"
+        }
+      },
+      "optionRight": {
+        "choiceId": {
+          "value": "CHO_C05_TRADER_STYLE_I"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_I"
+        },
+        "nextNodeId": {
+          "value": "N_C05_TRADER_EXECUTE_I"
+        }
+      }
+    },
+    {
+      "choiceSetId": {
+        "value": "SET_C05_PROPHET_STYLE_SN"
+      },
+      "branchId": "PROPHET",
+      "axis": {
+        "value": "AXIS_SN"
+      },
+      "fitness": 3,
+      "optionLeft": {
+        "choiceId": {
+          "value": "CHO_C05_PROPHET_STYLE_S"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_S"
+        },
+        "nextNodeId": {
+          "value": "N_C05_PROPHET_EXECUTE_S"
+        }
+      },
+      "optionRight": {
+        "choiceId": {
+          "value": "CHO_C05_PROPHET_STYLE_N"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_N"
+        },
+        "nextNodeId": {
+          "value": "N_C05_PROPHET_EXECUTE_N"
+        }
+      }
+    },
+    {
+      "choiceSetId": {
+        "value": "SET_C05_LEADER_STYLE_TF"
+      },
+      "branchId": "LEADER",
+      "axis": {
+        "value": "AXIS_TF"
+      },
+      "fitness": 3,
+      "optionLeft": {
+        "choiceId": {
+          "value": "CHO_C05_LEADER_STYLE_T"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_T"
+        },
+        "nextNodeId": {
+          "value": "N_C05_LEADER_EXECUTE_T"
+        }
+      },
+      "optionRight": {
+        "choiceId": {
+          "value": "CHO_C05_LEADER_STYLE_F"
+        },
+        "displayTextKey": {
+          "value": ""
+        },
+        "actionDescriptionKey": {
+          "value": ""
+        },
+        "styleSide": {
+          "value": "STYLE_F"
+        },
+        "nextNodeId": {
+          "value": "N_C05_LEADER_EXECUTE_F"
+        }
+      }
+    },
+    {
+      "choiceSetId": {
+        "value": "SET_C05_GUARDIAN_BONUS_STYLE_JP"
+      },
+      "branchId": "GUARDIAN_BONUS",
+      "axis": {
+        "value": "AXIS_JP"
+      },
+      "optionLeft": {
+        "choiceId": {
+          "value": "CHO_C05_GUARDIAN_BONUS_STYLE_J"
+        },
+        "displayTextKey": {
+          "value": "TXT_C05_GUARDIAN_BONUS_BUTTON_J"
+        },
+        "actionDescriptionKey": {
+          "value": "TXT_C05_GUARDIAN_BONUS_ACTION_J"
+        },
+        "styleSide": {
+          "value": "STYLE_J"
+        },
+        "nextNodeId": {
+          "value": "N_C05_GUARDIAN_BONUS_EXECUTE_J"
+        }
+      },
+      "optionRight": {
+        "choiceId": {
+          "value": "CHO_C05_GUARDIAN_BONUS_STYLE_P"
+        },
+        "displayTextKey": {
+          "value": "TXT_C05_GUARDIAN_BONUS_BUTTON_P"
+        },
+        "actionDescriptionKey": {
+          "value": "TXT_C05_GUARDIAN_BONUS_ACTION_P"
+        },
+        "styleSide": {
+          "value": "STYLE_P"
+        },
+        "nextNodeId": {
+          "value": "N_C05_GUARDIAN_BONUS_EXECUTE_P"
+        }
+      }
+    }
+  ],
+  "statGates": [
+    {
+      "gateId": {
+        "value": "GATE_C05_TRADER_BASIC"
+      },
+      "stage": {
+        "value": "BASIC"
+      },
+      "statId": {
+        "value": "STAT_INTUITION"
+      },
+      "requiredValue": 30,
+      "displayWhenLocked": true,
+      "publicRequirementTextKey": {
+        "value": ""
+      },
+      "enabledNextNodeId": {
+        "value": "N_C05_TRADER_BASIC_ACTION"
+      },
+      "lockedNextNodeId": {
+        "value": "N_C05_TRADER_RESULT_BASE"
+      }
+    },
+    {
+      "gateId": {
+        "value": "GATE_C05_TRADER_DEEP"
+      },
+      "stage": {
+        "value": "DEEP"
+      },
+      "statId": {
+        "value": "STAT_INTUITION"
+      },
+      "requiredValue": 42,
+      "displayWhenLocked": true,
+      "publicRequirementTextKey": {
+        "value": ""
+      },
+      "enabledNextNodeId": {
+        "value": "N_C05_TRADER_DEEP_ACTION"
+      },
+      "lockedNextNodeId": {
+        "value": "N_C05_TRADER_RESULT_BASIC"
+      }
+    },
+    {
+      "gateId": {
+        "value": "GATE_C05_PROPHET_BASIC"
+      },
+      "stage": {
+        "value": "BASIC"
+      },
+      "statId": {
+        "value": "STAT_OBSERVATION"
+      },
+      "requiredValue": 30,
+      "displayWhenLocked": true,
+      "publicRequirementTextKey": {
+        "value": ""
+      },
+      "enabledNextNodeId": {
+        "value": "N_C05_PROPHET_BASIC_ACTION"
+      },
+      "lockedNextNodeId": {
+        "value": "N_C05_PROPHET_RESULT_BASE"
+      }
+    }
+  ],
+  "resultOperations": [
+    {
+      "operationId": {
+        "value": "OP_C05_MESSENGER_ADD_JOB"
+      },
+      "type": {
+        "value": "ADD_JOB_SELECTION"
+      },
+      "key": {
+        "value": "JOB_MESSENGER"
+      },
+      "value": "",
+      "sourceEventId": {
+        "value": "EV_CORE_C05"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C05_RESP_MESSENGER"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C05_MESSENGER_STYLE_T"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_TF"
+      },
+      "value": "STYLE_T",
+      "sourceEventId": {
+        "value": "EV_CORE_C05"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C05_MESSENGER_STYLE_T"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C05_MESSENGER_STYLE_F"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_TF"
+      },
+      "value": "STYLE_F",
+      "sourceEventId": {
+        "value": "EV_CORE_C05"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C05_MESSENGER_STYLE_F"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C05_TRADER_ADD_JOB"
+      },
+      "type": {
+        "value": "ADD_JOB_SELECTION"
+      },
+      "key": {
+        "value": "JOB_TRADER"
+      },
+      "value": "",
+      "sourceEventId": {
+        "value": "EV_CORE_C05"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C05_RESP_TRADER"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C05_TRADER_STYLE_E"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_EI"
+      },
+      "value": "STYLE_E",
+      "sourceEventId": {
+        "value": "EV_CORE_C05"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C05_TRADER_STYLE_E"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C05_TRADER_STYLE_I"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_EI"
+      },
+      "value": "STYLE_I",
+      "sourceEventId": {
+        "value": "EV_CORE_C05"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C05_TRADER_STYLE_I"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C05_PROPHET_ADD_JOB"
+      },
+      "type": {
+        "value": "ADD_JOB_SELECTION"
+      },
+      "key": {
+        "value": "JOB_PROPHET"
+      },
+      "value": "",
+      "sourceEventId": {
+        "value": "EV_CORE_C05"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C05_RESP_PROPHET"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C05_PROPHET_STYLE_S"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_SN"
+      },
+      "value": "STYLE_S",
+      "sourceEventId": {
+        "value": "EV_CORE_C05"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C05_PROPHET_STYLE_S"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C05_PROPHET_STYLE_N"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_SN"
+      },
+      "value": "STYLE_N",
+      "sourceEventId": {
+        "value": "EV_CORE_C05"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C05_PROPHET_STYLE_N"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C05_LEADER_ADD_JOB"
+      },
+      "type": {
+        "value": "ADD_JOB_SELECTION"
+      },
+      "key": {
+        "value": "JOB_LEADER"
+      },
+      "value": "",
+      "sourceEventId": {
+        "value": "EV_CORE_C05"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C05_RESP_LEADER"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C05_LEADER_STYLE_T"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_TF"
+      },
+      "value": "STYLE_T",
+      "sourceEventId": {
+        "value": "EV_CORE_C05"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C05_LEADER_STYLE_T"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C05_LEADER_STYLE_F"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_TF"
+      },
+      "value": "STYLE_F",
+      "sourceEventId": {
+        "value": "EV_CORE_C05"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C05_LEADER_STYLE_F"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C05_GUARDIAN_BONUS_ADD_JOB"
+      },
+      "type": {
+        "value": "ADD_JOB_SELECTION"
+      },
+      "key": {
+        "value": "JOB_GUARDIAN"
+      },
+      "value": "",
+      "sourceEventId": {
+        "value": "EV_CORE_C05"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C05_RESP_GUARDIAN_BONUS"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C05_GUARDIAN_BONUS_STYLE_J"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_JP"
+      },
+      "value": "STYLE_J",
+      "sourceEventId": {
+        "value": "EV_CORE_C05"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C05_GUARDIAN_BONUS_STYLE_J"
+      }
+    },
+    {
+      "operationId": {
+        "value": "OP_C05_GUARDIAN_BONUS_STYLE_P"
+      },
+      "type": {
+        "value": "ADD_STYLE_OBSERVATION"
+      },
+      "key": {
+        "value": "AXIS_JP"
+      },
+      "value": "STYLE_P",
+      "sourceEventId": {
+        "value": "EV_CORE_C05"
+      },
+      "sourceChoiceId": {
+        "value": "CHO_C05_GUARDIAN_BONUS_STYLE_P"
+      }
+    }
+  ],
+  "dialoguePresentationBlocks": [
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_OPEN"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "봄 출고 줄이 길게 이어지고 요안나는 마지막 라벨을 확인한다. 가이오는 수레 쪽에서 적재 순서를 맞춘다."
+            },
+            {
+              "speakerId": {
+                "value": "PLAYER"
+              },
+              "speakerLabel": "나",
+              "displayRole": "",
+              "text": "이 짐은 목적지가 비어 있어요."
+            },
+            {
+              "speakerId": {
+                "value": "NPC_COACHMAN"
+              },
+              "speakerLabel": "가이오",
+              "displayRole": "",
+              "text": "물건 이름은 남았는데, 가는 데만 없네."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "주변 몇 묶음을 확인하자 비슷하게 목적지 부분만 지워진 라벨이 더 나온다."
+            },
+            {
+              "speakerId": {
+                "value": "NPC_STOREKEEPER"
+              },
+              "speakerLabel": "요안나",
+              "displayRole": "",
+              "text": "확인되는 짐은 계속 내보내자. 이건 기억이랑 장부를 맞춰서 다시 이어야 해."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "배송 정보 인계, 실제 출고 묶음, 라벨 비교, 확인·분류·운송의 역할 연결이 동시에 열린다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_REVEAL"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "작업 뒤 요안나가 지워진 표면을 가까이 본다. 물에 번지거나 자연스럽게 닳은 방향과 다르다."
+            },
+            {
+              "speakerId": {
+                "value": "NPC_STOREKEEPER"
+              },
+              "speakerLabel": "요안나",
+              "displayRole": "",
+              "text": "이건 그냥 닳은 게 아니야."
+            },
+            {
+              "speakerId": {
+                "value": "NPC_COACHMAN"
+              },
+              "speakerLabel": "가이오",
+              "displayRole": "",
+              "text": "목적지만 골라서 지운 거네."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "현재 사람 손의 훼손 가능성만 선명해질 뿐, 범인·동기·정체는 공개하지 않는다."
+            },
+            {
+              "speakerId": {
+                "value": "NPC_STOREKEEPER"
+              },
+              "speakerLabel": "요안나",
+              "displayRole": "",
+              "text": "누가 했는지는 아직 모르겠어. 흔적은 따로 남겨두자."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "확인된 물자는 다시 출고되고, 지워진 라벨은 별도로 보관된다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_MESSENGER_ANCHOR"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "배송지가 충분히 확인되고 실제 운송자·수령처가 정해져 인계 직전."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_MESSENGER_EXECUTE_T"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 각 짐 표시에 확인됨 / 확인 전 / 모름을 같은 위치·형식으로 적는다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "배송지 이름 표시 → 확인 근거 한 줄 → 아직 모르는 부분 별도 표시 → 운송자에게 묶음째 인계."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "운송자가 한 짐을 들어 올리며 “이건 목적지는 확인됐고, 받는 사람만 현장에서 다시 보는 거지?”라고 되짚는다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "운송자는 확인된 배송지와 미확인 범위를 섞지 않고 이해한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "모든 짐에 같은 구조의 작은 인계표가 붙는다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_MESSENGER_EXECUTE_F"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 첫 수레의 적재 순서를 보고 그 수레에 필요한 목적지·주의점부터 꺼낸다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "첫 적재 묶음 정보 → 경로상 주의점 → 남은 미확인 범위 → 다음 수레 정보 순으로 전달."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "운송자가 “그럼 이 둘은 먼저 싣고, 이건 확인될 때까지 남기는 거네.”라고 판단을 되짚는다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "운송자는 확인된 배송지와 미확인 범위를 섞지 않고 이해한다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_TRADER_ANCHOR"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "목적지·수량·약속·현재 재고가 한자리에 놓임."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_TRADER_EXECUTE_E"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 첫 출고 묶음을 가운데 놓고 세 사람에게 필요한 수량·받는 시점·실을 수 있는 양을 바로 확인한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "수량 조정 → 적재 가능량 확인 → 수령 시점 확인 → 현장에서 묶음 확정."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "운송자가 “이 정도면 한 번에 갈 수 있어.”라고 운송 조건만 확인한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "약속·수량·재고가 맞는 실제 출고 묶음이 완성된다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "확정된 묶음 옆에 세 조건이 한 번에 체크된다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_TRADER_EXECUTE_I"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 약속·수량·재고를 표에 맞춰 첫 출고안을 끝까지 작성한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "가능한 수량 계산 → 묶음 구성 → 남은 미확인 수령 시점만 당사자에게 질문 → 출고안 확정."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "받는 사람이 “그 시간만 맞으면 이 수량으로 괜찮아요.”라고 빈칸만 채운다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "약속·수량·재고가 맞는 실제 출고 묶음이 완성된다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_TRADER_BASIC_ACTION"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "남은 재고·다음 출발 시각·필수 기능을 보고, 지연이 생겼을 때 바로 바꿔 넣을 수 있는 예비 대체 묶음 하나를 미리 분리해 둔다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_TRADER_DEEP_ACTION"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "두 운송편의 여유와 출발 순서를 맞춰, 예비 묶음이 들어갈 우선 편을 미리 정한다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_PROPHET_ANCHOR"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "여러 지워진 라벨이 위치·형태와 함께 나란히 놓임."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_PROPHET_EXECUTE_S"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 라벨들을 한 줄로 놓고 지워진 자리의 높이·폭·남은 자국을 각각 표시한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "첫 라벨 확인 → 두 번째와 직접 비교 → 짐 종류 기록 → 서로 다른 항목을 따로 남김."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "주변 기록 담당자가 “같아 보이는 것도 있고, 전혀 다른 것도 있네.”라고 현재 상태만 확인한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "다음으로 더 확인하거나 격리할 짐 범위가 좁아진다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "라벨별 차이가 보이는 비교표가 남는다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_PROPHET_EXECUTE_N"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 라벨의 지워진 부분과 짐 이동 순서를 함께 놓는다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "반복되는 위치 묶기 → 같은 이동 구간 표시 → 예외 라벨 분리 → 다음 확인 범위 정리."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "기록 담당자가 “이 구간을 지난 짐부터 다시 보면 되겠네.”라고 확인 범위만 되짚는다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "다음으로 더 확인하거나 격리할 짐 범위가 좁아진다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_PROPHET_BASIC_ACTION"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "종이 섬유의 긁힌 방향·라벨의 지워진 높이를 다시 비교해, 같은 방식으로 훼손됐을 가능성이 높은 묶음 하나를 추가 격리 표시한다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_LEADER_ANCHOR"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "확인·분류·운송이 동시에 열려 같은 짐을 두고 인계가 충돌."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_LEADER_EXECUTE_T"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 멈춰 선 짐이 어느 단계에서 막혔는지 먼저 짚는다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "확인 담당 보강 → 분류 대기 줄 정리 → 운송 인계 위치 지정."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "한 작업자가 “확인 끝난 것만 이쪽으로 넘기면 되는 거죠?”라고 흐름을 확인한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "세 단계가 서로 덮어쓰지 않고 차례로 이어진다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "짐이 단계별 대기 위치로 분리된다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_LEADER_EXECUTE_F"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "플레이어가 누가 어떤 짐의 확인 과정을 이미 알고 있는지 먼저 확인한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "확인 이력을 아는 사람은 분류까지 이어 맡김 → 운송 담당에게 직접 인계 → 빈 역할만 다른 사람으로 채움."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "담당자가 “내가 이 묶음은 끝까지 넘길게.”라고 연결을 확인한다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "연출",
+              "displayRole": "NARRATION",
+              "text": "세 단계가 서로 덮어쓰지 않고 차례로 이어진다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_ENTER"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "",
+              "displayRole": "NARRATION",
+              "text": "당신은 확인 전 짐이 놓인 쪽으로 자리를 옮긴다. 목적지를 확인하는 일과 출고할 묶음을 정하는 일은 각 담당자가 계속한다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_ANCHOR"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "",
+              "displayRole": "NARRATION",
+              "text": "확인 전 짐은 따로 둔 채, 정상 출고가 움직이는 동안 분리 상태를 유지해야 한다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_STYLE"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "",
+              "displayRole": "NARRATION",
+              "text": "확인 전 짐은 따로 둔 채, 정상 출고가 움직이는 동안 분리 상태를 유지해야 한다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_EXECUTE_J"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "",
+              "displayRole": "NARRATION",
+              "text": "당신은 따로 둔 짐의 자리와 첫 출고가 지나갈 길을 번갈아 살핀다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "",
+              "displayRole": "NARRATION",
+              "text": "확인 전 묶음을 분리된 자리 안에 정리하고, 짐이 드나드는 동안 그 구분이 흐트러지지 않게 지킨다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "",
+              "displayRole": "NARRATION",
+              "text": "운송자는 확인된 묶음을 옮긴다. 확인 전 짐은 따로 둔 자리에 남는다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_EXECUTE_P"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "",
+              "displayRole": "NARRATION",
+              "text": "당신은 따로 둔 짐을 그대로 남겨 두고, 첫 출고 묶음이 움직이는 자리에 선다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "",
+              "displayRole": "NARRATION",
+              "text": "짐이 드나드는 접점마다 자리를 맞추며, 확인 전 묶음이 출고 묶음과 섞이지 않도록 분리 상태를 이어간다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "",
+              "displayRole": "NARRATION",
+              "text": "운송자는 확인된 묶음을 옮긴다. 확인 전 짐은 따로 둔 자리에 남는다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_RESULT"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "",
+              "displayRole": "NARRATION",
+              "text": "목적지가 확인된 묶음은 출고되고, 확인 전 짐은 별도 구역에 남았다."
+            },
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "",
+              "displayRole": "NARRATION",
+              "text": "확인 작업이 끝나지 않은 짐이 정상 출고에 섞이지 않도록 분리 상태가 유지됐다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dialogueBlockId": {
+        "value": ""
+      },
+      "sourceNodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_REJOIN"
+      },
+      "variants": [
+        {
+          "variantId": {
+            "value": ""
+          },
+          "priority": 0,
+          "conditionType": "ALWAYS",
+          "conditionKey": {
+            "value": ""
+          },
+          "conditionValue": "",
+          "secondaryConditionType": "",
+          "secondaryConditionKey": {
+            "value": ""
+          },
+          "secondaryConditionValue": "",
+          "fallback": true,
+          "lines": [
+            {
+              "speakerId": {
+                "value": ""
+              },
+              "speakerLabel": "",
+              "displayRole": "NARRATION",
+              "text": "당신은 분리된 짐을 남겨 두고, 따로 보관한 문제 라벨을 함께 확인하는 자리로 돌아간다."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presentationTexts": [
+    {
+      "sourceId": {
+        "value": "CHO_C05_RESP_MESSENGER"
+      },
+      "text": "사람들의 기억과 기록으로 확인한 배송지를 짐을 나를 사람에게 정확히 전하고, 잘못 들은 곳이 없는지 확인해야 한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C05_MESSENGER_STYLE_T"
+      },
+      "text": "배송지 이름·확인 근거·미확인 부분을 짐마다 같은 표시로 붙여, 운송자에게 그대로 넘긴다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C05_MESSENGER_STYLE_F"
+      },
+      "text": "같은 사실 범위를 지키되, 운송자가 적재와 이동을 결정할 때 필요한 목적지·주의점부터 묶어 전한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C05_RESP_TRADER"
+      },
+      "text": "목적지가 확인된 물자의 약속·수량·필요를 보고, 실제로 보낼 출고 묶음을 맞춰야 한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C05_TRADER_STYLE_E"
+      },
+      "text": "보내는 사람·받는 사람·운송자 앞에 묶음을 놓고, 빠진 조건을 바로 주고받으며 출고 묶음을 맞춘다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C05_TRADER_STYLE_I"
+      },
+      "text": "약속·수량·재고를 한 출고안 안에서 끝까지 맞춘 뒤, 남은 빈칸만 당사자에게 확인한다."
+    },
+    {
+      "sourceId": {
+        "value": "GATE_C05_TRADER_BASIC"
+      },
+      "text": "직감30 · 남은 재고·다음 출발 시각·필수 기능을 보고, 지연이 생겼을 때 바로 바꿔 넣을 수 있는 예비 대체 묶음 하나를 미리 분리해 둔다."
+    },
+    {
+      "sourceId": {
+        "value": "N_C05_TRADER_RESULT_BASE"
+      },
+      "text": "지금 상태로 작업을 마무리한다."
+    },
+    {
+      "sourceId": {
+        "value": "GATE_C05_TRADER_DEEP"
+      },
+      "text": "직감42 · 두 운송편의 여유와 출발 순서를 맞춰, 예비 묶음이 들어갈 우선 편을 미리 정한다."
+    },
+    {
+      "sourceId": {
+        "value": "N_C05_TRADER_RESULT_BASIC"
+      },
+      "text": "예비 묶음만 준비한 상태로 마무리한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C05_RESP_PROPHET"
+      },
+      "text": "지워진 라벨의 위치와 양상을 비교해, 다음으로 더 확인하거나 격리할 짐을 좁혀야 한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C05_PROPHET_STYLE_S"
+      },
+      "text": "지워진 위치·모양·짐 종류를 하나씩 직접 비교한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C05_PROPHET_STYLE_N"
+      },
+      "text": "여러 라벨에서 반복되는 지워짐의 연결과 순서를 찾아 다음 확인 범위를 잡는다."
+    },
+    {
+      "sourceId": {
+        "value": "GATE_C05_PROPHET_BASIC"
+      },
+      "text": "관찰30 · 종이 섬유의 긁힌 방향·라벨의 지워진 높이를 다시 비교해, 같은 방식으로 훼손됐을 가능성이 높은 묶음 하나를 추가 격리 표시한다."
+    },
+    {
+      "sourceId": {
+        "value": "N_C05_PROPHET_RESULT_BASE"
+      },
+      "text": "지금 상태로 작업을 마무리한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C05_RESP_LEADER"
+      },
+      "text": "배송지 확인·물자 분류·운송 확인의 역할과 결과를 넘길 순서를 맞춰야 한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C05_LEADER_STYLE_T"
+      },
+      "text": "확인·분류·운송이 어디에서 막히는지 작업 순서와 빈자리를 보고, 필요한 역할부터 배치한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C05_LEADER_STYLE_F"
+      },
+      "text": "같은 세 일을 끝내되, 누가 이미 어떤 정보를 알고 있는지와 다음 인계를 이어갈 수 있는지를 보고 역할을 나눈다."
+    },
+    {
+      "sourceId": {
+        "value": "TXT_C05_GUARDIAN_BONUS_OPEN"
+      },
+      "text": "배송지가 확인되지 않은 짐은 따로 놓여 있다.\n운송자가 확인된 짐을 옮길 때, 따로 둔 짐 곁을 지나게 된다."
+    },
+    {
+      "sourceId": {
+        "value": "TXT_C05_GUARDIAN_BONUS_RESP"
+      },
+      "text": "확인되지 않은 짐이 정상 출고에 섞이지 않도록, 따로 둔 구역의 분리 상태를 지켜야 한다."
+    },
+    {
+      "sourceId": {
+        "value": "TXT_C05_GUARDIAN_BONUS_CONFIRM"
+      },
+      "text": "당신은 확인 전 짐이 놓인 쪽으로 자리를 옮긴다. 목적지를 확인하는 일과 출고할 묶음을 정하는 일은 각 담당자가 계속한다."
+    },
+    {
+      "sourceId": {
+        "value": "TXT_C05_GUARDIAN_BONUS_METHOD_CONTEXT"
+      },
+      "text": "확인 전 짐은 따로 둔 채, 정상 출고가 움직이는 동안 분리 상태를 유지해야 한다."
+    },
+    {
+      "sourceId": {
+        "value": "TXT_C05_GUARDIAN_BONUS_BUTTON_J"
+      },
+      "text": "확인 전 짐을 둘 자리와 출고 동선을 먼저 나누고, 그 구분을 유지한다."
+    },
+    {
+      "sourceId": {
+        "value": "TXT_C05_GUARDIAN_BONUS_BUTTON_P"
+      },
+      "text": "확인 전 짐은 따로 둔 채, 출고 묶음이 움직이는 접점마다 분리 상태를 맞춘다."
+    },
+    {
+      "sourceId": {
+        "value": "TXT_C05_GUARDIAN_BONUS_ACTION_J"
+      },
+      "text": "이미 분리한 짐의 자리와 첫 출고가 지나갈 길을 먼저 살펴, 서로 섞이지 않을 범위를 정한다."
+    },
+    {
+      "sourceId": {
+        "value": "TXT_C05_GUARDIAN_BONUS_ACTION_P"
+      },
+      "text": "확인 전 짐의 분리는 유지하면서, 첫 출고 묶음이 실제로 움직이는 접점으로 위치를 옮긴다."
+    },
+    {
+      "sourceId": {
+        "value": "TXT_C05_GUARDIAN_BONUS_EXECUTE_J"
+      },
+      "text": "당신은 따로 둔 짐의 자리와 첫 출고가 지나갈 길을 번갈아 살핀다.\n확인 전 묶음을 분리된 자리 안에 정리하고, 짐이 드나드는 동안 그 구분이 흐트러지지 않게 지킨다.\n운송자는 확인된 묶음을 옮긴다. 확인 전 짐은 따로 둔 자리에 남는다."
+    },
+    {
+      "sourceId": {
+        "value": "TXT_C05_GUARDIAN_BONUS_EXECUTE_P"
+      },
+      "text": "당신은 따로 둔 짐을 그대로 남겨 두고, 첫 출고 묶음이 움직이는 자리에 선다.\n짐이 드나드는 접점마다 자리를 맞추며, 확인 전 묶음이 출고 묶음과 섞이지 않도록 분리 상태를 이어간다.\n운송자는 확인된 묶음을 옮긴다. 확인 전 짐은 따로 둔 자리에 남는다."
+    },
+    {
+      "sourceId": {
+        "value": "TXT_C05_GUARDIAN_BONUS_RESULT"
+      },
+      "text": "목적지가 확인된 묶음은 출고되고, 확인 전 짐은 별도 구역에 남았다.\n확인 작업이 끝나지 않은 짐이 정상 출고에 섞이지 않도록 분리 상태가 유지됐다."
+    },
+    {
+      "sourceId": {
+        "value": "TXT_C05_GUARDIAN_BONUS_REJOIN"
+      },
+      "text": "당신은 분리된 짐을 남겨 두고, 따로 보관한 문제 라벨을 함께 확인하는 자리로 돌아간다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C05_RESP_GUARDIAN_BONUS"
+      },
+      "text": "확인되지 않은 짐이 정상 출고에 섞이지 않도록, 따로 둔 구역의 분리 상태를 지켜야 한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C05_GUARDIAN_BONUS_STYLE_J"
+      },
+      "text": "확인 전 짐을 둘 자리와 출고 동선을 먼저 나누고, 그 구분을 유지한다."
+    },
+    {
+      "sourceId": {
+        "value": "CHO_C05_GUARDIAN_BONUS_STYLE_P"
+      },
+      "text": "확인 전 짐은 따로 둔 채, 출고 묶음이 움직이는 접점마다 분리 상태를 맞춘다."
+    }
+  ],
+  "completionPayloads": [
+    {
+      "sourceResultNodeId": {
+        "value": "N_C05_MESSENGER_RESULT_BASE"
+      },
+      "resultStateId": {
+        "value": "RES_C05_MESSENGER_BASE"
+      },
+      "statVariantId": {
+        "value": ""
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C05_CURRENT_ERASURE_CONFIRMED"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    },
+    {
+      "sourceResultNodeId": {
+        "value": "N_C05_TRADER_RESULT_BASE"
+      },
+      "resultStateId": {
+        "value": "RES_C05_TRADER_BASE"
+      },
+      "statVariantId": {
+        "value": ""
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C05_CURRENT_ERASURE_CONFIRMED"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    },
+    {
+      "sourceResultNodeId": {
+        "value": "N_C05_TRADER_RESULT_BASIC"
+      },
+      "resultStateId": {
+        "value": "RES_C05_TRADER_BASIC"
+      },
+      "statVariantId": {
+        "value": "RES_C05_TRADER_BASIC"
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C05_CURRENT_ERASURE_CONFIRMED"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    },
+    {
+      "sourceResultNodeId": {
+        "value": "N_C05_TRADER_RESULT_DEEP"
+      },
+      "resultStateId": {
+        "value": "RES_C05_TRADER_DEEP"
+      },
+      "statVariantId": {
+        "value": "RES_C05_TRADER_DEEP"
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C05_CURRENT_ERASURE_CONFIRMED"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    },
+    {
+      "sourceResultNodeId": {
+        "value": "N_C05_PROPHET_RESULT_BASE"
+      },
+      "resultStateId": {
+        "value": "RES_C05_PROPHET_BASE"
+      },
+      "statVariantId": {
+        "value": ""
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C05_CURRENT_ERASURE_CONFIRMED"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    },
+    {
+      "sourceResultNodeId": {
+        "value": "N_C05_PROPHET_RESULT_BASIC"
+      },
+      "resultStateId": {
+        "value": "RES_C05_PROPHET_BASIC"
+      },
+      "statVariantId": {
+        "value": "RES_C05_PROPHET_BASIC"
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C05_CURRENT_ERASURE_CONFIRMED"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    },
+    {
+      "sourceResultNodeId": {
+        "value": "N_C05_LEADER_RESULT_BASE"
+      },
+      "resultStateId": {
+        "value": "RES_C05_LEADER_BASE"
+      },
+      "statVariantId": {
+        "value": ""
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C05_CURRENT_ERASURE_CONFIRMED"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    },
+    {
+      "sourceResultNodeId": {
+        "value": "N_C05_GUARDIAN_BONUS_RESULT"
+      },
+      "resultStateId": {
+        "value": "RES_C05_GUARDIAN_BONUS_BASE"
+      },
+      "statVariantId": {
+        "value": ""
+      },
+      "notableMemoryTagIds": [],
+      "storyRevealIds": [
+        {
+          "value": "REVEAL_C05_CURRENT_ERASURE_CONFIRMED"
+        }
+      ],
+      "npcMemoryOperationId": {
+        "value": ""
+      },
+      "npcMemoryNpcId": {
+        "value": ""
+      },
+      "npcMemoryTagId": {
+        "value": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using UnityEditor;
+using UnityEditor.U2D.Sprites;
+using UnityEngine;
+using UDT3.ExplorationPreview;
+
+namespace UDT3.EditorTools
+{
+    /// <summary>One-use builder for new V37 assets in the exact owned QA clone.</summary>
+    public static class WildernessSeaV37Build
+    {
+        private const string WildernessRoot="Assets/_UDT3/Art/Exploration/Wilderness_v01/";
+        private const string SeaRoot="Assets/_UDT3/Art/Exploration/DividedSea_v01/";
+        private const string Themes="Assets/_UDT3/Resources/Exploration/";
+        private const string Output="N:/개인/0게임개발/UDT3/output/wilderness_sea_v37_20261022/";
+        private const string WildernessPathMaterial=WildernessRoot+"WildernessPathBlend.mat";
+        private const string SeaShoreMaterial=SeaRoot+"SeaShorelineBlend.mat";
+        private const string SeaPathMaterial=SeaRoot+"SeaPathBlend.mat";
+        private const string ShaderPath="Assets/_UDT3/Scripts/ExplorationPreview/ExplorationPasturePath.shader";
+        private static readonly Color WildernessPathTint=new Color(.90f,.82f,.68f,1);
+        private static readonly Color SeaPathTint=new Color(.99f,.94f,.84f,1);
+        private static readonly Color WildernessBlockedTint=new Color(.64f,.58f,.46f,1);
+        private static readonly string[] WildernessPropNames={"WildernessRock","WildernessScrub","WildernessDeadwood","WildernessPebbles"};
+        private static readonly string[] SeaPropNames={"SeaBank","SeaGrass","SeaDriftwood","SeaShells"};
+        private static readonly PreviewMapId[] NewMaps={PreviewMapId.Wilderness,PreviewMapId.DividedSea};
+        private static readonly string[] ExistingThemes={
+            "EastPastureTheme","WestPastureTheme","SouthPastureTheme","SouthwestPassageTheme",
+            "EastForestEasyTheme","SoutheastForestEasyTheme","SoutheastInnerForestEasyTheme",
+            "SoutheastPastureEasyTheme","SouthwestForestMediumTheme","SouthwestOuterForestMediumTheme",
+            "SouthwestInnerForestMediumTheme","SouthForestTheme","SoutheastOuterForestMediumTheme",
+            "WestWallForestMediumTheme","EastWallForestMediumTheme","WestCastleForestMediumTheme",
+            "EastCastleForestMediumTheme","LakeTheme"
+        };
+
+        [Serializable] private sealed class Cut
+        { public string name; public int x,y,width,height; public float pivotX,pivotY; }
+        [Serializable] private sealed class Manifest { public Cut[] wilderness,sea; }
+        [Serializable] private sealed class ThemeRecord
+        {
+            public string path,map,difficulty,ground,blockedGround,tree,shrub,rock,flowers,pathMaterial,shorelineMaterial;
+            public int playerFrames;
+        }
+        [Serializable] private sealed class Receipt
+        {
+            public string status,error;
+            public string[] createdThemes,createdMaterials,wildernessPropSprites,seaPropSprites;
+            public int groundWidth,groundHeight,waterWidth,waterHeight,wildernessSprites,seaSprites,preservedThemeCount;
+            public bool existingThemesPreserved,auditChained;
+            public ThemeRecord[] bindings;
+        }
+
+        private static void Check(bool ok,string reason)
+        { if(!ok)throw new InvalidOperationException(reason); }
+        private static string ProjectPath(string path)
+        { return Path.GetFullPath(Path.Combine(Path.GetDirectoryName(Application.dataPath),path)); }
+        private static void RequireNewAsset(string path)
+        {
+            Check(!File.Exists(ProjectPath(path))&&!File.Exists(ProjectPath(path)+".meta")&&
+                AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(path)==null,"Refusing to overwrite an asset or its metadata: "+path);
+        }
+        private static string Hash(string path)
+        { using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(path))); }
+        private static Dictionary<string,string> CaptureExistingThemes()
+        {
+            var hashes=new Dictionary<string,string>();
+            foreach(string name in ExistingThemes)
+            {
+                string asset=ProjectPath(Themes+name+".asset");
+                Check(File.Exists(asset)&&File.Exists(asset+".meta"),"Missing preserved theme: "+name);
+                hashes.Add(asset,Hash(asset));hashes.Add(asset+".meta",Hash(asset+".meta"));
+            }
+            return hashes;
+        }
+        private static int[] ReadPngSize(string assetPath)
+        {
+            byte[] bytes=File.ReadAllBytes(ProjectPath(assetPath));
+            Check(bytes.Length>=24&&bytes[0]==137&&bytes[1]==80&&bytes[2]==78&&bytes[3]==71&&
+                bytes[12]==73&&bytes[13]==72&&bytes[14]==68&&bytes[15]==82,"PNG header missing: "+assetPath);
+            int width=(bytes[16]<<24)|(bytes[17]<<16)|(bytes[18]<<8)|bytes[19];
+            int height=(bytes[20]<<24)|(bytes[21]<<16)|(bytes[22]<<8)|bytes[23];
+            Check(width>0&&height>0&&width<=8192&&height<=8192,"Unsupported PNG dimensions: "+assetPath);
+            return new[]{width,height};
+        }
+        private static TextureImporter Importer(string path,float pixelsPerUnit,SpriteImportMode mode,int maxDimension,bool transparent)
+        {
+            AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);
+            var importer=AssetImporter.GetAtPath(path) as TextureImporter;
+            Check(importer!=null,"Texture importer missing: "+path);
+            importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=mode;
+            importer.spritePixelsPerUnit=pixelsPerUnit;
+            var settings=new TextureImporterSettings();importer.ReadTextureSettings(settings);
+            settings.spriteMeshType=SpriteMeshType.FullRect;settings.spriteAlignment=(int)SpriteAlignment.Center;
+            settings.spritePivot=new Vector2(.5f,.5f);importer.SetTextureSettings(settings);
+            importer.npotScale=TextureImporterNPOTScale.None;
+            importer.maxTextureSize=Mathf.Max(2048,Mathf.NextPowerOfTwo(maxDimension));
+            importer.mipmapEnabled=false;importer.isReadable=false;importer.filterMode=FilterMode.Bilinear;
+            importer.wrapMode=transparent?TextureWrapMode.Clamp:TextureWrapMode.Repeat;
+            importer.alphaSource=transparent?TextureImporterAlphaSource.FromInput:TextureImporterAlphaSource.None;
+            importer.alphaIsTransparency=transparent;importer.textureCompression=TextureImporterCompression.Uncompressed;
+            importer.SaveAndReimport();return importer;
+        }
+        private static Sprite ImportTerrain(string path,out int width,out int height)
+        {
+            var size=ReadPngSize(path);width=size[0];height=size[1];
+            Check(width==height,"Terrain must be a square tile: "+path);
+            var importer=Importer(path,width,SpriteImportMode.Single,width,false);
+            var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            Check(sprite!=null&&Mathf.Approximately(importer.spritePixelsPerUnit,width)&&
+                Mathf.Approximately(sprite.bounds.size.x,1)&&Mathf.Approximately(sprite.bounds.size.y,1),"Terrain must occupy exactly one tile: "+path);
+            return sprite;
+        }
+        private static Dictionary<string,Sprite> ImportProps(string path,Cut[] cuts,string[] names)
+        {
+            var size=ReadPngSize(path);
+            Check(cuts!=null&&cuts.Length==4&&cuts.All(cut=>cut!=null),"Exactly four custom sprite cuts are required: "+path);
+            Check(cuts.Select(x=>x.name).OrderBy(x=>x).SequenceEqual(names.OrderBy(x=>x)),"Prop names do not match the agreed four bindings: "+path);
+            foreach(var cut in cuts)
+                Check(cut.x>=0&&cut.y>=0&&cut.width>0&&cut.height>0&&cut.x+cut.width<=size[0]&&cut.y+cut.height<=size[1]&&
+                    !float.IsNaN(cut.pivotX)&&!float.IsNaN(cut.pivotY)&&cut.pivotX>=0&&cut.pivotX<=1&&cut.pivotY>=0&&cut.pivotY<=1,
+                    "Invalid bottom-left sprite rect or pivot: "+cut.name);
+            var importer=Importer(path,300,SpriteImportMode.Multiple,Mathf.Max(size[0],size[1]),true);
+            var factories=new SpriteDataProviderFactories();factories.Init();
+            var provider=factories.GetSpriteEditorDataProviderFromObject(importer);
+            Check(provider!=null,"Sprite editor provider missing: "+path);provider.InitSpriteEditorDataProvider();
+            var old=provider.GetSpriteRects().ToDictionary(x=>x.name,x=>x.spriteID);
+            var rects=cuts.Select(cut=>new SpriteRect{
+                name=cut.name,rect=new Rect(cut.x,cut.y,cut.width,cut.height),alignment=SpriteAlignment.Custom,
+                pivot=new Vector2(cut.pivotX,cut.pivotY),spriteID=old.TryGetValue(cut.name,out var id)?id:GUID.Generate()
+            }).ToArray();
+            provider.SetSpriteRects(rects);
+            provider.GetDataProvider<ISpriteNameFileIdDataProvider>()?.SetNameFileIdPairs(rects.Select(x=>new SpriteNameFileIdPair(x.name,x.spriteID)));
+            provider.Apply();importer.SaveAndReimport();
+            var sprites=AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToDictionary(x=>x.name);
+            Check(sprites.Count==4,"Four sprites must resolve after import: "+path);
+            foreach(var cut in cuts)
+            {
+                Check(sprites.TryGetValue(cut.name,out var sprite)&&sprite.rect==new Rect(cut.x,cut.y,cut.width,cut.height)&&
+                    Mathf.Approximately(sprite.pixelsPerUnit,300)&&
+                    Vector2.Distance(sprite.pivot,new Vector2(cut.width*cut.pivotX,cut.height*cut.pivotY))<.01f,
+                    "Imported custom sprite does not match its manifest: "+cut.name);
+            }
+            return sprites;
+        }
+        private static Material CreateMaterial(string path,Shader shader,Color tint,float blendWidth,List<string> created)
+        {
+            RequireNewAsset(path);
+            var material=new Material(shader){name=Path.GetFileNameWithoutExtension(path)};
+            Check(material.HasProperty("_BlendWidth")&&material.HasProperty("_Color"),"Blend shader properties are missing.");
+            material.SetFloat("_BlendWidth",blendWidth);material.SetColor("_Color",tint);
+            AssetDatabase.CreateAsset(material,path);EditorUtility.SetDirty(material);created.Add(path);return material;
+        }
+        private static void BindProps(ExplorationPreviewTheme theme,Dictionary<string,Sprite> props,string[] names,bool sea)
+        {
+            theme.tree=props[names[0]];theme.shrub=props[names[1]];theme.rock=props[names[2]];theme.flowers=props[names[3]];
+            theme.shrubTint=Color.white;theme.treeScale=sea ? .90f : .85f;theme.shrubScale=sea ? .78f : .80f;
+            theme.rockScale=sea ? .68f : .66f;theme.flowerScale=sea ? .46f : .44f;
+        }
+        private static string SpriteBinding(Sprite sprite)
+        {
+            Check(sprite!=null,"Theme sprite is missing.");
+            string path=AssetDatabase.GetAssetPath(sprite);
+            Check(!string.IsNullOrEmpty(path),"Theme sprite has no asset path: "+sprite.name);
+            Check(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(sprite,out string guid,out long localId)&&
+                !string.IsNullOrEmpty(guid)&&localId!=0,"Theme sprite has no persistent binding: "+sprite.name);
+            return path+"#"+sprite.name+" ("+guid+":"+localId+")";
+        }
+        private static ThemeRecord ValidateTheme(string path)
+        {
+            var theme=AssetDatabase.LoadAssetAtPath<ExplorationPreviewTheme>(path);
+            Check(theme!=null&&theme.useArtwork&&theme.playerFrames!=null&&theme.playerFrames.Length==12,"New theme is incomplete: "+path);
+            Check(theme.path!=null&&theme.pathBlendMaterial!=null,"Existing ground/path bindings must be retained: "+path);
+            foreach(var frame in theme.playerFrames)SpriteBinding(frame);
+            if(theme.groundVariants!=null)foreach(var variant in theme.groundVariants)SpriteBinding(variant);
+            return new ThemeRecord{
+                path=path,map=theme.artworkMap.ToString(),difficulty=ExplorationPreviewMap.Definition(theme.artworkMap).Difficulty,
+                ground=SpriteBinding(theme.ground),blockedGround=SpriteBinding(theme.blockedGround),
+                tree=SpriteBinding(theme.tree),shrub=SpriteBinding(theme.shrub),rock=SpriteBinding(theme.rock),flowers=SpriteBinding(theme.flowers),
+                pathMaterial=AssetDatabase.GetAssetPath(theme.pathBlendMaterial),
+                shorelineMaterial=theme.shorelineBlendMaterial!=null?AssetDatabase.GetAssetPath(theme.shorelineBlendMaterial):"",playerFrames=12
+            };
+        }
+        private static Type AuditType()
+        {
+            return AppDomain.CurrentDomain.GetAssemblies().Select(assembly=>assembly.GetType("UDT3.EditorTools.WildernessSeaV37Audit",false)).FirstOrDefault(type=>type!=null);
+        }
+        private static void WriteReceipt(Receipt result,List<string> created,List<string> materials)
+        {
+            result.createdThemes=created.ToArray();result.createdMaterials=materials.ToArray();
+            Directory.CreateDirectory(Output);File.WriteAllText(Output+"theme_build_result.json",JsonUtility.ToJson(result,true));
+        }
+        public static void Execute()
+        {
+            var result=new Receipt();var created=new List<string>();var materials=new List<string>();
+            bool chainAudit=Environment.GetCommandLineArgs().Contains("-udt3WildernessSeaAudit")&&
+                Directory.GetFiles(Application.dataPath,"WildernessSeaV37Audit.cs",SearchOption.AllDirectories).Length>0;
+            try
+            {
+                Check(Path.GetFullPath(Path.GetDirectoryName(Application.dataPath)).Replace('\\','/')=="D:/Temp/UDT3TrustQuestAudit_20261020"&&
+                    Application.companyName=="UDT3_AutomatedAudit"&&Application.productName=="WildernessSeaV3720261022"&&
+                    Application.isBatchMode&&!Application.isPlaying,"Exact owned WildernessSea V37 QA clone required.");
+                if(chainAudit)Check(AuditType()?.GetMethod("Execute",BindingFlags.Public|BindingFlags.Static)!=null,"WildernessSeaV37Audit.Execute is unavailable.");
+                foreach(var map in NewMaps)RequireNewAsset(Themes+map+"Theme.asset");
+                foreach(string path in new[]{WildernessPathMaterial,SeaShoreMaterial,SeaPathMaterial})RequireNewAsset(path);
+                var preserved=CaptureExistingThemes();
+                var pasture=AssetDatabase.LoadAssetAtPath<ExplorationPreviewTheme>(Themes+"EastPastureTheme.asset");
+                var lake=AssetDatabase.LoadAssetAtPath<ExplorationPreviewTheme>(Themes+"LakeTheme.asset");
+                Check(pasture!=null&&lake!=null&&pasture.useArtwork&&lake.useArtwork&&
+                    pasture.playerFrames.Length==12&&lake.playerFrames.Length==12,"Preserved source themes are required.");
+                Check(ExistingThemes.Length==18&&preserved.Count==36,"Exactly eighteen existing themes and metadata must be preserved.");
+                var manifest=JsonUtility.FromJson<Manifest>(File.ReadAllText(Output+"atlas_manifest.json"));
+                Check(manifest!=null,"Wilderness and sea atlas manifest is missing.");
+                var ground=ImportTerrain(WildernessRoot+"ground.png",out result.groundWidth,out result.groundHeight);
+                var water=ImportTerrain(SeaRoot+"water.png",out result.waterWidth,out result.waterHeight);
+                var wildernessProps=ImportProps(WildernessRoot+"props.png",manifest.wilderness,WildernessPropNames);
+                var seaProps=ImportProps(SeaRoot+"props.png",manifest.sea,SeaPropNames);
+                var shader=AssetDatabase.LoadAssetAtPath<Shader>(ShaderPath);Check(shader!=null,"Existing path blend shader is required.");
+                var wildernessPath=CreateMaterial(WildernessPathMaterial,shader,WildernessPathTint,.16f,materials);
+                var seaShore=CreateMaterial(SeaShoreMaterial,shader,Color.white,.18f,materials);
+                var seaPath=CreateMaterial(SeaPathMaterial,shader,SeaPathTint,.16f,materials);
+                foreach(var map in NewMaps)
+                {
+                    bool isSea=map==PreviewMapId.DividedSea;
+                    var theme=UnityEngine.Object.Instantiate(isSea?lake:pasture);
+                    theme.name=map+"Theme";theme.useArtwork=true;theme.artworkMap=map;theme.shorelineBlendMaterial=null;
+                    theme.ground=ground;theme.groundVariants=new Sprite[0];theme.groundTint=Color.white;theme.pathTint=Color.white;
+                    Check(theme.path==pasture.path,"Both new fields must keep the original dirt path sprite.");
+                    if(isSea)
+                    {
+                        theme.blockedGround=water;theme.blockedTint=Color.white;
+                        theme.pathBlendMaterial=seaPath;theme.shorelineBlendMaterial=seaShore;
+                        BindProps(theme,seaProps,SeaPropNames,true);
+                    }
+                    else
+                    {
+                        theme.blockedGround=ground;theme.blockedTint=WildernessBlockedTint;
+                        theme.pathBlendMaterial=wildernessPath;BindProps(theme,wildernessProps,WildernessPropNames,false);
+                    }
+                    string path=Themes+map+"Theme.asset";RequireNewAsset(path);
+                    AssetDatabase.CreateAsset(theme,path);EditorUtility.SetDirty(theme);created.Add(path);
+                }
+                AssetDatabase.SaveAssets();AssetDatabase.Refresh();
+                Check(created.Count==2&&materials.Count==3,"Exactly two themes and three materials must be created.");
+                result.bindings=created.Select(ValidateTheme).ToArray();
+                foreach(var old in preserved)Check(File.Exists(old.Key)&&Hash(old.Key)==old.Value,"A preserved theme changed: "+old.Key);
+                var wilderness=AssetDatabase.LoadAssetAtPath<ExplorationPreviewTheme>(Themes+"WildernessTheme.asset");
+                var sea=AssetDatabase.LoadAssetAtPath<ExplorationPreviewTheme>(Themes+"DividedSeaTheme.asset");
+                Check(wilderness.ground==ground&&wilderness.blockedGround==ground&&wilderness.groundTint==Color.white&&
+                    wilderness.blockedTint==WildernessBlockedTint&&wilderness.pathBlendMaterial==wildernessPath&&wilderness.shorelineBlendMaterial==null,
+                    "Wilderness terrain and material bindings do not match their contract.");
+                Check(sea.ground==ground&&sea.blockedGround==water&&sea.groundTint==Color.white&&sea.blockedTint==Color.white&&
+                    sea.shorelineBlendMaterial==seaShore&&sea.pathBlendMaterial==seaPath,"Sea terrain and material bindings do not match their contract.");
+                Check(wildernessPath.GetColor("_Color")==WildernessPathTint&&seaPath.GetColor("_Color")==SeaPathTint&&
+                    seaShore.GetColor("_Color")==Color.white&&Mathf.Approximately(seaShore.GetFloat("_BlendWidth"),.18f),
+                    "New material tints or shoreline width do not match their contract.");
+                result.existingThemesPreserved=true;result.preservedThemeCount=ExistingThemes.Length;
+                result.wildernessSprites=wildernessProps.Count;result.seaSprites=seaProps.Count;
+                result.wildernessPropSprites=WildernessPropNames.Select(name=>SpriteBinding(wildernessProps[name])).ToArray();
+                result.seaPropSprites=SeaPropNames.Select(name=>SpriteBinding(seaProps[name])).ToArray();
+                result.auditChained=chainAudit;result.status="PASS";
+            }
+            catch(Exception error){result.status="FAIL";result.error=error.ToString();Debug.LogException(error);}
+            WriteReceipt(result,created,materials);
+            if(result.status=="PASS"&&chainAudit)
+            {
+                try{AuditType().GetMethod("Execute",BindingFlags.Public|BindingFlags.Static).Invoke(null,null);return;}
+                catch(Exception error){result.status="FAIL";result.error="Audit chain failed: "+error;WriteReceipt(result,created,materials);Debug.LogException(error);}
+            }
+            EditorApplication.Exit(result.status=="PASS"?0:1);
+        }
+    }
+}
+#endif

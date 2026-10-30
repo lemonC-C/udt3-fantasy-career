@@ -1,0 +1,81 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UDT3.ExplorationPreview;
+
+namespace UDT3.EditorTools
+{
+ public static class ChibiPlayerV43Audit
+ {
+  const string Output="N:/개인/0게임개발/UDT3/output/chibi_player_v43_20261022";
+  const BindingFlags Flags=BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public;
+  [Serializable] class Report {public string status="RUNNING",error="";public int poses,connectedLimbSamples;public bool graphics=true,saveAccess=false,physicalInput=false;public List<string> captures=new List<string>();}
+  static object Get(object owner,string name)=>owner.GetType().GetField(name,Flags).GetValue(owner);
+  static void Set(object owner,string name,object value)=>owner.GetType().GetField(name,Flags).SetValue(owner,value);
+  static void Check(bool ok,string message){if(!ok)throw new InvalidOperationException(message);}
+  public static void Execute()
+  {
+   var report=new Report();GameObject owner=null;
+   try
+   {
+    Check(Path.GetFullPath(Path.GetDirectoryName(Application.dataPath)).Replace('\\','/').Equals("D:/Temp/UDT3TrustQuestAudit_20261020",StringComparison.OrdinalIgnoreCase)&&Application.productName=="ChibiPlayerV4320261022"&&Application.companyName=="UDT3_AutomatedAudit","Owned clone identity required.");
+    Check(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null,"Graphics required.");
+    EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+    owner=new GameObject("@owned/v43-proportion-review");owner.SetActive(false);
+    var view=owner.AddComponent<ExplorationTilemapPreview>();view.InitializeEmbedded(null);view.SetEmbeddedPose(PreviewMapId.EastForestEasy,20,12,3);
+    var model=(Transform)Get(view,"mannequinRoot");var camera=(Camera)Get(view,"viewCamera");
+    Check(model.GetComponentsInChildren<Collider>(true).Length==0,"Visual mannequin must not introduce gameplay colliders.");
+    Check(view.cameraOrthographicSize==5.5f&&Mathf.Abs(view.TileStepSeconds-.2f)<.0001f,"Gameplay zoom and smooth cadence unchanged.");
+    var torso=model.Find("몸통");
+    // The shoulder/hip pivot must lie inside the torso capsule, not merely within its AABB.
+    foreach(int direction in new[]{0,1,2,3})foreach(float phase in new[]{0f,Mathf.PI*.5f,Mathf.PI,Mathf.PI*1.5f})
+    {
+     Set(view,"playerDirection",direction);Set(view,"gaitPhase",phase);Set(view,"gaitWeight",1f);Set(view,"mannequinAnimationFrame",Time.frameCount);
+     typeof(ExplorationTilemapPreview).GetMethod("AnimateWhiteMannequin",Flags).Invoke(view,null);
+     foreach(string name in new[]{"왼팔","오른팔","왼다리","오른다리"})
+     {
+      var joint=model.Find(name);var local=torso.InverseTransformPoint(joint.position);
+      float dy=Mathf.Max(0,Mathf.Abs(local.y)-.5f);
+      Check(local.x*local.x+local.z*local.z+dy*dy<.25f,"Limb root must be inside torso surface: "+name);
+      // Proximal limb geometry extends through its fixed joint, preserving attachment while rotating.
+      var limb=joint.GetChild(0);var point=limb.InverseTransformPoint(joint.position);float end=Mathf.Max(0,Mathf.Abs(point.y)-.5f);
+      Check(point.x*point.x+point.z*point.z+end*end<.25f,"Rounded limb must contain its joint: "+name);report.connectedLimbSamples++;
+     }
+     report.poses++;
+    }
+    owner.SetActive(true);
+    for(int direction=0;direction<4;direction++)
+    {
+     Set(view,"playerDirection",direction);Set(view,"gaitPhase",direction==0?0f:Mathf.PI*.5f);Set(view,"gaitWeight",direction==0?0f:1f);Set(view,"mannequinAnimationFrame",Time.frameCount);
+     typeof(ExplorationTilemapPreview).GetMethod("AnimateWhiteMannequin",Flags).Invoke(view,null);
+     Capture(view,camera,5.5f,"game_"+direction+".png",report);
+     Capture(view,camera,1.35f,"close_"+direction+".png",report);
+    }
+    report.status="PASS";
+   }
+   catch(Exception e){report.status="FAIL";report.error=e.ToString();Debug.LogException(e);}
+   finally
+   {
+    if(owner!=null)UnityEngine.Object.DestroyImmediate(owner);
+    File.WriteAllText(Path.Combine(Output,"visual_result.json"),JsonUtility.ToJson(report,true));EditorApplication.Exit(report.status=="PASS"?0:1);
+   }
+  }
+  static void Capture(ExplorationTilemapPreview view,Camera camera,float zoom,string name,Report report)
+  {
+   camera.orthographicSize=zoom;camera.transform.position=new Vector3(20.5f,12.95f,-10);
+   camera.Render();var before=RenderTexture.active;Texture2D pixels=null;
+   try
+   {
+    RenderTexture.active=view.EmbeddedTexture;pixels=new Texture2D(1600,900,TextureFormat.RGB24,false);pixels.ReadPixels(new Rect(0,0,1600,900),0,0);pixels.Apply();
+    var path=Path.Combine(Output,name);Check(!File.Exists(path),"Preserve existing capture.");File.WriteAllBytes(path,pixels.EncodeToPNG());report.captures.Add(path);
+   }
+   finally{RenderTexture.active=before;if(pixels!=null)UnityEngine.Object.DestroyImmediate(pixels);}
+  }
+ }
+}
+#endif

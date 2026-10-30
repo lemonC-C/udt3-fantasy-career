@@ -1,0 +1,347 @@
+﻿#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.EventSystems;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+using UDT3.DebugTools;
+
+// Owned QA only: declared affinity/material fixtures, actual host presentation and native buttons.
+[InitializeOnLoad]
+public static class TrustNoticeV87Play
+{
+    const string Output = "N:/개인/0게임개발/UDT3/output/trust_notice_queue_v87_20261024";
+    const string Clone = "D:/Temp/UDT3TrustQuestAudit_20261020";
+    const string InGame = "Assets/_UDT3/Scenes/GameFlow/04_InGame.unity";
+    const string Prefix = "UDT3.TrustNoticeV87Play.";
+    const int Width = 1600, Height = 900;
+    const BindingFlags Instance = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+    static readonly string[] QuestIds = {TrustQuestDefinitions.GaiusFirstQuestId,TrustQuestDefinitions.PhoebeFirstQuestId,TrustQuestDefinitions.EthanFirstQuestId};
+    [Serializable] sealed class Report
+    {
+        public string status = "RUNNING", error;
+        public string scope = "Owned3NPC simultaneous thresholds: declared affinity29 each, actual +1 service; automatic affinity FIFO; native later/later/open arrival buttons; actual checkpoint disk reload and repeat sync. Not full editor restart or natural growth.";
+        public int assertions, completedQuestCount, nativeClicks;
+        public bool focusedOnEntry, userSavesAccessed, productionEditorUsed;
+        public List<string> captures = new List<string>();
+        public List<string> errors = new List<string>();
+        public List<string> observedFrames = new List<string>();
+    }
+
+    static Report report;
+    static EditorWindow gameView;
+    static Mouse pointerMouse;
+    static Vector2 pointerAt;
+    static string stage, afterClick, afterCapture;
+    static double since, started;
+    static int frame, questIndex, initialMaterialQuantity, initialAffinity;
+    static bool finishing, rewardChecked;
+    static string lifeSnapshot, playerSnapshot, requestRelations, requestMaterials;
+    static readonly HashSet<string> captured = new HashSet<string>();
+    static readonly HashSet<string> observed = new HashSet<string>();
+    static bool Active => SessionState.GetBool(Prefix + "Active", false);
+    static double Elapsed => EditorApplication.timeSinceStartup - since;
+    static bool Frames => Time.frameCount >= frame + 3;
+    static TrustQuestDefinition Quest => TrustQuestDefinitions.Find(QuestIds[questIndex]);
+
+    static TrustNoticeV87Play() { if (Active) { Load(); Attach(); } }
+    static void Check(bool condition, string why) { report.assertions++; if (!condition) throw new Exception(why); }
+    static object Get(object o, string name) => o.GetType().GetField(name, Instance).GetValue(o);
+    static object Property(object o, string name) => o.GetType().GetProperty(name, Instance).GetValue(o);
+    static object Call(object o, string name) => o.GetType().GetMethod(name, Instance).Invoke(o, null);
+    static HalfMonthPlanPlayTest Host() => UnityEngine.Object.FindAnyObjectByType<LifeSceneView>()?.ActiveLife;
+    static string MaterialSnapshot(RunState run)
+    {
+        var parts = new List<string> { "revision:" + run.TrustQuests.InventoryRevision };
+        foreach (var material in run.TrustQuests.Materials) parts.Add(material.ResourceId + ":" + material.Quantity);
+        foreach (var pickup in run.TrustQuests.Pickups) parts.Add(pickup.OccurrenceId + ":" + pickup.ResourceId + ":" + pickup.Quantity);
+        return string.Join("|", parts);
+    }
+    static void Identity()
+    {
+        if (Application.companyName != "UDT3_AutomatedAudit" || Application.productName != "TrustNoticeV87UI2" ||
+            Path.GetFullPath(Application.dataPath).Replace('\\', '/').TrimEnd('/') != Clone + "/Assets")
+            throw new InvalidOperationException("This QA may run only in its separately named owned clone.");
+    }
+    static void Save()
+    {
+        string json = JsonUtility.ToJson(report, true);
+        SessionState.SetString(Prefix + "Report", json);
+        File.WriteAllText(Output + "/ui_play_result.json", json);
+    }
+    static void Load() => report = JsonUtility.FromJson<Report>(SessionState.GetString(Prefix + "Report", "{}"));
+    static void Stage(string value) { stage = value; frame = Time.frameCount; since = EditorApplication.timeSinceStartup; Save(); }
+    static void Attach()
+    {
+        EditorApplication.update -= Tick; EditorApplication.update += Tick;
+        EditorApplication.playModeStateChanged -= OnPlay; EditorApplication.playModeStateChanged += OnPlay;
+        Application.logMessageReceived -= OnLog; Application.logMessageReceived += OnLog;
+    }
+
+    public static void Execute()
+    {
+        // A rejected identity never reaches Finish/Exit and never closes another editor.
+        Identity();
+        report = new Report();
+        try
+        {
+            Check(!EditorApplication.isPlayingOrWillChangePlaymode, "Fresh owned editor required.");
+            SessionState.SetString(Prefix + "PreviousStart", AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+            SessionState.SetBool(Prefix + "PreviousOptions", EditorSettings.enterPlayModeOptionsEnabled);
+            EditorSceneManager.OpenScene(InGame);
+            string fixture = File.ReadAllText("N:/개인/0게임개발/UDT3/output/third_trust_dialogue_integration_v84_20261024/fresh_ledger_owned_ui_fixture.json");
+            Check(RunStateJsonSerializer.TryDeserialize(fixture, out var run), "Load declared empty trust-ledger fixture derived from the owned settled outing; no user save.");
+            run.GetType().GetField("relationStates",Instance).SetValue(run,new RelationStateStore());
+            var catalog=AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");
+            var costs=AssetDatabase.LoadAssetAtPath<LifeResourceDefinition>("Assets/_UDT3/Data/System/LifeResources_Prototype.asset");
+            Check(HalfMonthXpProgression.TryRestore(new LifeCalendar(3,5,4),run.PlayerState,catalog.IsKnownActivity,
+                id=>ProgressionActivityRules.ResolveGrowth(catalog.FindCard(id),run.PlayerState.GrowthProfile),StatXpOverflowPolicy.Discard,
+                run.LifeProgress,costs.CreatePolicy(),id=>costs.Resolve(catalog,id),out var life,out var why),why);
+            for(int slot=life.Settlement.NextSlotIndex;slot<4;slot++)Check(life.TryApplySlot(life.Plan,slot,out _,out _),"Finish owned rest fixture");
+            Check(life.TryStartNextPlan(life.Plan,out _),"New draft");
+            run.SetLifeProgress(life.CaptureState(),life.HalfMonthOffset,false);
+            run.PlayerState.GetType().GetField("gold",Instance).SetValue(run.PlayerState,500);
+            foreach(var id in QuestIds)Check(TrustQuestService.TryRecordUnscheduledAffinity(run,TrustQuestDefinitions.Find(id).NpcId,29,"v87:declared29:"+id,out _,out _),"Declared affinity29");
+            foreach(var gain in run.TrustQuests.AffinityGains)Check(TrustQuestService.TryAcknowledgeAffinity(run,gain.ReceiptId,out _),"Acknowledge fixture29");
+            string save = FlowSceneController.SavePath;
+            Check(save.Replace('\\', '/').StartsWith(Application.persistentDataPath.Replace('\\', '/') + "/"), "Owned product save path.");
+            Check(!File.Exists(save), "Never overwrite an existing QA slot.");
+            Check(RunStateFileStore.TrySave(run, save, out _), "Write declared owned fixture.");
+            File.Copy(save, Output + "/initial_ui_fixture_TrustNoticeV87UI2.json", false);
+            EditorSettings.enterPlayModeOptionsEnabled = false;
+            SessionState.SetBool(Prefix + "Active", true);
+            Save(); Attach(); ShowGameView(); Application.runInBackground=true; EditorApplication.isPaused=false;
+            EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(InGame);
+            Stage("entering");
+            EditorApplication.EnterPlaymode();
+        }
+        catch (Exception error) { Finish(error); }
+    }
+
+    static void ShowGameView()
+    {
+        var assembly = typeof(Editor).Assembly;
+        var sizesType = assembly.GetType("UnityEditor.GameViewSizes");
+        Check(sizesType != null, "GameView size API.");
+        object sizes = typeof(ScriptableSingleton<>).MakeGenericType(sizesType).GetProperty("instance").GetValue(null);
+        object group = sizesType.GetMethod("GetGroup").Invoke(sizes, new object[] { 0 });
+        int count = (int)group.GetType().GetMethod("GetTotalCount").Invoke(group, null), selected = -1;
+        for (int i = 0; i < count; i++)
+        {
+            object size = group.GetType().GetMethod("GetGameViewSize").Invoke(group, new object[] { i });
+            if ((int)size.GetType().GetProperty("width").GetValue(size) == Width &&
+                (int)size.GetType().GetProperty("height").GetValue(size) == Height) { selected = i; break; }
+        }
+        if (selected < 0)
+        {
+            object size = Activator.CreateInstance(assembly.GetType("UnityEditor.GameViewSize"), new object[] {
+                Enum.ToObject(assembly.GetType("UnityEditor.GameViewSizeType"), 1), Width, Height, "First trust v78 UI 1600x900" });
+            group.GetType().GetMethod("AddCustomSize").Invoke(group, new[] { size }); selected = count;
+        }
+        gameView = EditorWindow.GetWindow(assembly.GetType("UnityEditor.GameView"));
+        gameView.GetType().GetProperty("selectedSizeIndex", Instance).SetValue(gameView, selected);
+        gameView.position = new Rect(50, 30, Width + 24, Height + 64);
+        gameView.Show(); gameView.Focus(); gameView.Repaint();
+    }
+    static void OnPlay(PlayModeStateChange change)
+    {
+        if (!Active) return;
+        if (change == PlayModeStateChange.EnteredPlayMode)
+        {
+            Load(); Application.runInBackground = true; started = EditorApplication.timeSinceStartup;
+            questIndex = 0; ShowGameView(); report.focusedOnEntry = Application.isFocused; Stage("wait-settled");
+        }
+        else if (change == PlayModeStateChange.EnteredEditMode && SessionState.GetBool(Prefix + "Finishing", false)) Exit();
+    }
+    static void OnLog(string text, string trace, LogType type)
+    {
+        if (Active && report != null && (type == LogType.Error || type == LogType.Exception || type == LogType.Assert))
+            report.errors.Add(text);
+    }
+    static void MouseAt(Vector2 position, bool down)
+    {
+        if (pointerMouse == null) pointerMouse = InputSystem.AddDevice<Mouse>("ThirdTrustV84SyntheticPointer");
+        pointerAt = position;
+        var value = new MouseState { position = position };
+        InputSystem.QueueStateEvent(pointerMouse, down ? value.WithButton(MouseButton.Left) : value);
+    }
+    static Button TextButton(string text)
+    {
+        foreach (var t in UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None))
+            if (t.text == text && t.gameObject.activeInHierarchy)
+            {
+                var button = t.GetComponentInParent<Button>();
+                if (button != null && button.IsInteractable()) return button;
+            }
+        return null;
+    }
+    static void ClickText(string text, string after)
+    {
+        var button = TextButton(text); if (button == null) return;
+        Canvas.ForceUpdateCanvases();
+        var rect = button.GetComponent<RectTransform>();
+        var point = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center));
+        var hits = new List<RaycastResult>();
+        EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = point }, hits);
+        if (hits.Count == 0 || ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) != button.gameObject) return;
+        Check(true, "Native top raycast button " + text); report.nativeClicks++;
+        afterClick = after; MouseAt(point, false); Stage("pointer-position");
+    }
+    static void Capture(string name, string after)
+    {
+        if (Host().IsScreenTransitioning) return;
+        string file = Output + "/" + name + ".png";
+        ScreenCapture.CaptureScreenshot(file); report.captures.Add(file);
+        afterCapture = after; Stage("capture");
+    }
+    static bool CaptureLine(HalfMonthPlanPlayTest host, string after)
+    {
+        var line = (TrustQuestDialogueLine)Property(host, "CurrentTrustDialogueLine");
+        if (!host.IsVisitTextComplete || host.PresentedActivityResultText != line.Text) return false;
+        string node = (string)Get(host, "handoverNode");
+        int index = (int)Get(host, "handoverLine");
+        string observedKey = Quest.QuestId + ":" + node + ":" + index;
+        if (observed.Add(observedKey)) report.observedFrames.Add(observedKey + ":" + line.Speaker + ":" + line.Text);
+        string name = null;
+        var authored=TrustQuestDialogueDefinition.FromJson(Resources.Load<TextAsset>(Quest.DialogueResourcePath).text);
+        var nodeLines=authored.FindNode(node).Lines;
+        if(node=="request_received" && index==0)name="request_"+questIndex;
+        if(node=="completed" && index==0)name="completed_first_"+questIndex;
+        if(node=="completed" && index==nodeLines.Count-1)name="completed_last_"+questIndex;
+        if (name == null || !captured.Add(name)) return false;
+        Capture(name, after); return true;
+    }
+    static void AdvanceShown(HalfMonthPlanPlayTest host)
+    {
+        var line = (TrustQuestDialogueLine)Property(host, "CurrentTrustDialogueLine");
+        if (host.IsVisitTextComplete && host.PresentedActivityResultText == line.Text)
+            Call(host, "AdvanceTrustHandoverDialogue");
+    }
+    static void RewardCheck(HalfMonthPlanPlayTest host)
+    {
+        if (rewardChecked) return;
+        var run = host.LifeRunState;
+        Check(run.TrustQuests.GetTrustStars(Quest.NpcId) == 1, "First quest star1.");
+        Check(run.TrustQuests.GetQuantity(Quest.ResourceId) == initialMaterialQuantity + 1, "Exact quantity debit, spare1 retained.");
+        Check(run.RelationStates.GetFamiliarityOrDefault(Quest.NpcId) == Math.Min(100,initialAffinity+2), "Completion affinity+2 only.");
+        Check(playerSnapshot == JsonUtility.ToJson(run.PlayerState), "Player stats/gold/energy/fatigue unchanged.");
+        Check(lifeSnapshot == JsonUtility.ToJson(run.LifeProgress), "No extra activity/history/XP consumed.");
+        string before = JsonUtility.ToJson(run);
+        Check(!host.ConfirmTrustHandover() && before == JsonUtility.ToJson(run), "Duplicate UI confirmation rejected unchanged.");
+        Check(RunStateFileStore.TryLoad(FlowSceneController.SavePath, out var loaded, out _), "Reload actual owned save.");
+        Check(loaded.TrustQuests.GetTrustStars(Quest.NpcId) == 1 && loaded.TrustQuests.GetQuantity(Quest.ResourceId) == initialMaterialQuantity + 1 &&
+            loaded.RelationStates.GetFamiliarityOrDefault(Quest.NpcId) == Math.Min(100,initialAffinity+2), "Saved first quest reward and exact debit.");
+        rewardChecked = true;
+    }
+
+    static void Snapshot(HalfMonthPlanPlayTest host,string key)
+    {
+        var r=host.LifeRunState;Check(RunStateFileStore.TryLoad(FlowSceneController.SavePath,out var loaded,out _),"Load owned checkpoint "+key);
+        Check(JsonUtility.ToJson(r.TrustQuests)==JsonUtility.ToJson(loaded.TrustQuests),"Exact notice ledger across disk load "+key);
+        Check(JsonUtility.ToJson(r.RelationStates)==JsonUtility.ToJson(loaded.RelationStates),"No affinity duplication after reload");
+        File.Copy(FlowSceneController.SavePath,Output+"/checkpoint_"+key+".json",true);
+    }
+    static void Tick()
+    {
+        if (!Active || finishing) return;
+        try
+        {
+            Identity();
+            if(EditorApplication.isPlaying && (stage==null || stage=="entering"))
+            {
+                Load(); Application.runInBackground=true; started=EditorApplication.timeSinceStartup;questIndex=0;ShowGameView();Stage("wait-settled");
+            }
+            if (!EditorApplication.isPlaying) return;
+            if (EditorApplication.timeSinceStartup - started > 600 || Elapsed > 75) throw new TimeoutException(stage);
+            if (report.errors.Count > 0) throw new Exception(string.Join(" | ", report.errors));
+            EditorApplication.QueuePlayerLoopUpdate(); gameView?.Repaint();
+            var host = Host(); if (host == null) return;
+            Check(!host.IsSaveBlocked, "Owned host save healthy.");
+            if (stage == "capture")
+            {
+                if (Frames && File.Exists(report.captures[report.captures.Count - 1])) Stage(afterCapture);
+                return;
+            }
+            if (stage == "pointer-position" && Frames) { MouseAt(pointerAt, true); Stage("pointer-down"); return; }
+            if (stage == "pointer-down" && Frames) { MouseAt(pointerAt, false); Stage(afterClick); return; }
+            if (stage == "wait-return")
+            {
+                if (Elapsed < 4 || TextButton("귀환 결과 확인") == null) return;
+                Check(host.LifeRunState.ExplorationProgress.IsFinished && !host.LifeRunState.ExplorationProgress.IsSettled,
+                    "Fixture starts at real returned, unsettled exploration.");
+                ClickText("귀환 결과 확인", "wait-settled"); return;
+            }
+            if(stage=="wait-settled")
+            {
+                if(host.IsScreenTransitioning||!host.LifeRunState.ExplorationProgress.IsSettled)return;
+                foreach(var id in QuestIds)Check(TrustQuestService.TryRecordUnscheduledAffinity(host.LifeRunState,TrustQuestDefinitions.Find(id).NpcId,1,"v87:threshold:"+id,out _,out _),"Threshold actual service");
+                Check(host.SaveLifeProgress("OWNED_V87_THRESHOLDS"),"Threshold saved");Snapshot(host,"all-pending");Stage("queue-affinity");return;
+            }
+            if(stage=="queue-affinity")
+            {
+                var gain=host.LifeRunState.TrustQuests.NextPendingAffinityGain;
+                if(gain!=null)
+                {
+                    Check(TextButton("의뢰 확인")==null,"No arrival overtakes affinity");
+                    if((double)Get(host,"affinityToastPresentedAt")>=0 && captured.Add(gain.ReceiptId)){report.observedFrames.Add("affinity:"+gain.NpcId);Capture("affinity_"+captured.Count,"queue-affinity");}
+                    return;
+                }
+                Check(report.observedFrames.Count==3,"Three actual affinity toasts");Snapshot(host,"affinity-acked");Stage("queue-arrival");return;
+            }
+            if(stage=="queue-arrival")
+            {
+                if(host.IsScreenTransitioning||TextButton("의뢰 확인")==null)return;
+                var arrival=host.LifeRunState.TrustQuests.NextPendingArrival;
+                Check(arrival!=null && !arrival.Read && !arrival.ArrivalAcknowledged,"Pending unread arrival");
+                report.observedFrames.Add("arrival:"+arrival.QuestId);Snapshot(host,"arrival-"+questIndex);
+                Capture("arrival_"+questIndex,"queue-click");return;
+            }
+            if(stage=="queue-click"){ClickText(questIndex<2?"나중에":"의뢰 확인","queue-after");return;}
+            if(stage=="queue-after")
+            {
+                if(host.IsScreenTransitioning||Elapsed<.5)return;
+                var r=host.LifeRunState;int count=0;foreach(var arrival in r.TrustQuests.Arrivals)if(arrival.ArrivalAcknowledged)count++;
+                if(count==questIndex && Elapsed<2)return; if(count==questIndex){Stage("queue-click");return;} Check(count==questIndex+1,"Only selected arrival acknowledged");
+                if(questIndex<2)
+                {
+                    int unread=0;foreach(var arrival in r.TrustQuests.Arrivals)if(arrival.ArrivalAcknowledged&&!arrival.Read)unread++;
+                    Check(unread==questIndex+1,"Later preserves unread quest menu entry");questIndex++;Stage("queue-arrival");return;
+                }
+                Check(host.IsTrustQuestDetailOpen,"Final notice opens detail");Check(r.TrustQuests.NextPendingArrival==null,"Queue drained exactly once");Snapshot(host,"all-acked");
+                Check(TrustQuestService.SynchronizeArrivals(r,"v87:repeat-sync",out _,out _),"Resync");Check(r.TrustQuests.Arrivals.Count==3&&!r.TrustQuests.HasPendingArrivalNotice,"No duplicate arrival after resync");
+                report.completedQuestCount=0;Capture("final_detail","done");return;
+            }
+            if(stage=="done"){Finish(null);return;}
+
+        }
+        catch (Exception error) { Finish(error); }
+    }
+
+    static void Finish(Exception error)
+    {
+        finishing = true; report.status = error == null ? "PASS" : "FAIL"; report.error = error?.ToString(); Save();
+        if (pointerMouse != null) { InputSystem.RemoveDevice(pointerMouse); pointerMouse = null; }
+        SessionState.SetBool(Prefix + "Finishing", true);
+        if (EditorApplication.isPlayingOrWillChangePlaymode) EditorApplication.ExitPlaymode(); else Exit();
+    }
+    static void Exit()
+    {
+        Identity(); Load();
+        string old = SessionState.GetString(Prefix + "PreviousStart", "");
+        EditorSceneManager.playModeStartScene = old == "" ? null : AssetDatabase.LoadAssetAtPath<SceneAsset>(old);
+        EditorSettings.enterPlayModeOptionsEnabled = SessionState.GetBool(Prefix + "PreviousOptions", false);
+        SessionState.SetBool(Prefix + "Active", false); SessionState.SetBool(Prefix + "Finishing", false);
+        EditorApplication.Exit(report.status == "PASS" ? 0 : 1);
+    }
+}
+#endif

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_BLACKSMITH_STAGE0_ROUTINE_B",
+  "npcId": "NPC_BLACKSMITH",
+  "activityId": "ACT_VISIT_BLACKSMITH",
+  "openingNodeId": "N_BLACKSMITH_STAGE0_ROUTINE_B_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_BLACKSMITH_FIRST_VISIT",
+  "situationTitle": "끝난 것과 기다리는 것",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n두 작업대에 부품이 나뉘어 있다.\n이쪽은 끝난 것, 저쪽은 아직.\n섞어놓으면 누군가 잘된 줄 알고 가져가겠지.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_BLACKSMITH_STAGE0_ROUTINE_B_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "두 작업대에 부품이 나뉘어 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "이쪽은 끝난 것, 저쪽은 아직."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "섞어놓으면 누군가 잘된 줄 알고 가져가겠지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_BLACKSMITH_STAGE0_ROUTINE_B_CHOICE"
+    },
+    {
+      "nodeId": "N_BLACKSMITH_STAGE0_ROUTINE_B_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_BLACKSMITH_STAGE0_ROUTINE_B_OPTION_01",
+          "text": "표시가 있으니 구분하기 좋네요.",
+          "nextNodeId": "N_BLACKSMITH_STAGE0_ROUTINE_B_REPLY_01"
+        },
+        {
+          "choiceId": "CH_BLACKSMITH_STAGE0_ROUTINE_B_OPTION_02",
+          "text": "모양은 비슷한데 아직 다른가 봐요.",
+          "nextNodeId": "N_BLACKSMITH_STAGE0_ROUTINE_B_REPLY_02"
+        },
+        {
+          "choiceId": "CH_BLACKSMITH_STAGE0_ROUTINE_B_OPTION_03",
+          "text": "오늘 끝낸 건 어떤 거예요?",
+          "nextNodeId": "N_BLACKSMITH_STAGE0_ROUTINE_B_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_BLACKSMITH_STAGE0_ROUTINE_B_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "표시가 있으니 구분하기 좋네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "그래야 내가 자리를 비워도 알지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "목소리 큰 것만으로는 안 되더라."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_BLACKSMITH_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_BLACKSMITH_STAGE0_ROUTINE_B_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "모양은 비슷한데 아직 다른가 봐요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "모양은 돌아왔어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "실제로 힘을 맡겨도 되는지는 더 봐야 하고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_BLACKSMITH_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_BLACKSMITH_STAGE0_ROUTINE_B_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "오늘 끝낸 건 어떤 거예요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "생활도구에 쓰는 고리야."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_BLACKSMITH",
+          "speakerLabel": "후람",
+          "text": "작은 것 하나 제자리로 돌아가면 집안 일이 또 굴러가지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_BLACKSMITH_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_BLACKSMITH_STAGE0_ROUTINE_B_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "후람이 완료된 부품의 표를 확인한다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "HURAM-S0B",
+    "sourceTextSha256": "5e0865aa017fb190d02a4f8eb2dbc15ce8b8cc4ff2ae8418d7b77870b493405e",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

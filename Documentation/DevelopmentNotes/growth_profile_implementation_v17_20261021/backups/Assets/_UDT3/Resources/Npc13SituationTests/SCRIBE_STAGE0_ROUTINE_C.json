@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_SCRIBE_STAGE0_ROUTINE_C",
+  "npcId": "NPC_SCRIBE",
+  "activityId": "ACT_VISIT_SCRIBE",
+  "openingNodeId": "N_SCRIBE_STAGE0_ROUTINE_C_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_SCRIBE_FIRST_VISIT",
+  "situationTitle": "같은 말 다른 글씨",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n바룩이 두 장의 공용 안내문을 나란히 둔다.\n내용은 같고 글씨만 달라.\n어느 쪽이 읽기 편하니?",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_SCRIBE_STAGE0_ROUTINE_C_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "바룩이 두 장의 공용 안내문을 나란히 둔다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "내용은 같고 글씨만 달라."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "어느 쪽이 읽기 편하니?"
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_C_CHOICE"
+    },
+    {
+      "nodeId": "N_SCRIBE_STAGE0_ROUTINE_C_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_SCRIBE_STAGE0_ROUTINE_C_OPTION_01",
+          "text": "이쪽은 줄 사이가 넓어서 편해요.",
+          "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_C_REPLY_01"
+        },
+        {
+          "choiceId": "CH_SCRIBE_STAGE0_ROUTINE_C_OPTION_02",
+          "text": "저는 큰 글씨가 먼저 보여요.",
+          "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_C_REPLY_02"
+        },
+        {
+          "choiceId": "CH_SCRIBE_STAGE0_ROUTINE_C_OPTION_03",
+          "text": "소리 내서 읽어봐도 돼요?",
+          "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_C_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_SCRIBE_STAGE0_ROUTINE_C_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "이쪽은 줄 사이가 넓어서 편해요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "그렇군. 같은 말도 놓는 자리에 따라 달라지네."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "이 간격을 참고할게."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_SCRIBE_STAGE0_ROUTINE_C_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "저는 큰 글씨가 먼저 보여요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "멀리 붙일 안내라면 더 중요하겠어."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "책상 위에서만 볼 건 아니니까."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_SCRIBE_STAGE0_ROUTINE_C_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "소리 내서 읽어봐도 돼요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "물론이지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_SCRIBE",
+          "speakerLabel": "바룩",
+          "text": "읽다가 걸리는 데가 있으면 그 부분만 알려줘."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_SCRIBE_STAGE0_ROUTINE_C_CLOSE"
+    },
+    {
+      "nodeId": "N_SCRIBE_STAGE0_ROUTINE_C_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "바룩은 문장 내용이 아니라 읽히는 모습을 살핀다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "BARUCH-S0C",
+    "sourceTextSha256": "2bec13cea52fc361d12abf4ba23b4636ba7e87f4d62dac3d84ad58c316edd213",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

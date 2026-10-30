@@ -1,0 +1,144 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UDT3.DebugTools;
+using UDT3.Runtime;
+using UDT3.UI;
+
+namespace UDT3.EditorTools
+{
+    /// <summary>Direct Play from the real Combat presentation scene, then Title and Continue.</summary>
+    [InitializeOnLoad]
+    public static class InGameSceneSplitDirectPlayAudit
+    {
+        private const string Key = "UDT3.InGameSplitDirect.";
+        private const string Folder = "D:/unity/project/UDT3/UDT3/Tools/InGameSceneSplit_20261016/direct-play";
+        private static double next;
+        private static string error = "";
+        private static int checks;
+        private static bool Active => SessionState.GetBool(Key + "Active", false);
+        private static int Stage { get => SessionState.GetInt(Key + "Stage", 0); set => SessionState.SetInt(Key + "Stage", value); }
+        private static string[] Paths => Enum.GetValues(typeof(InGameScreenKind)).Cast<InGameScreenKind>().Select(InGameScreenScene.ScenePath).ToArray();
+        private static string SavePath => FlowSceneController.SavePath;
+        static InGameSceneSplitDirectPlayAudit() { if (Active) Attach(); }
+        private static void Attach()
+        { EditorApplication.update -= Tick; EditorApplication.update += Tick; Application.logMessageReceived -= Log; Application.logMessageReceived += Log; }
+        private static void Log(string text, string trace, LogType type)
+        { if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) error = text + "\n" + trace; }
+        private static void Check(bool value, string why) { checks++; if (!value) throw new Exception(why); }
+        private static string Digest(string path)
+        { using (var sha = SHA256.Create()) return File.Exists(path) ? Convert.ToBase64String(sha.ComputeHash(File.ReadAllBytes(path))) : "ABSENT"; }
+        private static void Note(string text) => File.AppendAllText(Path.Combine(Folder, "EVIDENCE.txt"), text + "\n");
+        public static void Execute()
+        {
+            if (Application.companyName != "UDT3_PrologueAudit" || Application.productName != "PrologueSegmentsAudit") throw new Exception("Disposable audit project required.");
+            Directory.CreateDirectory(Folder); File.WriteAllText(Path.Combine(Folder, "EVIDENCE.txt"), "Direct actual 14_Combat Play > automatic 04 owner > Title > Continue.\n");
+            SessionState.SetString(Key + "PriorStart", AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+            SessionState.SetString(Key + "Prologue", Digest(FlowSceneController.ScenePath(GameFlowScreen.Prologue)));
+            for (int i = 0; i < 3; i++)
+            {
+                string path = SavePath + new[] { "", ".bak", ".tmp" }[i]; SessionState.SetBool(Key + "HadSave" + i, File.Exists(path));
+                if (File.Exists(path)) { File.Copy(path, Path.Combine(Folder, "isolated-before-" + i), true); File.Delete(path); }
+            }
+            SessionState.SetBool(Key + "Active", true); SessionState.SetFloat(Key + "Started", (float)EditorApplication.timeSinceStartup);
+            Stage = 0; Attach();
+            EditorSceneManager.OpenScene(InGameScreenScene.ScenePath(InGameScreenKind.Combat), OpenSceneMode.Single);
+            EditorSceneManager.playModeStartScene = null;
+            EditorApplication.EnterPlaymode();
+        }
+        private static bool Ready(FlowSceneController flow) => flow != null && flow.IsReady && flow.screen == GameFlowScreen.Life && flow.ActiveLife != null &&
+            !flow.IsUiTransitioning && !flow.ActiveLife.IsScreenTransitioning && UnityEngine.Object.FindAnyObjectByType<InGameSceneHost>()?.IsReady == true;
+        private static void AssertResidentViews()
+        {
+            Check(SceneManager.GetActiveScene().path == FlowSceneController.ScenePath(GameFlowScreen.Life), "Auto-loaded owner is not active.");
+            Check(Paths.All(path => SceneManager.GetSceneByPath(path).isLoaded), "Presentation scenes were not all loaded.");
+            Check(Enumerable.Range(0, SceneManager.sceneCount).Select(SceneManager.GetSceneAt).Count(scene => Paths.Contains(scene.path)) == 9, "Presentation scenes loaded more than once.");
+            Check(UnityEngine.Object.FindObjectsByType<InGameSceneHost>(FindObjectsSortMode.None).Length == 1, "Duplicate scene hosts.");
+            Check(UnityEngine.Object.FindObjectsByType<HalfMonthPlanPlayTest>(FindObjectsInactive.Include, FindObjectsSortMode.None).Count(life => life.gameObject.activeInHierarchy) == 1, "Duplicate living RunState owners.");
+            Check(UnityEngine.Object.FindObjectsByType<EventSystem>(FindObjectsSortMode.None).Length == 1 && Camera.allCamerasCount == 1 &&
+                UnityEngine.Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length == 1, "Duplicate cameras/input/audio listeners.");
+        }
+        private static string Snapshot(HalfMonthPlanPlayTest life) =>
+            life.HalfMonthOffset + "|" + life.LifeRunState.CurrentEventId.Value + "|" + life.LifeRunState.CurrentNodeId.Value + "|" +
+            JsonUtility.ToJson(life.Player) + "|" + JsonUtility.ToJson(life.LifeRunState.RelationStates) + "|" +
+            JsonUtility.ToJson(life.LifeRunState.JobEvidenceState) + "|" + JsonUtility.ToJson(life.LifeRunState.MemoryCards);
+        private static void Tick()
+        {
+            if (!Active) return;
+            try
+            {
+                if (Stage == 90) { if (!EditorApplication.isPlayingOrWillChangePlaymode) Finish(); return; }
+                if (error.Length > 0) throw new Exception(error);
+                if (EditorApplication.timeSinceStartup - SessionState.GetFloat(Key + "Started", 0) > 150) throw new TimeoutException("Direct scene Play route: stage=" + Stage);
+                if (!EditorApplication.isPlaying || EditorApplication.timeSinceStartup < next) return; next = EditorApplication.timeSinceStartup + .1;
+                Application.runInBackground = true; EditorApplication.QueuePlayerLoopUpdate();
+                var game = EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView")); game.Focus(); game.Repaint();
+                var flow = UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();
+                if (Stage == 0)
+                {
+                    if (!Ready(flow)) return;
+                    var life = flow.ActiveLife; Check(!life.IsSaveBlocked, life.Feedback); AssertResidentViews();
+                    if (life.IsChiefFirstGuidePopupOpen) { life.AcknowledgeChiefFirstGuide(); return; }
+                    Check(life.SaveLifeProgress("SCENE_SPLIT_DIRECT_BEFORE_TITLE"), "Direct-start checkpoint failed.");
+                    SessionState.SetString(Key + "State", Snapshot(life)); SessionState.SetString(Key + "Entity", life.GetEntityId().ToString());
+                    Check(life.RequiresChiefOnboarding && life.IsChiefOnboardingPending, "Direct scene Play failed to use normal fresh onboarding.");
+                    Note("DIRECT 14_Combat PLAY | Auto 04 owner | Nine presentation views once | Fresh onboarding | One RunState/input/camera/listener");
+                    Stage = 1; UnityEngine.Object.FindAnyObjectByType<LifeSceneView>().ReturnToTitle(); return;
+                }
+                if (Stage == 1)
+                {
+                    if (flow == null || !flow.IsReady || flow.screen != GameFlowScreen.Title || flow.IsUiTransitioning) return;
+                    var title = flow.GetComponentInChildren<TitleScreenView>(true); if (title == null || title.IsMenuTransitioning) return;
+                    Check(Paths.All(path => !SceneManager.GetSceneByPath(path).isLoaded), "Returning to Title leaked additive views.");
+                    Check(UnityEngine.Object.FindObjectsByType<InGameSceneHost>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length == 0, "Title retained an old scene host.");
+                    Check(UnityEngine.Object.FindObjectsByType<HalfMonthPlanPlayTest>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length == 0, "Title retained an old life template or live owner.");
+                    Check(RunStateFileStore.TryLoad(SavePath, out _, out _), "Title Continue save is unavailable.");
+                    Note("RETURN TITLE | All nine views unloaded | No old live owner/template/scene host | Save readable");
+                    Stage = 2; flow.ContinueLife(); return;
+                }
+                if (Stage == 2)
+                {
+                    if (!Ready(flow)) return;
+                    var life = flow.ActiveLife; Check(!life.IsSaveBlocked, life.Feedback); AssertResidentViews();
+                    Check(life.GetEntityId().ToString() != SessionState.GetString(Key + "Entity", ""), "Continue reused a destroyed life component.");
+                    Check(Snapshot(life) == SessionState.GetString(Key + "State", ""), "Continue changed date/cursor/player/relations/evidence/cards.");
+                    Check(life.LifeRunState.SaveVersion == 20, "Direct routing changed SaveVersion.");
+                    Note("TITLE CONTINUE | Nine views reloaded once | New single owner | Saved date/cursor/player/relations/evidence/cards preserved | SaveVersion20");
+                    ScreenCapture.CaptureScreenshot(Path.Combine(Folder, "continued.png")); Complete(true, "");
+                }
+            }
+            catch (Exception exception) { Complete(false, exception.ToString()); }
+        }
+        private static void Complete(bool pass, string failure)
+        {
+            if (Stage == 90) return; SessionState.SetBool(Key + "Pass", pass); SessionState.SetString(Key + "Failure", failure); SessionState.SetInt(Key + "Checks", checks);
+            Stage = 90; if (EditorApplication.isPlayingOrWillChangePlaymode) EditorApplication.ExitPlaymode(); else Finish();
+        }
+        private static void Finish()
+        {
+            bool pass = SessionState.GetBool(Key + "Pass", false);
+            try
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    string path = SavePath + new[] { "", ".bak", ".tmp" }[i]; if (File.Exists(path)) File.Delete(path);
+                    if (SessionState.GetBool(Key + "HadSave" + i, false)) File.Copy(Path.Combine(Folder, "isolated-before-" + i), path, true);
+                }
+                Check(Digest(FlowSceneController.ScenePath(GameFlowScreen.Prologue)) == SessionState.GetString(Key + "Prologue", ""), "Protected Prologue scene changed.");
+                string old = SessionState.GetString(Key + "PriorStart", ""); EditorSceneManager.playModeStartScene = string.IsNullOrEmpty(old) ? null : AssetDatabase.LoadAssetAtPath<SceneAsset>(old);
+            }
+            catch (Exception exception) { pass = false; SessionState.SetString(Key + "Failure", exception.ToString()); }
+            File.WriteAllText(Path.Combine(Folder, "RESULT.txt"), (pass ? "PASS" : "FAIL") + " | Checks:" + SessionState.GetInt(Key + "Checks", 0) +
+                " | Actual direct 14_Combat Play > auto04+9 > Title unload > Continue+9 > same saved state\n" + SessionState.GetString(Key + "Failure", ""));
+            SessionState.SetBool(Key + "Active", false); EditorApplication.update -= Tick; Application.logMessageReceived -= Log; EditorApplication.Exit(pass ? 0 : 1);
+        }
+    }
+}
+#endif

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_TAILOR_STAGE0_ROUTINE_B",
+  "npcId": "NPC_TAILOR",
+  "activityId": "ACT_VISIT_TAILOR",
+  "openingNodeId": "N_TAILOR_STAGE0_ROUTINE_B_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_TAILOR_FIRST_VISIT",
+  "situationTitle": "주머니 하나의 위치",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n천 가방의 주머니 위치에 두 표식이 있다.\n둘 다 달 수 있는데 쓰는 손이 다르겠지.\n어디에 손이 가는지 보고 정하려고.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_B_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "천 가방의 주머니 위치에 두 표식이 있다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "둘 다 달 수 있는데 쓰는 손이 다르겠지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "어디에 손이 가는지 보고 정하려고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_B_CHOICE"
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_B_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_TAILOR_STAGE0_ROUTINE_B_OPTION_01",
+          "text": "쓸 때 편한 게 중요하겠네요.",
+          "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_B_REPLY_01"
+        },
+        {
+          "choiceId": "CH_TAILOR_STAGE0_ROUTINE_B_OPTION_02",
+          "text": "먼저 임시로 달아볼 수도 있어요?",
+          "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_B_REPLY_02"
+        },
+        {
+          "choiceId": "CH_TAILOR_STAGE0_ROUTINE_B_OPTION_03",
+          "text": "작은 주머니에도 고민이 많네요.",
+          "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_B_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_B_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "쓸 때 편한 게 중요하겠네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "응. 예쁘게 달고 못 꺼내면 곤란하지."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "넣을 물건 크기도 봐야 하고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_B_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "먼저 임시로 달아볼 수도 있어요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "그럼. 되돌릴 수 있게 놓아보는 거야."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "마음 정하기 전에 자를 필요는 없지."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_B_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "작은 주머니에도 고민이 많네요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "작으니까 막 달아도 되는 건 아니더라."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_TAILOR",
+          "speakerLabel": "다비다",
+          "text": "자리가 조금만 달라도 손이 돌아가는 길이 달라지거든."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_TAILOR_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_TAILOR_STAGE0_ROUTINE_B_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "다비다가 재단 전 표식만 남긴다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "TABITHA-S0B",
+    "sourceTextSha256": "a5980a22b4cfbd76d063e558adc2c2c0aebc8b982ec69170e642fe9c21aedc5e",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

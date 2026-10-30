@@ -1,0 +1,30 @@
+UDT3 게임 동선 씬
+
+씬: Assets/_UDT3/Scenes/GameFlowPrototype.unity
+메뉴: UDT3 > 게임 흐름 씬 열기
+
+하나의 시작 씬에 01_Boot / 02_Title / 03_CharacterCreation / 04_Prologue / 05_Life 화면이 있습니다.
+Play: 부팅 로고 → 타이틀 → 새 게임 → 이름·생일 → 프롤로그 → 생활.
+타이틀의 이어하기는 이 동선 씬의 전용 저장만 읽습니다. 생활에서 저장 후 타이틀로 돌아갈 수 있습니다.
+
+편집:
+1. Hierarchy에서 Game Flow를 선택합니다.
+2. Inspector의 화면 미리보기 버튼으로 수정할 화면을 표시합니다.
+3. 각 화면 아래 Text, Image, Button, RectTransform을 Scene/Inspector에서 수정합니다.
+4. 씬 저장 후 Play합니다. 미리보기 상태와 관계없이 부팅부터 시작합니다.
+5. 생활 자산은 Life Template의 기존 참조 또는 UDT3 > 테스트 작업실에서 편집합니다.
+
+이름은 1~20자이며 공백만 입력할 수 없습니다. 생일의 일 수는 게임 달력의 월 길이에 맞춥니다.
+이름과 MM-DD 생일은 생활 PlayerState 및 Save16에 기록되고 생일은 최초 Seed 달력 배치에 반영됩니다.
+새 게임은 프롤로그에서 생활 시작을 누를 때 확정합니다. 기존 전용 저장은 .previous로 보존됩니다.
+저장: Application.persistentDataPath/UDT3_DebugSave/game_flow_prototype_slot0.json
+기존 Full18/NPC/Core 작업실 저장 파일은 사용하지 않습니다.
+
+범위:
+부팅·타이틀·캐릭터·프롤로그는 씬에 저장된 uGUI 오브젝트입니다.
+생활은 기존 Full18 런타임을 연결합니다. 기존 생활 UI는 IMGUI이므로 개별 생활 버튼/레이아웃을 RectTransform으로 이동할 수는 없습니다.
+Life Template은 편집용으로 비활성 상태이며, 생활 진입 때 프로필을 적용한 Live Session이 Hierarchy에 생성됩니다.
+로고와 프롤로그 문구는 임시 화면입니다. 확정된 프롤로그 대사/연출을 구현하거나 승인한 것으로 계산하지 않습니다.
+Full18의 기존 프롤로그 전제 fixture를 유지합니다. 실제 프롤로그 사건 플래그/선택 결과/보상 정산은 아직 연결하지 않았습니다.
+씬 생성 메뉴는 이미 생성된 씬을 덮어쓰지 않습니다. 사용자가 수정한 씬을 그대로 엽니다.
+빌드 설정 및 출시 저장 슬롯은 변경하지 않았습니다. 현재 목적은 Unity 에디터의 실제 동선 테스트입니다.

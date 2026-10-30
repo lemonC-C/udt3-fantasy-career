@@ -1,0 +1,100 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEditor;
+using UDT3.Core;
+using UDT3.State;
+using UDT3.Runtime;
+using UDT3.UI;
+namespace UDT3.EditorTools {
+public static class CoreBranchAuthoringAudit {
+    static int checks, routeCount, rowCount, overrides;
+    static void Check(bool ok,string reason){checks++;if(!ok)throw new InvalidOperationException(reason);}
+    public static void Execute(){
+        Check(Application.companyName=="UDT3_PrologueAudit","Must run isolated");
+        var catalog=AssetDatabase.LoadAssetAtPath<CoreEventCatalog>("Assets/_UDT3/Data/CoreEvents/CoreEventCatalog_Test.asset");
+        var summary=new List<string>();
+        foreach(var core in catalog.CoreEvents){
+            string before=EditorJsonUtility.ToJson(core);
+            var routes=CoreDialogueBookRoutes.Build(core);
+            var reached=new HashSet<string>();
+            foreach(var route in routes){
+                routeCount++;
+                var beats=CoreDialogueBookRoutes.Beats(core,route);
+                var rows=CoreDialogueBookRoutes.Rows(core,beats);
+                rowCount+=rows.Count;
+                var state=RunState.CreateDebugInitialState(core.EventId.Value,core.OpeningNodeId.Value);
+                foreach(var gate in core.StatGates)state.PlayerState.SetStatValueForDebug(gate.StatId.Value,100);
+                var go=new GameObject("isolated branch order test");go.SetActive(false);
+                var runner=go.AddComponent<CoreEventRunner>();
+                try{
+                    Check(runner.TryInitializeMemorySession(core,state,out string reason),reason);
+                    for(int n=0;n<route.Nodes.Length;n++){
+                        var node=route.Nodes[n]; reached.Add(node.NodeId.Value);
+                        Check(state.CurrentNodeId.Value==node.NodeId.Value,"Runner/editor route drift "+node.NodeId);
+                        bool resolved=DialoguePresentationResolver.TryResolve(core,state,node,out var block,out var variant);
+                        var beat=beats.SingleOrDefault(b=>b.Node==node);
+                        if(block!=null){
+                            Check(beat!=null&&beat.Block==block&&beat.Variant==variant,"Variant drift "+node.NodeId);
+                            if(resolved)for(int l=0;l<variant.Lines.Count;l++){
+                                string key=DialogueSequenceIdentity.ForCore(core,block,variant,l);
+                                var row=rows.Single(r=>r.NodeId==node.NodeId.Value&&r.Key==key);
+                                var prop=new SerializedObject(core).FindProperty(row.Path);
+                                Check(prop!=null&&prop.stringValue==variant.Lines[l].Text,"Serialized anchor mismatch");
+                                Check(DialogueSequenceAuthoring.Target(core,row.Path,out _,out _,out _)==key,"Editor target mismatch");
+                            }
+                            foreach(var alternative in beat.Alternatives){
+                                var dict=new Dictionary<string,string>{{node.NodeId.Value,DialogueSequenceIdentity.ForCore(core,block,alternative,0)}};
+                                var changed=CoreDialogueBookRoutes.Beats(core,route,dict);
+                                Check(changed.Single(b=>b.Node==node).Variant==alternative,"Condition picker failed");
+                                Check(changed.Single(b=>b.Node==node).ManualCondition,"Manual condition not labelled");
+                                Check(changed.Where(b=>b.Node!=node).All(b=>b.Variant==beats.Single(old=>old.Node==b.Node).Variant),"Condition override leaked");
+                                overrides++;
+                            }
+                        }
+                        if(node.NodeType.Value==CoreNodeTypeIds.Complete)break;
+                        var edge=route.Edges[n];bool advanced;
+                        if(node.NodeType.Value==CoreNodeTypeIds.ResponsibilityChoice){
+                            var option=core.FindResponsibilityChoiceSet(node.ChoiceSetId.Value).Options.Single(o=>o.ChoiceId.Value==edge.Responsibility);
+                            advanced=runner.SelectResponsibilityBranch(option.BranchId);
+                        }else if(node.NodeType.Value==CoreNodeTypeIds.StyleChoice){
+                            var set=core.FindStyleChoiceSet(node.ChoiceSetId.Value);
+                            advanced=runner.SelectStyleOption(set.OptionLeft.ChoiceId.Value==edge.Style);
+                        }else if(CoreNodeTypeIds.RequiresStatResolution(node.NodeType.Value)){
+                            var gate=core.FindStatGate(node.ConditionRoutes[0].Value);
+                            advanced=edge.Next==gate.EnabledNextNodeId.Value?runner.TakeCurrentStatGateOption():runner.ContinueCurrentStatGate();
+                        }else advanced=runner.AdvanceToNextNode();
+                        Check(advanced,"Actual Runner refused projected route "+node.NodeId);
+                    }
+                    Check(state.EventStates.IsCompleted(core.EventId.Value),"Route did not complete");
+                }finally{UnityEngine.Object.DestroyImmediate(go);}
+            }
+            Check(core.Nodes.All(n=>reached.Contains(n.NodeId.Value)),"Uncovered graph node "+core.EventId);
+            Check(before==EditorJsonUtility.ToJson(core),"Source mutated");
+            // Shuffle only a transient clone's serialized block storage. Projected playback must not change.
+            var clone=UnityEngine.Object.Instantiate(core);
+            try{
+                var blocks=(List<DialoguePresentationBlock>)typeof(CoreEventDefinition).GetField("dialoguePresentationBlocks",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(clone);
+                blocks.Reverse();
+                var shuffled=CoreDialogueBookRoutes.Build(clone);
+                Check(shuffled.Count==routes.Count,"Storage order changed route count");
+                for(int i=0;i<routes.Count;i++){
+                    var expected=CoreDialogueBookRoutes.Rows(core,CoreDialogueBookRoutes.Beats(core,routes[i])).Select(r=>r.Key);
+                    var actual=CoreDialogueBookRoutes.Rows(clone,CoreDialogueBookRoutes.Beats(clone,shuffled[i])).Select(r=>r.Key);
+                    Check(expected.SequenceEqual(actual),"Playback depends on serialized array order");
+                }
+                var opening=clone.Nodes.First(n=>n.NodeId.Value==clone.OpeningNodeId.Value);
+                var so=new SerializedObject(clone);int at=clone.Nodes.ToList().IndexOf(opening);
+                so.FindProperty($"nodes.Array.data[{at}].nextNodeId.value").stringValue=clone.OpeningNodeId.Value;so.ApplyModifiedPropertiesWithoutUndo();
+                bool rejected=false;try{CoreDialogueBookRoutes.Build(clone);}catch(InvalidOperationException){rejected=true;}
+                Check(rejected,"Cycle was silently accepted");
+            }finally{UnityEngine.Object.DestroyImmediate(clone);}
+            summary.Add(core.EventId.Value+" routes="+routes.Count+" nodes="+reached.Count);
+        }
+        string report="PASS | Checks:"+checks+" | Cores:"+catalog.CoreEvents.Count+" | Routes:"+routeCount+" | Rows:"+rowCount+" | ConditionOverrides:"+overrides+"\n"+string.Join("\n",summary);
+        File.WriteAllText("D:/unity/project/UDT3/UDT3/Tools/CoreBranchAuthoring_20261015/RESULT.txt",report);
+        Debug.Log("[UDT3] CORE BRANCH AUTHORING "+report);
+    }
+}}

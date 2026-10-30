@@ -1,0 +1,66 @@
+{
+  "status": "PROPOSAL: exact NPC numbers, entry pools and comparison formulas are not canon locks",
+  "date": "2026-10-20",
+  "stat_order": ["체력", "기민", "재주", "지식", "관찰", "예측", "공감", "통솔", "창의"],
+  "annual_total_xp": 725,
+  "festival_elapsed_slots": [12, 108, 204, 300, 396],
+  "festival_elapsed_slots_note": "March start, April midpoint. Sensitivity interval is 8..16 + 96*(year-1). Uniform XP per slot is an assumption.",
+  "adult_growth_policy": "Base comparison keeps adult numbers fixed across five festivals. Story-specific changes require separate evidence and tuning; no automatic level scaling to player.",
+  "calibration_note": "Revised after sensitivity testing: keep character strengths, make a 90%-field focused player competitive at festival five under both geometric and arithmetic comparison. Reduced Benaiah/Titus dexterity and Phoebe/Baruch insight slightly from the first draft; the runtime execution axes of both martial candidates remain six. This is a proposed tuning objective, not a canon or actual-game win guarantee.",
+  "comparison_formulas": {
+    "wood": "cuberoot(stamina*agility*dexterity); dimensionless comparison index, not final firewood count",
+    "fishing": "cuberoot(knowledge*observation*prediction); dimensionless comparison index, not final catch count",
+    "music": "mean(empathy,leadership,creativity); equal-weight normalized jury score comparison only",
+    "sensitivity": "Also compare all three events using arithmetic mean; differing rankings reveal formula dependence.",
+    "combat": "axis=floor(sum(three stats)/30+0.5); composure=floor(sum(all nine)/9); no tournament win-rate simulation"
+  },
+  "adults": [
+    {"name":"이드로", "job":"촌장", "stats":[28,24,26,44,38,52,62,72,28], "evidence_key":"deep_idro", "basis":"공동작업과 책임 조정의 통솔·공감, 의사결정의 예측·지식", "excluded_events":["music"]},
+    {"name":"가이오", "job":"마부", "stats":[46,64,48,28,62,44,36,30,28], "evidence_key":"deep_gaios", "basis":"말과 수레의 현장 대응에 필요한 기민·관찰, 적재와 운송의 재주·체력", "excluded_events":[]},
+    {"name":"뵈뵈", "job":"약초사", "stats":[30,28,42,64,60,40,50,28,32], "evidence_key":"deep_phoebe", "basis":"약초와 몸 상태의 지식·관찰, 돌봄의 공감·변화 예측", "excluded_events":[]},
+    {"name":"브나야", "job":"마을경비", "stats":[64,66,37,34,52,46,42,52,32], "evidence_key":"deep_benaiah", "basis":"방어·제압의 체력·기민, 위험선 관찰과 현장 통제", "excluded_events":[]},
+    {"name":"바룩", "job":"서기관", "stats":[26,26,38,68,56,40,36,28,48], "evidence_key":"deep_baruch", "basis":"자료 해석의 지식·관찰, 상충 기록을 다루는 예측·창의", "excluded_events":["music"]},
+    {"name":"요안나", "job":"창고지기", "stats":[40,38,48,48,50,64,38,62,30], "evidence_key":"deep_joanna", "basis":"입출고와 비축 흐름의 예측·통솔, 현장 정리의 재주·관찰", "excluded_events":[]},
+    {"name":"루디아", "job":"시장상인", "stats":[30,36,30,36,44,64,62,44,48], "evidence_key":"deep_lydia", "basis":"수요와 사람의 필요를 읽는 예측·공감, 거래를 만드는 창의·통솔", "excluded_events":[]},
+    {"name":"마르다", "job":"여관주인", "stats":[40,30,46,36,48,36,64,58,40], "evidence_key":"deep_martha", "basis":"환대와 공간 운영의 공감·통솔, 직접 실무의 재주·관찰·체력", "excluded_events":[]},
+    {"name":"후람", "job":"대장장이", "stats":[66,46,74,44,54,34,40,38,40], "evidence_key":"deep_huram", "basis":"힘 조절과 금속 작업의 재주·체력, 결함 확인의 관찰·지식", "excluded_events":["wood"]},
+    {"name":"다비다", "job":"재봉사", "stats":[30,46,68,34,48,42,48,30,64], "evidence_key":"deep_tabitha", "basis":"수선과 변형의 재주·창의, 몸의 불편 관찰과 빠른 손동작", "excluded_events":[]},
+    {"name":"디도", "job":"교관", "stats":[60,62,45,46,46,38,36,50,30], "evidence_key":"deep_titus", "basis":"반복 훈련의 체력·기민, 정확한 시범의 재주와 자세 관찰", "excluded_events":[]},
+    {"name":"에단", "job":"사냥꾼", "stats":[50,68,44,38,72,54,34,30,34], "evidence_key":"deep_ethan", "basis":"흔적과 야외 대응의 관찰·기민, 귀환 판단의 예측·체력", "excluded_events":["fishing"]},
+    {"name":"로다", "job":"악사", "stats":[30,38,50,48,46,50,68,62,76], "evidence_key":"deep_rhoda", "basis":"공연의 창의·공감, 공동 후렴과 관객참여 조절에 따른 통솔", "excluded_events":["music"]}
+  ],
+  "proposed_entry_pools": {
+    "selected": {
+      "wood": ["가이오","마르다","우리야","드보라","디모데"],
+      "fishing": ["뵈뵈","루디아","우리야","드보라","디모데"],
+      "music": ["마르다","루디아","우리야","드보라","디모데"],
+      "combat": ["브나야","디도","에단","가이오","우리야","드보라","디모데"]
+    },
+    "note": "Selected is a new optional operating proposal, not a locked roster. The player is added to each list. Full adult sensitivity uses every eligible adult. Friends' participation and growth numbers are also proposals."
+  },
+  "friends": [
+    {"name":"우리야", "annual_total_xp":600, "initial_xp":[32,16,8,0,8,0,16,8,0], "shares":[0.28,0.15,0.10,0.05,0.09,0.08,0.10,0.10,0.05], "basis":"수호자 도착점과 직접 버티는 성장축을 참고한 새 수치 제안"},
+    {"name":"드보라", "annual_total_xp":600, "initial_xp":[8,8,8,16,24,8,32,8,8], "shares":[0.05,0.06,0.07,0.18,0.16,0.06,0.20,0.12,0.10], "basis":"치유자 도착점과 듣고 살피는 성장축을 참고한 새 수치 제안"},
+    {"name":"디모데", "annual_total_xp":600, "initial_xp":[8,24,16,8,16,24,8,0,24], "shares":[0.08,0.17,0.10,0.08,0.16,0.18,0.06,0.05,0.12], "basis":"개척자 도착점과 새 길 탐색의 성장축을 참고한 새 수치 제안"}
+  ],
+  "player_profiles": [
+    {"key":"balanced", "label":"9능력 균등", "shares":[0.1111111111111111,0.1111111111111111,0.1111111111111111,0.1111111111111111,0.1111111111111111,0.1111111111111111,0.1111111111111111,0.1111111111111111,0.1111111111111111]},
+    {"key":"wood75", "label":"실행 75% 집중", "shares":[0.25,0.25,0.25,0.041666666666666664,0.041666666666666664,0.041666666666666664,0.041666666666666664,0.041666666666666664,0.041666666666666664]},
+    {"key":"wood90", "label":"실행 90% 집중", "shares":[0.30,0.30,0.30,0.016666666666666666,0.016666666666666666,0.016666666666666666,0.016666666666666666,0.016666666666666666,0.016666666666666666]},
+    {"key":"fishing75", "label":"통찰 75% 집중", "shares":[0.041666666666666664,0.041666666666666664,0.041666666666666664,0.25,0.25,0.25,0.041666666666666664,0.041666666666666664,0.041666666666666664]},
+    {"key":"fishing90", "label":"통찰 90% 집중", "shares":[0.016666666666666666,0.016666666666666666,0.016666666666666666,0.30,0.30,0.30,0.016666666666666666,0.016666666666666666,0.016666666666666666]},
+    {"key":"music75", "label":"연결 75% 집중 · 통솔 공급 보완 전제", "shares":[0.041666666666666664,0.041666666666666664,0.041666666666666664,0.041666666666666664,0.041666666666666664,0.041666666666666664,0.25,0.25,0.25]},
+    {"key":"music90", "label":"연결 90% 집중 · 통솔 공급 보완 전제", "shares":[0.016666666666666666,0.016666666666666666,0.016666666666666666,0.016666666666666666,0.016666666666666666,0.016666666666666666,0.30,0.30,0.30]},
+    {"key":"two_fields", "label":"실행 45%·통찰 45%·연결 10% · 2분야 배분 예시", "shares":[0.15,0.15,0.15,0.15,0.15,0.15,0.03333333333333333,0.03333333333333333,0.03333333333333333]}
+  ],
+  "limits": [
+    "All exact numbers are proposed balance inputs, not Notion-authored NPC stat facts.",
+    "NPC unused skills are unverified, not confirmed incompetence; neutral lower values are design estimates.",
+    "Knowledge and observation transfer to fishing is a chosen game abstraction, not confirmed NPC fishing history.",
+    "Current recurring activities supply no leadership XP. Music profiles are conditional on fixing that supply.",
+    "Profiles satisfy total-XP allocation only; they do not certify currency, unlocks, personal-training forced secondary allocation, exploration/request implementation or a legal 480-activity path.",
+    "Actual contest formulas and tie rules are not locked. Relative ranks are model-specific; display indices are not counts or win probabilities.",
+    "No combat win or overall champion is fabricated. Current enemy vigor depends on player composure and tournament outcomes are not defined.",
+    "Excluding same-event hosts/judges is a new recommended operating rule; other-event participation remains possible."
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "sceneId": "DLG_MUSICIAN_STAGE0_ROUTINE_B",
+  "npcId": "NPC_MUSICIAN",
+  "activityId": "ACT_VISIT_MUSICIAN",
+  "openingNodeId": "N_MUSICIAN_STAGE0_ROUTINE_B_OPEN",
+  "requiredStage": 0,
+  "requiresKnownFirstGeneralConversation": false,
+  "completionGlobalTagId": "",
+  "repeatable": true,
+  "choiceFree": false,
+  "avoidImmediateRepeat": false,
+  "requiredCompletedSceneId": "DLG_MUSICIAN_FIRST_VISIT",
+  "situationTitle": "노래를 멈추는 자리",
+  "situationText": "사용 조건\nStage 0에 맞는 관계와 실제 장소·업무 상태. 방문 중이며 새 행동은 자동 수락하지 않는다.\n로다가 악기를 덮는다.\n오늘은 여기까지 연습하려고.\n계속 울린다고 다 좋은 소리는 아니니까.",
+  "requiredVisitOrdinal": 1,
+  "nodes": [
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_B_OPEN",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "로다가 악기를 덮는다."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "오늘은 여기까지 연습하려고."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "계속 울린다고 다 좋은 소리는 아니니까."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_B_CHOICE"
+    },
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_B_CHOICE",
+      "kind": "Choice",
+      "lines": [],
+      "choices": [
+        {
+          "choiceId": "CH_MUSICIAN_STAGE0_ROUTINE_B_OPTION_01",
+          "text": "쉬는 시간도 필요하겠어요.",
+          "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_B_REPLY_01"
+        },
+        {
+          "choiceId": "CH_MUSICIAN_STAGE0_ROUTINE_B_OPTION_02",
+          "text": "어디서 끝낼지 어떻게 정해요?",
+          "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_B_REPLY_02"
+        },
+        {
+          "choiceId": "CH_MUSICIAN_STAGE0_ROUTINE_B_OPTION_03",
+          "text": "연습을 끝내면 악기는 어떻게 두세요?",
+          "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_B_REPLY_03"
+        }
+      ],
+      "nextNodeId": ""
+    },
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_B_REPLY_01",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "쉬는 시간도 필요하겠어요."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "응. 귀가 익숙해지면 같은 데만 듣거든."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "잠깐 떨어졌다 다시 들으면 달라."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_B_REPLY_02",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "어디서 끝낼지 어떻게 정해요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "지금 들려주려던 게 끝났는지 봐."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "아쉬워서 계속 붙이는 건 다른 문제고."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_B_REPLY_03",
+      "kind": "Lines",
+      "lines": [
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "PLAYER",
+          "speakerLabel": "나",
+          "text": "연습을 끝내면 악기는 어떻게 두세요?"
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "먼지를 닦고 덮어둬."
+        },
+        {
+          "speakerKind": "Dialogue",
+          "speakerId": "NPC_MUSICIAN",
+          "speakerLabel": "로다",
+          "text": "다음에 꺼낼 때 바로 살펴볼 수 있게."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": "N_MUSICIAN_STAGE0_ROUTINE_B_CLOSE"
+    },
+    {
+      "nodeId": "N_MUSICIAN_STAGE0_ROUTINE_B_CLOSE",
+      "kind": "End",
+      "lines": [
+        {
+          "speakerKind": "Narration",
+          "speakerId": "",
+          "speakerLabel": "",
+          "text": "로다가 악기 덮개를 여미고 연습하던 자리를 정리한다."
+        }
+      ],
+      "choices": [],
+      "nextNodeId": ""
+    }
+  ],
+  "authoringMetadata": {
+    "sourceLabel": "RHODA-S0B",
+    "sourceTextSha256": "e66061c6fbd910ac8366ae833bebec6fe2b036a8faa6d9f61db79fe2388e95db",
+    "adoption": "OWNER_DELEGATED_IMPLEMENTATION",
+    "effects": "No new relation/Trust/Memory/Job/Style/resource effects",
+    "context": "Explicit situation test only",
+    "notes": []
+  }
+}

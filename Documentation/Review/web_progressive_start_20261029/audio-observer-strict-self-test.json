@@ -1,0 +1,70 @@
+{
+  "checks": {
+    "observerDidNotCreateItsOwnContext": true,
+    "nativePrototypePreserved": true,
+    "nativeInstanceof": true,
+    "observedInstanceof": true,
+    "observedNamePreserved": true,
+    "staticLookupPreserved": true,
+    "subclassInstanceof": true,
+    "subclassNativeInstanceof": true,
+    "subclassObservedInstanceof": true,
+    "trackedActualNativeInstances": true,
+    "noFakeActualStart": true,
+    "nativeStatesMatch": true,
+    "cdpScreenshotAndFocusDoNotGrantActivation": true,
+    "closingStillWorks": true,
+    "trustedClickResumesFixtureContexts": true
+  },
+  "initialStates": [
+    "suspended",
+    "suspended"
+  ],
+  "initialUserActivation": false,
+  "postTrustedClickStates": [
+    "running",
+    "running"
+  ],
+  "records": [
+    {
+      "index": 0,
+      "origin": "other-or-unidentified",
+      "createdEpochMs": 1793206465072.5,
+      "createdBeforeActualStart": true,
+      "stack": "Error\n    at new AudioContext (<anonymous>:25:19)\n    at <anonymous>:3:21\n    at <anonymous>:16:7",
+      "states": [
+        {
+          "state": "suspended",
+          "epochMs": 1793206465072.5999
+        },
+        {
+          "state": "running",
+          "epochMs": 1793206465422.2
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "origin": "other-or-unidentified",
+      "createdEpochMs": 1793206465091,
+      "createdBeforeActualStart": true,
+      "stack": "Error\n    at new AudioContext (<anonymous>:25:19)\n    at new Derived (<anonymous>:4:7)\n    at <anonymous>:4:54\n    at <anonymous>:16:7",
+      "states": [
+        {
+          "state": "suspended",
+          "epochMs": 1793206465091
+        },
+        {
+          "state": "running",
+          "epochMs": 1793206465437.2998
+        }
+      ]
+    }
+  ],
+  "status": "PASS_INSTRUMENTATION_FIXTURE_NOT_GAME_QA",
+  "autoplayPolicyOverrideUsed": true,
+  "autoplayPolicy": "document-user-activation-required",
+  "observerCalledResume": false,
+  "diagnosticEvaluationUsesUserGesture": false,
+  "realGameExecuted": false
+}

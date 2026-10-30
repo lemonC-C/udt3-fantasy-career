@@ -1,0 +1,116 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.State;
+using UDT3.UI;
+using UDT3.DebugTools;
+namespace UDT3.EditorTools
+{
+    [InitializeOnLoad] public static class DemoCombatNativeAudit
+    {
+        private const string Key="UDT3.DemoNative.Active";
+        private static int stage,profile,checks;
+        private static double next,deadline;
+        private static bool captureRequested;
+        private static DemoCombatFlow host;
+        private static HalfMonthPlanPlayTest life;
+        private static GameObject root,lifeRoot;
+        private static string error="";
+        private const string Folder="D:/unity/project/UDT3/UDT3/Tools/DemoCombatFlow_20261015/native-final-screens";
+        static DemoCombatNativeAudit(){if(SessionState.GetBool(Key,false))EditorApplication.delayCall+=Recover;}
+        private static void Set(object target,string field,object value)=>target.GetType().GetField(field,BindingFlags.Instance|BindingFlags.NonPublic).SetValue(target,value);
+        private static void Check(bool ok,string why){checks++;if(!ok)throw new InvalidOperationException(why);}
+        public static void Execute()
+        {
+            Check(Application.companyName=="UDT3_PrologueAudit" && Application.productName=="PrologueSegmentsAudit","Isolation");
+            Directory.CreateDirectory(Folder);EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+            SessionState.SetBool(Key,true);Recover();EditorApplication.isPlaying=true;
+        }
+        private static void Recover(){deadline=EditorApplication.timeSinceStartup+180;next=0;stage=profile=checks=0;error="";EditorApplication.update-=Tick;EditorApplication.update+=Tick;Application.logMessageReceived+=Log;}
+        private static void Build(bool equipped)
+        {
+            if(root!=null)UnityEngine.Object.DestroyImmediate(root);if(lifeRoot!=null)UnityEngine.Object.DestroyImmediate(lifeRoot);
+            root=new GameObject("Native Demo Host");root.SetActive(false);
+            var flow=root.AddComponent<FlowSceneController>();flow.screen=GameFlowScreen.Life;flow.enabled=false;
+            flow.npcMedia=AssetDatabase.LoadAssetAtPath<NpcMediaCatalog>("Assets/_UDT3/Data/System/NpcPresentationMedia.asset");
+            var camera=new GameObject("Camera").AddComponent<Camera>();camera.backgroundColor=Color.black;
+            var canvasGo=new GameObject("UI",typeof(RectTransform),typeof(Canvas),typeof(GraphicRaycaster));canvasGo.transform.SetParent(root.transform,false);
+            var canvas=canvasGo.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;
+            var renderer=canvasGo.AddComponent<SceneUiRenderer>();renderer.canvas=canvas;
+            var typography=AssetDatabase.LoadAssetAtPath<GameTypography>("Assets/_UDT3/UI/GameTypography.asset");renderer.fallbackFont=typography.InterfaceFont;
+            var eventRoot=new GameObject("EventSystem",typeof(EventSystem),typeof(UnityEngine.InputSystem.UI.InputSystemUIInputModule));eventRoot.transform.SetParent(root.transform);
+            lifeRoot=new GameObject("Inactive life fixture");lifeRoot.SetActive(false);life=lifeRoot.AddComponent<HalfMonthPlanPlayTest>();
+            var catalog=AssetDatabase.LoadAssetAtPath<ActivityPlanCatalog>("Assets/_UDT3/Data/System/ActivityPlanCatalog.asset");
+            var calendar=AssetDatabase.LoadAssetAtPath<LifeCalendarDefinition>("Assets/_UDT3/Data/System/LifeCalendar.asset");
+            Set(life,"typography",typography);Set(life,"catalog",catalog);Set(life,"calendarDefinition",calendar);life.sceneUi=renderer;
+            var p=PlayerState.CreateLifeInitialState(60);var run=RunState.CreateDebugInitialState("EV_CORE_C01","N_C01_OPEN_00",p);
+            var progress=new HalfMonthXpProgression(calendar.CreateCalendar(),p,catalog.IsKnownActivity,id=>catalog.FindCard(id).CreateGrowthInput(),StatXpOverflowPolicy.RequireDecision);
+            for(int i=0;i<4;i++)progress.Plan.TrySetSlot(i,"ACT_REST_HOME",out _);
+            progress.TryConfirmPlan(out _);for(int i=0;i<4;i++)progress.TryApplySlot(progress.Plan,i,out _,out _);
+            run.SetLifeProgress(progress.CaptureState(),0,false);
+            var card=MemoryCardLibrary.Find("CARD_PROLOGUE_RETURN_DAY");run.MemoryCards.TryCapture(card,card.Routes[0].Id,"O","E",out _);if(equipped)run.MemoryCards.TryToggle(card.Id);
+            var b=OrdinaryCombatBlueprint.FromJson(Resources.Load<TextAsset>("Combat/DemoFirstEncounter").text);
+            var r=CombatStatConversionDefinition.FromJson(Resources.Load<TextAsset>("Combat/OwnerStatConversionV1").text);
+            Check(CombatRunSnapshotBuilder.TryCapture(run,r,b,3,MemoryCardLibrary.Find,out var s,out _),"Capture");run.TryBeginCombat(RunCombatState.Create(s,0));
+            Set(life,"progression",progress);Set(life,"lifeRunState",run);Set(life,"useHomeHub",true);
+            host=root.AddComponent<DemoCombatFlow>();host.Initialize(flow,life);
+            var content=(DemoCombatContent)typeof(DemoCombatFlow).GetField("content",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(host);
+            // Fixture only. Never written to production content pending Owner text approval.
+            content.resultRewardPolicyConfirmed=true;content.recoveryLines=new[]{"AUDIT recovery line one.","AUDIT recovery line two."};
+            root.SetActive(true);
+            var view=EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView"));view.position=new Rect(40,40,1100,700);view.Show();view.Focus();view.Repaint();
+            next=EditorApplication.timeSinceStartup+1;
+        }
+        private static bool Shot(string name)
+        {
+            string path=Path.Combine(Folder,name+".png");
+            if(!captureRequested){ScreenCapture.CaptureScreenshot(path);captureRequested=true;return false;}
+            if(!File.Exists(path)||new FileInfo(path).Length<100)return false;captureRequested=false;return true;
+        }
+        private static void Tick()
+        {
+            try {
+                Check(error=="",error);Check(EditorApplication.timeSinceStartup<deadline,"Deadline");
+                if(!EditorApplication.isPlaying || EditorApplication.timeSinceStartup<next)return;
+                Application.runInBackground=true;EditorApplication.QueuePlayerLoopUpdate();
+                if(stage==0){Build(profile==1);stage=1;return;}
+                var ui=host.Battle;var state=life.LifeRunState.CombatProgress;
+                if(stage==1){if(ui?.Session==null || ui.DrawCount<3)return;Check(ui.HasEnemyImage && ui.PresentationTextFits,"Battle presentation");if(!Shot("profile"+profile+"-battle"))return;stage=2;}
+                if(stage==2){
+                    if(!ui.Session.IsFinished){
+                        if(ui.ResultPending){Check(ui.AdvanceTurn(),"Advance");return;}
+                        Check(ui.ChooseAxis(CombatAxis.Execution),"Choose");
+                        if(profile==1 && ui.Session.TurnIndex==0){Check(ui.OpenMemoryMenu()&&ui.SelectCard(0)&&ui.ConfirmMemoryBoost(ui.Session,0),"Boost");}
+                        Check(ui.CommitDecision(ui.Session,ui.Session.TurnIndex),"Commit");return;
+                    }
+                    Check(ui.AdvanceTurn(),"Outcome");stage=3;next=EditorApplication.timeSinceStartup+.5;return;
+                }
+                if(stage==3){Check(ui.ShowingOutcome,"Outcome shown");if(!Shot("profile"+profile+"-outcome"))return;Check(host.FinishBattle(),"Finish");stage=4;next=EditorApplication.timeSinceStartup+.8;return;}
+                if(stage==4){if(!Shot("profile"+profile+"-notice"))return;Check(host.ContinuePresentation(),"Notice dismiss");stage=5;next=EditorApplication.timeSinceStartup+2;return;}
+                if(stage==5){
+                    if(profile==0 && state.Phase==CombatFlowPhase.RecoveryDialogue){
+                        if(!Shot("recovery-page"+state.RecoveryPage))return;
+                        Check(host.ContinuePresentation(),"Recovery advance");next=EditorApplication.timeSinceStartup+2;return;
+                    }
+                    Check(state.Phase==CombatFlowPhase.EndingNarration && life.HalfMonthOffset==1,"Next half once");
+                    if(profile==0)Check(life.LifeRunState.RelationStates.Find("NPC_INNKEEPER").Familiarity==1,"Inn familiarity");
+                    if(!Shot("profile"+profile+"-ending-narration"))return;Check(host.ContinuePresentation(),"Narration advance");stage=6;next=EditorApplication.timeSinceStartup+5;return;
+                }
+                if(stage==6){Check(state.Phase==CombatFlowPhase.EndingThanks,"Thanks phase");if(!Shot("profile"+profile+"-thanks"))return;
+                    if(profile==0){profile=1;stage=0;next=EditorApplication.timeSinceStartup+.2;return;}
+                    Finish(true,"");}
+            }catch(Exception e){Finish(false,e.ToString());}
+        }
+        private static void Log(string t,string s,LogType type){if(type==LogType.Error||type==LogType.Exception||type==LogType.Assert)error=t;}
+        private static void Finish(bool success,string reason){SessionState.SetBool(Key,false);EditorApplication.update-=Tick;Application.logMessageReceived-=Log;File.WriteAllText(Path.Combine(Folder,"RESULT.txt"),(success?"PASS":"FAIL")+" | Checks:"+checks+" | "+reason);if(success)Debug.Log("[UDT3] DEMO NATIVE AUDIT PASS | Checks:"+checks);else Debug.LogError(reason);EditorApplication.Exit(success?0:1);}
+    }
+}
+#endif

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "questId": "QUEST_BARUCH_TRUST_01",
+  "npcId": "NPC_SCRIBE",
+  "handoverSceneId": "DLG_SCRIBE_TRUST_01_HANDOVER",
+  "nodes": [
+    {
+      "key": "request_received",
+      "lines": [
+        {
+          "speaker": "바룩",
+          "text": "쓰던 깃촉이 갈라졌네. 글씨 끝이 자꾸 두 갈래야."
+        },
+        {
+          "speaker": "바룩",
+          "text": "동쪽 초장에서 온전한 큰 깃털 세 개만 찾아다줄래?"
+        },
+        {
+          "speaker": "바룩",
+          "text": "땅에 떨어진 것으로. 새 깃촉으로 다듬어 쓰려고."
+        }
+      ]
+    },
+    {
+      "key": "request_reminder",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "동쪽 초장 · 온전한 큰 깃털 3개"
+        }
+      ]
+    },
+    {
+      "key": "insufficient",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "인계할 물품이 부족합니다.\n온전한 큰 깃털 3개가 필요합니다."
+        }
+      ]
+    },
+    {
+      "key": "stock_ready",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "필요한 물품을 보유하고 있습니다.\n온전한 큰 깃털 3개"
+        }
+      ]
+    },
+    {
+      "key": "before_handoff",
+      "lines": [
+        {
+          "speaker": "나",
+          "text": "큰 깃털 세 개 가져왔어요."
+        },
+        {
+          "speaker": "바룩",
+          "text": "어디, 깃대부터 볼까."
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "바룩이 받은 깃털의 줄기를 살펴보고, 쓰던 펜 옆에 나란히 놓는다."
+        },
+        {
+          "speaker": "바룩",
+          "text": "이 깃대면 새 촉으로 다듬을 수 있겠다."
+        },
+        {
+          "speaker": "바룩",
+          "text": "고마워. 쓰던 걸 마저 써야겠어."
+        }
+      ]
+    },
+    {
+      "key": "revisit",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "완료한 의뢰입니다."
+        }
+      ]
+    },
+    {
+      "key": "lesson_intro",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "바룩의 기본수업을 새 계획에 넣을 수 있습니다."
+        }
+      ]
+    },
+    {
+      "key": "leave_without_change",
+      "lines": [
+        {
+          "speaker": "연출",
+          "text": "물품을 인계하지 않았습니다."
+        }
+      ]
+    }
+  ],
+  "authoringMetadata": {
+    "title": "다시 쓸 깃촉",
+    "contentDomain": "TRUST_QUEST_DIALOGUE",
+    "contentApprovalStatus": "USER_APPROVED_20261024",
+    "approvedRevision": "v77",
+    "approvedSourceSha256": "88718c347e9c2420bdcfb0348b1ba2aee538829185441b451376ef9bb4c6ab90",
+    "sourceFile": "N:\\개인\\0게임개발\\UDT3\\output\\first_trust_dialogue_integration_v78_20261024\\approved_first12.json",
+    "approvedNodeKeys": [
+      "request_received",
+      "before_handoff",
+      "completed"
+    ],
+    "commonNodes": "The other six nodes retain CreateSystem factual text; no new authored NPC lines.",
+    "allowedUse": "Village trust quest presentation only. Never an enemy action name, description or combat clue.",
+    "transactionBoundary": "before_handoff exactly once before commit; completed only after successful item debit and reward commit.",
+    "effects": "NONE"
+  }
+}

@@ -1,0 +1,621 @@
+--- before/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ActivityDays.cs
++++ after/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ActivityDays.cs
+@@ -137,10 +137,25 @@
+                 narrativeStyle.fontSize--;
+             Label(narrativeRect, narrative, narrativeStyle, "ActivityDayNarrative");
+             var rewardInner = Inset(growth, 14);
+-            const float rewardHeight = 84, rewardGap = 12;
+-            var xpArea = new Rect(rewardInner.x, rewardInner.y, rewardInner.width, rewardInner.height - rewardHeight - rewardGap);
++            const float rewardHeight = 52, rewardGap = 10, gaugeHeight = 80;
++            bool fatigueGauge = activity.ModeId.Value == "REST_FRIEND" && receipt.HasResources;
++            bool affinityGauge = CurrentActivityAffinityGain != null;
++            int gaugeCount = (fatigueGauge ? 1 : 0) + (affinityGauge ? 1 : 0);
++            var xpArea = new Rect(rewardInner.x, rewardInner.y, rewardInner.width,
++                rewardInner.height - rewardHeight - rewardGap - gaugeCount * (gaugeHeight + rewardGap));
+             DrawActivityDayGrowth(xpArea, receipt, range, frame);
+-            DrawActivityDayRewards(new Rect(rewardInner.x, xpArea.yMax + rewardGap, rewardInner.width, rewardHeight), activity, receipt);
++            float gaugeY = xpArea.yMax + rewardGap;
++            if (fatigueGauge)
++            {
++                DrawActivityFatigueGauge(new Rect(rewardInner.x, gaugeY, rewardInner.width, gaugeHeight));
++                gaugeY += gaugeHeight + rewardGap;
++            }
++            if (affinityGauge)
++            {
++                DrawActivityAffinityGauge(new Rect(rewardInner.x, gaugeY, rewardInner.width, gaugeHeight));
++                gaugeY += gaugeHeight + rewardGap;
++            }
++            DrawActivityDayRewards(new Rect(rewardInner.x, gaugeY, rewardInner.width, rewardHeight), activity, receipt);
+             DrawActivityDayActions(frame.IsComplete);
+ 
+             if (Event.current.type == EventType.Repaint)
+@@ -196,12 +211,7 @@
+             var rewards = new List<string>();
+             int gold = receipt.HasResources ? receipt.ResourceChange.GoldDelta : 0;
+             if (gold > 0) rewards.Add("소지금 +" + gold + " G");
+-            if (activity.ModeId.Value == "REST_FRIEND" && receipt.HasResources)
+-                rewards.Add("피로 " + Mathf.Max(0, -receipt.ResourceChange.FatigueDelta) + " 감소");
+-            string occurrence = activity.ModeId.Value + ":" + HalfMonthOffset + ":" + receipt.SlotIndex + ":" + receipt.ActivityId;
+-            var affinity = lifeRunState?.TrustQuests?.FindAffinityGain(activity.OwnerNpcId.Value, occurrence);
+-            if (affinity != null && affinity.ActualDelta > 0) rewards.Add("친밀도 +" + affinity.ActualDelta);
+-            if (rewards.Count == 0) rewards.Add("추가 보상 없음");
++            if (rewards.Count == 0 && gold == 0) rewards.Add("추가 보상 없음");
+             float y = area.y + 24;
+             foreach (string reward in rewards)
+             {
+@@ -227,6 +237,7 @@
+             Label(new Rect(area.x, area.y + 23, area.width, 26), totalShown + " / " + receipt.TotalAwardedXp + " XP",
+                 ActivityDayText(19, TextAnchor.MiddleLeft, true, true), "ActivityDayTotalXp");
+             float rowHeight = Mathf.Min(58, (area.height - 58) / Mathf.Max(1, receipt.StatChanges.Count));
++            bool compactRows = rowHeight < 52;
+             for (int i = 0; i < receipt.StatChanges.Count; i++)
+             {
+                 var change = receipt.StatChanges[i];
+@@ -240,16 +251,18 @@
+                     shown = StatGrowthCalculator.EvaluateFromProgress(actualValue, actualXp, 0, player.GrowthProfile);
+                 float y = area.y + 58 + i * rowHeight;
+                 string value = !endpointMatches || change.BeforeValue == shown.Value ? shown.Value.ToString() : change.BeforeValue + " → " + shown.Value;
+-                Label(new Rect(area.x, y, area.width, 20), StatLabel(change.StatId) + "  " + value,
++                Label(new Rect(area.x, y, area.width, compactRows ? 18 : 20), StatLabel(change.StatId) + "  " + value,
+                     ActivityDayText(14, TextAnchor.MiddleLeft, true), "ActivityDayStatValue");
+-                Label(new Rect(area.x, y + 22, area.width * .5f, 18), "+" + awarded + " XP",
++                float detailY = y + (compactRows ? 18 : 22);
++                float detailHeight = compactRows ? 16 : 18;
++                Label(new Rect(area.x, detailY, area.width * .5f, detailHeight), "+" + awarded + " XP",
+                     ActivityDayText(12, TextAnchor.MiddleLeft, false, true), "ActivityDayStatXp");
+-                var bar = new Rect(area.x, y + 43, area.width, 7);
++                var bar = new Rect(area.x, y + (compactRows ? 36 : 43), area.width, compactRows ? 5 : 7);
+                 Box(bar, activityDayTrack, "ActivityDayXpTrack");
+                 float fraction = shown.IsAtCap ? 1 : (float)shown.XpIntoCurrentValue / shown.XpToNextValue;
+                 if (fraction > 0) Box(new Rect(bar.x, bar.y, bar.width * fraction, bar.height), activityDayFill, "ActivityDayXpFill");
+                 string progress = shown.IsAtCap ? "MAX" : shown.XpIntoCurrentValue + " / " + shown.XpToNextValue;
+-                Label(new Rect(area.center.x, y + 22, area.width * .5f, 18), progress, ActivityDayText(10, TextAnchor.MiddleRight), "ActivityDayStatProgress");
++                Label(new Rect(area.center.x, detailY, area.width * .5f, detailHeight), progress, ActivityDayText(10, TextAnchor.MiddleRight), "ActivityDayStatProgress");
+                 if (Event.current.type == EventType.Repaint)
+                 {
+                     presentedActivityXp[change.StatId] = awarded;
+@@ -289,6 +302,7 @@
+             activityIllustrations?.Dispose();
+             activityIllustrations = null;
+             activityDayTrack = activityDayFill = null;
++            activityAffinityFill = null;
+         }
+     }
+ }
+--- before/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.RecoveryResults.cs
++++ after/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.RecoveryResults.cs
+@@ -15,7 +15,7 @@
+             var activity = catalog?.FindCard(receipt.ActivityId);
+             if (activity == null) return false;
+             bool rest = activity.ModeId.Value == "REST_HOME";
+-            bool visitNotice = visitPausedForAffinity && activity.ModeId.Value == "VISIT";
++            bool visitNotice = IsVisitResultPresentation;
+             if (!rest && !visitNotice) return false;
+ 
+             EnsureActivityDayStyles();
+@@ -34,7 +34,7 @@
+             var media = new Rect(inner.x, inner.y + 25 + gap, inner.width, mediaHeight);
+             DrawActivitySilhouette(media, activity, false);
+ 
+-            string narrative = visitNotice ? "방문 일정을 마쳤습니다.\n알림을 확인하면 다음 일정으로 이어집니다." :
++            string narrative = visitNotice ? "방문 일정을 마쳤습니다.\n변화를 확인하고 다음 일정으로 이어가세요." :
+                 IsGrowthAnimationPlaying ? activity.ExecutionDescription : ResultTextAt(resultActivitySlot, activity);
+             if (string.IsNullOrEmpty(narrative)) narrative = activity.ExecutionDescription;
+             var prose = new Rect(inner.x, media.yMax + gap, inner.width, descriptionHeight);
+@@ -48,7 +48,11 @@
+                 DrawRestResourceResult(Inset(result, 14), receipt);
+                 DrawActivityDayActions(!IsGrowthAnimationPlaying);
+             }
+-            else DrawVisitNoticeResult(Inset(result, 14), activity, receipt);
++            else
++            {
++                DrawVisitNoticeResult(Inset(result, 14), activity, receipt);
++                DrawActivityDayActions(!IsGrowthAnimationPlaying);
++            }
+ 
+             if (Event.current.type == EventType.Repaint)
+             {
+@@ -110,21 +114,13 @@
+                 ActivityDayText(12), "VisitResultNpcHeading");
+             Label(new Rect(area.x, area.y + 67, area.width, 28), TrustNpcName(activity.OwnerNpcId.Value),
+                 ActivityDayText(20, TextAnchor.MiddleLeft, true, true), "VisitResultNpc");
+-            // Greeting and authored routine visits use different source strings but the same scheduled index.
+-            var affinity = lifeRunState?.TrustQuests?.FindScheduledAffinityGain(activity.OwnerNpcId.Value,
+-                HalfMonthOffset * plan.SlotCount + receipt.SlotIndex);
+-            if (affinity != null)
+-            {
+-                Box(new Rect(area.x, area.y + 122, area.width, 1), activityDayTrack, "VisitAffinityDivider");
+-                Label(new Rect(area.x, area.y + 139, area.width, 20), "친밀도 변화",
+-                    ActivityDayText(13, TextAnchor.MiddleLeft, true), "VisitAffinityHeading");
+-                Label(new Rect(area.x, area.y + 167, area.width, 26),
+-                    affinity.ActualDelta > 0 ? "+" + affinity.ActualDelta : "변화 없음",
+-                    ActivityDayText(18, TextAnchor.MiddleLeft, true, true), "VisitActualAffinity");
+-            }
+-            Label(new Rect(area.x, area.y + 246, area.width, 64), "알림을 확인하면\n다음 일정으로 이어집니다.",
++            if (CurrentActivityAffinityGain != null)
++                DrawActivityAffinityGauge(new Rect(area.x, area.y + 122, area.width, 80));
++            else
++                Label(new Rect(area.x, area.y + 139, area.width, 40), "이번 방문에는 친밀도 변화가 없습니다.",
++                    ActivityDayText(12), "VisitNoAffinityChange");
++            Label(new Rect(area.x, area.y + 246, area.width, 64), "확인을 마치면 아래 버튼으로\n다음 일정에 이어갈 수 있습니다.",
+                 ActivityDayText(12), "VisitResultContinuation");
+-            // The existing trust-notice callback owns continuation; no new acknowledgement or reward grant.
+         }
+     }
+ }
+--- before/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.VisitPurchase.cs
++++ after/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.VisitPurchase.cs
+@@ -2,6 +2,7 @@
+ using UnityEngine;
+ using UDT3.Core;
+ using UDT3.Runtime;
++using UDT3.UI;
+ 
+ namespace UDT3.DebugTools
+ {
+@@ -97,6 +98,8 @@
+             Label(new Rect(panel.x + 20, panel.y + 16, width - 40, 30), "책 구입", section);
+             Label(new Rect(panel.x + 20, panel.y + 51, width - 40, 48), visitPurchaseSeller.Introduction, body);
+             Label(new Rect(panel.x + 20, panel.y + 99, width - 40, 24), "소지 금액  " + player.Gold + " G", small);
++            var purchaseChoice = new GUIStyle(button);
++            SetButtonColors(purchaseChoice, button.hover.background, button.normal.background, GameGuiTheme.Ink);
+             for (int i = 0; i < visitPurchaseDefinition.Items.Count; i++)
+             {
+                 var item = visitPurchaseDefinition.Items[i];
+@@ -105,7 +108,7 @@
+                     settlement, ResultActivityId(resultActivitySlot), resultActivitySlot, item.ItemId, out string reason);
+                 bool before = GUI.enabled; GUI.enabled = before && !IsSaveBlocked && eligible;
+                 string label = item.Title + (owned ? " · 보유 중" : " · " + visitPurchaseSeller.Price + " G");
+-                if (Button(new Rect(panel.x + 20, panel.y + 130 + i * 48, width - 40, 40), label, button)) PurchaseVisitItem(item.ItemId);
++                if (Button(new Rect(panel.x + 20, panel.y + 130 + i * 48, width - 40, 40), label, purchaseChoice)) PurchaseVisitItem(item.ItemId);
+                 GUI.enabled = before;
+                 if (!owned && !eligible && string.IsNullOrEmpty(visitPurchaseNotice)) visitPurchaseNotice = PurchaseFailureText(reason);
+             }
+--- before/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.RoutineDialogue.cs
++++ after/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.RoutineDialogue.cs
+@@ -266,21 +266,7 @@
+             if (!ReferenceEquals(expectedDialogue, routineDialogue) || !expectedDialogue.IsComplete ||
+                 IsCoreInputLocked() || visitExitAction != null) return false;
+             if (TryOpenVisitPurchaseMenu()) return true;
+-            HalfMonthPlan expected = plan;
+-            int next = settlement.NextSlotIndex;
+-            visitExitStart = Time.realtimeSinceStartupAsDouble;
+-            visitExitBlackPresented = false;
+-            visitExitAction = () =>
+-            {
+-                if (!ReferenceEquals(expected, plan) || !ReferenceEquals(expectedDialogue, routineDialogue) ||
+-                    settlement == null || settlement.NextSlotIndex != next || IsCoreInputLocked() ||
+-                    !expectedDialogue.IsComplete) return;
+-                DeferAfterTrustNotices(() => {
+-                    bool advanced = !settlement.IsComplete ? AdvanceActivity(expected, next) : ContinueAfterResults(expected);
+-                    if (!advanced) visitExitFailure = feedback;
+-                });
+-            };
+-            return true;
++            return BeginVisitResultPresentation();
+         }
+ 
+         private void DrawRoutineDialoguePanel()
+--- before/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.Transitions.cs
++++ after/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.Transitions.cs
+@@ -15,11 +15,11 @@
+         // Called by the acquisition notice's OnGUI, while its black canvas covers loading.
+         public void PreparePostProloguePresentation(){EnsureStyles();EnsureVisitMap();}
+ 
+-        private double homePresentationStart = -1, activityPresentationStart = -1;
++        private double homePresentationStart = -1, activityPresentationStart = -1, visitResultFadeStart = -1;
+         private float menuPresentationAlpha = 1, localBlackAlpha = 1;
+         private string guidePopupIdentity;
+         private double guidePopupRevealStart = -1;
+-        public bool IsLocalPresentationBusy => localPresentationBusy || homePresentationStart >= 0 || activityPresentationStart >= 0;
++        public bool IsLocalPresentationBusy => localPresentationBusy || homePresentationStart >= 0 || activityPresentationStart >= 0 || visitResultFadeStart >= 0;
+         public float PresentedHomeHudAlpha { get; private set; }
+         public float PresentedHomeBackgroundAlpha { get; private set; }
+         public float PresentedLocalBlackAlpha => (IsChiefDialogueScene || IsVisitPresentation) ? Mathf.Max(localBlackAlpha, DialogueSceneFrame.BlackAlpha) : activityPresentationStart >= 0 ? Mathf.Max(localBlackAlpha,
+@@ -28,7 +28,9 @@
+         public bool IsGuideDimActive => CanPresentGuide && IsChiefGuideInputLocked && !IsChiefFirstGuidePopupOpen && !IsChiefFreeGuidePopupOpen && !IsMemoryGuidePopupOpen && !IsChiefDialogueScene && !chiefExitPending;
+         public float PresentedUpperUiAlpha => !lifePresentationStarted || IsAuthoredPageTransitioning ? 0 : (IsChiefDialogueScene || IsVisitPresentation) ? DialogueSceneFrame.ContentAlpha : homePresentationStart >= 0 ? PresentedHomeHudAlpha :
+             activityPresentationStart >= 0 ? DialogueScenePresentation.Entry(Time.realtimeSinceStartupAsDouble - activityPresentationStart, TransitionSettings.dialogue).ContentAlpha : 1;
+-        private bool CanPresentGuide => homePresentationStart < 0 && activityPresentationStart < 0 && (!localPresentationBusy || menuEntering);
++        private bool CanPresentGuide => homePresentationStart < 0 && activityPresentationStart < 0 && visitResultFadeStart < 0 && (!localPresentationBusy || menuEntering);
++        public float PresentedVisitResultAlpha => visitResultFadeStart < 0 ? 1 :
++            TransitionEase(Time.realtimeSinceStartupAsDouble - visitResultFadeStart, TransitionSeconds(TransitionSettings.menuFade));
+         private static float TransitionSeconds(float value) => float.IsNaN(value) || float.IsInfinity(value) ? 0 : Mathf.Max(0, value);
+         private static float TransitionEase(double elapsed, float duration) => duration <= 0 ? (elapsed >= 0 ? 1 : 0) : Mathf.SmoothStep(0, 1, Mathf.Clamp01((float)elapsed / duration));
+ 
+@@ -70,6 +72,7 @@
+                 activityPresentationStart = -1;
+                 growthAnimationStart = Time.realtimeSinceStartupAsDouble;
+             }
++            if (visitResultFadeStart >= 0 && PresentedVisitResultAlpha >= .999f) visitResultFadeStart = -1;
+             UpdateGuidePopupReveal();
+         }
+ 
+@@ -105,6 +108,7 @@
+                 var entry = DialogueScenePresentation.Entry(Time.realtimeSinceStartupAsDouble - activityPresentationStart, TransitionSettings.dialogue);
+                 hud = content = entry.ContentAlpha;
+             }
++            if (IsVisitResultPresentation) content = PresentedVisitResultAlpha;
+             if (sceneUi == null) return;
+             sceneUi.BackgroundOpacity = 1;
+             sceneUi.HudOpacity = hud; sceneUi.ContentOpacity = content;
+--- before/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.TrustQuests.cs
++++ after/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.TrustQuests.cs
+@@ -63,7 +63,7 @@
+         }
+         private bool CanPresentDeferredTrustQuestGuide => IsDeferredTrustQuestGuidePending && (currentScreen==PlanScreen.Calendar||currentScreen==PlanScreen.ActivityKinds) && !IsChiefScheduleGuideBlocking && !IsDemoModalOpen;
+         private bool ShouldPresentTrustNotice => (TrustNoticeBoundary || CanPresentCombatRecoveryAffinity || CanPresentExplorationRecoveryAffinity) &&
+-            (lifeRunState?.TrustQuests.NextPendingAffinityGain != null ||
++            (PendingEventAffinityGain != null ||
+              (!IsExplorationRecoveryPending && !IsTrustHandoverOpen && CanPresentDeferredTrustQuestGuide));
+ 
+         private void RestoreTrustQuestPresentation()
+@@ -575,13 +575,13 @@
+         }
+         private void DeferAfterTrustNotices(Action action)
+         {
+-            if(lifeRunState?.TrustQuests.NextPendingAffinityGain!=null)
++            if(PendingEventAffinityGain!=null)
+             {visitPausedForAffinity=true;afterTrustNotices=action;currentScreen=PlanScreen.Results;}
+             else action();
+         }
+         private void ResumeAfterTrustNotices()
+         {
+-            if(IsCoreInputLocked() || lifeRunState?.TrustQuests.NextPendingAffinityGain!=null)return;
++            if(IsCoreInputLocked() || PendingEventAffinityGain!=null)return;
+             if(IsTrustHandoverOpen && handoverPhase==HandoverPresentationPhase.AwaitAffinity)
+             {ShowTrustCompletionSummary();return;}
+             if(CanPresentDeferredTrustQuestGuide)return;
+@@ -594,7 +594,7 @@
+         {
+             if(!ShouldPresentTrustNotice)return;
+             bool before=GUI.enabled;Color beforeColor=GUI.color;GUI.enabled=true;GUI.color=Color.white;
+-            var gain=lifeRunState.TrustQuests.NextPendingAffinityGain;
++            var gain=PendingEventAffinityGain;
+             if(gain!=null)
+             {
+                 DrawAffinityToast(gain);
+@@ -636,7 +636,7 @@
+ 
+         private void TickAffinityToast()
+         {
+-            var gain = lifeRunState?.TrustQuests.NextPendingAffinityGain;
++            var gain = PendingEventAffinityGain;
+             if (gain == null || !CanPresentAffinityToast)
+             {
+                 ResetAffinityToast();
+@@ -652,11 +652,11 @@
+         private void QueueAffinityToastDismiss(string receiptId)
+         {
+             if (affinityToastDismissQueued || pendingUiAction != null || !CanPresentAffinityToast ||
+-                affinityToastPresentedAt < 0 || lifeRunState.TrustQuests.NextPendingAffinityGain?.ReceiptId != receiptId) return;
++                affinityToastPresentedAt < 0 || PendingEventAffinityGain?.ReceiptId != receiptId) return;
+             affinityToastDismissQueued = true;
+             Queue(() => {
+                 affinityToastDismissQueued = false;
+-                if (!CanPresentAffinityToast || lifeRunState.TrustQuests.NextPendingAffinityGain?.ReceiptId != receiptId) return;
++                if (!CanPresentAffinityToast || PendingEventAffinityGain?.ReceiptId != receiptId) return;
+                 bool combatRecovery=CanPresentCombatRecoveryAffinity;
+                 if (TrustQuestService.TryAcknowledgeAffinity(lifeRunState, receiptId, out _) &&
+                     SaveLifeProgress("AFFINITY_NOTICE_ACKNOWLEDGED"))
+@@ -715,3 +715,4 @@
+         }
+     }
+ }
++
+--- before/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.Combat.cs
++++ after/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.Combat.cs
+@@ -45,7 +45,7 @@
+                 command?.Invoke();
+             }
+             if(!CanPresentCombatRecoveryAffinity || IsSaveBlocked)return;
+-            var gain=lifeRunState.TrustQuests.NextPendingAffinityGain;
++            var gain=PendingEventAffinityGain;
+             if(gain==null)return;
+             EnsureStyles();
+             Rect viewport=LifeLandscapeViewport.Resolve(Screen.width,Screen.height,Screen.safeArea,
+@@ -79,3 +79,4 @@
+         }
+     }
+ }
++
+--- before/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs
++++ after/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs
+@@ -455,7 +455,8 @@
+ 
+         public bool StartNextPlan(HalfMonthPlan expectedPlan)
+         {
+-            if (IsCoreInputLocked() || IsExplorationRecoveryPending || HasPendingRoutineDialogue || progression == null) return false;
++            if (IsCoreInputLocked() || IsExplorationRecoveryPending || HasPendingRoutineDialogue || progression == null ||
++                !ReferenceEquals(expectedPlan, plan)) return false;
+             LifeCorePlayTest host = CoreHost;
+             if (host != null && host.IsScheduleEnabled && !host.CanAdvanceCalendar)
+             {
+@@ -465,6 +466,7 @@
+             try
+             {
+                 ValidateCatalogForPlan();
++                if (!AcknowledgeActivityResultAffinity()) return false;
+                 if (!progression.TryStartNextPlan(expectedPlan, out PlanCalendarFailure failure))
+                     return RejectCalendar(failure);
+                 // A returned visit belongs to the previous plan; release its host before a later reservation.
+@@ -484,6 +486,7 @@
+         public bool ContinueAfterResults(HalfMonthPlan expectedPlan)
+         {
+             if (!IsResultReviewComplete || !ReferenceEquals(expectedPlan, plan)) return false;
++            if (!AcknowledgeActivityResultAffinity()) return false;
+             LifeCorePlayTest host = CoreHost;
+             if (host != null && host.IsScheduleEnabled)
+             {
+@@ -508,6 +511,8 @@
+         public bool ApplySlotXp(HalfMonthPlan expectedPlan, int expectedSlotIndex)
+         {
+             if (IsCoreInputLocked() || IsExplorationRecoveryPending || HasPendingRoutineDialogue || progression == null) return false;
++            if (settlement != null && ReferenceEquals(expectedPlan, plan) && expectedSlotIndex > 0 &&
++                expectedSlotIndex == settlement.NextSlotIndex && !AcknowledgeActivityResultAffinity()) return false;
+             if (!settlingExploration && expectedPlan != null && expectedSlotIndex >= 0 && expectedSlotIndex < expectedPlan.SlotCount &&
+                 expectedPlan.GetSlot(expectedSlotIndex) == ExplorationXpOutcomeState.ActivityId)
+                 return BeginExplorationActivity(expectedPlan, expectedSlotIndex);
+@@ -638,6 +643,7 @@
+             if(DemoGuideBackLocked)return false;
+             if(IsChiefScheduleGuideBlocking)return false;
+             if (IsCoreInputLocked() || activityPopupOpen || plan == null) return false;
++            if (currentScreen == PlanScreen.Results && !AcknowledgeActivityResultAffinity()) return false;
+             ShowScreen(PlanScreen.Home);
+             return true;
+         }
+@@ -675,6 +681,7 @@
+         {
+             if (!CanAdvanceActivity || !ReferenceEquals(expectedPlan, plan) ||
+                 expectedNextSlot != settlement.NextSlotIndex) return false;
++            if (!AcknowledgeActivityResultAffinity()) return false;
+             return ApplySlotXp(expectedPlan, expectedNextSlot);
+         }
+ 
+@@ -1126,6 +1133,8 @@
+             growthAnimationStart = Time.realtimeSinceStartupAsDouble - (newActivity ? 0 : CurrentResultAnimationDuration);
+             activityDayLastTick = Time.realtimeSinceStartupAsDouble;
+             visitExitFailure = "";
++            visitResultReady = false;
++            visitResultFadeStart = -1;
+             visitPreview = null;
+             ResetVisitPurchasePresentation();
+             routineDialogue = null;
+@@ -1148,6 +1157,13 @@
+                     visitPreview = new VisitDialoguePreview(string.IsNullOrWhiteSpace(text)
+                         ? Array.Empty<string>() : new[] { text });
+                     BindVisitGreeting(activity);
++                    if (lifeRunState?.MemoryState?.ContainsGlobalTag(VisitResultReadyTag(resultActivitySlot)) == true)
++                    {
++                        visitResultReady = true;
++                        visitGreetingReviewed = true;
++                        visitPreview?.TryClose();
++                        visitPurchaseReviewed = true;
++                    }
+                 }
+             }
+             visitEntryStart = Time.realtimeSinceStartupAsDouble;
+@@ -1897,9 +1913,14 @@
+         private Action visitExitAction;
+         private VisitDialoguePreview visitPreview;
+         private string visitExitFailure = "";
++        private bool visitResultReady;
++        private string VisitResultReadyTag(int slot) => "TAG_UI_VISIT_RESULT_READY_" + HalfMonthOffset + "_" + slot;
++        public bool IsVisitResultPresentation => visitResultReady && currentScreen == PlanScreen.Results &&
++            settlement != null && resultActivitySlot >= 0 && resultActivitySlot < settlement.Receipts.Count &&
++            catalog.FindCard(ResultActivityId(resultActivitySlot))?.ModeId.Value == "VISIT";
+         public int VisitDialogueLineIndex => visitPreview?.LineIndex ?? 0;
+         public int VisitDialogueLineCount => visitPreview?.LineCount ?? 0;
+-        public bool IsVisitPresentation => !visitPausedForAffinity && currentScreen == PlanScreen.Results && settlement != null &&
++        public bool IsVisitPresentation => !visitResultReady && !visitPausedForAffinity && currentScreen == PlanScreen.Results && settlement != null &&
+             settlement.Receipts.Count > 0 && catalog.FindCard(ResultActivityId(resultActivitySlot))?.EffectiveVisitsPerHalfMonth > 0;
+         public bool IsVisitDialogueVisible => IsVisitPresentation && DialogueSceneFrame.ContentAlpha > 0;
+         public string CurrentPresentationNpcId => IsExplorationRecoveryPending ? ExplorationSlotSession.RecoveryNpcId :
+@@ -1943,22 +1964,32 @@
+                 if(!SaveLifeProgress("NPC_INTERACTION_COMPLETED"))return false;
+             }
+             visitGreetingReviewed = true;
+-            VisitDialoguePreview expectedPreview = visitPreview;
+-            HalfMonthPlan expected = plan;
+-            int next = settlement.NextSlotIndex;
+-            visitExitStart = Time.realtimeSinceStartupAsDouble;
++            return BeginVisitResultPresentation();
++        }
++
++        // The dialogue/visit owner already committed its effects. This boundary only
++        // remembers the reviewed dialogue/shop and reveals the result over the same scene.
++        private bool BeginVisitResultPresentation()
++        {
++            if (IsCoreInputLocked() || currentScreen != PlanScreen.Results || settlement == null ||
++                resultActivitySlot < 0 || resultActivitySlot >= settlement.Receipts.Count ||
++                catalog.FindCard(ResultActivityId(resultActivitySlot))?.ModeId.Value != "VISIT") return false;
++            if (visitResultReady) return true;
++            visitResultReady = true;
++            visitGreetingReviewed = true;
++            visitPreview?.TryClose();
++            visitPausedForAffinity = false;
++            afterTrustNotices = null;
++            visitExitAction = null;
+             visitExitBlackPresented = false;
+-            visitExitAction = () =>
+-            {
+-                if (!ReferenceEquals(expected, plan) || !ReferenceEquals(expectedPreview, visitPreview) ||
+-                    settlement == null || settlement.NextSlotIndex != next || IsCoreInputLocked()) return;
+-                // Closing this preview advances the itinerary only. It is not a conversation-completion event.
+-                DeferAfterTrustNotices(() => {
+-                    bool advanced = !settlement.IsComplete ? AdvanceActivity(expected, next) : ContinueAfterResults(expected);
+-                    if (advanced) expectedPreview.TryClose(); else visitExitFailure = feedback;
+-                });
+-            };
+-            return true;
++            visitExitStart = -1;
++            activityPresentationStart = -1;
++            localBlackAlpha = 0;
++            menuPresentationAlpha = 1;
++            visitResultFadeStart = Time.realtimeSinceStartupAsDouble;
++            growthAnimationStart = visitResultFadeStart + TransitionSeconds(TransitionSettings.menuFade);
++            lifeRunState?.MemoryState?.SetGlobalTag(new StableId(VisitResultReadyTag(resultActivitySlot)), true, out _);
++            return SaveLifeProgress("VISIT_RESULT_READY");
+         }
+ 
+         private void DrawFullVisit()
+--- before/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ResultGauges.cs
++++ after/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ResultGauges.cs
+@@ -0,0 +1,109 @@
++using UnityEngine;
++using UDT3.Core;
++using UDT3.Runtime;
++using UDT3.State;
++
++namespace UDT3.DebugTools
++{
++    public sealed partial class HalfMonthPlanPlayTest
++    {
++        private GUIStyle activityAffinityFill;
++
++        private AffinityGainReceipt PendingEventAffinityGain
++        {
++            get
++            {
++                if (lifeRunState?.TrustQuests?.AffinityGains == null) return null;
++                foreach (var gain in lifeRunState.TrustQuests.AffinityGains)
++                    if (gain != null && gain.InteractionIndex < 0 && gain.ActualDelta > 0 && !gain.FeedbackAcknowledged)
++                        return gain;
++                return null;
++            }
++        }
++
++        public AffinityGainReceipt CurrentActivityAffinityGain
++        {
++            get
++            {
++                if (currentScreen != PlanScreen.Results || settlement == null || resultActivitySlot < 0 ||
++                    resultActivitySlot >= settlement.Receipts.Count || plan == null) return null;
++                var receipt = settlement.Receipts[resultActivitySlot];
++                var activity = catalog?.FindCard(receipt.ActivityId);
++                if (activity == null || string.IsNullOrEmpty(activity.OwnerNpcId.Value)) return null;
++                return lifeRunState?.TrustQuests?.FindScheduledAffinityGain(activity.OwnerNpcId.Value,
++                    HalfMonthOffset * plan.SlotCount + receipt.SlotIndex);
++            }
++        }
++
++        public ActivityResultGaugeFrame? CurrentActivityAffinityGauge
++        {
++            get
++            {
++                var gain = CurrentActivityAffinityGain;
++                if (gain == null) return null;
++                int live = lifeRunState.RelationStates.Find(gain.NpcId)?.Familiarity ?? gain.AffinityAfter;
++                return ActivityResultGaugePresentation.At(gain.AffinityBefore, gain.AffinityAfter, live, 100, CurrentResultAnimationProgress);
++            }
++        }
++
++        public ActivityResultGaugeFrame? CurrentActivityFatigueGauge
++        {
++            get
++            {
++                if (currentScreen != PlanScreen.Results || settlement == null || resultActivitySlot < 0 ||
++                    resultActivitySlot >= settlement.Receipts.Count || !settlement.Receipts[resultActivitySlot].HasResources) return null;
++                var change = settlement.Receipts[resultActivitySlot].ResourceChange;
++                return ActivityResultGaugePresentation.At(change.BeforeFatigue, change.AfterFatigue, player.Fatigue,
++                    configuredResources == null ? 100 : configuredResources.FatigueMaximum, CurrentResultAnimationProgress);
++            }
++        }
++
++        private bool AcknowledgeActivityResultAffinity()
++        {
++            var gain = CurrentActivityAffinityGain;
++            if (gain == null || gain.FeedbackAcknowledged) return true;
++            if (IsSaveBlocked || IsGrowthAnimationPlaying) return false;
++            return TrustQuestService.TryAcknowledgeAffinity(lifeRunState, gain.ReceiptId, out _) &&
++                SaveLifeProgress("ACTIVITY_RESULT_AFFINITY_REVIEWED");
++        }
++
++        private void DrawActivityAffinityGauge(Rect area)
++        {
++            var frame = CurrentActivityAffinityGauge;
++            var gain = CurrentActivityAffinityGain;
++            if (!frame.HasValue || gain == null) return;
++            EnsureActivityDayStyles();
++            if (activityAffinityFill == null)
++            {
++                activityAffinityFill = new GUIStyle { border = new RectOffset() };
++                activityAffinityFill.normal.background = MakePresentationTexture(new Color32(242, 106, 141, 255), true, 4);
++            }
++            DrawActivityResultGauge(area, TrustNpcName(gain.NpcId) + " · 친밀도", frame.Value, activityAffinityFill,
++                frame.Value.IsCurrentEndpoint ? "이번 활동 +" + Mathf.Max(0, frame.Value.ShownDelta) : "현재 친밀도를 표시합니다.", "ActivityAffinity");
++        }
++
++        private void DrawActivityFatigueGauge(Rect area)
++        {
++            var frame = CurrentActivityFatigueGauge;
++            if (!frame.HasValue) return;
++            EnsureActivityDayStyles();
++            string status = configuredResources == null ? "" : fatigueLabels[Mathf.Clamp(configuredResources.GetFatigueLevel(frame.Value.CurrentValue), 0, fatigueLabels.Length - 1)];
++            if (frame.Value.IsCurrentEndpoint) status += " · " + Mathf.Max(0, -frame.Value.ShownDelta) + " 감소";
++            else status = "현재 피로를 표시합니다.";
++            DrawActivityResultGauge(area, "피로", frame.Value, activityDayFill, status, "ActivityFatigue");
++        }
++
++        private void DrawActivityResultGauge(Rect area, string heading, ActivityResultGaugeFrame frame, GUIStyle fill, string detail, string caller)
++        {
++            Box(new Rect(area.x, area.y - 4, area.width, 1), activityDayTrack, caller + "Divider");
++            Label(new Rect(area.x, area.y, area.width, 18), heading, ActivityDayText(12, TextAnchor.MiddleLeft, true), caller + "Heading");
++            string value = frame.IsCurrentEndpoint ? frame.BeforeValue + " → " + frame.CurrentValue : frame.CurrentValue.ToString();
++            Label(new Rect(area.x, area.y + 20, area.width, 22), value,
++                ActivityDayText(16, TextAnchor.MiddleLeft, true, true), caller + "Value");
++            var track = new Rect(area.x, area.y + 48, area.width, 8);
++            Box(track, activityDayTrack, caller + "Track");
++            if (frame.Fraction > 0) Box(new Rect(track.x, track.y, track.width * frame.Fraction, track.height), fill, caller + "Fill");
++            Label(new Rect(area.x, area.y + 62, area.width, 18), detail, ActivityDayText(11), caller + "Detail");
++        }
++    }
++}
+--- before/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ResultGauges.cs.meta
++++ after/Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ResultGauges.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: ddf73cc91c9d431793f1c65ff09097ef
+--- before/Assets/_UDT3/Scripts/Runtime/ActivityResultGaugePresentation.cs
++++ after/Assets/_UDT3/Scripts/Runtime/ActivityResultGaugePresentation.cs
+@@ -0,0 +1,35 @@
++using System;
++
++namespace UDT3.Runtime
++{
++    public readonly struct ActivityResultGaugeFrame
++    {
++        public int BeforeValue { get; }
++        public int AfterValue { get; }
++        public int CurrentValue { get; }
++        public int ActualDelta => AfterValue - BeforeValue;
++        public int ShownDelta => IsCurrentEndpoint ? CurrentValue - BeforeValue : 0;
++        public float Fraction { get; }
++        public bool IsCurrentEndpoint { get; }
++        internal ActivityResultGaugeFrame(int before, int after, int current, int maximum, bool endpoint)
++        {
++            BeforeValue = before; AfterValue = after; CurrentValue = current;
++            Fraction = (float)current / maximum; IsCurrentEndpoint = endpoint;
++        }
++    }
++
++    /// <summary>Read-only interpolation over an already applied receipt. Never awards or restores resources.</summary>
++    public static class ActivityResultGaugePresentation
++    {
++        public static ActivityResultGaugeFrame At(int before, int after, int live, int maximum, float progress)
++        {
++            if (maximum <= 0 || before < 0 || before > maximum || after < 0 || after > maximum || live < 0 || live > maximum)
++                throw new ArgumentOutOfRangeException(nameof(maximum));
++            if (float.IsNaN(progress) || float.IsInfinity(progress)) throw new ArgumentOutOfRangeException(nameof(progress));
++            bool endpoint = live == after;
++            double fraction = Math.Max(0, Math.Min(1, progress));
++            int shown = endpoint ? (int)Math.Round(before + (after - before) * fraction) : live;
++            return new ActivityResultGaugeFrame(before, after, shown, maximum, endpoint);
++        }
++    }
++}
+--- before/Assets/_UDT3/Scripts/Runtime/ActivityResultGaugePresentation.cs.meta
++++ after/Assets/_UDT3/Scripts/Runtime/ActivityResultGaugePresentation.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 8ec96023ae84413c89da82329edae658

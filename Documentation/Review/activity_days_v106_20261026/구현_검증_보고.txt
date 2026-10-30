@@ -1,0 +1,65 @@
+활동 일차 진행 연출 v106 — 2026-10-26
+
+적용 범위
+- 개인수련/TRAIN_SELF, 일하기/WORK, 배우기/LEARN의 기존 결과 페이지를 수행 중 화면으로 교체했다.
+- 실제 활동 장소의 계절 배경은 기존 FlowScenePresentation 연결을 사용한다.
+- 달력 한 슬롯의 실제 배정일을 사용한다. 전반은4/4/4/3일, 후반은 월 길이에 따라3~4일이다.
+- 수련/일하기/배우기 N일째와 실제 월·일, 전체 배정기간, 현재 활동이 표시된다.
+- 하루1.1초로 일차가 진행되며, 능력별 XP의 표시량을 점차 올린다.
+- 각 능력치의 정수 표시량을 합산하여 전체 누적XP를 표시한다. 마지막 날은 지급 영수증과 정확히 일치한다.
+- 기존 여행자4방향3프레임 시트를 소형 캐릭터 임시 동작으로 재사용했다. 작업·수업 전용 새 애니메이션을 제작한 것은 아니다.
+- 빠르게 보기로 현재 활동의 연출만 완료한다. 다음 활동은 기존 다음/계속하기 동작으로 진행한다.
+- 진행 중 설명과 완료 후 기존 결과 원고를 같은 수행 화면에서 보여준다.
+- 친밀도 알림은 일차 연출이 끝난 뒤 표시하도록 경계를 조정했다.
+
+지급·저장
+- XP/임금/수업료/기력/피로는 기존 슬롯 정산을1회 적용하고, 일차 연출은 그 영수증을 재생한다.
+- 신규 Current 회차의 수련16/일14/수업40, 기존 Legacy 및 동결 계약은 그대로 유지한다.
+- 실제 경제 규칙이나 생활 슬롯 수를 바꾸지 않았다. 일차 수만큼 보상을 곱하지 않는다.
+- 저장·재방문한 이미 정산된 활동은 완료 상태로 표시한다.
+- 메뉴·가이드·저장 오류로 화면이 가려질 때 일차 시계를 멈춘다.
+- 이후 코어로 능력치가 바뀌었다면 과거 영수증 값으로 되감거나 과거 활동이 그 변화를 일으킨 것처럼 표시하지 않는다.
+- 종료 후 XP100 상한에서 버린 양은 기존 정책을 따른다. 누적 획득 표시는 영수증의 명목 지급량이다.
+- 코어 XP 제안과 친구휴식/공동작업 리더십 제안은 이번 연출 작업에 포함하지 않았다.
+
+검증 결과
+1. Unity ActivityDayPresentationAudit PASS:
+   365일/96개 슬롯 날짜 분할과 기존 CalendarSlotForDay 일치,
+   일차 경계·누적XP 단조증가·정수 잔여량·Current/Legacy·상한100·잘못된 입력 검사.
+2. Unity 현재 피로정책 회귀 PASS:
+   기력100/80/50/20,8경계,현재슬롯저장4/4,이전정책커서5/5,탈진휴식회복,잘못된저장거절.
+3. 실제 QA 플레이어 API/저장 검사5개 PASS:
+   train/work/learn/train_final/legacy_train의 이미 지급된 영수증을 로드했다.
+   연출 재생과 공개 빠르게완료 API 전후 실제 Player/Settlement/저장파일 해시와 영수증 수가 그대로임을 확인했다.
+   이 자료는 해금/온보딩을 포함한 전체 본편 플레이 자료가 아니라 격리된 지급 완료 화면 검사용 자료다.
+4. 릴리스 BuildReport Succeeded / errors0 / warnings0.
+5. 최종8개 변경 파일의 생산/클론 SHA 일치, 릴리스의 QA observer·자동 smoke 클래스 제외 확인.
+
+시각 검수의 한계
+- 테스트용 비활성 창에서 OnGUI 결과 콘텐츠가 재그려지지 않아 스크린샷·실제 버튼·레이아웃의 시각 검수는 완료하지 못했다.
+- 비활성/배치/화면밖 렌더 창을 시도한 자료는 실패 기록이며 시각 검수 통과로 집계하지 않았다.
+- 실제 네이티브 입력으로 수행 화면을 끝까지 플레이했다고 주장하지 않는다.
+- 코드 검토에서1120×630 논리 화면의 날짜/인물/하단패널/3개XP행 위치를 계산 확인했다.
+- 전용 작업·수련 자세가 아닌 기존 소형 이동 프레임을 사용하는 임시 연출이다.
+
+산출물
+- 실행파일:D:/unity/project/UDT3/Builds/UDT3_Demo_RC5_v106/UDT3Demo_RC5.exe
+- release_build_report.json / logic_audit.txt / native_api_results.json
+- final_source_hashes.json / source_sync.json / *.diff / before/
+- WindowsV106Build.cs / WindowsV106Probe.cs / prepare_clone.py / native_api_qa.py
+
+정리
+- 사용자 저장 파일은 읽거나 쓰지 않았다. UDT3_AutomatedAudit/UDT3_FeedbackV106QA의 전용 자동저장만 사용한 뒤 정리했다.
+- 이전 빌드와 사용자 변경은 유지했다.
+- 이 작업에서 시작한 QA 플레이어는 종료했고, 클론 ProjectSettings와 smoke 소스는 작업 전 상태로 복원했다.
+- 임시 빌더/observer는 클론 Assets에서 제거했다. 생산 ProjectSettings는 변경하지 않았다.
+
+실제 변경 파일
+Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.cs
+Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.DialoguePointer.cs
+Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.TrustQuests.cs
+Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.ActivityDays.cs
+Assets/_UDT3/Scripts/Runtime/ActivityDayPresentation.cs
+Assets/_UDT3/Scripts/Editor/ActivityDayPresentationAudit.cs
+Assets/_UDT3/Scripts/UI/ActivityPerformerMedia.cs
+Assets/_UDT3/Resources/ActivityPerformerMedia.asset

@@ -1,0 +1,90 @@
+[
+  {
+    "node": "N_C08_MESSENGER_EXECUTE_T",
+    "url": "https://app.notion.com/p/3f05072731a78146a04bc5e9114f76c6?pvs=204",
+    "fields": {
+      "Immediate Action": "플레이어가 사본 여백을 세 구역으로 나눈다: 읽힌 원문 / 발견 경위 / 확인 못함.",
+      "Execution": "원문 문장 옮김 → 발견 위치 표기 → 잘린 자리와 미확인 항목 표시 → 다음 담당자에게 같은 순서로 인계.",
+      "Response": "수신자는 “여기까지가 읽힌 말이고, 이 뒤는 없는 거군요.”라고 경계를 되짚는다.",
+      "Basic Success": "출처와 불확실성이 섞이지 않은 사본이 다음 확인자에게 전달된다.",
+      "Residue": "같은 형식의 사본 한 장."
+    }
+  },
+  {
+    "node": "N_C08_MESSENGER_EXECUTE_F",
+    "url": "https://app.notion.com/p/3f05072731a78146a04bc5e9114f76c6?pvs=204",
+    "fields": {
+      "Immediate Action": "플레이어가 사본에서 가장 오해하기 쉬운 잘린 자리·봉투 문장·발견 위치를 먼저 표시한다.",
+      "Execution": "확인자가 읽을 순서 번호 → 각 번호 옆 원문/경위/미확인 태그 → 전체 원문 빠짐없이 포함 → 인계.",
+      "Response": "수신자는 “이 순서로 보면 봉투의 말과 본문을 섞지 않겠네요.”라고 사용 방식을 확인한다.",
+      "Basic Success": "A와 동일한 정보 총량과 정확도.",
+      "Guard": "F가 더 배려 깊거나 T가 더 정확한 구조가 아님."
+    }
+  },
+  {
+    "node": "N_C08_ARTISAN_EXECUTE_T",
+    "url": "https://app.notion.com/p/3f05072731a78146a04bc5e9114f76c6?pvs=204",
+    "fields": {
+      "Immediate Action": "플레이어가 찢김·약한 접힘·눌릴 지점을 표시하고 가장 위험한 부분 아래부터 받친다.",
+      "Execution": "찢김 아래 지지 → 약한 접힘 받침 → 봉투 눌림 방지 → 읽기 자세 시험.",
+      "Response": "바룩이 “이제 펼쳐둬도 더 벌어지진 않겠네.”라고 상태를 확인한다.",
+      "Basic Success": "편지와 봉투를 더 손상하지 않고 읽고 보관할 수 있다.",
+      "Residue": "위험 지점 중심의 최소 지지가 남는다."
+    }
+  },
+  {
+    "node": "N_C08_ARTISAN_EXECUTE_F",
+    "url": "https://app.notion.com/p/3f05072731a78146a04bc5e9114f76c6?pvs=204",
+    "fields": {
+      "Immediate Action": "플레이어가 먼저 읽어야 할 글자와 기존 접힌 형태를 함께 확인한다.",
+      "Execution": "글자를 가리지 않는 지지 위치 선택 → 원래 접힘을 억지로 펴지 않음 → 필요한 부분만 받침 → 읽기 자세 시험.",
+      "Response": "바룩이 “글도 가리지 않고, 접힌 흔적도 그대로 남았네.”라고 보존 상태를 확인한다.",
+      "Basic Success": "A와 동일.",
+      "Guard": "F가 ‘원본 존중’, T가 ‘거친 보존’으로 대비되지 않게 둘 다 보존 원칙 충족."
+    }
+  },
+  {
+    "node": "N_C08_BARD_EXECUTE_E",
+    "url": "https://app.notion.com/p/3f05072731a78146a04bc5e9114f76c6?pvs=204",
+    "fields": {
+      "Immediate Action": "플레이어가 확인된 한 장면만 넣은 짧은 한 소절을 먼저 흥얼거린다.",
+      "Execution": "바룩/주변의 원문과 섞이는 부분 없는지 반응 확인 → 표현 한 줄 수정 → 짧은 노래 완성.",
+      "Response": "바룩은 “그건 편지 원문이 아니라 오늘 만든 노래라는 게 분명하네.”라고 경계만 확인한다.",
+      "Basic Success": "편지 경험을 원문과 분리된 새 노래로 남긴다.",
+      "Residue": "‘편지를 읽고 오늘 만든 노래’라고 표시된 별도 종이."
+    }
+  },
+  {
+    "node": "N_C08_BARD_EXECUTE_I",
+    "url": "https://app.notion.com/p/3f05072731a78146a04bc5e9114f76c6?pvs=204",
+    "fields": {
+      "Immediate Action": "플레이어가 원문에서 확인된 장면·말과 모르는 부분을 먼저 별도 메모로 나눈다.",
+      "Execution": "한 장면 중심으로 가사 구조 완성 → 원문과 겹치지 않는지 스스로 대조 → 마지막에 한번 불러 확인.",
+      "Response": "바룩은 완성된 노래를 듣고 원문 경계가 지켜졌는지만 확인한다.",
+      "Basic Success": "A와 동일.",
+      "Guard": "기존 v0.2 T/F 두 가사와 방식은 Historical Style Layer로 보존. 새 실제 가사는 후속 Content Integration에서 Owner Review."
+    }
+  },
+  {
+    "node": "N_C08_PROPHET_EXECUTE_T",
+    "url": "https://app.notion.com/p/3f05072731a78146a04bc5e9114f76c6?pvs=204",
+    "fields": {
+      "Immediate Action": "날짜·수합 목록·보관 표기를 같은 표의 세 열에 놓는다.",
+      "Execution": "서로 직접 맞는 항목 체크 → 충돌/공백 표시 → 확인 가능한 것과 아직 모르는 것 분리.",
+      "Response": "바룩이 “수합된 때와 편지가 쓰인 때는 같은 게 아니지.”라고 범위만 확인한다.",
+      "Basic Success": "확인된 기록 범위와 미확인 시점이 구분된다.",
+      "Residue": "검증표에 확인/공백이 남는다."
+    }
+  },
+  {
+    "node": "N_C08_PROPHET_EXECUTE_F",
+    "url": "https://app.notion.com/p/3f05072731a78146a04bc5e9114f76c6?pvs=204",
+    "fields": {
+      "Immediate Action": "플레이어가 수합 날짜, 편지 본문, 잘린 자리가 서로 같은 시점처럼 읽힐 수 있는 지점을 먼저 표시한다.",
+      "Execution": "오해 가능 항목 1→2 순서로 기록 대조 → 실제로 증명되는 범위 표시 → 남는 미확인 시점 분리.",
+      "Response": "바룩이 “이 기록은 편지를 받은 날이지, 잘린 날을 말하는 건 아니네.”처럼 해석 경계를 확인한다.",
+      "Basic Success": "A와 동일.",
+      "Guard": "F가 감정 추측으로 넘어가지 않는다. 필자·사과 대상·절단자·절단 시점 확정 금지."
+    }
+  }
+]

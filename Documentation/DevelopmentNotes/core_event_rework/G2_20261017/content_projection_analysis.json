@@ -1,0 +1,1447 @@
+{
+  "schemaVersion": "G2.C01_content_projection_audit.v1",
+  "status": "PROJECTION_WRITTEN_AND_SOURCE_CHECKED; runtime_execution_pending",
+  "source": "N:/개인/0게임개발/UDT3/output/core_event_rework/G1_20261017/C01_review_draft.json",
+  "sourceSha256": "3027aabb5553a7b6219b74105df4d9ec68a0a763f88bbc3ba394b6dd99dfd09d",
+  "contentVersion": "C01_REWORK_G1_v1",
+  "ownedFiles": [
+    "Assets/_UDT3/Scripts/Rework/C01ReworkContent.cs",
+    "Tools/CoreC01Rework_20261017/build_content.py",
+    "Assets/_UDT3/Resources/CoreRework/C01_G1.json"
+  ],
+  "runtimeSourceSnapshots": [
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Core/DialoguePresentationLine.cs",
+      "sha256": "ee8a3b22abc19115f2c77bd403536e9eb64b2779ef136a277575b420e4cb2982"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Core/DialoguePresentationBlock.cs",
+      "sha256": "740858250deca9768bce7bb093a38ca84f1ff2ff83975531f560b4dab5108075"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Core/DialoguePresentationVariant.cs",
+      "sha256": "05c8a1fe15e9e14968288fcf32fa295ab96a69dadf17ba696ad8724df134e8b6"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Core/CoreNode.cs",
+      "sha256": "70028338d587d7147662cbb568dbbbdcae68824e5da9356499c02024a4417d8b"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/DialogueSequenceManuscript.cs",
+      "sha256": "f8b3454aecbd17f0ba8fe61e20000d500e5fcfa2fcd052513887fafef05af66b"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/DialogueSequenceIdentity.cs",
+      "sha256": "be92b2296bb3c46afcc29d2632dd3dc01fbc875b0b2f5c1ecfd79ce667be5bd9"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/CorePresentationView.cs",
+      "sha256": "7239d46b7d3d6f5bedcd8a7cd2f73b950eb089771fa92c51e50cded25ed2a9ca"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/CommonDialoguePlayback.cs",
+      "sha256": "3f15ceac23dab37de90de0b60290e6eb4bd96c28f73a49df4461ec72c2baa25e"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/PrologueManuscript.cs",
+      "sha256": "526e85c4ec0634933e27d5c00bbc4281176734e8b33e71cff139627c2dd2d823"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/UI/PrologueScreenView.cs",
+      "sha256": "9c186322bfd3bb5123b5f92d26e72f13f0f3cb62a1195e812162ae3192a37d09"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/DialoguePresentationResolver.cs",
+      "sha256": "e5ff9e0f612b50c6cd7373bee8c7608d84c93fb62d94df9ff8b651a917dde2ee"
+    },
+    {
+      "path": "D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/Runtime/DialogueTextTokenResolver.cs",
+      "sha256": "eecde349c9e7a5ecd02cfb878643f1b3cb1486eab9c4102c14cad0a22c739a25"
+    }
+  ],
+  "compatibility": [
+    {
+      "sourceType": "Beat.mode=narration",
+      "runtimeType": "DialoguePresentationLine displayRole=NARRATION / empty speakerId",
+      "compatible": "yes",
+      "note": "Keep one approved beat per reading. Do not split into continuations or apply narration grouping."
+    },
+    {
+      "sourceType": "Beat.mode=dialogue",
+      "runtimeType": "NPC_DIALOGUE or PLAYER_DIALOGUE with speaker label; [PLAYER_NAME] via DialogueTextTokenResolver",
+      "compatible": "yes_with_explicit_speaker_mapping",
+      "note": "PLAYER stays the token for the authored record; portraits need stable IDs. Korean generic speakers do not grant real NPC identity."
+    },
+    {
+      "sourceType": "Beat.author_direction",
+      "runtimeType": "no corresponding player text field",
+      "compatible": "not_as_dialogue",
+      "note": "Keep it out of display text. Project explicit action/result signals into Beat.visual for the isolated visual host."
+    },
+    {
+      "sourceType": "SceneCueIds",
+      "runtimeType": "CorePresentationView.cs:165/502",
+      "compatible": "insufficient",
+      "note": "Existing handling waits0.8sec and draws two small visual bars. It does not dispatch water/gate/cart/actor actions."
+    },
+    {
+      "sourceType": "responsibility/method choice prompt and buttons",
+      "runtimeType": "ResponsibilityChoiceSet/StyleChoiceSet with PresentationTextResolver and ChoicePopupPresentation",
+      "compatible": "yes_for_buttons",
+      "note": "Existing view primarily retains previous dialogue; project the approved prompt separately to avoid inventing an extra narration confirmation."
+    },
+    {
+      "sourceType": "Basic/Deep automatic performance",
+      "runtimeType": "existing stat-gate UI requires perform/continue choice",
+      "compatible": "requires_new_isolated_flow",
+      "note": "Do not retain the old stat popup or its extra confirmation. Use snapshot abilities to choose same-scope outcome before actual performance."
+    },
+    {
+      "sourceType": "first actual performance evidence",
+      "runtimeType": "CoreEventRunner currently applies AddStyleObservation in SelectStyleOption",
+      "compatible": "requires_new_isolated_session",
+      "note": "Selection alone currently writes style evidence. G1 requires no evidence until the first actual authored performance beat."
+    },
+    {
+      "sourceType": "per-beat authored resources",
+      "runtimeType": "DialogueSequenceManuscript.Find validates sourceText and throws on mismatch; identity includes event/schema/source/variant/line",
+      "compatible": "avoid_reusing_old_keys",
+      "note": "Use the isolated catalog. Reusing old resources or aliases can bring back old wording, continuations, source mismatch exceptions, or old style meaning."
+    },
+    {
+      "sourceType": "blank visual-only unknown-name prefix",
+      "runtimeType": "PrologueManuscript.ValidationError rejects empty page text",
+      "compatible": "skip_not_empty_page",
+      "note": "Only project KNOWN_NOW into namePrefix[]. Do not synthesize filler text for UNKNOWN_NOW."
+    }
+  ],
+  "speakerMap": {
+    "PLAYER": "PLAYER",
+    "가이오": "NPC_COACHMAN",
+    "우리야": "FRIEND_URIYA",
+    "드보라": "FRIEND_DEBORAH",
+    "디모데": "FRIEND_TIMOTHY",
+    "주민": "generic spoken label; no invented NPC identity",
+    "마부": "generic arriving-driver label; not NPC_COACHMAN"
+  },
+  "catalogShape": {
+    "uniqueMainBeats": 58,
+    "mainRoutes": 28,
+    "roleMethodDepthOutcomes": 14,
+    "mainReadingRange": [
+      19,
+      21
+    ],
+    "mainDecisionInputs": 2,
+    "callbacks": 7,
+    "namePrefix": "one known-name greeting; unknown-name branch has no displayed beat",
+    "goldenSource": "source full_scene_routes.player_visible_sequence, compared independently with the shared graph projection"
+  },
+  "sharedExcludedDefinition": {
+    "beatIds": [
+      "END01",
+      "END02",
+      "END03",
+      "H01",
+      "O01",
+      "O02",
+      "O03",
+      "O04",
+      "O05",
+      "O06",
+      "O07",
+      "O08"
+    ],
+    "count": 12,
+    "remainingPerRoute": [
+      7,
+      9
+    ],
+    "note": "Exclude only opening8+handoff1+closing3; setup/method/outcome/name remain so every role,style,depth,name difference is visible."
+  },
+  "routeDeltaTable": [
+    {
+      "routeId": "C01_A_J_BASE_KNOWN",
+      "roleId": "A",
+      "methodId": "A_J",
+      "side": "J",
+      "depth": "BASE",
+      "nameKnownAtStart": true,
+      "roleButton": "막힌 물길을 뚫는다",
+      "methodButton": "풀 순서를 정해 차례로 손본다",
+      "firstPerformanceBeatId": "A_J02",
+      "sharedExcludedBeatIds": [
+        "A_SETUP",
+        "A_J01",
+        "A_J02",
+        "A_J03",
+        "A_BASE01",
+        "A_BASE02",
+        "NAME_K01"
+      ],
+      "methodBeatIds": [
+        "A_J01",
+        "A_J02",
+        "A_J03"
+      ],
+      "outcomeBeatIds": [
+        "A_BASE01",
+        "A_BASE02"
+      ],
+      "nameBeatIds": [
+        "NAME_K01"
+      ],
+      "actualActions": [
+        "CLEAR_LOOSE_TWIGS",
+        "CLEAR_SMALL_STONES",
+        "RESTORE_BASIC_WATER_FLOW",
+        "MARK_REMAINING_HEAVY_BRANCH"
+      ],
+      "callbackId": "CB_C01_A_BASE",
+      "readingUnits": 19,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "75899421a2a37f8376793a99bb3b06826c147da84ce109139ba6badb552032ed"
+    },
+    {
+      "routeId": "C01_A_J_BASE_ASK",
+      "roleId": "A",
+      "methodId": "A_J",
+      "side": "J",
+      "depth": "BASE",
+      "nameKnownAtStart": false,
+      "roleButton": "막힌 물길을 뚫는다",
+      "methodButton": "풀 순서를 정해 차례로 손본다",
+      "firstPerformanceBeatId": "A_J02",
+      "sharedExcludedBeatIds": [
+        "A_SETUP",
+        "A_J01",
+        "A_J02",
+        "A_J03",
+        "A_BASE01",
+        "A_BASE02",
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "methodBeatIds": [
+        "A_J01",
+        "A_J02",
+        "A_J03"
+      ],
+      "outcomeBeatIds": [
+        "A_BASE01",
+        "A_BASE02"
+      ],
+      "nameBeatIds": [
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "actualActions": [
+        "CLEAR_LOOSE_TWIGS",
+        "CLEAR_SMALL_STONES",
+        "RESTORE_BASIC_WATER_FLOW",
+        "MARK_REMAINING_HEAVY_BRANCH"
+      ],
+      "callbackId": "CB_C01_A_BASE",
+      "readingUnits": 21,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "deb224808c7662c39851069e6d32885a6a6dcf8dc95cb29320c2471a9fb7f50f"
+    },
+    {
+      "routeId": "C01_A_J_BASIC_KNOWN",
+      "roleId": "A",
+      "methodId": "A_J",
+      "side": "J",
+      "depth": "BASIC",
+      "nameKnownAtStart": true,
+      "roleButton": "막힌 물길을 뚫는다",
+      "methodButton": "풀 순서를 정해 차례로 손본다",
+      "firstPerformanceBeatId": "A_J02",
+      "sharedExcludedBeatIds": [
+        "A_SETUP",
+        "A_J01",
+        "A_J02",
+        "A_J03",
+        "A_BASIC01",
+        "A_BASIC02",
+        "NAME_K01"
+      ],
+      "methodBeatIds": [
+        "A_J01",
+        "A_J02",
+        "A_J03"
+      ],
+      "outcomeBeatIds": [
+        "A_BASIC01",
+        "A_BASIC02"
+      ],
+      "nameBeatIds": [
+        "NAME_K01"
+      ],
+      "actualActions": [
+        "CLEAR_LOOSE_TWIGS",
+        "CLEAR_SMALL_STONES",
+        "RESTORE_BASIC_WATER_FLOW",
+        "REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT"
+      ],
+      "callbackId": "CB_C01_A_BASIC",
+      "readingUnits": 19,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "d848e09bcfadb15fcd7e0087b30f68070f874c0ae0acc21697afee2fcb485ac7"
+    },
+    {
+      "routeId": "C01_A_J_BASIC_ASK",
+      "roleId": "A",
+      "methodId": "A_J",
+      "side": "J",
+      "depth": "BASIC",
+      "nameKnownAtStart": false,
+      "roleButton": "막힌 물길을 뚫는다",
+      "methodButton": "풀 순서를 정해 차례로 손본다",
+      "firstPerformanceBeatId": "A_J02",
+      "sharedExcludedBeatIds": [
+        "A_SETUP",
+        "A_J01",
+        "A_J02",
+        "A_J03",
+        "A_BASIC01",
+        "A_BASIC02",
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "methodBeatIds": [
+        "A_J01",
+        "A_J02",
+        "A_J03"
+      ],
+      "outcomeBeatIds": [
+        "A_BASIC01",
+        "A_BASIC02"
+      ],
+      "nameBeatIds": [
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "actualActions": [
+        "CLEAR_LOOSE_TWIGS",
+        "CLEAR_SMALL_STONES",
+        "RESTORE_BASIC_WATER_FLOW",
+        "REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT"
+      ],
+      "callbackId": "CB_C01_A_BASIC",
+      "readingUnits": 21,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "0902e5530eb79980e5289df47de75a7c7d91e4f6b292a0441ccbe0fa21a63152"
+    },
+    {
+      "routeId": "C01_A_J_DEEP_KNOWN",
+      "roleId": "A",
+      "methodId": "A_J",
+      "side": "J",
+      "depth": "DEEP",
+      "nameKnownAtStart": true,
+      "roleButton": "막힌 물길을 뚫는다",
+      "methodButton": "풀 순서를 정해 차례로 손본다",
+      "firstPerformanceBeatId": "A_J02",
+      "sharedExcludedBeatIds": [
+        "A_SETUP",
+        "A_J01",
+        "A_J02",
+        "A_J03",
+        "A_DEEP01",
+        "A_DEEP02",
+        "NAME_K01"
+      ],
+      "methodBeatIds": [
+        "A_J01",
+        "A_J02",
+        "A_J03"
+      ],
+      "outcomeBeatIds": [
+        "A_DEEP01",
+        "A_DEEP02"
+      ],
+      "nameBeatIds": [
+        "NAME_K01"
+      ],
+      "actualActions": [
+        "CLEAR_LOOSE_TWIGS",
+        "CLEAR_SMALL_STONES",
+        "RESTORE_BASIC_WATER_FLOW",
+        "REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT",
+        "ALIGN_EXISTING_GATE_PIN_GUIDE",
+        "TEST_ONE_GATE_OPEN_CLOSE"
+      ],
+      "callbackId": "CB_C01_A_DEEP",
+      "readingUnits": 19,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "ed8c9383c99eeffdc1f3b15ceaa76764096474c2aad1226770ffccd8bdb65cbf"
+    },
+    {
+      "routeId": "C01_A_J_DEEP_ASK",
+      "roleId": "A",
+      "methodId": "A_J",
+      "side": "J",
+      "depth": "DEEP",
+      "nameKnownAtStart": false,
+      "roleButton": "막힌 물길을 뚫는다",
+      "methodButton": "풀 순서를 정해 차례로 손본다",
+      "firstPerformanceBeatId": "A_J02",
+      "sharedExcludedBeatIds": [
+        "A_SETUP",
+        "A_J01",
+        "A_J02",
+        "A_J03",
+        "A_DEEP01",
+        "A_DEEP02",
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "methodBeatIds": [
+        "A_J01",
+        "A_J02",
+        "A_J03"
+      ],
+      "outcomeBeatIds": [
+        "A_DEEP01",
+        "A_DEEP02"
+      ],
+      "nameBeatIds": [
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "actualActions": [
+        "CLEAR_LOOSE_TWIGS",
+        "CLEAR_SMALL_STONES",
+        "RESTORE_BASIC_WATER_FLOW",
+        "REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT",
+        "ALIGN_EXISTING_GATE_PIN_GUIDE",
+        "TEST_ONE_GATE_OPEN_CLOSE"
+      ],
+      "callbackId": "CB_C01_A_DEEP",
+      "readingUnits": 21,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "95f192396befc28029b537bc3c957d116a90fe9567f340c8aa3f1bc34a73e9e2"
+    },
+    {
+      "routeId": "C01_A_P_BASE_KNOWN",
+      "roleId": "A",
+      "methodId": "A_P",
+      "side": "P",
+      "depth": "BASE",
+      "nameKnownAtStart": true,
+      "roleButton": "막힌 물길을 뚫는다",
+      "methodButton": "한 곳을 풀고 물을 보며 이어간다",
+      "firstPerformanceBeatId": "A_P02",
+      "sharedExcludedBeatIds": [
+        "A_SETUP",
+        "A_P01",
+        "A_P02",
+        "A_P03",
+        "A_BASE01",
+        "A_BASE02",
+        "NAME_K01"
+      ],
+      "methodBeatIds": [
+        "A_P01",
+        "A_P02",
+        "A_P03"
+      ],
+      "outcomeBeatIds": [
+        "A_BASE01",
+        "A_BASE02"
+      ],
+      "nameBeatIds": [
+        "NAME_K01"
+      ],
+      "actualActions": [
+        "CLEAR_LOOSE_TWIGS",
+        "CLEAR_SMALL_STONES",
+        "RESTORE_BASIC_WATER_FLOW",
+        "MARK_REMAINING_HEAVY_BRANCH"
+      ],
+      "callbackId": "CB_C01_A_BASE",
+      "readingUnits": 19,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "0748f784de38f0e4d62e67854ecdc0df864dba51c75a315f02b0318e1948fadc"
+    },
+    {
+      "routeId": "C01_A_P_BASE_ASK",
+      "roleId": "A",
+      "methodId": "A_P",
+      "side": "P",
+      "depth": "BASE",
+      "nameKnownAtStart": false,
+      "roleButton": "막힌 물길을 뚫는다",
+      "methodButton": "한 곳을 풀고 물을 보며 이어간다",
+      "firstPerformanceBeatId": "A_P02",
+      "sharedExcludedBeatIds": [
+        "A_SETUP",
+        "A_P01",
+        "A_P02",
+        "A_P03",
+        "A_BASE01",
+        "A_BASE02",
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "methodBeatIds": [
+        "A_P01",
+        "A_P02",
+        "A_P03"
+      ],
+      "outcomeBeatIds": [
+        "A_BASE01",
+        "A_BASE02"
+      ],
+      "nameBeatIds": [
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "actualActions": [
+        "CLEAR_LOOSE_TWIGS",
+        "CLEAR_SMALL_STONES",
+        "RESTORE_BASIC_WATER_FLOW",
+        "MARK_REMAINING_HEAVY_BRANCH"
+      ],
+      "callbackId": "CB_C01_A_BASE",
+      "readingUnits": 21,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "7ff44f9133d07adebb9ffe560341ec5d675f8ec505f6bdbc2e0249e169455b22"
+    },
+    {
+      "routeId": "C01_A_P_BASIC_KNOWN",
+      "roleId": "A",
+      "methodId": "A_P",
+      "side": "P",
+      "depth": "BASIC",
+      "nameKnownAtStart": true,
+      "roleButton": "막힌 물길을 뚫는다",
+      "methodButton": "한 곳을 풀고 물을 보며 이어간다",
+      "firstPerformanceBeatId": "A_P02",
+      "sharedExcludedBeatIds": [
+        "A_SETUP",
+        "A_P01",
+        "A_P02",
+        "A_P03",
+        "A_BASIC01",
+        "A_BASIC02",
+        "NAME_K01"
+      ],
+      "methodBeatIds": [
+        "A_P01",
+        "A_P02",
+        "A_P03"
+      ],
+      "outcomeBeatIds": [
+        "A_BASIC01",
+        "A_BASIC02"
+      ],
+      "nameBeatIds": [
+        "NAME_K01"
+      ],
+      "actualActions": [
+        "CLEAR_LOOSE_TWIGS",
+        "CLEAR_SMALL_STONES",
+        "RESTORE_BASIC_WATER_FLOW",
+        "REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT"
+      ],
+      "callbackId": "CB_C01_A_BASIC",
+      "readingUnits": 19,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "b2f9205d1cffa9e7279921414ff9363c87d5c14e73efaf5ba599f2af5b6b14c4"
+    },
+    {
+      "routeId": "C01_A_P_BASIC_ASK",
+      "roleId": "A",
+      "methodId": "A_P",
+      "side": "P",
+      "depth": "BASIC",
+      "nameKnownAtStart": false,
+      "roleButton": "막힌 물길을 뚫는다",
+      "methodButton": "한 곳을 풀고 물을 보며 이어간다",
+      "firstPerformanceBeatId": "A_P02",
+      "sharedExcludedBeatIds": [
+        "A_SETUP",
+        "A_P01",
+        "A_P02",
+        "A_P03",
+        "A_BASIC01",
+        "A_BASIC02",
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "methodBeatIds": [
+        "A_P01",
+        "A_P02",
+        "A_P03"
+      ],
+      "outcomeBeatIds": [
+        "A_BASIC01",
+        "A_BASIC02"
+      ],
+      "nameBeatIds": [
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "actualActions": [
+        "CLEAR_LOOSE_TWIGS",
+        "CLEAR_SMALL_STONES",
+        "RESTORE_BASIC_WATER_FLOW",
+        "REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT"
+      ],
+      "callbackId": "CB_C01_A_BASIC",
+      "readingUnits": 21,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "369a133e9cf379a7a4fe6109bd0f69a68122312bb9ff8bf5862b942374435ff7"
+    },
+    {
+      "routeId": "C01_A_P_DEEP_KNOWN",
+      "roleId": "A",
+      "methodId": "A_P",
+      "side": "P",
+      "depth": "DEEP",
+      "nameKnownAtStart": true,
+      "roleButton": "막힌 물길을 뚫는다",
+      "methodButton": "한 곳을 풀고 물을 보며 이어간다",
+      "firstPerformanceBeatId": "A_P02",
+      "sharedExcludedBeatIds": [
+        "A_SETUP",
+        "A_P01",
+        "A_P02",
+        "A_P03",
+        "A_DEEP01",
+        "A_DEEP02",
+        "NAME_K01"
+      ],
+      "methodBeatIds": [
+        "A_P01",
+        "A_P02",
+        "A_P03"
+      ],
+      "outcomeBeatIds": [
+        "A_DEEP01",
+        "A_DEEP02"
+      ],
+      "nameBeatIds": [
+        "NAME_K01"
+      ],
+      "actualActions": [
+        "CLEAR_LOOSE_TWIGS",
+        "CLEAR_SMALL_STONES",
+        "RESTORE_BASIC_WATER_FLOW",
+        "REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT",
+        "ALIGN_EXISTING_GATE_PIN_GUIDE",
+        "TEST_ONE_GATE_OPEN_CLOSE"
+      ],
+      "callbackId": "CB_C01_A_DEEP",
+      "readingUnits": 19,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "904b079e687ea26b4b35a8f4e1048cc8f96b8e9583503904c02c900a95f7b151"
+    },
+    {
+      "routeId": "C01_A_P_DEEP_ASK",
+      "roleId": "A",
+      "methodId": "A_P",
+      "side": "P",
+      "depth": "DEEP",
+      "nameKnownAtStart": false,
+      "roleButton": "막힌 물길을 뚫는다",
+      "methodButton": "한 곳을 풀고 물을 보며 이어간다",
+      "firstPerformanceBeatId": "A_P02",
+      "sharedExcludedBeatIds": [
+        "A_SETUP",
+        "A_P01",
+        "A_P02",
+        "A_P03",
+        "A_DEEP01",
+        "A_DEEP02",
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "methodBeatIds": [
+        "A_P01",
+        "A_P02",
+        "A_P03"
+      ],
+      "outcomeBeatIds": [
+        "A_DEEP01",
+        "A_DEEP02"
+      ],
+      "nameBeatIds": [
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "actualActions": [
+        "CLEAR_LOOSE_TWIGS",
+        "CLEAR_SMALL_STONES",
+        "RESTORE_BASIC_WATER_FLOW",
+        "REMOVE_HEAVY_BRANCH_WITH_LEVER_SUPPORT",
+        "ALIGN_EXISTING_GATE_PIN_GUIDE",
+        "TEST_ONE_GATE_OPEN_CLOSE"
+      ],
+      "callbackId": "CB_C01_A_DEEP",
+      "readingUnits": 21,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "4b881bb6697e02f9d730696e66d32a5313ccbfe8e184d2b73031e3cabd7d22fc"
+    },
+    {
+      "routeId": "C01_B_J_BASE_KNOWN",
+      "roleId": "B",
+      "methodId": "B_J",
+      "side": "J",
+      "depth": "BASE",
+      "nameKnownAtStart": true,
+      "roleButton": "무너지는 길을 받친다",
+      "methodButton": "받칠 범위를 정해 차례로 놓는다",
+      "firstPerformanceBeatId": "B_J02",
+      "sharedExcludedBeatIds": [
+        "B_SETUP",
+        "B_J01",
+        "B_J02",
+        "B_J03",
+        "B_BASE01",
+        "B_BASE02",
+        "NAME_K01"
+      ],
+      "methodBeatIds": [
+        "B_J01",
+        "B_J02",
+        "B_J03"
+      ],
+      "outcomeBeatIds": [
+        "B_BASE01",
+        "B_BASE02"
+      ],
+      "nameBeatIds": [
+        "NAME_K01"
+      ],
+      "actualActions": [
+        "TEMPORARY_SMALL_SUPPORTS",
+        "MARK_NO_STEP_RANGE",
+        "PRESERVE_INSIDE_FOOT_ROUTE"
+      ],
+      "callbackId": "CB_C01_B_BASE",
+      "readingUnits": 19,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "9270f9651cac282e97df2be02d3ffe7fe6aba80b8c752512f96692fcae01d129"
+    },
+    {
+      "routeId": "C01_B_J_BASE_ASK",
+      "roleId": "B",
+      "methodId": "B_J",
+      "side": "J",
+      "depth": "BASE",
+      "nameKnownAtStart": false,
+      "roleButton": "무너지는 길을 받친다",
+      "methodButton": "받칠 범위를 정해 차례로 놓는다",
+      "firstPerformanceBeatId": "B_J02",
+      "sharedExcludedBeatIds": [
+        "B_SETUP",
+        "B_J01",
+        "B_J02",
+        "B_J03",
+        "B_BASE01",
+        "B_BASE02",
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "methodBeatIds": [
+        "B_J01",
+        "B_J02",
+        "B_J03"
+      ],
+      "outcomeBeatIds": [
+        "B_BASE01",
+        "B_BASE02"
+      ],
+      "nameBeatIds": [
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "actualActions": [
+        "TEMPORARY_SMALL_SUPPORTS",
+        "MARK_NO_STEP_RANGE",
+        "PRESERVE_INSIDE_FOOT_ROUTE"
+      ],
+      "callbackId": "CB_C01_B_BASE",
+      "readingUnits": 21,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "58704e3c1a06bbbd2d4ed8741df8099b38852255a36c5600d3dc9310296dfc4b"
+    },
+    {
+      "routeId": "C01_B_J_BASIC_KNOWN",
+      "roleId": "B",
+      "methodId": "B_J",
+      "side": "J",
+      "depth": "BASIC",
+      "nameKnownAtStart": true,
+      "roleButton": "무너지는 길을 받친다",
+      "methodButton": "받칠 범위를 정해 차례로 놓는다",
+      "firstPerformanceBeatId": "B_J02",
+      "sharedExcludedBeatIds": [
+        "B_SETUP",
+        "B_J01",
+        "B_J02",
+        "B_J03",
+        "B_BASIC01",
+        "B_BASIC02",
+        "NAME_K01"
+      ],
+      "methodBeatIds": [
+        "B_J01",
+        "B_J02",
+        "B_J03"
+      ],
+      "outcomeBeatIds": [
+        "B_BASIC01",
+        "B_BASIC02"
+      ],
+      "nameBeatIds": [
+        "NAME_K01"
+      ],
+      "actualActions": [
+        "TEMPORARY_SMALL_SUPPORTS",
+        "MARK_NO_STEP_RANGE",
+        "PRESERVE_INSIDE_FOOT_ROUTE",
+        "MOVE_LARGE_SUPPORT_STONE_TO_LOCAL_BASE"
+      ],
+      "callbackId": "CB_C01_B_BASIC",
+      "readingUnits": 19,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "525413d6352e2350d5cd0bd79a48712b26764b16787ed2cf65c0f9518a249101"
+    },
+    {
+      "routeId": "C01_B_J_BASIC_ASK",
+      "roleId": "B",
+      "methodId": "B_J",
+      "side": "J",
+      "depth": "BASIC",
+      "nameKnownAtStart": false,
+      "roleButton": "무너지는 길을 받친다",
+      "methodButton": "받칠 범위를 정해 차례로 놓는다",
+      "firstPerformanceBeatId": "B_J02",
+      "sharedExcludedBeatIds": [
+        "B_SETUP",
+        "B_J01",
+        "B_J02",
+        "B_J03",
+        "B_BASIC01",
+        "B_BASIC02",
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "methodBeatIds": [
+        "B_J01",
+        "B_J02",
+        "B_J03"
+      ],
+      "outcomeBeatIds": [
+        "B_BASIC01",
+        "B_BASIC02"
+      ],
+      "nameBeatIds": [
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "actualActions": [
+        "TEMPORARY_SMALL_SUPPORTS",
+        "MARK_NO_STEP_RANGE",
+        "PRESERVE_INSIDE_FOOT_ROUTE",
+        "MOVE_LARGE_SUPPORT_STONE_TO_LOCAL_BASE"
+      ],
+      "callbackId": "CB_C01_B_BASIC",
+      "readingUnits": 21,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "71287092f1c42359174037d93339e31527c80f3fa2028c270e5307bc7229ac29"
+    },
+    {
+      "routeId": "C01_B_P_BASE_KNOWN",
+      "roleId": "B",
+      "methodId": "B_P",
+      "side": "P",
+      "depth": "BASE",
+      "nameKnownAtStart": true,
+      "roleButton": "무너지는 길을 받친다",
+      "methodButton": "한 곳을 받치고 상태를 보며 잇는다",
+      "firstPerformanceBeatId": "B_P02",
+      "sharedExcludedBeatIds": [
+        "B_SETUP",
+        "B_P01",
+        "B_P02",
+        "B_P03",
+        "B_BASE01",
+        "B_BASE02",
+        "NAME_K01"
+      ],
+      "methodBeatIds": [
+        "B_P01",
+        "B_P02",
+        "B_P03"
+      ],
+      "outcomeBeatIds": [
+        "B_BASE01",
+        "B_BASE02"
+      ],
+      "nameBeatIds": [
+        "NAME_K01"
+      ],
+      "actualActions": [
+        "TEMPORARY_SMALL_SUPPORTS",
+        "MARK_NO_STEP_RANGE",
+        "PRESERVE_INSIDE_FOOT_ROUTE"
+      ],
+      "callbackId": "CB_C01_B_BASE",
+      "readingUnits": 19,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "11edf200aa96df600d9794a47c96e887eea99081ce76e534fc16858faecff655"
+    },
+    {
+      "routeId": "C01_B_P_BASE_ASK",
+      "roleId": "B",
+      "methodId": "B_P",
+      "side": "P",
+      "depth": "BASE",
+      "nameKnownAtStart": false,
+      "roleButton": "무너지는 길을 받친다",
+      "methodButton": "한 곳을 받치고 상태를 보며 잇는다",
+      "firstPerformanceBeatId": "B_P02",
+      "sharedExcludedBeatIds": [
+        "B_SETUP",
+        "B_P01",
+        "B_P02",
+        "B_P03",
+        "B_BASE01",
+        "B_BASE02",
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "methodBeatIds": [
+        "B_P01",
+        "B_P02",
+        "B_P03"
+      ],
+      "outcomeBeatIds": [
+        "B_BASE01",
+        "B_BASE02"
+      ],
+      "nameBeatIds": [
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "actualActions": [
+        "TEMPORARY_SMALL_SUPPORTS",
+        "MARK_NO_STEP_RANGE",
+        "PRESERVE_INSIDE_FOOT_ROUTE"
+      ],
+      "callbackId": "CB_C01_B_BASE",
+      "readingUnits": 21,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "01be8087e879bd899771ae743c9ef0d02025553c49c8be67899b7d5834717502"
+    },
+    {
+      "routeId": "C01_B_P_BASIC_KNOWN",
+      "roleId": "B",
+      "methodId": "B_P",
+      "side": "P",
+      "depth": "BASIC",
+      "nameKnownAtStart": true,
+      "roleButton": "무너지는 길을 받친다",
+      "methodButton": "한 곳을 받치고 상태를 보며 잇는다",
+      "firstPerformanceBeatId": "B_P02",
+      "sharedExcludedBeatIds": [
+        "B_SETUP",
+        "B_P01",
+        "B_P02",
+        "B_P03",
+        "B_BASIC01",
+        "B_BASIC02",
+        "NAME_K01"
+      ],
+      "methodBeatIds": [
+        "B_P01",
+        "B_P02",
+        "B_P03"
+      ],
+      "outcomeBeatIds": [
+        "B_BASIC01",
+        "B_BASIC02"
+      ],
+      "nameBeatIds": [
+        "NAME_K01"
+      ],
+      "actualActions": [
+        "TEMPORARY_SMALL_SUPPORTS",
+        "MARK_NO_STEP_RANGE",
+        "PRESERVE_INSIDE_FOOT_ROUTE",
+        "MOVE_LARGE_SUPPORT_STONE_TO_LOCAL_BASE"
+      ],
+      "callbackId": "CB_C01_B_BASIC",
+      "readingUnits": 19,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "610ab05f67b0ddcad5075cd11eead2ff1f5f32743c73027a7733029f57fb1a4c"
+    },
+    {
+      "routeId": "C01_B_P_BASIC_ASK",
+      "roleId": "B",
+      "methodId": "B_P",
+      "side": "P",
+      "depth": "BASIC",
+      "nameKnownAtStart": false,
+      "roleButton": "무너지는 길을 받친다",
+      "methodButton": "한 곳을 받치고 상태를 보며 잇는다",
+      "firstPerformanceBeatId": "B_P02",
+      "sharedExcludedBeatIds": [
+        "B_SETUP",
+        "B_P01",
+        "B_P02",
+        "B_P03",
+        "B_BASIC01",
+        "B_BASIC02",
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "methodBeatIds": [
+        "B_P01",
+        "B_P02",
+        "B_P03"
+      ],
+      "outcomeBeatIds": [
+        "B_BASIC01",
+        "B_BASIC02"
+      ],
+      "nameBeatIds": [
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "actualActions": [
+        "TEMPORARY_SMALL_SUPPORTS",
+        "MARK_NO_STEP_RANGE",
+        "PRESERVE_INSIDE_FOOT_ROUTE",
+        "MOVE_LARGE_SUPPORT_STONE_TO_LOCAL_BASE"
+      ],
+      "callbackId": "CB_C01_B_BASIC",
+      "readingUnits": 21,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "460c85a7d58e128f2da8551a29c120314bd267ea77d9e0e9f8a65aa8bf290a15"
+    },
+    {
+      "routeId": "C01_C_J_BASE_KNOWN",
+      "roleId": "C",
+      "methodId": "C_J",
+      "side": "J",
+      "depth": "BASE",
+      "nameKnownAtStart": true,
+      "roleButton": "필요한 짐을 나눠 보낸다",
+      "methodButton": "보낼 묶음과 순서를 먼저 정한다",
+      "firstPerformanceBeatId": "C_J01",
+      "sharedExcludedBeatIds": [
+        "C_SETUP",
+        "C_J01",
+        "C_J02",
+        "C_J03",
+        "C_BASE01",
+        "C_BASE02",
+        "NAME_K01"
+      ],
+      "methodBeatIds": [
+        "C_J01",
+        "C_J02",
+        "C_J03"
+      ],
+      "outcomeBeatIds": [
+        "C_BASE01",
+        "C_BASE02"
+      ],
+      "nameBeatIds": [
+        "NAME_K01"
+      ],
+      "actualActions": [
+        "DIVIDE_APPROVED_NEEDED_CARGO",
+        "DELIVER_WORK_ROPE_BOARDS",
+        "DELIVER_SEED_LIFE_CARGO_TO_HANDCART"
+      ],
+      "callbackId": "CB_C01_C_BASE",
+      "readingUnits": 19,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "804dc892428d9bd1293f84299d75ae6a3ba6ac501279fe2bd66bb5d9c03ddb73"
+    },
+    {
+      "routeId": "C01_C_J_BASE_ASK",
+      "roleId": "C",
+      "methodId": "C_J",
+      "side": "J",
+      "depth": "BASE",
+      "nameKnownAtStart": false,
+      "roleButton": "필요한 짐을 나눠 보낸다",
+      "methodButton": "보낼 묶음과 순서를 먼저 정한다",
+      "firstPerformanceBeatId": "C_J01",
+      "sharedExcludedBeatIds": [
+        "C_SETUP",
+        "C_J01",
+        "C_J02",
+        "C_J03",
+        "C_BASE01",
+        "C_BASE02",
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "methodBeatIds": [
+        "C_J01",
+        "C_J02",
+        "C_J03"
+      ],
+      "outcomeBeatIds": [
+        "C_BASE01",
+        "C_BASE02"
+      ],
+      "nameBeatIds": [
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "actualActions": [
+        "DIVIDE_APPROVED_NEEDED_CARGO",
+        "DELIVER_WORK_ROPE_BOARDS",
+        "DELIVER_SEED_LIFE_CARGO_TO_HANDCART"
+      ],
+      "callbackId": "CB_C01_C_BASE",
+      "readingUnits": 21,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "1afcedc3d2197ef57a396620d2a8b32f5f760bc3d677d48127ffb281b1272c88"
+    },
+    {
+      "routeId": "C01_C_P_BASE_KNOWN",
+      "roleId": "C",
+      "methodId": "C_P",
+      "side": "P",
+      "depth": "BASE",
+      "nameKnownAtStart": true,
+      "roleButton": "필요한 짐을 나눠 보낸다",
+      "methodButton": "첫 묶음을 보내고 다음 것을 맞춘다",
+      "firstPerformanceBeatId": "C_P01",
+      "sharedExcludedBeatIds": [
+        "C_SETUP",
+        "C_P01",
+        "C_P02",
+        "C_P03",
+        "C_BASE01",
+        "C_BASE02",
+        "NAME_K01"
+      ],
+      "methodBeatIds": [
+        "C_P01",
+        "C_P02",
+        "C_P03"
+      ],
+      "outcomeBeatIds": [
+        "C_BASE01",
+        "C_BASE02"
+      ],
+      "nameBeatIds": [
+        "NAME_K01"
+      ],
+      "actualActions": [
+        "DIVIDE_APPROVED_NEEDED_CARGO",
+        "DELIVER_WORK_ROPE_BOARDS",
+        "DELIVER_SEED_LIFE_CARGO_TO_HANDCART"
+      ],
+      "callbackId": "CB_C01_C_BASE",
+      "readingUnits": 19,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "90fedb9ba7cefbf6a40648c6fb7c74f9b5b7365cf21d355c599dd4a8c30b686e"
+    },
+    {
+      "routeId": "C01_C_P_BASE_ASK",
+      "roleId": "C",
+      "methodId": "C_P",
+      "side": "P",
+      "depth": "BASE",
+      "nameKnownAtStart": false,
+      "roleButton": "필요한 짐을 나눠 보낸다",
+      "methodButton": "첫 묶음을 보내고 다음 것을 맞춘다",
+      "firstPerformanceBeatId": "C_P01",
+      "sharedExcludedBeatIds": [
+        "C_SETUP",
+        "C_P01",
+        "C_P02",
+        "C_P03",
+        "C_BASE01",
+        "C_BASE02",
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "methodBeatIds": [
+        "C_P01",
+        "C_P02",
+        "C_P03"
+      ],
+      "outcomeBeatIds": [
+        "C_BASE01",
+        "C_BASE02"
+      ],
+      "nameBeatIds": [
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "actualActions": [
+        "DIVIDE_APPROVED_NEEDED_CARGO",
+        "DELIVER_WORK_ROPE_BOARDS",
+        "DELIVER_SEED_LIFE_CARGO_TO_HANDCART"
+      ],
+      "callbackId": "CB_C01_C_BASE",
+      "readingUnits": 21,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "aae3349a5c46f70f0a5ed45a32bc112b3b40c6696ab746e4b53c2def6d38e896"
+    },
+    {
+      "routeId": "C01_D_J_BASE_KNOWN",
+      "roleId": "D",
+      "methodId": "D_J",
+      "side": "J",
+      "depth": "BASE",
+      "nameKnownAtStart": true,
+      "roleButton": "들어오는 수레에 길을 알린다",
+      "methodButton": "알릴 순서와 대기 자리를 정한다",
+      "firstPerformanceBeatId": "D_J02",
+      "sharedExcludedBeatIds": [
+        "D_SETUP",
+        "D_J01",
+        "D_J02",
+        "D_J03",
+        "D_BASE01",
+        "D_BASE02",
+        "NAME_K01"
+      ],
+      "methodBeatIds": [
+        "D_J01",
+        "D_J02",
+        "D_J03"
+      ],
+      "outcomeBeatIds": [
+        "D_BASE01",
+        "D_BASE02"
+      ],
+      "nameBeatIds": [
+        "NAME_K01"
+      ],
+      "actualActions": [
+        "DELIVER_CONFIRMED_FOOT_CART_UNKNOWN_FACTS",
+        "GUIDE_CART_WAITING_WITHIN_DRY_RANGE",
+        "CONFIRM_MESSAGE_RELAY"
+      ],
+      "callbackId": "CB_C01_D_BASE",
+      "readingUnits": 19,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "82f7b9b936794aa09998445540b35ee52d14d0c105afc13f3b5688b23b3be779"
+    },
+    {
+      "routeId": "C01_D_J_BASE_ASK",
+      "roleId": "D",
+      "methodId": "D_J",
+      "side": "J",
+      "depth": "BASE",
+      "nameKnownAtStart": false,
+      "roleButton": "들어오는 수레에 길을 알린다",
+      "methodButton": "알릴 순서와 대기 자리를 정한다",
+      "firstPerformanceBeatId": "D_J02",
+      "sharedExcludedBeatIds": [
+        "D_SETUP",
+        "D_J01",
+        "D_J02",
+        "D_J03",
+        "D_BASE01",
+        "D_BASE02",
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "methodBeatIds": [
+        "D_J01",
+        "D_J02",
+        "D_J03"
+      ],
+      "outcomeBeatIds": [
+        "D_BASE01",
+        "D_BASE02"
+      ],
+      "nameBeatIds": [
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "actualActions": [
+        "DELIVER_CONFIRMED_FOOT_CART_UNKNOWN_FACTS",
+        "GUIDE_CART_WAITING_WITHIN_DRY_RANGE",
+        "CONFIRM_MESSAGE_RELAY"
+      ],
+      "callbackId": "CB_C01_D_BASE",
+      "readingUnits": 21,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "d9f98453abe820bf7062dc45ff6a68a793f36d9763400f536bc71b3991e0a186"
+    },
+    {
+      "routeId": "C01_D_P_BASE_KNOWN",
+      "roleId": "D",
+      "methodId": "D_P",
+      "side": "P",
+      "depth": "BASE",
+      "nameKnownAtStart": true,
+      "roleButton": "들어오는 수레에 길을 알린다",
+      "methodButton": "첫 수레를 세우고 자리부터 맞춘다",
+      "firstPerformanceBeatId": "D_P01",
+      "sharedExcludedBeatIds": [
+        "D_SETUP",
+        "D_P01",
+        "D_P02",
+        "D_P03",
+        "D_BASE01",
+        "D_BASE02",
+        "NAME_K01"
+      ],
+      "methodBeatIds": [
+        "D_P01",
+        "D_P02",
+        "D_P03"
+      ],
+      "outcomeBeatIds": [
+        "D_BASE01",
+        "D_BASE02"
+      ],
+      "nameBeatIds": [
+        "NAME_K01"
+      ],
+      "actualActions": [
+        "DELIVER_CONFIRMED_FOOT_CART_UNKNOWN_FACTS",
+        "GUIDE_CART_WAITING_WITHIN_DRY_RANGE",
+        "CONFIRM_MESSAGE_RELAY"
+      ],
+      "callbackId": "CB_C01_D_BASE",
+      "readingUnits": 19,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "9c40b7df9f59041867bdcbf9d0c49fd3bd4d7c966e3603e6357d451b20527874"
+    },
+    {
+      "routeId": "C01_D_P_BASE_ASK",
+      "roleId": "D",
+      "methodId": "D_P",
+      "side": "P",
+      "depth": "BASE",
+      "nameKnownAtStart": false,
+      "roleButton": "들어오는 수레에 길을 알린다",
+      "methodButton": "첫 수레를 세우고 자리부터 맞춘다",
+      "firstPerformanceBeatId": "D_P01",
+      "sharedExcludedBeatIds": [
+        "D_SETUP",
+        "D_P01",
+        "D_P02",
+        "D_P03",
+        "D_BASE01",
+        "D_BASE02",
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "methodBeatIds": [
+        "D_P01",
+        "D_P02",
+        "D_P03"
+      ],
+      "outcomeBeatIds": [
+        "D_BASE01",
+        "D_BASE02"
+      ],
+      "nameBeatIds": [
+        "NAME_A01",
+        "NAME_A02",
+        "NAME_A03"
+      ],
+      "actualActions": [
+        "DELIVER_CONFIRMED_FOOT_CART_UNKNOWN_FACTS",
+        "GUIDE_CART_WAITING_WITHIN_DRY_RANGE",
+        "CONFIRM_MESSAGE_RELAY"
+      ],
+      "callbackId": "CB_C01_D_BASE",
+      "readingUnits": 21,
+      "choiceInputs": 2,
+      "orderedVisibleSnapshotSha256": "e1efa2db00988bdcd68302339b155719b75f9de4aa44b18f10a3d000728babf1"
+    }
+  ],
+  "visualSignals": [
+    "ADAPT_SEQUENCE",
+    "BANK_MARKED",
+    "BRANCH_MARKED",
+    "BRANCH_REMOVED",
+    "CARGO_FIRST_SENT",
+    "CARGO_SENT",
+    "CART_WAITING",
+    "GATE_WORKING",
+    "HELPED_RESIDENT",
+    "PLAN_SEQUENCE",
+    "QUEUE_MARKED",
+    "SECOND_CART_ARRIVED",
+    "SUPPORT_SET",
+    "SUPPORT_STONE",
+    "WATER_FLOW"
+  ],
+  "visualSemantics": [
+    "PLAN_SEQUENCE/ADAPT_SEQUENCE are production-only scene states for ordered planning or first-action-then-adjustment, never visible axis labels.",
+    "O06 uses CART_WAITING and HELPED_RESIDENT for the cart stop and Deborah helping the fallen resident.",
+    "A BASE preserves the marked heavy branch; BASIC removes it; DEEP also shows existing gate operation.",
+    "B BASE has small supports and marked bank; BASIC additionally has the large support stone.",
+    "C method timing distinguishes first delivery and completed delivery.",
+    "D P second arrival is a new flow change, not correcting a failed or unsafe first stop.",
+    "H01 applies only baseline world results to unselected work. It must not append unselected actions to the player contribution ledger.",
+    "Common handoff must not set SUPPORT_STONE, BRANCH_REMOVED, or GATE_WORKING on paths where nobody actually performed that higher skill."
+  ],
+  "reproducibleSourceCheck": "python Tools/CoreC01Rework_20261017/build_content.py --check",
+  "executedChecks": [
+    "28 golden visible sequences exactly equal approved source snapshots",
+    "28 shared-graph compositions exactly equal independent source golden snapshots",
+    "14 responsibility/method/depth groups and2name variants",
+    "7callback links match actual role/depth",
+    "8 exact first-performance beat IDs preserved",
+    "Source SHA256 stored from raw G1 bytes",
+    "Resource regeneration --check matches committed JSON byte-for-byte"
+  ],
+  "runtimeAcceptanceIdeas": [
+    "Drive actual ChooseRole/ChooseMethod/PerformCurrentBeat/Advance for all28 fixtures. Compare observed ordered beatId/mode/speaker/text with independent goldenRoutes; compare role/method prompts and buttons with source too.",
+    "At choice-only checkpoints confirm job/style evidence0; at the exact firstPerformanceBeatId confirm1/1; replay and reload must stay1/1.",
+    "For every outcome compare actualActions and depth with source; changing ability after the method snapshot must not grant a new deep result.",
+    "Audit ability boundaries craft15/16/27/28 and stamina15/16. The craft28 fixture validates rendering only, not normal new-game growth reachability.",
+    "For each7callback test confirmed and fallback, with name known/unknown display state. Check specific-role recall and one-time consumption; unrelated visits must leave callback pending.",
+    "Abort before NAME_A02 completion: name must remain unknown. Complete the actual introduction: name becomes known. Known-name route must not repeat the introduction.",
+    "Reload before first performance, after first performance, after outcome, during introduction, and during callback. Neither contribution nor callback consumption duplicates.",
+    "Record visual signals consumed and visible world state. Assert A BASE retains the branch, A BASIC removes only the branch, A DEEP gate operates, B BASIC adds a stone; generic cue logging alone is not visible performance.",
+    "Use at least two player-name lengths to verify token substitution without altering authored text. On-screen speaker mapping must not turn the generic arriving driver into Gaius."
+  ],
+  "notClaimed": [
+    "Unity compilation or PlayMode success",
+    "Rendered visual behavior",
+    "Normal craft28 reachability",
+    "Production save migration",
+    "Current default demo path replacement"
+  ]
+}

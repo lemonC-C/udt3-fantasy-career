@@ -1,0 +1,1049 @@
+{
+  "date": "2026-10-20",
+  "status": "물품 조달형 신뢰 의뢰 신규 초안 · 7명21건 · Notion 미기록 · Unity 미변경",
+  "user_confirmed": {
+    "directions": {
+      "동": {
+        "themes": [
+          "초장",
+          "숲길",
+          "호수"
+        ],
+        "difficulty": "쉬움",
+        "threat": "낮음"
+      },
+      "남": {
+        "themes": [
+          "초장",
+          "광야",
+          "갈라진 바다"
+        ],
+        "difficulty": "중간",
+        "threat": "중간"
+      },
+      "서": {
+        "themes": [
+          "초장",
+          "숲길",
+          "성벽",
+          "성 광장"
+        ],
+        "difficulty": "중간",
+        "threat": "중간~높음"
+      },
+      "북": {
+        "themes": [
+          "저녁별길",
+          "골고다",
+          "죽음길",
+          "빛의 하늘길"
+        ],
+        "difficulty": "어려움",
+        "threat": "높음"
+      }
+    },
+    "duplicated_themes_allowed": true,
+    "familiarity_thresholds": [
+      30,
+      60,
+      90
+    ],
+    "sequential_completion_required": true,
+    "trust_award": "각 의뢰 실제 물품 전달 완료마다 +1별, 3개 완료 시 3별",
+    "activity": "탐방 지역을 돌아다니며 NPC 필요 물건을 습득·채집·조달하고 이동 중 적과 만나는 흐름",
+    "familiarity": "모든 상호작용 및 장면 참여 NPC 전원 상승. 상승량 미정."
+  },
+  "design_boundaries": [
+    "기존 21개 대화·보고 중심 초안을 물품 조달형으로 전환한 별도 신규 초안이다. 이전 승인 EV1·EV2 전문을 승인 없이 고친 정본으로 취급하지 않는다.",
+    "모든 아이템명·수량·채집 지점·인계함·주문 등은 신규 설계이며, 원문 C-01에는 이 퀘스트 아이템의 확정 목록이 없다.",
+    "지역의 정성 난도·위협을 승률·스탯 문턱·고정 전투 횟수로 환산하지 않는다.",
+    "물건 획득은 특정 적 살해나 전투 승리 드롭에만 묶지 않는다. 구체적인 적 조우·대응·재시도는 공통 탐방 규칙으로 설계한다.",
+    "성 광장 물품은 허락된 조달·견본 인계로만 설정한다. 소유자 불명 물건이나 바닥 쓰레기를 줍는 방식으로 만들지 않는다.",
+    "물품의 최종 사용·품질·가공 판단은 해당 NPC에게 남긴다. 미확인 식물 섭취·필드에서 약효 판단·장비 안전 보증을 플레이어에게 넘기지 않는다.",
+    "세 번째 의뢰를 모든 NPC의 북쪽 강행으로 만들지 않는다. 이 7인 초안은 북쪽 2건(바룩3·로다3), 나머지19건은 동남서이다.",
+    "친밀30/60/90·이전단계완료 외 추가 관계 단계나 낮은 스탯에 따른 영구 봉쇄 조건을 붙이지 않는다.",
+    "문턱 도달로 의뢰가 도착해도 완료는 실제 지정 수량 획득·NPC 인계·수령 확인 후이다.",
+    "탐방에서 획득한 물품이 도중 소실·불일치할 경우의 보관·재탐방·대체 조달 정책은 별도 공통 규칙으로 남긴다.",
+    "북쪽 탐방 가능 범위와 기존 5년 프리퀄의 이후 원정 출발 관계는 세계·탐방 공통 설계에서 정할 사항이다. 이 개별 물품안이 원정 완주나 핵심 진상을 자동 확정하지 않는다."
+  ],
+  "source_urls": {
+    "theme_bible": "https://app.notion.com/p/3bd5072731a7812ca7a9ebb559377f58",
+    "theme_library": "https://app.notion.com/p/3bd5072731a781d2ae53da630fbe5692",
+    "npc_evidence": "output/festival_npc_balance_20261020/npc_sources/npc_evidence_summary.json",
+    "previous_dialogue_quest_draft": "output/trust_quests_20261020/npc_group_b.json"
+  },
+  "npcs": [
+    {
+      "name": "뵈뵈",
+      "character_basis": "작은 몸의 신호와 생활 회복을 살피는 약초사. 타인에게 일을 나눠 맡기고 자신의 과로를 줄이는 방향.",
+      "deep_source": "https://app.notion.com/p/3d85072731a781c7b4d2ecfab4d30b28",
+      "quests": [
+        {
+          "stage": 1,
+          "familiarity_threshold": 30,
+          "previous_quest_required": false,
+          "trust_stars_after_completion": 1,
+          "title": "그림과 같은 잎",
+          "item": {
+            "name": "들박하 잎",
+            "quantity": "6장",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 6,
+            "quantity_unit": "장",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "동",
+            "theme": "초장",
+            "canonical_route": [
+              "초장",
+              "숲길",
+              "호수"
+            ]
+          },
+          "need_reason": "뵈뵈가 일상 약초를 말리는 데 쓸 소량의 견본이 필요하다. 플레이어에게 최종 약효 판단을 맡기지 않고, 자신이 준 그림과 맞는 채집물을 처음 받아보려 한다.",
+          "acquisition_type": "채집",
+          "acquisition_scene": "뵈뵈가 제시한 생김새와 채집 허용 범위를 안내받는다. 초장의 지정한 군락에서 같은 생김새의 잎을 모으며 모르는 식물은 섞지 않는다. 이 군락과 들박하의 분포는 신규 지역 소품 제안이다.",
+          "delivery_completion": "잎 6장을 약초방 작업대에 내려놓는다. 뵈뵈가 종류와 재료 상태를 직접 확인한 뒤 수령한다. 마른 정도·약효는 플레이어가 확정하지 않는다.",
+          "npc_short_reaction": "“응. 내가 부탁한 잎이네. 나머지는 내가 볼게.”",
+          "relationship_meaning": "작은 물품을 정확히 찾아오고, 모르는 재료를 임의로 보태지 않는 사람이라는 첫 신뢰.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ]
+        },
+        {
+          "stage": 2,
+          "familiarity_threshold": 60,
+          "previous_quest_required": true,
+          "trust_stars_after_completion": 2,
+          "title": "잎 사이에 바람이 들게",
+          "item": {
+            "name": "마른 왕골 줄기",
+            "quantity": "8대",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 8,
+            "quantity_unit": "대",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "동",
+            "theme": "호수",
+            "canonical_route": [
+              "초장",
+              "숲길",
+              "호수"
+            ]
+          },
+          "need_reason": "뵈뵈가 약초를 겹치지 않게 놓을 새 받침을 시험하려 한다. 약초 자체 외에 건조 환경을 준비하는 일을 함께 맡길 수 있는 관계가 된다.",
+          "acquisition_type": "채집",
+          "acquisition_scene": "호숫가에서 이미 마른 왕골 줄기를 구분해 모은다. 살아 있는 포기를 뿌리째 뽑지 않고, 뵈뵈가 부탁한 길이와 상태를 비교한다. 식생·구체 채집 지점은 신규 배치 제안이다.",
+          "delivery_completion": "줄기 8대를 가져오면 뵈뵈가 직접 상태를 확인하고 가늘게 나누어 받침 재료로 쓴다. 젖은 재료가 섞였다면 사용할 몫과 재확인할 몫을 NPC가 구분한다.",
+          "npc_short_reaction": "“이제 한 채반에 몰아놓지 않아도 되겠어.”",
+          "relationship_meaning": "한 번의 심부름을 넘어 뵈뵈가 일을 나누어 관리할 환경을 준비하는 사람으로 신뢰가 커진다.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ]
+        },
+        {
+          "stage": 3,
+          "familiarity_threshold": 90,
+          "previous_quest_required": true,
+          "trust_stars_after_completion": 3,
+          "title": "오늘은 나눠 맡겨도 되겠네",
+          "item": {
+            "name": "교체용 약초 건조망",
+            "quantity": "2장",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 2,
+            "quantity_unit": "장",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "서",
+            "theme": "성 광장",
+            "canonical_route": [
+              "초장",
+              "숲길",
+              "성벽",
+              "성 광장"
+            ]
+          },
+          "need_reason": "뵈뵈가 지켜보는 동안에만 약초를 펼칠 수 있던 방식을 바꾸려 한다. 공방과 미리 맞춘 건조망을 가져오면 다른 사람에게 한 구역을 맡기고 자신도 쉴 수 있다.",
+          "acquisition_type": "허락된 공방 조달",
+          "acquisition_scene": "성 광장의 공방 조달처에 뵈뵈의 주문·규격 확인서를 보여준다. 준비된 건조망 두 장과 허락된 인계 내용을 대조해 받는다. 공방·주문·건조망은 이번 신규 조달 설정이며 새 상시 NPC를 확정하지 않는다.",
+          "delivery_completion": "약초방에서 두 장을 펼쳐 뵈뵈가 주문한 크기와 상태인지 확인받는다. 뵈뵈가 하나를 직접 걸고 다른 구역의 펼치는 일을 플레이어에게 맡긴 뒤 잠시 앉는 짧은 장면으로 끝난다.",
+          "npc_short_reaction": "“저쪽은 네가 해줘. 난 잠깐 앉아 있을게.”",
+          "relationship_meaning": "더 희귀한 약을 얻는 보상이 아니라, 뵈뵈가 자신의 일과 휴식을 플레이어에게 나누어 맡길 만큼 가까워진 귀결.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ],
+          "permission_boundary": "약초의 사용 가능 여부·처방·환자 돌봄 판단권을 관계 보상으로 넘기지 않는다."
+        }
+      ]
+    },
+    {
+      "name": "바룩",
+      "character_basis": "기록의 출처와 확인 범위를 보존하는 서기관. 불완전한 자료와 자기 판단을 함께 검토할 사람을 신뢰한다.",
+      "deep_source": "https://app.notion.com/p/3d85072731a781d2b10dfe566f353bce",
+      "quests": [
+        {
+          "stage": 1,
+          "familiarity_threshold": 30,
+          "previous_quest_required": false,
+          "trust_stars_after_completion": 1,
+          "title": "다시 쓸 깃촉",
+          "item": {
+            "name": "온전한 떨어진 큰 깃털",
+            "quantity": "3개",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 3,
+            "quantity_unit": "개",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "동",
+            "theme": "초장",
+            "canonical_route": [
+              "초장",
+              "숲길",
+              "호수"
+            ]
+          },
+          "need_reason": "바룩이 낡은 깃촉을 갈아 쓸 재료가 필요하다. 아직 도구 제작을 맡기지 않고 재료 상태를 보고 고르는 작은 부탁부터 한다.",
+          "acquisition_type": "습득",
+          "acquisition_scene": "초장의 지정 탐방 구간에서 이미 떨어져 있는 깃털을 찾는다. 줄기가 부러지지 않은 것을 골라 별도 주머니에 넣어 돌아온다. 동물 포획이나 둥지 채취를 요구하지 않는다.",
+          "delivery_completion": "깃털 3개를 기록실에 전하고 바룩이 촉으로 다듬어 쓸 재료를 직접 확인한다.",
+          "npc_short_reaction": "“부러진 건 안 섞었네. 이 정도면 충분해.”",
+          "relationship_meaning": "많이 가져오기보다 부탁한 상태를 구분해 인계할 사람이라는 첫 근거.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ]
+        },
+        {
+          "stage": 2,
+          "familiarity_threshold": 60,
+          "previous_quest_required": true,
+          "trust_stars_after_completion": 2,
+          "title": "원문과 사본 사이",
+          "item": {
+            "name": "표기가 없는 제본용 종이",
+            "quantity": "12장",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 12,
+            "quantity_unit": "장",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "서",
+            "theme": "성 광장",
+            "canonical_route": [
+              "초장",
+              "숲길",
+              "성벽",
+              "성 광장"
+            ]
+          },
+          "need_reason": "바룩이 오래된 일상 자료의 사본과 확인 메모를 따로 묶을 종이가 필요하다. 기존 원문을 덮어 쓰지 않고 새 묶음을 만들 준비다.",
+          "acquisition_type": "허락된 공방 조달",
+          "acquisition_scene": "바룩이 미리 조달 조건을 확인한 성 광장 공방에서 제본용 종이 열두 장을 받는다. 빈 종이인지, 묶음 수량이 맞는지 확인하고 구겨지지 않게 운반한다.",
+          "delivery_completion": "기록실에서 빈 종이 12장을 펼쳐 수량과 상태를 대조한다. 바룩은 원문 옆에 새 묶음을 놓고 기록 작업을 준비한다.",
+          "npc_short_reaction": "“이쪽은 원문. 네가 가져온 건 새로 남길 자리야.”",
+          "relationship_meaning": "기록을 고쳐 정답을 만드는 대신 원문과 새 확인 내용을 따로 남길 수 있도록 바룩의 실제 업무를 뒷받침한다.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ]
+        },
+        {
+          "stage": 3,
+          "familiarity_threshold": 90,
+          "previous_quest_required": true,
+          "trust_stars_after_completion": 3,
+          "title": "아직 모르는 빛",
+          "item": {
+            "name": "얇고 투명한 운모 조각",
+            "quantity": "3개",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 3,
+            "quantity_unit": "개",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "북",
+            "theme": "저녁별길",
+            "canonical_route": [
+              "저녁별길",
+              "골고다",
+              "죽음길",
+              "빛의 하늘길"
+            ]
+          },
+          "need_reason": "바룩이 빛의 방향에 따라 오래된 먹색이 다르게 보이는 현상을 비교할 받침 견본을 원한다. 운모가 정답을 밝혀주는 도구가 아니라 재료를 직접 시험해보려는 부탁이다.",
+          "acquisition_type": "광물 견본 습득",
+          "acquisition_scene": "저녁별길의 바람을 피한 바위턱에 노출된 운모 견본을 모은다는 신규 배치안이다. 이미 떨어져 있는 얇은 조각 세 개를 종이 사이에 끼워 가져온다. 바위턱·운모 분포는 원문 확정 지형이 아니라 신규 환경 소품이다.",
+          "delivery_completion": "바룩이 조각을 직접 받아 일반 생활 기록지 위에서 빛을 비교한다. 어떤 차이를 확인할 수 있는지는 그가 실험하며, 아직 모르는 부분을 그대로 남기는 반응으로 끝난다.",
+          "npc_short_reaction": "“이걸로 다 보이진 않겠지. 그래도 같이 확인해볼 수는 있겠네.”",
+          "relationship_meaning": "플레이어에게 완벽한 증거만 요구하는 관계를 넘어, 아직 답을 모르는 실험과 자신의 불확실성도 나눌 수 있는 가까운 관계.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ],
+          "special_theme_boundary": "광물의 초자연적 효능·숨은 글 복원 성능은 확정하지 않는다. C08·C14 또는 핵심 원정 기록·지워진 이름의 비밀에 사용하지 않는다."
+        }
+      ]
+    },
+    {
+      "name": "루디아",
+      "character_basis": "필요한 사람과 남는 물건을 잇는 상인. 확정된 수요와 자신의 기대를 구분하고 규모를 조정하는 방향으로 성장한다.",
+      "deep_source": "https://app.notion.com/p/3d85072731a78190a5f8c7700281f311",
+      "quests": [
+        {
+          "stage": 1,
+          "familiarity_threshold": 30,
+          "previous_quest_required": false,
+          "trust_stars_after_completion": 1,
+          "title": "묶음부터 작게",
+          "item": {
+            "name": "물건 포장용 마른 덩굴줄기",
+            "quantity": "5가닥",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 5,
+            "quantity_unit": "가닥",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "동",
+            "theme": "숲길",
+            "canonical_route": [
+              "초장",
+              "숲길",
+              "호수"
+            ]
+          },
+          "need_reason": "루디아가 크기가 다른 작은 생활품을 낱개로 포장해 보여주려 한다. 한꺼번에 큰 묶음으로만 팔던 방식을 작게 시험할 끈 재료가 필요하다.",
+          "acquisition_type": "채집",
+          "acquisition_scene": "숲길의 바닥에 떨어진 질긴 덩굴줄기 중 마른 다섯 가닥을 모은다. 길게 이어진 생덩굴을 끊거나 다른 사람의 장비 끈을 가져오는 활동은 아니다.",
+          "delivery_completion": "장터에서 줄기 5가닥을 건넨다. 루디아가 매듭과 물건 묶기에 쓸 수 있는 상태를 확인한다. 실제 판매 성공은 의뢰 완료와 구분한다.",
+          "npc_short_reaction": "“다섯 묶음이면 돼. 먼저 이만큼만 보여보자.”",
+          "relationship_meaning": "막연히 많이 준비하는 대신 확인한 작은 시도에 필요한 것을 구해오는 첫 동료가 된다.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ]
+        },
+        {
+          "stage": 2,
+          "familiarity_threshold": 60,
+          "previous_quest_required": true,
+          "trust_stars_after_completion": 2,
+          "title": "팔기 전에 먼저 보고",
+          "item": {
+            "name": "거래 견본용 굵은 소금 결정",
+            "quantity": "5덩이",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 5,
+            "quantity_unit": "덩이",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "남",
+            "theme": "갈라진 바다",
+            "canonical_route": [
+              "초장",
+              "광야",
+              "갈라진 바다"
+            ]
+          },
+          "need_reason": "루디아가 새 거래를 약속하기 전에 산지 재료의 상태를 직접 비교하고 싶어 한다. 가져온 견본만으로 식품 품질이나 납품 물량을 보증하지 않는다.",
+          "acquisition_type": "광물 견본 채집",
+          "acquisition_scene": "갈라진 바다 통로의 허용된 소금 결정 채집 지점에서 비교 견본 다섯 덩이를 모은다는 신규 배치안이다. 물의 벽이나 산호를 채집 대상으로 바꾸지 않는다.",
+          "delivery_completion": "루디아에게 견본 5덩이를 전달한다. 루디아가 크기·오염·보관 상태와 추가로 확인할 조건을 분리해 적고 견본 수령을 확인한다.",
+          "npc_short_reaction": "“물건은 왔고, 주문은 아직이야. 이제 보고 물어볼 수 있겠네.”",
+          "relationship_meaning": "기회를 과장해 가져오는 대신 실제 물건을 확인한 다음 약속하도록 함께 판을 읽는 관계가 된다.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ],
+          "material_boundary": "식용 가능 여부·정제 효율·매출·공급량은 이 의뢰가 확정하지 않는다."
+        },
+        {
+          "stage": 3,
+          "familiarity_threshold": 90,
+          "previous_quest_required": true,
+          "trust_stars_after_completion": 3,
+          "title": "세 개면 열 수 있어",
+          "item": {
+            "name": "생활용 그릇 견본",
+            "quantity": "3개",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 3,
+            "quantity_unit": "개",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "서",
+            "theme": "성 광장",
+            "canonical_route": [
+              "초장",
+              "숲길",
+              "성벽",
+              "성 광장"
+            ]
+          },
+          "need_reason": "루디아가 큰 물량을 들이기 전에 마을 사람들이 실제 크기를 보고 고르게 할 작은 견본 장터를 준비한다. 확정하지 않은 주문을 먼저 쌓지 않으려는 선택이다.",
+          "acquisition_type": "허락된 공방 견본 조달",
+          "acquisition_scene": "성 광장 공방이 견본 제공을 허락한 서로 다른 크기의 생활 그릇 세 개를 받는다. 견본의 소유·반환 또는 정식 인계 조건을 확인해 운반한다.",
+          "delivery_completion": "루디아와 그릇 3개의 상태·견본 표시·인계 조건을 확인한다. 작은 진열대에 세 개만 놓고, 실제 주문은 별도 받기로 하며 마친다.",
+          "npc_short_reaction": "“이번엔 수레부터 채우진 않을게. 네가 가져온 셋으로 먼저 보자.”",
+          "relationship_meaning": "중요한 물건을 맡기는 데서 나아가 루디아가 자기 과확장을 줄이고 플레이어의 확인 과정을 믿는 관계 귀결.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ],
+          "property_boundary": "견본 대여라면 반환 의무는 별도로 기록하며, 실제 반환 전 완료로 기록하지 않는다. 견본 수령이라는 이번 계약과 향후 반환을 혼동하지 않는다."
+        }
+      ]
+    },
+    {
+      "name": "마르다",
+      "character_basis": "생활의 자리와 환대를 마련하는 여관주인. 상대가 원하지 않는 참여를 강요하지 않고 혼자 쉴 권리도 지킨다.",
+      "deep_source": "https://app.notion.com/p/3d85072731a781419988da7b605e965f",
+      "quests": [
+        {
+          "stage": 1,
+          "familiarity_threshold": 30,
+          "previous_quest_required": false,
+          "trust_stars_after_completion": 1,
+          "title": "작은 접시 한 몫",
+          "item": {
+            "name": "산딸기",
+            "quantity": "작은 바구니 1개 분량",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 1,
+            "quantity_unit": "작은 바구니 분량",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "동",
+            "theme": "숲길",
+            "canonical_route": [
+              "초장",
+              "숲길",
+              "호수"
+            ]
+          },
+          "need_reason": "마르다가 저녁 손님에게 선택해서 곁들일 작은 접시를 준비하려 한다. 많은 양을 억지로 따기보다 오늘 쓸 몫만 부탁한다.",
+          "acquisition_type": "채집",
+          "acquisition_scene": "마르다가 안내한 열매 생김새와 기준을 확인하고 숲길의 허용된 군락에서 바구니 한 몫을 모은다. 다른 열매는 섞지 않는다. 군락과 오늘 수확 상태는 신규 탐방 소품 제안이다.",
+          "delivery_completion": "여관 준비대에서 바구니 한 개를 건넨다. 마르다가 재료를 확인하고 손질하며, 원하는 사람에게만 곁들이겠다고 말한다.",
+          "npc_short_reaction": "“오늘 쓸 만큼 왔네. 안 드시는 분은 빼드리면 되고.”",
+          "relationship_meaning": "상대에게 더 많이 주려는 선의보다 실제 필요한 몫을 정확히 준비해주는 첫 신뢰.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ]
+        },
+        {
+          "stage": 2,
+          "familiarity_threshold": 60,
+          "previous_quest_required": true,
+          "trust_stars_after_completion": 2,
+          "title": "손님보다 먼저 돌아올 짐",
+          "item": {
+            "name": "마르다가 회수를 부탁받은 손님 짐",
+            "quantity": "봉인된 꾸러미 1개",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 1,
+            "quantity_unit": "봉인 꾸러미",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "서",
+            "theme": "성벽",
+            "canonical_route": [
+              "초장",
+              "숲길",
+              "성벽",
+              "성 광장"
+            ]
+          },
+          "need_reason": "예약 손님의 짐 한 꾸러미가 성벽 통로의 허용 보관 장소에 남았다. 마르다는 손님이 도착했을 때 사정을 반복해 설명하지 않아도 되도록 허락받은 회수를 맡긴다.",
+          "acquisition_type": "허락받은 분실물 회수",
+          "acquisition_scene": "손님의 회수 동의와 보관 위치·인수 표식을 확인하고 성벽 구간의 지정 인계 상자에서 봉인 꾸러미를 찾는다. 상자·표식·분실 경위는 이번 의뢰의 신규 소품 설정이다.",
+          "delivery_completion": "여관에서 마르다가 표식과 봉인을 확인한 뒤 손님에게 실제 전달한다. 플레이어는 내용물을 열어보지 않는다.",
+          "npc_short_reaction": "“이제 짐부터 찾으러 다니실 필요는 없겠네. 고마워.”",
+          "relationship_meaning": "기본 재료를 준비하는 사람에서 손님의 사적 물건과 약속을 맡겨도 되는 사람으로 신뢰가 커진다.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ],
+          "property_boundary": "공개 전시품이나 남의 짐을 무단으로 가져오지 않는다. 내용물은 비밀 서사 단서로 사용하지 않는다."
+        },
+        {
+          "stage": 3,
+          "familiarity_threshold": 90,
+          "previous_quest_required": true,
+          "trust_stars_after_completion": 3,
+          "title": "식탁 밖에도 한 자리",
+          "item": {
+            "name": "뚜껑이 있는 작은 식기",
+            "quantity": "3세트",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 3,
+            "quantity_unit": "세트",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "서",
+            "theme": "성 광장",
+            "canonical_route": [
+              "초장",
+              "숲길",
+              "성벽",
+              "성 광장"
+            ]
+          },
+          "need_reason": "마르다가 공동식탁에 앉지 않고 방이나 조용한 자리에서 먹고 싶은 손님도 같은 음식을 편히 받을 수 있도록 별도 식기를 마련한다.",
+          "acquisition_type": "허락된 공방 조달",
+          "acquisition_scene": "성 광장 공방에서 마르다의 주문대로 마련한 식기 세 세트를 받는다. 그릇과 뚜껑이 맞는지, 실제 조달 수량이 맞는지 대조해 가져온다.",
+          "delivery_completion": "여관에서 마르다가 식기 3세트를 확인하고 실제 음식을 한 세트에 담아 조용한 자리로 가져갈 준비를 한다. 식사할 장소는 손님이 고른다.",
+          "npc_short_reaction": "“같이 앉지 않아도 제대로 한 끼 드릴 수 있겠네.”",
+          "relationship_meaning": "여관 일을 돕는 관계에서 마르다가 자기 환대 방식까지 함께 바꾸고, 손님의 선택을 존중할 동료로 받아들인다.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ],
+          "service_boundary": "혼자 먹는 사람에게 음식·서비스가 뒤처지지 않으며, 특별 사연이나 외로움을 자동 부여하지 않는다."
+        }
+      ]
+    },
+    {
+      "name": "다비다",
+      "character_basis": "사용자의 움직임과 취향을 살리는 재봉사. 허락 범위를 지키고, 이미 한 약속을 밀어내지 않는 작업 방식을 익힌다.",
+      "deep_source": "https://app.notion.com/p/3d85072731a781d384b8d239f11d7c7b",
+      "quests": [
+        {
+          "stage": 1,
+          "familiarity_threshold": 30,
+          "previous_quest_required": false,
+          "trust_stars_after_completion": 1,
+          "title": "먼저 시험할 한 묶음",
+          "item": {
+            "name": "질긴 덩굴 껍질 섬유",
+            "quantity": "3묶음",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 3,
+            "quantity_unit": "묶음",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "동",
+            "theme": "숲길",
+            "canonical_route": [
+              "초장",
+              "숲길",
+              "호수"
+            ]
+          },
+          "need_reason": "다비다가 자루를 임시로 묶을 끈 재료를 작은 견본으로 시험하려 한다. 남의 물건에 바로 달아보지 않고 자기 연습 재료부터 확인할 생각이다.",
+          "acquisition_type": "채집",
+          "acquisition_scene": "숲길에서 이미 떨어진 덩굴 조각의 껍질 섬유를 모으는 신규 채집안이다. 다비다가 보여준 재료와 맞는 것을 세 묶음으로 나눠 가져온다.",
+          "delivery_completion": "다비다가 섬유 3묶음을 받아 자기 연습 자루에서만 꼬임과 묶임을 시험한다. 손님 물품의 품질·내구 보증은 별개로 남긴다.",
+          "npc_short_reaction": "“좋아. 남의 자루에 달기 전에 이걸로 해보자.”",
+          "relationship_meaning": "빠르게 고치겠다고 앞서가기보다 작은 시험부터 할 수 있도록 도와주는 첫 신뢰.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ],
+          "material_boundary": "섬유의 실제 강도·제작 결과·영구 장비 효과는 미정이다."
+        },
+        {
+          "stage": 2,
+          "familiarity_threshold": 60,
+          "previous_quest_required": true,
+          "trust_stars_after_completion": 2,
+          "title": "고를 수 있게 놓아둘 것",
+          "item": {
+            "name": "단추 견본으로 쓸 빈 조개껍데기",
+            "quantity": "4개",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 4,
+            "quantity_unit": "개",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "남",
+            "theme": "갈라진 바다",
+            "canonical_route": [
+              "초장",
+              "광야",
+              "갈라진 바다"
+            ]
+          },
+          "need_reason": "다비다가 수선 손님에게 장식을 무조건 바꾸자고 권하는 대신 서로 다른 모양의 단추 견본을 보여주려 한다. 재료만 받아 가공과 선택은 자신과 사용자에게 남긴다.",
+          "acquisition_type": "습득",
+          "acquisition_scene": "갈라진 바다의 허용된 마른 통로에 남은 작고 온전한 빈 껍데기 네 개를 모은다는 신규 배치안이다. 살아 있는 조개·산호를 떼지 않는다.",
+          "delivery_completion": "다비다가 4개를 받아 가공 가능한 상태를 확인하고 견본판 위에만 놓는다. 사용자가 실제로 무엇을 고를지는 나중에 묻는다.",
+          "npc_short_reaction": "“네 개 다 다르네. 내가 하나로 정하지 않아도 되겠어.”",
+          "relationship_meaning": "물건을 채워오는 단계를 넘어 다비다가 사용자 취향을 대신 정하지 않도록 선택의 재료를 마련하는 관계가 된다.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ]
+        },
+        {
+          "stage": 3,
+          "familiarity_threshold": 90,
+          "previous_quest_required": true,
+          "trust_stars_after_completion": 3,
+          "title": "이미 약속한 만큼",
+          "item": {
+            "name": "예약 수선용 천",
+            "quantity": "2필",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 2,
+            "quantity_unit": "필",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "서",
+            "theme": "성 광장",
+            "canonical_route": [
+              "초장",
+              "숲길",
+              "성벽",
+              "성 광장"
+            ]
+          },
+          "need_reason": "다비다가 이미 받아둔 두 수선 약속에 필요한 천을 미리 확보했다. 새로운 주문을 더 받기 전에 기존 약속을 지키는 물량만 정확히 가져오려 한다.",
+          "acquisition_type": "허락된 공방 조달",
+          "acquisition_scene": "성 광장 공방의 허락된 조달처에서 다비다가 지정한 두 필의 표식·재질 견본을 맞춰 받는다. 더 좋은 천을 이유로 임의 교환하거나 추가 구매하지 않는다.",
+          "delivery_completion": "작업장에서 천 2필과 주문 표식을 대조한다. 다비다가 각각 기존 수선에 배정하고 오늘은 새 약속을 더 얹지 않는 짧은 장면으로 끝난다.",
+          "npc_short_reaction": "“오늘은 이 둘부터 끝낼게. 더 빨리 하겠단 말은 안 하고.”",
+          "relationship_meaning": "중요한 물량을 맡길 수 있는 관계를 넘어, 다비다가 플레이어와 이미 한 약속·자기 작업 한계를 함께 지킬 만큼 가까워진다.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ],
+          "identity_boundary": "다비다는 재봉사이며 가죽공방 전문 NPC로 바꾸지 않는다."
+        }
+      ]
+    },
+    {
+      "name": "에단",
+      "character_basis": "필요한 만큼 관찰하고 함께 돌아오는 사냥꾼. 혼자 해결하려는 습관에서 다른 사람의 시야와 도움을 받아들이는 방향.",
+      "deep_source": "https://app.notion.com/p/3d85072731a7816e9706e7725d404ba8",
+      "quests": [
+        {
+          "stage": 1,
+          "familiarity_threshold": 30,
+          "previous_quest_required": false,
+          "trust_stars_after_completion": 1,
+          "title": "곧은 것 여섯",
+          "item": {
+            "name": "화살대 연습용 곧은 마른 가지",
+            "quantity": "6개",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 6,
+            "quantity_unit": "개",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "동",
+            "theme": "숲길",
+            "canonical_route": [
+              "초장",
+              "숲길",
+              "호수"
+            ]
+          },
+          "need_reason": "에단이 기본 손질 연습에 쓸 가지 견본이 필요하다. 완성 무기를 만들라는 부탁이 아니라 자기가 볼 재료를 고르는 작은 일이다.",
+          "acquisition_type": "습득",
+          "acquisition_scene": "숲길에 이미 떨어진 가지에서 에단이 보여준 굵기와 상태에 맞는 여섯 개를 고른다. 살아 있는 나무를 자르거나 다른 사람의 화살을 가져오는 활동은 아니다.",
+          "delivery_completion": "에단에게 가지 6개를 건넨다. 에단이 휨과 갈라짐을 직접 살피고 연습에 쓸 몫을 확인한다.",
+          "npc_short_reaction": "“곧네. 됐어.”",
+          "relationship_meaning": "자기 설명을 듣고 재료를 구분해 다시 돌아오는 사람이라는 첫 신뢰.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ],
+          "voice_policy": "에단은 기존 v0.6의 한 단어·짧은 구절 중심 반응을 유지한다."
+        },
+        {
+          "stage": 2,
+          "familiarity_threshold": 60,
+          "previous_quest_required": true,
+          "trust_stars_after_completion": 2,
+          "title": "돌아올 불씨",
+          "item": {
+            "name": "부싯돌 견본",
+            "quantity": "3개",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 3,
+            "quantity_unit": "개",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "남",
+            "theme": "광야",
+            "canonical_route": [
+              "초장",
+              "광야",
+              "갈라진 바다"
+            ]
+          },
+          "need_reason": "에단이 외곽 동행에 가져갈 예비 불씨 도구를 준비하려 한다. 플레이어가 오래 머물며 더 좋은 것을 찾기보다 정한 견본을 가져오고 돌아오는지가 중요하다.",
+          "acquisition_type": "광물 견본 채집",
+          "acquisition_scene": "광야의 허용된 돌밭에서 에단이 보여준 특징의 견본 세 개를 모은다. 반짝이는 다른 돌을 대신 가져오거나 채집 범위를 임의로 넓히지 않는다. 돌밭·분포는 신규 배치안이다.",
+          "delivery_completion": "마을에서 에단이 돌 3개를 직접 확인하고 도구 재료로 쓸 상태인지 판단한다. 필드에서 플레이어가 불을 피워 성능을 입증하는 절차는 넣지 않는다.",
+          "npc_short_reaction": "“세 개. 왔네.”",
+          "relationship_meaning": "더 많이 발견하는 능력보다 준비한 범위를 지키고 귀환할 사람으로 신뢰가 깊어진다.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ]
+        },
+        {
+          "stage": 3,
+          "familiarity_threshold": 90,
+          "previous_quest_required": true,
+          "trust_stars_after_completion": 3,
+          "title": "혼자 챙기지 않아도",
+          "item": {
+            "name": "미리 주문한 여분 활줄",
+            "quantity": "2개",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 2,
+            "quantity_unit": "개",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "서",
+            "theme": "성 광장",
+            "canonical_route": [
+              "초장",
+              "숲길",
+              "성벽",
+              "성 광장"
+            ]
+          },
+          "need_reason": "에단이 다음 동행의 예비 장비를 혼자 챙기려다 플레이어에게 조달을 맡긴다. 지금 사용하는 활줄을 끝까지 버티게 만드는 대신 필요한 예비를 미리 준비하려 한다.",
+          "acquisition_type": "허락된 장비 조달",
+          "acquisition_scene": "성 광장의 허락된 장비 조달처에서 에단의 규격 표식과 맞는 활줄 두 개를 받는다. 성능·품질은 조달처와 에단이 확인하며 플레이어가 임의로 다른 활줄을 고르지 않는다.",
+          "delivery_completion": "에단에게 활줄 2개를 건네면 그가 직접 확인해 예비 장비 주머니에 넣는다. 다음 출발은 별도 수락이며 오늘 자동 동행은 시작하지 않는다.",
+          "npc_short_reaction": "“네가 챙겼네. 고맙다.”",
+          "relationship_meaning": "혼자 확인하고 준비해야 마음이 놓이던 에단이 자기 귀환 준비의 한 부분을 다른 사람에게 믿고 맡기는 관계 귀결.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ],
+          "combat_boundary": "새 활·공격력·전투 보너스를 지급한다고 확정하지 않는다. 낚시 대회 우승을 선행 조건으로 붙이지 않는다."
+        }
+      ]
+    },
+    {
+      "name": "로다",
+      "character_basis": "공동의 순간을 남기는 악사. 남의 이야기와 참여를 강요하지 않고 공연의 끝·쉼·약속을 존중하는 방향.",
+      "deep_source": "https://app.notion.com/p/3d85072731a781f4a75ef5f7c9b73d9a",
+      "quests": [
+        {
+          "stage": 1,
+          "familiarity_threshold": 30,
+          "previous_quest_required": false,
+          "trust_stars_after_completion": 1,
+          "title": "흔들어볼 작은 소리",
+          "item": {
+            "name": "마른 단단한 열매껍질",
+            "quantity": "8개",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 8,
+            "quantity_unit": "개",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "동",
+            "theme": "숲길",
+            "canonical_route": [
+              "초장",
+              "숲길",
+              "호수"
+            ]
+          },
+          "need_reason": "로다가 사람들에게 따라 부르라고 요구하지 않고 손으로 작은 박자를 내볼 수 있는 연습 악기를 만들려 한다. 우선 자기 시험용 껍질 한 줌만 필요하다.",
+          "acquisition_type": "습득",
+          "acquisition_scene": "숲길에서 이미 속이 비고 마른 열매껍질을 모은다는 신규 채집안이다. 로다가 보여준 견본과 맞는 여덟 개를 별도 주머니에 넣는다.",
+          "delivery_completion": "로다가 껍질 8개를 직접 받아 시험용 통에 넣어 흔들어본다. 악기 완성도와 관객 반응 수치는 새로 확정하지 않는다.",
+          "npc_short_reaction": "“이 소리 좋다. 먼저 나 혼자 흔들어봐야겠네.”",
+          "relationship_meaning": "공연의 관객만이 아니라 준비 과정을 함께 맡길 첫 동료가 된다.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ]
+        },
+        {
+          "stage": 2,
+          "familiarity_threshold": 60,
+          "previous_quest_required": true,
+          "trust_stars_after_completion": 2,
+          "title": "작게 울려도 들리는 것",
+          "item": {
+            "name": "작고 온전한 빈 조개껍데기",
+            "quantity": "6개",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 6,
+            "quantity_unit": "개",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "남",
+            "theme": "갈라진 바다",
+            "canonical_route": [
+              "초장",
+              "광야",
+              "갈라진 바다"
+            ]
+          },
+          "need_reason": "로다가 큰 합창 대신 작은 소리로 들을 수 있는 타악 소품을 시험하려 한다. 어떤 이야기를 붙일지보다 실제 소리의 크기를 먼저 살피려는 부탁이다.",
+          "acquisition_type": "습득",
+          "acquisition_scene": "갈라진 바다 통로의 허용된 마른 자리에 남은 빈 껍데기 여섯 개를 모은다는 신규 배치안이다. 살아 있는 조개나 산호를 훼손하지 않는다.",
+          "delivery_completion": "로다가 6개를 받아 서로 부딪치는 소리를 작게 시험한다. 참여를 원하는 사람만 나중에 소품을 써보게 하며, 오늘 감동·치료 효과는 만들지 않는다.",
+          "npc_short_reaction": "“크게 안 울려도 되네. 듣고 싶은 자리까지만.”",
+          "relationship_meaning": "신나는 표현을 늘리는 조력자에서 로다가 자기 표현의 크기와 관객의 선택을 함께 살필 동료로 신뢰한다.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ]
+        },
+        {
+          "stage": 3,
+          "familiarity_threshold": 90,
+          "previous_quest_required": true,
+          "trust_stars_after_completion": 3,
+          "title": "다음 곡을 남겨두고",
+          "item": {
+            "name": "로다에게 반환할 작은 금속 종",
+            "quantity": "3개",
+            "source_status": "물품명·수량·이 지역에서의 획득처 모두 신규 설계 제안. 기존 11테마 원문에 확정된 퀘스트 아이템 아님.",
+            "quantity_count": 3,
+            "quantity_unit": "개",
+            "acquisition_batch_size": null,
+            "quantity_note": "요구 수량이며 한 번의 습득당 수량·묶음 지급량·탐방 횟수는 미정. 장/필/바구니/묶음을 동일한 무게나 동일 획득 기회로 취급하지 않는다."
+          },
+          "destination": {
+            "direction": "북",
+            "theme": "빛의 하늘길",
+            "canonical_route": [
+              "저녁별길",
+              "골고다",
+              "죽음길",
+              "빛의 하늘길"
+            ]
+          },
+          "need_reason": "로다가 빌려준 공연용 종 세 개를 돌려받아 다음 작은 공연을 준비한다. 종마다 세기로 소리를 조절할 수 있도록 자신이 손질해둔 물건이라 임의의 다른 종으로 바꾸지 않는다. 귀환 중인 연주자가 정한 인계 장소에 맡기기로 합의한 물건이며, 그 사람의 사연이나 공연 참여를 대신 약속하지 않는다.",
+          "acquisition_type": "허락된 물품 회수",
+          "acquisition_scene": "빛의 하늘길의 사전 합의된 인계함에서 로다의 표식이 있는 종 세 개를 회수하는 신규 물류 소품안이다. 인계함·반환 합의·익명 연주자는 이번 의뢰 설정이며 상시 NPC나 원정 핵심 인물로 확정하지 않는다.",
+          "delivery_completion": "로다가 3개와 자신의 표식을 확인해 수령한다. 하나를 짧게 울린 뒤 나머지는 덮개에 싸고 오늘은 더 부르지 않는 마무리로 끝낸다.",
+          "npc_short_reaction": "“돌아왔네. 나머지 소리는 다음에 들려주자.”",
+          "relationship_meaning": "공연 재료를 구해주는 관계에서 빌린 물건·다음 약속·오늘 멈출 때를 함께 믿고 맡길 수 있는 가까운 동료가 된다.",
+          "enemy_encounter_context": "이동·채집·회수 과정에서 해당 탐방 구간의 일반 적 조우가 연결될 수 있다. 적 종류·등장 시점·전투 또는 다른 대응 조건은 공통 탐방 규칙에 맡기며 이 초안에서 고정하지 않는다.",
+          "completion_rule": "해당 NPC의 의뢰를 수락한 뒤 실제 획득한 지정 물품을 인계하고 NPC의 수령·적합 확인이 끝나면 완료. 도착·관찰·소지품 열람만으로 신뢰 별을 지급하지 않는다.",
+          "numbers_unset": [
+            "물품 성능",
+            "드롭률",
+            "탐방 시간",
+            "전투 조건",
+            "XP",
+            "Gold 및 조달비 부담",
+            "활동칸·기력·피로",
+            "친밀 상승량"
+          ],
+          "special_theme_boundary": "종은 성유물·구원 증표·천국 입장 조건이 아니다. 골고다의 십자가·해골·성물을 채집 대상으로 만들지 않는다. 북쪽 탐방이 Core의 후반 진상 발견으로 자동 연결되지 않는다."
+        }
+      ]
+    }
+  ]
+}

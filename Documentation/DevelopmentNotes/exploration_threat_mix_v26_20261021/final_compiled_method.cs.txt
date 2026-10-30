@@ -1,0 +1,21 @@
+using System; public static class FinalThreatAudit { public class Region{public int EntryDistance;} public static bool TryGetRegion(string id,out Region r){r=new Region{EntryDistance=id=="E2"?70:id=="S2"?80:0};return true;} public static int ThreatAt(string id,int moved){return id=="S2"&&moved>=80?5:id=="E2"&&moved<70?3:4;}        public static int EncounterThreatAt(string regionId, int movedTiles, string runId,
+            int halfMonth, int slot, int encounterNumber)
+        {
+            int regionalThreat = ThreatAt(regionId, movedTiles);
+            bool pasture = regionId == "E2" &&
+                TryGetRegion(regionId, out var region) && movedTiles < region.EntryDistance;
+            if (!pasture) return regionalThreat;
+            unchecked
+            {
+                uint hash = 2166136261u;
+                foreach (char c in runId ?? "") hash = (hash ^ c) * 16777619u;
+                hash = (hash ^ (uint)halfMonth) * 16777619u;
+                hash = (hash ^ (uint)slot) * 16777619u;
+                hash = (hash ^ (uint)encounterNumber) * 16777619u;
+                hash ^= hash >> 16; hash *= 0x7feb352du;
+                hash ^= hash >> 15; hash *= 0x846ca68bu;
+                hash ^= hash >> 16;
+                return hash / 4294967296.0 < .6 ? 3 : 4;
+            }
+        }
+}

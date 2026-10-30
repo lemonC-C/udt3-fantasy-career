@@ -1,0 +1,15 @@
+월드맵 Foreground 적용 (2026-10-25)
+
+Unity 프로젝트의 기존 Foreground.png에 사용자가 수정본을 저장한 상태를 확인했다.
+원본: D:/unity/project/UDT3/UDT3/Assets/_UDT3/Resources/VisitMap/Foreground.png
+크기:1672×941 / RGBA, 기존 GUID 및 임포트 설정 보존.
+수정 이미지 SHA256:d5c874183a40e11fa9351a075494240cc3ad7121608aca5b67c30c642f93e631
+
+수정 파일을 격리 빌드 프로젝트에 동기화하고 Unity ForceSynchronousImport/ForceUpdate로 재임포트했다.
+지도 장식8개의 Foreground 리소스 연결 및 자르기 범위 검사 통과. Locations.json, 클릭 영역, 지도 크기·배치, 게임 코드 및 사용자 저장은 변경하지 않았다.
+건물별 이미지(VisitMap/Places)는 Foreground와 별도 연결이며 기존 파일을 유지한다. Foreground 전체를 지도 위에 통째로 추가하지 않는다.
+
+Windows 빌드 결과:Succeeded / errors:0 / warnings:0
+실행:D:/unity/project/UDT3/Builds/UDT3_Demo_RC5_v97_1/UDT3Demo_RC5.exe
+이전 v97 실행파일은 수정하지 않음. 새 v97_1은 기존 RC5 저장 공간 사용.
+이번 변경은 이미지 재임포트·연결·빌드 검사 범위이며 전체 게임 재플레이를 수행한 것은 아니다.

@@ -1,0 +1,507 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+using UDT3.Core;
+using UDT3.DebugTools;
+using UDT3.UI;
+
+namespace UDT3.EditorTools
+{
+    // Copy this file only into the isolated project's Scripts/Editor before Execute.
+    // The cursor/guide setup below belongs to disposable fixtures, never an Owner save.
+    [InitializeOnLoad]
+    public static class LifeTransitionPlayAudit
+    {
+        private const string Key = "UDT3.LifeTransitionPlayAudit";
+        private const string Folder = "D:/unity/project/UDT3/UDT3/Tools/LifeTransitionUnification_20261016/";
+        private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
+        private static IEnumerator run;
+        private static int checks;
+        private static double auditStart, playStart;
+        private static string error;
+        private static readonly StringBuilder evidence = new StringBuilder();
+        private static Dictionary<string, string> contentBefore;
+
+        static LifeTransitionPlayAudit()
+        {
+            if (SessionState.GetBool(Key, false)) EditorApplication.update += Tick;
+        }
+
+        public static void Execute()
+        {
+            if (Application.companyName != "UDT3_PrologueAudit") throw new Exception("Isolated audit project required.");
+            Directory.CreateDirectory(Folder);
+            EditorSceneManager.OpenScene(FlowSceneController.ScenePath(GameFlowScreen.Life));
+            UnityEngine.Object.FindAnyObjectByType<FlowSceneController>().enabled = false;
+            typeof(VisitMapPlayAudit).GetMethod("SetViewport", BindingFlags.NonPublic | BindingFlags.Static)
+                .Invoke(null, new object[] { 1280, 720 });
+            SessionState.SetBool(Key, true);
+            EditorApplication.update -= Tick;
+            EditorApplication.update += Tick;
+            EditorApplication.EnterPlaymode();
+        }
+
+        private static void Tick()
+        {
+            if (!SessionState.GetBool(Key, false) || !EditorApplication.isPlaying) return;
+            try
+            {
+                Application.runInBackground = true;
+                EditorApplication.QueuePlayerLoopUpdate();
+                var game = EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView"));
+                game.Focus(); game.Repaint();
+                if (run == null)
+                {
+                    auditStart = EditorApplication.timeSinceStartup; playStart = Now;
+                    Application.logMessageReceived += (message, trace, type) =>
+                    { if (type == LogType.Error || type == LogType.Exception) error = message + "\n" + trace; };
+                    run = Run();
+                }
+                if (error != null) throw new Exception(error);
+                if (EditorApplication.timeSinceStartup - auditStart > 150) throw new Exception("Overall audit timeout.");
+                if (!run.MoveNext()) Finish(true, "");
+            }
+            catch (Exception exception) { Finish(false, exception.ToString()); }
+        }
+
+        private static void Finish(bool pass, string details)
+        {
+            File.WriteAllText(Folder + "TIMING-EVIDENCE.txt", evidence.ToString());
+            File.WriteAllText(Folder + "RESULT.txt", (pass ? "PASS" : "FAIL") + " | Checks:" + checks + "\n" + details);
+            SessionState.SetBool(Key, false);
+            EditorApplication.Exit(pass ? 0 : 1);
+        }
+
+        private static void Check(bool condition, string message)
+        { if (!condition) throw new Exception(message); checks++; }
+        private static void Near(float actual, float expected, string message, float epsilon = .035f)
+        { Check(Mathf.Abs(actual - expected) <= epsilon, message + " actual=" + actual + " expected=" + expected); }
+        private static object Get(object owner, string field) => owner.GetType().GetField(field, Private).GetValue(owner);
+        private static void Set(object owner, string field, object value) => owner.GetType().GetField(field, Private).SetValue(owner, value);
+        private static object Call(object owner, string method, params object[] args)
+        {
+            var target = owner.GetType().GetMethods(Private).Single(x => x.Name == method && x.GetParameters().Length == args.Length);
+            return target.Invoke(owner, args);
+        }
+        private static float FloatProperty(object owner, string property) =>
+            (float)owner.GetType().GetProperty(property, Private | BindingFlags.Public).GetValue(owner);
+        private static string PlayerSnapshot(HalfMonthPlanPlayTest life) => JsonUtility.ToJson(life.Player);
+        private static double Now => Time.realtimeSinceStartupAsDouble;
+
+        private static IEnumerator Until(double time)
+        { while (Now < time) yield return null; }
+        private static IEnumerator Until(Func<bool> ready, float timeout, string context)
+        {
+            double stop = Now + timeout;
+            while (!ready())
+            { if (Now > stop) throw new Exception("Timed out: " + context); yield return null; }
+        }
+        private static IEnumerator Wait(float seconds) => Until(Now + seconds);
+        private static IEnumerator Idle(HalfMonthPlanPlayTest life, float timeout = 12)
+        {
+            // Queued UI actions start from the following presentation pass.
+            yield return null; yield return null;
+            var wait = Until(() => !life.IsScreenTransitioning && Get(life, "pendingUiAction") == null,
+                timeout, "presentation idle");
+            while (wait.MoveNext()) yield return null;
+        }
+
+        private static Dictionary<string, string> ContentDigests()
+        {
+            string root = Application.dataPath + "/_UDT3/Resources";
+            var result = new Dictionary<string, string>();
+            using (var sha = SHA256.Create())
+                foreach (string file in Directory.GetFiles(root, "*", SearchOption.AllDirectories))
+                    if (file.EndsWith(".json", StringComparison.OrdinalIgnoreCase) || file.EndsWith(".asset", StringComparison.OrdinalIgnoreCase))
+                        result[file] = Convert.ToBase64String(sha.ComputeHash(File.ReadAllBytes(file)));
+            return result;
+        }
+
+        private static HalfMonthPlanPlayTest Create()
+        {
+            var flow = UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();
+            var view = flow.GetComponentInChildren<LifeSceneView>(true);
+            var life = UnityEngine.Object.Instantiate(view.stateTemplate, view.stateTemplate.transform.parent);
+            life.name = "Disposable Life Transition Audit";
+            Set(life, "lifeSaveFileName", "life_transitions_" + Guid.NewGuid().ToString("N") + ".json");
+            life.sceneUi = view.lifeUi;
+            life.ConfigureFlowOnboarding();
+            life.gameObject.SetActive(true);
+            Set(view, "activeLife", life);
+            Check(!life.IsSaveBlocked, "Fresh fixture restore blocked: " + life.Feedback);
+            return life;
+        }
+        private static void Remove(HalfMonthPlanPlayTest life)
+        { life.gameObject.SetActive(false); UnityEngine.Object.Destroy(life.gameObject); }
+        private static void Tag(HalfMonthPlanPlayTest life, string tag) =>
+            life.LifeRunState.MemoryState.SetGlobalTag(new StableId(tag), true, out _);
+        private static void CompleteGuides(HalfMonthPlanPlayTest life)
+        {
+            foreach (string tag in new[] { HalfMonthPlanPlayTest.ChiefOnboardingCompleteTag,
+                HalfMonthPlanPlayTest.ChiefOnboardingV2CompleteTag, HalfMonthPlanPlayTest.ChiefScheduleGuideStartedTag,
+                HalfMonthPlanPlayTest.ChiefFirstGuideCompleteTag, HalfMonthPlanPlayTest.ChiefSecondGuideCompleteTag,
+                HalfMonthPlanPlayTest.ChiefFreeGuideAcknowledgedTag, HalfMonthPlanPlayTest.WorkGuideCompletedTag,
+                HalfMonthPlanPlayTest.LearnGuideCompletedTag, HalfMonthPlanPlayTest.EconomyFreeAcknowledgedTag,
+                HalfMonthPlanPlayTest.MemoryGuideCompleteTag }) Tag(life, tag);
+        }
+        private static void Queue(HalfMonthPlanPlayTest life, Action action, string caller = "TransitionAudit") =>
+            Call(life, "QueueView", action, true, caller);
+        private static void Sample(HalfMonthPlanPlayTest life, string stage)
+        {
+            evidence.AppendLine(stage + " | t=" + (Now - playStart).ToString("F3") +
+                " | screen=" + life.CurrentScreen + " busy=" + life.IsScreenTransitioning +
+                " bg=" + life.PresentedHomeBackgroundAlpha.ToString("F3") +
+                " hud=" + life.PresentedHomeHudAlpha.ToString("F3") +
+                " menu=" + life.PresentedMenuAlpha.ToString("F3") +
+                " black=" + life.PresentedLocalBlackAlpha.ToString("F3") +
+                " dim=" + life.PresentedDialogueDimAlpha.ToString("F3") +
+                " rootBg=" + life.sceneUi.BackgroundOpacity.ToString("F3") +
+                " rootHud=" + life.sceneUi.HudOpacity.ToString("F3") +
+                " rootContent=" + life.sceneUi.ContentOpacity.ToString("F3") +
+                " rootGuide=" + life.sceneUi.GuideOpacity.ToString("F3") +
+                " rootPopup=" + life.sceneUi.PopupOpacity.ToString("F3"));
+        }
+        private static float NativeHudAlpha(HalfMonthPlanPlayTest life)
+        {
+            var control = life.sceneUi.GetComponentsInChildren<SceneUiControl>(false)
+                .FirstOrDefault(x => x.key.Contains("/PlayerNameHeader/") || x.key.Contains("/PageBody/"));
+            Check(control != null, "Native home HUD node not found.");
+            float alpha = 1;
+            for (Transform at = control.transform; at != null && at != life.sceneUi.transform; at = at.parent)
+            { var group = at.GetComponent<CanvasGroup>(); if (group != null) alpha *= group.alpha; }
+            return alpha;
+        }
+
+        private static string MenuState(LifeMenuView menu) =>
+            " open=" + menu.IsOpen + " changing=" + Get(menu, "changing") +
+            " alpha=" + menu.overlayGroup.alpha.ToString("F3") +
+            " interactable=" + menu.overlayGroup.interactable + " rays=" + menu.overlayGroup.blocksRaycasts +
+            " menu=" + menu.menuPanel.activeSelf + " settings=" + menu.settingsPanel.activeSelf;
+
+        private static string MenuReadyState(LifeMenuView menu, HalfMonthPlanPlayTest expected)
+        {
+            var active = menu != null && menu.life != null ? menu.life.ActiveLife : null;
+            return " menuId=" + (menu != null ? menu.GetEntityId().ToString() : "null") +
+                " activeLifeId=" + (active != null ? active.GetEntityId().ToString() : "null") +
+                " expectedLifeId=" + expected.GetEntityId() +
+                " menuButton=" + (menu != null && menu.menuButton != null ? menu.menuButton.interactable.ToString() : "null") +
+                " lifeTransition=" + expected.IsScreenTransitioning +
+                " localBusy=" + expected.IsLocalPresentationBusy + " guideLocked=" + expected.IsChiefGuideInputLocked +
+                " memoryGuide=" + expected.IsMemoryGuidePending + " chiefGuide=" + expected.IsChiefScheduleGuideBlocking +
+                " globalFade=" + FlowScreenFade.Get().IsBusy;
+        }
+
+        private static IEnumerator MenuOverlay(HalfMonthPlanPlayTest life)
+        {
+            var menu = UnityEngine.Object.FindAnyObjectByType<LifeMenuView>();
+            Check(menu != null && menu.life != null && menu.life.ActiveLife == life,
+                "Actual settings menu fixture was not bound to active life." + MenuReadyState(menu, life));
+            // LifeMenuView.Update can precede the Life update that completes the home entrance.
+            // Wait for the native button itself, rather than treating the same-frame update order as a failure.
+            double readyDeadline = Now + 2;
+            while (menu.menuButton == null || !menu.menuButton.interactable)
+            {
+                if (Now >= readyDeadline) throw new Exception("Actual settings menu did not become selectable." + MenuReadyState(menu, life));
+                yield return null;
+            }
+            evidence.AppendLine("Settings menu ready |" + MenuReadyState(menu, life));
+            Check(menu.menuButton.interactable, "Actual settings menu native button remained disabled." + MenuReadyState(menu, life));
+            string playerBefore = PlayerSnapshot(life);
+            double began = Now; menu.Open();
+            Check(menu.IsOpen && (bool)Get(menu, "changing") && !menu.overlayGroup.interactable,
+                "Settings menu must block actions during its entrance." + MenuState(menu));
+            var wait = Until(began + .2); while (wait.MoveNext()) yield return null;
+            evidence.AppendLine("Settings open midpoint |" + MenuState(menu)); Sample(life, "09-settings-open-midpoint");
+            Check(menu.overlayGroup.alpha > 0 && menu.overlayGroup.alpha < 1,
+                "Settings menu opening did not interpolate." + MenuState(menu));
+            wait = Until(() => !(bool)Get(menu, "changing"), 2, "Settings menu opening"); while (wait.MoveNext()) yield return null;
+            Check(Now - began >= .45 && menu.IsOpen && menu.menuPanel.activeSelf && menu.overlayGroup.interactable,
+                "Settings menu did not complete its .5s entrance." + MenuState(menu));
+            Near(menu.overlayGroup.alpha, 1, "Settings menu final opening alpha");
+
+            began = Now; menu.ShowSettings();
+            Check((bool)Get(menu, "changing") && !menu.settingsPanel.activeSelf && !menu.overlayGroup.interactable,
+                "Settings contents switched before their outgoing fade." + MenuState(menu));
+            menu.Close(); // Same close command as outside click; it must be ignored while transitioning.
+            Check(menu.IsOpen, "Outside click closed settings during panel transition." + MenuState(menu));
+            wait = Until(began + .2); while (wait.MoveNext()) yield return null;
+            evidence.AppendLine("Settings panel outgoing midpoint |" + MenuState(menu)); Sample(life, "10-settings-panel-out");
+            Check(menu.menuPanel.activeSelf && !menu.settingsPanel.activeSelf && menu.overlayGroup.alpha > 0 && menu.overlayGroup.alpha < 1,
+                "Settings panel outgoing .5s fade missing." + MenuState(menu));
+            wait = Until(() => menu.settingsPanel.activeSelf, 2, "Settings panel switch at fade boundary"); while (wait.MoveNext()) yield return null;
+            evidence.AppendLine("Settings panel switched | dt=" + (Now - began).ToString("F3") + MenuState(menu));
+            Check(Now - began >= .45 && !menu.menuPanel.activeSelf && !menu.overlayGroup.interactable,
+                "Settings panel switch did not remain locked during incoming fade." + MenuState(menu));
+            wait = Until(() => !(bool)Get(menu, "changing"), 2, "Settings panel incoming fade"); while (wait.MoveNext()) yield return null;
+            Check(Now - began >= .95 && menu.settingsPanel.activeSelf && menu.overlayGroup.interactable,
+                "Settings panel did not complete .5s out plus .5s in." + MenuState(menu));
+            Near(menu.overlayGroup.alpha, 1, "Settings panel final alpha");
+
+            began = Now; menu.ShowMenu();
+            wait = Until(() => !(bool)Get(menu, "changing"), 3, "Settings back to menu"); while (wait.MoveNext()) yield return null;
+            Check(Now - began >= .95 && menu.menuPanel.activeSelf && !menu.settingsPanel.activeSelf,
+                "Settings back transition did not use .5s out plus .5s in." + MenuState(menu));
+            began = Now; menu.Close();
+            wait = Until(began + .2); while (wait.MoveNext()) yield return null;
+            evidence.AppendLine("Settings close midpoint |" + MenuState(menu));
+            Check(menu.IsOpen && menu.overlayGroup.alpha > 0 && menu.overlayGroup.alpha < 1 && !menu.overlayGroup.interactable,
+                "Settings closing did not fade with input locked." + MenuState(menu));
+            wait = Until(() => !menu.IsOpen && !(bool)Get(menu, "changing"), 2, "Settings overlay close"); while (wait.MoveNext()) yield return null;
+            Check(Now - began >= .45 && PlayerSnapshot(life) == playerBefore,
+                "Settings closing timing or player state changed." + MenuState(menu));
+            Sample(life, "11-settings-closed");
+        }
+
+        private static void MathTimeline()
+        {
+            var general = DialogueSceneTiming.Default(); var chief = DialogueSceneTiming.Chief();
+            Near(general.EntryDuration, 3.5f, "General entry duration"); Near(general.ExitDuration, 1, "General exit duration");
+            Near(chief.EntryDuration, 4.5f, "Chief entry duration"); Near(chief.ExitDuration, 1.5f, "Chief exit duration");
+            foreach (var pair in new[] { general, chief })
+            {
+                var black = DialogueScenePresentation.Entry(.5, pair); Near(black.BlackAlpha, 1, "Black hold"); Near(black.ContentAlpha, 0, "Content during black");
+                var reveal = DialogueScenePresentation.Entry(1.5, pair); Near(reveal.BlackAlpha, .5f, "Background fade midpoint"); Near(reveal.DimAlpha, 0, "Dim during background fade");
+                var hold = DialogueScenePresentation.Entry(2.3, pair); Near(hold.BlackAlpha, 0, "Background hold black"); Near(hold.DimAlpha, 0, "Background hold dim");
+                Check(!DialogueScenePresentation.Entry(pair.EntryDuration - .01, pair).CanInteract, "Early dialogue input");
+                Check(DialogueScenePresentation.Entry(pair.EntryDuration, pair).CanInteract, "Missing dialogue input at endpoint");
+                var exit = DialogueScenePresentation.Exit(0, pair); Near(exit.DimAlpha, 0, "Instant dim removal"); Near(exit.ContentAlpha, 0, "Instant text removal");
+                Near(DialogueScenePresentation.Exit(pair.ExitDuration, pair).BlackAlpha, 1, "Exit reaches black");
+            }
+            var zero = new DialogueSceneTiming { blackHold = 0, backgroundFadeIn = 0, backgroundHold = 0, dimFadeIn = 0, dimFadeOut = 0, exitBackgroundHold = 0, backgroundFadeOut = 0 };
+            var entryZero = DialogueScenePresentation.Entry(0, zero); var exitZero = DialogueScenePresentation.Exit(0, zero);
+            Check(entryZero.CanInteract && !float.IsNaN(entryZero.DimAlpha) && !float.IsNaN(exitZero.BlackAlpha), "Zero-second timeline is invalid");
+            Near(entryZero.BlackAlpha, 0, "Zero entry black"); Near(exitZero.BlackAlpha, 1, "Zero exit black");
+            var custom = new DialogueSceneTiming { blackHold = .2f, backgroundFadeIn = .4f, backgroundHold = .3f, dimFadeIn = .2f, dimFadeOut = .1f, exitBackgroundHold = .2f, backgroundFadeOut = .4f };
+            Near(custom.EntryDuration, 1.1f, "Custom Inspector entry timings"); Near(custom.ExitDuration, .7f, "Custom Inspector exit timings");
+            Check(DialogueScenePresentation.Entry(custom.EntryDuration, custom).CanInteract, "Custom timeline ignored");
+        }
+
+        private static IEnumerator Run()
+        {
+            MathTimeline(); contentBefore = ContentDigests();
+            SceneFlowCurtain.Get().Set(0); SceneFlowCurtain.Get().Block(false);
+            var flow = UnityEngine.Object.FindAnyObjectByType<FlowSceneController>();
+            var presentation = flow.GetComponentInChildren<FlowScenePresentation>(true);
+            presentation.Show(null, presentation.background, false);
+            if (flow.backgroundView != null) flow.backgroundView.gameObject.SetActive(false);
+            foreach (var group in flow.TransitionPlan.initiallyHidden)
+            { group.alpha = 1; group.interactable = group.blocksRaycasts = true; }
+
+            // First onboarding home: background 2, background-only 1, HUD .5, then spotlight.
+            var life = Create(); string playerBefore = PlayerSnapshot(life);
+            yield return null; Call(life, "BeginHomePresentation"); double began = Now;
+            var wait = Until(began + .35); while (wait.MoveNext()) yield return null;
+            Sample(life, "01-home-bg-in-before-checks");
+            Check(life.IsLocalPresentationBusy && life.PresentedHomeBackgroundAlpha > 0 && life.PresentedHomeBackgroundAlpha < 1, "Home background did not interpolate");
+            Near(life.PresentedHomeHudAlpha, 0, "HUD revealed with background"); Near(NativeHudAlpha(life), 0, "Native HUD did not obey initial hidden alpha");
+            Check(life.sceneUi.GetComponentsInChildren<Button>(false).All(x => !x.IsInteractable()), "Native home accepted input during background entrance");
+            Check(life.sceneUi.GuideOpacity == 0, "Spotlight appeared before home entrance"); Sample(life, "01-home-bg-in");
+            wait = Until(began + 2.25); while (wait.MoveNext()) yield return null;
+            Sample(life, "02-home-bg-only-before-checks");
+            Near(life.PresentedHomeBackgroundAlpha, 1, "Home background not fully visible"); Near(NativeHudAlpha(life), 0, "HUD visible during background-only hold"); Sample(life, "02-home-bg-only");
+            wait = Until(began + 3.25); while (wait.MoveNext()) yield return null;
+            Sample(life, "03-home-hud-in-before-checks");
+            Check(life.PresentedHomeHudAlpha > 0 && life.PresentedHomeHudAlpha < 1, "Home HUD did not fade over .5 seconds");
+            Check(NativeHudAlpha(life) > 0 && NativeHudAlpha(life) < 1, "Native HUD missed intermediate opacity"); Sample(life, "03-home-hud-in");
+            wait = Idle(life); while (wait.MoveNext()) yield return null; wait = Wait(.1f); while (wait.MoveNext()) yield return null;
+            Check(Now - began >= 3.45 && !life.IsChiefVisitGuidePopupOpen, "Initial home entry timing or direct visit spotlight failed");
+            Check(life.ChiefGuideHighlightRects.Count > 0 && life.sceneUi.GuideOpacity > .99f, "Visit spotlight missing after HUD");
+            Check(PlayerSnapshot(life) == playerBefore, "Home entrance changed player state");
+            ScreenCapture.CaptureScreenshot(Folder + "01-initial-home.png"); wait = Wait(.25f); while (wait.MoveNext()) yield return null;
+
+            // Actual home -> map route is a .5 second crossfade, not a double fade.
+            double mapAt = Now, mapActionAt = -1, mapFadeAt = -1; float mapActionMenuAlpha = -1; bool mapOpened = false, mapSnapshotReady = false;
+            Queue(life, () => {
+                // Observe inside the action: a first native map layout can otherwise stall the next audit poll.
+                mapActionAt = Now; mapActionMenuAlpha = life.PresentedMenuAlpha;
+                mapFadeAt = (double)Get(life.sceneUi, "crossfadeStarted");
+                var snapshot = (CanvasGroup)Get(life.sceneUi, "crossfadeSnapshot");
+                mapSnapshotReady = snapshot != null && snapshot.alpha >= .99f && !snapshot.blocksRaycasts && !snapshot.interactable;
+                mapOpened = life.OpenChiefOnboardingVisitPicker();
+            }, "DrawHomeScreen");
+            wait = Until(() => mapOpened, 8, "Open onboarding map (first media warm-up)"); while (wait.MoveNext()) yield return null;
+            Near(mapActionMenuAlpha, 1, "Crossfade action was incorrectly deferred until menu faded out");
+            Check(mapSnapshotReady, "Outgoing crossfade snapshot missing or still accepts input");
+            Check(mapFadeAt > 0 && mapActionAt >= mapFadeAt && mapActionAt - mapFadeAt < .25,
+                "Crossfade action did not run at its actual snapshot fade start");
+            evidence.AppendLine("Map crossfade | requested=" + (mapAt - playStart).ToString("F3") +
+                " started=" + (mapFadeAt - playStart).ToString("F3") + " callback=" +
+                (mapActionAt - playStart).ToString("F3") + " callbackMenuAlpha=" + mapActionMenuAlpha.ToString("F3"));
+            wait = Idle(life); while (wait.MoveNext()) yield return null;
+            Check(Now - mapFadeAt >= .45 && life.IsVisitMapLoaded, "Map crossfade duration or native map failed elapsed="+(Now-mapFadeAt)+" loaded="+life.IsVisitMapLoaded); Sample(life, "04-onboarding-map");
+
+            // Actual map -> chief: map exits 1.5, then chief black1/reveal1/hold1.5/dim1.
+            bool chiefStarted = false; double chiefAt = -1, mapExitAt = Now;
+            Queue(life, () => { chiefStarted = life.StartChiefOnboarding(); chiefAt = Now; }, "ActivateVisitMapLocation");
+            wait = Until(mapExitAt + .65); while (wait.MoveNext()) yield return null;
+            Check(!chiefStarted && life.PresentedLocalBlackAlpha > 0 && life.PresentedLocalBlackAlpha < 1, "Chief map exit skipped its 1.5s fade");
+            Check(PlayerSnapshot(life) == playerBefore, "Map exit applied player changes");
+            wait = Until(() => chiefStarted, 3, "Chief presentation start"); while (wait.MoveNext()) yield return null;
+            Check(chiefAt - mapExitAt >= 1.45, "Chief began before outgoing map was black");
+            wait = Until(chiefAt + .4); while (wait.MoveNext()) yield return null;
+            Near(life.PresentedDialogueBlackAlpha, 1, "Chief black hold"); Near(life.PresentedDialogueContentAlpha, 0, "Chief content during black hold");
+            Check(life.IsDialogueSceneTransitioning && !life.AdvanceChiefOnboarding(), "Chief text advanced during entry"); Sample(life, "05-chief-black");
+            wait = Until(chiefAt + 2.35); while (wait.MoveNext()) yield return null;
+            Near(life.PresentedDialogueBlackAlpha, 0, "Chief background did not reveal"); Near(life.PresentedDialogueDimAlpha, 0, "Chief dim appeared during 1.5s background-only hold");
+            wait = Until(chiefAt + 3.9); while (wait.MoveNext()) yield return null;
+            Check(life.PresentedDialogueDimAlpha > 0 && life.PresentedDialogueDimAlpha < .7f, "Chief dim did not interpolate for one second"); Sample(life, "06-chief-dim-in");
+            wait = Idle(life); while (wait.MoveNext()) yield return null;
+            Check(Now - chiefAt >= 4.45, "Chief scene became interactive too early"); Near(life.PresentedDialogueDimAlpha, .7f, "Chief final dim");
+            Check(PlayerSnapshot(life) == playerBefore, "Chief entry changed player state");
+
+            // Presentation-only exit fixture, using real black-frame handshake and after-exit home path.
+            // Do not manufacture dialogue completion, relationship or XP receipts for this timing check.
+            Tag(life, HalfMonthPlanPlayTest.ChiefOnboardingCompleteTag); Tag(life, HalfMonthPlanPlayTest.ChiefOnboardingV2CompleteTag); Tag(life, HalfMonthPlanPlayTest.ChiefScheduleGuideStartedTag);
+            bool exitDone = false; double exitAt = Now;
+            Set(life, "chiefExitPending", true); Set(life, "visitExitStart", Now); Set(life, "visitExitBlackPresented", false);
+            Set(life, "visitExitAction", (Action)(() => { Call(life, "ResetChiefOnboardingCursor"); Call(life, "RestoreChiefFirstGuidePresentation"); exitDone = true; }));
+            wait = Until(exitAt + .12); while (wait.MoveNext()) yield return null;
+            Near(life.PresentedDialogueDimAlpha, 0, "Chief exit dim must disappear immediately"); Near(life.PresentedDialogueContentAlpha, 0, "Chief exit text remained");
+            Check(!exitDone, "Chief exit callback ran before 1.5s black fade");
+            wait = Until(() => exitDone, 3, "Chief exit black-frame handshake"); while (wait.MoveNext()) yield return null;
+            Check(Now - exitAt >= 1.45 && life.CurrentScreen == PlanScreen.Home, "Chief exit did not hand off to home at black");
+
+            // Post-chief home replays background/HUD entrance. Popup fades .5, then its five-second timer starts.
+            wait = Until(() => !life.IsLocalPresentationBusy, 5, "Post-chief home entrance"); while (wait.MoveNext()) yield return null;
+            wait = Wait(.2f); while (wait.MoveNext()) yield return null;
+            Check(life.IsChiefFirstGuidePopupOpen && FloatProperty(life, "GuidePopupAlpha") > 0 && FloatProperty(life, "GuidePopupAlpha") < 1, "Guide popup did not fade after HUD");
+            wait = Until(() => life.ChiefGuidePopupStarted >= 0, 2, "Popup fade completed"); while (wait.MoveNext()) yield return null;
+            double popupTimer = life.ChiefGuidePopupStarted;
+            Check(life.ChiefGuideHighlightRects.Count == 0, "Home spotlight shown behind open guide popup");
+            wait = Until(popupTimer + 4.6); while (wait.MoveNext()) yield return null;
+            Check(life.IsChiefFirstGuidePopupOpen, "Popup dismissed before five seconds of full visibility");
+            wait = Until(() => !life.IsChiefFirstGuidePopupOpen, 1.5f, "Popup automatic dismissal"); while (wait.MoveNext()) yield return null;
+            wait = Wait(.1f); while (wait.MoveNext()) yield return null;
+            Check(life.ChiefGuideHighlightRects.Count > 0, "Popup dismissal did not reveal schedule spotlight");
+            Check(PlayerSnapshot(life) == playerBefore, "Popup wait changed player state"); Sample(life, "07-post-chief-home-guide");
+
+            // Guided menu out/in .5 each. Highlights stay hidden until incoming menu is ready.
+            bool calendarOpened = false; double menuAt = Now;
+            Queue(life, () => { calendarOpened = life.OpenSchedule(); }, "DrawHomeScreen");
+            wait = Until(menuAt + .22); while (wait.MoveNext()) yield return null;
+            Check(!calendarOpened && life.PresentedMenuAlpha > 0 && life.PresentedMenuAlpha < 1, "Menu out fade missing");
+            Check(life.sceneUi.GetComponentsInChildren<Button>(false).All(x => !x.IsInteractable()), "Native menu accepted input while fading out");
+            Check(life.sceneUi.GuideOpacity == 0, "Highlight visible during outgoing menu fade");
+            wait = Until(() => calendarOpened, 2, "Calendar callback"); while (wait.MoveNext()) yield return null;
+            Check(Now - menuAt >= .45, "Menu callback before .5s fade out");
+            wait = Idle(life); while (wait.MoveNext()) yield return null;
+            Check(Now - menuAt >= .95 && life.CurrentScreen == PlanScreen.Calendar, "Menu did not complete .5 out plus .5 in");
+            Queue(life, () => Check(life.OpenSlotPicker(0), "Guided first calendar slot"));
+            wait = Idle(life); while (wait.MoveNext()) yield return null;
+            Queue(life, () => Check(life.ChooseActivityKind("VISIT"), "Guided visit kind"));
+            wait = Idle(life); while (wait.MoveNext()) yield return null;
+            Check(life.IsVisitMapLoaded && life.IsActivityPopupOpen && life.SelectedModeId == "VISIT", "Visit guide navigation failed");
+            Check(PlayerSnapshot(life) == playerBefore, "Guided menu travel changed player state");
+            Remove(life); yield return null;
+
+            // Equivalent independent self-training guide menu route, with all costs still unapplied.
+            life = Create(); Tag(life, HalfMonthPlanPlayTest.ChiefOnboardingCompleteTag); Tag(life, HalfMonthPlanPlayTest.ChiefOnboardingV2CompleteTag);
+            Tag(life, HalfMonthPlanPlayTest.ChiefScheduleGuideStartedTag); Tag(life, HalfMonthPlanPlayTest.ChiefSelfPreparationTag); Tag(life, HalfMonthPlanPlayTest.ChiefFirstGuideAcknowledgedTag);
+            Call(life, "RestoreChiefFirstGuidePresentation"); playerBefore = PlayerSnapshot(life);
+            wait = Idle(life); while (wait.MoveNext()) yield return null;
+            Queue(life, () => Check(life.OpenSchedule(), "Self guide schedule")); wait = Idle(life); while (wait.MoveNext()) yield return null;
+            Queue(life, () => Check(life.OpenSlotPicker(0), "Self guide first slot")); wait = Idle(life); while (wait.MoveNext()) yield return null;
+            Queue(life, () => Check(life.ChooseActivityKind("TRAIN_SELF"), "Self guide training category")); wait = Idle(life); while (wait.MoveNext()) yield return null;
+            Check(life.IsActivityPopupOpen && life.SelectedModeId == "TRAIN_SELF" && life.ChiefGuideHighlightRects.Count > 0, "Self training guide menu/highlight missing");
+            Check(PlayerSnapshot(life) == playerBefore, "Self guide navigation applied XP or resource costs");
+            Remove(life); yield return null;
+
+            // Real plan commit: out1, then black1/reveal1/hold1/menu in.5. Exactly one receipt throughout.
+            life = Create(); CompleteGuides(life);
+            wait = Idle(life); while (wait.MoveNext()) yield return null;
+            wait = MenuOverlay(life); while (wait.MoveNext()) yield return null;
+            Call(life, "ShowScreen", PlanScreen.Calendar);
+            for (int index = 0; index < 4; index++)
+                Check(life.Plan.TrySetSlot(index, index == 2 ? "ACT_REST_HOME" : "ACT_TRAIN_SELF_STAMINA_BASIC", out _), "Four-card plan fixture");
+            Check(life.CanExecutePlan, "Plan should be executable");
+            playerBefore = PlayerSnapshot(life); bool executed = false; double appliedAt = -1, planAt = Now;
+            Call(life, "StartActivityTransition", (Action)(() => { executed = life.ExecuteSelectedPlan(); appliedAt = Now; }));
+            wait = Until(planAt + .4); while (wait.MoveNext()) yield return null;
+            Check(!executed && life.PresentedLocalBlackAlpha > 0 && life.PresentedLocalBlackAlpha < 1, "Plan outgoing black fade missing");
+            Check(PlayerSnapshot(life) == playerBefore && life.Settlement == null, "Plan XP/costs applied before outgoing transition completed");
+            wait = Until(() => executed, 2, "Plan commit after black fade"); while (wait.MoveNext()) yield return null;
+            Check(appliedAt - planAt >= .95 && life.Settlement.Receipts.Count == 1, "Plan committed early or multiple activities settled");
+            string afterApply = PlayerSnapshot(life);
+            Check(afterApply != playerBefore, "Training plan produced no actual growth/resources");
+            wait = Until(appliedAt + 2.3); while (wait.MoveNext()) yield return null;
+            Check(life.IsLocalPresentationBusy && life.sceneUi.ContentOpacity < .01f, "Activity menu appeared during background-only hold");
+            wait = Idle(life); while (wait.MoveNext()) yield return null;
+            Check(Now - appliedAt >= 3.45, "Activity entrance did not use configured three waits/fades");
+            Check(life.Settlement.Receipts.Count == 1 && PlayerSnapshot(life) == afterApply, "Presentation wait reapplied growth or costs");
+            ScreenCapture.CaptureScreenshot(Folder + "02-activity-result.png"); wait = Wait(.25f); while (wait.MoveNext()) yield return null;
+            Sample(life, "08-plan-result-ready");
+
+            // Same background: advance once from actual Results queue, with no menu/background fade.
+            wait = Until(() => life.CanAdvanceActivity, 3, "First activity growth animation"); while (wait.MoveNext()) yield return null;
+            Check(!(bool)Call(life, "NextActivityChangesBackground"), "Identical training activities incorrectly change background.");
+            bool sameAdvanced = false, sameWasBusy = true; float sameBlack = -1, sameMenuAlpha = -1;
+            Call(life, "QueueActivityResult", (Action)(() => {
+                sameWasBusy = life.IsLocalPresentationBusy; sameBlack = life.PresentedLocalBlackAlpha; sameMenuAlpha = life.PresentedMenuAlpha;
+                sameAdvanced = life.AdvanceActivity();
+            }));
+            wait = Until(() => sameAdvanced, 2, "Same-background next activity"); while (wait.MoveNext()) yield return null;
+            Sample(life, "12-same-background-next");
+            Check(!sameWasBusy && sameBlack < .001f && sameMenuAlpha > .999f && !life.IsLocalPresentationBusy,
+                "Same-background result acquired a page fade or local background timeline.");
+            Check(life.Settlement.Receipts.Count == 2, "Same-background activity settled more than one slot.");
+            string afterSecond = PlayerSnapshot(life);
+            wait = Wait(.3f); while (wait.MoveNext()) yield return null;
+            Check(PlayerSnapshot(life) == afterSecond && life.Settlement.Receipts.Count == 2,
+                "Same-background result animation reapplied player growth/costs.");
+
+            // Different actual configured media: training -> home rest uses out1 plus the generic entrance.
+            wait = Until(() => life.CanAdvanceActivity, 3, "Second activity growth animation"); while (wait.MoveNext()) yield return null;
+            Check((bool)Call(life, "NextActivityChangesBackground"), "Training/rest media fixture does not have distinct backgrounds.");
+            bool changedAdvanced = false; double changedAt = -1, changeRequestedAt = Now;
+            Call(life, "QueueActivityResult", (Action)(() => { changedAdvanced = life.AdvanceActivity(); changedAt = Now; }));
+            wait = Until(changeRequestedAt + .4); while (wait.MoveNext()) yield return null;
+            Sample(life, "13-different-background-out-midpoint");
+            Check(!changedAdvanced && life.PresentedLocalBlackAlpha > 0 && life.PresentedLocalBlackAlpha < 1 &&
+                life.Settlement.Receipts.Count == 2 && PlayerSnapshot(life) == afterSecond,
+                "Different-background activity skipped outgoing fade or applied costs early.");
+            wait = Until(() => changedAdvanced, 3, "Changed-background activity commit"); while (wait.MoveNext()) yield return null;
+            Check(changedAt - changeRequestedAt >= .95 && life.Settlement.Receipts.Count == 3,
+                "Different-background activity committed early or duplicate receipts.");
+            string afterThird = PlayerSnapshot(life);
+            wait = Until(changedAt + 2.3); while (wait.MoveNext()) yield return null;
+            Sample(life, "14-different-background-only-hold");
+            Check(life.IsLocalPresentationBusy && life.sceneUi.ContentOpacity < .01f,
+                "Changed-background result appeared before background hold completed.");
+            wait = Idle(life); while (wait.MoveNext()) yield return null;
+            Check(Now - changedAt >= 3.45 && life.Settlement.Receipts.Count == 3 && PlayerSnapshot(life) == afterThird,
+                "Changed-background entry timing or exactly-once settlement failed.");
+            Sample(life, "15-different-background-result-ready");
+            Check(UDT3.State.RunState.CurrentSaveVersion == 20 && life.LifeRunState.SaveVersion == 20, "UI changes altered SaveVersion");
+            // The final activity and home return keep the same receipts; the room exits through black.
+            wait = Until(() => !life.IsGrowthAnimationPlaying, 2, "Last activity growth ready"); while(wait.MoveNext())yield return null;
+            Call(life,"QueueActivityResult",(Action)(() => Check(life.AdvanceActivity(),"Final activity applied")));
+            wait = Idle(life,8);while(wait.MoveNext())yield return null;
+            wait = Until(() => life.IsResultReviewComplete,2,"Plan review complete");while(wait.MoveNext())yield return null;
+            Check(life.Settlement.Receipts.Count==4,"Final receipt count");
+            string finalPlayer=PlayerSnapshot(life);bool returnedHome=false;double returnedAt=-1,homeExitAt=Now;
+            Queue(life,()=>{returnedHome=life.ContinueAfterResults(life.Plan);returnedAt=Now;});
+            wait=Until(homeExitAt+.35);while(wait.MoveNext())yield return null;
+            Check(!returnedHome && life.PresentedLocalBlackAlpha>0,"Result-to-home skipped its background exit");
+            wait=Until(()=>returnedHome,3,"Result-to-home handoff");while(wait.MoveNext())yield return null;
+            Check(returnedAt-homeExitAt>=.95,"Result home returned before black");
+            wait=Idle(life,8);while(wait.MoveNext())yield return null;
+            Check(life.CurrentScreen==PlanScreen.Home&&life.HalfMonthOffset==1,"Result home did not preserve next half-month");
+            // The calendar may refresh the energy budget. Gold, XP and old receipt replay remain covered above.
+            Sample(life,"13-results-home-ready");
+            var hosted = HostedBackgroundPlayAudit.Verify(); while(hosted.MoveNext())yield return null;
+            checks += HostedBackgroundPlayAudit.Checks; evidence.Append(HostedBackgroundPlayAudit.Evidence);
+            var contentAfter = ContentDigests();
+            Check(contentBefore.Count == contentAfter.Count && contentBefore.All(x => contentAfter.TryGetValue(x.Key, out string value) && value == x.Value), "Audit changed authored Resources content");
+            evidence.AppendLine("Coverage: real native home/HUD opacity; initial visit spotlight; map crossfade; chief black-frame entry/exit; popup fade and 5-second hold; visit/training guide menus; actual settings overlay and panel transitions; actual first-slot plan settlement; same-background next without fade versus different-background next with fade; pure general/chief/custom/zero timelines. Does not replace Owner end-to-end demo playtest.");
+        }
+    }
+}

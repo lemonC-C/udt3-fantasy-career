@@ -1,0 +1,25 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+using UDT3.ExplorationPreview;
+using UDT3.Runtime;
+public static class RoutePreflightV48 {
+const string Output="N:/개인/0게임개발/UDT3/output/route_preflight_v48_20261023/result.json";
+[Serializable] public class Result {public string scope="EditMode actual C# geometry and material bindings; no PlayMode, native input, encounters, save or natural traversal";public bool pass;public int outboundSteps,returnSteps,totalSteps;public double minimumWalkingHours,realSecondsAt3_6;public List<string> legs=new List<string>();public string eastPastureMaterial,eastForestMaterial,westPastureMaterial,error;}
+static int Path(PreviewMapId field,Vector2Int start,Vector2Int target){var q=new Queue<Vector2Int>();var d=new Dictionary<Vector2Int,int>();q.Enqueue(start);d[start]=0;while(q.Count>0){var a=q.Dequeue();if(a==target)return d[a];foreach(var v in new[]{Vector2Int.up,Vector2Int.right,Vector2Int.down,Vector2Int.left}){var n=a+v;if(!d.ContainsKey(n)&&ExplorationPreviewMap.IsWalkable(field,n.x,n.y,3)){d[n]=d[a]+1;q.Enqueue(n);}}}throw new Exception("No connected path "+field);}
+public static void Execute(){var r=new Result();try{if(!Application.dataPath.Replace('\\','/').StartsWith("D:/Temp/UDT3TrustQuestAudit_20261020/")||Application.productName!="RoutePreflightV48")throw new Exception("Wrong clone identity");
+var field=PreviewMapId.EastPasture;var pos=new Vector2Int(20,12);
+foreach(var direction in new[]{PreviewExit.East,PreviewExit.East,PreviewExit.West,PreviewExit.West,PreviewExit.West}){
+var gate=direction==PreviewExit.East?new Vector2Int(39,12):new Vector2Int(0,12);
+int steps=Path(field,pos,gate);if(!ExplorationPreviewMap.TryExit(field,direction,out var next))throw new Exception("Missing exit");bool home=next==PreviewMapId.Village;if(!home)steps++;
+r.legs.Add(field+" -> "+next+": "+steps+" steps");if(r.legs.Count<=2)r.outboundSteps+=steps;else r.returnSteps+=steps;
+if(home)break;field=next;var spawn=ExplorationPreviewMap.SpawnForEntry(field,direction==PreviewExit.East?PreviewExit.West:PreviewExit.East);pos=new Vector2Int(Mathf.FloorToInt(spawn.x),Mathf.FloorToInt(spawn.y));}
+r.totalSteps=r.outboundSteps+r.returnSteps;r.minimumWalkingHours=r.totalSteps*24.0/100;r.realSecondsAt3_6=r.totalSteps/3.6;
+ManualExplorationSession.TryMaterial(PreviewMapId.EastPasture,out _,out r.eastPastureMaterial,out _,out _);ManualExplorationSession.TryMaterial(PreviewMapId.EastForestEasy,out _,out r.eastForestMaterial,out _,out _);ManualExplorationSession.TryMaterial(PreviewMapId.WestPasture,out _,out r.westPastureMaterial,out _,out _);
+var go=new GameObject("owned speed check");try{var view=go.AddComponent<ExplorationTilemapPreview>();if(Mathf.Abs(view.walkingSpeed-3.6f)>.0001f||Mathf.Abs(view.TileStepSeconds-1f/3.6f)>.0001f)throw new Exception("Speed mismatch");}finally{UnityEngine.Object.DestroyImmediate(go);}r.pass=true;
+}catch(Exception e){r.error=e.ToString();}File.WriteAllText(Output,JsonUtility.ToJson(r,true));EditorApplication.Exit(r.pass?0:1);}
+}
+#endif

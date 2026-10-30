@@ -1,0 +1,83 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+using UDT3.Core;
+using UDT3.Runtime;
+using UDT3.UI;
+
+public static class WindowsV117Build
+{
+    const string Evidence = "D:/unity/project/UDT3/Review/friend_rest_v117_20261027/";
+    [Serializable] sealed class Receipt { public string status,output; public int errors,warnings; }
+    static void Guard()
+    {
+        if (!Application.isBatchMode || Path.GetFullPath(Application.dataPath).Replace('\\','/') !=
+            "D:/Temp/UDT3TrustQuestAudit_20261020/Assets") throw new Exception("Owned clone and batch mode required.");
+    }
+    public static void AuditPresentation()
+    {
+        Guard();
+        UDT3.EditorTools.ActivityDayPresentationAudit.Execute();
+        var fonts = AssetDatabase.LoadAssetAtPath<GameTypography>("Assets/_UDT3/UI/GameTypography.asset");
+        var style = new GUIStyle { font=fonts.InterfaceFont, wordWrap=true };
+        var notes = new List<string>();
+        void Fit(string text,int size,float width,float height,bool bold=false)
+        {
+            style.fontSize=size; style.fontStyle=bold?FontStyle.Bold:FontStyle.Normal;
+            float actual=style.CalcHeight(new GUIContent(text),width);
+            if(actual>height+.01f)throw new Exception("Friend result text overflow: "+text+" | "+actual);
+            notes.Add(text+" | Height:"+actual+" / "+height);
+        }
+        var seen=new HashSet<string>();
+        for(int seed=0;seed<200;seed++)
+        {
+            var scene=FriendRestPresentation.Resolve(seed,0,0);
+            if(!seen.Add(scene.FriendId))continue;
+            Fit(scene.ActivityTitle,16,466,25,true);
+            Fit(scene.ExecutionText,12,466,48);
+            Fit(scene.CompletedText,12,466,48);
+            for(int month=1;month<=12;month++)
+                if(Resources.Load<ActivityMediaCatalog>("ActivityPresentationMedia").ForMode(scene.BackgroundModeId,month)==null)
+                    throw new Exception("Missing seasonal friend background:"+scene.BackgroundModeId+" / "+month);
+        }
+        if(seen.Count!=3)throw new Exception("Friend scene coverage missing.");
+        Fit("피로 20 감소",12,232,18); Fit("비용 -5 G",11,232,18);
+        Fit("리더십  99 → 100",14,232,20,true);
+        foreach(float viewHeight in new[]{630f,720f,1080f})
+        {
+            float panelHeight=12+25+8+466*9f/16f+8+48+12;
+            float total=32+8+panelHeight, top=(viewHeight-total)*.5f;
+            if(top<80 || top+total>GameFooterLayout.LogicalRect(1120,viewHeight,0,1).y-8)
+                throw new Exception("Friend result overlaps header/footer.");
+        }
+        File.WriteAllLines(Evidence+"presentation_audit.txt",notes);
+    }
+    public static void Release()
+    {
+        try
+        {
+            Guard();
+            if(!File.ReadAllText(Evidence+"friend_rest_audit.txt").StartsWith("PASS") ||
+                !File.Exists(Evidence+"presentation_audit.txt"))throw new Exception("Passing integration and text/layout audits required.");
+            PlayerSettings.companyName="DefaultCompany"; PlayerSettings.productName="UDT3_Demo_RC5";
+            PlayerSettings.bundleVersion="0.1.0-demo.rc5"; PlayerSettings.runInBackground=false;
+            EditorUserBuildSettings.development=false; EditorUserBuildSettings.allowDebugging=false;
+            EditorUserBuildSettings.connectProfiler=false;
+            const string output="D:/unity/project/UDT3/Builds/UDT3_Demo_RC5_v117/UDT3Demo_RC5.exe";
+            if(Directory.Exists(Path.GetDirectoryName(output)))throw new Exception("Fresh output required.");
+            var build=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
+                scenes=EditorBuildSettings.scenes.Where(scene=>scene.enabled).Select(scene=>scene.path).ToArray(),
+                locationPathName=output,target=BuildTarget.StandaloneWindows64,options=BuildOptions.None });
+            File.WriteAllText(Evidence+"build_report.json",JsonUtility.ToJson(new Receipt {
+                status=build.summary.result.ToString(),output=output,errors=build.summary.totalErrors,warnings=build.summary.totalWarnings },true));
+            EditorApplication.Exit(build.summary.result==BuildResult.Succeeded?0:1);
+        }
+        catch(Exception error){File.WriteAllText(Evidence+"build_failure.txt",error.ToString());EditorApplication.Exit(1);}
+    }
+}
+#endif
