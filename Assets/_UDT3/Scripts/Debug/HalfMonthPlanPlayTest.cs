@@ -937,7 +937,7 @@ namespace UDT3.DebugTools
         public IReadOnlyList<Rect> LastResultPanelRects => resultPanelRects.AsReadOnly();
         public Rect LastContentFrameRect { get; private set; }
         public Rect LastActivityMediaRect { get; private set; }
-        public bool IsScreenTransitioning => IsLocalPresentationBusy || IsAuthoredPageTransitioning || IsDialogueSceneTransitioning ||
+        public bool IsScreenTransitioning => IsBirthdayTransitioning || IsLocalPresentationBusy || IsAuthoredPageTransitioning || IsDialogueSceneTransitioning ||
             (visitReturnStart >= 0 && Time.realtimeSinceStartupAsDouble - visitReturnStart < DialogueScenePresentation.BackgroundRevealDuration);
         public float PresentedScreenOpacity { get; private set; } = 1;
         public float PresentedScreenOffsetY { get; private set; }
@@ -2538,7 +2538,7 @@ namespace UDT3.DebugTools
             Texture2D texture = GameGuiTheme.CreateTexture(color, rounded, radius, width, height);
             presentationTextures.Add(texture); return texture;
         }
-        private void OnDisable() { ReleaseBirthdayReader(); if(manualExplorationView!=null)manualExplorationView.gameObject.SetActive(false); StopAllCoroutines();localPresentationBusy=false;menuEntering=false;menuPresentationAlpha=1;authoredDialogue?.ResetContext();dialoguePointerSnapshot = null; pendingUiAction = null; ResetVisitMapFocus(); }
+        private void OnDisable() { PauseBirthdayPresentationClock(); ReleaseBirthdayReader(); if(manualExplorationView!=null)manualExplorationView.gameObject.SetActive(false); StopAllCoroutines();localPresentationBusy=false;menuEntering=false;menuPresentationAlpha=1;authoredDialogue?.ResetContext();dialoguePointerSnapshot = null; pendingUiAction = null; ResetVisitMapFocus(); }
         private void OnDestroy() { ReleaseManualExplorationView(); ReleaseExplorationCombatPresentation(); ReleaseVisuals(); }
         private void ReleaseVisuals()
         {

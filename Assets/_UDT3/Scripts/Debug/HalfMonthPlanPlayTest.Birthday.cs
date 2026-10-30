@@ -13,7 +13,8 @@ namespace UDT3.DebugTools
         private DialogueSequenceManuscript birthdayPage;
         private string birthdayReaderKey, birthdayRewardNotice;
         private HalfMonthXpProgression birthdayBoundProgression;
-        public bool IsBirthdayPresentation => lifeRunState?.Birthdays?.IsActive == true || !string.IsNullOrEmpty(birthdayRewardNotice);
+        public bool IsBirthdayPresentation => !birthdayCalendarHandoff && (lifeRunState?.Birthdays?.IsActive == true ||
+            PendingBirthdayResult!=null || HasBirthdayActivityResults || birthdayVisualPhase!=BirthdayVisualPhase.None);
         public int BirthdayLineIndex => lifeRunState?.Birthdays?.Active?.LineIndex ?? -1;
         public string BirthdayPresentedText => birthdayReader?.PresentedText ?? "";
 
@@ -21,11 +22,16 @@ namespace UDT3.DebugTools
         {
             BindBirthdayRewardDecorators();
             if (DemoExperiencePolicy.Enabled || lifeRunState == null || progression == null) return;
+            if(IsBirthdayPresentation)
+            {
+                if(birthdayVisualPhase==BirthdayVisualPhase.None)BeginBirthdayEntrance();
+                TickBirthdayVisualTransition();TickBirthdayResultPresentation();
+            }
             if (lifeRunState.Birthdays?.IsActive == true)
             {
                 if (IsSaveBlocked || FindAnyObjectByType<LifeMenuView>()?.IsOpen == true)
                 { ReleaseBirthdayReader(); return; }
-                if (!IsSaveBlocked && birthdayReader == null) BuildBirthdayReader();
+                if (!IsSaveBlocked && birthdayVisualPhase==BirthdayVisualPhase.Dialogue && birthdayReader == null) BuildBirthdayReader();
                 return;
             }
             // The final plan has no StartNextPlan call; it still owns its birthday.
@@ -49,8 +55,8 @@ namespace UDT3.DebugTools
                 if (!string.IsNullOrEmpty(reason)) BlockLifeRestore(reason);
                 return false;
             }
-            if (!SaveLifeProgress("BIRTHDAY_STARTED")) return true;
-            BuildBirthdayReader();
+            BeginBirthdayEntrance();
+            SaveLifeProgress("BIRTHDAY_STARTED");
             return true;
         }
 
@@ -66,7 +72,7 @@ namespace UDT3.DebugTools
         private void BuildBirthdayReader()
         {
             var active = lifeRunState?.Birthdays?.Active;
-            if (active == null) return;
+            if (active == null || birthdayVisualPhase!=BirthdayVisualPhase.Dialogue) return;
             if (!BirthdayService.TryGetDialogue(active, out var sequence, out string reason))
             { BlockLifeRestore(reason); return; }
             if (!BirthdayService.ValidateCalendarBinding(lifeRunState, calendar, out reason))
@@ -95,7 +101,7 @@ namespace UDT3.DebugTools
         public void AdvanceBirthdayLine() => birthdayReader?.Advance();
         private void CompleteBirthdayLine()
         {
-            if (IsSaveBlocked || FindAnyObjectByType<LifeMenuView>()?.IsOpen == true)
+            if (birthdayVisualPhase!=BirthdayVisualPhase.Dialogue || IsSaveBlocked || FindAnyObjectByType<LifeMenuView>()?.IsOpen == true)
             { ReleaseBirthdayReader(); return; }
             var active = lifeRunState?.Birthdays?.Active;
             if (active == null || birthdayReaderKey != active.OccurrenceId + ":" + active.LineIndex) return;
@@ -123,17 +129,27 @@ namespace UDT3.DebugTools
                 (hasBonus
                 ? "\n다음 반달에 참석 NPC별로 일하기 임금·배우기 경험치가 각각 1회 25% 늘어납니다."
                 : "");
+            BeginBirthdayResults(active);
             SaveLifeProgress("BIRTHDAY_COMPLETED");
         }
 
         public bool DismissBirthdayRewards()
         {
-            if (string.IsNullOrEmpty(birthdayRewardNotice) || IsSaveBlocked) return false;
+            if (birthdayVisualPhase!=BirthdayVisualPhase.Results || !CanContinueBirthdayResults) return false;
+            if(birthdayResultOccurrence?.Attendees!=null)
+                foreach(var attendee in birthdayResultOccurrence.Attendees)
+                {
+                    if(attendee.IsFriend)continue;
+                    var gain=lifeRunState.TrustQuests.FindAffinityGain(attendee.ParticipantId,birthdayResultOccurrence.OccurrenceId);
+                    if(gain!=null && !TrustQuestService.TryAcknowledgeAffinity(lifeRunState,gain.ReceiptId,out string reason))
+                    {BlockLifeRestore(reason);return false;}
+                }
+            lifeRunState.MemoryState.SetGlobalTag(new UDT3.Core.StableId("TAG_UI_BIRTHDAY_RESULTS_ACK_V1_"+birthdayResultOccurrence.HalfMonthOffset),true,out _);
+            if(!SaveLifeProgress("BIRTHDAY_RESULTS_ACKNOWLEDGED"))return false;
             DialogueReaderUI.PauseAtChoice();
-            birthdayRewardNotice = null;
-            if(lifeRunState?.CombatProgress?.Phase==CombatFlowPhase.AdvanceCalendar &&
-                lifeRunState.CombatProgress.SourceHalfMonth==HalfMonthOffset) return AdvanceAfterCombat(false);
-            return IsCalendarComplete ? CancelSchedule() : StartNextPlan(plan);
+            birthdayVisualPhase=BirthdayVisualPhase.Exiting;birthdayVisualElapsed=0;
+            birthdayVisualLastTick=Time.realtimeSinceStartupAsDouble;birthdayExitBlackPresented=false;
+            return true;
         }
 
         private void ReleaseBirthdayReader()
@@ -146,6 +162,13 @@ namespace UDT3.DebugTools
         private void DrawBirthdayPresentation()
         {
             if (sceneUi != null) sceneUi.ContentOpacity=1;
+            GUI.matrix=Matrix4x4.identity;GUI.color=Color.white;
+            if(birthdayVisualPhase==BirthdayVisualPhase.Entering && !BirthdayBackgroundActive)
+            {
+                if(birthdayOutgoingBackground!=null)SceneUiDrawing.DrawSprite(new Rect(0,0,Screen.width,Screen.height),birthdayOutgoingBackground,ScaleMode.ScaleAndCrop,"BirthdayOutgoingBackground");
+                else if(birthdayOutgoingTexture!=null)SceneUiDrawing.DrawTexture(new Rect(0,0,Screen.width,Screen.height),birthdayOutgoingTexture,ScaleMode.ScaleAndCrop,"BirthdayOutgoingBackground");
+            }
+            BlackOverlay(PresentedBirthdayDimAlpha);
             GUI.matrix = BaseViewMatrix(); GUI.color=Color.white;
             if (IsSaveBlocked)
             {
@@ -155,14 +178,13 @@ namespace UDT3.DebugTools
                     Queue(() => { if (SaveLifeProgress("BIRTHDAY_SAVE_RETRY")) { ReleaseBirthdayReader(); BuildBirthdayReader(); } });
                 return;
             }
-            if (!string.IsNullOrEmpty(birthdayRewardNotice))
+            if (HasBirthdayActivityResults)
             {
-                var rect = new Rect(viewWidth*.24f, viewHeight*.34f, viewWidth*.52f, 170);
-                Box(rect,card); Label(Inset(rect,18),birthdayRewardNotice,centeredBody,"BirthdayRewards");
-                if (BottomButton(GameFooterLayout.LogicalRect(viewWidth,viewHeight,0,1),"계속하기",quietButton)) Queue(()=>DismissBirthdayRewards());
+                float alpha=birthdayVisualPhase==BirthdayVisualPhase.Exiting ? 1 : TransitionEase(birthdayVisualElapsed,.25f);
+                GUI.color=new Color(1,1,1,alpha);DrawBirthdayActivityResults();DrawBirthdayBlack();
                 return;
             }
-            if (birthdayReader == null) return;
+            if (birthdayReader == null){DrawBirthdayBlack();return;}
             var p = birthdayReader;
             if (p.PresentedPortrait != null) SceneUiDrawing.DrawSprite(DialogueScenePresentation.PortraitRect(new Vector2(viewWidth,viewHeight)),p.PresentedPortrait,ScaleMode.ScaleToFit);
             Rect panel = DialogueVisuals.Panel(new Vector2(viewWidth,viewHeight),!p.PresentedDialogue,p.PresentedText);
@@ -172,6 +194,7 @@ namespace UDT3.DebugTools
             Label(new Rect(panel.x+20,y,panel.width-78,panel.yMax-y-14),p.RevealedText,
                 new GUIStyle(DialogueVisuals.TextStyle(body)){font=typography?.StoryFont,fontSize=13,wordWrap=true},"BirthdayDialogue");
             DialogueVisuals.Next(panel,p.TextComplete);
+            DrawBirthdayBlack();
         }
 
         private void BindBirthdayRewardDecorators()

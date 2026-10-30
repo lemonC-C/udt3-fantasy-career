@@ -167,7 +167,7 @@ namespace UDT3.EditorTools
                     "Native frame lost its six-logical-pixel width");
                 image.rectTransform.offsetMin=new Vector2(3,4);image.rectTransform.offsetMax=new Vector2(-5,-6);
                 cardRect.sizeDelta+=new Vector2(20,30);
-                AssertSameCorners(frame.rectTransform,image.rectTransform);
+                AssertExpandedCorners(frame.rectTransform,image.rectTransform,2);
                 var feedback=card.AddComponent<FlowButtonPressFeedback>();
                 // EditMode fixtures do not receive the runtime lifecycle callbacks.
                 // Initialize this owned component exactly as entering Play would.
@@ -178,12 +178,13 @@ namespace UDT3.EditorTools
                 };
                 feedback.OnPointerDown(pointer);
                 Require(Mathf.Abs(card.transform.localScale.x-feedback.pressedScale)<.0001f,"Press fixture did not shrink the card");
-                AssertSameCorners(frame.rectTransform,image.rectTransform);
+                AssertExpandedCorners(frame.rectTransform,image.rectTransform,2);
                 feedback.OnPointerUp(pointer);
 
                 // A large viewport can make a six-logical-pixel band wider than the
                 // fixed sliced corner. Its inner corner must collapse without inversion.
                 frame.Configure(12,6,3,Color.white,image);
+                AssertExpandedCorners(frame.rectTransform,image.rectTransform,3);
                 using(var mesh=new UnityEngine.UI.VertexHelper())
                 {
                     typeof(RoundedRainbowFrame).GetMethod("OnPopulateMesh",Private,null,new[]{typeof(UnityEngine.UI.VertexHelper)},null).Invoke(frame,new object[]{mesh});
@@ -202,12 +203,14 @@ namespace UDT3.EditorTools
                 UnityEngine.Object.DestroyImmediate(canvas);UnityEngine.Object.DestroyImmediate(sprite);UnityEngine.Object.DestroyImmediate(texture);
             }
         }
-        private static void AssertSameCorners(RectTransform frame,RectTransform image)
+        private static void AssertExpandedCorners(RectTransform frame,RectTransform image,float logicalScale)
         {
             var frameCorners=new Vector3[4];var imageCorners=new Vector3[4];
             frame.GetWorldCorners(frameCorners);image.GetWorldCorners(imageCorners);
-            for(int i=0;i<4;i++)Require(Vector3.Distance(frameCorners[i],imageCorners[i])<.001f,
-                "Native frame detached from the actual image under authored offsets, resize or press");
+            var outward=new[]{new Vector3(-1,-1),new Vector3(-1,1),new Vector3(1,1),new Vector3(1,-1)};
+            for(int i=0;i<4;i++)Require(Vector3.Distance(frameCorners[i],
+                imageCorners[i]+image.TransformVector(outward[i]*logicalScale))<.001f,
+                "Native frame must extend one logical unit per side under authored offsets, resize or press");
         }
         private static void AssertMoneyRuns(HalfMonthPlanPlayTest host,PlanActivityCard card,int baseGold,bool bonus)
         {

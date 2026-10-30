@@ -69,7 +69,7 @@ namespace UDT3.UI
             if(coreBackground!=null)backgroundSprite=coreBackground;
             // Resolve from current state each frame so dismissing the birthday restores the normal scene.
             if(screen==GameFlowScreen.Life && activeLife?.IsBirthdayPresentation==true)
-                backgroundSprite=EventBackgroundCatalog.BirthdayOr(backgroundSprite);
+                backgroundSprite=activeLife.ResolveBirthdayPresentationBackground(backgroundSprite);
             bool keepEntrance=flow.SeamlessEntry && (screen==GameFlowScreen.Title || screen==GameFlowScreen.CharacterCreation);
             if(keepEntrance && session.entranceBackground!=null)backgroundSprite=session.entranceBackground;
             if(keepEntrance)foreach(var shade in flow.GetComponentsInChildren<Image>(true))if(shade.name.Contains("Readability"))shade.color=session.entranceShade;

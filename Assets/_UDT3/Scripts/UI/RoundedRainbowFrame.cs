@@ -20,13 +20,16 @@ namespace UDT3.UI
             {
                 // Sliced Images keep their source-pixel corners in Canvas units;
                 // multiplying that radius by the logical layout scale makes the
-                // outline rounder than its card. Share the image's actual rect so
+                // outline rounder than its card. Follow the image's actual rect so
                 // authored offsets, resizing and the button's press scale all match.
                 radius=cornerRadius/Mathf.Max(.01f,sourceImage.pixelsPerUnit*sourceImage.pixelsPerUnitMultiplier);
                 if(rectTransform.parent!=sourceImage.rectTransform)rectTransform.SetParent(sourceImage.rectTransform,false);
                 rectTransform.localScale=Vector3.one;rectTransform.localRotation=Quaternion.identity;
                 rectTransform.anchorMin=Vector2.zero;rectTransform.anchorMax=Vector2.one;
-                rectTransform.offsetMin=rectTransform.offsetMax=Vector2.zero;
+                // Grow the total width and height by two logical units, centered
+                // on the card, while retaining its native radius and line width.
+                rectTransform.offsetMin=-Vector2.one*scale;
+                rectTransform.offsetMax=Vector2.one*scale;
             }
             color=tint;raycastTarget=false;SetVerticesDirty();
         }

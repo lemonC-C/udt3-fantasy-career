@@ -22,11 +22,11 @@ namespace UDT3.DebugTools
         public bool IsLocalPresentationBusy => localPresentationBusy || homePresentationStart >= 0 || activityPresentationStart >= 0 || visitResultFadeStart >= 0;
         public float PresentedHomeHudAlpha { get; private set; }
         public float PresentedHomeBackgroundAlpha { get; private set; }
-        public float PresentedLocalBlackAlpha => (IsChiefDialogueScene || IsVisitPresentation) ? Mathf.Max(localBlackAlpha, DialogueSceneFrame.BlackAlpha) : activityPresentationStart >= 0 ? Mathf.Max(localBlackAlpha,
+        public float PresentedLocalBlackAlpha => IsBirthdayPresentation ? Mathf.Max(localBlackAlpha,PresentedBirthdayBlackAlpha) : (IsChiefDialogueScene || IsVisitPresentation) ? Mathf.Max(localBlackAlpha, DialogueSceneFrame.BlackAlpha) : activityPresentationStart >= 0 ? Mathf.Max(localBlackAlpha,
             DialogueScenePresentation.Entry(Time.realtimeSinceStartupAsDouble - activityPresentationStart, TransitionSettings.dialogue).BlackAlpha) : localBlackAlpha;
         public float PresentedMenuAlpha => menuPresentationAlpha;
         public bool IsGuideDimActive => CanPresentGuide && IsChiefGuideInputLocked && !IsChiefFirstGuidePopupOpen && !IsChiefFreeGuidePopupOpen && !IsMemoryGuidePopupOpen && !IsChiefDialogueScene && !chiefExitPending;
-        public float PresentedUpperUiAlpha => !lifePresentationStarted || IsAuthoredPageTransitioning ? 0 : (IsChiefDialogueScene || IsVisitPresentation) ? DialogueSceneFrame.ContentAlpha : homePresentationStart >= 0 ? PresentedHomeHudAlpha :
+        public float PresentedUpperUiAlpha => IsBirthdayPresentation ? BirthdayUpperUiAlpha : !lifePresentationStarted || IsAuthoredPageTransitioning ? 0 : (IsChiefDialogueScene || IsVisitPresentation) ? DialogueSceneFrame.ContentAlpha : homePresentationStart >= 0 ? PresentedHomeHudAlpha :
             activityPresentationStart >= 0 ? DialogueScenePresentation.Entry(Time.realtimeSinceStartupAsDouble - activityPresentationStart, TransitionSettings.dialogue).ContentAlpha : 1;
         private bool CanPresentGuide => homePresentationStart < 0 && activityPresentationStart < 0 && visitResultFadeStart < 0 && (!localPresentationBusy || menuEntering);
         public float PresentedVisitResultAlpha => visitResultFadeStart < 0 ? 1 :
@@ -178,6 +178,12 @@ namespace UDT3.DebugTools
             action();
             // Media selection runs in the scene's presentation update before its reveal.
             yield return null;
+            if(IsBirthdayPresentation)
+            {
+                localBlackAlpha=0;localPresentationBusy=false;
+                activityPresentationStart=homePresentationStart=visitResultFadeStart=-1;
+                yield break;
+            }
             if(chief) chiefEntryStart = Time.realtimeSinceStartupAsDouble;
             else if(IsVisitPresentation) visitEntryStart = Time.realtimeSinceStartupAsDouble;
             localBlackAlpha = 0; localPresentationBusy = false;
