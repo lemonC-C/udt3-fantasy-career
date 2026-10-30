@@ -1,0 +1,47 @@
+﻿ID,활동,종류,NPC,필요조건,증거ID,필요관계단계,필요신뢰별,기력,피로,기준Gold,총XP,능력별XP,신규선택대상,온보딩직후해금
+ACT_EXPLORE_WEST_PASTURE,서쪽 초장 탐방,탐방,,None,,0,0,32,9,0,24,체력 4; 관찰 12; 예측 8,True,False
+ACT_WORK_HERBALIST_DRY_HERBS,약초 말리기,일하기,NPC_HERBALIST,PriorSuccessfulVisit,ACT_VISIT_HERBALIST,0,0,23,6,12,14,관찰 10; 지식 4,True,False
+ACT_WORK_TAILOR_MENDING_ASSIST,수선 보조,일하기,NPC_TAILOR,PriorSuccessfulVisit,ACT_VISIT_TAILOR,0,0,23,5,12,14,재주 10; 관찰 4,True,False
+ACT_WORK_STOREKEEPER_DELIVERY_SORT,배송물자 분류,일하기,NPC_STOREKEEPER,PriorSuccessfulVisit,ACT_VISIT_STOREKEEPER,0,0,23,7,13,14,예측 10; 관찰 4,True,False
+ACT_WORK_MERCHANT_STALL_ASSIST,가판 정리·판매 보조,일하기,NPC_MERCHANT,PriorSuccessfulVisit,ACT_VISIT_MERCHANT,0,0,23,6,13,14,예측 10; 공감 4,True,False
+ACT_WORK_INNKEEPER_ROOM_TABLE_PREP,객실·식탁 준비,일하기,NPC_INNKEEPER,PriorSuccessfulVisit,ACT_VISIT_INNKEEPER,0,0,23,6,12,14,공감 10; 관찰 4,True,False
+ACT_WORK_MUSICIAN_PERFORMANCE_PREP,공연 준비 보조,일하기,NPC_MUSICIAN,PriorSuccessfulVisit,ACT_VISIT_MUSICIAN,0,0,23,4,11,14,창의 10; 관찰 4,True,False
+ACT_WORK_SCRIBE_DOCUMENT_COPY,문서 분류·필사 보조,일하기,NPC_SCRIBE,PriorSuccessfulVisit,ACT_VISIT_SCRIBE,0,0,23,4,11,14,지식 10; 관찰 4,True,False
+ACT_WORK_BLACKSMITH_COLD_HORSESHOE_SORT,말굽 고치기 보조,일하기,NPC_BLACKSMITH,PriorSuccessfulVisit,ACT_VISIT_BLACKSMITH,0,0,23,8,14,14,재주 10; 관찰 4,True,True
+ACT_TRAIN_SELF_STAMINA_BASIC,맨몸 기초 단련,개인수련,,None,,0,0,18,4,0,16,체력 8; 기민 4; 예측 4,True,True
+ACT_TRAIN_SELF_KNOWLEDGE_BASIC,읽고 요약하기,개인수련,,InventoryItem,BOOK_KNOWLEDGE_PRIMER,0,0,18,4,0,16,지식 8; 창의 4; 관찰 4,True,False
+ACT_TRAIN_SELF_AGILITY_BASIC,발놀림·균형 연습,개인수련,,None,,0,0,18,4,0,16,기민 8; 창의 4; 체력 4,True,True
+ACT_TRAIN_SELF_CRAFT_BASIC,매듭·손기술 연습,개인수련,,None,,0,0,18,4,0,16,재주 8; 창의 4; 관찰 4,True,True
+ACT_TRAIN_SELF_OBSERVATION_BASIC,관찰기록법 따라하기,개인수련,,InventoryItem,BOOK_OBSERVATION_METHOD,0,0,18,4,0,16,관찰 8; 창의 4; 공감 4,True,False
+ACT_TRAIN_SELF_EMPATHY_BASIC,대화 되짚어보기,개인수련,,GlobalTag,TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED,0,0,18,4,0,16,공감 8; 지식 4; 관찰 4,True,True
+ACT_TRAIN_SELF_CREATIVITY_BASIC,짧은 이야기·도안 만들기,개인수련,,None,,0,0,18,4,0,16,창의 8; 예측 4; 지식 4,True,True
+ACT_REST_HOME,집에서 푹 쉬기,혼자 쉬기,,None,,0,0,0,-50,0,0,,True,True
+ACT_VISIT_CHIEF,촌장,방문,NPC_CHIEF,None,,0,0,10,2,0,0,,True,True
+ACT_VISIT_GUARD,마을 경비,방문,NPC_GUARD,None,,0,0,10,2,0,0,,True,True
+ACT_VISIT_SCRIBE,서기관,방문,NPC_SCRIBE,None,,0,0,10,2,0,0,,True,True
+ACT_VISIT_STOREKEEPER,창고지기,방문,NPC_STOREKEEPER,None,,0,0,10,2,0,0,,True,True
+ACT_VISIT_MERCHANT,시장 상인,방문,NPC_MERCHANT,None,,0,0,10,2,0,0,,True,True
+ACT_VISIT_HERBALIST,약초사,방문,NPC_HERBALIST,None,,0,0,10,2,0,0,,True,True
+ACT_VISIT_INNKEEPER,여관주인,방문,NPC_INNKEEPER,None,,0,0,10,2,0,0,,True,True
+ACT_VISIT_BLACKSMITH,대장장이,방문,NPC_BLACKSMITH,None,,0,0,10,2,0,0,,True,True
+ACT_VISIT_TAILOR,재봉사,방문,NPC_TAILOR,None,,0,0,10,2,0,0,,True,True
+ACT_VISIT_INSTRUCTOR,교관,방문,NPC_INSTRUCTOR,None,,0,0,10,2,0,0,,True,True
+ACT_VISIT_HUNTER,사냥꾼,방문,NPC_HUNTER,None,,0,0,10,2,0,0,,True,True
+ACT_VISIT_MUSICIAN,악사,방문,NPC_MUSICIAN,None,,0,0,10,2,0,0,,True,True
+ACT_VISIT_COACHMAN,마부,방문,NPC_COACHMAN,None,,0,0,10,2,0,0,,True,True
+ACT_LEARN_HERBALIST_IDENTIFY_HERBS,약재 판별 배우기,배우기,NPC_HERBALIST,RelationStage,,2,0,24,6,-60,40,관찰 28; 재주 6; 지식 6,True,False
+ACT_LEARN_BLACKSMITH_FORGE_RING,철제 고리 제작 배우기,배우기,NPC_BLACKSMITH,RelationStage,,2,0,24,6,-60,40,재주 28; 관찰 6; 체력 6,True,False
+ACT_LEARN_TAILOR_MAKE_TRAVEL_BAG,여행용 가방 제작 배우기,배우기,NPC_TAILOR,RelationStage,,2,0,24,6,-60,40,창의 28; 재주 6; 공감 6,True,False
+ACT_LEARN_GUARD_PATROL_ROUTE,경계·순찰 동선 배우기,배우기,NPC_GUARD,RelationStage,,2,0,24,6,-60,40,기민 28; 예측 6; 관찰 6,True,False
+ACT_LEARN_STOREKEEPER_LOGISTICS,물류·장부 흐름 배우기,배우기,NPC_STOREKEEPER,RelationStage,,2,0,24,6,-60,40,예측 28; 지식 6; 관찰 6,True,False
+ACT_LEARN_COACHMAN_CART_ROUTE,수레·길 판단 배우기,배우기,NPC_COACHMAN,TrustQuestStars,,0,1,24,6,-60,40,기민 28; 예측 6; 관찰 6,True,False
+ACT_LEARN_MERCHANT_TRADE_JUDGMENT,가격·교역 판단 배우기,배우기,NPC_MERCHANT,RelationStage,,2,0,24,6,-60,40,예측 28; 공감 6; 지식 6,True,False
+ACT_LEARN_INSTRUCTOR_STAMINA_BASIC,기초 체력훈련 배우기,배우기,NPC_INSTRUCTOR,None,,0,0,24,6,-60,40,체력 28; 기민 6; 관찰 6,True,True
+ACT_LEARN_HUNTER_READ_TRACKS,흔적 읽기 배우기,배우기,NPC_HUNTER,RelationStage,,2,0,24,6,-60,40,관찰 28; 예측 6; 지식 6,True,False
+ACT_LEARN_INNKEEPER_GUEST_OPERATIONS,손님 응대·운영 배우기,배우기,NPC_INNKEEPER,RelationStage,,2,0,24,6,-60,40,공감 28; 예측 6; 관찰 6,True,False
+ACT_LEARN_MUSICIAN_COMPOSE_PERFORMANCE,연주·이야기 구성 배우기,배우기,NPC_MUSICIAN,RelationStage,,2,0,24,6,-60,40,창의 28; 공감 6; 관찰 6,True,False
+ACT_LEARN_SCRIBE_COMPARE_RECORDS,기록 대조 배우기,배우기,NPC_SCRIBE,RelationStage,,2,0,24,6,-60,40,지식 28; 예측 6; 관찰 6,True,False
+ACT_REST_FRIEND,친구와 쉬기,친구와 쉬기,,None,,0,0,8,-20,-5,5,리더십 5,False,False
+ACT_REST_FRIEND_URIYA,우리야,친구와 쉬기,,None,,0,0,8,-20,-5,12,리더십 8; 체력 4,True,True
+ACT_REST_FRIEND_DEBORAH,드보라,친구와 쉬기,,None,,0,0,8,-20,-5,12,리더십 8; 공감 4,True,True
+ACT_REST_FRIEND_TIMOTHY,디모데,친구와 쉬기,,None,,0,0,8,-20,-5,12,리더십 8; 예측 4,True,True

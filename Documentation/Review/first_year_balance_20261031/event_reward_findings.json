@@ -1,0 +1,167 @@
+{
+  "status": "SOURCE_AUDIT_COMPLETE_RUNTIME_EVENT_MATRIX_PENDING",
+  "scope": "Read-only production source and current data inspection; no Owner save access; no tuning changes; seasonal HOLD respected.",
+  "core": {
+    "currentNumericXp": 0,
+    "gold": 0,
+    "fatigue": 0,
+    "affinity": 0,
+    "numericRewardOperationImplemented": false,
+    "firstYearEventIds": [
+      "EV_CORE_C01",
+      "EV_CORE_C02",
+      "EV_CORE_C03",
+      "EV_CORE_C04"
+    ],
+    "rewardDepthScope": "NONE/BASIC/DEEP are stored performance evidence, not an XP grant amount.",
+    "runtimeHarness": "Tools/FirstYearBalance_20261031/FirstYearEventRewardAudit.cs",
+    "currentC01Resolver": "C01ContentVersionResolver.ForNewEntry -> Resources/CoreEvents/C01_SequentialV3"
+  },
+  "mandatoryC01Combat": {
+    "xp": 0,
+    "gold": 0,
+    "fatigue": 0,
+    "faintRecoveryNpcAffinity": 1,
+    "usesExistingAffinityReceipt": true,
+    "source": "Assets/_UDT3/Scripts/State/RunCombatState.cs:BeginAftermath,CompleteRecovery"
+  },
+  "birthday": {
+    "affinityGain": 10,
+    "affinityCap": 100,
+    "fatigueAfter": 0,
+    "xpDirect": 0,
+    "goldDirect": 0,
+    "participantPolicy": "Fixed friends3 + actual met regular NPCs up to2 sorted affinity descending then ordinal NPC ID.",
+    "eligibilityFreeze": "Before birthday +10 is paid; only currently available cards passed by HalfMonthPlanPlayTest.CompleteBirthdayLine.",
+    "bonusPolicy": "Next half only; each attended regular NPC independently WORK once and already-unlocked LEARN once.",
+    "reservation": "Lowest matching planned slot gets bonus; edits/reorder derive reservations without consuming tokens; same token cannot decorate later repeated slots.",
+    "rounding": "floor(amount*25/100); learning floors each stat grant separately; wage floors extra based on actual wage after normal year/efficiency rounding.",
+    "currentLearningBaseGrants": [
+      28,
+      6,
+      6
+    ],
+    "currentLearningExtraGrants": [
+      7,
+      1,
+      1
+    ],
+    "currentLearningBaseTotal": 40,
+    "currentLearningFinalTotal": 49,
+    "currentLearningEffectiveBonusPercent": 22.5,
+    "wageExamples": [
+      {
+        "base": 11,
+        "extra": 2,
+        "total": 13,
+        "effectivePercent": 18.181818181818183
+      },
+      {
+        "base": 12,
+        "extra": 3,
+        "total": 15,
+        "effectivePercent": 25.0
+      },
+      {
+        "base": 13,
+        "extra": 3,
+        "total": 16,
+        "effectivePercent": 23.076923076923077
+      },
+      {
+        "base": 14,
+        "extra": 3,
+        "total": 17,
+        "effectivePercent": 21.428571428571427
+      }
+    ],
+    "consumptionOrder": "Apply settlement -> quote/consume matching token -> persist whole RunState. Consuming before matching actual resource/XP receipt is rejected.",
+    "duplicateProtection": "Birthday occurrence rewards committed idempotently; token validates original slot/activity/actual resource and XP receipts; save envelope rejects paid-but-unconsumed transient state."
+  },
+  "routineAffinity": {
+    "visitCompleted": 4,
+    "workCompleted": 2,
+    "learnCompleted": 4,
+    "directFriendRestCompleted": 0,
+    "source": "HalfMonthPlanPlayTest.cs:567,1999 and RoutineDialogueSession.cs:160-169; friend activity cards familiarityGain0.",
+    "dedup": "NPC+source occurrence and scheduled NPC+interactionIndex; redundant dialogue/greeting writes do not add twice."
+  },
+  "trust": {
+    "registeredQuests": 39,
+    "firstThreshold": 30,
+    "completionAffinity": 2,
+    "handoverSlotCost": 0,
+    "handoverXp": 0,
+    "handoverGold": 0,
+    "source": "TrustQuestDefinition.cs CompletionAffinityGain and TrustQuestService.TryComplete only apply material inventory/affinity/trust records; no numeric XP/gold calls.",
+    "atAffinity100": "PendingNpcMemoryCardClaim only; not proof of actual registered memory card supply.",
+    "requestWorkMode": "Mode cost exists; actual generic joint-work activity cards must be counted from current catalog. Do not credit proposed13XP merely for material handover."
+  },
+  "books": {
+    "items": [
+      "BOOK_KNOWLEDGE_PRIMER",
+      "BOOK_OBSERVATION_METHOD"
+    ],
+    "marketPrice": 32,
+    "marketMinimumStage": 0,
+    "scribePrice": 18,
+    "scribeMinimumStage": 1,
+    "directXp": 0,
+    "source": "Resources/VisitPurchases/Books.json; VisitPurchaseService and PlayerState.TryPurchaseUniqueItem commit unique inventory+payment only."
+  },
+  "proposalVsRuntime": {
+    "xpDesignV2Applied": false,
+    "friendOldProposalPrimaryXp": 5,
+    "currentDirectFriendPrimaryXp": 8,
+    "currentDirectFriendSecondaryXp": 4,
+    "proposedY1CoreBaseBasicDeepXp": [
+      18,
+      24,
+      30
+    ],
+    "proposedY1ActualBattleAdditionalXp": 6,
+    "currentCoreAndMandatoryCombatXp": 0
+  },
+  "sources": [
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/CoreCompletionCommitter.cs",
+      "sha256": "089352b699c0a9d5139ee96e2a5733f1d26f3fed29e32e0b60514fa1a2fbef5b"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/ResultOperationResolver.cs",
+      "sha256": "20148ce1ac186b35b4f6096749716bd3caa672fc2c3f913ff9d8dc75c5b98d44"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/State/RunCombatState.cs",
+      "sha256": "bdcb6b3bcb0b1bd0a6c00ecffee3fc18471123964fe3f373dd77cf233c70bfce"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/BirthdayService.cs",
+      "sha256": "88a2abb00ebe3f62811c3c9206a317e36fdb2b87d823b6fcd0fac92fb35c1e69"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.Birthday.cs",
+      "sha256": "ed3576fd955babe5d882414403e978b2b501d3b521f11132eaf90a770f6edebd"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/RoutineDialogueSession.cs",
+      "sha256": "d1c3fea762f757f03e7a65ed6a6e3df6a11abdd34683ecd1fa0276be9565eb88"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Core/TrustQuestDefinition.cs",
+      "sha256": "b1bd89cb0808fd26540dbd8475bb559c13ff44ee82de2cfbffef0f73038d4e91"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/TrustQuestService.cs",
+      "sha256": "0ed06d9c4398ab2b9d975976f06365a56be4e8a7350cd1c87b50f20d9b13b0bd"
+    },
+    {
+      "path": "Assets/_UDT3/Resources/VisitPurchases/Books.json",
+      "sha256": "074a7559ff677a2cc446ab1d8bb3293742441524b7eb4cf347460098acc99890"
+    },
+    {
+      "path": "Assets/_UDT3/Resources/Growth/ProgressionCurriculumV17.json",
+      "sha256": "7fc4a840d00bce1dfde63af8965b830dd572f4ffaf4fc4c9b2bbfec2d328840d"
+    }
+  ]
+}

@@ -1,0 +1,563 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "checks": 424,
+    "productionChanged": false,
+    "ownerSaveAccess": false,
+    "physicalUiInputExecuted": false,
+    "hostCombatUnlockModeled": false,
+    "scope": "Actual ManualExplorationSession/ExplorationSlotSession/ExplorationProgressState and HalfMonthXpProgression APIs over fresh, registered, owned in-memory fixtures. Native UI button/coroutine was source-reviewed, not clicked. No Owner saves accessed.",
+    "hostGateLimit": "Fresh domain fixture has no RunCombatState. ExplorationSlotSession.Begin permits that domain state; the full game host independently requires Full-alpha exploration policy plus completed mandatory combat. This test does not claim exploration is available before C01 combat in natural play.",
+    "uiSourcePath": "HalfMonthPlanPlayTest.ExplorationHud.OpenExplorationHudMenu(0) -> ConfirmExplorationRest(true) -> RestExplorationFade -> ExplorationSlotSession.Camp; source checks no margin-shortage condition.",
+    "conclusion": "REPRODUCED: actual manual exploration can remain at the initial tile, camp with full composure, and obtain the full24XP with zero movement/encounters by spending72/96h in12/16 camps. Actual slot settlement pays the24XP once. This is a balance-policy finding, not an automatic tuning change.",
+    "camping": [
+        {
+            "totalHours": 72,
+            "camps": 12,
+            "movedTiles": 0,
+            "encounters": 0,
+            "collectedQuantity": 0,
+            "finalXp": 24,
+            "settledXp": 24,
+            "fatigueAfterSettlement": 9,
+            "energyAfterSettlement": 68,
+            "manualMap": true,
+            "initialMarginFull": true,
+            "firstCampWhileFullAccepted": true,
+            "domainStateValid": true,
+            "settled": true,
+            "steps": [
+                {
+                    "count": 1,
+                    "xp": 2,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 6.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 2,
+                    "xp": 4,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 12.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 3,
+                    "xp": 6,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 18.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 4,
+                    "xp": 8,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 24.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 5,
+                    "xp": 10,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 30.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 6,
+                    "xp": 12,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 36.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 7,
+                    "xp": 14,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 42.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 8,
+                    "xp": 16,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 48.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 9,
+                    "xp": 18,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 54.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 10,
+                    "xp": 20,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 60.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 11,
+                    "xp": 22,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 66.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 12,
+                    "xp": 24,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 72.0,
+                    "margin": 10.0
+                }
+            ]
+        },
+        {
+            "totalHours": 96,
+            "camps": 16,
+            "movedTiles": 0,
+            "encounters": 0,
+            "collectedQuantity": 0,
+            "finalXp": 24,
+            "settledXp": 24,
+            "fatigueAfterSettlement": 9,
+            "energyAfterSettlement": 68,
+            "manualMap": true,
+            "initialMarginFull": true,
+            "firstCampWhileFullAccepted": true,
+            "domainStateValid": true,
+            "settled": true,
+            "steps": [
+                {
+                    "count": 1,
+                    "xp": 1,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 6.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 2,
+                    "xp": 3,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 12.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 3,
+                    "xp": 4,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 18.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 4,
+                    "xp": 6,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 24.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 5,
+                    "xp": 7,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 30.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 6,
+                    "xp": 9,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 36.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 7,
+                    "xp": 10,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 42.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 8,
+                    "xp": 12,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 48.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 9,
+                    "xp": 13,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 54.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 10,
+                    "xp": 15,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 60.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 11,
+                    "xp": 16,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 66.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 12,
+                    "xp": 18,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 72.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 13,
+                    "xp": 19,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 78.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 14,
+                    "xp": 21,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 84.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 15,
+                    "xp": 22,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 90.0,
+                    "margin": 10.0
+                },
+                {
+                    "count": 16,
+                    "xp": 24,
+                    "movedTiles": 0,
+                    "encounters": 0,
+                    "elapsedHours": 96.0,
+                    "margin": 10.0
+                }
+            ]
+        }
+    ],
+    "resources": [
+        {
+            "name": "upper-clamp-and-rest-no-energy-refund",
+            "initialFatigue": 100,
+            "initialBudget": 20,
+            "finalFatigue": 0,
+            "finalEnergy": 2,
+            "nextPlanEnergy": 100,
+            "activities": [
+                "ACT_TRAIN_SELF_STAMINA_BASIC",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME"
+            ],
+            "fatigueAfterEach": [
+                100,
+                50,
+                0,
+                0
+            ],
+            "energyAfterEach": [
+                2,
+                2,
+                2,
+                2
+            ]
+        },
+        {
+            "name": "rest-first-lower-clamp",
+            "initialFatigue": 20,
+            "initialBudget": 100,
+            "finalFatigue": 12,
+            "finalEnergy": 46,
+            "nextPlanEnergy": 100,
+            "activities": [
+                "ACT_REST_HOME",
+                "ACT_TRAIN_SELF_STAMINA_BASIC",
+                "ACT_TRAIN_SELF_STAMINA_BASIC",
+                "ACT_TRAIN_SELF_STAMINA_BASIC"
+            ],
+            "fatigueAfterEach": [
+                0,
+                4,
+                8,
+                12
+            ],
+            "energyAfterEach": [
+                100,
+                82,
+                64,
+                46
+            ]
+        },
+        {
+            "name": "rest-after-one-training-lower-clamp",
+            "initialFatigue": 20,
+            "initialBudget": 100,
+            "finalFatigue": 8,
+            "finalEnergy": 46,
+            "nextPlanEnergy": 100,
+            "activities": [
+                "ACT_TRAIN_SELF_STAMINA_BASIC",
+                "ACT_REST_HOME",
+                "ACT_TRAIN_SELF_STAMINA_BASIC",
+                "ACT_TRAIN_SELF_STAMINA_BASIC"
+            ],
+            "fatigueAfterEach": [
+                24,
+                0,
+                4,
+                8
+            ],
+            "energyAfterEach": [
+                82,
+                82,
+                64,
+                46
+            ]
+        },
+        {
+            "name": "fatigue-boundary-0",
+            "initialFatigue": 0,
+            "initialBudget": 100,
+            "finalFatigue": 0,
+            "finalEnergy": 100,
+            "nextPlanEnergy": 100,
+            "activities": [
+                "ACT_REST_HOME",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME"
+            ],
+            "fatigueAfterEach": [
+                0,
+                0,
+                0,
+                0
+            ],
+            "energyAfterEach": [
+                100,
+                100,
+                100,
+                100
+            ]
+        },
+        {
+            "name": "fatigue-boundary-29",
+            "initialFatigue": 29,
+            "initialBudget": 100,
+            "finalFatigue": 0,
+            "finalEnergy": 100,
+            "nextPlanEnergy": 100,
+            "activities": [
+                "ACT_REST_HOME",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME"
+            ],
+            "fatigueAfterEach": [
+                0,
+                0,
+                0,
+                0
+            ],
+            "energyAfterEach": [
+                100,
+                100,
+                100,
+                100
+            ]
+        },
+        {
+            "name": "fatigue-boundary-30",
+            "initialFatigue": 30,
+            "initialBudget": 80,
+            "finalFatigue": 0,
+            "finalEnergy": 80,
+            "nextPlanEnergy": 100,
+            "activities": [
+                "ACT_REST_HOME",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME"
+            ],
+            "fatigueAfterEach": [
+                0,
+                0,
+                0,
+                0
+            ],
+            "energyAfterEach": [
+                80,
+                80,
+                80,
+                80
+            ]
+        },
+        {
+            "name": "fatigue-boundary-59",
+            "initialFatigue": 59,
+            "initialBudget": 80,
+            "finalFatigue": 0,
+            "finalEnergy": 80,
+            "nextPlanEnergy": 100,
+            "activities": [
+                "ACT_REST_HOME",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME"
+            ],
+            "fatigueAfterEach": [
+                9,
+                0,
+                0,
+                0
+            ],
+            "energyAfterEach": [
+                80,
+                80,
+                80,
+                80
+            ]
+        },
+        {
+            "name": "fatigue-boundary-60",
+            "initialFatigue": 60,
+            "initialBudget": 50,
+            "finalFatigue": 0,
+            "finalEnergy": 50,
+            "nextPlanEnergy": 100,
+            "activities": [
+                "ACT_REST_HOME",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME"
+            ],
+            "fatigueAfterEach": [
+                10,
+                0,
+                0,
+                0
+            ],
+            "energyAfterEach": [
+                50,
+                50,
+                50,
+                50
+            ]
+        },
+        {
+            "name": "fatigue-boundary-79",
+            "initialFatigue": 79,
+            "initialBudget": 50,
+            "finalFatigue": 0,
+            "finalEnergy": 50,
+            "nextPlanEnergy": 100,
+            "activities": [
+                "ACT_REST_HOME",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME"
+            ],
+            "fatigueAfterEach": [
+                29,
+                0,
+                0,
+                0
+            ],
+            "energyAfterEach": [
+                50,
+                50,
+                50,
+                50
+            ]
+        },
+        {
+            "name": "fatigue-boundary-80",
+            "initialFatigue": 80,
+            "initialBudget": 20,
+            "finalFatigue": 0,
+            "finalEnergy": 20,
+            "nextPlanEnergy": 100,
+            "activities": [
+                "ACT_REST_HOME",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME"
+            ],
+            "fatigueAfterEach": [
+                30,
+                0,
+                0,
+                0
+            ],
+            "energyAfterEach": [
+                20,
+                20,
+                20,
+                20
+            ]
+        },
+        {
+            "name": "fatigue-boundary-100",
+            "initialFatigue": 100,
+            "initialBudget": 20,
+            "finalFatigue": 0,
+            "finalEnergy": 20,
+            "nextPlanEnergy": 100,
+            "activities": [
+                "ACT_REST_HOME",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME",
+                "ACT_REST_HOME"
+            ],
+            "fatigueAfterEach": [
+                50,
+                0,
+                0,
+                0
+            ],
+            "energyAfterEach": [
+                20,
+                20,
+                20,
+                20
+            ]
+        }
+    ]
+}

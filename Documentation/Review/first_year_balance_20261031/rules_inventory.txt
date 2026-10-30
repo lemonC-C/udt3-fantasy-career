@@ -1,0 +1,97 @@
+현행 첫해 비용·성장·해금 규칙 읽기 전용 감사 — 2026-10-31
+
+범위
+생산 프로젝트 D:/unity/project/UDT3/UDT3의 실제 소스와 에셋을 읽었다. 이 감사는 계산 입력과 함정을 정리한 것이며 새로운 게임 수치·원고·계절 콘텐츠·Owner 저장을 변경하지 않았다. 아래 산술 예는 초기 효율 능력10, 1년차, 기본임금 기준의 통제 예다. 실제 전체 회차 결과와 구별한다.
+
+1. 기력·피로
+LifeResources_Prototype.asset:16~27의 현행값:
+피로0~29 → 새 반달 기력100
+피로30~59 → 새 반달 기력80
+피로60~79 → 새 반달 기력50
+피로80~100 → 새 반달 기력20
+휴식은 피로만 회복한다. 현재 반달 기력을 환급하지 않는다. 다음 계획 시작 시점에 현재 피로로 새 기력을 만든다. 새 계획은 남은 기력 이월 없이 새 예산으로 시작한다.
+근거: Runtime/ActivityResourceRules.cs:76,184~185; Runtime/HalfMonthXpProgression.cs:102~108,268~277.
+
+2. 실제 활동 비용과 XP
+TRAIN_SELF: 기력18, 피로+4, Gold0, XP16=주8+보조4+4.
+WORK: 기력23, XP14=주10+보조4, NPC별 임금/피로 적용.
+LEARN: 기력24, 피로+6, Gold-60, XP40=주28+보조6+6.
+VISIT: 기력10, 피로+2, Gold0, 활동 자체XP0. 성공 일반대화 완료 시 친밀+4.
+REST_HOME: 기력0, 피로-50, Gold0, XP0.
+REST_FRIEND 신규3카드: 기력8, 피로-20, Gold-5, XP12=리더십8+보조4.
+  우리야 보조체력4 / 드보라 보조공감4 / 디모데 보조예측4.
+EXPLORE: 기력32, 피로+9, Gold0. XP24는 확정 지급이 아니라 할당 상한이다. 실제결과0~24로 낮춰야 한다. 상한 벡터는 체력4+관찰12+예측8.
+REQUEST_WORK: 모드 규칙(기력24,피로+6)은 있지만 일반 실행카드가 없다. 공동작업13XP 등 제안 수치를 신규 행동으로 모델에 생성하면 안 된다.
+
+카탈로그의 PrimaryXp/TotalXp만 읽으면 현행 성장벡터와 다르다. 실제 입력은 ProgressionActivityRules.ResolveGrowth(card, player.GrowthProfile)다. 예: 수련 카탈로그 주4지만 current_v17 실제16, 일반수업 카탈로그 주20지만 실제40. 기존 가이오 동결20XP 저장 호환도 신규 current_v17 계획과 분리한다.
+근거: Runtime/ProgressionActivityRules.cs:31~78, Resources/Growth/ProgressionCurriculumV17.json.
+
+3. 일하기 NPC별 기본 임금과 피로
+뵈뵈 NPC_HERBALIST: 12G / 피로+6 / 효율관찰
+후람 NPC_BLACKSMITH: 14G / 피로+8 / 효율재주
+다비다 NPC_TAILOR: 12G / 피로+5 / 효율재주
+요안나 NPC_STOREKEEPER: 13G / 피로+7 / 효율예측
+루디아 NPC_MERCHANT: 13G / 피로+6 / 효율예측
+마르다 NPC_INNKEEPER: 12G / 피로+6 / 효율공감
+로다 NPC_MUSICIAN: 11G / 피로+4 / 효율창의
+바룩 NPC_SCRIBE: 11G / 피로+4 / 효율지식
+WORK 기본모드의 fatigueDelta0을 실제피로0으로 읽으면 안 된다. LifeResourceDefinition.Resolve가 NPC wage의 fatigueDelta로 교체한다.
+근거: Core/LifeResourceDefinition.cs:89~101, Data/System/LifeResources_Prototype.asset:85~117와 cards 바인딩.
+
+4. 임금·경험치 반올림
+임금 연차계수: 1~5년 100/108/116/124/132%.
+임금 효율능력20/40/60/80 이상마다 +5%씩(100/105/110/115/120%).
+기본 실지급임금 = floor((baseWage * yearPercent * efficiencyPercent + 5000) / 10000).
+이는 양수 정수 half-up 반올림이며 계수를 단계별로 각각 반올림하지 않는다.
+효율 능력은 해당 활동 XP를 받기 전의 예상값을 사용한다. 한 계획의 앞 슬롯 성장으로 뒤 슬롯 효율이 올라갈 수 있다.
+생일 WORK 추가량 = floor(실지급 기본임금 * 25 / 100), 이후 기본임금과 더한다. 예:11→13,12→15,13→16,14→17G. baseWage에25%를 먼저 더하거나 전체계수에1.25를 넣고 반올림하면 다르다.
+계획 확인 때 자원·XP 입력/예상값을 동결한다. 탐방 실제XP를 낮추어도 이미 약속된 뒤 슬롯 임금은 낮추지 않는다.
+근거: Runtime/ActivityResourceRules.cs:83~88,171~177; Runtime/PlanXpSettlement.cs:147~199,205~220.
+
+5. 계획 UI와 엔진의 금액 제약 차이 — 반드시 모델에 반영
+실제 카드등록 UI는 현재 소지금에서 다른 슬롯들의 음수 Gold 비용을 예약한다. 같은 반달의 미래 일하기 수입은 소지금으로 보지 않는다.
+따라서 신규 계획의 모든 음수 GoldDeltaBase 비용 합은 반달 시작 소지금 이하여야 한다. 예를 들어 시작0G에서 WORK→WORK→LEARN을 예약할 수 없다. 앞일 임금을 벌어 다음 반달 수업에 쓰는 것은 가능하다.
+HalfMonthXpProgression/PlanXpSettlement의 낮은 수준 API는 순서대로 Gold를 투영하므로 미래 임금으로 뒤 지출을 감당하는 계획이 통과할 수 있다. API 통과만으로 UI에서 등록 가능한 자연 플레이 경로라고 선언하면 안 된다. 이것은 명시된 UI 정책이며 현재 버그 판정이 아니다.
+기력 역시 다른 슬롯 비용을 모두 예약한다. 음수 피로인 휴식은 기력예약량을 줄이지 않는다.
+근거: Debug/HalfMonthPlanPlayTest.GoldFeedback.cs:29~40,50~67,85~100; Runtime/PlanXpSettlement.cs:159~183.
+
+6. 실제 해금 게이트
+공통 API: ActivityAccessEvaluator.IsAvailable(card, player, memory, relations, routineDialogue, halfMonthOffset, trustQuests).
+일하기8종: 동일 NPC의 required visit이 RoutineDialogue.Completed에 성공 대화로 기록되어 있고 그 기록의 halfMonthOffset < 현재 offset이어야 한다. 온보딩에서 얼굴을 봤거나 같은 반달 앞칸에서 방문한 것만으로 해금하지 않는다.
+배우기 디도 NPC_INSTRUCTOR: requirement None이라 초기 가능(자원은 별도).
+배우기 가이오 NPC_COACHMAN: 신뢰의뢰 별1 필요.
+나머지10수업: 기존 Stage2+유효 TrustEvidence 또는 실제 첫 신뢰의뢰 완료에 의한 IsBasicLessonUnlocked가 필요. 친밀30 도달은 의뢰 도착 조건이며 수업의 자동해금으로 계산하지 않는다.
+NPCRelationState의 친밀도 증가는 Stage나 Trust를 자동 증가시키지 않는다.
+개인수련 지식/관찰: 각각 BOOK_KNOWLEDGE_PRIMER/BOOK_OBSERVATION_METHOD 소지.
+개인수련 공감: TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED 필요.
+탐방: 기본카드 requirement None 외에 DemoExperiencePolicy.ExplorationAvailable && CombatProgress.Phase==Completed가 필요. Full알파의 첫 필수전투 완료 이전에는 안 된다.
+레거시 ACT_REST_FRIEND(리더십5XP)는 기존 동결 저장 호환용이다. 새 계획에서는 ChooseActivity가 거절하고 UI도 숨긴다. 신규 행동집합에 넣지 않는다.
+근거: Runtime/ActivityAccessEvaluator.cs:9~45; State/NPCRelationState.cs:40~48; Debug/HalfMonthPlanPlayTest.cs:253~266,800~813,1493.
+
+7. 방문·책·친밀도
+일반방문은 해당 NPC의 성공대화 최대2회/반달. 세 번째 예약으로 활동비·피로를 지출해도 정상 대화를 계속 만들지 않는다. 부재/선행대화/상황조건은 실제 대화선택기를 따라야 한다.
+방문 XP0, 성공대화 완료 친밀+4. WORK는 친밀+2, LEARN은+4. 현행 TrustQuestService 지급은100상한, 고유 영수증/상호작용 index로 중복 지급을 막는다. 친밀100은 카드13장의 실제 지급 완료가 아닌 청구권도 구분해야 한다.
+시장 NPC_MERCHANT는 Stage0부터 책 각32G. 서기관 NPC_SCRIBE의 각18G 책은 minimumStage1이다. 저렴한18G를 전원초기조건으로 쓰면 안 된다.
+책은 실제 방문 슬롯이 지급된 뒤 구매경계에서 지불한다. 현재Gold와 남은 슬롯의 모든 동결 Before/AfterGold에서 가격을 감당할 수 있어야 한다. 같은 방문에서 책2권이면 각권마다 독립 지출한다.
+책 구매는 미리 잠겨 있던 수련을 같은 계획에 임의 예약해주는 계약이 아니다. 새 계획의 해금에 반영한다.
+근거: Runtime/RoutineDialogueSession.cs:138~171; Debug/HalfMonthPlanPlayTest.cs:564~572; Runtime/TrustQuestService.cs:146~211; Resources/VisitPurchases/Books.json; Runtime/VisitPurchaseService.cs:11~54; Runtime/PlanXpSettlement.cs:255~292.
+
+8. 탐방 실제 XP와 추가 검토점
+State/ExplorationProgressState.cs:68의 실제 XP는 min(24, floor(24 * elapsedHours / totalHours + 1e-9)). totalHours는72 또는96시간이다. 승리·물품수·이동거리를 XP로 직접 더하지 않는다. 조기귀환/기절이면 당시 경과시간에 따른 부분 XP다.
+ExplorationXpOutcomeState.Scale은 체력4·관찰12·예측8 벡터를 총 XP에 맞춰 최대잔여법으로 배분한다. 각 배분을 floor한 후 소수 잔여가 큰 순서대로 나머지1씩 지급하고 동률은 원본 순서다. 총12XP이면 체력2·관찰6·예측4다.
+소스상 허점 후보(아직 실제 실행 재현 전): 탐방 휴식 UI의 ConfirmExplorationRest→Camp는 여유부족을 요구하지 않는다. Camp는 이동횟수 없이6시간을 경과시키므로 시작자리에서 계속 휴식해도 시간이 꽉 차면24XP가 가능해 보인다. Runtime/ExplorationSlotSession.cs:180~190 및 Debug/HalfMonthPlanPlayTest.ExplorationHud.cs:30~48 확인. 실제 엔진 재현 결과와 분리하여 현재는 SOURCE_ONLY_CANDIDATE로 기록한다.
+
+9. 성장식·상한
+신규 current_v17: 각 능력 시작10, 상한100. 다음1점 비용=6+floor((현재값-10)/5). 10→100에 능력당1305XP 필요.
+개별능력 상한 이후 초과XP는 현행 신규계획 Discard. 다른 능력으로 이월하지 않는다. 9능력 모두100이 일반 플레이 목표라는 뜻은 아니다.
+legacy_v14는 base8/step2의 다른 곡선이다. 신규계획 비용과 옛 동결저장/옛 profile을 섞지 않는다.
+근거: Runtime/ProgressionProfile.cs:14~16,30~32,52~56; Runtime/StatGrowthCalculator.cs:20~48; Runtime/StatXpChange.cs:42~82.
+
+10. 통제 비교에 넣을 유효한 반복계획 예
+일하기(후람)·수련·수련·친구휴식: 기력67, 피로8+4+4-20=0, 초기기본Gold+9, XP58. 후람일은 실제 이전반달 방문 후 해금해야 한다. 친구휴식은5G 선예약이 필요하다.
+일하기(후람)·일하기(후람)·수련·친구휴식: 기력72, 피로8+8+4-20=0, 초기기본Gold+23, XP56.
+일하기·수련·친구휴식·혼자휴식의 기존 균형모형은XP42. 위 경로는 다른 한 슬롯을 수련에 쓸 수 있으므로 매반달 혼자휴식1회를 의무로 가정하면 실제 기회비용을 놓친다.
+단, 친구휴식의5G 선예약과 해금, 배정한 수련의 책/태그 조건을 충족해야 한다. 이 산술만으로 전체회차의 자연완주나 최종 밸런스 승인으로 확대하지 않는다.
+
+읽기 전용 감사 결론
+특히 (1)UI 선예약금 제약, (2)동일반달 방문으로 일하기 해금 불가, (3)친밀도만으로 수업 해금 불가, (4)legacy친구5XP 제외, (5)친구휴식 활용 시 혼자휴식 고정의 과대계산, (6)탐방24XP를 실획득으로 쓰는 상한모형을 분리해야 실제 첫해 비교가 된다.

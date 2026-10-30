@@ -1,0 +1,79 @@
+{
+  "status": "READ_ONLY_SOURCE_AUDIT_COMPLETE",
+  "date": "2026-10-31",
+  "productionRoot": "D:/unity/project/UDT3/UDT3",
+  "productionModified": false,
+  "ownerSaveAccess": false,
+  "seasonalHoldRespected": true,
+  "newRunGrowth": {"profile": "current_v17", "startingStat": 10, "maximumStat": 100, "baseCost": 6, "stepSize": 5, "xpPerStatToMaximum": 1305, "overflow": "Discard"},
+  "energyByFatigue": [{"min":0,"max":29,"budget":100},{"min":30,"max":59,"budget":80},{"min":60,"max":79,"budget":50},{"min":80,"max":100,"budget":20}],
+  "modeRules": [
+    {"mode":"TRAIN_SELF","energy":18,"fatigue":4,"gold":0,"xp":16,"primaryXp":8,"secondaryXp":[4,4]},
+    {"mode":"WORK","energy":23,"fatigue":"owner-specific","gold":"rounded owner wage","xp":14,"primaryXp":10,"secondaryXp":[4]},
+    {"mode":"LEARN","energy":24,"fatigue":6,"gold":-60,"xp":40,"primaryXp":28,"secondaryXp":[6,6]},
+    {"mode":"VISIT","energy":10,"fatigue":2,"gold":0,"xp":0,"successfulConversationAffinity":4,"successfulConversationsPerNpcPerHalf":2},
+    {"mode":"REST_HOME","energy":0,"fatigue":-50,"gold":0,"xp":0},
+    {"mode":"REST_FRIEND_DIRECT","energy":8,"fatigue":-20,"gold":-5,"xp":12,"primaryXp":8,"secondaryXp":[4]},
+    {"mode":"EXPLORE","energy":32,"fatigue":9,"gold":0,"xpCeiling":24,"actualXpRange":[0,24]},
+    {"mode":"REQUEST_WORK","energy":24,"fatigue":6,"gold":"explicit per-card required","ordinaryRuntimeCards":0,"xp":"not invented from proposals"}
+  ],
+  "wages":[
+    {"npc":"NPC_HERBALIST","gold":12,"fatigue":6,"efficiency":"STAT_OBSERVATION"},
+    {"npc":"NPC_BLACKSMITH","gold":14,"fatigue":8,"efficiency":"STAT_CRAFT"},
+    {"npc":"NPC_TAILOR","gold":12,"fatigue":5,"efficiency":"STAT_CRAFT"},
+    {"npc":"NPC_STOREKEEPER","gold":13,"fatigue":7,"efficiency":"STAT_INTUITION"},
+    {"npc":"NPC_MERCHANT","gold":13,"fatigue":6,"efficiency":"STAT_INTUITION"},
+    {"npc":"NPC_INNKEEPER","gold":12,"fatigue":6,"efficiency":"STAT_EMPATHY"},
+    {"npc":"NPC_MUSICIAN","gold":11,"fatigue":4,"efficiency":"STAT_CREATIVITY"},
+    {"npc":"NPC_SCRIBE","gold":11,"fatigue":4,"efficiency":"STAT_KNOWLEDGE"}
+  ],
+  "wageYearPercents":[100,108,116,124,132],
+  "wageEfficiencyThresholds":[20,40,60,80],
+  "wageEfficiencyBonusPerTierPercent":5,
+  "wageFormula":"floor((baseWage * yearPercent * efficiencyPercent + 5000) / 10000)",
+  "birthdayWageExtraFormula":"floor(actual rounded base wage * 25 / 100)",
+  "resourceSemantics":{
+    "energyRefundedByRestDuringPlan":false,
+    "energyRecomputedAtNextPlanStart":true,
+    "fatigueClampedEachActivity":[0,100],
+    "uiExpensesMustFitStartingCarriedGold":true,
+    "uiTreatsFutureWagesAsCarriedGold":false,
+    "lowLevelEngineMayAllowWageFinancedLaterExpense":true,
+    "roundWageUsingPreActivityXpStat":true,
+    "confirmedResourcesFrozen":true
+  },
+  "access":{
+    "api":"ActivityAccessEvaluator.IsAvailable(card, player, memory, relations, routineDialogue, halfMonthOffset, trustQuests)",
+    "work":"Successful same-NPC required visit completed in an earlier half month; not onboarding and not same-half earlier slot.",
+    "instructorLearn":"Requirement None; resources still required.",
+    "coachmanLearn":"TrustQuestStars >= 1.",
+    "otherLearn":"RelationStage>=2 with valid trust evidence OR actual basic-lesson quest entitlement.",
+    "familiarityAutomaticallyChangesStage":false,
+    "knowledgeTraining":"Own BOOK_KNOWLEDGE_PRIMER.",
+    "observationTraining":"Own BOOK_OBSERVATION_METHOD.",
+    "empathyTraining":"Global TAG_LIFE_ROUTINE_CONVERSATION_COMPLETED.",
+    "explore":"Full release exploration policy AND first mandatory combat Phase Completed.",
+    "legacyFriendActivity":"ACT_REST_FRIEND is retained for frozen saves, hidden and rejected for new plans."
+  },
+  "bookSellers":[{"npc":"NPC_MERCHANT","minimumStage":0,"pricePerBook":32},{"npc":"NPC_SCRIBE","minimumStage":1,"pricePerBook":18}],
+  "explorationXp":{
+    "formula":"min(24, floor(24 * elapsedHours / totalHours + 1e-9))",
+    "totalHours":[72,96],
+    "allocation":"Largest remainder proportional allocation from STAMINA4/OBSERVATION12/INTUITION8, ties original grant index.",
+    "xp12Vector":[2,6,4],
+    "zeroMovementCampingCandidate":"SOURCE_ONLY_CANDIDATE: Camp can run from Moving with full margin, adds6h without movement; repeat12/16 times appears able to reach24XP with no encounters. Requires runtime reproduction before reporting as verified behavior."
+  },
+  "controlledRecipeExamples":[
+    {"slots":["WORK_BLACKSMITH","TRAIN","TRAIN","DIRECT_FRIEND"],"energy":67,"netFatigueFromZero":0,"baseGoldDelta":9,"xp":58,"requires":"Earlier-half successful work visit, 5 carried Gold, chosen training gates."},
+    {"slots":["WORK_BLACKSMITH","WORK_BLACKSMITH","TRAIN","DIRECT_FRIEND"],"energy":72,"netFatigueFromZero":0,"baseGoldDelta":23,"xp":56,"requires":"Earlier-half successful work visit, 5 carried Gold, chosen training gates."}
+  ],
+  "criticalModelPitfalls":[
+    "Do not treat low-level sequential cash projection as proof of UI-reservable schedules.",
+    "Do not open work in same half-month as first successful visit.",
+    "Do not open lessons from familiarity30 alone.",
+    "Do not simulate hidden legacy friend5XP as a new selectable activity.",
+    "Do not force home rest every half when direct friend rest can sustainably replace it.",
+    "Do not count exploration24XP allocation ceiling as measured income.",
+    "Do not use raw catalog PrimaryXp/TotalXp in place of immutable current profile curriculum."
+  ]
+}

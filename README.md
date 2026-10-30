@@ -75,3 +75,5 @@ Git LFS 사용량과 예산은 [GitHub 공식 안내](https://docs.github.com/en
 생일 연출 후속 보완: 테두리 가로·세로 각각2 확장, 진입 페이드/대기/dim, 활동형 보상 결과와 결과 재시작, 퇴장 페이드/검정1초/다음 홈 연결을 검증했습니다. 검수 증거는 `Documentation/Review/birthday_cinematic_20261030`에 있습니다.
 
 생일 결과 후속 보완: 고정 친구3명은 친밀도 결과 행에서만 제외하고, 선물상자에 둘러싸인 익명 인물 전용 일러스트를 연결했습니다. 실제 UI·저장 재개·기존 보상 검증 및 Windows 빌드를 완료했습니다. 검수 증거와 생성 프롬프트는 `Documentation/Review/birthday_result_art_20261031`에 있습니다.
+
+첫해 현행 보상 검산(2026-10-31): 46활동 원본·28통제경로·2,464활동과 별도 Python54,501검사를 대조했습니다. 결과/한계/HTML/CSV는 `Documentation/Review/first_year_balance_20261031`입니다. 전체 원장은 `models.json.gz`를 해제하면 `models.json` SHA를 재현할 수 있습니다. 게임 수치·계절 콘텐츠·공개 데모는 변경하지 않았습니다.
