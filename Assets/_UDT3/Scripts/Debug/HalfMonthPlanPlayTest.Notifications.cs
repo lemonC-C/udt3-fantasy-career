@@ -98,9 +98,11 @@ namespace UDT3.DebugTools
                 Label(badge,count.ToString(),new GUIStyle(centeredSmall){fontStyle=FontStyle.Normal});
             }
         }
+        private bool HasActivityCardNewDot(string activityId) =>
+            openedMenuNewEntries.Contains(activityId) || HasBirthdayActivityBonus(activityId);
         private void DrawActivityNewDot(Rect cardRect, string activityId)
         {
-            if(!openedMenuNewEntries.Contains(activityId) && !HasBirthdayActivityBonus(activityId)) return;
+            if(!HasActivityCardNewDot(activityId)) return;
             EnsureActivityNoticeTextures();
             Color previous=GUI.color;GUI.color=Color.white;
             SceneUiDrawing.DrawTexture(new Rect(cardRect.xMax-16,cardRect.y+6,10,10),activityNoticeCircle,

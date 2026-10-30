@@ -167,11 +167,12 @@ namespace UDT3.DebugTools
             CheckGrowthActivityText(titleRect, activity.DisplayName, titleStyle);
 
             ActivityResourceInput resources = ResolveResources(activity.ActivityId.Value);
-            int goldDelta = ResolveActivityCardGoldDelta(activity);
-            ActivityGrowthInput growth = ResolveInput(activity.ActivityId.Value);
+            int goldDelta = BirthdayActivityCardGoldDelta(activity);
+            ActivityGrowthInput growth = BirthdayActivityCardGrowth(activity);
+            var birthdayBonus=PreviewBirthdayActivityBonus(activity.ActivityId.Value);
             int xpRows = 0;
             foreach (var grant in growth.XpGrants) if (grant.Xp > 0) xpRows++;
-            int resultRows = xpRows + (goldDelta > 0 ? 1 : 0) + 1;
+            int resultRows = xpRows + (goldDelta > 0 ? 1 : 0) + 1 + (birthdayBonus!=null ? 1 : 0);
             float resultHeight = resultRows * lineHeight;
             float resultTop = rect.yMax - edge - resultHeight;
             int costRows = 1 + (goldDelta < 0 ? 1 : 0);
@@ -218,11 +219,31 @@ namespace UDT3.DebugTools
                     "돈 +" + goldDelta + "G", ActivityCardGlyph.Coin, detailStyle);
                 y += lineHeight;
             }
+            if(birthdayBonus!=null)
+            {
+                var bonusRect=new Rect(rect.x+edge,y,rect.width-edge*2,lineHeight);
+                string bonusText=BirthdayBonusPreviewText(birthdayBonus);
+                Label(bonusRect,bonusText,detailStyle,"BirthdayActivityBonusPreview");
+                CheckGrowthActivityText(bonusRect,bonusText,detailStyle);
+                y+=lineHeight;
+            }
             DrawGrowthCardExpected(new Rect(rect.x + edge, y, rect.width - edge * 2, lineHeight),
                 "피로 " + Signed(resources.FatigueDelta), ActivityCardGlyph.Fatigue, detailStyle);
             if (Event.current.type == EventType.Repaint &&
                 (titleRect.yMax + 3 > costTop - 7 || y + lineHeight > rect.yMax - edge + .01f))
                 ActivityCardTextFits = false;
+        }
+
+        private int BirthdayActivityCardGoldDelta(PlanActivityCard activity)
+        {
+            int gold=ResolveActivityCardGoldDelta(activity);
+            return PreviewBirthdayActivityBonus(activity.ActivityId.Value)?.ModeId=="WORK"&&gold>0
+                ? checked(gold+BirthdayService.ExtraAmount(gold)) : gold;
+        }
+        private ActivityGrowthInput BirthdayActivityCardGrowth(PlanActivityCard activity)
+        {
+            var input=ResolveInput(activity.ActivityId.Value);
+            return AddBirthdayXp(input,PreviewBirthdayActivityBonus(activity.ActivityId.Value));
         }
 
         private void DrawGrowthCardLockCondition(Rect area, string condition, GUIStyle style)

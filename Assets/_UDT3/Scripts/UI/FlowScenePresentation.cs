@@ -67,6 +67,9 @@ namespace UDT3.UI
             if(!coreActive && explorationActive && encounterMedia?.battle!=null)backgroundSprite=encounterMedia.battle;
             var coreBackground=coreActive ? encounterMedia?.ForCore(activeLife.CoreHost.CoreRunner?.CoreEvent?.EventId.Value) : null;
             if(coreBackground!=null)backgroundSprite=coreBackground;
+            // Resolve from current state each frame so dismissing the birthday restores the normal scene.
+            if(screen==GameFlowScreen.Life && activeLife?.IsBirthdayPresentation==true)
+                backgroundSprite=EventBackgroundCatalog.BirthdayOr(backgroundSprite);
             bool keepEntrance=flow.SeamlessEntry && (screen==GameFlowScreen.Title || screen==GameFlowScreen.CharacterCreation);
             if(keepEntrance && session.entranceBackground!=null)backgroundSprite=session.entranceBackground;
             if(keepEntrance)foreach(var shade in flow.GetComponentsInChildren<Image>(true))if(shade.name.Contains("Readability"))shade.color=session.entranceShade;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
@@ -326,6 +326,7 @@ namespace UDT3.UI
                 retainedChoiceSpoken = lastReadSpoken;
             }
             choicePopupOpen = true; choicePopupOpenedAt = Time.realtimeSinceStartupAsDouble;
+            DialogueReaderUI.PauseAtChoice();
             downIdentity = null; downWasComplete = false; heldSeconds = 0;
             return true;
         }

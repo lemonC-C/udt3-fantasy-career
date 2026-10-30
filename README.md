@@ -65,3 +65,7 @@ Git LFS 사용량과 예산은 [GitHub 공식 안내](https://docs.github.com/en
 [구현·검증·한계 기록](https://app.notion.com/p/4095072731a781daa79be6003ddcb515) · `Tools/BirthdayIntegration_20261030/integration_receipt.json`. Windows 검수본은 로컬 `D:/unity/project/UDT3/Builds/UDT3_Birthday_Alpha_20261030/UDT3_Birthday_Alpha.exe`입니다. 실행 빌드는 이 소스 저장소에 넣지 않았습니다.
 
 `SNAPSHOT_*`는 최초 가져오기 당시의 기록이며 이후 변경은 각 커밋과 기능별 통합 영수증을 기준으로 합니다. 공개 데모는 갱신하지 않았습니다.
+
+## 생일 검수 피드백 보완
+
+플레이어 로그는 이름 없는 오른쪽 파란 말풍선으로 통일했습니다. 온보딩·방문·자동 코어 연출의 스킵을 다음 선택지까지 유지하고, 생일 보너스의 계획 예약·미리보기·무지개 테두리를 보완했습니다. 생일 배경을 실제 축하 화면에 연결했습니다. 새봄 대축제 배경은 등록했으며 이벤트 실행기는 별도입니다. Save24를 유지하며 직접 플레이 검수 대기입니다. 검증 기록과 안내는 `Documentation/Review/birthday_dialogue_polish_20261030`에 있습니다.

@@ -84,6 +84,8 @@ namespace UDT3.UI
         // An owning saved event can retain its log identity when its current
         // line's presentation is rebuilt after pausing or retrying a save.
         [NonSerialized] public string SequenceReaderIdentity;
+        [NonSerialized] public UnityEngine.Object SequenceReaderOwner;
+        private UnityEngine.Object ReaderOwner => SequenceReaderOwner!=null ? SequenceReaderOwner : this;
         private UDT3.Runtime.MemoryCaptureRequest completionMemory;
         private bool hostPresentation;
         private bool hostPageTransitions, hostSequencePageShown;
@@ -118,9 +120,10 @@ namespace UDT3.UI
         public int PageIndex => cursor;
         public string PresentedText => PageCount > 0 ? manuscript.pages[cursor].TextThroughReading(readingIndex) : "";
         public string PresentedSpeaker => PageCount > 0 ? (manuscript.pages[cursor].speaker=="PLAYER"?session.playerName:manuscript.pages[cursor].speaker) : "";
+        public bool PresentedPlayer => PresentedDialogue && DialogueReaderUI.IsPlayerSpeaker(manuscript.pages[cursor].npcId,manuscript.pages[cursor].speaker,session?.playerName);
         public bool PresentedDialogue => PageCount > 0 && manuscript.pages[cursor].dialogue;
         public Sprite PresentedBackground => backdrop?.sprite;
-        public Sprite PresentedPortrait => portrait?.sprite;
+        public Sprite PresentedPortrait => PresentedPlayer ? null : portrait?.sprite;
         public string RevealedText => transitioning || string.IsNullOrEmpty(fullPageText) ? "" : fullPageText.Substring(0,Mathf.Min(fullPageText.Length,readingPrefixLength+Mathf.Min(CurrentText.Length,Mathf.FloorToInt(visible))));
         public int PageCount => manuscript?.pages?.Length ?? 0;
         public int ReadingIndex => readingIndex;
@@ -144,7 +147,7 @@ namespace UDT3.UI
                 section=page.section, background=page.background, text=page.text, speaker=page.speaker,
                 backgroundTransition=page.backgroundTransition,
                 overrideTransition=page.overrideTransition, forceBackgroundTransition=page.forceBackgroundTransition, transition=page.transition?.Copy(),
-                npcId=page.npcId, dialogue=page.dialogue, portraitOverride=page.portraitOverride,
+                npcId=page.dialogue && DialogueReaderUI.IsPlayerSpeaker(page.npcId,page.speaker,session?.playerName) ? "PLAYER" : page.npcId, dialogue=page.dialogue, portraitOverride=page.portraitOverride,
                 continuations=page.continuations == null ? Array.Empty<string>() : (string[])page.continuations.Clone(),
                 sounds=page.sounds == null ? Array.Empty<SoundCue>() : Array.ConvertAll(page.sounds, cue => cue == null ? null : new SoundCue { action=cue.action, clip=cue.clip, volume=cue.volume, delay=cue.delay, fadeInSeconds=cue.fadeInSeconds, fadeOutSeconds=cue.fadeOutSeconds, crossfadeSeconds=cue.crossfadeSeconds }),
                 music=page.music == null ? Array.Empty<MusicCue>() : Array.ConvertAll(page.music, cue => cue == null ? null : new MusicCue { action=cue.action, clip=cue.clip, volume=cue.volume, fadeSeconds=cue.fadeSeconds, loop=cue.loop }) }) };
@@ -247,7 +250,7 @@ namespace UDT3.UI
             backdrop.sprite = backgrounds != null && page.background >= 0 && page.background < backgrounds.Length ? backgrounds[page.background] : null;
             backdrop.enabled = backdrop.sprite != null;
             if(hostPageTransitions)hostSequencePageShown=true;
-            portrait.sprite = !page.dialogue ? null : page.portraitOverride != null ? page.portraitOverride :
+            portrait.sprite = !page.dialogue || PresentedPlayer ? null : page.portraitOverride != null ? page.portraitOverride :
                 portraits != null && !string.IsNullOrEmpty(page.npcId) ? portraits.Find(page.npcId)?.portraitSprite : null;
             portrait.enabled = portrait.sprite != null;
             narration.gameObject.SetActive(!page.dialogue); dialoguePanel.gameObject.SetActive(page.dialogue);
@@ -367,8 +370,9 @@ namespace UDT3.UI
         private void Update()
         {
             if (soundPlayer != null && session != null) soundPlayer.MasterVolume = session.effectsVolume;
-            if(stage==null||exiting)return;
+            if(stage==null)return;
             BindReader();
+            if(exiting)return;
             if(!Application.isFocused)return;
             if(DialogueReaderUI.BlocksPointer){armed=false;held=0;return;}
             if(!sequenceMode && flow!=null && flow.IsUiTransitioning){armed=false;held=0;return;}
@@ -392,15 +396,16 @@ namespace UDT3.UI
         public void RevealNow(){if(!transitioning&&PageCount>0){visible=CurrentText.Length;PaintText();}}
         private void BindReader(){
             if(!sequenceMode)return; // The standalone prologue deliberately has no auto/log/skip toolbar.
+            if(exiting){DialogueReaderUI.Hold(ReaderOwner);return;}
             Vector2 size;Rect panel;
-            if(transitioning){size=new Vector2(1920,1080);DialogueReaderUI.Bind(this,"transition:"+GetEntityId(),"","",false,false,RevealNow,Advance,DialogueVisuals.Panel(size,false),size);return;}
+            if(transitioning){size=new Vector2(1920,1080);DialogueReaderUI.Bind(ReaderOwner,"transition:"+GetEntityId(),"","",false,false,RevealNow,Advance,DialogueVisuals.Panel(size,false),size);return;}
             if(hostPresentation){LifeLandscapeViewport.Resolve(Screen.width,Screen.height,Screen.safeArea,out _,out size);panel=DialogueVisuals.Panel(size,!PresentedDialogue,PresentedText);}
             else {size=new Vector2(1920,1080);panel=new Rect(size.x*.26f,size.y*(PresentedDialogue?.71f:.38f),size.x*.48f,size.y*.24f);}
             var page=PageCount>0?manuscript.pages[cursor]:null;
-            bool player=PresentedDialogue&&page!=null&&page.speaker=="PLAYER";
+            bool player=PresentedPlayer;
             string npcId=PresentedDialogue&&!player?page?.npcId??"":"";
             var media=DialogueReaderUI.FindPortraitMedia(npcId,portraits);
-            DialogueReaderUI.Bind(this,(string.IsNullOrEmpty(SequenceReaderIdentity)?"sequence:"+GetEntityId():SequenceReaderIdentity)+":"+cursor+":"+readingIndex,PresentedDialogue?PresentedSpeaker:"",CurrentText,TextComplete,!transitioning&&Time.unscaledTime>=readyAt&&(flow==null||!flow.IsUiTransitioning),RevealNow,Advance,panel,size,player,npcId,PresentedPortrait,media?.relationshipFaceCrop);
+            DialogueReaderUI.Bind(ReaderOwner,(string.IsNullOrEmpty(SequenceReaderIdentity)?"sequence:"+GetEntityId():SequenceReaderIdentity)+":"+cursor+":"+readingIndex,PresentedDialogue?PresentedSpeaker:"",CurrentText,TextComplete,!transitioning&&Time.unscaledTime>=readyAt&&(flow==null||!flow.IsUiTransitioning),RevealNow,Advance,panel,size,player,npcId,PresentedPortrait,media?.relationshipFaceCrop);
         }
         private void OnApplicationFocus(bool focused) { if (!focused) { armed = false; held = 0; } }
         private void OnDestroy()

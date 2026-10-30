@@ -76,7 +76,7 @@ namespace UDT3.DebugTools
             birthdayPage = ScriptableObject.CreateInstance<DialogueSequenceManuscript>();
             birthdayPage.pages = new[] { new PrologueScreenView.Page {
                 section=1, background=0, text=line.Text, dialogue=!line.IsNarration,
-                speaker=line.IsPlayer ? "PLAYER" : line.SpeakerLabel, npcId=line.IsPlayer ? "" : line.SpeakerId
+                speaker=line.IsPlayer ? "PLAYER" : line.SpeakerLabel, npcId=line.IsPlayer ? "PLAYER" : line.SpeakerId
             }};
             birthdayPage.font = typography?.StoryFont;
             birthdayPage.letterboxHeight = 0;
@@ -84,8 +84,9 @@ namespace UDT3.DebugTools
             holder.transform.SetParent(transform, false);
             FlowSession.Get().playerName=lifeRunState.PlayerState.PlayerName;
             birthdayReader = holder.AddComponent<PrologueScreenView>();
+            birthdayReader.SequenceReaderOwner=this;
             birthdayReader.SequenceReaderIdentity=birthdayReaderKey;
-            birthdayReader.InitializeSequence(birthdayPage, sceneBackgroundSprite,
+            birthdayReader.InitializeSequence(birthdayPage, EventBackgroundCatalog.BirthdayOr(sceneBackgroundSprite),
                 GetComponentInParent<FlowSceneController>()?.npcMedia, CompleteBirthdayLine,
                 text => DialogueTextTokenResolver.Resolve(text, lifeRunState), true);
         }
@@ -114,12 +115,13 @@ namespace UDT3.DebugTools
             if (!BirthdayService.TryComplete(lifeRunState, calendar, active.OccurrenceId, eligible, out reason))
             { BlockLifeRestore(reason); return; }
             ReleaseBirthdayReader();
+            DialogueReaderUI.PauseAtChoice();
             bool hasBonus=false;
             foreach(var token in lifeRunState.Birthdays.BonusTokens)
                 if(token.OccurrenceId==active.OccurrenceId && token.ValidHalfMonthOffset==HalfMonthOffset+1)hasBonus=true;
             birthdayRewardNotice = "피로 " + before + " → 0\n참석자와의 친밀도가 올랐습니다." +
                 (hasBonus
-                ? "\n다음 반달에는 참석 NPC의 일하기·배우기 보상이 25% 늘어납니다."
+                ? "\n다음 반달에 참석 NPC별로 일하기 임금·배우기 경험치가 각각 1회 25% 늘어납니다."
                 : "");
             SaveLifeProgress("BIRTHDAY_COMPLETED");
         }
@@ -127,6 +129,7 @@ namespace UDT3.DebugTools
         public bool DismissBirthdayRewards()
         {
             if (string.IsNullOrEmpty(birthdayRewardNotice) || IsSaveBlocked) return false;
+            DialogueReaderUI.PauseAtChoice();
             birthdayRewardNotice = null;
             if(lifeRunState?.CombatProgress?.Phase==CombatFlowPhase.AdvanceCalendar &&
                 lifeRunState.CombatProgress.SourceHalfMonth==HalfMonthOffset) return AdvanceAfterCombat(false);
@@ -177,17 +180,52 @@ namespace UDT3.DebugTools
             birthdayBoundProgression=progression;
             progression.SetSlotRewardDecorators(DecorateBirthdayXp,DecorateBirthdayResources);
         }
+        // Draft reservations are derived from the current plan. They never consume a
+        // saved token; clearing/replacing/reordering a slot immediately releases it.
+        public int BirthdayBonusReservationSlot(string activityId)
+        {
+            var token=FindBirthdayActivityBonus(activityId);
+            if(token==null||plan==null)return -1;
+            for(int i=0;i<plan.SlotCount;i++)if(token.ContainsActivity(plan.GetSlot(i)))return i;
+            return -1;
+        }
+        private BirthdayBonusTokenState FindBirthdayActivityBonus(string activityId) =>
+            DemoExperiencePolicy.Enabled || lifeRunState==null || catalog==null ? null :
+            BirthdayService.FindAvailableBonus(lifeRunState,catalog.FindCard(activityId),HalfMonthOffset);
+        private BirthdayBonusTokenState PreviewBirthdayActivityBonus(string activityId)
+        {
+            var token=FindBirthdayActivityBonus(activityId);
+            if(token==null||!IsActivityAvailable(activityId))return null;
+            int reserved=BirthdayBonusReservationSlot(activityId);
+            // The candidate replaces this slot. An earlier candidate takes priority
+            // over a later reservation, exactly as settlement does; later candidates
+            // must stop advertising an already planned gift.
+            bool editingSlot=currentScreen==PlanScreen.ActivityKinds || activityPopupOpen;
+            return reserved<0 || editingSlot&&reserved>=selectedSlot ? token : null;
+        }
+        public string BirthdayActivityBonusPreviewText(string activityId) =>
+            BirthdayBonusPreviewText(PreviewBirthdayActivityBonus(activityId));
+        public string BirthdayPlanBonusPreviewText(int slot)
+        {
+            if(plan==null||slot<0||slot>=plan.SlotCount)return "";
+            return BirthdayBonusPreviewText(ReservedBirthdayBonus(slot,plan.GetSlot(slot)));
+        }
+        private static string BirthdayBonusPreviewText(BirthdayBonusTokenState token) => token==null ? "" :
+            token.ModeId=="WORK" ? "생일 임금 +25%" : "생일 XP +25%";
         private BirthdayBonusTokenState ReservedBirthdayBonus(int slot,string activityId)
         {
             if (DemoExperiencePolicy.Enabled || lifeRunState == null || plan == null || slot<0 || slot>=plan.SlotCount) return null;
-            var token=BirthdayService.FindAvailableBonus(lifeRunState,catalog.FindCard(activityId),HalfMonthOffset);
+            var token=FindBirthdayActivityBonus(activityId);
             if(token==null)return null;
             for(int i=0;i<slot;i++) if(token.ContainsActivity(plan.GetSlot(i)))return null;
             return token;
         }
         private ActivityGrowthInput DecorateBirthdayXp(int slot,ActivityGrowthInput input)
         {
-            var token=ReservedBirthdayBonus(slot,input.ActivityId);
+            return AddBirthdayXp(input,ReservedBirthdayBonus(slot,input.ActivityId));
+        }
+        private static ActivityGrowthInput AddBirthdayXp(ActivityGrowthInput input,BirthdayBonusTokenState token)
+        {
             if(token?.ModeId!="LEARN")return input;
             var grants=new List<ActivityStatXpGrant>();
             foreach(var grant in input.XpGrants)grants.Add(new ActivityStatXpGrant(grant.StatId,checked(grant.Xp+BirthdayService.ExtraAmount(grant.Xp))));
@@ -224,25 +262,51 @@ namespace UDT3.DebugTools
                     foreach(var grant in token.XpBonuses)total+=grant.ExtraXp;
             return total;
         }
-        public bool HasBirthdayActivityBonus(string activityId) => !DemoExperiencePolicy.Enabled &&
-            lifeRunState!=null && IsActivityAvailable(activityId) &&
-            BirthdayService.FindAvailableBonus(lifeRunState,catalog.FindCard(activityId),HalfMonthOffset)!=null;
+        public bool HasBirthdayActivityBonus(string activityId) => PreviewBirthdayActivityBonus(activityId)!=null;
+        private readonly Dictionary<Vector2Int,Texture2D> birthdayBonusFrames=new Dictionary<Vector2Int,Texture2D>();
+        private const float BirthdayBonusFrameRadius=12, BirthdayBonusFrameWidth=4;
         private void DrawBirthdayActivityBonusFrame(Rect rect,string activityId)
         {
             if(!HasBirthdayActivityBonus(activityId))return;
-            Color old=GUI.color;const int segments=24;
-            float phase=(float)Time.realtimeSinceStartupAsDouble*.22f;
-            for(int i=0;i<segments;i++)
+            if(SceneUiRenderer.Current!=null)
             {
-                GUI.color=Color.HSVToRGB(Mathf.Repeat((float)i/segments+phase,1),.55f,.98f);
-                float wave=2.4f+Mathf.Sin(phase*7+i*.65f)*.7f;
-                float x=rect.x+rect.width*i/segments,y=rect.y+rect.height*i/segments;
-                SceneUiDrawing.DrawTexture(new Rect(x,rect.y,rect.width/segments+1,wave),Texture2D.whiteTexture);
-                SceneUiDrawing.DrawTexture(new Rect(x,rect.yMax-wave,rect.width/segments+1,wave),Texture2D.whiteTexture);
-                SceneUiDrawing.DrawTexture(new Rect(rect.x,y,wave,rect.height/segments+1),Texture2D.whiteTexture);
-                SceneUiDrawing.DrawTexture(new Rect(rect.xMax-wave,y,wave,rect.height/segments+1),Texture2D.whiteTexture);
+                SceneUiRenderer.Current.RainbowFrame(rect,BirthdayBonusFrameRadius,BirthdayBonusFrameWidth,"BirthdayActivityBonusFrame");
+                return;
             }
+            var size=new Vector2Int(Mathf.CeilToInt(rect.width*2),Mathf.CeilToInt(rect.height*2));
+            if(!birthdayBonusFrames.TryGetValue(size,out var texture)||texture==null)
+            {
+                texture=CreateBirthdayActivityBonusFrameTexture(size.x,size.y);
+                birthdayBonusFrames[size]=texture;presentationTextures.Add(texture);
+            }
+            Color old=GUI.color;
+            GUI.color=old*new Color(1,1,1,.92f+.08f*Mathf.Sin((float)Time.realtimeSinceStartupAsDouble*2));
+            SceneUiDrawing.DrawTexture(rect,texture,ScaleMode.StretchToFill,"BirthdayActivityBonusFrame");
             GUI.color=old;
+        }
+        private static Texture2D CreateBirthdayActivityBonusFrameTexture(int width,int height)
+        {
+            var texture=new Texture2D(width,height,TextureFormat.RGBA32,false) {
+                name="Birthday rounded rainbow bonus",hideFlags=HideFlags.HideAndDontSave,
+                filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp
+            };
+            var pixels=new Color[width*height];
+            const float scale=2;
+            float halfWidth=width/scale*.5f,halfHeight=height/scale*.5f;
+            for(int y=0;y<height;y++)for(int x=0;x<width;x++)
+            {
+                float px=(x+.5f)/scale-halfWidth,py=(y+.5f)/scale-halfHeight;
+                float qx=Mathf.Abs(px)-halfWidth+BirthdayBonusFrameRadius;
+                float qy=Mathf.Abs(py)-halfHeight+BirthdayBonusFrameRadius;
+                float distance=Mathf.Sqrt(Mathf.Max(qx,0)*Mathf.Max(qx,0)+Mathf.Max(qy,0)*Mathf.Max(qy,0))+
+                    Mathf.Min(Mathf.Max(qx,qy),0)-BirthdayBonusFrameRadius;
+                float coverage=Mathf.Clamp01(.5f-distance*scale)*Mathf.Clamp01((distance+BirthdayBonusFrameWidth)*scale+.5f);
+                if(coverage<=0)continue;
+                float hue=Mathf.Repeat(Mathf.Atan2(py/halfHeight,px/halfWidth)/(Mathf.PI*2)+.5f,1);
+                Color color=Color.HSVToRGB(hue,.66f,1);color.a=coverage;
+                pixels[y*width+x]=color;
+            }
+            texture.SetPixels(pixels);texture.Apply();return texture;
         }
     }
 }

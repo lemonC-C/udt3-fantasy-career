@@ -415,6 +415,18 @@ namespace UDT3.UI
             PaintImage(node,texture as Texture2D,GUI.color,false,mode==ScaleMode.ScaleToFit);
             Crop(node,mode==ScaleMode.ScaleAndCrop);Capture(node,parent);
         }
+        public void RainbowFrame(Rect rect,float radius,float thickness,[CallerMemberName]string caller="")
+        {
+            if(!repaint)return;
+            var node=Node(Key("RainbowFrame",caller),"Image");
+            var parent=Parent(rect,true);Place(node,rect,parent);
+            node.image.gameObject.SetActive(false);
+            var frame=node.GetComponent<RoundedRainbowFrame>();
+            if(frame==null)frame=node.gameObject.AddComponent<RoundedRainbowFrame>();
+            float scale=GUI.matrix.MultiplyVector(Vector3.right).magnitude/canvas.scaleFactor;
+            frame.Configure(radius*scale,thickness*scale,scale,GUI.color);
+            Capture(node,parent);
+        }
         public void DrawSprite(Rect rect,Sprite sprite,ScaleMode mode=ScaleMode.ScaleToFit,[CallerMemberName]string caller="")
         {
             if(!repaint || sprite==null)return;

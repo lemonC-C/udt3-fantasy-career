@@ -32,11 +32,24 @@ namespace UDT3.UI {
   int boundFrame=-10,choiceFrame=-10,suppressedFrame=-10;float completedAt=-1,nextSkip;Canvas canvas;RectTransform toolbar;GameObject log,confirm;RectTransform content;ScrollRect logScroll;Font font;Image autoImage;Button autoButton,skipButton;Texture2D panelTexture;Sprite panelSprite;readonly List<Texture2D> ownedTextures=new List<Texture2D>();readonly List<Sprite> ownedSprites=new List<Sprite>();
   static DialogueReaderUI Get(){if(instance!=null)return instance;var go=new GameObject("대화 도구 · 자동·로그·스킵");DontDestroyOnLoad(go);instance=go.AddComponent<DialogueReaderUI>();instance.Build();SceneManager.activeSceneChanged+=instance.SceneChanged;return instance;}
   public static void Bind(UnityEngine.Object owner,string key,string speaker,string full,bool complete,bool ready,Action reveal,Action advance,Rect panel,Vector2 size,bool isPlayer=false,string npcId="",Sprite portrait=null,Rect? faceCrop=null){
-   var ui=Get();ui.owner=owner;ui.boundFrame=Time.frameCount;ui.speaker=speaker??"";ui.full=full??"";ui.complete=complete;ui.ready=ready;ui.isPlayer=isPlayer;ui.reveal=reveal;ui.advance=advance;
-   ui.npcId=isPlayer?"":npcId??"";ui.portrait=isPlayer?null:portrait;ui.faceCrop=ValidFaceCrop(faceCrop??DefaultFaceCrop);
+   var ui=Get();ui.owner=owner;ui.boundFrame=Time.frameCount;ui.speaker=speaker??"";ui.full=full??"";ui.complete=complete;ui.ready=ready;ui.isPlayer=isPlayer||IsPlayerSpeaker(npcId,speaker);ui.reveal=reveal;ui.advance=advance;
+   ui.npcId=ui.isPlayer?"":npcId??"";ui.portrait=ui.isPlayer?null:portrait;ui.faceCrop=ValidFaceCrop(faceCrop??DefaultFaceCrop);
    if(ui.identity!=key){ui.identity=key;ui.completedAt=-1;}
    if(complete){if(ui.completedAt<0)ui.completedAt=Time.unscaledTime;ui.Record();}
    ui.PlaceHeaderToolbar(size);
+  }
+  // Keep the same dialogue owner alive while its current line finishes a sound fade
+  // or hands off to the next authored page. This never advances gameplay by itself.
+  public static void Hold(UnityEngine.Object owner){
+   if(instance==null||owner==null||instance.owner!=owner)return;
+   instance.boundFrame=Time.frameCount;instance.ready=false;
+  }
+  // Authored identity wins over display text: a player can share an NPC's name.
+  public static bool IsPlayerSpeaker(string speakerId,string speaker,string playerName=null){
+   if(!string.IsNullOrWhiteSpace(speakerId))return string.Equals(speakerId.Trim(),"PLAYER",StringComparison.Ordinal);
+   string label=(speaker??"").Trim();
+   return label=="PLAYER"||label=="나"||label=="[PLAYER_NAME]"||
+    !string.IsNullOrWhiteSpace(playerName)&&string.Equals(label,playerName.Trim(),StringComparison.Ordinal);
   }
   public static void PauseAtChoice(){if(instance==null)return;instance.boundFrame=Time.frameCount;instance.choiceFrame=Time.frameCount;instance.Skipping=false;instance.ready=false;instance.confirm.SetActive(false);}
   public static void PauseAtChoice(Rect panel,Vector2 size){var ui=Get();if(ui.owner==null)ui.owner=ui;PauseAtChoice();if(panel.width<=0)panel=DialogueVisuals.Panel(size,false);ui.PlaceHeaderToolbar(size);}
@@ -47,9 +60,10 @@ namespace UDT3.UI {
   void Record(){
    if(string.IsNullOrEmpty(identity)||string.IsNullOrEmpty(full)||lastIdentity==identity)return;
    lastIdentity=identity;
-   bool narration=IsNarration(speaker,isPlayer);
-   var image=narration||isPlayer?null:portrait;
-   History.Add(new Entry{identity=identity,speaker=speaker,text=full,isPlayer=isPlayer,npcId=narration||isPlayer?"":npcId,portrait=image,faceCrop=faceCrop});
+   bool player=isPlayer||IsPlayerSpeaker(npcId,speaker);
+   bool narration=IsNarration(speaker,player);
+   var image=narration||player?null:portrait;
+   History.Add(new Entry{identity=identity,speaker=speaker,text=full,isPlayer=player,npcId=narration||player?"":npcId,portrait=image,faceCrop=faceCrop});
    if(image!=null&&!retainedPortraits.Contains(image))retainedPortraits.Add(image);
    if(History.Count>400){History.RemoveAt(0);retainedPortraits.RemoveAll(sprite=>!History.Exists(entry=>entry.portrait==sprite));}
   }
@@ -73,7 +87,10 @@ namespace UDT3.UI {
    if(Keyboard.current?.escapeKey.wasPressedThisFrame==true&&ModalOpen)CloseModal();
    autoButton.interactable=skipButton.interactable=Time.frameCount-choiceFrame>1;
    autoImage.color=AutoOn?GameUiPalette.Blue:Color.white;
-   if(!ready||Time.frameCount-choiceFrame<=1||ModalOpen||Time.frameCount<=suppressedFrame||!Application.isFocused)return;
+   TickAutomaticPlayback(Application.isFocused);
+  }
+  void TickAutomaticPlayback(bool focused){
+   if(!ready||Time.frameCount-choiceFrame<=1||ModalOpen||Time.frameCount<=suppressedFrame||!focused)return;
    var menu=FindAnyObjectByType<LifeMenuView>();if(menu!=null&&menu.IsOpen)return;
    if(Skipping&&Time.unscaledTime>=nextSkip){nextSkip=Time.unscaledTime+.16f;if(complete)advance?.Invoke();else reveal?.Invoke();}
    else if(AutoOn&&complete&&completedAt>=0&&Time.unscaledTime-completedAt>=Mathf.Clamp(1.1f+full.Length*.035f,1.3f,4.5f))advance?.Invoke();
@@ -118,21 +135,21 @@ namespace UDT3.UI {
   }
   void ClearLogRows(){if(content==null)return;for(int i=content.childCount-1;i>=0;i--){content.GetChild(i).gameObject.SetActive(false);Destroy(content.GetChild(i).gameObject);}}
   void LogMessage(Entry entry,float width){
-   bool player=entry.isPlayer,narration=IsNarration(entry.speaker,player);string name=narration?"나레이션":entry.speaker;
+   bool player=entry.isPlayer||IsPlayerSpeaker(entry.npcId,entry.speaker),narration=IsNarration(entry.speaker,player);string name=narration?"나레이션":entry.speaker;
    const float avatarSize=56,avatarGap=12,headingHeight=30;
    float side=narration?.5f:player?1:0;
    float inset=!player&&!narration?avatarSize+avatarGap:0;
    float messageWidth=width-inset;
    var row=Rect("기록 · "+name,content,new Vector2(0,1),Vector2.one);
-   if(!narration){
+   if(!narration&&!player){
     var heading=Label(name,row,new Vector2(side,1),new Vector2(side,1),21,player?TextAnchor.UpperRight:TextAnchor.UpperLeft);heading.name="발화자";heading.supportRichText=false;heading.fontStyle=FontStyle.Bold;heading.color=GameUiPalette.Navy;heading.rectTransform.pivot=new Vector2(side,1);heading.rectTransform.sizeDelta=new Vector2(messageWidth,headingHeight);heading.rectTransform.anchoredPosition=new Vector2(inset,0);
     if(!player)LogPortrait(entry,row,avatarSize);
    }
-   var bubble=Panel(narration?"나레이션 말풍선":player?"내 말풍선":"말풍선",row,new Vector2(side,1),new Vector2(side,1));bubble.raycastTarget=false;bubble.color=player?GameUiPalette.Blue:GameUiPalette.Alpha(GameUiPalette.Navy,narration?.045f:.075f);var bubbleRect=bubble.rectTransform;bubbleRect.pivot=new Vector2(side,1);bubbleRect.anchoredPosition=new Vector2(inset,narration?0:-headingHeight);
+   var bubble=Panel(narration?"나레이션 말풍선":player?"내 말풍선":"말풍선",row,new Vector2(side,1),new Vector2(side,1));bubble.raycastTarget=false;bubble.color=player?GameUiPalette.Blue:GameUiPalette.Alpha(GameUiPalette.Navy,narration?.045f:.075f);var bubbleRect=bubble.rectTransform;bubbleRect.pivot=new Vector2(side,1);bubbleRect.anchoredPosition=new Vector2(inset,narration||player?0:-headingHeight);
    var body=Label(entry.text??"",bubble.transform,Vector2.zero,Vector2.one,narration?LogNarrationFontSize:LogDialogueFontSize,narration?TextAnchor.MiddleCenter:TextAnchor.UpperLeft);body.name="대사 본문";body.supportRichText=false;body.color=player?Color.white:GameUiPalette.Navy;body.horizontalOverflow=HorizontalWrapMode.Wrap;body.verticalOverflow=VerticalWrapMode.Overflow;body.lineSpacing=1.12f;body.rectTransform.offsetMin=new Vector2(18,14);body.rectTransform.offsetMax=new Vector2(-18,-14);
    float maxWidth=Mathf.Max(84,messageWidth*(narration?.94f:player?.88f:1));
    float bubbleWidth=Mathf.Clamp(body.preferredWidth+36,84,maxWidth);var settings=body.GetGenerationSettings(new Vector2(bubbleWidth-36,0));float bodyHeight=body.cachedTextGeneratorForLayout.GetPreferredHeight(body.text,settings)/body.pixelsPerUnit;float bubbleHeight=Mathf.Max(56,Mathf.Ceil(bodyHeight)+28);bubbleRect.sizeDelta=new Vector2(bubbleWidth,bubbleHeight);
-   var size=row.gameObject.AddComponent<LayoutElement>();size.minHeight=size.preferredHeight=(narration?0:headingHeight)+bubbleHeight;size.flexibleHeight=0;
+   var size=row.gameObject.AddComponent<LayoutElement>();size.minHeight=size.preferredHeight=(narration||player?0:headingHeight)+bubbleHeight;size.flexibleHeight=0;
   }
   void LogPortrait(Entry entry,Transform row,float diameter){
    var frame=Rect("NPC 프로필",row,new Vector2(0,1),new Vector2(0,1));frame.pivot=new Vector2(0,1);frame.sizeDelta=new Vector2(diameter,diameter);

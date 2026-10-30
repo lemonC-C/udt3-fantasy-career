@@ -127,8 +127,8 @@ namespace UDT3.EditorTools
                     if (entry.isPlayer)
                     {
                         result.playerMessages++;
-                        Check(result, heading != null && Mathf.Abs(bubbleInRow.xMax - row.rect.xMax) < .5f && heading.alignment == TextAnchor.UpperRight,
-                            "Player is right aligned by explicit role in row " + i);
+                        Check(result, heading == null && Mathf.Abs(bubbleInRow.xMax - row.rect.xMax) < .5f,
+                            "Player is right aligned by explicit role without a speaker name in row " + i);
                         Check(result, Close(bubble.color, GameUiPalette.Blue) && Close(body.color, Color.white), "Player bubble uses blue/white in row " + i);
                         Check(result, profile == null && row.GetComponentsInChildren<RawImage>(true).Length == 0,
                             "Player has no profile even when named after an NPC or carrying stale portrait fields in row " + i);

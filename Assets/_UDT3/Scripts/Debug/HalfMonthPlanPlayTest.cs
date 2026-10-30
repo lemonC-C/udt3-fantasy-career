@@ -1316,7 +1316,13 @@ namespace UDT3.DebugTools
                 if (activity == null) Label(Inset(rect, 6), SlotLabel(i), centeredBody);
                 else
                 {
-                    Label(Inset(rect,6),PlanActivityName(i),centeredBody);
+                    string birthdayPreview=BirthdayPlanBonusPreviewText(i);
+                    if(string.IsNullOrEmpty(birthdayPreview)) Label(Inset(rect,6),PlanActivityName(i),centeredBody);
+                    else
+                    {
+                        Label(new Rect(rect.x+6,rect.y+3,rect.width-12,rect.height-24),PlanActivityName(i),centeredBody);
+                        Label(new Rect(rect.x+6,rect.yMax-23,rect.width-12,20),birthdayPreview,centeredSmall,"BirthdayPlanBonusPreview");
+                    }
                     if (IsChiefGuidedSlotLocked(i)) DrawActivityLock(new Rect(rect.xMax - 20, rect.y + 8, 10, 12), 1);
                 }
                 if (Event.current.type == EventType.Repaint) RenderedSlotCount++;

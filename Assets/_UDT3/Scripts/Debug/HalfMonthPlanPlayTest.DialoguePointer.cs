@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.InputSystem;
 using UDT3.Runtime;
 
@@ -57,6 +57,8 @@ namespace UDT3.DebugTools
             TickExplorationActivity();
             TickChiefGuidePopup();
             TickVisitTextReveal();
+            if(CurrentLifeChoiceKey()!=null||visitPurchaseOpen||IsAwaitingRoutineSituation)
+                UDT3.UI.DialogueReaderUI.PauseAtChoice();
             if(TryShowAuthoredDialogue()){dialoguePointerSnapshot=null;return;}
             BindLifeReader();
             string snapshot = CurrentDialoguePointerSnapshot();
@@ -114,14 +116,14 @@ namespace UDT3.DebugTools
             string key=CurrentDialoguePointerSnapshot(),text=FullVisitText();if(key==null||text==null)return;
             string who="",npcId="";bool narration=true,player=false;
             if(IsExplorationRecoveryDialogue){who="마르다";narration=false;npcId=ExplorationSlotSession.RecoveryNpcId;}
-            else if(HasTrustDialogueContent){var line=CurrentTrustDialogueLine;narration=line.IsNarration;who=narration?"":line.Speaker;player=!narration&&line.Speaker=="나";if(!narration&&!player)npcId=ActiveTrustQuest.NpcId;}
-            else if(IsChiefDialogueLineActive){ReadChiefPresentationLine(out who,out _,out narration);player=!narration&&who=="나";if(!narration&&!player)npcId="NPC_CHIEF";}
+            else if(HasTrustDialogueContent){var line=CurrentTrustDialogueLine;narration=line.IsNarration;who=narration?"":line.Speaker;player=!narration&&UDT3.UI.DialogueReaderUI.IsPlayerSpeaker(line.Speaker==ActiveTrustQuest.NpcName?ActiveTrustQuest.NpcId:null,line.Speaker,lifeRunState?.PlayerState?.PlayerName);if(!narration&&!player)npcId=ActiveTrustQuest.NpcId;}
+            else if(IsChiefDialogueLineActive){ReadChiefPresentationLine(out who,out _,out narration);player=!narration&&UDT3.UI.DialogueReaderUI.IsPlayerSpeaker(who=="이드로"?"NPC_CHIEF":null,who,lifeRunState?.PlayerState?.PlayerName);if(!narration&&!player)npcId="NPC_CHIEF";}
             else {
                 UDT3.Core.RoutineDialogueLine line=null;
                 if(HasPendingVisitPrelude)line=visitPrelude.CurrentLine;
                 else if(visitGreeting!=null)line=visitGreeting.Lines[VisitDialogueLineIndex];
                 else if(routineDialogue!=null)line=routineDialogue.CurrentLine;
-                if(line!=null){narration=line.SpeakerKind!="Dialogue";who=narration?"":line.SpeakerLabel;player=!narration&&line.SpeakerId=="PLAYER";if(!narration&&!player)npcId=line.SpeakerId;}
+                if(line!=null){narration=line.SpeakerKind!="Dialogue";who=narration?"":line.SpeakerLabel;player=!narration&&UDT3.UI.DialogueReaderUI.IsPlayerSpeaker(line.SpeakerId,who,lifeRunState?.PlayerState?.PlayerName);if(!narration&&!player)npcId=line.SpeakerId;}
             }
             var media=UDT3.UI.DialogueReaderUI.FindPortraitMedia(npcId,GetComponentInParent<UDT3.UI.FlowSceneController>()?.npcMedia);
             var portrait=string.IsNullOrEmpty(npcId)?null:UDT3.UI.FlowNpcActor.Find(npcId)?.portrait??media?.portraitSprite;

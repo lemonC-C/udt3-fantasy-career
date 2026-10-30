@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 namespace UDT3.UI {
     public sealed class CommonDialoguePlayback : MonoBehaviour {
@@ -28,10 +28,11 @@ namespace UDT3.UI {
             var asset=DialogueSequenceManuscript.Find(key,sourceText);if(asset==null)return false;
             if(asset.omitted){completedIdentity=identity;LastText=LastSpeaker="";LastDialogue=false;completed();return true;}
             var root=new GameObject("공통 대화 연출");root.transform.SetParent(transform,false);
-            player=root.AddComponent<PrologueScreenView>();used=true;
+            player=root.AddComponent<PrologueScreenView>();player.SequenceReaderOwner=this;used=true;
             var flow=GetComponentInParent<FlowSceneController>();
             bool inGameHost=PresentInHost && flow!=null && flow.screen==GameFlowScreen.Life;
             player.InitializeSequence(asset,background,portraits,()=>{
+                DialogueReaderUI.Hold(this);
                 completedIdentity=identity;var old=player;
                 LastText=old.PresentedText;LastSpeaker=old.PresentedSpeaker;LastDialogue=old.PresentedDialogue;player=null;
                 if(old!=null){old.gameObject.SetActive(false);Destroy(old.gameObject);}
