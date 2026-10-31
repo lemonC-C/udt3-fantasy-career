@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d5cd7d5b6d140e4931a58c571c2c303, type: 3}
   m_Name: LifeResources_Prototype
   m_EditorClassIdentifier:
-  tuningNote: 'Owner-approved v09 energy costs: 18/23/24/10/0/8/32/24 in activity mode order; fatigue breakpoints 30/60/80, energy budgets 100/80/50/20 (owner-approved 2026-10-25). Later CURRENT Gold, XP, owner wages and year percentages are preserved. Confirmed plans retain their frozen costs. Efficiency thresholds and rounding retain their stated test scope. See Tools/ACTIVITY-PLANNING-V09-REVIEW.md.'
+  tuningNote: 'Owner-approved A_refined balance 2026-10-31: energy 22/28/30/12/0/12/38/30 in activity mode order; fatigue 5/owner wage/8/2/-40/-15/12/8, with each owner work fatigue increased by 2. Fatigue breakpoints 30/60/80 and energy budgets 100/80/50/20 remain unchanged. Gold, XP, base wages, year percentages and efficiency rounding are preserved. Confirmed plans retain frozen resource inputs; new plans use these values. See Tools/EnergyBalanceApply_20261031 and the seven-candidate comparison in Tools/EnergyBalanceTuning_20261031.'
   baseEnergyBudget: 100
   fatigueMinimum: 0
   fatigueMaximum: 100
@@ -29,28 +29,28 @@ MonoBehaviour:
   - modeId:
       value: TRAIN_SELF
     goldDelta: 0
-    energyCost: 18
-    fatigueDelta: 4
+    energyCost: 22
+    fatigueDelta: 5
     wageFromOwner: 0
     requiresExplicitGold: 0
   - modeId:
       value: WORK
     goldDelta: 0
-    energyCost: 23
+    energyCost: 28
     fatigueDelta: 0
     wageFromOwner: 1
     requiresExplicitGold: 0
   - modeId:
       value: LEARN
     goldDelta: -60
-    energyCost: 24
-    fatigueDelta: 6
+    energyCost: 30
+    fatigueDelta: 8
     wageFromOwner: 0
     requiresExplicitGold: 0
   - modeId:
       value: VISIT
     goldDelta: 0
-    energyCost: 10
+    energyCost: 12
     fatigueDelta: 2
     wageFromOwner: 0
     requiresExplicitGold: 0
@@ -58,63 +58,63 @@ MonoBehaviour:
       value: REST_HOME
     goldDelta: 0
     energyCost: 0
-    fatigueDelta: -50
+    fatigueDelta: -40
     wageFromOwner: 0
     requiresExplicitGold: 0
   - modeId:
       value: REST_FRIEND
     goldDelta: -5
-    energyCost: 8
-    fatigueDelta: -20
+    energyCost: 12
+    fatigueDelta: -15
     wageFromOwner: 0
     requiresExplicitGold: 0
   - modeId:
       value: EXPLORE
     goldDelta: 0
-    energyCost: 32
-    fatigueDelta: 9
+    energyCost: 38
+    fatigueDelta: 12
     wageFromOwner: 0
     requiresExplicitGold: 0
   - modeId:
       value: REQUEST_WORK
     goldDelta: 0
-    energyCost: 24
-    fatigueDelta: 6
+    energyCost: 30
+    fatigueDelta: 8
     wageFromOwner: 0
     requiresExplicitGold: 1
   wages:
   - npcId:
       value: NPC_HERBALIST
     baseWage: 12
-    fatigueDelta: 6
+    fatigueDelta: 8
   - npcId:
       value: NPC_BLACKSMITH
     baseWage: 14
-    fatigueDelta: 8
+    fatigueDelta: 10
   - npcId:
       value: NPC_TAILOR
     baseWage: 12
-    fatigueDelta: 5
+    fatigueDelta: 7
   - npcId:
       value: NPC_STOREKEEPER
     baseWage: 13
-    fatigueDelta: 7
+    fatigueDelta: 9
   - npcId:
       value: NPC_MERCHANT
     baseWage: 13
-    fatigueDelta: 6
+    fatigueDelta: 8
   - npcId:
       value: NPC_INNKEEPER
     baseWage: 12
-    fatigueDelta: 6
+    fatigueDelta: 8
   - npcId:
       value: NPC_MUSICIAN
     baseWage: 11
-    fatigueDelta: 4
+    fatigueDelta: 6
   - npcId:
       value: NPC_SCRIBE
     baseWage: 11
-    fatigueDelta: 4
+    fatigueDelta: 6
   cards:
   - activityId:
       value: ACT_EXPLORE_WEST_PASTURE

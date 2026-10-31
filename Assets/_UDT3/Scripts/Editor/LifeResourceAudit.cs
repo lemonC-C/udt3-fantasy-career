@@ -69,7 +69,7 @@ namespace UDT3.EditorTools
                 Require(assetsBefore == JsonUtility.ToJson(catalog) + JsonUtility.ToJson(calendarData) + JsonUtility.ToJson(core),
                     "Resource audit modified approved content.");
                 Debug.Log("[UDT3] LIFE RESOURCE AUDIT PASS | WholePlanAtomic:PASS | GoldOrdering:PASS | WageRounding:PASS" +
-                    " | ConfirmedFrozen:PASS | V09Costs:8/8 | OldCostsFrozen:0/1/4 | DraftAndNextPlan:NEW_COSTS" +
+                    " | ConfirmedFrozen:PASS | ApprovedCosts:A_refined:8/8 | OldCostsFrozen:0/1/4 | DraftAndNextPlan:NEW_COSTS" +
                     " | EditBeforeApply:PASS | ResourceSlotResume:4/4 | LegacyV4Cases:6/6" +
                     " | NextPlanEnergy:ONCE | InvalidStatesRejected:" + rejected + " | SaveVersion:" + RunState.CurrentSaveVersion +
                     " | SourceAssetsAndSaves:UNCHANGED | Errors:0");
@@ -98,13 +98,18 @@ namespace UDT3.EditorTools
             string before = JsonUtility.ToJson(data);
             data.Validate(catalog);
             ActivityResourceInput training = data.Resolve(catalog, Training), agility = data.Resolve(catalog, Agility), rest = data.Resolve(catalog, Rest);
-            Require(training.GoldDeltaBase == 0 && training.EnergyCost == 18 && training.FatigueDelta == 4 && !training.IsWage &&
-                agility.GoldDeltaBase == 0 && agility.EnergyCost == 18 && agility.FatigueDelta == 4 &&
-                rest.GoldDeltaBase == 0 && rest.EnergyCost == 0 && rest.FatigueDelta == -50, "Approved three-card resource bindings differ from the approved v09 costs.");
+            Require(training.GoldDeltaBase == 0 && training.EnergyCost == 22 && training.FatigueDelta == 5 && !training.IsWage &&
+                agility.GoldDeltaBase == 0 && agility.EnergyCost == 22 && agility.FatigueDelta == 5 &&
+                rest.GoldDeltaBase == 0 && rest.EnergyCost == 0 && rest.FatigueDelta == -40, "Approved three-card resource bindings differ from A_refined.");
             var expectedCosts = new Dictionary<string, int>(StringComparer.Ordinal)
             {
-                { "TRAIN_SELF", 18 }, { "WORK", 23 }, { "LEARN", 24 }, { "VISIT", 10 },
-                { "REST_HOME", 0 }, { "REST_FRIEND", 8 }, { "EXPLORE", 32 }, { "REQUEST_WORK", 24 }
+                { "TRAIN_SELF", 22 }, { "WORK", 28 }, { "LEARN", 30 }, { "VISIT", 12 },
+                { "REST_HOME", 0 }, { "REST_FRIEND", 12 }, { "EXPLORE", 38 }, { "REQUEST_WORK", 30 }
+            };
+            var expectedFatigue = new Dictionary<string, int>(StringComparer.Ordinal)
+            {
+                { "TRAIN_SELF", 5 }, { "WORK", 0 }, { "LEARN", 8 }, { "VISIT", 2 },
+                { "REST_HOME", -40 }, { "REST_FRIEND", -15 }, { "EXPLORE", 12 }, { "REQUEST_WORK", 8 }
             };
             SerializedProperty modes = new SerializedObject(data).FindProperty("modes");
             Require(modes != null && modes.arraySize == expectedCosts.Count, "Production mode cost table is incomplete.");
@@ -113,10 +118,28 @@ namespace UDT3.EditorTools
                 SerializedProperty mode = modes.GetArrayElementAtIndex(i);
                 string id = mode.FindPropertyRelative("modeId").FindPropertyRelative("value").stringValue;
                 Require(expectedCosts.TryGetValue(id, out int expected) && mode.FindPropertyRelative("energyCost").intValue == expected,
-                    "Production energy cost differs from v09: " + id);
+                    "Production energy cost differs from A_refined: " + id);
+                Require(mode.FindPropertyRelative("fatigueDelta").intValue == expectedFatigue[id],
+                    "Production mode fatigue differs from A_refined: " + id);
                 expectedCosts.Remove(id);
             }
             Require(expectedCosts.Count == 0, "Production mode cost table repeats or omits a mode.");
+            var expectedWorkFatigue = new Dictionary<string, int>(StringComparer.Ordinal)
+            {
+                { "NPC_HERBALIST", 8 }, { "NPC_BLACKSMITH", 10 }, { "NPC_TAILOR", 7 }, { "NPC_STOREKEEPER", 9 },
+                { "NPC_MERCHANT", 8 }, { "NPC_INNKEEPER", 8 }, { "NPC_MUSICIAN", 6 }, { "NPC_SCRIBE", 6 }
+            };
+            SerializedProperty wages = new SerializedObject(data).FindProperty("wages");
+            Require(wages != null && wages.arraySize == expectedWorkFatigue.Count, "Production owner fatigue table is incomplete.");
+            for (int i = 0; i < wages.arraySize; i++)
+            {
+                SerializedProperty wage = wages.GetArrayElementAtIndex(i);
+                string id = wage.FindPropertyRelative("npcId").FindPropertyRelative("value").stringValue;
+                Require(expectedWorkFatigue.TryGetValue(id, out int expected) && wage.FindPropertyRelative("fatigueDelta").intValue == expected,
+                    "Production owner fatigue does not include the approved +2: " + id);
+                expectedWorkFatigue.Remove(id);
+            }
+            Require(expectedWorkFatigue.Count == 0, "Production owner fatigue table repeats or omits an NPC.");
             LifeResourcePolicy policy = data.CreatePolicy();
             Require(policy.GetEnergyBudget(0) == 100 && policy.GetEnergyBudget(29) == 100 && policy.GetEnergyBudget(30) == 80 &&
                 policy.GetEnergyBudget(59) == 80 && policy.GetEnergyBudget(60) == 50 && policy.GetEnergyBudget(79) == 50 &&
@@ -154,7 +177,7 @@ namespace UDT3.EditorTools
                     Require(life.TryGetActivityOccurrence(slot, out int total, out bool complete), "Missing visit occurrence.");
                     string line = ActivityResultResolver.Resolve(card, 0, total, complete, 0, 0, count);
                     Require(line == card.ResultDefinition.Bands[slot == 0 ? 0 : slot == 1 ? 1 : 2].Texts[0], "Visit result band incorrect.");
-                    Resources(life.Player, 60, (slot + 1) * 2, 100 - (slot + 1) * 10);
+                    Resources(life.Player, 60, (slot + 1) * 2, 100 - (slot + 1) * 12);
                     string before = Snapshot(life);
                     Require(!life.TryApplySlot(life.Plan, slot, out _, out _) && Snapshot(life) == before, "Visit duplicated.");
                     RunState saved = RoundTrip(life, Path.Combine(directory, "visit-" + tested + "-" + slot + ".json"));
@@ -235,7 +258,7 @@ namespace UDT3.EditorTools
                 Apply(resumed, 1);
                 Require(resumed.Player.TryGetStatProgress(card.PrimaryStatId.Value, out int value, out int xp) && value == 12 && xp == 0,
                     "Training two-slot growth differs: " + card.ActivityId.Value);
-                Resources(resumed.Player, 60, 8, 64);
+                Resources(resumed.Player, 60, 10, 56);
                 string settled = Snapshot(resumed);
                 Require(!resumed.TryApplySlot(resumed.Plan, 1, out _, out _) && Snapshot(resumed) == settled, "Training duplicated XP/resources.");
             }
@@ -253,7 +276,7 @@ namespace UDT3.EditorTools
                 return card == null ? null : new ActivityGrowthInput(id, card.PrimaryStatId.Value, card.PrimaryXp);
             }
             ActivityResourceInput cost = data.Resolve(catalog, craft);
-            Require(cost != null && cost.EnergyCost == 18 && cost.FatigueDelta == 4 &&
+            Require(cost != null && cost.EnergyCost == 22 && cost.FatigueDelta == 5 &&
                 cost.GoldDeltaBase == 0 && !cost.IsWage, "Craft must use the existing self-training resource rules.");
             foreach (int issued in new[] { 0, 1, 2, 3, 4 })
             {
@@ -274,7 +297,7 @@ namespace UDT3.EditorTools
                 Require(resumed.Player.TryGetStatProgress("STAT_STAMINA", out value, out xp) && value == 10 && xp == 0 &&
                     resumed.Player.TryGetStatProgress("STAT_AGILITY", out value, out xp) && value == 10 && xp == 0,
                     "Craft XP leaked into another stat.");
-                Resources(resumed.Player, 60, 16, 28);
+                Resources(resumed.Player, 60, 20, 12);
                 string settled = Snapshot(resumed);
                 Require(!resumed.TryApplySlot(resumed.Plan, 0, out _, out _) && Snapshot(resumed) == settled,
                     "Craft duplicate application changed settled values.");
@@ -283,10 +306,10 @@ namespace UDT3.EditorTools
                 Require(resumed.TryStartNextPlan(resumed.Plan, out _) && resumed.PreviousPlanActivityIds.Count == 4,
                     "Craft completed calendar history was not retained.");
                 foreach (string id in resumed.PreviousPlanActivityIds) Require(id == craft, "Craft history lost its stable ID.");
-                Resources(resumed.Player, 60, 16, 100);
+                Resources(resumed.Player, 60, 20, 100);
             }
             Debug.Log("[UDT3] CRAFT ACTIVITY HANDOFF AUDIT PASS | DiskResume:0/1/2/3/4 | Craft:13+7XP" +
-                " | OtherStats:UNCHANGED | Gold:60 | Fatigue:16 | Energy:28 | Duplicate:REJECTED | CalendarHistory:4");
+                " | OtherStats:UNCHANGED | Gold:60 | Fatigue:20 | Energy:12 | Duplicate:REJECTED | CalendarHistory:4");
         }
 
         private static void AuditV09CostHandoff(ActivityPlanCatalog catalog, LifeResourceDefinition data, string directory)
@@ -300,8 +323,9 @@ namespace UDT3.EditorTools
             ActivityResourceInput OldCost(string id)
             {
                 ActivityResourceInput current = data.Resolve(catalog, id);
+                // Historical fixture inputs stay 20/4 and -50, independently of current authoring.
                 return new ActivityResourceInput(id, current.GoldDeltaBase, id == Rest ? 0 : 20,
-                    current.FatigueDelta, current.IsWage, current.EfficiencyStatId);
+                    id == Rest ? -50 : 4, current.IsWage, current.EfficiencyStatId);
             }
             HalfMonthXpProgression OldPlan() => new HalfMonthXpProgression(calendar, PlayerState.CreateLifeInitialState(60),
                 catalog.IsKnownActivity, ProductionGrowth, XpPolicy, data.CreatePolicy(), OldCost);
@@ -325,16 +349,21 @@ namespace UDT3.EditorTools
                 HalfMonthXpProgression resumed = RestoreWithCurrentCosts(saved);
                 Require(JsonUtility.ToJson(resumed.CaptureState()) == frozenBefore, "v09 handoff reinterpreted a frozen plan.");
                 for (int slot = issued; slot < 4; slot++)
-                    Require(Apply(resumed, slot).ResourceChange.EnergyDelta == (slot == 3 ? 0 : -20), "Existing plan used new costs retroactively.");
+                {
+                    ActivityResourceChange change = Apply(resumed, slot).ResourceChange;
+                    Require(change.EnergyDelta == (slot == 3 ? 0 : -20) && change.FatigueDelta == (slot == 3 ? -12 : 4),
+                        "Existing plan used new costs retroactively.");
+                }
                 Resources(resumed.Player, 60, 0, 40);
                 string finished = Snapshot(resumed);
                 Require(!resumed.TryApplySlot(resumed.Plan, 0, out _, out _) && Snapshot(resumed) == finished,
                     "Cost handoff allowed an existing activity to be charged twice.");
-                Require(resumed.TryStartNextPlan(resumed.Plan, out _), "Could not begin the next plan with v09 costs.");
+                Require(resumed.TryStartNextPlan(resumed.Plan, out _), "Could not begin the next plan with A_refined costs.");
                 Resources(resumed.Player, 60, 0, 100);
                 Select(resumed, Mixed); Confirm(resumed);
-                Require(Apply(resumed, 0).ResourceChange.EnergyDelta == -18, "New plan did not use v09 costs.");
-                Resources(resumed.Player, 60, 4, 82);
+                ActivityResourceChange nextChange = Apply(resumed, 0).ResourceChange;
+                Require(nextChange.EnergyDelta == -22 && nextChange.FatigueDelta == 5, "New plan did not use A_refined costs.");
+                Resources(resumed.Player, 60, 5, 78);
             }
 
             // An unconfirmed draft has never frozen costs; its next confirmation uses current authoring data.
@@ -342,12 +371,12 @@ namespace UDT3.EditorTools
             RunState draftSave = RoundTrip(draft, Path.Combine(directory, "v09-unconfirmed-draft.json"));
             HalfMonthXpProgression currentDraft = RestoreWithCurrentCosts(draftSave);
             Require(!currentDraft.Plan.IsConfirmed && currentDraft.Settlement == null, "Draft restore froze or applied a plan.");
-            Confirm(currentDraft); Apply(currentDraft, 0); Resources(currentDraft.Player, 60, 4, 82);
+            Confirm(currentDraft); Apply(currentDraft, 0); Resources(currentDraft.Player, 60, 5, 78);
 
             HalfMonthXpProgression editable = OldPlan(); Select(editable, Mixed); Confirm(editable);
             editable = RestoreWithCurrentCosts(RoundTrip(editable, Path.Combine(directory, "v09-reopened-confirmation.json")));
             Require(editable.TryBeginEdit(out _), "Unissued old confirmation could not return to editing.");
-            Confirm(editable); Apply(editable, 0); Resources(editable.Player, 60, 4, 82);
+            Confirm(editable); Apply(editable, 0); Resources(editable.Player, 60, 5, 78);
             Require(JsonUtility.ToJson(data) == beforeData, "Cost handoff audit changed production authoring data.");
         }
 
