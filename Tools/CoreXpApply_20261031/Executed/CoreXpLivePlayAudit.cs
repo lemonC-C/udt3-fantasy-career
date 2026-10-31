@@ -30,6 +30,9 @@ namespace UDT3.EditorTools
         private static double pendingAckStarted;
         private static double birthdayReadyAt;
         private static int birthdayDrawAt;
+        private static double finalHomeReadyAt = -1;
+        private static int finalHomeDrawBaseline = -1;
+        private static readonly Dictionary<string, CaptureRequest> captures = new Dictionary<string, CaptureRequest>(StringComparer.Ordinal);
         private static readonly HashSet<string> completed = new HashSet<string>(StringComparer.Ordinal);
         private static readonly HashSet<string> acknowledged = new HashSet<string>(StringComparer.Ordinal);
         private static int Phase { get => SessionState.GetInt(Key + "phase", 0); set => SessionState.SetInt(Key + "phase", value); }
@@ -38,6 +41,16 @@ namespace UDT3.EditorTools
 
         [Serializable] private sealed class CoreResult
         { public string eventId, depth; public int xp, sourceHalfMonth; public bool returned, acknowledged, nineStatEndpointsVerified; }
+        private sealed class CaptureRequest
+        { public int frame; public double time; public DateTime utc, previousWriteUtc; public CaptureEvidence evidence; }
+        [Serializable] private sealed class CaptureEvidence
+        {
+            public string path, requestedUtc, previousWriteUtc, completedWriteUtc;
+            public int requestedFrame, completedFrame;
+            public double waitedSeconds;
+            public long bytes;
+            public bool freshlyWritten;
+        }
         [Serializable] private sealed class Receipt
         {
             public string status = "RUNNING", failure = "", startedUtc, finishedUtc, stage, saveFile, runId;
@@ -45,6 +58,10 @@ namespace UDT3.EditorTools
             public bool actualEditorPlay = true, approvedPrologueMemoryFixture, naturalOnboardingFinished;
             public bool firstCombatCompleted, firstCombatXpZero, birthdayCompleted, pendingC02RestartVerified, c04ReturnedHome;
             public string c02GrowthScreenshot = "", finalHomeScreenshot = "";
+            public bool finalHomeScheduleVisible, finalHomeMemoryVisible;
+            public int finalHomeObservedRepaints;
+            public double finalHomeStableSeconds;
+            public List<CaptureEvidence> captureEvidence = new List<CaptureEvidence>();
             public string pendingAckEvent = "", nativeContinueCandidates = "", rendererClickedKey = "", lastNativeClickedKey = "";
             public bool rewardCanContinue, rewardScreenTransitioning, rewardLocalBusy, rewardUiActionPending;
             public bool rewardDialogueModal, rewardSaveBlocked, rewardCoreActive, rewardLifeCoreVisitActive;
@@ -88,6 +105,7 @@ namespace UDT3.EditorTools
                 var gameView = EditorWindow.GetWindow(typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView"));
                 gameView.position = new Rect(20, 20, 1280, 780); gameView.Show(); gameView.Focus();
                 life = null; cursor = birthdayCursor = error = combatStats = pendingAckEvent = pendingAckStats = ""; completed.Clear(); acknowledged.Clear();
+                captures.Clear(); finalHomeReadyAt = -1; finalHomeDrawBaseline = -1;
                 Started = Progressed = EditorApplication.timeSinceStartup; Phase = 0;
                 SessionState.SetBool(Key + "active", true); Write();
                 EditorApplication.update += Tick; Application.logMessageReceived += Log;
@@ -177,7 +195,20 @@ namespace UDT3.EditorTools
                 var c04 = run.CoreXpRewards.Find("EV_CORE_C04");
                 if (c04?.FeedbackAcknowledged == true && !life.HasPendingCoreXpReward && life.HalfMonthOffset > c04.SourceHalfMonth)
                 {
-                    if (life.IsScreenTransitioning || life.CurrentScreen != PlanScreen.Home || life.PresentedHomeHudAlpha < .99f) return;
+                    var homeControls = Controls();
+                    result.finalHomeScheduleVisible = homeControls.Any(c => VisibleHomeMenu(c, "스케줄"));
+                    result.finalHomeMemoryVisible = homeControls.Any(c => VisibleHomeMenu(c, "기억카드"));
+                    bool stableHome = !life.IsScreenTransitioning && life.CurrentScreen == PlanScreen.Home &&
+                        life.PresentedHomeHudAlpha >= .99f && life.PresentedLocalBlackAlpha <= .01f &&
+                        UnityEngine.Object.FindAnyObjectByType<FlowScreenFade>()?.IsBusy != true &&
+                        result.finalHomeScheduleVisible && result.finalHomeMemoryVisible;
+                    if (!stableHome)
+                    { finalHomeReadyAt = -1; finalHomeDrawBaseline = -1; return; }
+                    if (finalHomeReadyAt < 0)
+                    { finalHomeReadyAt = EditorApplication.timeSinceStartup; finalHomeDrawBaseline = life.DrawCount; return; }
+                    result.finalHomeObservedRepaints = life.DrawCount - finalHomeDrawBaseline;
+                    result.finalHomeStableSeconds = EditorApplication.timeSinceStartup - finalHomeReadyAt;
+                    if (result.finalHomeObservedRepaints < 2 || result.finalHomeStableSeconds < .5) return;
                     Check(result.cores.Count == 4 && result.cores.All(c => c.returned && c.acknowledged && c.nineStatEndpointsVerified),
                         "Four Core return/ACK/nine-stat rendering observations missing.");
                     Check(result.firstCombatCompleted && result.birthdayCompleted && result.pendingC02RestartVerified, "Combat/birthday/pending reload was skipped.");
@@ -377,6 +408,12 @@ namespace UDT3.EditorTools
         }
         private static SceneUiControl[] Controls() => UnityEngine.Object.FindObjectsByType<SceneUiControl>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
             .Where(c => c.gameObject.activeInHierarchy && (c.label == null || (c.label.enabled && c.label.canvasRenderer.GetInheritedAlpha() > .01f))).ToArray();
+        private static bool VisibleHomeMenu(SceneUiControl control, string text)
+        {
+            if (control.label == null || control.label.text != text || control.label.canvasRenderer.GetInheritedAlpha() <= .95f) return false;
+            var native = control.button != null ? control.button : control.label.GetComponentInParent<UnityEngine.UI.Button>();
+            return native != null && native.enabled && native.IsInteractable();
+        }
         private static bool ClickNative(string text, string key = null)
         {
             var button = Controls().FirstOrDefault(c => c.button != null && c.label != null && c.label.text == text &&
@@ -419,7 +456,25 @@ namespace UDT3.EditorTools
             }
         }
         private static bool CaptureReady(string path)
-        { if (File.Exists(path)) return new FileInfo(path).Length > 0; ScreenCapture.CaptureScreenshot(path); return false; }
+        {
+            if (!captures.TryGetValue(path, out var capture))
+            {
+                capture = new CaptureRequest { frame = Time.frameCount, time = EditorApplication.timeSinceStartup,
+                    utc = DateTime.UtcNow, previousWriteUtc = File.Exists(path) ? File.GetLastWriteTimeUtc(path) : DateTime.MinValue };
+                capture.evidence = new CaptureEvidence { path = path, requestedFrame = capture.frame,
+                    requestedUtc = capture.utc.ToString("o"), previousWriteUtc = capture.previousWriteUtc.ToString("o") };
+                captures.Add(path, capture); result.captureEvidence.Add(capture.evidence);
+                ScreenCapture.CaptureScreenshot(path); Write(); return false;
+            }
+            if (Time.frameCount < capture.frame + 3 || EditorApplication.timeSinceStartup - capture.time < .3 || !File.Exists(path)) return false;
+            var file = new FileInfo(path);
+            if (file.Length == 0 || file.LastWriteTimeUtc < capture.utc || file.LastWriteTimeUtc <= capture.previousWriteUtc) return false;
+            capture.evidence.completedFrame = Time.frameCount;
+            capture.evidence.completedWriteUtc = file.LastWriteTimeUtc.ToString("o");
+            capture.evidence.waitedSeconds = EditorApplication.timeSinceStartup - capture.time;
+            capture.evidence.bytes = file.Length; capture.evidence.freshlyWritten = true;
+            return true;
+        }
         private static string Stats(PlayerState player) => string.Join("|", player.Stats.OrderBy(s => s.StatId.Value).Select(s => s.StatId.Value + ":" + s.Value + ":" + s.Xp));
         private static object Get(object target, string name) => target.GetType().GetField(name, Private).GetValue(target);
         private static void Set(object target, string name, object value) => target.GetType().GetField(name, Private).SetValue(target, value);

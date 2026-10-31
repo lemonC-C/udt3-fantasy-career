@@ -21,10 +21,10 @@ namespace UDT3.EditorTools
                     throw new InvalidOperationException("Isolated build project required.");
                 foreach(var name in new[]{"grant-paths.json","save-audit.json","live-play-audit.json"})
                     if(!File.ReadAllText(review+"/"+name).Contains("\"status\": \"PASS\""))throw new InvalidOperationException(name+" must pass before building.");
-                report.output="D:/unity/project/UDT3/Builds/UDT3_Core_XP_Alpha_20261031/UDT3_Core_XP_Alpha.exe";
+                report.output="D:/unity/project/UDT3/Builds/UDT3_Core_XP_Alpha_20261031_R2/UDT3_Core_XP_Alpha.exe";
                 if(Directory.Exists(Path.GetDirectoryName(report.output)))throw new InvalidOperationException("Fresh build directory required.");
                 PlayerSettings.companyName="UDT3_Internal";PlayerSettings.productName="UDT3_FirstYear_Alpha";
-                PlayerSettings.bundleVersion="0.2.0-internal.corexp1";
+                PlayerSettings.bundleVersion="0.2.0-internal.corexp2";
                 var result=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                     scenes=EditorBuildSettings.scenes.Where(x=>x.enabled).Select(x=>x.path).ToArray(),
                     target=BuildTarget.StandaloneWindows64,locationPathName=report.output,

@@ -467,6 +467,9 @@ namespace UDT3.DebugTools
             if (CoreHost != null && CoreHost.IsCoreActive) return;
             pendingUiAction = null;
             suspendedForCore = false;
+            // Core entry suspends this component while its background fade is black.
+            // That coroutine stops on disable; the completed RETURN releases its held overlay.
+            localBlackAlpha = 0;
             ShowScreen(plan != null && (plan.IsConfirmed || settlement != null)
                 ? PlanScreen.Results : useHomeHub ? PlanScreen.Home : PlanScreen.Calendar);
             enabled = true;

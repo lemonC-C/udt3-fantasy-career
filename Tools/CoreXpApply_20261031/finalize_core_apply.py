@@ -8,12 +8,14 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 def write(p,data):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 def main():
-    names=['grant-paths.json','save-audit.json','atomicity-audit.json','birthday-save25-regression.json','live-play-audit.json','first-year-models.json','independent-core-xp.json','independent-first-year-models.json','windows-build.json']
+    names=['grant-paths.json','save-audit.json','atomicity-audit.json','birthday-save25-regression.json','live-play-audit.json','visible-home-image-check.json','first-year-models.json','independent-core-xp.json','independent-first-year-models.json','windows-build.json']
     reports={name:read(OUT/name) for name in names}
     for name,r in reports.items():assert r['status'] in ['PASS','Succeeded'],(name,r.get('failure',r.get('reason')))
     assert reports['windows-build.json']['errors']==0
     assert reports['live-play-audit.json']['c04ReturnedHome']
     assert reports['live-play-audit.json']['pendingC02RestartVerified']
+    assert reports['live-play-audit.json']['finalHomeScheduleVisible'] and reports['live-play-audit.json']['finalHomeMemoryVisible']
+    assert all(c['freshlyWritten'] for c in reports['live-play-audit.json']['captureEvidence'])
     assert len(reports['live-play-audit.json']['cores'])==4 and all(c['nineStatEndpointsVerified'] for c in reports['live-play-audit.json']['cores'])
     manifest=read(Path('D:/unity/project/UDT3/Review/energy_balance_tuning_20261031/source_manifest.json'))
     old={r['path']:r['sha256'] for r in manifest['files']}
@@ -44,9 +46,9 @@ def main():
       'verification':{'grantPaths':{'paths':48,'checks':reports['grant-paths.json'].get('checks',reports['grant-paths.json'].get('assertions'))},
         'save':reports['save-audit.json'],'atomicityChecks':reports['atomicity-audit.json']['checks'],
         'birthdayRegressionChecks':reports['birthday-save25-regression.json']['assertions'],
-        'livePlay':{'cores':reports['live-play-audit.json']['cores'],'resumes':reports['live-play-audit.json']['diskResumes'],'firstCombatXpZero':True,'birthdayCompleted':True,'c04ReturnedHome':True},
+        'livePlay':{'activities':reports['live-play-audit.json']['appliedActivitySlots'],'endingHalfMonth':reports['live-play-audit.json']['endingHalfMonth'],'nativeHomeVisible':True,'freshCaptures':reports['live-play-audit.json']['captureEvidence'],'cores':reports['live-play-audit.json']['cores'],'resumes':reports['live-play-audit.json']['diskResumes'],'firstCombatXpZero':True,'birthdayCompleted':True,'c04ReturnedHome':True},
         'annualModel':'3 policies x reward on/off controls; actual Core dates and runner grants before later activity growth, wages and restore; not natural player frequencies'},
-      'build':reports['windows-build.json'],'buildExeSha256':sha(Path(reports['windows-build.json']['output'])),
+      'buildBundleVersion':'0.2.0-internal.corexp2','coreReturnBlackOverlay':'Successful RETURN releases only the suspended life background fade; native home and fresh PNG verified','build':reports['windows-build.json'],'buildExeSha256':sha(Path(reports['windows-build.json']['output'])),
       'evidence':{name:sha(OUT/name) for name in names},
       'limits':['Owner natural-play check pending','First-year mappings only; C05-C18 XP still unapproved','No full five-year balance approval','No public website deployment']}
     write(OUT/'integration_receipt.json',receipt)
@@ -66,5 +68,5 @@ def main():
     attrs=REPO/'.gitattributes';s=attrs.read_text(encoding='utf-8-sig')
     rule='/Assets/_UDT3/Resources/CoreRewards/*.json text eol=lf'
     if rule not in s:attrs.write_text(s.rstrip()+'\n\n# Raw-byte versioned Core reward definitions.\n'+rule+'\n',encoding='utf-8',newline='\n')
-    print(json.dumps({'status':receipt['status'],'changed':len(changed),'newFiles':len(new),'protected':receipt['protectedExistingFiles'],'build':reports['windows-build.json']['output']},ensure_ascii=True))
+    print(json.dumps({'status':receipt['status'],'changed':len(changed),'newFiles':len(new),'protected':receipt['protectedExistingFiles'],'buildBundleVersion':'0.2.0-internal.corexp2','coreReturnBlackOverlay':'Successful RETURN releases only the suspended life background fade; native home and fresh PNG verified','build':reports['windows-build.json']['output']},ensure_ascii=True))
 if __name__=='__main__':main()
