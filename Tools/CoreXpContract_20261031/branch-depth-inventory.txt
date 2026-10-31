@@ -1,0 +1,212 @@
+코어 XP 계약을 위한 실제 분기·종료 깊이 목록 / 2026-10-31
+상태: 읽기 전용 검수. XP 수량과 직업→보상 능력 매핑은 승인하지 않음.
+
+용어: 1차=BASIC 능력 추가 행동 완료. 2차=DEEP 동일 능력 심화 행동 완료. 기본/세부 능력군의 구분이 아님.
+NONE=방법까지만 수행한 정상 완료. 능력 선택이 원래 없거나 실제로 건너뛴 경우를 포함한다.
+
+중요: 신규 저장 기반 C01 진입은 C01ContentVersionResolver가 C01_SequentialV3를 로드한다. C01 Phase7는 기존 저장 또는 일부 별도 테스트 경로의 참조다. v3는 네 책임 모두 J/P이고 legacy의 A S/N·D T/F와 다르다.
+
+현재 C01~C04: 책임16개, 방법32개, 결과24개, 방법을 포함한 정적 경로48개. 능력 선택 있는 책임6개, 없는 책임10개. DEEP가 있는 책임은 C01 장인·C02 장인 2개다.
+
+EV_CORE_C01 / Assets/_UDT3/Resources/CoreEvents/C01_SequentialV3.asset / contentVersion=3
+- Branch A / JOB_ARTISAN / AXIS_JP / BASIC STAT_CRAFT ≥16; DEEP STAT_CRAFT ≥28
+  책임ID: CHO_C01_V3_RESP_A
+  책임 문구: 막힌 물길을 뚫는다
+  가능한 실제 종료: NONE, BASIC, DEEP
+  방법 CHO_C01_V3_A_J / STYLE_J / 풀 순서를 정해 차례로 손본다
+  방법 CHO_C01_V3_A_P / STYLE_P / 한 곳을 풀고 물을 보며 이어간다
+  종료 CHO_C01_V3_A_J → RES_C01_V3_A_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C01_V3_A_J → RES_C01_V3_A_BASIC / 깊이 BASIC / 실제 사용 stat STAT_CRAFT
+  종료 CHO_C01_V3_A_J → RES_C01_V3_A_DEEP / 깊이 DEEP / 실제 사용 stat STAT_CRAFT
+  종료 CHO_C01_V3_A_P → RES_C01_V3_A_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C01_V3_A_P → RES_C01_V3_A_BASIC / 깊이 BASIC / 실제 사용 stat STAT_CRAFT
+  종료 CHO_C01_V3_A_P → RES_C01_V3_A_DEEP / 깊이 DEEP / 실제 사용 stat STAT_CRAFT
+  XP: 명시된 지급량 없음. NONE에 대한 지급 대상 능력 없음. 직업명 또는 MBTI로 임의 매핑하지 않음.
+- Branch B / JOB_GUARDIAN / AXIS_JP / BASIC STAT_STAMINA ≥16
+  책임ID: CHO_C01_V3_RESP_B
+  책임 문구: 무너지는 길을 받친다
+  가능한 실제 종료: NONE, BASIC
+  방법 CHO_C01_V3_B_J / STYLE_J / 받칠 범위를 정해 차례로 놓는다
+  방법 CHO_C01_V3_B_P / STYLE_P / 한 곳을 받치고 상태를 보며 잇는다
+  종료 CHO_C01_V3_B_J → RES_C01_V3_B_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C01_V3_B_J → RES_C01_V3_B_BASIC / 깊이 BASIC / 실제 사용 stat STAT_STAMINA
+  종료 CHO_C01_V3_B_P → RES_C01_V3_B_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C01_V3_B_P → RES_C01_V3_B_BASIC / 깊이 BASIC / 실제 사용 stat STAT_STAMINA
+  XP: 명시된 지급량 없음. NONE에 대한 지급 대상 능력 없음. 직업명 또는 MBTI로 임의 매핑하지 않음.
+- Branch C / JOB_TRADER / AXIS_JP / 능력 선택 없음
+  책임ID: CHO_C01_V3_RESP_C
+  책임 문구: 필요한 짐을 나눠 보낸다
+  가능한 실제 종료: NONE
+  방법 CHO_C01_V3_C_J / STYLE_J / 보낼 묶음과 순서를 먼저 정한다
+  방법 CHO_C01_V3_C_P / STYLE_P / 첫 묶음을 보내고 다음 것을 맞춘다
+  종료 CHO_C01_V3_C_J → RES_C01_V3_C_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C01_V3_C_P → RES_C01_V3_C_BASE / 깊이 NONE / 실제 사용 stat None
+  XP: 명시된 지급량 없음. NONE에 대한 지급 대상 능력 없음. 직업명 또는 MBTI로 임의 매핑하지 않음.
+- Branch D / JOB_MESSENGER / AXIS_JP / 능력 선택 없음
+  책임ID: CHO_C01_V3_RESP_D
+  책임 문구: 들어오는 수레에 길을 알린다
+  가능한 실제 종료: NONE
+  방법 CHO_C01_V3_D_J / STYLE_J / 알릴 순서와 대기 자리를 정한다
+  방법 CHO_C01_V3_D_P / STYLE_P / 첫 수레를 세우고 자리부터 맞춘다
+  종료 CHO_C01_V3_D_J → RES_C01_V3_D_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C01_V3_D_P → RES_C01_V3_D_BASE / 깊이 NONE / 실제 사용 stat None
+  XP: 명시된 지급량 없음. NONE에 대한 지급 대상 능력 없음. 직업명 또는 MBTI로 임의 매핑하지 않음.
+
+EV_CORE_C02 / Assets/_UDT3/Data/CoreEvents/C02_Phase7.asset / contentVersion=2
+- Branch A / JOB_ARTISAN / AXIS_JP / BASIC STAT_CRAFT ≥16; DEEP STAT_CRAFT ≥28
+  책임ID: CHO_C02_RESP_A
+  책임 문구: 흔들리는 선반을 고정시켜 다시 물건을 놓아 쓸 수 있게 해야 한다.
+  가능한 실제 종료: NONE, BASIC, DEEP
+  방법 CHO_C02_A_STYLE_J / STYLE_J / 손볼 순서를 먼저 정하고, 고정점을 차례로 조인다.
+  방법 CHO_C02_A_STYLE_P / STYLE_P / 가장 크게 흔들리는 곳부터 잡고, 반응을 보며 다음 고정점을 정한다.
+  종료 CHO_C02_A_STYLE_J → RES_C02_A_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C02_A_STYLE_J → RES_C02_A_BASIC / 깊이 BASIC / 실제 사용 stat STAT_CRAFT
+  종료 CHO_C02_A_STYLE_J → RES_C02_A_DEEP / 깊이 DEEP / 실제 사용 stat STAT_CRAFT
+  종료 CHO_C02_A_STYLE_P → RES_C02_A_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C02_A_STYLE_P → RES_C02_A_BASIC / 깊이 BASIC / 실제 사용 stat STAT_CRAFT
+  종료 CHO_C02_A_STYLE_P → RES_C02_A_DEEP / 깊이 DEEP / 실제 사용 stat STAT_CRAFT
+  XP: 명시된 지급량 없음. NONE에 대한 지급 대상 능력 없음. 직업명 또는 MBTI로 임의 매핑하지 않음.
+- Branch B / JOB_LEADER / AXIS_TF / 능력 선택 없음
+  책임ID: CHO_C02_RESP_B
+  책임 문구: 상자를 나를 사람과 받을 사람, 정리할 사람의 몫을 나눠 작업이 막히지 않게 해야 한다.
+  가능한 실제 종료: NONE
+  방법 CHO_C02_B_STYLE_T / STYLE_T / 나르기, 받기, 정리 중 막히는 역할부터 찾아 사람을 붙인다.
+  방법 CHO_C02_B_STYLE_F / STYLE_F / 같은 일을 끝내되, 각 사람이 지금 감당하기 쉬운 몫과 부담을 보고 나눈다.
+  종료 CHO_C02_B_STYLE_F → RES_C02_B_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C02_B_STYLE_T → RES_C02_B_BASE / 깊이 NONE / 실제 사용 stat None
+  XP: 명시된 지급량 없음. NONE에 대한 지급 대상 능력 없음. 직업명 또는 MBTI로 임의 매핑하지 않음.
+- Branch C / JOB_TRADER / AXIS_EI / 능력 선택 없음
+  책임ID: CHO_C02_RESP_C
+  책임 문구: 새 물자가 들어오자마자 이어지도록 받을 자리와 곧 쓸 묶음을 정해야 한다.
+  가능한 실제 종료: NONE
+  방법 CHO_C02_C_STYLE_E / STYLE_E / 곧 쓸 물건을 사용하는 사람들과 상자를 하나씩 열어보며, 바로 쓸 묶음과 보관 묶음을 그 자리에서 나눈다.
+  방법 CHO_C02_C_STYLE_I / STYLE_I / 입고표와 사용 계획으로 먼저 묶음을 가른 뒤, 애매한 상자만 사용하는 사람에게 가져가 확인한다.
+  종료 CHO_C02_C_STYLE_E → RES_C02_C_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C02_C_STYLE_I → RES_C02_C_BASE / 깊이 NONE / 실제 사용 stat None
+  XP: 명시된 지급량 없음. NONE에 대한 지급 대상 능력 없음. 직업명 또는 MBTI로 임의 매핑하지 않음.
+- Branch D / JOB_MESSENGER / AXIS_JP / 능력 선택 없음
+  책임ID: CHO_C02_RESP_D
+  책임 문구: 바뀐 물건 위치를 적어, 오후에 일을 이어받는 사람이 바로 찾을 수 있게 전해야 한다.
+  가능한 실제 종료: NONE
+  방법 CHO_C02_D_STYLE_J / STYLE_J / 인계할 위치와 주의점을 먼저 순서대로 정리해 한 번에 넘긴다.
+  방법 CHO_C02_D_STYLE_P / STYLE_P / 다음 작업자가 먼저 묻는 곳부터 알려주고, 질문에 따라 필요한 정보를 이어준다.
+  종료 CHO_C02_D_STYLE_J → RES_C02_D_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C02_D_STYLE_P → RES_C02_D_BASE / 깊이 NONE / 실제 사용 stat None
+  XP: 명시된 지급량 없음. NONE에 대한 지급 대상 능력 없음. 직업명 또는 MBTI로 임의 매핑하지 않음.
+
+EV_CORE_C03 / Assets/_UDT3/Data/CoreEvents/C03_Phase7.asset / contentVersion=1
+- Branch BARD / JOB_BARD / AXIS_SN / BASIC STAT_CREATIVITY ≥16
+  책임ID: CHO_C03_RESP_BARD
+  책임 문구: 남아 있는 앞뒤 가락을 살려, 빠진 절을 채우지 않은 채 오늘 연습을 이어갈 새 가락을 만들어야 한다.
+  가능한 실제 종료: NONE, BASIC
+  방법 CHO_C03_BARD_STYLE_S / STYLE_S / 앞뒤 리듬과 음을 직접 변주해, 비어 있는 구간에 새 가락을 잇는다.
+  방법 CHO_C03_BARD_STYLE_N / STYLE_N / 노래가 품은 분위기와 장면을 떠올려, 그 이미지에서 새 가락을 만든다.
+  종료 CHO_C03_BARD_STYLE_N → RES_C03_BARD_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C03_BARD_STYLE_N → RES_C03_BARD_BASIC / 깊이 BASIC / 실제 사용 stat STAT_CREATIVITY
+  종료 CHO_C03_BARD_STYLE_S → RES_C03_BARD_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C03_BARD_STYLE_S → RES_C03_BARD_BASIC / 깊이 BASIC / 실제 사용 stat STAT_CREATIVITY
+  XP: 명시된 지급량 없음. NONE에 대한 지급 대상 능력 없음. 직업명 또는 MBTI로 임의 매핑하지 않음.
+- Branch MESSENGER / JOB_MESSENGER / AXIS_SN / BASIC STAT_KNOWLEDGE ≥16
+  책임ID: CHO_C03_RESP_MESSENGER
+  책임 문구: 단원들이 기억하는 가사 조각을 모아, 누가 무엇을 기억했는지 구분해 로다에게 정확히 전해야 한다.
+  가능한 실제 종료: NONE, BASIC
+  방법 CHO_C03_MESSENGER_STYLE_S / STYLE_S / 각 단원이 직접 기억한 단어·음·구간을 그대로 나눠 적는다.
+  방법 CHO_C03_MESSENGER_STYLE_N / STYLE_N / 여러 기억에서 반복되는 부분과 다른 부분을 묶어, 공통 범위가 보이게 정리한다.
+  종료 CHO_C03_MESSENGER_STYLE_N → RES_C03_MESSENGER_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C03_MESSENGER_STYLE_N → RES_C03_MESSENGER_BASIC / 깊이 BASIC / 실제 사용 stat STAT_KNOWLEDGE
+  종료 CHO_C03_MESSENGER_STYLE_S → RES_C03_MESSENGER_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C03_MESSENGER_STYLE_S → RES_C03_MESSENGER_BASIC / 깊이 BASIC / 실제 사용 stat STAT_KNOWLEDGE
+  XP: 명시된 지급량 없음. NONE에 대한 지급 대상 능력 없음. 직업명 또는 MBTI로 임의 매핑하지 않음.
+- Branch LEADER / JOB_LEADER / AXIS_EI / 능력 선택 없음
+  책임ID: CHO_C03_RESP_LEADER
+  책임 문구: 로다가 정한 박자 안에서 각 파트가 알아볼 신호와 들어올 차례를 맞춰, 빈 절이 있어도 합주가 끊기지 않게 해야 한다.
+  가능한 실제 종료: NONE
+  방법 CHO_C03_LEADER_STYLE_E / STYLE_E / 파트 사이를 오가며 바로 반응을 듣고, 신호와 들어올 차례를 맞춘다.
+  방법 CHO_C03_LEADER_STYLE_I / STYLE_I / 한 번의 합주 흐름을 끝까지 본 뒤, 흔들린 지점만 골라 신호와 차례를 맞춘다.
+  종료 CHO_C03_LEADER_STYLE_E → RES_C03_LEADER_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C03_LEADER_STYLE_I → RES_C03_LEADER_BASE / 깊이 NONE / 실제 사용 stat None
+  XP: 명시된 지급량 없음. NONE에 대한 지급 대상 능력 없음. 직업명 또는 MBTI로 임의 매핑하지 않음.
+- Branch ALCHEMIST / JOB_ALCHEMIST / AXIS_EI / 능력 선택 없음
+  책임ID: CHO_C03_RESP_ALCHEMIST
+  책임 문구: 물에 쉽게 번지지 않는 잉크를 만들어, 새로 적는 연습용 악보가 오래 읽히도록 해야 한다.
+  가능한 실제 종료: NONE
+  방법 CHO_C03_ALCHEMIST_STYLE_E / STYLE_E / 연주자에게 시험 잉크를 바로 써보게 하고, 사용 반응에 맞춰 배합을 고친다.
+  방법 CHO_C03_ALCHEMIST_STYLE_I / STYLE_I / 시험지의 번짐과 마름을 먼저 비교한 뒤, 고른 잉크만 연주자에게 써보게 한다.
+  종료 CHO_C03_ALCHEMIST_STYLE_E → RES_C03_ALCHEMIST_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C03_ALCHEMIST_STYLE_I → RES_C03_ALCHEMIST_BASE / 깊이 NONE / 실제 사용 stat None
+  XP: 명시된 지급량 없음. NONE에 대한 지급 대상 능력 없음. 직업명 또는 MBTI로 임의 매핑하지 않음.
+
+EV_CORE_C04 / Assets/_UDT3/Data/CoreEvents/C04_Phase7.asset / contentVersion=1
+- Branch HEALER / JOB_HEALER / AXIS_EI / BASIC STAT_EMPATHY ≥16
+  책임ID: CHO_C04_RESP_HEALER
+  책임 문구: 춥고 지친 손님에게 먹을 것과 쉴 자리를 마련하고, 다시 움직일 수 있는 상태인지 살펴야 한다.
+  가능한 실제 종료: NONE, BASIC
+  방법 CHO_C04_HEALER_STYLE_E / STYLE_E / 손님에게 바로 상태를 물으며, 반응에 맞춰 다음 돌봄을 정한다.
+  방법 CHO_C04_HEALER_STYLE_I / STYLE_I / 표정·호흡·움직임을 먼저 살핀 뒤, 필요한 것만 물어 다음 돌봄을 정한다.
+  종료 CHO_C04_HEALER_STYLE_E → RES_C04_HEALER_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C04_HEALER_STYLE_E → RES_C04_HEALER_BASIC / 깊이 BASIC / 실제 사용 stat STAT_EMPATHY
+  종료 CHO_C04_HEALER_STYLE_I → RES_C04_HEALER_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C04_HEALER_STYLE_I → RES_C04_HEALER_BASIC / 깊이 BASIC / 실제 사용 stat STAT_EMPATHY
+  XP: 명시된 지급량 없음. NONE에 대한 지급 대상 능력 없음. 직업명 또는 MBTI로 임의 매핑하지 않음.
+- Branch GUARDIAN / JOB_GUARDIAN / AXIS_JP / 능력 선택 없음
+  책임ID: CHO_C04_RESP_GUARDIAN
+  책임 문구: 여관 입구의 얼음과 물기를 정리하고, 젖은 짐과 손님의 이동 자리를 나눠 더 다치지 않게 해야 한다.
+  가능한 실제 종료: NONE
+  방법 CHO_C04_GUARDIAN_STYLE_J / STYLE_J / 입구·짐·이동 구역을 먼저 나눠, 정한 범위 안에서 지킨다.
+  방법 CHO_C04_GUARDIAN_STYLE_P / STYLE_P / 지금 필요한 경계만 먼저 만들고, 사람과 눈의 움직임에 맞춰 범위를 바꾼다.
+  종료 CHO_C04_GUARDIAN_STYLE_J → RES_C04_GUARDIAN_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C04_GUARDIAN_STYLE_P → RES_C04_GUARDIAN_BASE / 깊이 NONE / 실제 사용 stat None
+  XP: 명시된 지급량 없음. NONE에 대한 지급 대상 능력 없음. 직업명 또는 MBTI로 임의 매핑하지 않음.
+- Branch TRADER / JOB_TRADER / AXIS_JP / 능력 선택 없음
+  책임ID: CHO_C04_RESP_TRADER
+  책임 문구: 한정된 이불·땔감·음식을 밤사이 끊기지 않도록 필요한 양으로 나눠 준비해야 한다.
+  가능한 실제 종료: NONE
+  방법 CHO_C04_TRADER_STYLE_J / STYLE_J / 밤까지 필요한 양을 먼저 나누고, 정한 시점마다 재고를 확인한다.
+  방법 CHO_C04_TRADER_STYLE_P / STYLE_P / 지금 가장 필요한 몫부터 내주고, 남은 양을 볼 때마다 다음 배분을 정한다.
+  종료 CHO_C04_TRADER_STYLE_J → RES_C04_TRADER_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C04_TRADER_STYLE_P → RES_C04_TRADER_BASE / 깊이 NONE / 실제 사용 stat None
+  XP: 명시된 지급량 없음. NONE에 대한 지급 대상 능력 없음. 직업명 또는 MBTI로 임의 매핑하지 않음.
+- Branch MESSENGER / JOB_MESSENGER / AXIS_SN / 능력 선택 없음
+  책임ID: CHO_C04_RESP_MESSENGER
+  책임 문구: 길이 막힌 사실과 손님이 머문다는 소식을, 마을에서 기다리는 사람에게 정확히 전해야 한다.
+  가능한 실제 종료: NONE
+  방법 CHO_C04_MESSENGER_STYLE_S / STYLE_S / 길 상태·머무는 곳·다음 확인 시간을 항목별로 그대로 정리해 전한다.
+  방법 CHO_C04_MESSENGER_STYLE_N / STYLE_N / 누가 누구를 기다리는지 연결을 따라, 서로 필요한 소식을 묶어 전한다.
+  종료 CHO_C04_MESSENGER_STYLE_N → RES_C04_MESSENGER_BASE / 깊이 NONE / 실제 사용 stat None
+  종료 CHO_C04_MESSENGER_STYLE_S → RES_C04_MESSENGER_BASE / 깊이 NONE / 실제 사용 stat None
+  XP: 명시된 지급량 없음. NONE에 대한 지급 대상 능력 없음. 직업명 또는 MBTI로 임의 매핑하지 않음.
+
+보상 연결에 사용할 수 있는 사실
+- ActiveCoreEventState 및 완료 EventMemoryRecord에는 chosenResponsibilityId, primaryJobId, chosenStyleChoiceId, styleAxis, styleSide, statDepthReached, statIdUsed가 있다.
+- BASIC/DEEP에서 실제로 사용한 statId는 목적 능력 후보를 식별할 근거가 된다. 사용한 능력=XP를 반드시 주는 능력이라는 별도 보상 정책은 현재 데이터에 없다.
+- NONE 완료에서는 statIdUsed가 빈 값이다. 모든 책임에 기본 XP를 주려면 별도 명시적 목적 능력/분배 계약이 필요하다. 직업으로 추정하면 안 된다.
+- Gate RequiredValue16/28은 선택 가능 조건이지 지급 XP가 아니다.
+- 모든 조사 Core asset의 resultOperations에는 ADD_REWARD/XP 타입이 없다. CoreCompletionPayloadData도 XP 목적 능력/수량을 저장하지 않는다.
+- ResultOperationTypeIds에 ADD_REWARD라는 상수는 있으나 ResultOperationResolver에 처리 분기가 없다. 지원된 보상 기능으로 간주할 수 없다.
+- C01 v3는 선택 버튼을 누른 순간이 아니라 실제 연출 완료 Confirm에서 능력 사용 깊이를 기록한다. 보상도 실제 완료와 안정적인 저장 경계 이후 계약을 따라야 한다.
+- C02~C04 일반 runner는 Gate 선택 시 active depth를 기록한다. 해당 중간 기록만으로 XP를 지급하지 말고 최종 completion/result 검증이 필요하다.
+
+C05 이후 범위
+- C05~C18 데이터와 Full18 catalog/schedule은 존재한다. GameFlowPrototype, GameFlow/04_InGame, HalfMonthFull18PlayTest 씬에는 Full18 참조가 있다. 데이터 미존재로 보고하면 안 된다.
+- 미연결인 것은 이번 조사 범위의 코어 XP 보상 계약·실제 지급 처리다. C05~C18을 이 작업으로 전 경로 플레이 검증한 것은 아니다.
+- C19/C20 CoreEventDefinition asset은 현재 조사한 Data/CoreEvents에서 발견되지 않았다. 관련 엔딩 기능 전체의 부재로 확대 해석하지 않는다.
+
+기존 statID9종
+- 체력 = STAT_STAMINA
+- 지식 = STAT_KNOWLEDGE
+- 기민 = STAT_AGILITY
+- 재주 = STAT_CRAFT
+- 관찰 = STAT_OBSERVATION
+- 공감 = STAT_EMPATHY
+- 통솔 = STAT_LEADERSHIP
+- 창의 = STAT_CREATIVITY
+- 직감 = STAT_INTUITION
+
+남은 계약 공백
+1. NONE 완료의 XP 유무 및 대상 능력.
+2. BASIC/DEEP 지급량과 DEEP가 BASIC 보상을 대체하는지 누적하는지.
+3. 책임·방법으로 기본 XP를 줄 경우 직업/MBTI에서 추측하지 않은 명시적 매핑.
+4. 한 코어 완료 시 중복 정산 방지, 실패/재실행/기존 완료 저장의 소급 처리.
+5. 지급으로 오른 능력이 같은 이벤트의 이미 지난 Gate를 다시 열지 않도록 지급 시점 확정.
+
+검증:16책임/32방법/24결과/48정적경로, 결과 깊이와 statId 빈값 일치, 기존9 statID 참조 검사 PASS. Unity 플레이 검증 아님. 원고·생산코드·Owner저장·Notion 변경 없음.

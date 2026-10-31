@@ -1,0 +1,6 @@
+CORE_EXTERNAL_XP_SAVE_PROBE PASS
+Memory-only fixtures; actual catalog, resource definitions, current profile and four applied training slots. +1 XP is a diagnostic amount, not a reward proposal. No authored dialogue, real save, filesystem save API or natural playthrough.
+Raw Save24 serialization is not the complete life checkpoint boundary. Touched-stat external XP must be reconciled with the frozen life ledger before save/restore; resource handoff permission does not waive XP checks.
+baseline_no_external_xp | setup=True | profile=current_v17 | slots=4 | grant=STAT_STAMINA:0 | touched=True | rawSerialize=True | rawDeserialize=True | lifeRestore=True | reason= | resourceExceptionRestore=True | error=
+external_xp_on_plan_touched_stat | setup=True | profile=current_v17 | slots=4 | grant=STAT_STAMINA:1 | touched=True | rawSerialize=True | rawDeserialize=True | lifeRestore=False | reason=Saved touched stat differs from the player or is invalid. | resourceExceptionRestore=False | error=
+external_xp_on_untouched_stat_control | setup=True | profile=current_v17 | slots=4 | grant=STAT_KNOWLEDGE:1 | touched=False | rawSerialize=True | rawDeserialize=True | lifeRestore=True | reason= | resourceExceptionRestore=True | error=

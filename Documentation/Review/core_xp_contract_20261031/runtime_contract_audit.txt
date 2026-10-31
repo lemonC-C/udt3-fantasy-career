@@ -1,0 +1,71 @@
+코어 XP 계약 조사 — 2026-10-31
+범위: Runtime/State/UI 코드 읽기 전용. 생산 코드와 승인 원고를 수정하지 않았고, Owner 저장·인증·프로세스 commandline을 읽지 않았다.
+현재 숫자 코어 XP는 0이다. 아래 지급 지점은 구현 제안이며, 보상액·능력치 매핑을 확정하지 않는다.
+
+1. 실제 완료 경계
+CoreEventRunner.EnterNode(1360~1386)에서 COMPLETE에 들어가면 TryAutoCommitCurrentCompletion(717)이 호출된다.
+CoreCompletionPayloadResolver.TryResolve는 ActiveCoreEventState.ResultNodeId로 승인된 completion payload를 찾는다.
+CoreCompletionCommitter.TryCommit은 EventMemoryRecord와 EventStates.completedEventIds를 한 쌍으로 기록하고 NPC 기억 변경 실패를 롤백한다.
+CoreEventRunner.TryCommitCurrentEventCompletion(815~874)은 그 뒤 EVENT_COMPLETED 체크포인트를 저장한다.
+이미 완료된 이벤트는 EventId로 중복 방지된다. 저장 실패 후 같은 메모리 상태에서 재시도해도 기존 pair를 사용하고 재저장할 수 있다.
+완료 연출이나 생활 복귀 버튼 자체는 지급 지점이 아니다. LifeCoreVisit.CanReturn은 COMPLETE + 완료 pair + 원래 생활 문맥을 요구한다.
+ADD_REWARD 이름은 ResultOperationTypeIds에 있지만 ResultOperationResolver(72~119)는 이를 실행하지 않는다. 이 이름이 숫자 XP 구현을 뜻하지 않는다.
+
+2. 사용 능력치와 종료 경로의 증거
+ActiveCoreEventState 및 EventMemoryRecord에는 EventId / ChosenResponsibilityId / PrimaryJobId / ChosenStyleChoiceId / StyleAxis / StyleSide / StatDepthReached(NONE,BASIC,DEEP) / StatIdUsed / ResultStateId / StatVariantId / 완료 반달이 있다.
+일반 runner는 TakeCurrentStatGateOption(1186~1249)에서 명시된 gate.StatId와 gate.Stage를 기록한다. Continue는 해당 단계를 사용한 것으로 기록하지 않는다.
+C01 v3는 더 엄격하다. C01SequentialContent.Confirm(98~122)이 실제 연출 그룹 종료 후 행동 태그와 깊이를 기록하고, TryValidate가 실행 경로·행동·depth·stat·결과를 대조한다. 선택 버튼을 누른 사실만으로 추가 XP를 지급해서는 안 된다.
+주의: 최고 depth와 최종 StatIdUsed 하나만 남는다. 서로 다른 BASIC/DEEP stat을 각각 지급하려면 단계별 gate/action 실행 영수증 또는 결과별 명시적 보상표가 필요하다.
+기본 보상 stat은 직업/MBTI에서 추론할 수 없다. 전투 PlayerAxis도 실행/통찰/연결의 집계 축이므로 9개 개별 stat으로 자동 환산할 수 없다.
+
+3. C01 필수 전투는 완료 이후의 별도 경계
+DemoCombatFlow.Update(71~81)는 EV_CORE_C01 완료 pair, 같은 반달의 EventMemoryRecord, 완료 생활 settlement, 비활성 Core host를 확인한 뒤 TryBegin을 호출한다.
+Combat/DemoFlow.json의 triggerEventId=EV_CORE_C01, blueprintResource=Combat/DemoFirstEncounter, blueprint ID=COMBAT_DEMO_FIRST_ENCOUNTER.
+TryBegin(169~185)은 정의/난수 결과를 RunCombatState에 고정하고 COMBAT_ENTERED 체크포인트를 저장한다.
+FinishBattle(235~250)은 현재 resultRewardPolicyConfirmed=true 확인 후 BeginAftermath와 COMBAT_OUTCOME 저장을 수행한다. 현재 XP 지급은 없다.
+RunCombatState.TryReplay는 저장된 정의+턴 결정으로 결과를 재현한다. 유효 결과는 PerfectResolve/Resolve/Endure/Retreat/Faint이다.
+데모 7턴 종료 분기는 BeginDirectDemoEnding으로 aftermath/calendar를 우회할 수 있다. 7턴을 마쳤다는 사실을 승리나 코어전투 XP 지급 사실로 해석하면 안 된다.
+기절 회복 친밀도는 COMBAT_RECOVERY:<blueprintId>:<sourceHalfMonth>로 별도 중복 방지한다. XP 영수증을 대신하지 않는다.
+
+4. 코어 전투 인정 범위
+인정 후보: 명시된 source Core Event와 필수 encounter identity가 연결되고, 저장된 실제 결과가 재현되는 C01 필수 전투. 후속 코어 전투는 별도 sourceEventId/encounterOccurrenceId 계약부터 필요하다.
+제외: MemoryCombatPlayTest.ConfigureForAudit, 독립 새 대결/플레이어 리뷰/전투훈련 fixture. MemoryCombatSession은 순수 계산이며 RunState와 지급에 접근하지 않는다.
+제외: ExplorationProgressState/ExplorationSlotSession 소유의 탐방 전투. 탐방은 runId+halfMonth+slot+encounter 문맥을 사용하고 XP는 탐방 시간 비례 settlement(최대24)로 정산한다. 코어 추가 XP에 이중 계산하지 않는다.
+CoreEventRunner.IsMemoryOnly=true만으로 테스트를 제외하면 안 된다. 실제 생활 소유 runner도 memoryOnly=true로 설정하며 ownedCheckpointWriter/HasOwnedPersistence로 실저장 문맥을 구별한다.
+
+5. Save24의 중요한 XP 경계
+RunState.CurrentSaveVersion=24. 성장 profile ID/hash는 회차 고정이며, ProgressionSaveEnvelope가 영수증 검증보다 먼저 해당 profile을 바인딩한다.
+PlanXpSettlement.TryRestore(413~475)는 완료 생활 계획도 ExpectedStats와 현재 Player 값을 정확히 비교하고 활동 XP 영수증 체인이 그 값에서 끝나는지 확인한다.
+Core 종료 시 Player.TryApplyStatXp만 호출하면 그 반달에서 touched한 동일 stat이 달라져 생활 복구가 거부될 수 있다.
+HalfMonthPlanPlayTest.SaveLifeProgress(186~210)는 파일 쓰기 전에 이 생활 TryRestore 검증을 수행한다. 따라서 raw JSON serialize 성공만으로 실제 체크포인트 저장이 가능하다고 판단하면 안 된다.
+LifeResourceCheckpoint/allowCompletedPlanResourceChanges는 Gold·기력·피로의 외부 변경 예외이며 XP 체인 검사에는 적용되지 않는다.
+격리 프로브: Tools/CoreXpContract_20261031/CoreExternalXpSaveProbe.cs, executeMethod UDT3.EditorTools.CoreExternalXpSaveProbe.Execute.
+실행 완료: 지정 clone에서 Unity 6000.6.0f1 / Save24 / current_v17 / 실제 카탈로그 수련 4칸 정산을 메모리 fixture로 실행했고 core-external-xp-save-probe.json/.txt가 PASS다. 원본 결과 파일을 직접 읽어 아래 범위를 확인했다.
+기준 상태: 수련 4칸 완료 후 STAT_STAMINA 15 / 잔여 XP2. 외부 지급이 없으면 raw serialize→deserialize→upgrade와 생활 restore가 모두 성공한다.
+같은 수련 대상 STAT_STAMINA에 실제 Player.TryApplyStatXp +1을 호출하면 15 / XP3이 된다. profile 바인딩·계산·grant API·raw serialize→deserialize→upgrade는 모두 성공하지만 생활 restore는 직접 검사와 round-trip 이후 모두 거절된다.
+정확한 거절 사유: Saved touched stat differs from the player or is invalid.
+이 fixture에서 Core 자원 변경 예외 허용값은 true이며, allowCompletedPlanResourceChanges=true로 restore해도 같은 사유로 거절된다.
+대조군: 해당 생활 원장이 touched하지 않은 실제 STAT_KNOWLEDGE에 같은 API로 +1을 지급하면 10 / XP1이 되고 profile·raw round-trip·생활 restore가 모두 성공한다. profile 선택이나 grant API 자체의 실패가 아니라 완료 생활 XP 원장의 touched-stat 일치 제약임을 분리해 확인했다.
+검증 한계: +1은 진단값이며 보상 설계가 아니다. 실제 Core 완료·전투·화면 조작·Owner 저장 파일·디스크 저장 API를 실행한 검수가 아니다. SaveLifeProgress가 호출하는 실제 생활 restore 경계의 최소 재현이며, 생산 코드/원고/실제 저장은 변경하지 않았다.
+
+현행 체크포인트와 중복 방지의 의미: 외부 숫자 XP가 없는 기준 상태는 유효하다. EventId 기준 completion pair의 idempotent skip은 코어 완료 사실만 중복 방지하며, 아직 존재하지 않는 XP 지급 영수증을 대신하지 않는다. JSON 직렬화 성공 역시 생활 체크포인트 유효성을 보증하지 않는다. 새 지급 경로는 완료 pair·XP 원장·현재 player 값이 함께 유효한 상태에서 재시도/재접속 시 재지급되지 않도록 연결해야 한다.
+
+6. 권장 연결 계약 — 수치/매핑 확정 전까지 적용하지 않음
+코어: COMPLETE의 승인된 결과/실행 증거가 확정된 뒤 기본+종료 경로 보상 구성을 한 번 평가한다. gate 선택 즉시 XP 지급은 후속 DEEP 문턱 자체를 바꿀 수 있어 피한다.
+전투: 별도 저장된 전투 결과가 확정될 때 별도 추가분으로 평가한다. Core 완료만으로 전투분을 지급하지 않는다.
+중복키 제안: 한 회차 안에서 CORE:<eventId>:<component>; 전투는 CORE_COMBAT:<sourceEventId>:<encounterOccurrenceId>. content/reward version은 감사 메타데이터로 저장하되 버전 변경 자체가 새 지급 키가 되어서는 안 된다.
+새 영수증에는 sourceEvent/result/depth/gate 또는 action 증거, profile ID/hash, 보상 정의 버전/hash, 실제 stat별 XP와 before/after/상한 소멸량, 지급/표시 확인 상태를 동결한다. completion pair·XP 변경·영수증을 같은 체크포인트에 포함한다.
+Player.TryApplyStatXp는 한 stat의 계산/변경만 원자적이고 중복방지·저장을 하지 않는다. 여러 stat을 지급하려면 전체 계산 성공 후 한 번 커밋하는 기존 TryApplyGrowthInput 방식과 같은 준비/커밋 절차가 필요하다.
+생활 영수증 이후 외부 XP를 합법적으로 잇는 새 검증 계약이 먼저 필요하다. 기존 ExpectedStats를 현재 값으로 덮어쓰거나 완료 계획이라는 이유로 XP 검증을 끄면 안 된다.
+이전 Save24의 완료 Core는 ‘미지급’으로 추론해서 소급 지급하지 않는다. 구 버전 완료 내역과 새 지급 권한을 분리하는 명시적 migration 정책을 정한다. 새 원장 도입은 다음 저장 버전과 엄격한 필드 검증이 안전하다.
+
+7. 아직 결정할 사항
+기본 XP의 대상 stat/배분; BASIC 종료와 DEEP 종료의 보상액; DEEP에서 BASIC 추가분도 누적하는지 아니면 종료 등급별 하나만 쓰는지.
+전투 PerfectResolve/Resolve/Endure/Retreat/Faint별 지급 여부·크기와 조기 도망/데모 우회 처리; 전투 XP의 개별 stat 배분.
+지급을 COMPLETE에서 실제 반영할지, 일단 pending으로 동결한 후 완료 생활 계획을 닫고 다음 계획 확인 전에 반영할지. 후자는 완료 생활 XP 체인 문제를 피할 수 있지만 지급/결과 연출 시점 계약이 달라진다.
+구 완료 Core 소급 정책, 상한 overflow 처리, 재접속/저장 실패/중복 결과 열기와 보상 표시 acknowledgment.
+
+조사 파일 기준 경로: D:/unity/project/UDT3/UDT3/Assets/_UDT3/Scripts/
+Runtime/CoreEventRunner.cs, CoreCompletionCommitter.cs, CoreCompletionPayloadResolver.cs, EventMemoryCommitter.cs, C01SequentialContent.cs, LifeCoreVisit.cs, PlanXpSettlement.cs, ProgressionSaveEnvelope.cs, MemoryCombatSession.cs, RunStateJsonSerializer.cs, CombatSaveEnvelope.cs
+State/ActiveCoreEventState.cs, EventMemoryRecord.cs, RunCombatState.cs, RunState.cs, LifeProgressState.cs, ExplorationProgressState.cs, PlayerState.cs
+UI/DemoCombatFlow.cs; Debug/HalfMonthPlanPlayTest.cs, HalfMonthPlanPlayTest.Combat.cs, HalfMonthPlanPlayTest.CoreReturn.cs, MemoryCombatPlayTest.cs

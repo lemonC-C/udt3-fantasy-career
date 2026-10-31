@@ -1,0 +1,2559 @@
+{
+  "status": "READ_ONLY_INVENTORY_NOT_APPROVED_REWARD_MAPPING",
+  "date": "2026-10-31",
+  "depthTerminology": {
+    "NONE": "책임/방법까지 수행하고 능력 추가 선택 없음 또는 건너뜀",
+    "BASIC": "1차 능력 추가 선택의 실제 수행까지 완료",
+    "DEEP": "2차 동일 능력 심화 선택의 실제 수행까지 완료",
+    "notMeaning": "기본 능력군과 세부 능력군의 구분이 아님"
+  },
+  "currentC01ToC04": [
+    {
+      "source": {
+        "path": "Assets/_UDT3/Resources/CoreEvents/C01_SequentialV3.asset",
+        "sha256": "9a6e46dadd9b755f8a2b88c94ab3487b6e1e3f885e5ac46090c7849589c9a0c8"
+      },
+      "status": "CURRENT_NEW_PERSISTENT_ENTRY",
+      "eventId": "EV_CORE_C01",
+      "contentVersion": 3,
+      "displayName": "물이 넘친 날",
+      "nodeCount": 34,
+      "dialogueBlockCount": 33,
+      "completionPayloadCount": 7,
+      "operationTypes": [
+        "ADD_JOB_SELECTION",
+        "ADD_STYLE_OBSERVATION",
+        "SET_MEMORY_TAG",
+        "SET_NPC_MEMORY_TAG"
+      ],
+      "rewardOperations": [],
+      "explicitJobToXpStatMapping": null,
+      "branches": [
+        {
+          "branchId": "A",
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_A",
+          "responsibilityText": "막힌 물길을 뚫는다",
+          "jobId": "JOB_ARTISAN",
+          "styleChoices": [
+            {
+              "setId": "SET_C01_V3_A_STYLE_JP",
+              "axis": "AXIS_JP",
+              "options": [
+                {
+                  "choiceId": "CHO_C01_V3_A_J",
+                  "side": "STYLE_J",
+                  "text": "풀 순서를 정해 차례로 손본다"
+                },
+                {
+                  "choiceId": "CHO_C01_V3_A_P",
+                  "side": "STYLE_P",
+                  "text": "한 곳을 풀고 물을 보며 이어간다"
+                }
+              ]
+            }
+          ],
+          "gates": [
+            {
+              "gateId": "GATE_C01_V3_A_BASIC",
+              "stage": "BASIC",
+              "statId": "STAT_CRAFT",
+              "requiredValue": 16,
+              "presentationText": "[재주16] 지렛대로 굵은 가지를 빼낸다.",
+              "enabledNextNodeId": "N_C01_V3_A_FIRST_RESULT_AND_DISCOVERY",
+              "skipOrLockedNextNodeId": "N_C01_V3_A_RESULT_BASE"
+            },
+            {
+              "gateId": "GATE_C01_V3_A_DEEP",
+              "stage": "DEEP",
+              "statId": "STAT_CRAFT",
+              "requiredValue": 28,
+              "presentationText": "[재주28] 기존 핀과 가이드를 맞춘다.",
+              "enabledNextNodeId": "N_C01_V3_A_RESULT_DEEP",
+              "skipOrLockedNextNodeId": "N_C01_V3_A_RESULT_BASIC"
+            }
+          ],
+          "endings": [
+            {
+              "styleChoiceId": "CHO_C01_V3_A_J",
+              "resultNodeId": "N_C01_V3_A_RESULT_BASE",
+              "resultStateId": "RES_C01_V3_A_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C01_V3_A_SETUP",
+                "N_C01_V3_A_J_ACTION",
+                "N_C01_V3_A_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C01_V3_A_J",
+              "resultNodeId": "N_C01_V3_A_RESULT_BASIC",
+              "resultStateId": "RES_C01_V3_A_BASIC",
+              "statVariantId": "RES_C01_V3_A_BASIC",
+              "actualEndingDepth": "BASIC",
+              "actualUsedStatId": "STAT_CRAFT",
+              "xpDestinationCandidateFromActualStat": "STAT_CRAFT",
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C01_V3_A_SETUP",
+                "N_C01_V3_A_J_ACTION",
+                "N_C01_V3_A_FIRST_RESULT_AND_DISCOVERY",
+                "N_C01_V3_A_RESULT_BASIC"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C01_V3_A_J",
+              "resultNodeId": "N_C01_V3_A_RESULT_DEEP",
+              "resultStateId": "RES_C01_V3_A_DEEP",
+              "statVariantId": "RES_C01_V3_A_DEEP",
+              "actualEndingDepth": "DEEP",
+              "actualUsedStatId": "STAT_CRAFT",
+              "xpDestinationCandidateFromActualStat": "STAT_CRAFT",
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C01_V3_A_SETUP",
+                "N_C01_V3_A_J_ACTION",
+                "N_C01_V3_A_FIRST_RESULT_AND_DISCOVERY",
+                "N_C01_V3_A_RESULT_DEEP"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C01_V3_A_P",
+              "resultNodeId": "N_C01_V3_A_RESULT_BASE",
+              "resultStateId": "RES_C01_V3_A_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C01_V3_A_SETUP",
+                "N_C01_V3_A_P_ACTION",
+                "N_C01_V3_A_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C01_V3_A_P",
+              "resultNodeId": "N_C01_V3_A_RESULT_BASIC",
+              "resultStateId": "RES_C01_V3_A_BASIC",
+              "statVariantId": "RES_C01_V3_A_BASIC",
+              "actualEndingDepth": "BASIC",
+              "actualUsedStatId": "STAT_CRAFT",
+              "xpDestinationCandidateFromActualStat": "STAT_CRAFT",
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C01_V3_A_SETUP",
+                "N_C01_V3_A_P_ACTION",
+                "N_C01_V3_A_FIRST_RESULT_AND_DISCOVERY",
+                "N_C01_V3_A_RESULT_BASIC"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C01_V3_A_P",
+              "resultNodeId": "N_C01_V3_A_RESULT_DEEP",
+              "resultStateId": "RES_C01_V3_A_DEEP",
+              "statVariantId": "RES_C01_V3_A_DEEP",
+              "actualEndingDepth": "DEEP",
+              "actualUsedStatId": "STAT_CRAFT",
+              "xpDestinationCandidateFromActualStat": "STAT_CRAFT",
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C01_V3_A_SETUP",
+                "N_C01_V3_A_P_ACTION",
+                "N_C01_V3_A_FIRST_RESULT_AND_DISCOVERY",
+                "N_C01_V3_A_RESULT_DEEP"
+              ]
+            }
+          ],
+          "availableEndingDepths": [
+            "NONE",
+            "BASIC",
+            "DEEP"
+          ],
+          "hasAbilityChoice": true,
+          "noStatXpDestination": "NONE_ENDINGS_STILL_UNMAPPED"
+        },
+        {
+          "branchId": "B",
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_B",
+          "responsibilityText": "무너지는 길을 받친다",
+          "jobId": "JOB_GUARDIAN",
+          "styleChoices": [
+            {
+              "setId": "SET_C01_V3_B_STYLE_JP",
+              "axis": "AXIS_JP",
+              "options": [
+                {
+                  "choiceId": "CHO_C01_V3_B_J",
+                  "side": "STYLE_J",
+                  "text": "받칠 범위를 정해 차례로 놓는다"
+                },
+                {
+                  "choiceId": "CHO_C01_V3_B_P",
+                  "side": "STYLE_P",
+                  "text": "한 곳을 받치고 상태를 보며 잇는다"
+                }
+              ]
+            }
+          ],
+          "gates": [
+            {
+              "gateId": "GATE_C01_V3_B_BASIC",
+              "stage": "BASIC",
+              "statId": "STAT_STAMINA",
+              "requiredValue": 16,
+              "presentationText": "[체력16] 들돌을 옮겨 밑부분을 더 받친다.",
+              "enabledNextNodeId": "N_C01_V3_B_RESULT_BASIC",
+              "skipOrLockedNextNodeId": "N_C01_V3_B_RESULT_BASE"
+            }
+          ],
+          "endings": [
+            {
+              "styleChoiceId": "CHO_C01_V3_B_J",
+              "resultNodeId": "N_C01_V3_B_RESULT_BASE",
+              "resultStateId": "RES_C01_V3_B_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C01_V3_B_SETUP",
+                "N_C01_V3_B_J_ACTION",
+                "N_C01_V3_B_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C01_V3_B_J",
+              "resultNodeId": "N_C01_V3_B_RESULT_BASIC",
+              "resultStateId": "RES_C01_V3_B_BASIC",
+              "statVariantId": "RES_C01_V3_B_BASIC",
+              "actualEndingDepth": "BASIC",
+              "actualUsedStatId": "STAT_STAMINA",
+              "xpDestinationCandidateFromActualStat": "STAT_STAMINA",
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C01_V3_B_SETUP",
+                "N_C01_V3_B_J_ACTION",
+                "N_C01_V3_B_RESULT_BASIC"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C01_V3_B_P",
+              "resultNodeId": "N_C01_V3_B_RESULT_BASE",
+              "resultStateId": "RES_C01_V3_B_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C01_V3_B_SETUP",
+                "N_C01_V3_B_P_ACTION",
+                "N_C01_V3_B_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C01_V3_B_P",
+              "resultNodeId": "N_C01_V3_B_RESULT_BASIC",
+              "resultStateId": "RES_C01_V3_B_BASIC",
+              "statVariantId": "RES_C01_V3_B_BASIC",
+              "actualEndingDepth": "BASIC",
+              "actualUsedStatId": "STAT_STAMINA",
+              "xpDestinationCandidateFromActualStat": "STAT_STAMINA",
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C01_V3_B_SETUP",
+                "N_C01_V3_B_P_ACTION",
+                "N_C01_V3_B_RESULT_BASIC"
+              ]
+            }
+          ],
+          "availableEndingDepths": [
+            "NONE",
+            "BASIC"
+          ],
+          "hasAbilityChoice": true,
+          "noStatXpDestination": "NONE_ENDINGS_STILL_UNMAPPED"
+        },
+        {
+          "branchId": "C",
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_C",
+          "responsibilityText": "필요한 짐을 나눠 보낸다",
+          "jobId": "JOB_TRADER",
+          "styleChoices": [
+            {
+              "setId": "SET_C01_V3_C_STYLE_JP",
+              "axis": "AXIS_JP",
+              "options": [
+                {
+                  "choiceId": "CHO_C01_V3_C_J",
+                  "side": "STYLE_J",
+                  "text": "보낼 묶음과 순서를 먼저 정한다"
+                },
+                {
+                  "choiceId": "CHO_C01_V3_C_P",
+                  "side": "STYLE_P",
+                  "text": "첫 묶음을 보내고 다음 것을 맞춘다"
+                }
+              ]
+            }
+          ],
+          "gates": [],
+          "endings": [
+            {
+              "styleChoiceId": "CHO_C01_V3_C_J",
+              "resultNodeId": "N_C01_V3_C_RESULT_BASE",
+              "resultStateId": "RES_C01_V3_C_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C01_V3_C_SETUP",
+                "N_C01_V3_C_J_ACTION",
+                "N_C01_V3_C_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C01_V3_C_P",
+              "resultNodeId": "N_C01_V3_C_RESULT_BASE",
+              "resultStateId": "RES_C01_V3_C_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C01_V3_C_SETUP",
+                "N_C01_V3_C_P_EXCHANGE",
+                "N_C01_V3_C_P_ADJUST",
+                "N_C01_V3_C_RESULT_BASE"
+              ]
+            }
+          ],
+          "availableEndingDepths": [
+            "NONE"
+          ],
+          "hasAbilityChoice": false,
+          "noStatXpDestination": "NOT_AUTHORED_NO_JOB_INFERENCE"
+        },
+        {
+          "branchId": "D",
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_D",
+          "responsibilityText": "들어오는 수레에 길을 알린다",
+          "jobId": "JOB_MESSENGER",
+          "styleChoices": [
+            {
+              "setId": "SET_C01_V3_D_STYLE_JP",
+              "axis": "AXIS_JP",
+              "options": [
+                {
+                  "choiceId": "CHO_C01_V3_D_J",
+                  "side": "STYLE_J",
+                  "text": "알릴 순서와 대기 자리를 정한다"
+                },
+                {
+                  "choiceId": "CHO_C01_V3_D_P",
+                  "side": "STYLE_P",
+                  "text": "첫 수레를 세우고 자리부터 맞춘다"
+                }
+              ]
+            }
+          ],
+          "gates": [],
+          "endings": [
+            {
+              "styleChoiceId": "CHO_C01_V3_D_J",
+              "resultNodeId": "N_C01_V3_D_RESULT_BASE",
+              "resultStateId": "RES_C01_V3_D_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C01_V3_D_SETUP",
+                "N_C01_V3_D_J_RELAY",
+                "N_C01_V3_D_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C01_V3_D_P",
+              "resultNodeId": "N_C01_V3_D_RESULT_BASE",
+              "resultStateId": "RES_C01_V3_D_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C01_V3_D_SETUP",
+                "N_C01_V3_D_P_FIRST_MESSAGE",
+                "N_C01_V3_D_P_NEW_ARRIVAL",
+                "N_C01_V3_D_RESULT_BASE"
+              ]
+            }
+          ],
+          "availableEndingDepths": [
+            "NONE"
+          ],
+          "hasAbilityChoice": false,
+          "noStatXpDestination": "NOT_AUTHORED_NO_JOB_INFERENCE"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "Assets/_UDT3/Data/CoreEvents/C02_Phase7.asset",
+        "sha256": "d3d5ef1fc594ff95dbc6f2bc2201a8bbbb7b239669e0150efed770d58e79efeb"
+      },
+      "status": "CURRENT_PHASE7_DEFINITION",
+      "eventId": "EV_CORE_C02",
+      "contentVersion": 2,
+      "displayName": "내 이름을 걸고",
+      "nodeCount": 41,
+      "dialogueBlockCount": 33,
+      "completionPayloadCount": 6,
+      "operationTypes": [
+        "ADD_JOB_SELECTION",
+        "ADD_STYLE_OBSERVATION",
+        "SET_MEMORY_TAG"
+      ],
+      "rewardOperations": [],
+      "explicitJobToXpStatMapping": null,
+      "branches": [
+        {
+          "branchId": "A",
+          "responsibilityChoiceId": "CHO_C02_RESP_A",
+          "responsibilityText": "흔들리는 선반을 고정시켜 다시 물건을 놓아 쓸 수 있게 해야 한다.",
+          "jobId": "JOB_ARTISAN",
+          "styleChoices": [
+            {
+              "setId": "SET_C02_A_STYLE_JP",
+              "axis": "AXIS_JP",
+              "options": [
+                {
+                  "choiceId": "CHO_C02_A_STYLE_J",
+                  "side": "STYLE_J",
+                  "text": "손볼 순서를 먼저 정하고, 고정점을 차례로 조인다."
+                },
+                {
+                  "choiceId": "CHO_C02_A_STYLE_P",
+                  "side": "STYLE_P",
+                  "text": "가장 크게 흔들리는 곳부터 잡고, 반응을 보며 다음 고정점을 정한다."
+                }
+              ]
+            }
+          ],
+          "gates": [
+            {
+              "gateId": "GATE_C02_A_CRAFT_BASIC",
+              "stage": "BASIC",
+              "statId": "STAT_CRAFT",
+              "requiredValue": 16,
+              "presentationText": "가운데 선반판을 손상 없이 풀어 기존 한 칸 위 받침홈에 안정적으로 맞춘다.",
+              "enabledNextNodeId": "N_C02_A_CRAFT16_ACTION",
+              "skipOrLockedNextNodeId": "N_C02_A_RESULT_BASE"
+            },
+            {
+              "gateId": "GATE_C02_A_CRAFT_DEEP",
+              "stage": "DEEP",
+              "statId": "STAT_CRAFT",
+              "requiredValue": 28,
+              "presentationText": "선반 칸 높이를 쉽게 바꿔 쓸 수 있도록 기존 홈과 판 맞물림을 손질한다.",
+              "enabledNextNodeId": "N_C02_A_CRAFT28_ACTION",
+              "skipOrLockedNextNodeId": "N_C02_A_RESULT_BASIC"
+            }
+          ],
+          "endings": [
+            {
+              "styleChoiceId": "CHO_C02_A_STYLE_J",
+              "resultNodeId": "N_C02_A_RESULT_BASE",
+              "resultStateId": "RES_C02_A_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C02_A_ENTER",
+                "N_C02_A_STYLE",
+                "N_C02_A_PREP_J",
+                "N_C02_A_REPAIR_BASE",
+                "N_C02_A_CRAFT16_GATE",
+                "N_C02_A_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C02_A_STYLE_J",
+              "resultNodeId": "N_C02_A_RESULT_BASIC",
+              "resultStateId": "RES_C02_A_BASIC",
+              "statVariantId": "RES_C02_A_BASIC",
+              "actualEndingDepth": "BASIC",
+              "actualUsedStatId": "STAT_CRAFT",
+              "xpDestinationCandidateFromActualStat": "STAT_CRAFT",
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C02_A_ENTER",
+                "N_C02_A_STYLE",
+                "N_C02_A_PREP_J",
+                "N_C02_A_REPAIR_BASE",
+                "N_C02_A_CRAFT16_GATE",
+                "N_C02_A_CRAFT16_ACTION",
+                "N_C02_A_CRAFT28_GATE",
+                "N_C02_A_RESULT_BASIC"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C02_A_STYLE_J",
+              "resultNodeId": "N_C02_A_RESULT_DEEP",
+              "resultStateId": "RES_C02_A_DEEP",
+              "statVariantId": "RES_C02_A_DEEP",
+              "actualEndingDepth": "DEEP",
+              "actualUsedStatId": "STAT_CRAFT",
+              "xpDestinationCandidateFromActualStat": "STAT_CRAFT",
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C02_A_ENTER",
+                "N_C02_A_STYLE",
+                "N_C02_A_PREP_J",
+                "N_C02_A_REPAIR_BASE",
+                "N_C02_A_CRAFT16_GATE",
+                "N_C02_A_CRAFT16_ACTION",
+                "N_C02_A_CRAFT28_GATE",
+                "N_C02_A_CRAFT28_ACTION",
+                "N_C02_A_RESULT_DEEP"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C02_A_STYLE_P",
+              "resultNodeId": "N_C02_A_RESULT_BASE",
+              "resultStateId": "RES_C02_A_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C02_A_ENTER",
+                "N_C02_A_STYLE",
+                "N_C02_A_PREP_P",
+                "N_C02_A_REPAIR_BASE",
+                "N_C02_A_CRAFT16_GATE",
+                "N_C02_A_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C02_A_STYLE_P",
+              "resultNodeId": "N_C02_A_RESULT_BASIC",
+              "resultStateId": "RES_C02_A_BASIC",
+              "statVariantId": "RES_C02_A_BASIC",
+              "actualEndingDepth": "BASIC",
+              "actualUsedStatId": "STAT_CRAFT",
+              "xpDestinationCandidateFromActualStat": "STAT_CRAFT",
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C02_A_ENTER",
+                "N_C02_A_STYLE",
+                "N_C02_A_PREP_P",
+                "N_C02_A_REPAIR_BASE",
+                "N_C02_A_CRAFT16_GATE",
+                "N_C02_A_CRAFT16_ACTION",
+                "N_C02_A_CRAFT28_GATE",
+                "N_C02_A_RESULT_BASIC"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C02_A_STYLE_P",
+              "resultNodeId": "N_C02_A_RESULT_DEEP",
+              "resultStateId": "RES_C02_A_DEEP",
+              "statVariantId": "RES_C02_A_DEEP",
+              "actualEndingDepth": "DEEP",
+              "actualUsedStatId": "STAT_CRAFT",
+              "xpDestinationCandidateFromActualStat": "STAT_CRAFT",
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C02_A_ENTER",
+                "N_C02_A_STYLE",
+                "N_C02_A_PREP_P",
+                "N_C02_A_REPAIR_BASE",
+                "N_C02_A_CRAFT16_GATE",
+                "N_C02_A_CRAFT16_ACTION",
+                "N_C02_A_CRAFT28_GATE",
+                "N_C02_A_CRAFT28_ACTION",
+                "N_C02_A_RESULT_DEEP"
+              ]
+            }
+          ],
+          "availableEndingDepths": [
+            "NONE",
+            "BASIC",
+            "DEEP"
+          ],
+          "hasAbilityChoice": true,
+          "noStatXpDestination": "NONE_ENDINGS_STILL_UNMAPPED"
+        },
+        {
+          "branchId": "B",
+          "responsibilityChoiceId": "CHO_C02_RESP_B",
+          "responsibilityText": "상자를 나를 사람과 받을 사람, 정리할 사람의 몫을 나눠 작업이 막히지 않게 해야 한다.",
+          "jobId": "JOB_LEADER",
+          "styleChoices": [
+            {
+              "setId": "SET_C02_B_STYLE_TF",
+              "axis": "AXIS_TF",
+              "options": [
+                {
+                  "choiceId": "CHO_C02_B_STYLE_T",
+                  "side": "STYLE_T",
+                  "text": "나르기, 받기, 정리 중 막히는 역할부터 찾아 사람을 붙인다."
+                },
+                {
+                  "choiceId": "CHO_C02_B_STYLE_F",
+                  "side": "STYLE_F",
+                  "text": "같은 일을 끝내되, 각 사람이 지금 감당하기 쉬운 몫과 부담을 보고 나눈다."
+                }
+              ]
+            }
+          ],
+          "gates": [],
+          "endings": [
+            {
+              "styleChoiceId": "CHO_C02_B_STYLE_F",
+              "resultNodeId": "N_C02_B_RESULT",
+              "resultStateId": "RES_C02_B_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C02_B_ENTER",
+                "N_C02_B_TEAM_SETUP",
+                "N_C02_B_STYLE",
+                "N_C02_B_COORDINATE",
+                "N_C02_B_RESULT"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C02_B_STYLE_T",
+              "resultNodeId": "N_C02_B_RESULT",
+              "resultStateId": "RES_C02_B_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C02_B_ENTER",
+                "N_C02_B_TEAM_SETUP",
+                "N_C02_B_STYLE",
+                "N_C02_B_COORDINATE",
+                "N_C02_B_RESULT"
+              ]
+            }
+          ],
+          "availableEndingDepths": [
+            "NONE"
+          ],
+          "hasAbilityChoice": false,
+          "noStatXpDestination": "NOT_AUTHORED_NO_JOB_INFERENCE"
+        },
+        {
+          "branchId": "C",
+          "responsibilityChoiceId": "CHO_C02_RESP_C",
+          "responsibilityText": "새 물자가 들어오자마자 이어지도록 받을 자리와 곧 쓸 묶음을 정해야 한다.",
+          "jobId": "JOB_TRADER",
+          "styleChoices": [
+            {
+              "setId": "SET_C02_C_STYLE_EI",
+              "axis": "AXIS_EI",
+              "options": [
+                {
+                  "choiceId": "CHO_C02_C_STYLE_E",
+                  "side": "STYLE_E",
+                  "text": "곧 쓸 물건을 사용하는 사람들과 상자를 하나씩 열어보며, 바로 쓸 묶음과 보관 묶음을 그 자리에서 나눈다."
+                },
+                {
+                  "choiceId": "CHO_C02_C_STYLE_I",
+                  "side": "STYLE_I",
+                  "text": "입고표와 사용 계획으로 먼저 묶음을 가른 뒤, 애매한 상자만 사용하는 사람에게 가져가 확인한다."
+                }
+              ]
+            }
+          ],
+          "gates": [],
+          "endings": [
+            {
+              "styleChoiceId": "CHO_C02_C_STYLE_E",
+              "resultNodeId": "N_C02_C_RESULT",
+              "resultStateId": "RES_C02_C_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C02_C_ENTER",
+                "N_C02_C_PREP_AM",
+                "N_C02_C_PM_ARRIVAL",
+                "N_C02_C_STYLE",
+                "N_C02_C_CLASSIFY",
+                "N_C02_C_RESULT"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C02_C_STYLE_I",
+              "resultNodeId": "N_C02_C_RESULT",
+              "resultStateId": "RES_C02_C_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C02_C_ENTER",
+                "N_C02_C_PREP_AM",
+                "N_C02_C_PM_ARRIVAL",
+                "N_C02_C_STYLE",
+                "N_C02_C_CLASSIFY",
+                "N_C02_C_RESULT"
+              ]
+            }
+          ],
+          "availableEndingDepths": [
+            "NONE"
+          ],
+          "hasAbilityChoice": false,
+          "noStatXpDestination": "NOT_AUTHORED_NO_JOB_INFERENCE"
+        },
+        {
+          "branchId": "D",
+          "responsibilityChoiceId": "CHO_C02_RESP_D",
+          "responsibilityText": "바뀐 물건 위치를 적어, 오후에 일을 이어받는 사람이 바로 찾을 수 있게 전해야 한다.",
+          "jobId": "JOB_MESSENGER",
+          "styleChoices": [
+            {
+              "setId": "SET_C02_D_STYLE_JP",
+              "axis": "AXIS_JP",
+              "options": [
+                {
+                  "choiceId": "CHO_C02_D_STYLE_J",
+                  "side": "STYLE_J",
+                  "text": "인계할 위치와 주의점을 먼저 순서대로 정리해 한 번에 넘긴다."
+                },
+                {
+                  "choiceId": "CHO_C02_D_STYLE_P",
+                  "side": "STYLE_P",
+                  "text": "다음 작업자가 먼저 묻는 곳부터 알려주고, 질문에 따라 필요한 정보를 이어준다."
+                }
+              ]
+            }
+          ],
+          "gates": [],
+          "endings": [
+            {
+              "styleChoiceId": "CHO_C02_D_STYLE_J",
+              "resultNodeId": "N_C02_D_RESULT",
+              "resultStateId": "RES_C02_D_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C02_D_ENTER",
+                "N_C02_D_TEMP_NOTE_AM",
+                "N_C02_D_PM_ARRIVAL",
+                "N_C02_D_FINAL_PLACEMENT",
+                "N_C02_D_STYLE",
+                "N_C02_D_RECORD_J",
+                "N_C02_D_COMPARE",
+                "N_C02_D_HANDOFF",
+                "N_C02_D_RESULT"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C02_D_STYLE_P",
+              "resultNodeId": "N_C02_D_RESULT",
+              "resultStateId": "RES_C02_D_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C02_D_ENTER",
+                "N_C02_D_TEMP_NOTE_AM",
+                "N_C02_D_PM_ARRIVAL",
+                "N_C02_D_FINAL_PLACEMENT",
+                "N_C02_D_STYLE",
+                "N_C02_D_RECORD_P",
+                "N_C02_D_COMPARE",
+                "N_C02_D_HANDOFF",
+                "N_C02_D_RESULT"
+              ]
+            }
+          ],
+          "availableEndingDepths": [
+            "NONE"
+          ],
+          "hasAbilityChoice": false,
+          "noStatXpDestination": "NOT_AUTHORED_NO_JOB_INFERENCE"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "Assets/_UDT3/Data/CoreEvents/C03_Phase7.asset",
+        "sha256": "4f420d49907a9f75349b07aec90a43219ff31ba28ff5b34b167cae65bb02567d"
+      },
+      "status": "CURRENT_PHASE7_DEFINITION",
+      "eventId": "EV_CORE_C03",
+      "contentVersion": 1,
+      "displayName": "빠진 노래",
+      "nodeCount": 35,
+      "dialogueBlockCount": 16,
+      "completionPayloadCount": 6,
+      "operationTypes": [
+        "ADD_JOB_SELECTION",
+        "ADD_STYLE_OBSERVATION"
+      ],
+      "rewardOperations": [],
+      "explicitJobToXpStatMapping": null,
+      "branches": [
+        {
+          "branchId": "BARD",
+          "responsibilityChoiceId": "CHO_C03_RESP_BARD",
+          "responsibilityText": "남아 있는 앞뒤 가락을 살려, 빠진 절을 채우지 않은 채 오늘 연습을 이어갈 새 가락을 만들어야 한다.",
+          "jobId": "JOB_BARD",
+          "styleChoices": [
+            {
+              "setId": "SET_C03_BARD_STYLE_SN",
+              "axis": "AXIS_SN",
+              "options": [
+                {
+                  "choiceId": "CHO_C03_BARD_STYLE_S",
+                  "side": "STYLE_S",
+                  "text": "앞뒤 리듬과 음을 직접 변주해, 비어 있는 구간에 새 가락을 잇는다."
+                },
+                {
+                  "choiceId": "CHO_C03_BARD_STYLE_N",
+                  "side": "STYLE_N",
+                  "text": "노래가 품은 분위기와 장면을 떠올려, 그 이미지에서 새 가락을 만든다."
+                }
+              ]
+            }
+          ],
+          "gates": [
+            {
+              "gateId": "GATE_C03_BARD_BASIC",
+              "stage": "BASIC",
+              "statId": "STAT_CREATIVITY",
+              "requiredValue": 16,
+              "presentationText": "창의16 · 새 간주 위에 짧은 두 성부의 무가사 화음을 얹어 전환을 한 단계 더 풍부하게 만든다.",
+              "enabledNextNodeId": "N_C03_BARD_BASIC_ACTION",
+              "skipOrLockedNextNodeId": "N_C03_BARD_RESULT_BASE"
+            }
+          ],
+          "endings": [
+            {
+              "styleChoiceId": "CHO_C03_BARD_STYLE_N",
+              "resultNodeId": "N_C03_BARD_RESULT_BASE",
+              "resultStateId": "RES_C03_BARD_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C03_BARD_ENTER",
+                "N_C03_BARD_ANCHOR",
+                "N_C03_BARD_STYLE",
+                "N_C03_BARD_EXECUTE_N",
+                "N_C03_BARD_BASIC_GATE",
+                "N_C03_BARD_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C03_BARD_STYLE_N",
+              "resultNodeId": "N_C03_BARD_RESULT_BASIC",
+              "resultStateId": "RES_C03_BARD_BASIC",
+              "statVariantId": "RES_C03_BARD_BASIC",
+              "actualEndingDepth": "BASIC",
+              "actualUsedStatId": "STAT_CREATIVITY",
+              "xpDestinationCandidateFromActualStat": "STAT_CREATIVITY",
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C03_BARD_ENTER",
+                "N_C03_BARD_ANCHOR",
+                "N_C03_BARD_STYLE",
+                "N_C03_BARD_EXECUTE_N",
+                "N_C03_BARD_BASIC_GATE",
+                "N_C03_BARD_BASIC_ACTION",
+                "N_C03_BARD_RESULT_BASIC"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C03_BARD_STYLE_S",
+              "resultNodeId": "N_C03_BARD_RESULT_BASE",
+              "resultStateId": "RES_C03_BARD_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C03_BARD_ENTER",
+                "N_C03_BARD_ANCHOR",
+                "N_C03_BARD_STYLE",
+                "N_C03_BARD_EXECUTE_S",
+                "N_C03_BARD_BASIC_GATE",
+                "N_C03_BARD_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C03_BARD_STYLE_S",
+              "resultNodeId": "N_C03_BARD_RESULT_BASIC",
+              "resultStateId": "RES_C03_BARD_BASIC",
+              "statVariantId": "RES_C03_BARD_BASIC",
+              "actualEndingDepth": "BASIC",
+              "actualUsedStatId": "STAT_CREATIVITY",
+              "xpDestinationCandidateFromActualStat": "STAT_CREATIVITY",
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C03_BARD_ENTER",
+                "N_C03_BARD_ANCHOR",
+                "N_C03_BARD_STYLE",
+                "N_C03_BARD_EXECUTE_S",
+                "N_C03_BARD_BASIC_GATE",
+                "N_C03_BARD_BASIC_ACTION",
+                "N_C03_BARD_RESULT_BASIC"
+              ]
+            }
+          ],
+          "availableEndingDepths": [
+            "NONE",
+            "BASIC"
+          ],
+          "hasAbilityChoice": true,
+          "noStatXpDestination": "NONE_ENDINGS_STILL_UNMAPPED"
+        },
+        {
+          "branchId": "MESSENGER",
+          "responsibilityChoiceId": "CHO_C03_RESP_MESSENGER",
+          "responsibilityText": "단원들이 기억하는 가사 조각을 모아, 누가 무엇을 기억했는지 구분해 로다에게 정확히 전해야 한다.",
+          "jobId": "JOB_MESSENGER",
+          "styleChoices": [
+            {
+              "setId": "SET_C03_MESSENGER_STYLE_SN",
+              "axis": "AXIS_SN",
+              "options": [
+                {
+                  "choiceId": "CHO_C03_MESSENGER_STYLE_S",
+                  "side": "STYLE_S",
+                  "text": "각 단원이 직접 기억한 단어·음·구간을 그대로 나눠 적는다."
+                },
+                {
+                  "choiceId": "CHO_C03_MESSENGER_STYLE_N",
+                  "side": "STYLE_N",
+                  "text": "여러 기억에서 반복되는 부분과 다른 부분을 묶어, 공통 범위가 보이게 정리한다."
+                }
+              ]
+            }
+          ],
+          "gates": [
+            {
+              "gateId": "GATE_C03_MESSENGER_BASIC",
+              "stage": "BASIC",
+              "statId": "STAT_KNOWLEDGE",
+              "requiredValue": 16,
+              "presentationText": "지식16 · 같은 시대 노래의 어휘와 후렴 용례를 대조해 기억 혼입 가능성만 표시한다.",
+              "enabledNextNodeId": "N_C03_MESSENGER_BASIC_ACTION",
+              "skipOrLockedNextNodeId": "N_C03_MESSENGER_RESULT_BASE"
+            }
+          ],
+          "endings": [
+            {
+              "styleChoiceId": "CHO_C03_MESSENGER_STYLE_N",
+              "resultNodeId": "N_C03_MESSENGER_RESULT_BASE",
+              "resultStateId": "RES_C03_MESSENGER_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C03_MESSENGER_ENTER",
+                "N_C03_MESSENGER_ANCHOR",
+                "N_C03_MESSENGER_STYLE",
+                "N_C03_MESSENGER_EXECUTE_N",
+                "N_C03_MESSENGER_BASIC_GATE",
+                "N_C03_MESSENGER_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C03_MESSENGER_STYLE_N",
+              "resultNodeId": "N_C03_MESSENGER_RESULT_BASIC",
+              "resultStateId": "RES_C03_MESSENGER_BASIC",
+              "statVariantId": "RES_C03_MESSENGER_BASIC",
+              "actualEndingDepth": "BASIC",
+              "actualUsedStatId": "STAT_KNOWLEDGE",
+              "xpDestinationCandidateFromActualStat": "STAT_KNOWLEDGE",
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C03_MESSENGER_ENTER",
+                "N_C03_MESSENGER_ANCHOR",
+                "N_C03_MESSENGER_STYLE",
+                "N_C03_MESSENGER_EXECUTE_N",
+                "N_C03_MESSENGER_BASIC_GATE",
+                "N_C03_MESSENGER_BASIC_ACTION",
+                "N_C03_MESSENGER_RESULT_BASIC"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C03_MESSENGER_STYLE_S",
+              "resultNodeId": "N_C03_MESSENGER_RESULT_BASE",
+              "resultStateId": "RES_C03_MESSENGER_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C03_MESSENGER_ENTER",
+                "N_C03_MESSENGER_ANCHOR",
+                "N_C03_MESSENGER_STYLE",
+                "N_C03_MESSENGER_EXECUTE_S",
+                "N_C03_MESSENGER_BASIC_GATE",
+                "N_C03_MESSENGER_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C03_MESSENGER_STYLE_S",
+              "resultNodeId": "N_C03_MESSENGER_RESULT_BASIC",
+              "resultStateId": "RES_C03_MESSENGER_BASIC",
+              "statVariantId": "RES_C03_MESSENGER_BASIC",
+              "actualEndingDepth": "BASIC",
+              "actualUsedStatId": "STAT_KNOWLEDGE",
+              "xpDestinationCandidateFromActualStat": "STAT_KNOWLEDGE",
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C03_MESSENGER_ENTER",
+                "N_C03_MESSENGER_ANCHOR",
+                "N_C03_MESSENGER_STYLE",
+                "N_C03_MESSENGER_EXECUTE_S",
+                "N_C03_MESSENGER_BASIC_GATE",
+                "N_C03_MESSENGER_BASIC_ACTION",
+                "N_C03_MESSENGER_RESULT_BASIC"
+              ]
+            }
+          ],
+          "availableEndingDepths": [
+            "NONE",
+            "BASIC"
+          ],
+          "hasAbilityChoice": true,
+          "noStatXpDestination": "NONE_ENDINGS_STILL_UNMAPPED"
+        },
+        {
+          "branchId": "LEADER",
+          "responsibilityChoiceId": "CHO_C03_RESP_LEADER",
+          "responsibilityText": "로다가 정한 박자 안에서 각 파트가 알아볼 신호와 들어올 차례를 맞춰, 빈 절이 있어도 합주가 끊기지 않게 해야 한다.",
+          "jobId": "JOB_LEADER",
+          "styleChoices": [
+            {
+              "setId": "SET_C03_LEADER_STYLE_EI",
+              "axis": "AXIS_EI",
+              "options": [
+                {
+                  "choiceId": "CHO_C03_LEADER_STYLE_E",
+                  "side": "STYLE_E",
+                  "text": "파트 사이를 오가며 바로 반응을 듣고, 신호와 들어올 차례를 맞춘다."
+                },
+                {
+                  "choiceId": "CHO_C03_LEADER_STYLE_I",
+                  "side": "STYLE_I",
+                  "text": "한 번의 합주 흐름을 끝까지 본 뒤, 흔들린 지점만 골라 신호와 차례를 맞춘다."
+                }
+              ]
+            }
+          ],
+          "gates": [],
+          "endings": [
+            {
+              "styleChoiceId": "CHO_C03_LEADER_STYLE_E",
+              "resultNodeId": "N_C03_LEADER_RESULT_BASE",
+              "resultStateId": "RES_C03_LEADER_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C03_LEADER_ENTER",
+                "N_C03_LEADER_ANCHOR",
+                "N_C03_LEADER_STYLE",
+                "N_C03_LEADER_EXECUTE_E",
+                "N_C03_LEADER_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C03_LEADER_STYLE_I",
+              "resultNodeId": "N_C03_LEADER_RESULT_BASE",
+              "resultStateId": "RES_C03_LEADER_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C03_LEADER_ENTER",
+                "N_C03_LEADER_ANCHOR",
+                "N_C03_LEADER_STYLE",
+                "N_C03_LEADER_EXECUTE_I",
+                "N_C03_LEADER_RESULT_BASE"
+              ]
+            }
+          ],
+          "availableEndingDepths": [
+            "NONE"
+          ],
+          "hasAbilityChoice": false,
+          "noStatXpDestination": "NOT_AUTHORED_NO_JOB_INFERENCE"
+        },
+        {
+          "branchId": "ALCHEMIST",
+          "responsibilityChoiceId": "CHO_C03_RESP_ALCHEMIST",
+          "responsibilityText": "물에 쉽게 번지지 않는 잉크를 만들어, 새로 적는 연습용 악보가 오래 읽히도록 해야 한다.",
+          "jobId": "JOB_ALCHEMIST",
+          "styleChoices": [
+            {
+              "setId": "SET_C03_ALCHEMIST_STYLE_EI",
+              "axis": "AXIS_EI",
+              "options": [
+                {
+                  "choiceId": "CHO_C03_ALCHEMIST_STYLE_E",
+                  "side": "STYLE_E",
+                  "text": "연주자에게 시험 잉크를 바로 써보게 하고, 사용 반응에 맞춰 배합을 고친다."
+                },
+                {
+                  "choiceId": "CHO_C03_ALCHEMIST_STYLE_I",
+                  "side": "STYLE_I",
+                  "text": "시험지의 번짐과 마름을 먼저 비교한 뒤, 고른 잉크만 연주자에게 써보게 한다."
+                }
+              ]
+            }
+          ],
+          "gates": [],
+          "endings": [
+            {
+              "styleChoiceId": "CHO_C03_ALCHEMIST_STYLE_E",
+              "resultNodeId": "N_C03_ALCHEMIST_RESULT_BASE",
+              "resultStateId": "RES_C03_ALCHEMIST_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C03_ALCHEMIST_ENTER",
+                "N_C03_ALCHEMIST_ANCHOR",
+                "N_C03_ALCHEMIST_STYLE",
+                "N_C03_ALCHEMIST_EXECUTE_E",
+                "N_C03_ALCHEMIST_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C03_ALCHEMIST_STYLE_I",
+              "resultNodeId": "N_C03_ALCHEMIST_RESULT_BASE",
+              "resultStateId": "RES_C03_ALCHEMIST_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C03_ALCHEMIST_ENTER",
+                "N_C03_ALCHEMIST_ANCHOR",
+                "N_C03_ALCHEMIST_STYLE",
+                "N_C03_ALCHEMIST_EXECUTE_I",
+                "N_C03_ALCHEMIST_RESULT_BASE"
+              ]
+            }
+          ],
+          "availableEndingDepths": [
+            "NONE"
+          ],
+          "hasAbilityChoice": false,
+          "noStatXpDestination": "NOT_AUTHORED_NO_JOB_INFERENCE"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "Assets/_UDT3/Data/CoreEvents/C04_Phase7.asset",
+        "sha256": "2ca0316fee90d3c15d67ea07a8f59c81c915109adbaa087cbc3ba3c5d3a065ad"
+      },
+      "status": "CURRENT_PHASE7_DEFINITION",
+      "eventId": "EV_CORE_C04",
+      "contentVersion": 1,
+      "displayName": "첫눈의 손님",
+      "nodeCount": 32,
+      "dialogueBlockCount": 15,
+      "completionPayloadCount": 5,
+      "operationTypes": [
+        "ADD_JOB_SELECTION",
+        "ADD_STYLE_OBSERVATION"
+      ],
+      "rewardOperations": [],
+      "explicitJobToXpStatMapping": null,
+      "branches": [
+        {
+          "branchId": "HEALER",
+          "responsibilityChoiceId": "CHO_C04_RESP_HEALER",
+          "responsibilityText": "춥고 지친 손님에게 먹을 것과 쉴 자리를 마련하고, 다시 움직일 수 있는 상태인지 살펴야 한다.",
+          "jobId": "JOB_HEALER",
+          "styleChoices": [
+            {
+              "setId": "SET_C04_HEALER_STYLE_EI",
+              "axis": "AXIS_EI",
+              "options": [
+                {
+                  "choiceId": "CHO_C04_HEALER_STYLE_E",
+                  "side": "STYLE_E",
+                  "text": "손님에게 바로 상태를 물으며, 반응에 맞춰 다음 돌봄을 정한다."
+                },
+                {
+                  "choiceId": "CHO_C04_HEALER_STYLE_I",
+                  "side": "STYLE_I",
+                  "text": "표정·호흡·움직임을 먼저 살핀 뒤, 필요한 것만 물어 다음 돌봄을 정한다."
+                }
+              ]
+            }
+          ],
+          "gates": [
+            {
+              "gateId": "GATE_C04_HEALER_BASIC",
+              "stage": "BASIC",
+              "statId": "STAT_EMPATHY",
+              "requiredValue": 16,
+              "presentationText": "공감16 · 현재 상황을 짧게 설명하고 호흡과 말 속도에 맞춰, 손님이 스스로 침상에서 쉴 수 있게 안정시킨다.",
+              "enabledNextNodeId": "N_C04_HEALER_BASIC_ACTION",
+              "skipOrLockedNextNodeId": "N_C04_HEALER_RESULT_BASE"
+            }
+          ],
+          "endings": [
+            {
+              "styleChoiceId": "CHO_C04_HEALER_STYLE_E",
+              "resultNodeId": "N_C04_HEALER_RESULT_BASE",
+              "resultStateId": "RES_C04_HEALER_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C04_HEALER_ENTER",
+                "N_C04_HEALER_ANCHOR",
+                "N_C04_HEALER_STYLE",
+                "N_C04_HEALER_EXECUTE_E",
+                "N_C04_HEALER_BASIC_GATE",
+                "N_C04_HEALER_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C04_HEALER_STYLE_E",
+              "resultNodeId": "N_C04_HEALER_RESULT_BASIC",
+              "resultStateId": "RES_C04_HEALER_BASIC",
+              "statVariantId": "RES_C04_HEALER_BASIC",
+              "actualEndingDepth": "BASIC",
+              "actualUsedStatId": "STAT_EMPATHY",
+              "xpDestinationCandidateFromActualStat": "STAT_EMPATHY",
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C04_HEALER_ENTER",
+                "N_C04_HEALER_ANCHOR",
+                "N_C04_HEALER_STYLE",
+                "N_C04_HEALER_EXECUTE_E",
+                "N_C04_HEALER_BASIC_GATE",
+                "N_C04_HEALER_BASIC_ACTION",
+                "N_C04_HEALER_RESULT_BASIC"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C04_HEALER_STYLE_I",
+              "resultNodeId": "N_C04_HEALER_RESULT_BASE",
+              "resultStateId": "RES_C04_HEALER_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C04_HEALER_ENTER",
+                "N_C04_HEALER_ANCHOR",
+                "N_C04_HEALER_STYLE",
+                "N_C04_HEALER_EXECUTE_I",
+                "N_C04_HEALER_BASIC_GATE",
+                "N_C04_HEALER_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C04_HEALER_STYLE_I",
+              "resultNodeId": "N_C04_HEALER_RESULT_BASIC",
+              "resultStateId": "RES_C04_HEALER_BASIC",
+              "statVariantId": "RES_C04_HEALER_BASIC",
+              "actualEndingDepth": "BASIC",
+              "actualUsedStatId": "STAT_EMPATHY",
+              "xpDestinationCandidateFromActualStat": "STAT_EMPATHY",
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C04_HEALER_ENTER",
+                "N_C04_HEALER_ANCHOR",
+                "N_C04_HEALER_STYLE",
+                "N_C04_HEALER_EXECUTE_I",
+                "N_C04_HEALER_BASIC_GATE",
+                "N_C04_HEALER_BASIC_ACTION",
+                "N_C04_HEALER_RESULT_BASIC"
+              ]
+            }
+          ],
+          "availableEndingDepths": [
+            "NONE",
+            "BASIC"
+          ],
+          "hasAbilityChoice": true,
+          "noStatXpDestination": "NONE_ENDINGS_STILL_UNMAPPED"
+        },
+        {
+          "branchId": "GUARDIAN",
+          "responsibilityChoiceId": "CHO_C04_RESP_GUARDIAN",
+          "responsibilityText": "여관 입구의 얼음과 물기를 정리하고, 젖은 짐과 손님의 이동 자리를 나눠 더 다치지 않게 해야 한다.",
+          "jobId": "JOB_GUARDIAN",
+          "styleChoices": [
+            {
+              "setId": "SET_C04_GUARDIAN_STYLE_JP",
+              "axis": "AXIS_JP",
+              "options": [
+                {
+                  "choiceId": "CHO_C04_GUARDIAN_STYLE_J",
+                  "side": "STYLE_J",
+                  "text": "입구·짐·이동 구역을 먼저 나눠, 정한 범위 안에서 지킨다."
+                },
+                {
+                  "choiceId": "CHO_C04_GUARDIAN_STYLE_P",
+                  "side": "STYLE_P",
+                  "text": "지금 필요한 경계만 먼저 만들고, 사람과 눈의 움직임에 맞춰 범위를 바꾼다."
+                }
+              ]
+            }
+          ],
+          "gates": [],
+          "endings": [
+            {
+              "styleChoiceId": "CHO_C04_GUARDIAN_STYLE_J",
+              "resultNodeId": "N_C04_GUARDIAN_RESULT_BASE",
+              "resultStateId": "RES_C04_GUARDIAN_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C04_GUARDIAN_ENTER",
+                "N_C04_GUARDIAN_ANCHOR",
+                "N_C04_GUARDIAN_STYLE",
+                "N_C04_GUARDIAN_EXECUTE_J",
+                "N_C04_GUARDIAN_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C04_GUARDIAN_STYLE_P",
+              "resultNodeId": "N_C04_GUARDIAN_RESULT_BASE",
+              "resultStateId": "RES_C04_GUARDIAN_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C04_GUARDIAN_ENTER",
+                "N_C04_GUARDIAN_ANCHOR",
+                "N_C04_GUARDIAN_STYLE",
+                "N_C04_GUARDIAN_EXECUTE_P",
+                "N_C04_GUARDIAN_RESULT_BASE"
+              ]
+            }
+          ],
+          "availableEndingDepths": [
+            "NONE"
+          ],
+          "hasAbilityChoice": false,
+          "noStatXpDestination": "NOT_AUTHORED_NO_JOB_INFERENCE"
+        },
+        {
+          "branchId": "TRADER",
+          "responsibilityChoiceId": "CHO_C04_RESP_TRADER",
+          "responsibilityText": "한정된 이불·땔감·음식을 밤사이 끊기지 않도록 필요한 양으로 나눠 준비해야 한다.",
+          "jobId": "JOB_TRADER",
+          "styleChoices": [
+            {
+              "setId": "SET_C04_TRADER_STYLE_JP",
+              "axis": "AXIS_JP",
+              "options": [
+                {
+                  "choiceId": "CHO_C04_TRADER_STYLE_J",
+                  "side": "STYLE_J",
+                  "text": "밤까지 필요한 양을 먼저 나누고, 정한 시점마다 재고를 확인한다."
+                },
+                {
+                  "choiceId": "CHO_C04_TRADER_STYLE_P",
+                  "side": "STYLE_P",
+                  "text": "지금 가장 필요한 몫부터 내주고, 남은 양을 볼 때마다 다음 배분을 정한다."
+                }
+              ]
+            }
+          ],
+          "gates": [],
+          "endings": [
+            {
+              "styleChoiceId": "CHO_C04_TRADER_STYLE_J",
+              "resultNodeId": "N_C04_TRADER_RESULT_BASE",
+              "resultStateId": "RES_C04_TRADER_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C04_TRADER_ENTER",
+                "N_C04_TRADER_ANCHOR",
+                "N_C04_TRADER_STYLE",
+                "N_C04_TRADER_EXECUTE_J",
+                "N_C04_TRADER_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C04_TRADER_STYLE_P",
+              "resultNodeId": "N_C04_TRADER_RESULT_BASE",
+              "resultStateId": "RES_C04_TRADER_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C04_TRADER_ENTER",
+                "N_C04_TRADER_ANCHOR",
+                "N_C04_TRADER_STYLE",
+                "N_C04_TRADER_EXECUTE_P",
+                "N_C04_TRADER_RESULT_BASE"
+              ]
+            }
+          ],
+          "availableEndingDepths": [
+            "NONE"
+          ],
+          "hasAbilityChoice": false,
+          "noStatXpDestination": "NOT_AUTHORED_NO_JOB_INFERENCE"
+        },
+        {
+          "branchId": "MESSENGER",
+          "responsibilityChoiceId": "CHO_C04_RESP_MESSENGER",
+          "responsibilityText": "길이 막힌 사실과 손님이 머문다는 소식을, 마을에서 기다리는 사람에게 정확히 전해야 한다.",
+          "jobId": "JOB_MESSENGER",
+          "styleChoices": [
+            {
+              "setId": "SET_C04_MESSENGER_STYLE_SN",
+              "axis": "AXIS_SN",
+              "options": [
+                {
+                  "choiceId": "CHO_C04_MESSENGER_STYLE_S",
+                  "side": "STYLE_S",
+                  "text": "길 상태·머무는 곳·다음 확인 시간을 항목별로 그대로 정리해 전한다."
+                },
+                {
+                  "choiceId": "CHO_C04_MESSENGER_STYLE_N",
+                  "side": "STYLE_N",
+                  "text": "누가 누구를 기다리는지 연결을 따라, 서로 필요한 소식을 묶어 전한다."
+                }
+              ]
+            }
+          ],
+          "gates": [],
+          "endings": [
+            {
+              "styleChoiceId": "CHO_C04_MESSENGER_STYLE_N",
+              "resultNodeId": "N_C04_MESSENGER_RESULT_BASE",
+              "resultStateId": "RES_C04_MESSENGER_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C04_MESSENGER_ENTER",
+                "N_C04_MESSENGER_ANCHOR",
+                "N_C04_MESSENGER_STYLE",
+                "N_C04_MESSENGER_EXECUTE_N",
+                "N_C04_MESSENGER_RESULT_BASE"
+              ]
+            },
+            {
+              "styleChoiceId": "CHO_C04_MESSENGER_STYLE_S",
+              "resultNodeId": "N_C04_MESSENGER_RESULT_BASE",
+              "resultStateId": "RES_C04_MESSENGER_BASE",
+              "statVariantId": "",
+              "actualEndingDepth": "NONE",
+              "actualUsedStatId": null,
+              "xpDestinationCandidateFromActualStat": null,
+              "approvedXpAmount": null,
+              "approvedXpRewardContract": false,
+              "path": [
+                "N_C04_MESSENGER_ENTER",
+                "N_C04_MESSENGER_ANCHOR",
+                "N_C04_MESSENGER_STYLE",
+                "N_C04_MESSENGER_EXECUTE_S",
+                "N_C04_MESSENGER_RESULT_BASE"
+              ]
+            }
+          ],
+          "availableEndingDepths": [
+            "NONE"
+          ],
+          "hasAbilityChoice": false,
+          "noStatXpDestination": "NOT_AUTHORED_NO_JOB_INFERENCE"
+        }
+      ]
+    }
+  ],
+  "legacyC01": {
+    "source": {
+      "path": "Assets/_UDT3/Data/CoreEvents/C01_Phase7.asset",
+      "sha256": "964a63662878f92acd1c7c47c0c76351f001f1c7705ba4618ac86354ffc3c75a"
+    },
+    "status": "LEGACY_C01_SAVED_STATE_OR_NONPERSISTENT_TEST",
+    "eventId": "EV_CORE_C01",
+    "contentVersion": 2,
+    "displayName": "물이 넘친 날",
+    "nodeCount": 31,
+    "dialogueBlockCount": 27,
+    "completionPayloadCount": 7,
+    "operationTypes": [
+      "ADD_JOB_SELECTION",
+      "ADD_STYLE_OBSERVATION",
+      "SET_MEMORY_TAG"
+    ],
+    "rewardOperations": [],
+    "explicitJobToXpStatMapping": null,
+    "branches": [
+      {
+        "branchId": "B",
+        "responsibilityChoiceId": "CHO_C01_RESP_B",
+        "responsibilityText": "씻겨 나가는 길의 약한 부분을 받치고, 사람이 밟지 않을 범위를 표시해 더 무너지지 않게 해야 한다.",
+        "jobId": "JOB_GUARDIAN",
+        "styleChoices": [
+          {
+            "setId": "SET_C01_B_STYLE_JP",
+            "axis": "AXIS_JP",
+            "options": [
+              {
+                "choiceId": "CHO_C01_B_STYLE_J",
+                "side": "STYLE_J",
+                "text": "지킬 범위를 먼저 정하고, 받침과 표시를 차례대로 놓는다."
+              },
+              {
+                "choiceId": "CHO_C01_B_STYLE_P",
+                "side": "STYLE_P",
+                "text": "가장 약한 곳부터 받치며, 물살 변화에 맞춰 표시를 이어간다."
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "gateId": "GATE_C01_B_STAMINA_BASIC",
+            "stage": "BASIC",
+            "statId": "STAT_STAMINA",
+            "requiredValue": 16,
+            "presentationText": "[체력16] 큰 들돌을 옮겨 약해진 밑부분 한 곳을 더 받친다.",
+            "enabledNextNodeId": "N_C01_B_BASIC_ACTION",
+            "skipOrLockedNextNodeId": "N_C01_B_RESULT_STYLE_ONLY"
+          }
+        ],
+        "endings": [
+          {
+            "styleChoiceId": "CHO_C01_B_STYLE_J",
+            "resultNodeId": "N_C01_B_RESULT_BASIC",
+            "resultStateId": "RES_C01_B_BASIC",
+            "statVariantId": "RES_C01_B_BASIC",
+            "actualEndingDepth": "BASIC",
+            "actualUsedStatId": "STAT_STAMINA",
+            "xpDestinationCandidateFromActualStat": "STAT_STAMINA",
+            "approvedXpAmount": null,
+            "approvedXpRewardContract": false,
+            "path": [
+              "N_C01_B_APPROACH",
+              "N_C01_B_STYLE",
+              "N_C01_B_BASIC_GATE",
+              "N_C01_B_BASIC_ACTION",
+              "N_C01_B_RESULT_BASIC"
+            ]
+          },
+          {
+            "styleChoiceId": "CHO_C01_B_STYLE_J",
+            "resultNodeId": "N_C01_B_RESULT_STYLE_ONLY",
+            "resultStateId": "RES_C01_B_STYLE_ONLY",
+            "statVariantId": "",
+            "actualEndingDepth": "NONE",
+            "actualUsedStatId": null,
+            "xpDestinationCandidateFromActualStat": null,
+            "approvedXpAmount": null,
+            "approvedXpRewardContract": false,
+            "path": [
+              "N_C01_B_APPROACH",
+              "N_C01_B_STYLE",
+              "N_C01_B_BASIC_GATE",
+              "N_C01_B_RESULT_STYLE_ONLY"
+            ]
+          },
+          {
+            "styleChoiceId": "CHO_C01_B_STYLE_P",
+            "resultNodeId": "N_C01_B_RESULT_BASIC",
+            "resultStateId": "RES_C01_B_BASIC",
+            "statVariantId": "RES_C01_B_BASIC",
+            "actualEndingDepth": "BASIC",
+            "actualUsedStatId": "STAT_STAMINA",
+            "xpDestinationCandidateFromActualStat": "STAT_STAMINA",
+            "approvedXpAmount": null,
+            "approvedXpRewardContract": false,
+            "path": [
+              "N_C01_B_APPROACH",
+              "N_C01_B_STYLE",
+              "N_C01_B_BASIC_GATE",
+              "N_C01_B_BASIC_ACTION",
+              "N_C01_B_RESULT_BASIC"
+            ]
+          },
+          {
+            "styleChoiceId": "CHO_C01_B_STYLE_P",
+            "resultNodeId": "N_C01_B_RESULT_STYLE_ONLY",
+            "resultStateId": "RES_C01_B_STYLE_ONLY",
+            "statVariantId": "",
+            "actualEndingDepth": "NONE",
+            "actualUsedStatId": null,
+            "xpDestinationCandidateFromActualStat": null,
+            "approvedXpAmount": null,
+            "approvedXpRewardContract": false,
+            "path": [
+              "N_C01_B_APPROACH",
+              "N_C01_B_STYLE",
+              "N_C01_B_BASIC_GATE",
+              "N_C01_B_RESULT_STYLE_ONLY"
+            ]
+          }
+        ],
+        "availableEndingDepths": [
+          "NONE",
+          "BASIC"
+        ],
+        "hasAbilityChoice": true,
+        "noStatXpDestination": "NONE_ENDINGS_STILL_UNMAPPED"
+      },
+      {
+        "branchId": "A",
+        "responsibilityChoiceId": "CHO_C01_RESP_A",
+        "responsibilityText": "물길이 좁아진 곳의 막힌 부분과 수문에 걸린 것을 손봐, 물이 다시 흐르게 해야 한다.",
+        "jobId": "JOB_ARTISAN",
+        "styleChoices": [
+          {
+            "setId": "SET_C01_A_STYLE_SN",
+            "axis": "AXIS_SN",
+            "options": [
+              {
+                "choiceId": "CHO_C01_A_STYLE_S",
+                "side": "STYLE_S",
+                "text": "가지, 돌, 수문 걸림을 하나씩 확인해, 막고 있는 곳부터 손본다."
+              },
+              {
+                "choiceId": "CHO_C01_A_STYLE_N",
+                "side": "STYLE_N",
+                "text": "물이 막히는 지점들이 어떻게 이어지는지 보고, 흐름을 끊는 연결부터 손본다."
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "gateId": "GATE_C01_A_CRAFT_BASIC",
+            "stage": "BASIC",
+            "statId": "STAT_CRAFT",
+            "requiredValue": 16,
+            "presentationText": "[재주16] 현장 지렛대와 받침을 이용해 걸린 힘을 풀고 굵은 가지를 수문 구조를 손상하지 않게 빼낸다.",
+            "enabledNextNodeId": "N_C01_A_BASIC_ACTION",
+            "skipOrLockedNextNodeId": "N_C01_A_RESULT_BASIC_SKIPPED"
+          },
+          {
+            "gateId": "GATE_C01_A_CRAFT_DEEP",
+            "stage": "DEEP",
+            "statId": "STAT_CRAFT",
+            "requiredValue": 28,
+            "presentationText": "[재주28] 수문이 다시 부드럽게 움직이도록 기존 핀과 가이드를 맞춘다.",
+            "enabledNextNodeId": "N_C01_A_DEEP_ACTION",
+            "skipOrLockedNextNodeId": "N_C01_A_RESULT_BASIC"
+          }
+        ],
+        "endings": [
+          {
+            "styleChoiceId": "CHO_C01_A_STYLE_N",
+            "resultNodeId": "N_C01_A_RESULT_BASIC",
+            "resultStateId": "RES_C01_A_BASIC",
+            "statVariantId": "RES_C01_A_BASIC",
+            "actualEndingDepth": "BASIC",
+            "actualUsedStatId": "STAT_CRAFT",
+            "xpDestinationCandidateFromActualStat": "STAT_CRAFT",
+            "approvedXpAmount": null,
+            "approvedXpRewardContract": false,
+            "path": [
+              "N_C01_A_APPROACH",
+              "N_C01_A_STYLE",
+              "N_C01_A_STYLE_RESULT",
+              "N_C01_A_BASIC_GATE",
+              "N_C01_A_BASIC_ACTION",
+              "N_C01_A_DEEP_GATE",
+              "N_C01_A_RESULT_BASIC"
+            ]
+          },
+          {
+            "styleChoiceId": "CHO_C01_A_STYLE_N",
+            "resultNodeId": "N_C01_A_RESULT_DEEP",
+            "resultStateId": "RES_C01_A_DEEP",
+            "statVariantId": "RES_C01_A_DEEP",
+            "actualEndingDepth": "DEEP",
+            "actualUsedStatId": "STAT_CRAFT",
+            "xpDestinationCandidateFromActualStat": "STAT_CRAFT",
+            "approvedXpAmount": null,
+            "approvedXpRewardContract": false,
+            "path": [
+              "N_C01_A_APPROACH",
+              "N_C01_A_STYLE",
+              "N_C01_A_STYLE_RESULT",
+              "N_C01_A_BASIC_GATE",
+              "N_C01_A_BASIC_ACTION",
+              "N_C01_A_DEEP_GATE",
+              "N_C01_A_DEEP_ACTION",
+              "N_C01_A_RESULT_DEEP"
+            ]
+          },
+          {
+            "styleChoiceId": "CHO_C01_A_STYLE_N",
+            "resultNodeId": "N_C01_A_RESULT_BASIC_SKIPPED",
+            "resultStateId": "RES_C01_A_STYLE_ONLY",
+            "statVariantId": "",
+            "actualEndingDepth": "NONE",
+            "actualUsedStatId": null,
+            "xpDestinationCandidateFromActualStat": null,
+            "approvedXpAmount": null,
+            "approvedXpRewardContract": false,
+            "path": [
+              "N_C01_A_APPROACH",
+              "N_C01_A_STYLE",
+              "N_C01_A_STYLE_RESULT",
+              "N_C01_A_BASIC_GATE",
+              "N_C01_A_RESULT_BASIC_SKIPPED"
+            ]
+          },
+          {
+            "styleChoiceId": "CHO_C01_A_STYLE_S",
+            "resultNodeId": "N_C01_A_RESULT_BASIC",
+            "resultStateId": "RES_C01_A_BASIC",
+            "statVariantId": "RES_C01_A_BASIC",
+            "actualEndingDepth": "BASIC",
+            "actualUsedStatId": "STAT_CRAFT",
+            "xpDestinationCandidateFromActualStat": "STAT_CRAFT",
+            "approvedXpAmount": null,
+            "approvedXpRewardContract": false,
+            "path": [
+              "N_C01_A_APPROACH",
+              "N_C01_A_STYLE",
+              "N_C01_A_STYLE_RESULT",
+              "N_C01_A_BASIC_GATE",
+              "N_C01_A_BASIC_ACTION",
+              "N_C01_A_DEEP_GATE",
+              "N_C01_A_RESULT_BASIC"
+            ]
+          },
+          {
+            "styleChoiceId": "CHO_C01_A_STYLE_S",
+            "resultNodeId": "N_C01_A_RESULT_DEEP",
+            "resultStateId": "RES_C01_A_DEEP",
+            "statVariantId": "RES_C01_A_DEEP",
+            "actualEndingDepth": "DEEP",
+            "actualUsedStatId": "STAT_CRAFT",
+            "xpDestinationCandidateFromActualStat": "STAT_CRAFT",
+            "approvedXpAmount": null,
+            "approvedXpRewardContract": false,
+            "path": [
+              "N_C01_A_APPROACH",
+              "N_C01_A_STYLE",
+              "N_C01_A_STYLE_RESULT",
+              "N_C01_A_BASIC_GATE",
+              "N_C01_A_BASIC_ACTION",
+              "N_C01_A_DEEP_GATE",
+              "N_C01_A_DEEP_ACTION",
+              "N_C01_A_RESULT_DEEP"
+            ]
+          },
+          {
+            "styleChoiceId": "CHO_C01_A_STYLE_S",
+            "resultNodeId": "N_C01_A_RESULT_BASIC_SKIPPED",
+            "resultStateId": "RES_C01_A_STYLE_ONLY",
+            "statVariantId": "",
+            "actualEndingDepth": "NONE",
+            "actualUsedStatId": null,
+            "xpDestinationCandidateFromActualStat": null,
+            "approvedXpAmount": null,
+            "approvedXpRewardContract": false,
+            "path": [
+              "N_C01_A_APPROACH",
+              "N_C01_A_STYLE",
+              "N_C01_A_STYLE_RESULT",
+              "N_C01_A_BASIC_GATE",
+              "N_C01_A_RESULT_BASIC_SKIPPED"
+            ]
+          }
+        ],
+        "availableEndingDepths": [
+          "NONE",
+          "BASIC",
+          "DEEP"
+        ],
+        "hasAbilityChoice": true,
+        "noStatXpDestination": "NONE_ENDINGS_STILL_UNMAPPED"
+      },
+      {
+        "branchId": "C",
+        "responsibilityChoiceId": "CHO_C01_RESP_C",
+        "responsibilityText": "통행이 막혀도 필요한 물자가 작업하는 곳에 닿도록, 나눠 보낼 물자와 건넬 자리를 정해야 한다.",
+        "jobId": "JOB_TRADER",
+        "styleChoices": [
+          {
+            "setId": "SET_C01_C_STYLE_JP",
+            "axis": "AXIS_JP",
+            "options": [
+              {
+                "choiceId": "CHO_C01_C_STYLE_J",
+                "side": "STYLE_J",
+                "text": "필수 물자를 먼저 묶음별로 나누고, 정한 순서대로 건넨다."
+              },
+              {
+                "choiceId": "CHO_C01_C_STYLE_P",
+                "side": "STYLE_P",
+                "text": "첫 묶음을 먼저 보내고, 실제 쓰이는 양을 보며 다음 물량을 조정한다."
+              }
+            ]
+          }
+        ],
+        "gates": [],
+        "endings": [
+          {
+            "styleChoiceId": "CHO_C01_C_STYLE_J",
+            "resultNodeId": "N_C01_C_RESULT",
+            "resultStateId": "RES_C01_C_BASE",
+            "statVariantId": "",
+            "actualEndingDepth": "NONE",
+            "actualUsedStatId": null,
+            "xpDestinationCandidateFromActualStat": null,
+            "approvedXpAmount": null,
+            "approvedXpRewardContract": false,
+            "path": [
+              "N_C01_C_APPROACH",
+              "N_C01_C_STYLE",
+              "N_C01_C_EXECUTE",
+              "N_C01_C_RESULT"
+            ]
+          },
+          {
+            "styleChoiceId": "CHO_C01_C_STYLE_P",
+            "resultNodeId": "N_C01_C_RESULT",
+            "resultStateId": "RES_C01_C_BASE",
+            "statVariantId": "",
+            "actualEndingDepth": "NONE",
+            "actualUsedStatId": null,
+            "xpDestinationCandidateFromActualStat": null,
+            "approvedXpAmount": null,
+            "approvedXpRewardContract": false,
+            "path": [
+              "N_C01_C_APPROACH",
+              "N_C01_C_STYLE",
+              "N_C01_C_EXECUTE",
+              "N_C01_C_RESULT"
+            ]
+          }
+        ],
+        "availableEndingDepths": [
+          "NONE"
+        ],
+        "hasAbilityChoice": false,
+        "noStatXpDestination": "NOT_AUTHORED_NO_JOB_INFERENCE"
+      },
+      {
+        "branchId": "D",
+        "responsibilityChoiceId": "CHO_C01_RESP_D",
+        "responsibilityText": "막힌 길과 지나갈 수 있는 범위를 확인해, 들어오는 여행자에게 정확히 알려야 한다.",
+        "jobId": "JOB_MESSENGER",
+        "styleChoices": [
+          {
+            "setId": "SET_C01_D_STYLE_TF",
+            "axis": "AXIS_TF",
+            "options": [
+              {
+                "choiceId": "CHO_C01_D_STYLE_T",
+                "side": "STYLE_T",
+                "text": "통과 가능, 금지, 확인 중을 같은 기준과 순서로 나눠 알린다."
+              },
+              {
+                "choiceId": "CHO_C01_D_STYLE_F",
+                "side": "STYLE_F",
+                "text": "같은 사실을 지키되, 여행자와 마부가 바로 길을 고를 수 있게 필요한 순서부터 알린다."
+              }
+            ]
+          }
+        ],
+        "gates": [],
+        "endings": [
+          {
+            "styleChoiceId": "CHO_C01_D_STYLE_F",
+            "resultNodeId": "N_C01_D_RESULT",
+            "resultStateId": "RES_C01_D_BASE",
+            "statVariantId": "",
+            "actualEndingDepth": "NONE",
+            "actualUsedStatId": null,
+            "xpDestinationCandidateFromActualStat": null,
+            "approvedXpAmount": null,
+            "approvedXpRewardContract": false,
+            "path": [
+              "N_C01_D_APPROACH",
+              "N_C01_D_STYLE",
+              "N_C01_D_EXECUTE",
+              "N_C01_D_RESULT"
+            ]
+          },
+          {
+            "styleChoiceId": "CHO_C01_D_STYLE_T",
+            "resultNodeId": "N_C01_D_RESULT",
+            "resultStateId": "RES_C01_D_BASE",
+            "statVariantId": "",
+            "actualEndingDepth": "NONE",
+            "actualUsedStatId": null,
+            "xpDestinationCandidateFromActualStat": null,
+            "approvedXpAmount": null,
+            "approvedXpRewardContract": false,
+            "path": [
+              "N_C01_D_APPROACH",
+              "N_C01_D_STYLE",
+              "N_C01_D_EXECUTE",
+              "N_C01_D_RESULT"
+            ]
+          }
+        ],
+        "availableEndingDepths": [
+          "NONE"
+        ],
+        "hasAbilityChoice": false,
+        "noStatXpDestination": "NOT_AUTHORED_NO_JOB_INFERENCE"
+      }
+    ]
+  },
+  "C05ToC18": [
+    {
+      "eventId": "EV_CORE_C05",
+      "source": {
+        "path": "Assets/_UDT3/Data/CoreEvents/C05_Phase7.asset",
+        "sha256": "3d16af7e15419c66baec08e6bb95e5dc811dfbac41782067f5b685899c7d13e0"
+      },
+      "contentAssetExists": true,
+      "nodeCount": 38,
+      "dialogueBlockCount": 17,
+      "resultPayloadCount": 7,
+      "coreXpRewardConnected": false,
+      "rewardOperationCount": 0,
+      "statGates": [
+        {
+          "gateId": "GATE_C05_TRADER_BASIC",
+          "statId": "STAT_INTUITION",
+          "stage": "BASIC",
+          "threshold": 30
+        },
+        {
+          "gateId": "GATE_C05_TRADER_DEEP",
+          "statId": "STAT_INTUITION",
+          "stage": "DEEP",
+          "threshold": 42
+        },
+        {
+          "gateId": "GATE_C05_PROPHET_BASIC",
+          "statId": "STAT_OBSERVATION",
+          "stage": "BASIC",
+          "threshold": 30
+        }
+      ],
+      "scope": "DATA_PRESENCE_AND_REWARD_WIRING_ONLY_NOT_FULL_PLAY_QA"
+    },
+    {
+      "eventId": "EV_CORE_C06",
+      "source": {
+        "path": "Assets/_UDT3/Data/CoreEvents/C06_Phase7.asset",
+        "sha256": "e997c64ec74f3b173c81172cb68be3049bc4d81b5d536cd04c56d85fd2173134"
+      },
+      "contentAssetExists": true,
+      "nodeCount": 43,
+      "dialogueBlockCount": 19,
+      "resultPayloadCount": 8,
+      "coreXpRewardConnected": false,
+      "rewardOperationCount": 0,
+      "statGates": [
+        {
+          "gateId": "GATE_C06_PIONEER_BASIC",
+          "statId": "STAT_OBSERVATION",
+          "stage": "BASIC",
+          "threshold": 30
+        },
+        {
+          "gateId": "GATE_C06_PIONEER_DEEP",
+          "statId": "STAT_OBSERVATION",
+          "stage": "DEEP",
+          "threshold": 42
+        },
+        {
+          "gateId": "GATE_C06_GUARDIAN_BASIC",
+          "statId": "STAT_STAMINA",
+          "stage": "BASIC",
+          "threshold": 30
+        },
+        {
+          "gateId": "GATE_C06_ALCHEMIST_BASIC",
+          "statId": "STAT_CREATIVITY",
+          "stage": "BASIC",
+          "threshold": 30
+        }
+      ],
+      "scope": "DATA_PRESENCE_AND_REWARD_WIRING_ONLY_NOT_FULL_PLAY_QA"
+    },
+    {
+      "eventId": "EV_CORE_C07",
+      "source": {
+        "path": "Assets/_UDT3/Data/CoreEvents/C07_Phase7.asset",
+        "sha256": "936412009511006a87daaf32e5f6dc75e13813afea6290ca28ceba79594c4dc3"
+      },
+      "contentAssetExists": true,
+      "nodeCount": 38,
+      "dialogueBlockCount": 17,
+      "resultPayloadCount": 7,
+      "coreXpRewardConnected": false,
+      "rewardOperationCount": 0,
+      "statGates": [
+        {
+          "gateId": "GATE_C07_ARTISAN_BASIC",
+          "statId": "STAT_CRAFT",
+          "stage": "BASIC",
+          "threshold": 30
+        },
+        {
+          "gateId": "GATE_C07_ARTISAN_DEEP",
+          "statId": "STAT_CRAFT",
+          "stage": "DEEP",
+          "threshold": 42
+        },
+        {
+          "gateId": "GATE_C07_ALCHEMIST_BASIC",
+          "statId": "STAT_CREATIVITY",
+          "stage": "BASIC",
+          "threshold": 30
+        }
+      ],
+      "scope": "DATA_PRESENCE_AND_REWARD_WIRING_ONLY_NOT_FULL_PLAY_QA"
+    },
+    {
+      "eventId": "EV_CORE_C08",
+      "source": {
+        "path": "Assets/_UDT3/Data/CoreEvents/C08_Phase7.asset",
+        "sha256": "656f08405b33ac1c1166d55424de9aae77f85bc55777324513b3de803f75a08e"
+      },
+      "contentAssetExists": true,
+      "nodeCount": 38,
+      "dialogueBlockCount": 21,
+      "resultPayloadCount": 7,
+      "coreXpRewardConnected": false,
+      "rewardOperationCount": 0,
+      "statGates": [
+        {
+          "gateId": "GATE_C08_ARTISAN_BASIC",
+          "statId": "STAT_CRAFT",
+          "stage": "BASIC",
+          "threshold": 30
+        },
+        {
+          "gateId": "GATE_C08_ARTISAN_DEEP",
+          "statId": "STAT_CRAFT",
+          "stage": "DEEP",
+          "threshold": 42
+        },
+        {
+          "gateId": "GATE_C08_PROPHET_BASIC",
+          "statId": "STAT_KNOWLEDGE",
+          "stage": "BASIC",
+          "threshold": 30
+        }
+      ],
+      "scope": "DATA_PRESENCE_AND_REWARD_WIRING_ONLY_NOT_FULL_PLAY_QA"
+    },
+    {
+      "eventId": "EV_CORE_C09",
+      "source": {
+        "path": "Assets/_UDT3/Data/CoreEvents/C09_Phase7.asset",
+        "sha256": "e35ce445b32dbb27a58dc8f0b58ff6099770e0b56c3c4ebadd316a05ffed6ade"
+      },
+      "contentAssetExists": true,
+      "nodeCount": 38,
+      "dialogueBlockCount": 17,
+      "resultPayloadCount": 7,
+      "coreXpRewardConnected": false,
+      "rewardOperationCount": 0,
+      "statGates": [
+        {
+          "gateId": "GATE_C09_HEALER_BASIC",
+          "statId": "STAT_EMPATHY",
+          "stage": "BASIC",
+          "threshold": 40
+        },
+        {
+          "gateId": "GATE_C09_PROPHET_BASIC",
+          "statId": "STAT_KNOWLEDGE",
+          "stage": "BASIC",
+          "threshold": 40
+        },
+        {
+          "gateId": "GATE_C09_PROPHET_DEEP",
+          "statId": "STAT_KNOWLEDGE",
+          "stage": "DEEP",
+          "threshold": 54
+        }
+      ],
+      "scope": "DATA_PRESENCE_AND_REWARD_WIRING_ONLY_NOT_FULL_PLAY_QA"
+    },
+    {
+      "eventId": "EV_CORE_C10",
+      "source": {
+        "path": "Assets/_UDT3/Data/CoreEvents/C10_Phase7.asset",
+        "sha256": "d364a49be9fa8f1f082b3a0314efb9987bb918842e916dcad59061f2c2d78bd1"
+      },
+      "contentAssetExists": true,
+      "nodeCount": 41,
+      "dialogueBlockCount": 18,
+      "resultPayloadCount": 8,
+      "coreXpRewardConnected": false,
+      "rewardOperationCount": 0,
+      "statGates": [
+        {
+          "gateId": "GATE_C10_PIONEER_BASIC",
+          "statId": "STAT_AGILITY",
+          "stage": "BASIC",
+          "threshold": 40
+        },
+        {
+          "gateId": "GATE_C10_PIONEER_DEEP",
+          "statId": "STAT_AGILITY",
+          "stage": "DEEP",
+          "threshold": 54
+        },
+        {
+          "gateId": "GATE_C10_GUARDIAN_BASIC",
+          "statId": "STAT_STAMINA",
+          "stage": "BASIC",
+          "threshold": 40
+        },
+        {
+          "gateId": "GATE_C10_PROPHET_BASIC",
+          "statId": "STAT_OBSERVATION",
+          "stage": "BASIC",
+          "threshold": 40
+        }
+      ],
+      "scope": "DATA_PRESENCE_AND_REWARD_WIRING_ONLY_NOT_FULL_PLAY_QA"
+    },
+    {
+      "eventId": "EV_CORE_C11",
+      "source": {
+        "path": "Assets/_UDT3/Data/CoreEvents/C11_Phase7.asset",
+        "sha256": "8630423676f0ecef616554beafabe7e931931f437eb3103da8aca9118c3229fa"
+      },
+      "contentAssetExists": true,
+      "nodeCount": 41,
+      "dialogueBlockCount": 18,
+      "resultPayloadCount": 8,
+      "coreXpRewardConnected": false,
+      "rewardOperationCount": 0,
+      "statGates": [
+        {
+          "gateId": "GATE_C11_TRADER_BASIC",
+          "statId": "STAT_INTUITION",
+          "stage": "BASIC",
+          "threshold": 40
+        },
+        {
+          "gateId": "GATE_C11_PROPHET_BASIC",
+          "statId": "STAT_KNOWLEDGE",
+          "stage": "BASIC",
+          "threshold": 40
+        },
+        {
+          "gateId": "GATE_C11_PROPHET_DEEP",
+          "statId": "STAT_KNOWLEDGE",
+          "stage": "DEEP",
+          "threshold": 54
+        },
+        {
+          "gateId": "GATE_C11_LEADER_BASIC",
+          "statId": "STAT_LEADERSHIP",
+          "stage": "BASIC",
+          "threshold": 40
+        }
+      ],
+      "scope": "DATA_PRESENCE_AND_REWARD_WIRING_ONLY_NOT_FULL_PLAY_QA"
+    },
+    {
+      "eventId": "EV_CORE_C12",
+      "source": {
+        "path": "Assets/_UDT3/Data/CoreEvents/C12_Phase7.asset",
+        "sha256": "d78eb0dc2c704ab680dcd302cef8518f29835c97c6ad2e5c2425df29cec01954"
+      },
+      "contentAssetExists": true,
+      "nodeCount": 41,
+      "dialogueBlockCount": 18,
+      "resultPayloadCount": 8,
+      "coreXpRewardConnected": false,
+      "rewardOperationCount": 0,
+      "statGates": [
+        {
+          "gateId": "GATE_C12_PIONEER_BASIC",
+          "statId": "STAT_OBSERVATION",
+          "stage": "BASIC",
+          "threshold": 40
+        },
+        {
+          "gateId": "GATE_C12_GUARDIAN_BASIC",
+          "statId": "STAT_STAMINA",
+          "stage": "BASIC",
+          "threshold": 40
+        },
+        {
+          "gateId": "GATE_C12_GUARDIAN_DEEP",
+          "statId": "STAT_STAMINA",
+          "stage": "DEEP",
+          "threshold": 54
+        },
+        {
+          "gateId": "GATE_C12_PROPHET_BASIC",
+          "statId": "STAT_INTUITION",
+          "stage": "BASIC",
+          "threshold": 40
+        }
+      ],
+      "scope": "DATA_PRESENCE_AND_REWARD_WIRING_ONLY_NOT_FULL_PLAY_QA"
+    },
+    {
+      "eventId": "EV_CORE_C13",
+      "source": {
+        "path": "Assets/_UDT3/Data/CoreEvents/C13_Phase7.asset",
+        "sha256": "78ca97c181a191da804fca40da1e33f18c7fba078d70924ca260f2768552821a"
+      },
+      "contentAssetExists": true,
+      "nodeCount": 41,
+      "dialogueBlockCount": 18,
+      "resultPayloadCount": 8,
+      "coreXpRewardConnected": false,
+      "rewardOperationCount": 0,
+      "statGates": [
+        {
+          "gateId": "GATE_C13_PIONEER_BASIC",
+          "statId": "STAT_OBSERVATION",
+          "stage": "BASIC",
+          "threshold": 48
+        },
+        {
+          "gateId": "GATE_C13_PIONEER_DEEP",
+          "statId": "STAT_OBSERVATION",
+          "stage": "DEEP",
+          "threshold": 64
+        },
+        {
+          "gateId": "GATE_C13_TRADER_BASIC",
+          "statId": "STAT_INTUITION",
+          "stage": "BASIC",
+          "threshold": 48
+        },
+        {
+          "gateId": "GATE_C13_HEALER_BASIC",
+          "statId": "STAT_EMPATHY",
+          "stage": "BASIC",
+          "threshold": 48
+        }
+      ],
+      "scope": "DATA_PRESENCE_AND_REWARD_WIRING_ONLY_NOT_FULL_PLAY_QA"
+    },
+    {
+      "eventId": "EV_CORE_C14",
+      "source": {
+        "path": "Assets/_UDT3/Data/CoreEvents/C14_Phase7.asset",
+        "sha256": "7dd351672714a7b6757b2d6cfda1e05f937fc6d84319f84ae5550b549c47f2f9"
+      },
+      "contentAssetExists": true,
+      "nodeCount": 41,
+      "dialogueBlockCount": 18,
+      "resultPayloadCount": 8,
+      "coreXpRewardConnected": false,
+      "rewardOperationCount": 0,
+      "statGates": [
+        {
+          "gateId": "GATE_C14_PROPHET_BASIC",
+          "statId": "STAT_INTUITION",
+          "stage": "BASIC",
+          "threshold": 48
+        },
+        {
+          "gateId": "GATE_C14_PROPHET_DEEP",
+          "statId": "STAT_INTUITION",
+          "stage": "DEEP",
+          "threshold": 64
+        },
+        {
+          "gateId": "GATE_C14_PIONEER_BASIC",
+          "statId": "STAT_AGILITY",
+          "stage": "BASIC",
+          "threshold": 48
+        },
+        {
+          "gateId": "GATE_C14_LEADER_BASIC",
+          "statId": "STAT_LEADERSHIP",
+          "stage": "BASIC",
+          "threshold": 48
+        }
+      ],
+      "scope": "DATA_PRESENCE_AND_REWARD_WIRING_ONLY_NOT_FULL_PLAY_QA"
+    },
+    {
+      "eventId": "EV_CORE_C15",
+      "source": {
+        "path": "Assets/_UDT3/Data/CoreEvents/C15_Phase7.asset",
+        "sha256": "296f5c67b88f0262dd831c805a8e165aff8688b3287ae7cb0265dfa46f830b1d"
+      },
+      "contentAssetExists": true,
+      "nodeCount": 32,
+      "dialogueBlockCount": 15,
+      "resultPayloadCount": 5,
+      "coreXpRewardConnected": false,
+      "rewardOperationCount": 0,
+      "statGates": [
+        {
+          "gateId": "GATE_C15_PROPHET_BASIC",
+          "statId": "STAT_OBSERVATION",
+          "stage": "BASIC",
+          "threshold": 48
+        }
+      ],
+      "scope": "DATA_PRESENCE_AND_REWARD_WIRING_ONLY_NOT_FULL_PLAY_QA"
+    },
+    {
+      "eventId": "EV_CORE_C16",
+      "source": {
+        "path": "Assets/_UDT3/Data/CoreEvents/C16_Phase7.asset",
+        "sha256": "e935726d76563d282b63565e7b9f5513f481906843557a6b6446b7ed73522c1e"
+      },
+      "contentAssetExists": true,
+      "nodeCount": 35,
+      "dialogueBlockCount": 16,
+      "resultPayloadCount": 6,
+      "coreXpRewardConnected": false,
+      "rewardOperationCount": 0,
+      "statGates": [
+        {
+          "gateId": "GATE_C16_HEALER_BASIC",
+          "statId": "STAT_EMPATHY",
+          "stage": "BASIC",
+          "threshold": 48
+        },
+        {
+          "gateId": "GATE_C16_LEADER_BASIC",
+          "statId": "STAT_LEADERSHIP",
+          "stage": "BASIC",
+          "threshold": 48
+        }
+      ],
+      "scope": "DATA_PRESENCE_AND_REWARD_WIRING_ONLY_NOT_FULL_PLAY_QA"
+    },
+    {
+      "eventId": "EV_CORE_C17",
+      "source": {
+        "path": "Assets/_UDT3/Data/CoreEvents/C17_Phase7.asset",
+        "sha256": "bc9775d2e98681fa675f9eb2a12f84fd399f35198c9879347cab75dbb7687423"
+      },
+      "contentAssetExists": true,
+      "nodeCount": 35,
+      "dialogueBlockCount": 16,
+      "resultPayloadCount": 6,
+      "coreXpRewardConnected": false,
+      "rewardOperationCount": 0,
+      "statGates": [
+        {
+          "gateId": "GATE_C17_LEADER_BASIC",
+          "statId": "STAT_LEADERSHIP",
+          "stage": "BASIC",
+          "threshold": 56
+        },
+        {
+          "gateId": "GATE_C17_PROPHET_BASIC",
+          "statId": "STAT_OBSERVATION",
+          "stage": "BASIC",
+          "threshold": 56
+        }
+      ],
+      "scope": "DATA_PRESENCE_AND_REWARD_WIRING_ONLY_NOT_FULL_PLAY_QA"
+    },
+    {
+      "eventId": "EV_CORE_C18",
+      "source": {
+        "path": "Assets/_UDT3/Data/CoreEvents/C18_Phase7.asset",
+        "sha256": "a34f627be0058b9ce406479ab335cb9072904c7e5f165f0d61c28e92c037c0db"
+      },
+      "contentAssetExists": true,
+      "nodeCount": 29,
+      "dialogueBlockCount": 14,
+      "resultPayloadCount": 4,
+      "coreXpRewardConnected": false,
+      "rewardOperationCount": 0,
+      "statGates": [],
+      "scope": "DATA_PRESENCE_AND_REWARD_WIRING_ONLY_NOT_FULL_PLAY_QA"
+    }
+  ],
+  "C19C20": "No C19/C20 CoreEventDefinition assets found in inspected Data/CoreEvents; no XP mapping inferred.",
+  "existingPlayerStatIds": {
+    "STAT_STAMINA": "체력",
+    "STAT_KNOWLEDGE": "지식",
+    "STAT_AGILITY": "기민",
+    "STAT_CRAFT": "재주",
+    "STAT_OBSERVATION": "관찰",
+    "STAT_EMPATHY": "공감",
+    "STAT_LEADERSHIP": "통솔",
+    "STAT_CREATIVITY": "창의",
+    "STAT_INTUITION": "직감"
+  },
+  "sources": [
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/C01ContentVersionResolver.cs",
+      "sha256": "6ea7b1d819ffc598c06b988ecbc36bdd569952d2783e199ffe98ac761f732845"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/C01SequentialContent.cs",
+      "sha256": "8b5abe11c85ba2ca3d0139241d27d6451c6cd2cb7aa0a722764e397bbd6cf15e"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/CoreEventRunner.cs",
+      "sha256": "f901822e1aa45a1ca9a2a259311317cfcb9730c38e68e3a5efbca4db2a232b7d"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/CoreCompletionCommitter.cs",
+      "sha256": "089352b699c0a9d5139ee96e2a5733f1d26f3fed29e32e0b60514fa1a2fbef5b"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/CoreCompletionPayloadResolver.cs",
+      "sha256": "4e0913504a80003c319187a7bf1977fedce55e33f3da009f393b048adf996960"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/ResultOperationResolver.cs",
+      "sha256": "20148ce1ac186b35b4f6096749716bd3caa672fc2c3f913ff9d8dc75c5b98d44"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/State/ActiveCoreEventState.cs",
+      "sha256": "bde6308f8709573663d2dfd2b49c850faac8ac05439aa174ea5e3cbde7607df8"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/State/EventMemoryRecord.cs",
+      "sha256": "24f7177bc3b484020416f8c73d9297d4319eeab38f9154f08ca5e0ba0cbedebc"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/State/PlayerState.cs",
+      "sha256": "14f71e2d7237a6d548bc46e18eb9c5c69cb25e11f58dc1dfe0e16af76e943f85"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Core/CoreCompletionPayloadData.cs",
+      "sha256": "70755efe23bb967faa1fb1d88c508cd91389e5342cbead2a27f4ff408455e3c1"
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Core/ResultOperationTypeIds.cs",
+      "sha256": "68f0caf0ab522c0c12cd7e74bdc791839e64b2ff585def71bdc1ef9e3bf11251"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/CoreEventCatalog_Full18.asset",
+      "sha256": "a3a0ebcc39ac01e15a728cd5de8fc29c46ece619efbb58205155ce7005343a6f"
+    },
+    {
+      "path": "Assets/_UDT3/Data/System/LifeCoreSchedule_Full18.asset",
+      "sha256": "5840abb2dcda1995d411214b7959b36efe7daf91fd34aff50bbb267936db15b3"
+    }
+  ],
+  "scopeLimit": "No production changes, play tests, Owner save reads or Notion edits. Graph traversal is static definition inspection, not live completion QA."
+}
