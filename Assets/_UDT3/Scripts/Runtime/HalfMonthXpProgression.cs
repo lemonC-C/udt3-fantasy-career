@@ -338,8 +338,8 @@ namespace UDT3.Runtime
         public static bool TryRestore(LifeCalendar calendar, PlayerState player,
             Func<string, bool> isKnownActivity, Func<string, ActivityGrowthInput> resolve,
             StatXpOverflowPolicy policy, LifeProgressState saved,
-            out HalfMonthXpProgression progression, out string reason)
-            => TryRestore(calendar, player, isKnownActivity, resolve, policy, saved, null, null, out progression, out reason);
+            out HalfMonthXpProgression progression, out string reason, CoreXpPlanBaseline coreXpBaseline = null)
+            => TryRestore(calendar, player, isKnownActivity, resolve, policy, saved, null, null, out progression, out reason, false, coreXpBaseline);
 
         /// <summary>
         /// Resource restore requires purchased plans to match their last paid boundary, including slot four.
@@ -350,7 +350,8 @@ namespace UDT3.Runtime
             Func<string, bool> isKnownActivity, Func<string, ActivityGrowthInput> resolve,
             StatXpOverflowPolicy policy, LifeProgressState saved,
             LifeResourcePolicy resourcePolicy, Func<string, ActivityResourceInput> resolveResources,
-            out HalfMonthXpProgression progression, out string reason, bool allowCompletedPlanResourceChanges = false)
+            out HalfMonthXpProgression progression, out string reason, bool allowCompletedPlanResourceChanges = false,
+            CoreXpPlanBaseline coreXpBaseline = null)
         {
             progression = null;
             reason = null;
@@ -445,7 +446,7 @@ namespace UDT3.Runtime
                         return RestoreFail("Saved XP policy is not an allowed frozen-to-future transition.", out reason);
                     if (!PlanXpSettlement.TryRestore(restored.Plan, player, frozenPolicy, saved.Settlement,
                         restored.activeResourcePolicy, restored.CurrentDate.Year, restored.ResourceBudgetLimit,
-                        out PlanXpSettlement settlement, out reason, allowCompletedPlanResourceChanges)) return false;
+                        out PlanXpSettlement settlement, out reason, allowCompletedPlanResourceChanges, coreXpBaseline)) return false;
                     restored.Settlement = settlement;
                 }
                 restored.terminalInterrupted = saved.IsTerminalInterrupted;

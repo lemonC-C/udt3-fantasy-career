@@ -56,6 +56,15 @@ namespace UDT3.Runtime
                 return false;
             }
 
+            // Quote first, before either half of completion is changed. Disabled and historical
+            // runs receive a no-op quote; an eligible frozen entry must resolve exactly.
+            if (!CoreXpRewardService.TryPrepareCompletion(runState, eventDefinition,
+                out CoreXpPreparedReward preparedReward, out string rewardReason))
+            {
+                Debug.LogError("[UDT3] Core XP completion preflight rejected | " + rewardReason, logContext);
+                return false;
+            }
+
             if (existingMemory != null &&
                 alreadyCompleted)
             {
@@ -141,6 +150,19 @@ namespace UDT3.Runtime
                 }
             }
 
+            // Preserve the existing PlayerState and its stat objects. The prepared service has
+            // checked the whole vector and appends one receipt only after all inputs agree.
+            if (!CoreXpRewardService.TryApplyPrepared(runState, preparedReward, newRecord,
+                out _, out rewardReason))
+            {
+                runState.MemoryState.TryRemoveEventMemoryRecord(eventId);
+                if (!string.IsNullOrWhiteSpace(npcMemoryTagId.Value))
+                    NpcMemoryStateWriter.RollbackAddedTag(runState, npcMemoryOperationId,
+                        npcMemoryNpcId, npcMemoryTagId, npcMemoryStateChanged, npcRelationStateChanged, logContext);
+                Debug.LogError("[UDT3] Core Completion XP rejected — memory rollback | " + rewardReason, logContext);
+                return false;
+            }
+
             bool completionAdded =
                 runState.EventStates.TryMarkCompleted(
                     eventDefinition.EventId,
@@ -148,6 +170,8 @@ namespace UDT3.Runtime
 
             if (!completionAdded)
             {
+                bool rewardRolledBack = CoreXpRewardService.TryRollbackPrepared(
+                    runState, preparedReward, out rewardReason);
                 bool rolledBack =
                     runState.MemoryState.TryRemoveEventMemoryRecord(
                         eventId);
@@ -166,7 +190,7 @@ namespace UDT3.Runtime
                 }
 
                 Debug.LogError(
-                    $"[UDT3] Core Completion EventState 기록 실패 — Transaction Rollback | Event: {eventDefinition.EventId} | EventStateResult: {completionResult} | MemoryRollback: {rolledBack}",
+                    $"[UDT3] Core Completion EventState 기록 실패 — Transaction Rollback | Event: {eventDefinition.EventId} | EventStateResult: {completionResult} | MemoryRollback: {rolledBack} | XpRollback: {rewardRolledBack} | XpReason: {rewardReason}",
                     logContext);
 
                 return false;

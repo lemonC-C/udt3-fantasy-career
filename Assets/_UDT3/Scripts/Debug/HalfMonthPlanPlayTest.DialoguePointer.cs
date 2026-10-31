@@ -50,6 +50,8 @@ namespace UDT3.DebugTools
         private void Update()
         {
             TickLifeTransitions();
+            TickCoreXpRewardPresentation();
+            if (IsCoreXpRewardPresentationReady) { dialoguePointerSnapshot = null; return; }
             TickBirthdayPresentation();
             if (IsBirthdayPresentation) { dialoguePointerSnapshot = null; return; }
             TickReturnedCorePlan();

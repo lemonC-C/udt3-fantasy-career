@@ -70,6 +70,7 @@ namespace UDT3.UI
             }
             if(State==null)
             {
+                if(life.HasPendingCoreXpReward)return;
                 if(life.IsSaveBlocked || life.LifeRunState.LifeCoreVisitActive || life.CoreHost?.IsCoreActive==true ||
                     life.LifeRunState.CurrentEventId.Value!=content.triggerEventId ||
                     !life.LifeRunState.EventStates.IsCompleted(content.triggerEventId) ||

@@ -35,6 +35,7 @@ namespace UDT3.Runtime
 
             if (!DemoLifeTendency.ValidateHistory(runState)) return false;
             if (!BirthdaySaveEnvelope.ValidateState(runState)) return false;
+            if (!CoreXpSaveEnvelope.ValidateState(runState)) return false;
 
             if (runState.SaveVersion >= 18 && !runState.ValidateMemoryCardEnvelope())
             {
@@ -101,6 +102,9 @@ namespace UDT3.Runtime
                 Debug.LogWarning("[UDT3] Progression profile envelope rejected.");
                 return false;
             }
+
+            if (!CoreXpSaveEnvelope.Validate(json, runState))
+            { runState = null; Debug.LogWarning("[UDT3] Core XP reward checkpoint envelope rejected."); return false; }
 
             if (runState.SaveVersion >= 18 && !MemoryCardSaveEnvelope.Validate(json, runState.MemoryCards,runState.SaveVersion))
             {

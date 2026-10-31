@@ -220,7 +220,7 @@ namespace UDT3.Runtime
         }
         public static bool Validate(RunState run,BirthdayProgressState state,out string reason)
         {
-            if(run==null||run.SaveVersion!=RunState.CurrentSaveVersion||state==null||run.PlayerState==null||run.RelationStates==null||string.IsNullOrWhiteSpace(run.RunId)||
+            if(run==null||(run.SaveVersion<24||run.SaveVersion>RunState.CurrentSaveVersion)||state==null||run.PlayerState==null||run.RelationStates==null||string.IsNullOrWhiteSpace(run.RunId)||
                 state.SchemaVersion!=1||state.DialogueFingerprint!=ApprovedDialogueFingerprint||state.EligibleFromHalfMonthOffset<0||
                 state.EligibleFromHalfMonthOffset>run.HalfMonthIndex+1||state.Occurrences==null||state.BonusTokens==null)
                 return Fail("BIRTHDAY_ENVELOPE",out reason);

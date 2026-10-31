@@ -21,7 +21,7 @@ namespace UDT3.Runtime
                 // sentinel. Only the raw guard below can prove the field was absent.
                 if (run.Birthdays != null && run.Birthdays.HasPayload) return false;
             }
-            else if (run.SaveVersion != RunState.CurrentSaveVersion || run.Birthdays == null ||
+            else if (run.SaveVersion > RunState.CurrentSaveVersion || run.Birthdays == null ||
                 !run.Birthdays.Validate(run, out _)) return false;
             var inputs = run.LifeProgress?.Settlement?.ResourceInputs;
             if (run.SaveVersion >= 24 && run.LifeProgress?.Settlement != null &&

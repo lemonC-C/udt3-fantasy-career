@@ -103,11 +103,20 @@ namespace UDT3.Runtime
             if (!resume)
             {
                 if (!TryInitializeMemorySession(definition, state, out reason)) return false;
+                // Only an explicitly enabled owner run freezes rewards. Memory rehearsals and
+                // historical entries stay outside this contract and never opt in implicitly.
+                if (!CoreXpRewardService.TryFreezeForEntry(state, definition, out reason))
+                {
+                    runState = null;
+                    lastBootMode = BootModeBlocked;
+                    return false;
+                }
             }
             else
             {
                 if (!TryReconcileSavedContent(definition, state, out reason)) return false;
                 if (!CoreEventResumeValidator.TryValidate(definition, state, out _, out reason)) return false;
+                if (!CoreXpRewardService.Validate(state, out reason)) return false;
                 coreEvent = definition;
                 runState = state;
             }

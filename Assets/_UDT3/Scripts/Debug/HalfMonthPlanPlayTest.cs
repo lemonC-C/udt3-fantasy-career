@@ -152,9 +152,12 @@ namespace UDT3.DebugTools
                         throw new InvalidOperationException("생활 저장 상태가 올바르지 않습니다. 원본은 덮어쓰지 않습니다.");
                     if(!BirthdayService.ValidateCalendarBinding(loaded,calendarDefinition.CreateCalendar(),out string birthdayReason))
                         throw new InvalidOperationException("생일 달력 복원 실패: "+birthdayReason);
+                    if (GameReleaseProfile.IsFullAlpha && loaded.ProgressionProfile.UsesCurrentCurriculum &&
+                        !CoreXpRewardService.TryEnableOwnedFullAlpha(loaded, out string coreXpReason))
+                        throw new InvalidOperationException("성장 보상 복원 실패: " + coreXpReason);
                     if (!TryRestoreProgress(calendarDefinition.CreateCalendar(), loaded.PlayerState,
                         loaded.LifeProgress, out HalfMonthXpProgression restored, out string reason,
-                        LifeResourceCheckpoint.AllowsCoreResourceChanges(loaded, loaded.LifeProgress)))
+                        LifeResourceCheckpoint.AllowsCoreResourceChanges(loaded, loaded.LifeProgress), loaded))
                         throw new InvalidOperationException("생활 저장 복원 실패: " + reason);
                     if (CoreHost == null || !CoreHost.TryPrepareSavedState(loaded, out reason))
                         throw new InvalidOperationException("사건 저장 상태를 확인할 수 없습니다: " + reason);
@@ -200,7 +203,7 @@ namespace UDT3.DebugTools
             bool coreVisitActive = CoreHost != null && CoreHost.Visit != null
                 ? CoreHost.IsCoreActive : lifeRunState.LifeCoreVisitActive;
             if (!TryRestoreProgress(calendar, player, snapshot, out _, out string validationReason,
-                LifeResourceCheckpoint.AllowsCoreResourceChanges(lifeRunState, snapshot, coreVisitActive)))
+                LifeResourceCheckpoint.AllowsCoreResourceChanges(lifeRunState, snapshot, coreVisitActive), lifeRunState))
             {
                 BlockLifeRestore("저장 전 상태 확인 실패: " + validationReason);
                 if (CoreHost != null) CoreHost.SetPersistenceInputBlocked(true);
@@ -409,6 +412,9 @@ namespace UDT3.DebugTools
                 lifeRunState = host.UsesSeedPlacement
                     ? RunState.CreateSeededLifeInitialState(host.Definition.EventId.Value, host.Definition.OpeningNodeId.Value, player)
                     : RunState.CreateDebugInitialState(host.Definition.EventId.Value, host.Definition.OpeningNodeId.Value, player);
+                if (GameReleaseProfile.IsFullAlpha && lifeRunState.ProgressionProfile.UsesCurrentCurriculum &&
+                    !CoreXpRewardService.TryEnableOwnedFullAlpha(lifeRunState, out string coreXpReason))
+                    throw new InvalidOperationException("성장 보상 준비 실패: " + coreXpReason);
                 if (!lifeRunState.TryRegisterFreshCoreContent(host.Definition, out string contentReason))
                     throw new InvalidOperationException(contentReason);
                 host.PrepareCalendar(lifeRunState, freshCalendar, true);
@@ -470,7 +476,7 @@ namespace UDT3.DebugTools
 
         public bool StartNextPlan(HalfMonthPlan expectedPlan)
         {
-            if (IsCoreInputLocked() || IsExplorationRecoveryPending || HasPendingRoutineDialogue || progression == null ||
+            if (HasPendingCoreXpReward || IsCoreInputLocked() || IsExplorationRecoveryPending || HasPendingRoutineDialogue || progression == null ||
                 !ReferenceEquals(expectedPlan, plan)) return false;
             // C01's introduction encounter owns this handoff until its aftermath
             // is complete. A fast click must not bypass it or start a birthday early.
@@ -692,11 +698,11 @@ namespace UDT3.DebugTools
         }
 
         public int ResultActivitySlot => resultActivitySlot;
-        public bool CanAdvanceActivity => !IsCalendarComplete && !IsCoreInputLocked() && !HasPendingRoutineDialogue && currentScreen == PlanScreen.Results &&
+        public bool CanAdvanceActivity => !HasPendingCoreXpReward && !IsCalendarComplete && !IsCoreInputLocked() && !HasPendingRoutineDialogue && currentScreen == PlanScreen.Results &&
             settlement != null && settlement.Receipts.Count > 0 && !settlement.IsComplete &&
             ReferenceEquals(visualPlan, plan) && visualReceiptCount == settlement.Receipts.Count &&
             resultActivitySlot == settlement.Receipts.Count - 1 && !IsGrowthAnimationPlaying;
-        public bool IsResultReviewComplete => !IsCoreInputLocked() && !HasPendingRoutineDialogue && currentScreen == PlanScreen.Results &&
+        public bool IsResultReviewComplete => !HasPendingCoreXpReward && !IsCoreInputLocked() && !HasPendingRoutineDialogue && currentScreen == PlanScreen.Results &&
             settlement != null && (settlement.IsComplete || IsCalendarComplete) && ReferenceEquals(visualPlan, plan) &&
             visualReceiptCount == settlement.Receipts.Count && resultActivitySlot == settlement.Receipts.Count - 1 &&
             !IsGrowthAnimationPlaying;
@@ -742,7 +748,7 @@ namespace UDT3.DebugTools
 
         private bool TryRestoreProgress(LifeCalendar restoredCalendar, PlayerState restoredPlayer,
             LifeProgressState saved, out HalfMonthXpProgression restored, out string reason,
-            bool allowCompletedPlanResourceChanges = false)
+            bool allowCompletedPlanResourceChanges = false, RunState rewardContext = null)
         {
             try
             {
@@ -750,12 +756,15 @@ namespace UDT3.DebugTools
                 Func<string, ActivityGrowthInput> restoredInput = id => ResolveInput(id, restoredProfile);
                 if (PersistenceEnabled)
                 {
+                    if (!CoreXpPlanBaseline.TryCreate(rewardContext ?? lifeRunState, saved, restoredPlayer,
+                        out CoreXpPlanBaseline coreXpBaseline, out reason))
+                    { restored = null; return false; }
                     // Keep the immutable policy loaded for this session. Editing authoring data
                     // must not break saving a previously frozen plan after an activity was applied.
                     if (configuredResources == null) configuredResources = resourceDefinition.CreatePolicy();
                     return HalfMonthXpProgression.TryRestore(restoredCalendar, restoredPlayer, catalog.IsKnownActivity,
                         restoredInput, StatXpOverflowPolicy.Discard, saved, configuredResources,
-                        ResolveResources, out restored, out reason, allowCompletedPlanResourceChanges);
+                        ResolveResources, out restored, out reason, allowCompletedPlanResourceChanges, coreXpBaseline);
                 }
                 return HalfMonthXpProgression.TryRestore(restoredCalendar, restoredPlayer, catalog.IsKnownActivity,
                     restoredInput, StatXpOverflowPolicy.Discard, saved, out restored, out reason);
@@ -1050,6 +1059,11 @@ namespace UDT3.DebugTools
             if(!IsManualExplorationMapVisible && sceneBackgroundSprite!=null)SceneUiDrawing.DrawSprite(new Rect(0,0,Screen.width,Screen.height),sceneBackgroundSprite,ScaleMode.ScaleAndCrop,"DrawLifeBackground");
             else if (!IsManualExplorationMapVisible && backgroundImage != null)
                 SceneUiDrawing.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), backgroundImage, ScaleMode.ScaleAndCrop,"DrawLifeBackground");
+            if (TryDrawCoreXpRewardPresentation())
+            {
+                GUI.matrix=oldMatrix;GUI.color=oldColor;GUI.enabled=oldEnabled;
+                return;
+            }
             if(IsExplorationRecoveryPending)
             {
                 if(sceneUi!=null)sceneUi.ContentOpacity=1;

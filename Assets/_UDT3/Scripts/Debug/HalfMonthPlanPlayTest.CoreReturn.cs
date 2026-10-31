@@ -11,7 +11,7 @@ namespace UDT3.DebugTools
         private void TickReturnedCorePlan()
         {
             if (DemoExperiencePolicy.Enabled || !PersistenceEnabled || lifeRunState == null ||
-                lifeRunState.LifeCoreVisitActive || currentScreen != PlanScreen.Results ||
+                lifeRunState.LifeCoreVisitActive || HasPendingCoreXpReward || currentScreen != PlanScreen.Results ||
                 settlement?.IsComplete != true || !IsResultReviewComplete ||
                 !CanContinueActivityDay(!IsGrowthAnimationPlaying) ||
                 FindAnyObjectByType<LifeMenuView>()?.IsOpen == true) return;

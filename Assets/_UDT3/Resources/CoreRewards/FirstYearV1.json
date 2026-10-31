@@ -1,0 +1,953 @@
+{
+  "schemaVersion": 1,
+  "definitionVersion": 1,
+  "baseXp": 18,
+  "basicBonusXp": 6,
+  "deepBonusXp": 12,
+  "events": [
+    {
+      "eventId": "EV_CORE_C01",
+      "contentVersion": 3,
+      "branches": [
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_A",
+          "jobId": "JOB_ARTISAN",
+          "baseAmounts": [
+            {
+              "statId": "STAT_CRAFT",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_OBSERVATION",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_INTUITION",
+              "xp": 6
+            }
+          ]
+        },
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_B",
+          "jobId": "JOB_GUARDIAN",
+          "baseAmounts": [
+            {
+              "statId": "STAT_STAMINA",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_CRAFT",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_OBSERVATION",
+              "xp": 6
+            }
+          ]
+        },
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_C",
+          "jobId": "JOB_TRADER",
+          "baseAmounts": [
+            {
+              "statId": "STAT_INTUITION",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_EMPATHY",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_LEADERSHIP",
+              "xp": 6
+            }
+          ]
+        },
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_D",
+          "jobId": "JOB_MESSENGER",
+          "baseAmounts": [
+            {
+              "statId": "STAT_OBSERVATION",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_LEADERSHIP",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_EMPATHY",
+              "xp": 6
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_A",
+          "jobId": "JOB_ARTISAN",
+          "styleChoiceId": "CHO_C01_V3_A_J",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_J",
+          "resultNodeId": "N_C01_V3_A_RESULT_BASE",
+          "resultStateId": "RES_C01_V3_A_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_A",
+          "jobId": "JOB_ARTISAN",
+          "styleChoiceId": "CHO_C01_V3_A_J",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_J",
+          "resultNodeId": "N_C01_V3_A_RESULT_BASIC",
+          "resultStateId": "RES_C01_V3_A_BASIC",
+          "statVariantId": "RES_C01_V3_A_BASIC",
+          "depth": "BASIC",
+          "statIdUsed": "STAT_CRAFT",
+          "bonusXp": 6
+        },
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_A",
+          "jobId": "JOB_ARTISAN",
+          "styleChoiceId": "CHO_C01_V3_A_J",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_J",
+          "resultNodeId": "N_C01_V3_A_RESULT_DEEP",
+          "resultStateId": "RES_C01_V3_A_DEEP",
+          "statVariantId": "RES_C01_V3_A_DEEP",
+          "depth": "DEEP",
+          "statIdUsed": "STAT_CRAFT",
+          "bonusXp": 12
+        },
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_A",
+          "jobId": "JOB_ARTISAN",
+          "styleChoiceId": "CHO_C01_V3_A_P",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_P",
+          "resultNodeId": "N_C01_V3_A_RESULT_BASE",
+          "resultStateId": "RES_C01_V3_A_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_A",
+          "jobId": "JOB_ARTISAN",
+          "styleChoiceId": "CHO_C01_V3_A_P",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_P",
+          "resultNodeId": "N_C01_V3_A_RESULT_BASIC",
+          "resultStateId": "RES_C01_V3_A_BASIC",
+          "statVariantId": "RES_C01_V3_A_BASIC",
+          "depth": "BASIC",
+          "statIdUsed": "STAT_CRAFT",
+          "bonusXp": 6
+        },
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_A",
+          "jobId": "JOB_ARTISAN",
+          "styleChoiceId": "CHO_C01_V3_A_P",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_P",
+          "resultNodeId": "N_C01_V3_A_RESULT_DEEP",
+          "resultStateId": "RES_C01_V3_A_DEEP",
+          "statVariantId": "RES_C01_V3_A_DEEP",
+          "depth": "DEEP",
+          "statIdUsed": "STAT_CRAFT",
+          "bonusXp": 12
+        },
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_B",
+          "jobId": "JOB_GUARDIAN",
+          "styleChoiceId": "CHO_C01_V3_B_J",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_J",
+          "resultNodeId": "N_C01_V3_B_RESULT_BASE",
+          "resultStateId": "RES_C01_V3_B_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_B",
+          "jobId": "JOB_GUARDIAN",
+          "styleChoiceId": "CHO_C01_V3_B_J",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_J",
+          "resultNodeId": "N_C01_V3_B_RESULT_BASIC",
+          "resultStateId": "RES_C01_V3_B_BASIC",
+          "statVariantId": "RES_C01_V3_B_BASIC",
+          "depth": "BASIC",
+          "statIdUsed": "STAT_STAMINA",
+          "bonusXp": 6
+        },
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_B",
+          "jobId": "JOB_GUARDIAN",
+          "styleChoiceId": "CHO_C01_V3_B_P",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_P",
+          "resultNodeId": "N_C01_V3_B_RESULT_BASE",
+          "resultStateId": "RES_C01_V3_B_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_B",
+          "jobId": "JOB_GUARDIAN",
+          "styleChoiceId": "CHO_C01_V3_B_P",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_P",
+          "resultNodeId": "N_C01_V3_B_RESULT_BASIC",
+          "resultStateId": "RES_C01_V3_B_BASIC",
+          "statVariantId": "RES_C01_V3_B_BASIC",
+          "depth": "BASIC",
+          "statIdUsed": "STAT_STAMINA",
+          "bonusXp": 6
+        },
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_C",
+          "jobId": "JOB_TRADER",
+          "styleChoiceId": "CHO_C01_V3_C_J",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_J",
+          "resultNodeId": "N_C01_V3_C_RESULT_BASE",
+          "resultStateId": "RES_C01_V3_C_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_C",
+          "jobId": "JOB_TRADER",
+          "styleChoiceId": "CHO_C01_V3_C_P",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_P",
+          "resultNodeId": "N_C01_V3_C_RESULT_BASE",
+          "resultStateId": "RES_C01_V3_C_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_D",
+          "jobId": "JOB_MESSENGER",
+          "styleChoiceId": "CHO_C01_V3_D_J",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_J",
+          "resultNodeId": "N_C01_V3_D_RESULT_BASE",
+          "resultStateId": "RES_C01_V3_D_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C01_V3_RESP_D",
+          "jobId": "JOB_MESSENGER",
+          "styleChoiceId": "CHO_C01_V3_D_P",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_P",
+          "resultNodeId": "N_C01_V3_D_RESULT_BASE",
+          "resultStateId": "RES_C01_V3_D_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        }
+      ]
+    },
+    {
+      "eventId": "EV_CORE_C02",
+      "contentVersion": 2,
+      "branches": [
+        {
+          "responsibilityChoiceId": "CHO_C02_RESP_A",
+          "jobId": "JOB_ARTISAN",
+          "baseAmounts": [
+            {
+              "statId": "STAT_CRAFT",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_OBSERVATION",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_INTUITION",
+              "xp": 6
+            }
+          ]
+        },
+        {
+          "responsibilityChoiceId": "CHO_C02_RESP_B",
+          "jobId": "JOB_LEADER",
+          "baseAmounts": [
+            {
+              "statId": "STAT_LEADERSHIP",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_OBSERVATION",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_STAMINA",
+              "xp": 6
+            }
+          ]
+        },
+        {
+          "responsibilityChoiceId": "CHO_C02_RESP_C",
+          "jobId": "JOB_TRADER",
+          "baseAmounts": [
+            {
+              "statId": "STAT_KNOWLEDGE",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_OBSERVATION",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_INTUITION",
+              "xp": 6
+            }
+          ]
+        },
+        {
+          "responsibilityChoiceId": "CHO_C02_RESP_D",
+          "jobId": "JOB_MESSENGER",
+          "baseAmounts": [
+            {
+              "statId": "STAT_KNOWLEDGE",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_OBSERVATION",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_EMPATHY",
+              "xp": 6
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "responsibilityChoiceId": "CHO_C02_RESP_A",
+          "jobId": "JOB_ARTISAN",
+          "styleChoiceId": "CHO_C02_A_STYLE_J",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_J",
+          "resultNodeId": "N_C02_A_RESULT_BASE",
+          "resultStateId": "RES_C02_A_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C02_RESP_A",
+          "jobId": "JOB_ARTISAN",
+          "styleChoiceId": "CHO_C02_A_STYLE_J",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_J",
+          "resultNodeId": "N_C02_A_RESULT_BASIC",
+          "resultStateId": "RES_C02_A_BASIC",
+          "statVariantId": "RES_C02_A_BASIC",
+          "depth": "BASIC",
+          "statIdUsed": "STAT_CRAFT",
+          "bonusXp": 6
+        },
+        {
+          "responsibilityChoiceId": "CHO_C02_RESP_A",
+          "jobId": "JOB_ARTISAN",
+          "styleChoiceId": "CHO_C02_A_STYLE_J",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_J",
+          "resultNodeId": "N_C02_A_RESULT_DEEP",
+          "resultStateId": "RES_C02_A_DEEP",
+          "statVariantId": "RES_C02_A_DEEP",
+          "depth": "DEEP",
+          "statIdUsed": "STAT_CRAFT",
+          "bonusXp": 12
+        },
+        {
+          "responsibilityChoiceId": "CHO_C02_RESP_A",
+          "jobId": "JOB_ARTISAN",
+          "styleChoiceId": "CHO_C02_A_STYLE_P",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_P",
+          "resultNodeId": "N_C02_A_RESULT_BASE",
+          "resultStateId": "RES_C02_A_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C02_RESP_A",
+          "jobId": "JOB_ARTISAN",
+          "styleChoiceId": "CHO_C02_A_STYLE_P",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_P",
+          "resultNodeId": "N_C02_A_RESULT_BASIC",
+          "resultStateId": "RES_C02_A_BASIC",
+          "statVariantId": "RES_C02_A_BASIC",
+          "depth": "BASIC",
+          "statIdUsed": "STAT_CRAFT",
+          "bonusXp": 6
+        },
+        {
+          "responsibilityChoiceId": "CHO_C02_RESP_A",
+          "jobId": "JOB_ARTISAN",
+          "styleChoiceId": "CHO_C02_A_STYLE_P",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_P",
+          "resultNodeId": "N_C02_A_RESULT_DEEP",
+          "resultStateId": "RES_C02_A_DEEP",
+          "statVariantId": "RES_C02_A_DEEP",
+          "depth": "DEEP",
+          "statIdUsed": "STAT_CRAFT",
+          "bonusXp": 12
+        },
+        {
+          "responsibilityChoiceId": "CHO_C02_RESP_B",
+          "jobId": "JOB_LEADER",
+          "styleChoiceId": "CHO_C02_B_STYLE_F",
+          "styleAxis": "AXIS_TF",
+          "styleSide": "STYLE_F",
+          "resultNodeId": "N_C02_B_RESULT",
+          "resultStateId": "RES_C02_B_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C02_RESP_B",
+          "jobId": "JOB_LEADER",
+          "styleChoiceId": "CHO_C02_B_STYLE_T",
+          "styleAxis": "AXIS_TF",
+          "styleSide": "STYLE_T",
+          "resultNodeId": "N_C02_B_RESULT",
+          "resultStateId": "RES_C02_B_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C02_RESP_C",
+          "jobId": "JOB_TRADER",
+          "styleChoiceId": "CHO_C02_C_STYLE_E",
+          "styleAxis": "AXIS_EI",
+          "styleSide": "STYLE_E",
+          "resultNodeId": "N_C02_C_RESULT",
+          "resultStateId": "RES_C02_C_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C02_RESP_C",
+          "jobId": "JOB_TRADER",
+          "styleChoiceId": "CHO_C02_C_STYLE_I",
+          "styleAxis": "AXIS_EI",
+          "styleSide": "STYLE_I",
+          "resultNodeId": "N_C02_C_RESULT",
+          "resultStateId": "RES_C02_C_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C02_RESP_D",
+          "jobId": "JOB_MESSENGER",
+          "styleChoiceId": "CHO_C02_D_STYLE_J",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_J",
+          "resultNodeId": "N_C02_D_RESULT",
+          "resultStateId": "RES_C02_D_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C02_RESP_D",
+          "jobId": "JOB_MESSENGER",
+          "styleChoiceId": "CHO_C02_D_STYLE_P",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_P",
+          "resultNodeId": "N_C02_D_RESULT",
+          "resultStateId": "RES_C02_D_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        }
+      ]
+    },
+    {
+      "eventId": "EV_CORE_C03",
+      "contentVersion": 1,
+      "branches": [
+        {
+          "responsibilityChoiceId": "CHO_C03_RESP_BARD",
+          "jobId": "JOB_BARD",
+          "baseAmounts": [
+            {
+              "statId": "STAT_CREATIVITY",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_CRAFT",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_KNOWLEDGE",
+              "xp": 6
+            }
+          ]
+        },
+        {
+          "responsibilityChoiceId": "CHO_C03_RESP_MESSENGER",
+          "jobId": "JOB_MESSENGER",
+          "baseAmounts": [
+            {
+              "statId": "STAT_KNOWLEDGE",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_OBSERVATION",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_EMPATHY",
+              "xp": 6
+            }
+          ]
+        },
+        {
+          "responsibilityChoiceId": "CHO_C03_RESP_LEADER",
+          "jobId": "JOB_LEADER",
+          "baseAmounts": [
+            {
+              "statId": "STAT_LEADERSHIP",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_OBSERVATION",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_EMPATHY",
+              "xp": 6
+            }
+          ]
+        },
+        {
+          "responsibilityChoiceId": "CHO_C03_RESP_ALCHEMIST",
+          "jobId": "JOB_ALCHEMIST",
+          "baseAmounts": [
+            {
+              "statId": "STAT_CRAFT",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_OBSERVATION",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_CREATIVITY",
+              "xp": 6
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "responsibilityChoiceId": "CHO_C03_RESP_BARD",
+          "jobId": "JOB_BARD",
+          "styleChoiceId": "CHO_C03_BARD_STYLE_N",
+          "styleAxis": "AXIS_SN",
+          "styleSide": "STYLE_N",
+          "resultNodeId": "N_C03_BARD_RESULT_BASE",
+          "resultStateId": "RES_C03_BARD_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C03_RESP_BARD",
+          "jobId": "JOB_BARD",
+          "styleChoiceId": "CHO_C03_BARD_STYLE_N",
+          "styleAxis": "AXIS_SN",
+          "styleSide": "STYLE_N",
+          "resultNodeId": "N_C03_BARD_RESULT_BASIC",
+          "resultStateId": "RES_C03_BARD_BASIC",
+          "statVariantId": "RES_C03_BARD_BASIC",
+          "depth": "BASIC",
+          "statIdUsed": "STAT_CREATIVITY",
+          "bonusXp": 6
+        },
+        {
+          "responsibilityChoiceId": "CHO_C03_RESP_BARD",
+          "jobId": "JOB_BARD",
+          "styleChoiceId": "CHO_C03_BARD_STYLE_S",
+          "styleAxis": "AXIS_SN",
+          "styleSide": "STYLE_S",
+          "resultNodeId": "N_C03_BARD_RESULT_BASE",
+          "resultStateId": "RES_C03_BARD_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C03_RESP_BARD",
+          "jobId": "JOB_BARD",
+          "styleChoiceId": "CHO_C03_BARD_STYLE_S",
+          "styleAxis": "AXIS_SN",
+          "styleSide": "STYLE_S",
+          "resultNodeId": "N_C03_BARD_RESULT_BASIC",
+          "resultStateId": "RES_C03_BARD_BASIC",
+          "statVariantId": "RES_C03_BARD_BASIC",
+          "depth": "BASIC",
+          "statIdUsed": "STAT_CREATIVITY",
+          "bonusXp": 6
+        },
+        {
+          "responsibilityChoiceId": "CHO_C03_RESP_MESSENGER",
+          "jobId": "JOB_MESSENGER",
+          "styleChoiceId": "CHO_C03_MESSENGER_STYLE_N",
+          "styleAxis": "AXIS_SN",
+          "styleSide": "STYLE_N",
+          "resultNodeId": "N_C03_MESSENGER_RESULT_BASE",
+          "resultStateId": "RES_C03_MESSENGER_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C03_RESP_MESSENGER",
+          "jobId": "JOB_MESSENGER",
+          "styleChoiceId": "CHO_C03_MESSENGER_STYLE_N",
+          "styleAxis": "AXIS_SN",
+          "styleSide": "STYLE_N",
+          "resultNodeId": "N_C03_MESSENGER_RESULT_BASIC",
+          "resultStateId": "RES_C03_MESSENGER_BASIC",
+          "statVariantId": "RES_C03_MESSENGER_BASIC",
+          "depth": "BASIC",
+          "statIdUsed": "STAT_KNOWLEDGE",
+          "bonusXp": 6
+        },
+        {
+          "responsibilityChoiceId": "CHO_C03_RESP_MESSENGER",
+          "jobId": "JOB_MESSENGER",
+          "styleChoiceId": "CHO_C03_MESSENGER_STYLE_S",
+          "styleAxis": "AXIS_SN",
+          "styleSide": "STYLE_S",
+          "resultNodeId": "N_C03_MESSENGER_RESULT_BASE",
+          "resultStateId": "RES_C03_MESSENGER_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C03_RESP_MESSENGER",
+          "jobId": "JOB_MESSENGER",
+          "styleChoiceId": "CHO_C03_MESSENGER_STYLE_S",
+          "styleAxis": "AXIS_SN",
+          "styleSide": "STYLE_S",
+          "resultNodeId": "N_C03_MESSENGER_RESULT_BASIC",
+          "resultStateId": "RES_C03_MESSENGER_BASIC",
+          "statVariantId": "RES_C03_MESSENGER_BASIC",
+          "depth": "BASIC",
+          "statIdUsed": "STAT_KNOWLEDGE",
+          "bonusXp": 6
+        },
+        {
+          "responsibilityChoiceId": "CHO_C03_RESP_LEADER",
+          "jobId": "JOB_LEADER",
+          "styleChoiceId": "CHO_C03_LEADER_STYLE_E",
+          "styleAxis": "AXIS_EI",
+          "styleSide": "STYLE_E",
+          "resultNodeId": "N_C03_LEADER_RESULT_BASE",
+          "resultStateId": "RES_C03_LEADER_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C03_RESP_LEADER",
+          "jobId": "JOB_LEADER",
+          "styleChoiceId": "CHO_C03_LEADER_STYLE_I",
+          "styleAxis": "AXIS_EI",
+          "styleSide": "STYLE_I",
+          "resultNodeId": "N_C03_LEADER_RESULT_BASE",
+          "resultStateId": "RES_C03_LEADER_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C03_RESP_ALCHEMIST",
+          "jobId": "JOB_ALCHEMIST",
+          "styleChoiceId": "CHO_C03_ALCHEMIST_STYLE_E",
+          "styleAxis": "AXIS_EI",
+          "styleSide": "STYLE_E",
+          "resultNodeId": "N_C03_ALCHEMIST_RESULT_BASE",
+          "resultStateId": "RES_C03_ALCHEMIST_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C03_RESP_ALCHEMIST",
+          "jobId": "JOB_ALCHEMIST",
+          "styleChoiceId": "CHO_C03_ALCHEMIST_STYLE_I",
+          "styleAxis": "AXIS_EI",
+          "styleSide": "STYLE_I",
+          "resultNodeId": "N_C03_ALCHEMIST_RESULT_BASE",
+          "resultStateId": "RES_C03_ALCHEMIST_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        }
+      ]
+    },
+    {
+      "eventId": "EV_CORE_C04",
+      "contentVersion": 1,
+      "branches": [
+        {
+          "responsibilityChoiceId": "CHO_C04_RESP_HEALER",
+          "jobId": "JOB_HEALER",
+          "baseAmounts": [
+            {
+              "statId": "STAT_EMPATHY",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_OBSERVATION",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_INTUITION",
+              "xp": 6
+            }
+          ]
+        },
+        {
+          "responsibilityChoiceId": "CHO_C04_RESP_GUARDIAN",
+          "jobId": "JOB_GUARDIAN",
+          "baseAmounts": [
+            {
+              "statId": "STAT_STAMINA",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_OBSERVATION",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_INTUITION",
+              "xp": 6
+            }
+          ]
+        },
+        {
+          "responsibilityChoiceId": "CHO_C04_RESP_TRADER",
+          "jobId": "JOB_TRADER",
+          "baseAmounts": [
+            {
+              "statId": "STAT_INTUITION",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_OBSERVATION",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_EMPATHY",
+              "xp": 6
+            }
+          ]
+        },
+        {
+          "responsibilityChoiceId": "CHO_C04_RESP_MESSENGER",
+          "jobId": "JOB_MESSENGER",
+          "baseAmounts": [
+            {
+              "statId": "STAT_KNOWLEDGE",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_OBSERVATION",
+              "xp": 6
+            },
+            {
+              "statId": "STAT_EMPATHY",
+              "xp": 6
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "responsibilityChoiceId": "CHO_C04_RESP_HEALER",
+          "jobId": "JOB_HEALER",
+          "styleChoiceId": "CHO_C04_HEALER_STYLE_E",
+          "styleAxis": "AXIS_EI",
+          "styleSide": "STYLE_E",
+          "resultNodeId": "N_C04_HEALER_RESULT_BASE",
+          "resultStateId": "RES_C04_HEALER_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C04_RESP_HEALER",
+          "jobId": "JOB_HEALER",
+          "styleChoiceId": "CHO_C04_HEALER_STYLE_E",
+          "styleAxis": "AXIS_EI",
+          "styleSide": "STYLE_E",
+          "resultNodeId": "N_C04_HEALER_RESULT_BASIC",
+          "resultStateId": "RES_C04_HEALER_BASIC",
+          "statVariantId": "RES_C04_HEALER_BASIC",
+          "depth": "BASIC",
+          "statIdUsed": "STAT_EMPATHY",
+          "bonusXp": 6
+        },
+        {
+          "responsibilityChoiceId": "CHO_C04_RESP_HEALER",
+          "jobId": "JOB_HEALER",
+          "styleChoiceId": "CHO_C04_HEALER_STYLE_I",
+          "styleAxis": "AXIS_EI",
+          "styleSide": "STYLE_I",
+          "resultNodeId": "N_C04_HEALER_RESULT_BASE",
+          "resultStateId": "RES_C04_HEALER_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C04_RESP_HEALER",
+          "jobId": "JOB_HEALER",
+          "styleChoiceId": "CHO_C04_HEALER_STYLE_I",
+          "styleAxis": "AXIS_EI",
+          "styleSide": "STYLE_I",
+          "resultNodeId": "N_C04_HEALER_RESULT_BASIC",
+          "resultStateId": "RES_C04_HEALER_BASIC",
+          "statVariantId": "RES_C04_HEALER_BASIC",
+          "depth": "BASIC",
+          "statIdUsed": "STAT_EMPATHY",
+          "bonusXp": 6
+        },
+        {
+          "responsibilityChoiceId": "CHO_C04_RESP_GUARDIAN",
+          "jobId": "JOB_GUARDIAN",
+          "styleChoiceId": "CHO_C04_GUARDIAN_STYLE_J",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_J",
+          "resultNodeId": "N_C04_GUARDIAN_RESULT_BASE",
+          "resultStateId": "RES_C04_GUARDIAN_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C04_RESP_GUARDIAN",
+          "jobId": "JOB_GUARDIAN",
+          "styleChoiceId": "CHO_C04_GUARDIAN_STYLE_P",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_P",
+          "resultNodeId": "N_C04_GUARDIAN_RESULT_BASE",
+          "resultStateId": "RES_C04_GUARDIAN_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C04_RESP_TRADER",
+          "jobId": "JOB_TRADER",
+          "styleChoiceId": "CHO_C04_TRADER_STYLE_J",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_J",
+          "resultNodeId": "N_C04_TRADER_RESULT_BASE",
+          "resultStateId": "RES_C04_TRADER_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C04_RESP_TRADER",
+          "jobId": "JOB_TRADER",
+          "styleChoiceId": "CHO_C04_TRADER_STYLE_P",
+          "styleAxis": "AXIS_JP",
+          "styleSide": "STYLE_P",
+          "resultNodeId": "N_C04_TRADER_RESULT_BASE",
+          "resultStateId": "RES_C04_TRADER_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C04_RESP_MESSENGER",
+          "jobId": "JOB_MESSENGER",
+          "styleChoiceId": "CHO_C04_MESSENGER_STYLE_N",
+          "styleAxis": "AXIS_SN",
+          "styleSide": "STYLE_N",
+          "resultNodeId": "N_C04_MESSENGER_RESULT_BASE",
+          "resultStateId": "RES_C04_MESSENGER_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        },
+        {
+          "responsibilityChoiceId": "CHO_C04_RESP_MESSENGER",
+          "jobId": "JOB_MESSENGER",
+          "styleChoiceId": "CHO_C04_MESSENGER_STYLE_S",
+          "styleAxis": "AXIS_SN",
+          "styleSide": "STYLE_S",
+          "resultNodeId": "N_C04_MESSENGER_RESULT_BASE",
+          "resultStateId": "RES_C04_MESSENGER_BASE",
+          "statVariantId": "",
+          "depth": "NONE",
+          "statIdUsed": "",
+          "bonusXp": 0
+        }
+      ]
+    }
+  ]
+}

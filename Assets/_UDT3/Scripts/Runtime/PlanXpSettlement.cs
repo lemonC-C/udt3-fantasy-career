@@ -328,7 +328,8 @@ namespace UDT3.Runtime
 
         internal static bool TryRestore(HalfMonthPlan plan, PlayerState player, StatXpOverflowPolicy policy,
             LifeXpSettlementState saved, LifeResourcePolicy resourcePolicy, int year, int budget,
-            out PlanXpSettlement session, out string reason, bool allowCompletedPlanResourceChanges = false)
+            out PlanXpSettlement session, out string reason, bool allowCompletedPlanResourceChanges = false,
+            CoreXpPlanBaseline coreXpBaseline = null)
         {
             session = null;
             reason = null;
@@ -409,12 +410,20 @@ namespace UDT3.Runtime
                 wageProjectionInputs[outcome.SlotIndex] = outcome.ConfirmedInput;
             }
 
+            // A Core reward may legally follow a fully paid plan. Its validated,
+            // exact checkpoint baseline reconciles the two ledgers; frozen life
+            // receipts and their original ExpectedStats remain authoritative.
+            if (coreXpBaseline != null && (!coreXpBaseline.IsApplicableTo(player, saved) || saved.NextSlotIndex != inputs.Length))
+                return RestoreFail("External Core XP baseline does not match this completed plan.", out reason);
+            bool ReadCheckpointStat(string id, out int value, out int xp) => coreXpBaseline != null
+                ? coreXpBaseline.TryGetExpectedStat(id, out value, out xp)
+                : player.TryGetStatProgress(id, out value, out xp);
             var expected = new Dictionary<string, StatGrowthProgress>(StringComparer.Ordinal);
             foreach (LifeXpStatState stat in saved.ExpectedStats)
             {
                 if (stat == null || !ValidId(stat.StatId) || !touched.Contains(stat.StatId) ||
                     expected.ContainsKey(stat.StatId) ||
-                    !player.TryGetStatProgress(stat.StatId, out int value, out int xp) ||
+                    !ReadCheckpointStat(stat.StatId, out int value, out int xp) ||
                     value != stat.Value || xp != stat.Xp || !ValidProgress(stat.Value, stat.Xp, player.GrowthProfile))
                     return RestoreFail("Saved touched stat differs from the player or is invalid.", out reason);
                 expected.Add(stat.StatId, new StatGrowthProgress(stat.Value, stat.Xp));
