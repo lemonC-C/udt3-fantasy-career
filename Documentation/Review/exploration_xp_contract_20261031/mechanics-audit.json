@@ -1,0 +1,539 @@
+{
+  "status": "SOURCE_AUDIT_AND_ARITHMETIC_COMPLETE",
+  "scope": "Read-only production source review, deterministic arithmetic, and review of the separately executed owned in-memory API probe. This generator does not execute Unity or access Owner saves. No physical UI/natural playthrough, approval of new XP amounts, or production mutation.",
+  "stat_display_names": {
+    "STAT_STAMINA": "체력",
+    "STAT_OBSERVATION": "관찰",
+    "STAT_INTUITION": "예측"
+  },
+  "current_rule": {
+    "activity_id": "ACT_EXPLORE_WEST_PASTURE",
+    "manual_default": true,
+    "manual_schema": 4,
+    "total_hours": [
+      72,
+      96
+    ],
+    "source_of_hours": "Actual calendar days assigned to one activity slot: 3 or 4 days times24.",
+    "xp_formula": "min(24, floor(24*elapsedHours/totalHours+1e-9))",
+    "full_slot_xp": 24,
+    "legacy_and_current_full_vector": {
+      "STAT_STAMINA": 4,
+      "STAT_OBSERVATION": 12,
+      "STAT_INTUITION": 8
+    },
+    "resource_settlement": {
+      "energy_cost": 38,
+      "fatigue_delta": 12,
+      "gold_delta": 0
+    },
+    "resource_proration": false,
+    "partial_vector": "Largest-remainder allocation proportional to frozen4/12/8, with original grant order breaking ties.",
+    "later_wage_projection": "Retains original confirmed24XP projection; partial actual XP does not lower a later promised wage."
+  },
+  "time_sources": [
+    {
+      "command": "Successful cardinal move or map exit crossing",
+      "hours": "24/(60+0.9*(frozenExecutionMean-10))",
+      "margin": "-0.1",
+      "move_count": "+1",
+      "xp_effect": "Included in elapsed-time XP, including revisits."
+    },
+    {
+      "command": "Encounter draw before moving",
+      "hours": 0,
+      "margin": 0,
+      "move_count": 0,
+      "xp_effect": "Encounter alone has no immediate XP."
+    },
+    {
+      "command": "Camp with at least6h remaining",
+      "hours": 6,
+      "margin": "Refill to maximum even if already full",
+      "camp_count": "+1",
+      "xp_effect": "Included exactly like walking time."
+    },
+    {
+      "command": "Camp with less than6h remaining",
+      "hours": "All remaining hours",
+      "margin": "No refill performed by this branch",
+      "camp_count": 0,
+      "xp_effect": "Forces finished/full24XP without incrementing campCount."
+    },
+    {
+      "command": "Move when less than one step remains",
+      "hours": "All remaining hours",
+      "move_count": 0,
+      "xp_effect": "Forces finished/full24XP without completing the move."
+    },
+    {
+      "command": "Combat entry, including zero-rounded-composure faint",
+      "hours": 1,
+      "xp_effect": "Included in elapsed-time XP."
+    },
+    {
+      "command": "Ordinary combat turn/decision/completion",
+      "hours": 0,
+      "xp_effect": "No turn-based or outcome XP."
+    },
+    {
+      "command": "Escape attempt before or during combat",
+      "hours": 0.25,
+      "xp_effect": "Included in elapsed-time XP; failed pre-combat escape also enters combat for1h."
+    },
+    {
+      "command": "Manual return confirmation or victory/retreat/faint completion",
+      "hours": 0,
+      "xp_effect": "No separate XP; return/faint keeps elapsed hours, while normal time exhaustion fills the total."
+    },
+    {
+      "command": "Wait in place, read popup, open map/items/menu, real elapsed time",
+      "hours": 0,
+      "xp_effect": "Manual exploration does not award XP for wall-clock idle time."
+    }
+  ],
+  "standstill_camp_cases": [
+    {
+      "total_hours": 72,
+      "moves": 0,
+      "camp_count": 12,
+      "elapsed_hours": 72,
+      "encounters": 0,
+      "discoveries": 0,
+      "xp": 24,
+      "vector": {
+        "STAT_STAMINA": 4,
+        "STAT_OBSERVATION": 12,
+        "STAT_INTUITION": 8
+      },
+      "proof": "Camp has no missing-margin requirement, no move/encounter draw, and count12/16 is inside the saved cap16."
+    },
+    {
+      "total_hours": 96,
+      "moves": 0,
+      "camp_count": 16,
+      "elapsed_hours": 96,
+      "encounters": 0,
+      "discoveries": 0,
+      "xp": 24,
+      "vector": {
+        "STAT_STAMINA": 4,
+        "STAT_OBSERVATION": 12,
+        "STAT_INTUITION": 8
+      },
+      "proof": "Camp has no missing-margin requirement, no move/encounter draw, and count12/16 is inside the saved cap16."
+    }
+  ],
+  "partial_time_examples": [
+    {
+      "total_hours": 72,
+      "elapsed_hours": 0,
+      "xp": 0,
+      "vector": {
+        "STAT_STAMINA": 0,
+        "STAT_OBSERVATION": 0,
+        "STAT_INTUITION": 0
+      }
+    },
+    {
+      "total_hours": 72,
+      "elapsed_hours": 1,
+      "xp": 0,
+      "vector": {
+        "STAT_STAMINA": 0,
+        "STAT_OBSERVATION": 0,
+        "STAT_INTUITION": 0
+      }
+    },
+    {
+      "total_hours": 72,
+      "elapsed_hours": 6,
+      "xp": 2,
+      "vector": {
+        "STAT_STAMINA": 0,
+        "STAT_OBSERVATION": 1,
+        "STAT_INTUITION": 1
+      }
+    },
+    {
+      "total_hours": 72,
+      "elapsed_hours": 12,
+      "xp": 4,
+      "vector": {
+        "STAT_STAMINA": 1,
+        "STAT_OBSERVATION": 2,
+        "STAT_INTUITION": 1
+      }
+    },
+    {
+      "total_hours": 72,
+      "elapsed_hours": 24,
+      "xp": 8,
+      "vector": {
+        "STAT_STAMINA": 1,
+        "STAT_OBSERVATION": 4,
+        "STAT_INTUITION": 3
+      }
+    },
+    {
+      "total_hours": 72,
+      "elapsed_hours": 36,
+      "xp": 12,
+      "vector": {
+        "STAT_STAMINA": 2,
+        "STAT_OBSERVATION": 6,
+        "STAT_INTUITION": 4
+      }
+    },
+    {
+      "total_hours": 72,
+      "elapsed_hours": 48,
+      "xp": 16,
+      "vector": {
+        "STAT_STAMINA": 3,
+        "STAT_OBSERVATION": 8,
+        "STAT_INTUITION": 5
+      }
+    },
+    {
+      "total_hours": 72,
+      "elapsed_hours": 60,
+      "xp": 20,
+      "vector": {
+        "STAT_STAMINA": 3,
+        "STAT_OBSERVATION": 10,
+        "STAT_INTUITION": 7
+      }
+    },
+    {
+      "total_hours": 72,
+      "elapsed_hours": 72,
+      "xp": 24,
+      "vector": {
+        "STAT_STAMINA": 4,
+        "STAT_OBSERVATION": 12,
+        "STAT_INTUITION": 8
+      }
+    },
+    {
+      "total_hours": 96,
+      "elapsed_hours": 0,
+      "xp": 0,
+      "vector": {
+        "STAT_STAMINA": 0,
+        "STAT_OBSERVATION": 0,
+        "STAT_INTUITION": 0
+      }
+    },
+    {
+      "total_hours": 96,
+      "elapsed_hours": 1,
+      "xp": 0,
+      "vector": {
+        "STAT_STAMINA": 0,
+        "STAT_OBSERVATION": 0,
+        "STAT_INTUITION": 0
+      }
+    },
+    {
+      "total_hours": 96,
+      "elapsed_hours": 6,
+      "xp": 1,
+      "vector": {
+        "STAT_STAMINA": 0,
+        "STAT_OBSERVATION": 1,
+        "STAT_INTUITION": 0
+      }
+    },
+    {
+      "total_hours": 96,
+      "elapsed_hours": 12,
+      "xp": 3,
+      "vector": {
+        "STAT_STAMINA": 1,
+        "STAT_OBSERVATION": 1,
+        "STAT_INTUITION": 1
+      }
+    },
+    {
+      "total_hours": 96,
+      "elapsed_hours": 24,
+      "xp": 6,
+      "vector": {
+        "STAT_STAMINA": 1,
+        "STAT_OBSERVATION": 3,
+        "STAT_INTUITION": 2
+      }
+    },
+    {
+      "total_hours": 96,
+      "elapsed_hours": 36,
+      "xp": 9,
+      "vector": {
+        "STAT_STAMINA": 2,
+        "STAT_OBSERVATION": 4,
+        "STAT_INTUITION": 3
+      }
+    },
+    {
+      "total_hours": 96,
+      "elapsed_hours": 48,
+      "xp": 12,
+      "vector": {
+        "STAT_STAMINA": 2,
+        "STAT_OBSERVATION": 6,
+        "STAT_INTUITION": 4
+      }
+    },
+    {
+      "total_hours": 96,
+      "elapsed_hours": 60,
+      "xp": 15,
+      "vector": {
+        "STAT_STAMINA": 3,
+        "STAT_OBSERVATION": 7,
+        "STAT_INTUITION": 5
+      }
+    },
+    {
+      "total_hours": 96,
+      "elapsed_hours": 72,
+      "xp": 18,
+      "vector": {
+        "STAT_STAMINA": 3,
+        "STAT_OBSERVATION": 9,
+        "STAT_INTUITION": 6
+      }
+    }
+  ],
+  "speed_examples": [
+    {
+      "frozen_execution_mean": 10,
+      "tiles_per_day": 60.0,
+      "hours_per_successful_move": 0.4,
+      "encounter_probability_per_attempt": 0.021276595744680854,
+      "base_discovery_probability_per_eligible_new_cell_at_insight10": 0.03260869565217392
+    },
+    {
+      "frozen_execution_mean": 40,
+      "tiles_per_day": 87.0,
+      "hours_per_successful_move": 0.27586206896551724,
+      "encounter_probability_per_attempt": 0.01477104874446086,
+      "base_discovery_probability_per_eligible_new_cell_at_insight10": 0.022488755622188907
+    },
+    {
+      "frozen_execution_mean": 100,
+      "tiles_per_day": 141.0,
+      "hours_per_successful_move": 0.1702127659574468,
+      "encounter_probability_per_attempt": 0.00916590284142988,
+      "base_discovery_probability_per_eligible_new_cell_at_insight10": 0.01387604070305273
+    }
+  ],
+  "outcomes": {
+    "discoveries": "Immediate inventory receipt, quantity1 per unique-cell discovery. No extra XP or Gold.",
+    "perfect_resolve_resolve_endure": "Continue outing with composure loss reflected in margin. No extra XP/Gold/material grant.",
+    "retreat_or_escape": "Continue outing with remaining margin. No separate XP penalty or bonus.",
+    "faint": "Finish at current elapsed time and keep acquired materials. Same partial-XP formula and full frozen energy/fatigue charge. Recovery dialogue grants innkeeper affinity1 once; no XP grant or global fatigue clearing in that recovery path.",
+    "early_return": "Only through village/its boundary in manual UI. No additional travel hour on confirmation; partial XP and acquired materials retained. Entire activity slot is settled."
+  },
+  "loops_and_discoveries": {
+    "revisit": "Successful repeat moves/map crossings increase movedTiles and elapsed hours, hence XP, until the slot cap.",
+    "one_time_materials": "Only firstVisit cells draw material drops; surveyedCells persists across fields in the outing. A failed first draw is not retried on revisiting.",
+    "pickup_key": "map:<runId>:<halfMonth>:<slot>:<field:x:y>",
+    "initial_spawn": "Already surveyed, so it is not a new discovery step.",
+    "new_outing": "The map survey resets for a new slot; the occurrence key contains the new half/slot, so repeat collection in another outing is an intended new occurrence.",
+    "material_probability": "min(1, tileHours/(18.4/1.5)*clamp(1+0.04*(insight-10),1,4.6))",
+    "quest_priority": "Conditional on a discovery:60% chooses among currently missing available-quest materials, weighted by deficit; remaining selection uses the map pool."
+  },
+  "persistent_evidence": {
+    "available": [
+      "elapsedHours,totalHours",
+      "movedTiles",
+      "campCount",
+      "encounters",
+      "frozen execution/insight/connection and combat bases",
+      "current margin and RNG state",
+      "current field and tile",
+      "unique surveyedCells",
+      "cell pickup receipts joined to TrustQuest inventory receipts",
+      "current/last combat definition, decisions, outcome and escaped flag"
+    ],
+    "partially_derivable": [
+      "Nominal walking hours=movedTiles*24/TilesPerDay under this frozen schema.",
+      "New-cell successful moves=surveyedCells.Count-1; revisit count=movedTiles-(surveyedCells.Count-1)."
+    ],
+    "not_recoverable_exactly": [
+      "Total rest hours including final truncated camp",
+      "Cumulative combat entries and combat/escape hours",
+      "Cumulative successful/failed escape attempts",
+      "Win/retreat history of overwritten earlier encounters",
+      "Ordered movement path or map-crossing count",
+      "Stable finish-reason enum"
+    ],
+    "important_limit": "elapsedHours-campCount*6 is not actual contribution time. Current map and combat counters are structurally validated, not a complete replay of every movement/RNG draw."
+  },
+  "save_boundary": {
+    "normal_call_path": "FinishExplorationActivity → TryResolveExplorationSlot(nextSlot,state.AwardedXp) → ApplySlotXp → capture life → MarkSettled → recovery or results → one checkpoint.",
+    "double_award_guards": "Exact next slot and same run/half/slot; finished-not-settled; one outcome per slot with same-XP idempotence; ordered life receipts; material occurrence uniqueness; recovery affinity occurrence uniqueness.",
+    "restoration_arithmetic": "Outcome retains original confirmed24XP input and actual0..24; actual grants must equal frozen largest-remainder scaling; ordinary growth/receipt/resource arithmetic remains validated.",
+    "evidence_gap": "No restore cross-check currently ties outcome.awardedXp to ExplorationProgress.AwardedXp. The normal runtime caller supplies it, but historical outcomes do not retain an independent contribution/time proof; the next outing overwrites ExplorationProgress.",
+    "claim_limit": "Source finding plus separately executed owned in-memory API evidence. The normal production UI supplies state.AwardedXp. Synthetic quote checks only establish the need for a future policy/source cross-check; physical UI input and natural playthrough were not tested."
+  },
+  "new_contract_requirements_not_approved_tuning": [
+    "Choose what counts as contribution before choosing new XP amounts; unique exploration, repeat travel, combat and rest should be explicit categories.",
+    "Freeze XP policy id/version/hash and maximum/promised vector at Begin, independently of later live edits.",
+    "For the proposed movement-only policy, reuse movedTiles, frozen execution mean andH under a pinned manual speed rule. No new rest/combat/hour buckets are needed. Separate buckets would be needed only if a later policy explicitly rewards those categories.",
+    "If battle outcomes are rewarded, retain per-encounter occurrence, replay/result evidence and paid-component receipts; encounterCount alone is insufficient.",
+    "For new policy1 outcomes, persist slot-specific contribution evidence and XP breakdown, validate against the current outing before settlement, then retain it after the outing state is replaced. Existing policy0 completed outcomes keep their original ledger validation; do not invent missing historical causes.",
+    "Keep previously paid outcomes unchanged and let old in-progress outings finish under their original time24 rule rather than invent missing past contribution.",
+    "Keep original promised wage/resource projections frozen; early-return/faint XP and full energy/fatigue charging need a separately stated policy.",
+    "Any revised total must reconcile the current three hardcoded24 checks in AwardedXp, TryResolveExplorationSlot and Outcome.Matches/Scale, plus strict old/new save envelopes."
+  ],
+  "sources": [
+    "State/ExplorationProgressState.cs:17-28,68-71,77-110,187-248",
+    "State/ExplorationMapState.cs:24-80",
+    "Runtime/ManualExplorationSession.cs:48-175",
+    "Runtime/ExplorationSlotSession.cs:44-55,116-368",
+    "Runtime/ExplorationMaterialDrops.cs:22,50-101",
+    "Debug/HalfMonthPlanPlayTest.TrustQuests.cs:417-518",
+    "Debug/HalfMonthPlanPlayTest.ManualExploration.cs:96-116",
+    "Debug/HalfMonthPlanPlayTest.ExplorationHud.cs:34-53",
+    "Runtime/PlanXpSettlement.cs:201-219",
+    "State/ExplorationXpOutcomeState.cs:25-55",
+    "Runtime/ExplorationXpOutcomeSaveEnvelope.cs:11-65",
+    "Resources/Growth/ProgressionCurriculumV17.json:ACT_EXPLORE_WEST_PASTURE",
+    "Data/System/LifeResources_Prototype.asset:EXPLORE"
+  ],
+  "unapproved_movement_candidate": {
+    "status": "REVIEW_CANDIDATE_ONLY_NO_PRODUCTION_APPROVAL",
+    "scope": "New manual-map outings only; automatic schema3 remains old time-based policy0.",
+    "formula": "capacity=floor(H*(510+3*S)/240); awarded=min(24,floor(24*MovedTiles/capacity)); S=integer sum of the three frozen execution stats=round(3*frozenExecutionMean).",
+    "normalization": "Counts completed successful moves against the maximum whole tiles achievable in the slot. Walking revisits/map transitions count. Camping/combat/escape/tail padding do not add moves or direct XP.",
+    "integer_contract": "For new manual policy, require frozenExecutionMean*3 to match an integerS in30..300 within explicit floating tolerance; capacity is then computed by integer arithmetic.",
+    "reason_for_capacity": "The exact-time floor variant can produce23XP for a full uninterrupted outing due solely to an unwalkable fractional last tile; capacity normalization removes that discretization penalty.",
+    "boundary_example": {
+      "H": 72,
+      "sum_execution_stats": 75,
+      "execution_mean": 25,
+      "tiles_per_day": 73.5,
+      "capacity": 220,
+      "moves": 220,
+      "walking_hours": 71.83673469387755,
+      "remaining_tail_hours": 0.1632653061224545,
+      "rejected_exact_time_variant_xp": 23,
+      "capacity_variant_xp": 24
+    },
+    "minimum_additional_state": "Independent XP policy marker0/1, not a map schema bump; existing MovedTiles/frozen execution/H are sufficient for live calculations.",
+    "minimum_outcome_evidence": "Version/hash identifying manual movement policy, movedTiles, frozenExecutionMean,totalHours; existing slot/context, awardedXp and original confirmed input remain. A stable policy ID/version can imply the manual speed formula; no movement route, win list or new hour buckets are required.",
+    "latest_source_binding": "For new policy1 outcomes, before settlement compare outcome policy/M/E/H/Xp to this run/half/slot ExplorationProgress and validate nominal moved hours<=elapsed<=H. Retain sufficient causes so historical policy1 outcomes can be rederived after Progress is overwritten. Existing completed policy0 outcomes retain original ledger validation, without adding or inferring missing contribution causes.",
+    "migration": "Old paid outcomes stay unchanged. Old in-progress manual schema4 with policy0 finishes under time24. Only new manual outings obtain policy1; no historical contribution is inferred.",
+    "unchanged": "Max24,4/12/8 vector, largest-remainder scaling, original wage projections, loot, ordinary/mandatory combat XP0 and existing resource costs. No curriculum/profile hash change is required by the outcome-policy formula alone."
+  },
+  "reviewed_actual_api_probe": {
+    "source_file": "D:\\unity\\project\\UDT3\\Review\\exploration_xp_contract_20261031\\actual-api-probe.json",
+    "status": "PASS",
+    "checks": 19814,
+    "route_count": 22,
+    "production_changed": false,
+    "owner_save_access": false,
+    "physical_ui_input_executed": false,
+    "host_combat_unlock_modeled": false,
+    "scope": "Actual ManualExplorationSession/ExplorationSlotSession/ExplorationProgressState and HalfMonthXpProgression APIs over fresh, registered, owned in-memory fixtures. Native UI button/coroutine was source-reviewed, not clicked. No Owner saves accessed.",
+    "host_gate_limit": "Fresh domain fixture has no RunCombatState. ExplorationSlotSession.Begin permits that domain state; the full game host independently requires Full-alpha exploration policy plus completed mandatory combat. This test does not claim exploration is available before C01 combat in natural play.",
+    "early_return_and_faint_routes": [
+      {
+        "name": "early-return-10-72",
+        "lastOutcome": "Pending",
+        "scope": "Owned deterministic one-field domain sequence. Synthetic initial stats; actual movement/encounter/combat/rest APIs. No physical UI or natural-player probability claim.",
+        "totalHours": 72,
+        "moved": 42,
+        "elapsed": 16.800000000000004,
+        "currentXp": 5,
+        "activeXp": 5,
+        "settledXp": 5,
+        "valid": true,
+        "roundTrip": true,
+        "lifeRestored": true
+      },
+      {
+        "name": "faint-wrong-axis-10-72",
+        "lastOutcome": "Faint",
+        "scope": "Owned deterministic one-field domain sequence. Synthetic initial stats; actual movement/encounter/combat/rest APIs. No physical UI or natural-player probability claim.",
+        "totalHours": 72,
+        "moved": 45,
+        "elapsed": 19.0,
+        "currentXp": 6,
+        "activeXp": 6,
+        "settledXp": 6,
+        "valid": true,
+        "roundTrip": true,
+        "lifeRestored": true
+      },
+      {
+        "name": "early-return-10-96",
+        "lastOutcome": "Pending",
+        "scope": "Owned deterministic one-field domain sequence. Synthetic initial stats; actual movement/encounter/combat/rest APIs. No physical UI or natural-player probability claim.",
+        "totalHours": 96,
+        "moved": 42,
+        "elapsed": 16.800000000000004,
+        "currentXp": 4,
+        "activeXp": 4,
+        "settledXp": 4,
+        "valid": true,
+        "roundTrip": true,
+        "lifeRestored": true
+      },
+      {
+        "name": "faint-wrong-axis-10-96",
+        "lastOutcome": "Faint",
+        "scope": "Owned deterministic one-field domain sequence. Synthetic initial stats; actual movement/encounter/combat/rest APIs. No physical UI or natural-player probability claim.",
+        "totalHours": 96,
+        "moved": 45,
+        "elapsed": 19.0,
+        "currentXp": 4,
+        "activeXp": 4,
+        "settledXp": 4,
+        "valid": true,
+        "roundTrip": true,
+        "lifeRestored": true
+      }
+    ],
+    "settlement_crosschecks": [
+      {
+        "stateDerivedXp": 24,
+        "quotedXp": 0,
+        "paidXp": 0,
+        "actualApiQuoteAccepted": true,
+        "settled": true,
+        "serialized": true,
+        "deserialized": true,
+        "upgraded": true,
+        "lifeRestored": true
+      },
+      {
+        "stateDerivedXp": 24,
+        "quotedXp": 12,
+        "paidXp": 12,
+        "actualApiQuoteAccepted": true,
+        "settled": true,
+        "serialized": true,
+        "deserialized": true,
+        "upgraded": true,
+        "lifeRestored": true
+      },
+      {
+        "stateDerivedXp": 24,
+        "quotedXp": 24,
+        "paidXp": 24,
+        "actualApiQuoteAccepted": true,
+        "settled": true,
+        "serialized": true,
+        "deserialized": true,
+        "upgraded": true,
+        "lifeRestored": true
+      }
+    ],
+    "interpretation": "Owned synthetic public-domain API fixtures accepted quotes0/12/24 while source state derived24 and retained arithmetic-valid settlement/serialize/restore. The normal production UI supplies state.AwardedXp; this is evidence only for a future minimal policy/source cross-check, not a physical UI or natural-play result.",
+    "future_minimum_crosscheck": "For new policy1, bind the latest outcome to exact run/half/slot Progress and frozen policy/M/E/H/XP before settlement and at both save boundaries; retain sufficient inputs to rederive historical policy1 outcomes. Preserve existing completed policy0 ledger rules without requiring missing contribution inputs retroactively."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "status": "REVIEW_NOT_APPROVED_NOT_APPLIED",
+  "date": "2026-10-31",
+  "sourceSaveVersion": 25,
+  "candidateName": "A1 successful whole-step capacity",
+  "appliesTo": "New manual-map outings only after a future approval and implementation",
+  "formula": {
+    "executionSum": "S = frozen sum of the three Execution stats, integer30..300",
+    "tilesPerDay": "T=(510+3*S)/10",
+    "capacity": "floor(H*(510+3*S)/240)",
+    "xp": "min(24,floor(24*MovedTiles/capacity))",
+    "totalHours": [
+      72,
+      96
+    ],
+    "integerArithmetic": true,
+    "cap": 24,
+    "quantization": "Integer achievable whole-step capacity, not exactly floor(24*walkingHours/H)"
+  },
+  "allocation": [
+    {
+      "statId": "STAT_STAMINA",
+      "xp": 4
+    },
+    {
+      "statId": "STAT_OBSERVATION",
+      "xp": 12
+    },
+    {
+      "statId": "STAT_INTUITION",
+      "xp": 8
+    }
+  ],
+  "partialAllocation": "Existing largest-remainder proportional allocation, conserving total XP",
+  "counted": [
+    "Successful outdoor movement, including revisits, pathfinding, return and map transitions"
+  ],
+  "notDirectXp": [
+    "Rest",
+    "Encounter and combat entry time",
+    "Escape time",
+    "Blocked movement",
+    "Terminal clock padding"
+  ],
+  "materials": "Existing first-visit material/quest inventory and occurrence receipts unchanged; no new kill/drop XP or Gold",
+  "resources": {
+    "energy": 38,
+    "fatigue": 12,
+    "earlyReturnOrFaint": "Full committed resource cost; keep earned movement XP and secured materials"
+  },
+  "limits": [
+    "Active patrol still earns XP and incurs real cost/risk; this does not eliminate all intentional repetition",
+    "Maximum24 XP per slot exceeds training16, while XP/energy is lower; no universal dominance claim",
+    "Synthetic fixture stats and a pinned RunSeed0 are not a player-average forecast",
+    "No physical UI play or full host unlock test in this audit; no new build or public deployment"
+  ],
+  "migrationProposal": {
+    "saveVersionCandidate": 26,
+    "mapSchemaRemains": 4,
+    "oldPolicy": 0,
+    "newPolicy": 1,
+    "legacyActiveAndSettled": "Keep the old time-based result for all existing active/settled outings, including automatic schema3",
+    "receiptInputs": [
+      "policy identity/version/hash",
+      "movedTiles",
+      "frozen execution",
+      "totalHours",
+      "awardedXp",
+      "existing run/half/slot"
+    ],
+    "crosscheck": "For new policy1 records, bind latest Progress to matching Outcome at settlement and both save boundaries; rederive historical policy1 outcomes from frozen causes. Old policy0 completed outcomes retain existing ledger validation and are never required to invent missing causes.",
+    "coreContract": "Retain feature introduction25 and existing positive Core receipts. Accept25..Current where appropriate; do not shift feature thresholds to26"
+  },
+  "nextSteps": [
+    "Approve or revise XP policy",
+    "Implement policy and backward-compatible saved reward causes",
+    "Verify legacy/current saves, atomic settlement and actual result UI",
+    "Then review C05-C18 XP and long-term growth/economy"
+  ],
+  "productionChanged": false,
+  "publicDemoUpdated": false,
+  "seasonalEventsHold": true,
+  "evidence": {
+    "actual-api-probe.json": "453b74799b2486277d692850f6b5453069e028499d85f0ad9d141562bae1390a",
+    "independent_comparison.json": "1e8a6891b19e9ff28fcd159b34c56cb6e9f8ca100b5da978eb527807cab87223"
+  }
+}

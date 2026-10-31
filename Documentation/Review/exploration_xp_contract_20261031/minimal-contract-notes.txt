@@ -1,0 +1,64 @@
+탐방 XP 계약 검토 — 2026-10-31
+범위: 실제 소스 읽기, 정적 산술, 별도로 실행된 격리 메모리 API 검수 결과 읽기. 이 보고서 작성 과정에서는 Unity 실행·Owner 저장 읽기·생산 수치/코드/원고 변경 없음. 물리 UI 입력이나 자연 플레이 검수는 아니다. 새 공식은 아직 승인 전 후보다.
+
+현재 동작
+- 한 슬롯은 실제 달력 배정에 따라72시간(3일) 또는96시간(4일)이다. 최대 XP는 양쪽 모두24다.
+- 현재 지급식은 min(24,floor(24*elapsedHours/totalHours+1e-9)). 체력4·관찰12·예측8을 원래 비율대로 나누며 일부 XP는 최대나머지 방식으로 배분한다. STAT_INTUITION의 실제 UI 표기도 ‘예측’이다.
+- 6시간 휴식은 여유가 가득 차도 가능하다. 이동·조우 없이12회/16회 휴식하면 정상 명령만으로24XP다.
+- 발견/승리/도망의 별도 XP·Gold는 없다. 전투 진입1시간, 도주 시도0.25시간이 elapsed에 들어가 간접적으로 현재 XP를 늘린다. 일반 전투 턴에는 시간이 추가되지 않는다.
+- 왕복과 맵 경계 반복도 유효한 이동이면 이동 수와 시간을 늘린다. 첫 방문 셀만 물품을 추첨하고 실패한 첫 추첨도 재방문해서 다시 뽑지 않는다. 따라서 반복 이동은 XP가 되지만 같은 셀 물품 재획득은 안 된다.
+- 조기 귀환/기절은 현재까지의 시간 XP와 확보 물품을 보관한다. 기력38·피로+12는 원래 확정한 활동 비용 그대로 정산한다. 기절 뒤 마르다 회복 대화의 친밀도+1은 별도 발생 ID로1회 처리하며 XP 보상이 아니다.
+- 이동 한 칸보다 남은 시간이 짧거나, 휴식6시간보다 남은 시간이 짧으면 남은 시간을 채우고 끝낸다. 후자는 campCount를 올리지 않는다. 따라서 elapsed-campCount*6은 실이동 시간이 아니다.
+
+현재 저장 근거와 한계
+MovedTiles, frozen execution/insight/connection, H, elapsed, campCount, encounterCount, 여유와 RNG, 현재 위치, 고유 surveyedCells, 셀별 물품 영수증이 있다. 물품은 공유 재료 영수증과 연결되고 현재/마지막 전투는 결정 목록으로 재현된다.
+전체 경로나 과거 전투의 승리/도주 이력, 누적 도주 시도/전투 시간은 없다. 다음 조우는 직전 전투 정의/결정을 덮어쓴다. 다음 탐방은 직전 ExplorationProgress를 덮어쓴다.
+정상 실행은 Progress.AwardedXp를 Outcome에 전달한다. 그러나 현재 저장 복구는 Outcome의 actual XP가 원래24XP 입력을 올바르게 비례 배분했는지 검사하며, Progress의 실제 시간식 XP와 교차 대조하지 않는다.
+별도 actual-api-probe.json의 최신 결과는 PASS·19,814개 검사·22경로이며 생산 변경·Owner 저장 접근·물리 UI 입력은 모두 없다. 실제 이동 API로42칸을 걷고 중도 귀환한 경로는 H72/H96에서 각각5/4XP, 잘못된 축의 전투 선택을 거쳐45칸에서 실제 Faint가 된 경로는 각각6/4XP이며, 네 경로 모두 정산·직렬화 왕복·생활 복구에 성공했다. 합성 초기 능력치와 고정 명령의 격리 메모리 검수이므로 자연 플레이 확률이나 물리 UI 검수가 아니다.
+공개 도메인 API를 직접 호출한 별도 fixture에서는 source state가24XP여도 합성 quote0/12/24를 각각 받아 실제0/12/24를 정산하고 serialize/deserialize/life restore에 성공했다. 정상 UI가 이런 quote를 생성한다는 뜻은 아니다. 이 결과는 미래 정책에서 최신 Progress와 Outcome의 정책·기여 근거·XP를 최소한으로 교차 확인해야 한다는 근거로만 사용한다. 실제 호스트의 필수 전투 해금 경계도 이 fixture에서 자연 플레이로 검수한 것이 아니다.
+
+Root 추천 후보 — 아직 미승인
+대상은 새로 시작하는 수동 탐방만. 자동 schema3는 기존 time24 정책0을 유지한다.
+S=실행에 속한3능력치의 진입 당시 정수 합, E=S/3. 수동 속도 T=(510+3*S)/10이다.
+capacity=floor(H*(510+3*S)/240)
+XP=min(24,floor(24*MovedTiles/capacity))
+이동은 재방문/맵 경계 이동도 인정한다. 휴식·전투·도주·남은시간 패딩은 이동 수를 늘리지 않아 직접 XP0이다. 발견 물품은 기존 방식 그대로다.
+
+정확한 시간 비율 대신 capacity를 쓰는 이유
+S75(E25), H72에서 T73.5이므로 이론적으로220.5칸이지만 실제 완성 가능한 것은220칸이다. 실제 걷기71.83673469시간, 종료 패딩0.16326531시간이다.
+floor(24*walkingHours/H)는23이지만 capacity220으로 정규화하면220칸을 걷고24다. 이 차이는 휴식이나 게으름이 아니라 한 칸 단위 시간의 불연속에서 나온다.
+capacity 방식은 ‘완성 가능한 최대 이동 수 대비 기여’다. 정확한 실이동 시간 비율과 같은 공식이라고 설명하면 안 된다. 패딩 자체가 XP를 주는 것은 아니다.
+초기 E=I=C10의 무전투 산술 예에서는72h에1회 휴식+165이동으로22XP,96h에2회 휴식+210이동으로21XP다. 확률 검수나 실제 플레이 재현은 아니다.
+
+가장 작은 저장 계약
+1) Map schema4를 올리는 대신 별도 xpPolicyVersion을 둔다. 기존0=time24, 신규1=수동 이동 capacity 정책. 정책 버전/고정 hash는 속도식·정수합 복원 허용 오차·capacity·cap24·절삭을 함께 특정한다.
+2) 현재 Progress의 movedTiles, execution, totalHours를 재사용한다. 새 휴식/전투 시간 버킷, 경로, 승리 횟수는 이 후보에서 필요하지 않다. 정책1의 E*3은 정수 S30..300에 일치하는지 명시적 오차로 검증한다.
+3) 신규 policy1 Outcome에 정책 식별/버전(hash) + movedTiles + frozen execution + totalHours를 동결한다. 현재 원장의 slotIndex, awardedXp, 원래 confirmedInput은 유지한다. 정책ID가 manual을 특정하면 별도의 manual bool도 필요 없다.
+4) 신규 policy1의 최신 정산과 저장 경계에서 동일 run/half/slot의 Progress와 Outcome 정책/M/E/H/XP를 대조한다. 명목 이동 시간 M*24/T <= elapsed <=H도 확인한다. 이후 과거 슬롯이 된 policy1 기록은 동결한 원인 값으로 재계산하므로 직전 Progress가 다음 탐방으로 바뀌어도 검증할 수 있다.
+5) 기존 policy0 완료분은 원래 지급값과 기존 원장 검증을 그대로 보존하며, 없는 M/E/H 기여 근거를 소급 요구하지 않는다. 진행 중인 구 schema4/policy0도 기존 time24로 끝낸다. 빠진 과거 이동 기여를 추정해 새 정책으로 바꾸지 않는다.
+6) cap24와 원래4/12/8벡터가 유지되므로 Growth curriculum/profile hash를 바꿀 필요는 없다. 별도 탐방 보상 정책만 버전으로 나눈다. 후속 임금의 원래24XP 투영은 기존 계약대로 보존한다.
+
+Save26 전환 시 빠뜨리기 쉬운 항목 — 이 문서는 변경 목록이며 실제 수정하지 않음
+A. 바꿀 곳
+- State/RunState.cs:11 CurrentSaveVersion25→26.
+- State/RunState.cs:376 뒤에 Save25→CurrentSaveVersion 업그레이드 경로 추가. 현재25는 Current 비교에 기대고 있어 상수를26으로만 바꾸면25가 미지원 경로로 떨어진다.
+- Runtime/CoreXpRewardService.cs:29 Enable의 SaveVersion!=25, :190 Validate의 SaveVersion!=25를 기능 최소25..Current 범위로 변경.
+- Runtime/CoreXpSaveEnvelope.cs:18 raw guard SaveVersion!=25를25..Current 범위로 변경.
+- 신규 탐방 정책의 state/Outcome/raw envelope 검사와 마이그레이션 계약. 구 버전은 새 유의미 payload를 주장할 수 없고 새 버전은 필요한 정책/근거 필드가 빠지면 거절해야 한다.
+- 현재 탐방 Outcome.Matches와 TryResolveExplorationSlot의24 제한은 이번 cap24 후보에서는 유지 가능하다. AwardedXp 계산만 정책0/1로 분기하고, 새 resolver/Outcome가 같은 동결 정책과 원인을 사용해야 한다.
+- 탐방 raw 검증과 Outcome→Progress 교차 대조는 RunStateJsonSerializer의 serialize/deserialize 양쪽에서 실행되도록 연결한다. 기존 일반 XP/자원 원장 검사를 약화시키면 안 된다.
+B. 25로 그대로 둘 곳
+- RunState.cs:298 originalVersion<25의 새 Core payload 금지, :308 originalVersion<25의 Core 원장 초기화/legacy exclusion. 이것을26으로 올리면 Save25의 이미 지급한 Core 영수증을 지우거나 거절한다.
+- CoreXpRewardService.cs:62/:87의 save<25 구 Core no-op, :189의 pre-Core-payload 경계.
+- CoreXpSaveEnvelope.cs:17의 save<25 원장 부재 요구.
+- CoreXpPlanBaseline.cs:30의 save<25 외부 Core XP 기준값 없음. 기능 도입 시점25는 다음 저장버전에서도 변하지 않는다.
+- Core ledger schema1, 보상 정의 version/hash, 회차 성장 profile/hash, 기존 completion/XP 영수증 키. 저장 최상위 번호가 오르는 것이 재지급 이유가 아니다.
+C. 이미 범위식으로 호환되는 곳
+- ProgressionSaveEnvelope의 deserialize ValidateAndBind는3..Current, serialize ValidateState는 Current를 사용한다.
+- BirthdayService.Validate와 BirthdaySaveEnvelope는 기능 최소24..Current. 생일 보너스25%의 숫자25는 저장버전이 아니므로 바꾸면 안 된다.
+- TrustQuest/Exploration/MemoryCard 기존 envelope의 기능 도입 최소값21/23/18은 그대로다. Runtime 실행 단계의 ==Current 비교는 업그레이드 뒤 실행 경계이므로 새 Current를 자동 사용한다.
+- CoreHistoryMigration, 탐방/방문 runtime의 ==Current 비교도 그대로 현재 버전을 따라간다.
+D. 검수/이력
+- 최신 통합 검사에서 Current==25 하드코딩만 새 타깃26으로 맞춘다. genuine Save24/25 seed는 원래번호를 유지해25→26 Core 영수증/ACK/신규 runtime auth 없음/XP 불변을 확인한다.
+- 새 저장26에서 기존 Core positive receipt, 생일, 필수 전투 XP0, 다음 반달 baseline, 부분 탐방과 후속 임금 투영이 모두 유지되는지 확인한다.
+- 과거 검수 결과 파일의 Save25라는 기록은 수정하지 않는다.
