@@ -1,4 +1,16 @@
-Prepared only — sync_git_prepolish.py has NOT been executed, committed or pushed by this agent.
+CURRENT — root executed the reviewed sync and pushed the functional source baseline.
+Source commit b263efb3decd816b8b6e133ea003e0f4cefedf3c, branch feature/prepolish-completion-20261101.
+Remote ref matches the source commit; source worktree was clean after commit.
+392 literal copies/7,158,326bytes plus current README/NEXT_STEPS and explicit backup-format records.
+31 changed Resources JSON blobs matched production bytes exactly in the index.
+34 backup-worktree files received only empty Unity importer-field/C# blank-EOF cleanup;
+production/build files, tokens, GUIDs and JSON bytes were untouched. See repository-whitespace-normalization.json.
+The full staged diff check passed. main and the public demo were not deployed/merged.
+
+The baseline-bound --apply below is a historical one-time command, not a command to rerun on the new HEAD.
+Completion/remote proof is in Review/prepolish_completion_20261101/git-backup-receipt.json.
+
+ORIGINAL PREPARATION RECORD — sync_git_prepolish.py had not been executed by its author.
 2026-11-02 read-only inspection: private repo clean, branch feature/prepolish-completion-20261101,
 HEAD9309f829a456883b19ad6450a3282e733ab501d2.
 
