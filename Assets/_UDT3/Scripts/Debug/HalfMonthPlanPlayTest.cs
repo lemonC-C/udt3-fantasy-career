@@ -499,6 +499,8 @@ namespace UDT3.DebugTools
                 if (!AcknowledgeActivityResultAffinity()) return false;
                 if (TryOpenBirthdayBeforeNextPlan()) return true;
                 if (IsSaveBlocked) return false;
+                if(!TryOpenWorldAtBoundary(out bool worldOpened))return false;
+                if(worldOpened)return true;
                 if (!progression.TryStartNextPlan(expectedPlan, out PlanCalendarFailure failure))
                     return RejectCalendar(failure);
                 // A returned visit belongs to the previous plan; release its host before a later reservation.
@@ -519,6 +521,9 @@ namespace UDT3.DebugTools
         {
             if (!IsResultReviewComplete || !ReferenceEquals(expectedPlan, plan)) return false;
             if (!AcknowledgeActivityResultAffinity()) return false;
+            if(!TryOpenMemorySupplyAtBoundary(out bool memoryOpened,out string memoryReason)){if(!string.IsNullOrEmpty(memoryReason))BlockLifeRestore(memoryReason);return false;}
+            if(memoryOpened)return true;
+            if (IsCalendarComplete && GameReleaseProfile.IsFullAlpha) return CompleteFullCalendar();
             LifeCorePlayTest host = CoreHost;
             if (host != null && host.IsScheduleEnabled)
             {
@@ -628,9 +633,7 @@ namespace UDT3.DebugTools
         {
             if (modeId == "REQUEST_WORK")
             {
-                
-                if (activityPopupOpen || currentScreen != PlanScreen.ActivityKinds || !SelectMode(modeId)) return false;
-                return OpenTrustQuestMenu();
+                return OpenRequestWorkHub();
             }
             if (!OpenActivityPopup(modeId)) return false;
             if (modeId == "REST_HOME" && ActivityCount(modeId) == 1)
@@ -717,6 +720,8 @@ namespace UDT3.DebugTools
             if (!CanAdvanceActivity || !ReferenceEquals(expectedPlan, plan) ||
                 expectedNextSlot != settlement.NextSlotIndex) return false;
             if (!AcknowledgeActivityResultAffinity()) return false;
+            if(!TryOpenMemorySupplyAtBoundary(out bool memoryOpened,out string memoryReason)){if(!string.IsNullOrEmpty(memoryReason))BlockLifeRestore(memoryReason);return false;}
+            if(memoryOpened)return true;
             return ApplySlotXp(expectedPlan, expectedNextSlot);
         }
 
@@ -822,7 +827,8 @@ namespace UDT3.DebugTools
                 lifeRunState?.RoutineDialogue, HalfMonthOffset, lifeRunState?.TrustQuests);
         }
 
-        private bool IsCoreInputLocked() => IsBirthdayPresentation || IsSaveBlocked || suspendedForCore ||
+        private bool IsOwnedLifeStory=>IsBirthdayPresentation||IsWorldPresentation||IsFinalePresentation||IsCallbackPresentation||IsMemorySupplyPresentation;
+        private bool IsCoreInputLocked() => IsOwnedLifeStory || IsSaveBlocked || suspendedForCore ||
             (CoreHost != null && CoreHost.IsCoreActive) ||
             (PersistenceEnabled && lifeRunState != null && lifeRunState.LifeCoreVisitActive);
 
@@ -949,7 +955,7 @@ namespace UDT3.DebugTools
         public IReadOnlyList<Rect> LastResultPanelRects => resultPanelRects.AsReadOnly();
         public Rect LastContentFrameRect { get; private set; }
         public Rect LastActivityMediaRect { get; private set; }
-        public bool IsScreenTransitioning => IsBirthdayTransitioning || IsLocalPresentationBusy || IsAuthoredPageTransitioning || IsDialogueSceneTransitioning ||
+        public bool IsScreenTransitioning => fullStoryFading || IsBirthdayTransitioning || IsLocalPresentationBusy || IsAuthoredPageTransitioning || IsDialogueSceneTransitioning ||
             (visitReturnStart >= 0 && Time.realtimeSinceStartupAsDouble - visitReturnStart < DialogueScenePresentation.BackgroundRevealDuration);
         public float PresentedScreenOpacity { get; private set; } = 1;
         public float PresentedScreenOffsetY { get; private set; }
@@ -975,10 +981,10 @@ namespace UDT3.DebugTools
         public SceneUiRenderer sceneUi;
         private void OnGUI()
         {
-            if(OwnsExplorationCombatPresentation)return;
+            if(OwnsExplorationCombatPresentation||OwnsWorldCombatPresentation)return;
             var menu=FindAnyObjectByType<UDT3.UI.LifeMenuView>();if(menu!=null && menu.IsOpen){HandleEscape();return;}
             if(sceneUi==null) { DrawPresentationLayout(); return; }
-            if(IsCoreInputLocked() && !IsSaveBlocked && !IsBirthdayPresentation) return;
+            if(IsCoreInputLocked() && !IsSaveBlocked && !IsOwnedLifeStory) return;
             string group=IsBirthdayPresentation ? "Visit Birthday" : IsExplorationRecoveryPending ? "Visit Exploration Recovery" : currentScreen == PlanScreen.TrustHandover ? "Visit Trust Handover" :
                 currentScreen == PlanScreen.Quests ? "Life · Quests" : currentScreen == PlanScreen.Exploration ?
                 (lifeRunState?.ExplorationProgress?.InCombat == true ? "Combat Exploration" : "Life · Exploration") :
@@ -1002,7 +1008,7 @@ namespace UDT3.DebugTools
                 }
                 return;
             }
-            if ((IsCoreInputLocked() && !IsBirthdayPresentation) || plan == null || calendar == null || player == null) return;
+            if ((IsCoreInputLocked() && !IsOwnedLifeStory) || plan == null || calendar == null || player == null) return;
             if (Event.current.type == EventType.Layout)
             {
                 Action command = pendingUiAction;
@@ -1018,7 +1024,7 @@ namespace UDT3.DebugTools
                     exit();
                     AfterDialogueSceneExit(wasChief);
                 }
-                if (!isActiveAndEnabled || (IsCoreInputLocked() && !IsBirthdayPresentation)) return;
+                if (!isActiveAndEnabled || (IsCoreInputLocked() && !IsOwnedLifeStory)) return;
                 // One landscape layout. Smaller windows scale it instead of switching to portrait panels.
                 Rect viewport = LifeLandscapeViewport.Resolve(Screen.width, Screen.height, Screen.safeArea,
                     out viewScale, out Vector2 viewSize);
@@ -1079,6 +1085,28 @@ namespace UDT3.DebugTools
                 DrawBirthdayPresentation();
                 GUI.matrix=oldMatrix; GUI.color=oldColor; GUI.enabled=oldEnabled;
                 return;
+            }
+            if (IsFinalePresentation)
+            {
+                DrawFinalePresentation();
+                GUI.matrix=oldMatrix;GUI.color=oldColor;GUI.enabled=oldEnabled;
+                DrawLocalPresentationBlack();return;
+            }
+            if(IsWorldPresentation)
+            {
+                DrawWorldPresentation();
+                GUI.matrix=oldMatrix;GUI.color=oldColor;GUI.enabled=oldEnabled;
+                return;
+            }
+            if(IsMemorySupplyPresentation)
+            {
+                DrawMemorySupplyPresentation();
+                GUI.matrix=oldMatrix;GUI.color=oldColor;GUI.enabled=oldEnabled;return;
+            }
+            if(IsCallbackPresentation)
+            {
+                DrawCallbackPresentation();
+                GUI.matrix=oldMatrix;GUI.color=oldColor;GUI.enabled=oldEnabled;return;
             }
             if (IsVisitPresentation || IsChiefDialogueScene)
             {
@@ -1407,7 +1435,7 @@ namespace UDT3.DebugTools
                 }
                 else if (day < start) Box(segment, cardData == null ? style : CompletedCalendarStyle(cardData.ModeId.Value));
                 for (int number = day; number <= last; number++) {
-                    if(DemoExperiencePolicy.Enabled && date.Month==5 && number==31) { Rect star=new Rect(inner.x+(cell%7+number-day)*width+width*.18f,gridY+cell/7*height+height*.18f,width*.64f,height*.64f); Color tint=GUI.color;GUI.color=new Color(1,.83f,.19f);SceneUiDrawing.DrawTexture(star,HomeTrustStar(),ScaleMode.ScaleToFit,"DemoMay31Star");GUI.color=tint; }
+                    if(IsCoreCalendarMarker(date,number)) { Rect star=new Rect(inner.x+(cell%7+number-day)*width+width*.18f,gridY+cell/7*height+height*.18f,width*.64f,height*.64f); Color tint=GUI.color;GUI.color=new Color(1,.83f,.19f);SceneUiDrawing.DrawTexture(star,HomeTrustStar(),ScaleMode.ScaleToFit,"CoreEventDateStar");GUI.color=tint; }
                     Label(new Rect(inner.x + (cell % 7 + number - day) * width, gridY + cell / 7 * height,
                         width, height), number.ToString(), centeredSmall);
                 }
@@ -1544,6 +1572,7 @@ namespace UDT3.DebugTools
         private string activityUnlockHint = "";
         private void DrawTrainingScreen()
         {
+            if(selectedModeId==JointWorkPresentation.ModeId){DrawRequestWorkActivityScreen();return;}
             if (selectedModeId == "VISIT") { DrawVisitMap(); return; }
             if (selectedModeId == "TRAIN_SELF" || selectedModeId == "LEARN" || selectedModeId == "WORK" || selectedModeId == "REST_FRIEND")
             { DrawGrowthActivityCards(); return; }
@@ -2031,6 +2060,7 @@ namespace UDT3.DebugTools
                 resultActivitySlot < 0 || resultActivitySlot >= settlement.Receipts.Count ||
                 catalog.FindCard(ResultActivityId(resultActivitySlot))?.ModeId.Value != "VISIT") return false;
             if (visitResultReady) return true;
+            if(TryBeginCallbackBeforeVisitResult())return true;
             visitResultReady = true;
             visitGreetingReviewed = true;
             visitPreview?.TryClose();
@@ -2147,7 +2177,7 @@ namespace UDT3.DebugTools
             {
                 bool before=GUI.enabled; var host=CoreHost;
                 GUI.enabled=before && IsResultReviewComplete && (IsCalendarComplete || host==null || !host.IsScheduleEnabled || host.CanAdvanceCalendar || host.PendingSchedule.Status==LifeCoreScheduleStatus.Due);
-                if(BottomButton(new Rect(area.center.x-105,area.y,210,40),"계속하기",primaryButton)) { var homePlan=plan; QueueView(()=> { if(IsCalendarComplete)CancelSchedule();else ContinueAfterResults(homePlan); }); }
+                if(BottomButton(new Rect(area.center.x-105,area.y,210,40),"계속하기",primaryButton)) { var homePlan=plan; QueueResultProgress(()=> { if(IsCalendarComplete&&GameReleaseProfile.IsFullAlpha)CompleteFullCalendar();else if(IsCalendarComplete)CancelSchedule();else ContinueAfterResults(homePlan); }); }
                 GUI.enabled=before;return;
             }
             float gap = 8;
@@ -2161,10 +2191,10 @@ namespace UDT3.DebugTools
                 if (host != null && host.IsScheduleEnabled)
                 {
                     Label(ActionRect(2), $"{settlement.SlotCount} / {settlement.SlotCount} 활동", centeredSmall);
-                    GUI.enabled = enabledBefore && IsResultReviewComplete && !IsCalendarComplete &&
+                    GUI.enabled = enabledBefore && IsResultReviewComplete && (!IsCalendarComplete||GameReleaseProfile.IsFullAlpha) &&
                         (host.CanAdvanceCalendar || host.PendingSchedule.Status == LifeCoreScheduleStatus.Due);
-                    if (BottomButton(ActionRect(3), IsCalendarComplete ? "달력 진행 완료" : "다음", primaryButton))
-                        QueueView(() => ContinueAfterResults(expected));
+                    if (BottomButton(ActionRect(3), IsCalendarComplete ? "마지막 이야기" : "다음", primaryButton))
+                        QueueResultProgress(() => ContinueAfterResults(expected));
                     GUI.enabled = enabledBefore;
                     return;
                 }
@@ -2424,8 +2454,25 @@ namespace UDT3.DebugTools
         private void QueueActivityResult(Action action)
         {
             if (IsScreenTransitioning || pendingUiAction != null) return;
-            if (NextActivityChangesBackground()) Queue(() => StartCoroutine(BackgroundTransition(action, TransitionSettings.dialogue.backgroundFadeOut, false)));
-            else Queue(action);
+            Queue(()=>{
+                if(!TryOpenMemorySupplyAtBoundary(out bool opened,out string reason)){if(!string.IsNullOrEmpty(reason))BlockLifeRestore(reason);return;}
+                if(opened)return;
+                if(NextActivityChangesBackground())StartCoroutine(BackgroundTransition(action, TransitionSettings.dialogue.backgroundFadeOut, false));else action();
+            });
+        }
+        private void QueueResultProgress(Action action)
+        {
+            if(IsScreenTransitioning||pendingUiAction!=null)return;
+            Queue(()=>{
+                if(!TryOpenMemorySupplyAtBoundary(out bool opened,out string reason)){if(!string.IsNullOrEmpty(reason))BlockLifeRestore(reason);return;}
+                if(opened)return;
+                if(IsCalendarComplete)
+                {
+                    if(!TryOpenFinalVestedMemory(out opened,out reason)){if(!string.IsNullOrEmpty(reason))BlockLifeRestore(reason);return;}
+                    if(opened)return;
+                }
+                QueueView(action);
+            });
         }
 
         private void QueueView(Action action, bool fadeOut = true,
@@ -2555,7 +2602,7 @@ namespace UDT3.DebugTools
             Texture2D texture = GameGuiTheme.CreateTexture(color, rounded, radius, width, height);
             presentationTextures.Add(texture); return texture;
         }
-        private void OnDisable() { PauseBirthdayPresentationClock(); ReleaseBirthdayReader(); if(manualExplorationView!=null)manualExplorationView.gameObject.SetActive(false); StopAllCoroutines();localPresentationBusy=false;menuEntering=false;menuPresentationAlpha=1;authoredDialogue?.ResetContext();dialoguePointerSnapshot = null; pendingUiAction = null; ResetVisitMapFocus(); }
+        private void OnDisable() { PauseBirthdayPresentationClock(); ReleaseBirthdayReader();ResetMemorySupplyPresentation();StopCallbackPresentation();ResetWorldPresentation(); ReleaseFullStoryReader();fullStoryFading=false;fullStoryLocation=null; if(manualExplorationView!=null)manualExplorationView.gameObject.SetActive(false); StopAllCoroutines();localPresentationBusy=false;menuEntering=false;menuPresentationAlpha=1;authoredDialogue?.ResetContext();dialoguePointerSnapshot = null; pendingUiAction = null; ResetVisitMapFocus(); }
         private void OnDestroy() { ReleaseManualExplorationView(); ReleaseExplorationCombatPresentation(); ReleaseVisuals(); }
         private void ReleaseVisuals()
         {

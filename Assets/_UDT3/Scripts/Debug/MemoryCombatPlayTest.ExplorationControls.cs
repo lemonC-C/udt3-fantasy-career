@@ -8,12 +8,13 @@ namespace UDT3.DebugTools
         private Func<bool> explorationEncounterPending;
         private Func<bool,bool> explorationEncounterChoose;
         private Func<int,bool> explorationEscapeTurn;
+        private bool explorationEscapeAllowed=true;
         public bool ExplorationEncounterChoiceOpen=>explorationPresentation && explorationEncounterPending?.Invoke()==true;
         public Rect ExplorationEscapeButtonRect {get;private set;}
         public Rect ExplorationFightChoiceRect {get;private set;}
         public Rect ExplorationFleeChoiceRect {get;private set;}
-        public void ConfigureExplorationControls(Func<bool> pending,Func<bool,bool> choose,Func<int,bool> escape)
-        {explorationEncounterPending=pending;explorationEncounterChoose=choose;explorationEscapeTurn=escape;}
+        public void ConfigureExplorationControls(Func<bool> pending,Func<bool,bool> choose,Func<int,bool> escape,bool canEscape=true)
+        {explorationEncounterPending=pending;explorationEncounterChoose=choose;explorationEscapeTurn=escape;explorationEscapeAllowed=canEscape;}
         public bool ChooseExplorationBattleEntry(bool fight)
         {
             if(!ExplorationEncounterChoiceOpen || IsCombatAnimating || ExplorationPresentationInputBlocked)return false;
@@ -28,12 +29,13 @@ namespace UDT3.DebugTools
         }
         public bool EscapeExplorationTurn()
         {
-            if(!explorationPresentation || !CanEditReview || memoryMenu || explorationEscapeTurn==null)return false;
+            if(!explorationPresentation || !explorationEscapeAllowed || !CanEditReview || memoryMenu || explorationEscapeTurn==null)return false;
             if(!explorationEscapeTurn(session.TurnIndex))return false;
             ResetReviewSelection();ResetPointer();
             if(!ExplorationPresentationVisible)return true;
             if(!RefreshExplorationSession())return false;
             if(session.AwaitingAdvance)StartTurnReaction();
+            else if(session.IsFinished){showingOutcome=true;ResetCombatMotion();}
             return true;
         }
         private void DrawExplorationEncounterChoice()

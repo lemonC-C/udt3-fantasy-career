@@ -1,0 +1,281 @@
+{
+  "schema": "UDT3_WINDOWS_V3_PRELOAD_CLASSIFIER_CHECK_V1",
+  "status": "PURE_HELPER_CHECK_PASS",
+  "startedUtc": "2026-11-01T17:38:41.9813284Z",
+  "finishedUtc": "2026-11-01T17:38:43.1819768Z",
+  "scope": "In-memory C# helper extraction/compilation and direct helper calls only; no Unity process, build, or player execution was performed by this check.",
+  "environment": {
+    "powershell": "7.6.5",
+    "dotnetRuntime": "10.0.11",
+    "compiler": "PowerShell Add-Type; no OutputAssembly; source helpers copied into a temporary in-memory class with public call wrappers"
+  },
+  "source": {
+    "path": "D:\\unity\\project\\UDT3\\UDT3\\Tools\\PrepolishCompletion_20261101\\WindowsSmokePatch\\Assets\\_UDT3\\Scripts\\Editor\\PrepolishWindowsBuild.cs",
+    "sha256Before": "4b3995df4a7efdf82ac33671546c527a71cc2ef3f76476efcd3f5434f9d3b8f7",
+    "sha256After": "4b3995df4a7efdf82ac33671546c527a71cc2ef3f76476efcd3f5434f9d3b8f7",
+    "unchangedDuringCheck": true,
+    "version": "PREPOLISH_WINDOWS_BUILD_V3",
+    "compiledHelperSourceSha256": "ac9ace57cfd8f5e7eb44e6a059c43d4c5f3076130c5b5eeb9c92956d8d91881f",
+    "compiledSubset": [
+      "InputSystem constants",
+      "InputSystemPreloadProof",
+      "NormalizedText",
+      "CaptureInputSystemPreloadProof",
+      "ClassifySettingsMutation",
+      "IsExactInputSystemPreloadAddition",
+      "ExtractDefines",
+      "HashBytes"
+    ],
+    "wholeUnityFileCompiled": false
+  },
+  "actualR2": {
+    "before": {
+      "path": "D:\\Temp\\UDT3PrepolishPrivateBuild_20261102_v2\\source-evidence\\ProjectSettings.before.asset",
+      "sha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85",
+      "bytes": 23293
+    },
+    "afterBuild": {
+      "path": "D:\\Temp\\UDT3PrepolishPrivateBuild_20261102_v2\\source-evidence\\ProjectSettings.after-build.asset",
+      "sha256": "59e2f97a1b14b3be7781f32a24cda502a992aec785f37b84b0a4a591a55d7e4d",
+      "bytes": 23373
+    },
+    "existingDiff": {
+      "path": "D:\\Temp\\UDT3PrepolishPrivateBuild_20261102_v2\\source-evidence\\ProjectSettings.diff.txt",
+      "sha256": "4b042c231ccfb6b6f2d929b6deb2c0665f18f4fd490849fe563a52c419008d19"
+    },
+    "observedBefore": "  preloadedAssets: []",
+    "observedAfter": [
+      "  preloadedAssets:",
+      "  - {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}"
+    ]
+  },
+  "officialEvidence": {
+    "proof": {
+      "assetPath": "D:/Temp/UDT3TrustQuestAudit_20261020\\Assets/Settings/InputSystem_Actions.inputactions",
+      "metaPath": "D:/Temp/UDT3TrustQuestAudit_20261020\\Assets/Settings/InputSystem_Actions.inputactions.meta",
+      "metaSha256": "e2df3de96691137dc24b37bd9009e7be17040f3e5cd6d5401b2cd9d8ae2c9c1d",
+      "assetGuid": "2bcd2660ca9b64942af0de543d8d7100",
+      "providerPath": "D:/Temp/UDT3TrustQuestAudit_20261020\\Library/PackageCache/com.unity.inputsystem@7a4e1a2a8194/InputSystem/Editor/Internal/BuildProviderHelpers.cs",
+      "providerSha256": "62ac3ed7f034ca8edde3c17a88f9aed50a36239a1d4bf1c8235657575d141c7b",
+      "addSourceSnippet": "                var preloadedAssets = PlayerSettings.GetPreloadedAssets();\n                if (preloadedAssets != null && preloadedAssets.IndexOf(assetToPreload) == -1)\n                {\n                    ArrayHelpers.Append(ref preloadedAssets, assetToPreload);\n                    PlayerSettings.SetPreloadedAssets(preloadedAssets);",
+      "removeSourceSnippet": "            var preloadedAssets = PlayerSettings.GetPreloadedAssets();\n            while (preloadedAssets != null && preloadedAssets.Length > 0)\n            {\n                var index = Array.IndexOf(preloadedAssets, assetAddedByThisProvider);\n                if (index != -1)\n                {\n                    ArrayHelpers.EraseAt(ref preloadedAssets, index);\n                    PlayerSettings.SetPreloadedAssets(preloadedAssets);",
+      "failure": "",
+      "assetExists": true,
+      "metaExists": true,
+      "providerExists": true,
+      "metaGuidMatches": true,
+      "addSourceMatches": true,
+      "removeSourceMatches": true,
+      "verified": true,
+      "scope": "Read-only local asset GUID and package source verification. These snippets do not establish why an entry remained after this build."
+    },
+    "addSnippetSourceLines": [
+      24,
+      28
+    ],
+    "addSnippetMatchesThoseLines": true,
+    "removeSnippetSourceLines": [
+      45,
+      52
+    ],
+    "removeSnippetMatchesThoseLines": true,
+    "causalConclusion": "No conclusion is asserted about why the preloaded asset entry remained in the earlier build. Only local source operations and exact mutation identity were verified."
+  },
+  "tests": {
+    "caseCount": 19,
+    "passedCount": 19,
+    "failedCount": 0,
+    "cases": [
+      {
+        "name": "actual r2 exact preload",
+        "expected": "VERIFIED_INPUT_SYSTEM_GLOBAL_ACTION_PRELOAD_ONLY",
+        "actual": "VERIFIED_INPUT_SYSTEM_GLOBAL_ACTION_PRELOAD_ONLY",
+        "passed": true,
+        "evidenceFlag": true,
+        "beforeSha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85",
+        "afterSha256": "59e2f97a1b14b3be7781f32a24cda502a992aec785f37b84b0a4a591a55d7e4d"
+      },
+      {
+        "name": "actual preload without evidence",
+        "expected": "INPUT_SYSTEM_GLOBAL_ACTION_PRELOAD_EVIDENCE_MISSING",
+        "actual": "INPUT_SYSTEM_GLOBAL_ACTION_PRELOAD_EVIDENCE_MISSING",
+        "passed": true,
+        "evidenceFlag": false,
+        "beforeSha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85",
+        "afterSha256": "59e2f97a1b14b3be7781f32a24cda502a992aec785f37b84b0a4a591a55d7e4d"
+      },
+      {
+        "name": "same bytes",
+        "expected": "NO_CHANGE",
+        "actual": "NO_CHANGE",
+        "passed": true,
+        "evidenceFlag": false,
+        "beforeSha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85",
+        "afterSha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85"
+      },
+      {
+        "name": "BOM only legacy allowance",
+        "expected": "UTF8_BOM_OR_LINE_ENDINGS_ONLY",
+        "actual": "UTF8_BOM_OR_LINE_ENDINGS_ONLY",
+        "passed": true,
+        "evidenceFlag": false,
+        "beforeSha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85",
+        "afterSha256": "f8137632d0ea354f9d9460e3e64c5dce49cf42c7bf5045a50bab41b3a53f0b51"
+      },
+      {
+        "name": "CRLF only legacy allowance",
+        "expected": "UTF8_BOM_OR_LINE_ENDINGS_ONLY",
+        "actual": "UTF8_BOM_OR_LINE_ENDINGS_ONLY",
+        "passed": true,
+        "evidenceFlag": false,
+        "beforeSha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85",
+        "afterSha256": "06f5432f7d7bed9999bd3968309739c28e3fa164132cb3a93d1887443bb9f783"
+      },
+      {
+        "name": "declared define only legacy allowance",
+        "expected": "DECLARED_UDT3_FULL_ALPHA_DEFINE_ONLY",
+        "actual": "DECLARED_UDT3_FULL_ALPHA_DEFINE_ONLY",
+        "passed": true,
+        "evidenceFlag": false,
+        "beforeSha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85",
+        "afterSha256": "feaab68224e266d4070eec2391a13be84ca5c928d587324005d23d0a9c61a737"
+      },
+      {
+        "name": "wrong fileID rejected",
+        "expected": "UNEXPLAINED_SETTING_CHANGE",
+        "actual": "UNEXPLAINED_SETTING_CHANGE",
+        "passed": true,
+        "evidenceFlag": true,
+        "beforeSha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85",
+        "afterSha256": "9e1a158db71733a96df766568a744f14a3974017eff9b6e217c9fc56306a1170"
+      },
+      {
+        "name": "wrong GUID rejected",
+        "expected": "UNEXPLAINED_SETTING_CHANGE",
+        "actual": "UNEXPLAINED_SETTING_CHANGE",
+        "passed": true,
+        "evidenceFlag": true,
+        "beforeSha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85",
+        "afterSha256": "05c5067e1bc8b9769fe8d3458a5e4576c7f4721b8a4ea536d8a4bb530500baab"
+      },
+      {
+        "name": "wrong type rejected",
+        "expected": "UNEXPLAINED_SETTING_CHANGE",
+        "actual": "UNEXPLAINED_SETTING_CHANGE",
+        "passed": true,
+        "evidenceFlag": true,
+        "beforeSha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85",
+        "afterSha256": "90ce63a019332e04575c049ff481b56dc0f7510ffe5a501c96305176f2ed5a4c"
+      },
+      {
+        "name": "extra preload rejected",
+        "expected": "UNEXPLAINED_SETTING_CHANGE",
+        "actual": "UNEXPLAINED_SETTING_CHANGE",
+        "passed": true,
+        "evidenceFlag": true,
+        "beforeSha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85",
+        "afterSha256": "fc9987e28a9ecacb48afeb58886635afa193e0dd68142b6c51123c1f0a73d3af"
+      },
+      {
+        "name": "preload plus define rejected",
+        "expected": "UNEXPLAINED_SETTING_CHANGE",
+        "actual": "UNEXPLAINED_SETTING_CHANGE",
+        "passed": true,
+        "evidenceFlag": true,
+        "beforeSha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85",
+        "afterSha256": "1066799297c36ece1a97bd75747ec9887faf9d97a670d5ab444924506bae7dce"
+      },
+      {
+        "name": "preload plus field rejected",
+        "expected": "UNEXPLAINED_SETTING_CHANGE",
+        "actual": "UNEXPLAINED_SETTING_CHANGE",
+        "passed": true,
+        "evidenceFlag": true,
+        "beforeSha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85",
+        "afterSha256": "89c0cb83f1361ddbad61824f78224309e388070935a05a5d87062c146f286ae0"
+      },
+      {
+        "name": "preload plus BOM rejected",
+        "expected": "UNEXPLAINED_SETTING_CHANGE",
+        "actual": "UNEXPLAINED_SETTING_CHANGE",
+        "passed": true,
+        "evidenceFlag": true,
+        "beforeSha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85",
+        "afterSha256": "9337db5f9adef79b6d928e7fa6be76c205dc99f3f4ac755450f1ac390dacf32e"
+      },
+      {
+        "name": "preload plus CRLF rejected",
+        "expected": "UNEXPLAINED_SETTING_CHANGE",
+        "actual": "UNEXPLAINED_SETTING_CHANGE",
+        "passed": true,
+        "evidenceFlag": true,
+        "beforeSha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85",
+        "afterSha256": "0493424ea52abfeba78521c206f462ef7f0493c6fe2e03031cff4c5638dd017a"
+      },
+      {
+        "name": "duplicate preload field rejected",
+        "expected": "UNEXPLAINED_SETTING_CHANGE",
+        "actual": "UNEXPLAINED_SETTING_CHANGE",
+        "passed": true,
+        "evidenceFlag": true,
+        "beforeSha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85",
+        "afterSha256": "b2e31217a656f7944ac79b527d229c09467f7c8a7d666d4bf3f4a81c03f0de1c"
+      },
+      {
+        "name": "nonempty source preload rejected",
+        "expected": "UNEXPLAINED_SETTING_CHANGE",
+        "actual": "UNEXPLAINED_SETTING_CHANGE",
+        "passed": true,
+        "evidenceFlag": true,
+        "beforeSha256": "b379a88cf3e5404481aeabf60a8ce5957afb5851a3587b7550af1c8fac21c37b",
+        "afterSha256": "59e2f97a1b14b3be7781f32a24cda502a992aec785f37b84b0a4a591a55d7e4d"
+      },
+      {
+        "name": "reverse removal rejected",
+        "expected": "UNEXPLAINED_SETTING_CHANGE",
+        "actual": "UNEXPLAINED_SETTING_CHANGE",
+        "passed": true,
+        "evidenceFlag": true,
+        "beforeSha256": "59e2f97a1b14b3be7781f32a24cda502a992aec785f37b84b0a4a591a55d7e4d",
+        "afterSha256": "10e3395b3715dd2d97b0535b748b26a7569045a77b23f0d288b6dba403690a85"
+      },
+      {
+        "name": "exact addition preserving CRLF",
+        "expected": "VERIFIED_INPUT_SYSTEM_GLOBAL_ACTION_PRELOAD_ONLY",
+        "actual": "VERIFIED_INPUT_SYSTEM_GLOBAL_ACTION_PRELOAD_ONLY",
+        "passed": true,
+        "evidenceFlag": true,
+        "beforeSha256": "06f5432f7d7bed9999bd3968309739c28e3fa164132cb3a93d1887443bb9f783",
+        "afterSha256": "0493424ea52abfeba78521c206f462ef7f0493c6fe2e03031cff4c5638dd017a"
+      },
+      {
+        "name": "exact addition preserving BOM",
+        "expected": "VERIFIED_INPUT_SYSTEM_GLOBAL_ACTION_PRELOAD_ONLY",
+        "actual": "VERIFIED_INPUT_SYSTEM_GLOBAL_ACTION_PRELOAD_ONLY",
+        "passed": true,
+        "evidenceFlag": true,
+        "beforeSha256": "f8137632d0ea354f9d9460e3e64c5dce49cf42c7bf5045a50bab41b3a53f0b51",
+        "afterSha256": "9337db5f9adef79b6d928e7fa6be76c205dc99f3f4ac755450f1ac390dacf32e"
+      }
+    ]
+  },
+  "executionBoundaries": {
+    "unityEditorExecuted": false,
+    "unityBuildExecuted": false,
+    "playerExecuted": false,
+    "runtimeSmokeExecuted": false,
+    "projectSettingsRestorationExecuted": false,
+    "cloneOrProductionFilesWritten": false,
+    "csharpFilesModifiedByThisCheck": false,
+    "requestedReceiptOnlyWritten": true,
+    "writtenPaths": [
+      "D:\\unity\\project\\UDT3\\UDT3\\Tools\\PrepolishCompletion_20261101\\windows-v3-preload-classifier-check.json"
+    ],
+    "parentReportedWholeRuntimeStaticCompileIncludedAsOwnPass": false
+  },
+  "limitations": [
+    "The in-memory helper compilation does not verify compilation inside Unity or runtime behavior.",
+    "The exact restoration path was not executed by this check.",
+    "Official source and meta evidence is local file evidence and is pinned here by SHA256; future changes may invalidate the conditional allowance."
+  ]
+}

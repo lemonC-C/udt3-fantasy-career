@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UDT3.State;
+using UDT3.Runtime;
 using UDT3.UI;
 namespace UDT3.DebugTools
 {
@@ -77,18 +78,21 @@ namespace UDT3.DebugTools
         {
             int previousHalf=HalfMonthOffset;
             localBlackAlpha=1;birthdayCalendarHandoff=true;
+            // The acknowledged celebration relinquishes its visual/input lock before
+            // the final memory/world/finale boundary can choose its next owner.
+            ClearBirthdayResultPresentation();birthdayRewardNotice=null;
+            birthdayVisualPhase=BirthdayVisualPhase.None;birthdayVisualElapsed=0;birthdayVisualLastTick=-1;
+            birthdayOutgoingBackground=null;birthdayOutgoingTexture=null;
             bool moved=lifeRunState?.CombatProgress?.Phase==CombatFlowPhase.AdvanceCalendar && lifeRunState.CombatProgress.SourceHalfMonth==HalfMonthOffset ?
-                AdvanceAfterCombat(false) : IsCalendarComplete ? CancelSchedule() : StartNextPlan(plan);
+                AdvanceAfterCombat(false) : IsCalendarComplete ? (GameReleaseProfile.IsFullAlpha?CompleteFullCalendar():CancelSchedule()) : StartNextPlan(plan);
             bool calendarChanged=HalfMonthOffset!=previousHalf;birthdayCalendarHandoff=false;
             if(moved || calendarChanged)
             {
-                ClearBirthdayResultPresentation();birthdayRewardNotice=null;
-                birthdayVisualPhase=BirthdayVisualPhase.None;birthdayVisualElapsed=0;birthdayVisualLastTick=-1;
-                birthdayOutgoingBackground=null;birthdayOutgoingTexture=null;BeginHomePresentation();
+                if(!IsOwnedLifeStory&&currentScreen==PlanScreen.Home)BeginHomePresentation();else localBlackAlpha=0;
             }
             else
             {
-                birthdayVisualPhase=BirthdayVisualPhase.Results;birthdayVisualElapsed=1;localBlackAlpha=0;
+                localBlackAlpha=0;
                 feedback="다음 화면으로 이동하지 못했습니다. 저장 상태를 확인한 뒤 다시 시도해 주세요.";
             }
         }

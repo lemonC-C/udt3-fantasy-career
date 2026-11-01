@@ -183,7 +183,9 @@ namespace UDT3.Core
                 Require(modeIds.Contains(card.ModeId.Value), "Unknown card mode: " + card.ModeId.Value);
                 Require(card.PrimaryXp >= 0, "Negative primary XP: " + card.ActivityId.Value);
                 Require(card.FamiliarityGain >= 0 && (card.FamiliarityGain == 0 ||
-                    ((card.ModeId.Value == "WORK" || card.ModeId.Value == "LEARN") && !string.IsNullOrWhiteSpace(card.OwnerNpcId.Value))), "Invalid work familiarity binding");
+                    ((card.ModeId.Value == "WORK" || card.ModeId.Value == "LEARN" ||
+                        card.ModeId.Value == JointWorkPresentation.ModeId && JointWorkPresentation.IsJointActivity(card.ActivityId.Value)) &&
+                        !string.IsNullOrWhiteSpace(card.OwnerNpcId.Value))), "Invalid work familiarity binding");
                 Require(card.EffectiveVisitsPerHalfMonth >= 0, "Negative visit limit");
                 if (card.EffectiveVisitsPerHalfMonth > 0)
                     RequireId(card.OwnerNpcId.Value, "Visit owner NPC");

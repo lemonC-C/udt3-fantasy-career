@@ -36,6 +36,10 @@ namespace UDT3.Runtime
             if (!DemoLifeTendency.ValidateHistory(runState)) return false;
             if (!BirthdaySaveEnvelope.ValidateState(runState)) return false;
             if (!CoreXpSaveEnvelope.ValidateState(runState)) return false;
+            if (!EndingSaveEnvelope.ValidateState(runState, out _)) return false;
+            if (!CallbackService.ValidateState(runState, out _)) return false;
+            if (!WorldEventService.Validate(runState, new LifeCalendar(3,5,4), out _)) return false;
+            if (!FullGameMemorySupply.ValidateState(runState, out _)) return false;
 
             if (runState.SaveVersion >= 18 && !runState.ValidateMemoryCardEnvelope())
             {
@@ -59,6 +63,8 @@ namespace UDT3.Runtime
                 return false;
             }
 
+            if (!CallbackSaveEnvelope.ValidateRaw(json, runState, out string callbackWriteReason))
+            { json=""; Debug.LogWarning("[UDT3] Callback checkpoint serialize envelope rejected: " + callbackWriteReason); return false; }
             runState.MarkProgressionProfilePersisted();
             return true;
         }
@@ -105,6 +111,14 @@ namespace UDT3.Runtime
 
             if (!CoreXpSaveEnvelope.Validate(json, runState))
             { runState = null; Debug.LogWarning("[UDT3] Core XP reward checkpoint envelope rejected."); return false; }
+            if (!EndingSaveEnvelope.ValidateRaw(json, runState, out string endingReason))
+            { runState = null; Debug.LogWarning("[UDT3] Ending checkpoint envelope rejected: " + endingReason); return false; }
+            if (!CallbackSaveEnvelope.ValidateRaw(json, runState, out string callbackReason))
+            { runState = null; Debug.LogWarning("[UDT3] Callback checkpoint envelope rejected: " + callbackReason); return false; }
+            if (!WorldSaveEnvelope.Validate(json, runState, new LifeCalendar(3,5,4), out string worldReason))
+            { runState = null; Debug.LogWarning("[UDT3] World checkpoint envelope rejected: " + worldReason); return false; }
+            if (!FullGameMemorySupply.ValidateRaw(json, runState, out string memorySupplyReason))
+            { runState = null; Debug.LogWarning("[UDT3] Memory supply checkpoint rejected: " + memorySupplyReason); return false; }
 
             if (runState.SaveVersion >= 18 && !MemoryCardSaveEnvelope.Validate(json, runState.MemoryCards,runState.SaveVersion))
             {

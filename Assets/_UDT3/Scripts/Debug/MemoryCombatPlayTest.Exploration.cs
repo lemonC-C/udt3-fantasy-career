@@ -52,6 +52,7 @@ namespace UDT3.DebugTools
                         receipt.EnemyVigorLost > 0 ? "기세 -" + receipt.EnemyVigorLost : "변화 없음"));
             // No first-demo guide or demo ending is owned by this presentation.
             autoEndDemoAfterSeven = false; ResetCombatGuide(); BeginCombatEntrance();
+            showingOutcome=session.IsFinished&&!session.AwaitingAdvance;
             ApplyExplorationPresentationOpacity();
         }
 
@@ -119,12 +120,17 @@ namespace UDT3.DebugTools
             var restored = explorationRestore?.Invoke();
             if (restored == null) return false;
             if (session != null && restored.Receipts.Count == session.Receipts.Count &&
-                restored.TurnIndex == session.TurnIndex && restored.AwaitingAdvance == session.AwaitingAdvance)
+                restored.TurnIndex == session.TurnIndex && restored.AwaitingAdvance == session.AwaitingAdvance&&
+                restored.IsFinished==session.IsFinished&&restored.Outcome==session.Outcome)
+            {
+                if(session.IsFinished&&!session.AwaitingAdvance)showingOutcome=true;
                 return true;
+            }
             session = restored; presentationCards = session.Cards;
             selected = selectedTurn = -1; ResetReviewSelection(); ResetPointer();
             ResetCombatMotion(); displayedComposure = session.Composure; displayedVigor = session.EnemyVigor;
             if (session.AwaitingAdvance) StartTurnReaction();
+            else if(session.IsFinished)showingOutcome=true;
             return true;
         }
     }

@@ -1,0 +1,70 @@
+{
+  "status": "CANDIDATE_FILES_READY_STATIC_REVIEW_NOT_COMPILED",
+  "scope": "Only exploration policy, state, outcome, settlement and raw envelopes. Production copying/build/tests belong to root.",
+  "files": [
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/ExplorationSaveEnvelope.cs",
+      "beforeSha256": "39041c46d6e6fae424377813acd1372eb0ff9ecb461464579947dc3f44d1ad22",
+      "candidateSha256": "067d569667cdb142403584ce861e760b1795141682f47071a0ac77a80536a8c1",
+      "new": false
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/ExplorationXpOutcomeSaveEnvelope.cs",
+      "beforeSha256": "02ede3e6fe3188ea983d1aeb6050149efeeeb74cb59a2a6daac9eeba91578258",
+      "candidateSha256": "7891a25460566da2fafaf3979dfd2d0e88826b520e44874dc88ec1197d41a7fc",
+      "new": false
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/ExplorationXpPolicy.cs",
+      "beforeSha256": null,
+      "candidateSha256": "28fc410d03566928227b61bc2c8023e3b89699686b237fae014333756e43567c",
+      "new": true
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/Runtime/PlanXpSettlement.cs",
+      "beforeSha256": "915e39bbeade22c8484261ca39e9e5bb5338d90878ab4d7d512ba146ef293a2f",
+      "candidateSha256": "e36d171f86ef3760c47adba1c295f89aafa3545bfbbce24a818cc22cf59aa459",
+      "new": false
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/State/ExplorationProgressState.cs",
+      "beforeSha256": "795dc1e8084d2be0bb140600d045d1c41a421181f2939bf7634f2b4c9e8580c4",
+      "candidateSha256": "0ed6c7f6fd5e809766e3f66c40514f2220ef4acb49c19f845112f4d4e6fd877c",
+      "new": false
+    },
+    {
+      "path": "Assets/_UDT3/Scripts/State/ExplorationXpOutcomeState.cs",
+      "beforeSha256": "c071657d301d6d691913ab258aedbfcd58a52d31a4c0e9dd5d412ea34f7172d2",
+      "candidateSha256": "fc93dfb8f900af59918dbf00d12d80d12e928cd1895d287d3f1aef707f3d3e80",
+      "new": false
+    }
+  ],
+  "policyHash": "841060a4e70e6455dd50c54329e9e3685919b4dcc6d997d48eb0ff1929621950",
+  "publicResolver": "PlanXpSettlement.TryResolveExplorationSlot(RunState run, out PlanXpSettlementFailure failure)",
+  "legacyNumericResolver": "Retained only for policy0 compatibility; cannot fabricate policy1 causes. Policy1 progress/numeric policy0 outcome mismatch fails save boundaries.",
+  "rootResponsibilities": [
+    "Save26 + explicit25 migration",
+    "CoreXp guards accept feature25..Current; keep feature-introduction25 thresholds",
+    "UI replaces numeric resolver with owner-bound overload",
+    "New ExplorationXpPolicy.cs.meta creation",
+    "Unity compile and actual save/settlement/regression tests"
+  ],
+  "coreRules": [
+    "Map schema remains4",
+    "New InitializeManual sets policy1; automaticBegin sets0",
+    "Old serialized progress0/outcome0 retain time policy and original wage projection",
+    "Policy1 integer execution sum round tolerance1e-7",
+    "Maximum24 and existing4/12/8 standard projection required for policy1",
+    "Success moves including revisits/map transitions count; camp/battle/escape/padding not directXP",
+    "Current policy1 progress lower-bound nominal walking time; capacity/move validation",
+    "Outcome freezes policy/hash owner/half/moves/hours/execution",
+    "Policy1 historical cause rederivation; policy0 no retroactive invented cause",
+    "Latest source/outcome same run/half/slot crosscheck on both serializer boundaries"
+  ],
+  "verificationNotPerformed": [
+    "Unity compilation",
+    "Actual new-policy settlement",
+    "Saved state round-trip/migrations",
+    "Physical/native UI"
+  ]
+}

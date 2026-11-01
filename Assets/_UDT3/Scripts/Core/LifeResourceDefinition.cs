@@ -81,6 +81,12 @@ namespace UDT3.Core
         {
             PlanActivityCard card = catalog == null ? null : catalog.FindCard(activityId);
             Require(card != null, "Activity cannot be resolved: " + activityId);
+            // Three delegated joint activities are additive; retain every old resource binding.
+            if (JointWorkPresentation.IsJointActivity(activityId))
+            {
+                JointWorkPresentation.GrowthInput(card).Validate();
+                return JointWorkPresentation.ResourceInput(activityId);
+            }
             LifeCardResourceBinding binding = Unique(cards, x => x.ActivityId, activityId, "Activity resource binding");
             LifeModeResourceRule mode = Unique(modes, x => x.ModeId, card.ModeId.Value, "Mode resource rule");
             Require(mode.EnergyCost >= 0, "Negative energy cost.");

@@ -49,6 +49,8 @@ namespace UDT3.State
         public string Depth => depth;
         public string StatIdUsed => statIdUsed;
         public int BonusXp => bonusXp;
+        // Derived from already-frozen schema1 values, so V1 saves require no new field.
+        public int BaseXp { get { int total=0; if(baseAmounts!=null)foreach(var amount in baseAmounts)if(amount!=null)total+=amount.Xp;return total; } }
         public IReadOnlyList<CoreXpRewardAmountState> BaseAmounts => baseAmounts?.AsReadOnly();
         internal CoreXpFrozenRouteState(CoreXpRewardRoute route)
         {
@@ -138,7 +140,7 @@ namespace UDT3.State
             responsibilityChoiceId=route.ResponsibilityChoiceId;jobId=route.JobId;styleChoiceId=route.StyleChoiceId;
             styleAxis=route.StyleAxis;styleSide=route.StyleSide;resultNodeId=route.ResultNodeId;resultStateId=route.ResultStateId;
             statVariantId=route.StatVariantId;depth=route.Depth;statIdUsed=route.StatIdUsed;
-            baseXp=18;bonusXp=route.BonusXp;totalXp=baseXp+bonusXp;statChanges.AddRange(stats);
+            baseXp=route.BaseXp;bonusXp=route.BonusXp;totalXp=baseXp+bonusXp;statChanges.AddRange(stats);
         }
         internal void Acknowledge()=>feedbackAcknowledged=true;
     }

@@ -15,7 +15,7 @@ namespace UDT3.Runtime
             if(run==null||!Members(json,out var root))return false;
             bool present=root.TryGetValue("coreXpRewards",out string payload);
             if(run.SaveVersion<25)return !present&&(run.CoreXpRewards==null||!run.CoreXpRewards.HasPayload);
-            if(run.SaveVersion!=25||!present||!Shape(payload,"","schemaVersion","ownedFullAlphaEnabled",
+            if(run.SaveVersion<25||run.SaveVersion>RunState.CurrentSaveVersion||!present||!Shape(payload,"","schemaVersion","ownedFullAlphaEnabled",
                 "legacyExcludedEventIds,entries,receipts",out var state))return false;
             if(!Array(state["legacyExcludedEventIds"],out var exclusions))return false;
             foreach(string item in exclusions)if(!IsString(item))return false;

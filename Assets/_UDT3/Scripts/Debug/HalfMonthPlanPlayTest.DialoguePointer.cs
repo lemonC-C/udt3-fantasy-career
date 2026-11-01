@@ -17,6 +17,7 @@ namespace UDT3.DebugTools
 
         private string CurrentDialoguePointerSnapshot()
         {
+            if(IsCallbackPresentation)return null;
             if(IsLocalPresentationBusy)return null;
             if (UnityEngine.Object.FindAnyObjectByType<UDT3.UI.FlowScreenFade>()?.IsBusy ?? false) return null;
             if(IsExplorationRecoveryPending)
@@ -54,6 +55,14 @@ namespace UDT3.DebugTools
             if (IsCoreXpRewardPresentationReady) { dialoguePointerSnapshot = null; return; }
             TickBirthdayPresentation();
             if (IsBirthdayPresentation) { dialoguePointerSnapshot = null; return; }
+            TickWorldPresentation();
+            if(IsWorldPresentation){dialoguePointerSnapshot=null;return;}
+            TickFinalePresentation();
+            if (IsFinalePresentation) { dialoguePointerSnapshot = null; return; }
+            TickMemoryPresentation();
+            if(IsMemorySupplyPresentation){dialoguePointerSnapshot=null;return;}
+            TickCallbackPresentation();
+            if(IsCallbackPresentation){dialoguePointerSnapshot=null;return;}
             TickReturnedCorePlan();
             TickActivityDayClock();
             TickExplorationActivity();

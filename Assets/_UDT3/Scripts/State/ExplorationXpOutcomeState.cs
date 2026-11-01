@@ -5,26 +5,71 @@ using UDT3.Runtime;
 
 namespace UDT3.State
 {
-    /// <summary>Actual exploration XP, with the original confirmed wage projection retained separately.</summary>
+    /// <summary>Actual exploration XP with the frozen wage projection and versioned movement causes.</summary>
     [Serializable]
     public sealed class ExplorationXpOutcomeState
     {
         public const string ActivityId = "ACT_EXPLORE_WEST_PASTURE";
         [SerializeField] private int slotIndex, awardedXp;
         [SerializeField] private LifeXpInputState confirmedInput;
+        // Policy0 outcomes genuinely predate movement provenance. Never invent it on migration.
+        [SerializeField] private int xpPolicyVersion, sourceHalfMonth, sourceMovedTiles, sourceTotalHours;
+        [SerializeField] private string xpPolicyId, xpPolicyHash, sourceRunId;
+        [SerializeField] private double sourceExecution;
         public int SlotIndex => slotIndex;
         public int AwardedXp => awardedXp;
         public ActivityGrowthInput ConfirmedInput => confirmedInput?.ToInput();
+        public int XpPolicyVersion => xpPolicyVersion;
+        public string XpPolicyId => xpPolicyId ?? "";
+        public string XpPolicyHash => xpPolicyHash ?? "";
+        public string SourceRunId => sourceRunId ?? "";
+        public int SourceHalfMonth => sourceHalfMonth;
+        public int SourceMovedTiles => sourceMovedTiles;
+        public int SourceTotalHours => sourceTotalHours;
+        public double SourceExecution => sourceExecution;
+
         internal ExplorationXpOutcomeState(int slot, int actual, ActivityGrowthInput original)
         { slotIndex = slot; awardedXp = actual; confirmedInput = new LifeXpInputState(original); }
+
+        internal ExplorationXpOutcomeState(ExplorationProgressState source, ActivityGrowthInput original)
+            : this(source.SlotIndex, source.AwardedXp, original)
+        {
+            if (source.XpPolicyVersion != ExplorationXpPolicy.ManualWholeStep) return;
+            xpPolicyVersion = source.XpPolicyVersion; xpPolicyId = source.XpPolicyId; xpPolicyHash = source.XpPolicyHash;
+            sourceRunId = source.runId; sourceHalfMonth = source.HalfMonthOffset;
+            sourceMovedTiles = source.MovedTiles; sourceTotalHours = source.TotalHours; sourceExecution = source.FrozenExecution;
+        }
+
+        internal bool HasValidRewardCause
+        {
+            get
+            {
+                if (xpPolicyVersion == ExplorationXpPolicy.LegacyTime)
+                    return string.IsNullOrEmpty(xpPolicyId) && string.IsNullOrEmpty(xpPolicyHash) && string.IsNullOrEmpty(sourceRunId) &&
+                        sourceHalfMonth == 0 && sourceMovedTiles == 0 && sourceTotalHours == 0 && sourceExecution == 0;
+                return xpPolicyVersion == ExplorationXpPolicy.ManualWholeStep && xpPolicyId == ExplorationXpPolicy.ManualPolicyId &&
+                    xpPolicyHash == ExplorationXpPolicy.ManualPolicyHash && !string.IsNullOrWhiteSpace(sourceRunId) && sourceHalfMonth >= 0 &&
+                    ExplorationXpPolicy.TryCalculateManual(sourceExecution, sourceTotalHours, sourceMovedTiles, out int expected) && awardedXp == expected &&
+                    IsStandardProjection(ConfirmedInput);
+            }
+        }
+
+        internal bool MatchesSource(ExplorationProgressState source)
+        {
+            return source != null && HasValidRewardCause && xpPolicyVersion == ExplorationXpPolicy.ManualWholeStep &&
+                source.XpPolicyVersion == xpPolicyVersion && source.XpPolicyId == xpPolicyId && source.XpPolicyHash == xpPolicyHash &&
+                source.runId == sourceRunId && source.HalfMonthOffset == sourceHalfMonth && source.SlotIndex == slotIndex &&
+                source.MovedTiles == sourceMovedTiles && source.TotalHours == sourceTotalHours && source.FrozenExecution == sourceExecution &&
+                source.AwardedXp == awardedXp;
+        }
 
         internal bool Matches(ActivityGrowthInput actual)
         {
             try
             {
                 var original = ConfirmedInput;
-                if (original == null || original.ActivityId != ActivityId || original.TotalXp != 24 ||
-                    awardedXp < 0 || awardedXp > 24 || actual == null || actual.ActivityId != ActivityId) return false;
+                if (original == null || original.ActivityId != ActivityId || original.TotalXp != ExplorationXpPolicy.Cap ||
+                    awardedXp < 0 || awardedXp > ExplorationXpPolicy.Cap || actual == null || actual.ActivityId != ActivityId || !HasValidRewardCause) return false;
                 original.Validate();
                 var scaled = Scale(original, awardedXp);
                 if (scaled.XpGrants.Count != actual.XpGrants.Count) return false;
@@ -33,6 +78,14 @@ namespace UDT3.State
                 return true;
             }
             catch (Exception e) when (e is ArgumentException || e is InvalidOperationException || e is OverflowException) { return false; }
+        }
+
+        private static bool IsStandardProjection(ActivityGrowthInput input)
+        {
+            return input != null && input.ActivityId == ActivityId && input.XpGrants.Count == 3 &&
+                input.XpGrants[0].StatId == "STAT_STAMINA" && input.XpGrants[0].Xp == 4 &&
+                input.XpGrants[1].StatId == "STAT_OBSERVATION" && input.XpGrants[1].Xp == 12 &&
+                input.XpGrants[2].StatId == "STAT_INTUITION" && input.XpGrants[2].Xp == 8;
         }
 
         internal static ActivityGrowthInput Scale(ActivityGrowthInput original, int total)

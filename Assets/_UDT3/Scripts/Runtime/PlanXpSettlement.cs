@@ -198,17 +198,42 @@ namespace UDT3.Runtime
 
         // Resolve only the next exploration. Original wages/costs were confirmed before the outing;
         // lowering actual XP must not retroactively lower an already promised later wage.
+        public bool TryResolveExplorationSlot(RunState run, out PlanXpSettlementFailure failure)
+        {
+            var source = run?.ExplorationProgress;
+            if (run == null || run.SaveVersion != RunState.CurrentSaveVersion || !ReferenceEquals(player, run.PlayerState) ||
+                source == null || !source.IsFinished || source.IsSettled || source.HalfMonthOffset != run.HalfMonthIndex ||
+                !ExplorationProgressState.Validate(run)) return Fail(PlanXpSettlementFailure.InvalidContent, out failure);
+            return ResolveExplorationSlot(source.SlotIndex, source.AwardedXp, source, out failure);
+        }
+
+        // Retained only for existing callers/legacy policy0 contracts. New runtime UI uses the owner-bound overload.
+        // A numeric quote cannot manufacture policy1 provenance; both save boundaries reject that mismatch.
         public bool TryResolveExplorationSlot(int slotIndex, int actualXp, out PlanXpSettlementFailure failure)
+            => ResolveExplorationSlot(slotIndex, actualXp, null, out failure);
+
+        private bool ResolveExplorationSlot(int slotIndex, int actualXp, ExplorationProgressState source,
+            out PlanXpSettlementFailure failure)
         {
             if (abandoned || slotIndex != NextSlotIndex || slotIndex < 0 || slotIndex >= SlotCount)
                 return Fail(PlanXpSettlementFailure.OutOfOrder, out failure);
             var old = explorationOutcomes.Find(x => x.SlotIndex == slotIndex);
             if (old != null)
-            { failure = old.AwardedXp == actualXp ? PlanXpSettlementFailure.None : PlanXpSettlementFailure.InvalidContent; return failure == PlanXpSettlementFailure.None; }
+            {
+                bool same = old.AwardedXp == actualXp && (source == null
+                    ? old.XpPolicyVersion == ExplorationXpPolicy.LegacyTime
+                    : source.XpPolicyVersion == ExplorationXpPolicy.LegacyTime
+                        ? old.XpPolicyVersion == ExplorationXpPolicy.LegacyTime
+                        : old.MatchesSource(source));
+                failure = same ? PlanXpSettlementFailure.None : PlanXpSettlementFailure.InvalidContent;
+                return same;
+            }
             var original = Entries[slotIndex];
-            if (original.ActivityId != ExplorationXpOutcomeState.ActivityId || original.TotalXp != 24 || actualXp < 0 || actualXp > 24)
+            if (original.ActivityId != ExplorationXpOutcomeState.ActivityId || original.TotalXp != ExplorationXpPolicy.Cap ||
+                actualXp < 0 || actualXp > ExplorationXpPolicy.Cap)
                 return Fail(PlanXpSettlementFailure.InvalidContent, out failure);
-            var outcome = new ExplorationXpOutcomeState(slotIndex, actualXp, original);
+            var outcome = source == null ? new ExplorationXpOutcomeState(slotIndex, actualXp, original)
+                : new ExplorationXpOutcomeState(source, original);
             var actual = ExplorationXpOutcomeState.Scale(original, actualXp);
             if (!outcome.Matches(actual)) return Fail(PlanXpSettlementFailure.InvalidContent, out failure);
             mutableEntries[slotIndex] = actual;

@@ -1,0 +1,122 @@
+{
+  "status": "PRODUCTION_FIX_RUNTIME_AND_SOURCE_FIDELITY_PASS",
+  "causes": [
+    "C02-C18 assets are actual Core catalog references in Data/CoreEvents, with no corresponding Resources/CoreEvents/Cxx_Phase7 asset.",
+    "68 of72 current responsibility options deliberately have an empty DisplayTextKey. The live menu resolves PresentationText by ChoiceId; the prior ending used DisplayTextKey."
+  ],
+  "fix": "Use CoreHost.ResolveDefinition(eventId), C01ContentVersionResolver.ForSavedState for saved choice ownership, and PresentationTextResolver.Resolve(definition, actual choiceId). Render actual event DisplayName plus unchanged registered text.",
+  "sourceComparison": {
+    "events": 18,
+    "choices": 72,
+    "emptyRegisteredTexts": 0,
+    "emptyDisplayTextKeys": 68,
+    "missingResourcesPathsC02to18": 17
+  },
+  "expectedActualRepresentativeDisplay": [
+    "《꺼진 이름》 별빛액을 만들어 작은 병에 담고, 불을 가까이 놓기 어려운 부품 안쪽을 빛방울로 비춰야 한다.",
+    "《빠진 노래》 물에 쉽게 번지지 않는 잉크를 만들어, 새로 적는 연습용 악보가 오래 읽히도록 해야 한다."
+  ],
+  "productionFile": "D:\\unity\\project\\UDT3\\UDT3\\Assets\\_UDT3\\Scripts\\Debug\\HalfMonthPlanPlayTest.FullGamePresentation.cs",
+  "productionSha256": "0565e781747189d39c76c0bdc3dc98d4756757bfaceaee9af4ae88f06aa22f13",
+  "tests": "Actual production EndingEvidenceText invoked for all18/72 by r14 PrepolishFullGameUiAudit; exact registered Korean/nonfallback text and unchanged immutable snapshot passed. Independent source YAML comparison also72/72 exact.",
+  "staticCompilation": {
+    "productionRuntimeCSharpErrors": 0,
+    "nativeAuditApiErrors": 0,
+    "notUnityExecution": true
+  },
+  "numericRewardsChanged": false,
+  "sourceManuscriptsChanged": false,
+  "snapshotSchemaChanged": false,
+  "ownerSaveAccess": false,
+  "r13VisualReview": "native-ui-20261101-175345/nonworld-visual-review-r13.json",
+  "rootRebuildRequired": true,
+  "runtimeVerification": {
+    "report": "native-ui-20261101-181722/ui-audit.json",
+    "status": "PASS",
+    "checks": 26278,
+    "cases": 16,
+    "screenshots": 21,
+    "events": 18,
+    "choices": 72,
+    "textReport": "native-ui-20261101-181722/ending-evidence-texts.json",
+    "textReportSha256": "fee6dd58e77a0527df3ff20f18054f888910c721440d669da6cf54511cb10e9c",
+    "independentOriginalTextMismatches": [],
+    "newManuscriptsWritten": false
+  },
+  "registeredTextSources": [
+    {
+      "path": "Assets/_UDT3/Resources/CoreEvents/C01_SequentialV3.asset",
+      "sha256": "9a6e46dadd9b755f8a2b88c94ab3487b6e1e3f885e5ac46090c7849589c9a0c8"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/C02_Phase7.asset",
+      "sha256": "d3d5ef1fc594ff95dbc6f2bc2201a8bbbb7b239669e0150efed770d58e79efeb"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/C03_Phase7.asset",
+      "sha256": "4f420d49907a9f75349b07aec90a43219ff31ba28ff5b34b167cae65bb02567d"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/C04_Phase7.asset",
+      "sha256": "2ca0316fee90d3c15d67ea07a8f59c81c915109adbaa087cbc3ba3c5d3a065ad"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/C05_Phase7.asset",
+      "sha256": "3d16af7e15419c66baec08e6bb95e5dc811dfbac41782067f5b685899c7d13e0"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/C06_Phase7.asset",
+      "sha256": "e997c64ec74f3b173c81172cb68be3049bc4d81b5d536cd04c56d85fd2173134"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/C07_Phase7.asset",
+      "sha256": "936412009511006a87daaf32e5f6dc75e13813afea6290ca28ceba79594c4dc3"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/C08_Phase7.asset",
+      "sha256": "656f08405b33ac1c1166d55424de9aae77f85bc55777324513b3de803f75a08e"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/C09_Phase7.asset",
+      "sha256": "e35ce445b32dbb27a58dc8f0b58ff6099770e0b56c3c4ebadd316a05ffed6ade"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/C10_Phase7.asset",
+      "sha256": "d364a49be9fa8f1f082b3a0314efb9987bb918842e916dcad59061f2c2d78bd1"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/C11_Phase7.asset",
+      "sha256": "8630423676f0ecef616554beafabe7e931931f437eb3103da8aca9118c3229fa"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/C12_Phase7.asset",
+      "sha256": "d78eb0dc2c704ab680dcd302cef8518f29835c97c6ad2e5c2425df29cec01954"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/C13_Phase7.asset",
+      "sha256": "78ca97c181a191da804fca40da1e33f18c7fba078d70924ca260f2768552821a"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/C14_Phase7.asset",
+      "sha256": "7dd351672714a7b6757b2d6cfda1e05f937fc6d84319f84ae5550b549c47f2f9"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/C15_Phase7.asset",
+      "sha256": "296f5c67b88f0262dd831c805a8e165aff8688b3287ae7cb0265dfa46f830b1d"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/C16_Phase7.asset",
+      "sha256": "e935726d76563d282b63565e7b9f5513f481906843557a6b6446b7ed73522c1e"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/C17_Phase7.asset",
+      "sha256": "bc9775d2e98681fa675f9eb2a12f84fd399f35198c9879347cab75dbb7687423"
+    },
+    {
+      "path": "Assets/_UDT3/Data/CoreEvents/C18_Phase7.asset",
+      "sha256": "a34f627be0058b9ce406479ab335cb9072904c7e5f165f0d61c28e92c037c0db"
+    }
+  ],
+  "r14VisualReview": "native-ui-20261101-181722/visual-review.json",
+  "rootRebuildStatus": "WINDOWS_V5_IN_PROGRESS_BY_ROOT_NOT_CLAIMED_PASS"
+}

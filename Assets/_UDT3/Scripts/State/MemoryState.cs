@@ -6,7 +6,7 @@ using UDT3.Core;
 namespace UDT3.State
 {
     [Serializable]
-    public class MemoryState
+    public partial class MemoryState
     {
         public const string SetResultAdded = "ADDED";
         public const string SetResultAlreadySet = "ALREADY_SET";

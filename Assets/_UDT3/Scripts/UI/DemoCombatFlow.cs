@@ -10,6 +10,7 @@ namespace UDT3.UI
     [Serializable] public sealed class DemoCombatContent
     {
         public string triggerEventId, blueprintResource, statRulesResource;
+        public string BlueprintResourceForRelease(bool fullAlpha)=>fullAlpha?"Combat/FullAlphaFirstEncounter":blueprintResource;
         public string retreatNotice, faintNotice, recoveryNpcId;
         public string[] recoveryLines;
         public string endingNarration, endingThanks;
@@ -163,7 +164,7 @@ namespace UDT3.UI
         private void TryBegin()
         {
             try {
-                var blueprint=OrdinaryCombatBlueprint.FromJson(Resources.Load<TextAsset>(content.blueprintResource).text);
+                var blueprint=OrdinaryCombatBlueprint.FromJson(Resources.Load<TextAsset>(content.BlueprintResourceForRelease(GameReleaseProfile.IsFullAlpha)).text);
                 var rules=CombatStatConversionDefinition.FromJson(Resources.Load<TextAsset>(content.statRulesResource).text);
                 // Stable 32-bit mixing; resolve once, then save the complete definition (never reroll on resume).
                 uint value=unchecked((uint)life.LifeRunState.RunSeed ^ (uint)life.HalfMonthOffset*0x9e3779b9u);

@@ -76,7 +76,7 @@ namespace UDT3.DebugTools
             if(modeId=="REST_HOME" || !IsActivityModeOpen(modeId)) return;
             if(modeId=="REQUEST_WORK")
             {
-                if (HasUnreadTrustQuest)
+                if (HasUnreadTrustQuest || HasUnreadActivityMenu(modeId))
                 {
                     EnsureActivityNoticeTextures();
                     SceneUiDrawing.DrawTexture(badge,activityNoticeCircle,ScaleMode.StretchToFill,"QuestUnreadCircle");

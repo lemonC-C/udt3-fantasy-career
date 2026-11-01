@@ -25,6 +25,6 @@ namespace UDT3.UI {
    var panel=QuitRect("종료 확인 팝업",quitDialog.transform,new Vector2(.31f,.38f),new Vector2(.69f,.62f));var paper=panel.gameObject.AddComponent<Image>();paper.sprite=quitSprite;paper.type=Image.Type.Sliced;paper.color=new Color(1,1,1,.94f);QuitLabel("게임을 그만하겠습니까?",panel,new Vector2(.06f,.48f),new Vector2(.94f,.93f),28,GameGuiTheme.Ink);
    QuitChoice("예",panel,new Vector2(.08f,.1f),new Vector2(.47f,.38f),GameUiPalette.Navy,ConfirmQuit);QuitChoice("아니오",panel,new Vector2(.53f,.1f),new Vector2(.92f,.38f),GameUiPalette.Blue,CancelQuit);
   }
-  void OnDestroy(){DisposeMusicRoom();if(quitDialog!=null)Destroy(quitDialog);if(quitSprite!=null)Destroy(quitSprite);if(quitTexture!=null)Destroy(quitTexture);}
+  void OnDestroy(){DisposeExtraMenus();DisposeMusicRoom();if(quitDialog!=null)Destroy(quitDialog);if(quitSprite!=null)Destroy(quitSprite);if(quitTexture!=null)Destroy(quitTexture);}
  }
 }

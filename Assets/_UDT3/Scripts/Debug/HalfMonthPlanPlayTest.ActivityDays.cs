@@ -31,7 +31,8 @@ namespace UDT3.DebugTools
             receipt = settlement.Receipts[resultActivitySlot];
             activity = catalog?.FindCard(receipt.ActivityId);
             string mode = activity?.ModeId.Value;
-            return mode == "TRAIN_SELF" || mode == "WORK" || mode == "LEARN" || mode == "REST_FRIEND";
+            return mode == "TRAIN_SELF" || mode == "WORK" || mode == "LEARN" || mode == "REST_FRIEND" ||
+                JointWorkPresentation.IsJointActivity(activity?.ActivityId.Value);
         }
 
         public FriendRestScene CurrentFriendRestScene => currentScreen == PlanScreen.Results && settlement != null &&
@@ -42,7 +43,9 @@ namespace UDT3.DebugTools
                 : null;
 
         private string PresentationModeForActivity(PlanActivityCard activity, int slotIndex) =>
-            activity?.ModeId.Value == "REST_FRIEND"
+            JointWorkPresentation.IsJointActivity(activity?.ActivityId.Value)
+                ? JointWorkPresentation.BackgroundModeFor(activity.ActivityId.Value)
+                : activity?.ModeId.Value == "REST_FRIEND"
                 ? FriendRestPresentation.Resolve(activity.ActivityId.Value,
                     lifeRunState == null ? 0 : lifeRunState.RunSeed, HalfMonthOffset, slotIndex).BackgroundModeId
                 : activity?.ModeId.Value ?? "";
@@ -199,7 +202,7 @@ namespace UDT3.DebugTools
             if (BottomButton(default, moreActivities ? "다음" : "계속하기", primaryButton))
             {
                 if (moreActivities) QueueActivityResult(() => AdvanceActivity(expected, next));
-                else QueueView(() => { if (IsCalendarComplete) CancelSchedule(); else ContinueAfterResults(expected); });
+                else QueueResultProgress(() => { if (IsCalendarComplete&&GameReleaseProfile.IsFullAlpha)CompleteFullCalendar();else if (IsCalendarComplete) CancelSchedule(); else ContinueAfterResults(expected); });
             }
             GUI.enabled = before;
         }

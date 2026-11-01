@@ -484,7 +484,7 @@ namespace UDT3.DebugTools
             if(IsCoreInputLocked() || state==null || !state.IsFinished || state.IsSettled || settlement==null ||
                 state.HalfMonthOffset!=HalfMonthOffset || state.SlotIndex!=settlement.NextSlotIndex)return false;
             if(state.LastOutcome==CombatOutcome.Faint && !EnsureExplorationRecoveryContent())return false;
-            if(!settlement.TryResolveExplorationSlot(state.SlotIndex,state.AwardedXp,out var failure))return RejectSettlement(failure);
+            if(!settlement.TryResolveExplorationSlot(lifeRunState,out var failure))return RejectSettlement(failure);
             settlingExploration=true;
             bool applied;
             try{applied=ApplySlotXp(plan,state.SlotIndex);}finally{settlingExploration=false;}

@@ -36,6 +36,8 @@ namespace UDT3.Runtime
             if (profile == null || !ProgressionProfiles.TryGet(profile.Id, profile.DefinitionHash, out var registered))
                 throw new InvalidOperationException("등록된 회차 성장 규칙이 필요합니다.");
             EnsureDefinitions();
+            if (JointWorkPresentation.IsJointActivity(card.ActivityId.Value))
+                return JointWorkPresentation.GrowthInput(card);
             if (FriendRestPresentation.IsDirectActivity(card.ActivityId.Value))
             {
                 string secondary = FriendRestPresentation.SecondaryStatIdFor(card.ActivityId.Value);

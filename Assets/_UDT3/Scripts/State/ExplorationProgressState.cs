@@ -15,6 +15,8 @@ namespace UDT3.State
     public sealed class ExplorationProgressState
     {
         [SerializeField] internal int schemaVersion, halfMonthOffset, slotIndex, totalHours, movedTiles;
+        [SerializeField] internal int xpPolicyVersion;
+        [SerializeField] internal string xpPolicyId, xpPolicyHash;
         [SerializeField] internal int maximumMargin, marginTenths, collectedGrassTotal, campCount, rngState, encounters;
         // collectedGrassTotal is read only for a genuine pre-v18 schema1 checkpoint, then cleared on explicit upgrade.
         [SerializeField] internal int collectedQuantity;
@@ -27,7 +29,8 @@ namespace UDT3.State
         [SerializeField] internal List<SavedCombatDecision> combatDecisions = new List<SavedCombatDecision>();
         [SerializeField] internal bool combatAwaitingAdvance, combatEscaped;
         [SerializeField] internal ExplorationMapState manualMap;
-        public bool HasPayload => schemaVersion != 0 || !string.IsNullOrEmpty(runId) || movedTiles != 0 ||
+        public bool HasPayload => schemaVersion != 0 || xpPolicyVersion != 0 || !string.IsNullOrEmpty(xpPolicyId) ||
+            !string.IsNullOrEmpty(xpPolicyHash) || !string.IsNullOrEmpty(runId) || movedTiles != 0 ||
             elapsedHours != 0 || !string.IsNullOrEmpty(definitionJson) || (combatDecisions?.Count ?? 0) != 0 || phase != ExplorationPhase.None ||
             collectedQuantity != 0 || !string.IsNullOrEmpty(regionId) || !string.IsNullOrEmpty(resourceId) ||
             !string.IsNullOrEmpty(resourceName) || !string.IsNullOrEmpty(unit) || (manualMap != null && !manualMap.IsEmpty);
@@ -44,6 +47,10 @@ namespace UDT3.State
         public double ElapsedHours => elapsedHours;
         public int TotalHours => totalHours;
         public int MovedTiles => movedTiles;
+        public int XpPolicyVersion => xpPolicyVersion;
+        public string XpPolicyId => xpPolicyId ?? "";
+        public string XpPolicyHash => xpPolicyHash ?? "";
+        public double FrozenExecution => execution;
         public int MaximumMargin => maximumMargin;
         public double CurrentMargin => marginTenths / 10.0;
         public string RegionId => schemaVersion == 1 ? ExplorationSlotSession.RegionId : regionId;
@@ -65,7 +72,9 @@ namespace UDT3.State
         public bool UsesRepeatedEncounters => schemaVersion == 3 || schemaVersion == 4;
         public string LastEventText => lastEventText ?? "";
         public CombatOutcome LastOutcome => lastOutcome;
-        public int AwardedXp => totalHours <= 0 ? 0 : Math.Min(24, (int)Math.Floor(24 * elapsedHours / totalHours + 1e-9));
+        public int AwardedXp => xpPolicyVersion == ExplorationXpPolicy.ManualWholeStep
+            ? (ExplorationXpPolicy.TryCalculateManual(execution, totalHours, movedTiles, out int actual) ? actual : 0)
+            : totalHours <= 0 ? 0 : Math.Min(24, (int)Math.Floor(24 * elapsedHours / totalHours + 1e-9));
         public double TilesPerDay => UsesManualMap ? 60 + .9 * (execution - 10) : 100 + 1.5 * (execution - 10);
         public double DiscoveryProbability => .25 + .006 * (insight - 10);
         public double EscapeProbability => .40 + .006 * (connection - 10);
@@ -77,7 +86,8 @@ namespace UDT3.State
         internal void Begin(string owner, int half, int slot, int hours, int seed, double e, double i, double c,
             int maximum, CombatVector bases, ExplorationRegionDefinition region)
         {
-            schemaVersion = 3; runId = owner; halfMonthOffset = half; slotIndex = slot; totalHours = hours;
+            schemaVersion = 3; xpPolicyVersion = ExplorationXpPolicy.LegacyTime; xpPolicyId = xpPolicyHash = "";
+            runId = owner; halfMonthOffset = half; slotIndex = slot; totalHours = hours;
             regionId = region.Id; resourceId = region.ResourceId; resourceName = region.ResourceName; unit = region.Unit;
             execution = e; insight = i; connection = c; maximumMargin = maximum; marginTenths = maximum * 10;
             combatBases = bases; rngState = seed == 0 ? 161803398 : seed;
@@ -91,7 +101,8 @@ namespace UDT3.State
         {
             if (!ExplorationPreviewMap.IsWalkable(field, x, y))
                 throw new ArgumentOutOfRangeException(nameof(field), "탐방 시작 위치를 확인해 주세요.");
-            schemaVersion = 4;
+            schemaVersion = 4; xpPolicyVersion = ExplorationXpPolicy.ManualWholeStep;
+            xpPolicyId = ExplorationXpPolicy.ManualPolicyId; xpPolicyHash = ExplorationXpPolicy.ManualPolicyHash;
             manualMap = new ExplorationMapState
             {
                 layoutVersion = 3, fieldId = (int)field, tileX = x, tileY = y,
@@ -156,7 +167,7 @@ namespace UDT3.State
         private static bool Validate(RunState run, int envelopeVersion)
         {
             var s = run?.ExplorationProgress;
-            if (s == null) return false;
+            if (s == null || !ExplorationXpPolicy.ValidateProgress(s, envelopeVersion)) return false;
             if (!s.HasPayload)
                 return s.schemaVersion == 0 && s.phase == ExplorationPhase.None && s.totalHours == 0 && s.maximumMargin == 0 &&
                     s.marginTenths == 0 && s.collectedGrassTotal == 0 && s.collectedQuantity == 0 &&

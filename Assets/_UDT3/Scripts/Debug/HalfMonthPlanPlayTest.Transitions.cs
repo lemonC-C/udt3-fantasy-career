@@ -109,6 +109,7 @@ namespace UDT3.DebugTools
                 hud = content = entry.ContentAlpha;
             }
             if (IsVisitResultPresentation) content = PresentedVisitResultAlpha;
+            if(IsOwnedLifeStory)hud=content=1;
             if (sceneUi == null) return;
             sceneUi.BackgroundOpacity = 1;
             sceneUi.HudOpacity = hud; sceneUi.ContentOpacity = content;

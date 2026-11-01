@@ -6,7 +6,7 @@ namespace UDT3.Runtime
         internal static bool Validate(string json, RunState run)
         {
             if (!MemoryCardSaveEnvelope.Member(json, "explorationProgress", out var payload) || payload == "null" ||
-                !ExplorationProgressState.Validate(run)) return false;
+                !ExplorationProgressState.Validate(run) || !ExplorationXpPolicy.ValidateRawProgress(payload, run)) return false;
             foreach (string field in new[] { "regionId", "resourceId", "resourceName", "unit", "collectedQuantity" })
             {
                 bool present = MemoryCardSaveEnvelope.Member(payload, field, out _);

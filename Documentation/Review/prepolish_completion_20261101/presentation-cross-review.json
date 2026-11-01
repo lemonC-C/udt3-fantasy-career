@@ -1,0 +1,80 @@
+{
+  "scope": "Read-only cross-component code review; no Unity or Owner save access. Root edits were in progress during review.",
+  "findings": [
+    {
+      "id": "STORY_HOST_NOT_DRAWN",
+      "impact": "Finale/World/Memory sequence reader is host-hidden but no host body renders it. Invisible text can advance.",
+      "fix": "Add shared DrawFullStoryReaderContent and call for all non-choice/result story phases.",
+      "observedRootCorrection": true
+    },
+    {
+      "id": "OWNED_STORY_QUEUE_LOCK",
+      "impact": "QueueView guarded action rejects every new owned story because IsCoreInputLocked includes that story. Choices/results/ACK cannot execute.",
+      "fix": "Use identity-guarded QueueOwnedStoryAction without life menu/background transitions. Keep life-editing QueueView locked.",
+      "observedRootCorrection": true
+    },
+    {
+      "id": "MEMORY_PREFLIGHT_DURING_TRANSITION",
+      "impact": "MemorySupplySafeBoundary rejects localPresentationBusy, but Continue/Next is invoked by action inside a busy transition. The new mandatory memory preflight returns false even without an eligible card, blocking plan progression.",
+      "fix": "Preflight before transition and carry a consumed boundary token, or explicitly allow owned boundary transitions and cleanly hand off all owned story black/menu state.",
+      "observedRootCorrection": "Source guard present: stable QueueActivityResult/QueueResultProgress preflight; unsafe inner recheck returns no-op. Runtime UI audit pending."
+    },
+    {
+      "id": "WORLD_RETREAT_FINISHED_NO_ADVANCE",
+      "impact": "TryRetreat sets finished but not AwaitingAdvance; adapter does not show outcome. Battle has neither editable actions nor ResultPending/Next. Reload has the same issue.",
+      "fix": "Commit successful World retreat to ReadyResult, or mark finished+not-awaiting adapter sessions as showingOutcome at restore/refresh. Also compare Outcome in synchronization early-return.",
+      "observedRootCorrection": "Source guard present: finished/not-awaiting shows outcome at configure/refresh, synchronization compares IsFinished/Outcome. Runtime UI retreat audit not executed by child."
+    }
+  ],
+  "callbackScope": {
+    "inventoryStatus": "SOURCE_INVENTORY_PASS_NOT_RUNTIME_PASS",
+    "sourceEntries": 96,
+    "runtimeAttestedWitnessEntries": 8,
+    "conservativeGatedEntries": 88,
+    "gatedWithExactOriginalSceneReferences": 24,
+    "exactOriginalSceneReferences": [
+      "BARUCH-EV2",
+      "BARUCH-M01",
+      "BARUCH-T1",
+      "BEN-M06",
+      "BEN-M07",
+      "HURAM-CM4",
+      "HURAM-EV2",
+      "HURAM-M07",
+      "JOANNA-M01",
+      "JOANNA-S3B",
+      "LYDIA-CM2",
+      "LYDIA-EV1",
+      "LYDIA-EV2",
+      "LYDIA-M01",
+      "LYDIA-M05",
+      "LYDIA-P",
+      "LYDIA-T2",
+      "MARTHA-M04",
+      "RHODA-P",
+      "RHODA-S3B",
+      "TABITHA-M03",
+      "TITUS-EV1",
+      "TITUS-P",
+      "TITUS-S3B"
+    ],
+    "gatedWithExplicitKnowledgeTags": 2,
+    "gatedWithCoreReferences": 4,
+    "reviewOrProposalNoticeRows": 153,
+    "safeScopeStatement": "96 original source entries supplied; 8 current completed-Core/NPC-witness callbacks can naturally qualify. The other88 are preserved future expansions with unresolved named cause/current-situation proof, not88 completed gameplay routes. Do not substitute material-collection quest ordinals, fabricate NPC knowledge, or claim whole96 completion.",
+    "unmodeledOwnerFactProvidersInRuntime": 0
+  },
+  "skipContractReview": [
+    "PrologueSequence reader owns reveal/advance; root pointer returns before ordinary life binding while owned sequence is active.",
+    "C19 reflection and World selectable phases call PauseAtChoice, stopping skip before selection.",
+    "Callback exact advanced-line prefix, final-only consume and paid owner constrain skip to completing the same saved occurrence without extra rewards.",
+    "Memory capture at last line and per-source claim/card uniqueness avoids duplicate rewards; its restored scene/result must remain exclusive of callback and World."
+  ],
+  "reviewedFileHashes": {
+    "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.FullGamePresentation.cs": "8eb9a3007dd5978afb34ed3ceb667a58d2c8c6568206518a6e0c926c5eae6c91",
+    "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.WorldPresentation.cs": "2018caea146549a753c57377b67d72c2d8398e2519d2069c1b67c87c70a2c8ab",
+    "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.MemoryPresentation.cs": "377a16e8874c69c6017e186ca503e48dc0b3f5b513061f321fdc0dc94e3cb816",
+    "Assets/_UDT3/Scripts/Debug/HalfMonthPlanPlayTest.CallbackPresentation.cs": "f7f6ca1fc80a0726d6a937adb078b1685637a13c3ba7415becfc57c27032cbd3"
+  },
+  "finalBirthdayHandoffSourceReview": "D:\\unity\\project\\UDT3\\Review\\prepolish_completion_20261101\\birthday-final-handoff-source-review.json"
+}

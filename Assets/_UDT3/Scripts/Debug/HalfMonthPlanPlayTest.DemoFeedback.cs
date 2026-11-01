@@ -98,7 +98,7 @@ namespace UDT3.DebugTools {
    string owner=activity.OwnerNpcId.Value;
    var media=GetComponentInParent<FlowSceneController>()?.npcMedia?.Find(owner);
    if(activity.ModeId.Value=="LEARN")return media?.characterName??"";
-   if(activity.ModeId.Value!="WORK")return "";
+   if(activity.ModeId.Value!="WORK"&&!JointWorkPresentation.IsJointActivity(activity.ActivityId.Value))return "";
    switch(owner){case "NPC_CHIEF":return "마을 광장";case "NPC_COACHMAN":return "마구간";case "NPC_HERBALIST":return "약방";case "NPC_BLACKSMITH":return "대장간";case "NPC_TAILOR":return "가죽 공방";case "NPC_STOREKEEPER":return "공동창고";case "NPC_MERCHANT":return "시장";case "NPC_INNKEEPER":return "여관";case "NPC_SCRIBE":return "도서관";case "NPC_GUARD":return "경비초소";case "NPC_INSTRUCTOR":return "훈련장";case "NPC_HUNTER":return "오두막";case "NPC_MUSICIAN":return "광장 무대";default:return media?.displayName??"";}
   }
  }

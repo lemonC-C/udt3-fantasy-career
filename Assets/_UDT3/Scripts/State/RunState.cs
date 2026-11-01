@@ -8,11 +8,17 @@ namespace UDT3.State
     [Serializable]
     public class RunState
     {
-        public const int CurrentSaveVersion = 25;
+        public const int CurrentSaveVersion = 26;
         [SerializeField] private BirthdayProgressState birthdayProgress;
         public BirthdayProgressState Birthdays => birthdayProgress;
         [SerializeField] private CoreXpRewardState coreXpRewards;
         public CoreXpRewardState CoreXpRewards => coreXpRewards;
+        [SerializeField] private EndingProgressState endingProgress;
+        public EndingProgressState EndingProgress => endingProgress;
+        [SerializeField] private RunCallbackProgressState callbackProgress;
+        public RunCallbackProgressState CallbackProgress => callbackProgress;
+        [SerializeField] private WorldProgressState worldProgress;
+        public WorldProgressState WorldProgress => worldProgress;
         [NonSerialized] private bool ownedFullAlphaCoreXpAuthorized;
         internal bool HasOwnedFullAlphaCoreXpAuthorization => ownedFullAlphaCoreXpAuthorized;
         internal void AuthorizeOwnedFullAlphaCoreXp() => ownedFullAlphaCoreXpAuthorized = true;
@@ -40,6 +46,7 @@ namespace UDT3.State
                 !ReferenceEquals(profile, registered) || playerState == null || halfMonthIndex != 0 ||
                 hasLifeProgress || lifeProgress != null || lifeCoreVisitActive || hasCalendarPlacements || hasCombatProgress ||
                 coreXpRewards == null || !coreXpRewards.IsFreshDisabled ||
+                callbackProgress == null || callbackProgress.HasPayload ||
                 VisitPrelude != null || (visitAbsences?.Count ?? -1) != 0 ||
                 (coreMigrationReceipts?.Count ?? -1) != 0 || !IsCleanCoreProgress(activeCoreEventState) ||
                 (jobEvidenceState?.PrimarySelections?.Count ?? -1) != 0 ||
@@ -295,8 +302,12 @@ namespace UDT3.State
         public bool TryUpgradeLegacyVersion()
         {
             int originalVersion = saveVersion;
+            if (originalVersion < 26 && endingProgress?.HasPayload == true) return false;
+            if (originalVersion < 26 && callbackProgress?.HasPayload == true) return false;
+            if (originalVersion < 26 && worldProgress?.HasPayload == true) return false;
             if (originalVersion < 25 && coreXpRewards?.HasPayload == true) return false;
             if (originalVersion < 24 && birthdayProgress?.HasPayload == true) return false;
+            if (originalVersion == 25) UDT3.Runtime.CoreXpRewardService.PreserveUnsupportedLegacyActive(this);
             if (!TryUpgradeLegacyVersionCore()) return false;
             if (originalVersion < 23)
             {
@@ -307,10 +318,17 @@ namespace UDT3.State
                 birthdayProgress = BirthdayProgressState.Create(halfMonthIndex + 1);
             if (originalVersion < 25)
                 coreXpRewards = UDT3.Runtime.CoreXpRewardService.UpgradeLegacy(this);
+            if (originalVersion < 26) endingProgress = EndingProgressState.CreateEmpty();
+            if (originalVersion < 26) callbackProgress = RunCallbackProgressState.CreateEmpty();
+            if (originalVersion < 26) worldProgress = WorldProgressState.CreateEmpty(halfMonthIndex + 1);
             return trustQuests != null && trustQuests.SchemaVersion == 2 && ValidateTrustQuestEnvelope() &&
                 ExplorationProgressState.Validate(this) && ValidateProgressionProfile() &&
                 birthdayProgress != null && birthdayProgress.Validate(this, out _) &&
-                UDT3.Runtime.CoreXpRewardService.Validate(this, out _);
+                UDT3.Runtime.CoreXpRewardService.Validate(this, out _) &&
+                UDT3.Runtime.EndingSaveEnvelope.ValidateState(this, out _) &&
+                UDT3.Runtime.CallbackService.ValidateState(this, out _) &&
+                UDT3.Runtime.FullGameMemorySupply.ValidateState(this, out _) &&
+                UDT3.Runtime.WorldEventService.Validate(this, new UDT3.Runtime.LifeCalendar(3,5,4), out _);
         }
 
         private bool TryUpgradeLegacyVersionCore()
@@ -374,6 +392,7 @@ namespace UDT3.State
             if(saveVersion==22)saveVersion=CurrentSaveVersion;
             if(saveVersion==23)saveVersion=CurrentSaveVersion;
             if(saveVersion==24)saveVersion=CurrentSaveVersion;
+            if(saveVersion==25)saveVersion=CurrentSaveVersion;
             if (saveVersion == CurrentSaveVersion)
                 return ValidateCoreHistoryEnvelope() && (VisitPrelude==null || VisitPrelude.Validate(this)) && ValidateVisitAbsences() && ValidateLifePolicyEnvelope(false) && (!hasLifeProgress ||
                     (lifeProgress.IsActivityHistoryValid() && lifeProgress.IsPreviousPlanValid())) &&
@@ -539,6 +558,9 @@ namespace UDT3.State
                 saveVersion = CurrentSaveVersion,
                 birthdayProgress = BirthdayProgressState.Create(0),
                 coreXpRewards = CoreXpRewardState.Create(),
+                endingProgress = EndingProgressState.CreateEmpty(),
+                callbackProgress = RunCallbackProgressState.CreateEmpty(),
+                worldProgress = WorldProgressState.CreateEmpty(0),
                 progressionProfileId = growthProfile.Id,
                 progressionDefinitionHash = growthProfile.DefinitionHash,
                 runId = "DEBUG_U2",

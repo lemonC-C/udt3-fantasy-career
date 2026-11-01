@@ -32,6 +32,16 @@ namespace UDT3.Runtime
             if (loaded == null || loaded.schemaVersion != 1 || loaded.interpretationVersion != InterpretationVersion ||
                 loaded.observationPolicy != "completed_activity_occurrence_repeat_allowed" || loaded.entries == null)
                 throw new InvalidOperationException("활동 성향 관찰 규칙을 확인해 주세요.");
+            // Additive full-game policy under the 2026-11-01 production delegation.
+            // One E observation for the act of cooperating, not an NPC/ability personality diagnosis.
+            // Old resource rows and all captured interpretations remain byte-for-byte unchanged.
+            var combined=new List<ActivityRule>(loaded.entries);
+            foreach(string id in JointWorkPresentation.ActivityIds)combined.Add(new ActivityRule {
+                activityId=id,modeId=JointWorkPresentation.ModeId,side="E",axis="EI",
+                text=JointWorkPresentation.TitleFor(id),description=JointWorkPresentation.ExecutionFor(id),
+                reason="서로 맡을 일을 나누고 동료와 호흡을 맞추는 활동을 E 방향의 약한 게임 태그로 관찰한다.",
+                strength="weak",source="DELEGATED_FULLGAME_JOINT_V1_20261101" });
+            loaded.entries=combined.ToArray();
             var ids = new HashSet<string>(StringComparer.Ordinal);
             foreach (var entry in loaded.entries)
                 if (entry == null || string.IsNullOrEmpty(entry.activityId) || !ids.Add(entry.activityId) ||

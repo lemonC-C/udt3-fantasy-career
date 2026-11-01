@@ -1,0 +1,87 @@
+Callback presentation integration hooks — root-owned files only
+2026-11-02. Child has NOT edited these three root-owned files.
+
+Production files already integrated by child:
+State/RunState.cs, State/MemoryState.cs partial declaration,
+Runtime/RunStateJsonSerializer.cs, all candidate Callback Runtime/State/Resource files,
+Debug/HalfMonthPlanPlayTest.CallbackPresentation.cs (new separate partial).
+
+1) Debug/HalfMonthPlanPlayTest.cs
+
+IsCoreInputLocked expression: prepend `IsCallbackPresentation ||`.
+Do not remove birthday/world/finale/restore/Core locks that root is adding.
+
+Because a callback uses that lock while retaining its own presentation, add
+`&& !IsCallbackPresentation` to the three existing presentation exemptions:
+  OnGUI: if(IsCoreInputLocked() && !IsSaveBlocked && !IsBirthdayPresentation ...)
+  DrawPresentationLayout initial guard: (IsCoreInputLocked() && !IsBirthdayPresentation ...)
+  DrawPresentationLayout post-pending-action guard: (IsCoreInputLocked() && !IsBirthdayPresentation ...)
+Root may merge this with its World/Finale presentation exemption predicate.
+
+In DrawPresentationLayout, AFTER the background is drawn and BEFORE ordinary visit
+or activity-result rendering, insert an exclusive branch (same shape as Birthday):
+
+    if (IsCallbackPresentation)
+    {
+        DrawCallbackPresentation();
+        GUI.matrix=oldMatrix;GUI.color=oldColor;GUI.enabled=oldEnabled;
+        return;
+    }
+
+This must precede `if (IsVisitPresentation || IsChiefDialogueScene)`, so the old
+last visit line/result/next button is never drawn over a callback.
+
+In BeginVisitResultPresentation(), AFTER the existing eligibility guard AND
+`if (visitResultReady) return true;`, BEFORE `visitResultReady = true;`, insert:
+
+    if (TryBeginCallbackBeforeVisitResult()) return true;
+
+This single exit boundary handles actual routine completion, reviewed book-purchase
+exit, greeting final line, and plain visit fallback. The helper never creates NPC
+attendance from a plain fallback. It records a greeting witness only after the
+actual existing greeting's final-line exit; legacy missing first-meeting evidence
+keeps the ordinary result and supplies no callback.
+
+In OnDisable add `StopCallbackPresentation();` to existing reader cleanup.
+Do not clear the serialized active callback or consume ID here.
+
+2) Debug/HalfMonthPlanPlayTest.DialoguePointer.cs
+
+Update() invokes the new callback reader BEFORE ordinary visit pointer/reveal logic.
+Place after root's birthday/world/finale exclusive ticks, before TickReturnedCorePlan:
+
+    TickCallbackPresentation();
+    if (IsCallbackPresentation) { dialoguePointerSnapshot = null; return; }
+
+No callback case belongs in AdvanceLifeReader or BindLifeReader. The independent
+PrologueScreenView owns one callback source line at a time, common typewriter,
+click-to-reveal, auto/log/skip, and stable source/owner identity. Its uGUI scene is
+hidden (presentInHost=true); DrawCallbackPresentation draws the existing visit UI.
+Its final click calls the immutable service occurrence, persists it, and either
+opens the next exact source line or reveals the existing same-background result.
+
+As a defensive additional guard, prepend `if(IsCallbackPresentation)return null;`
+in CurrentDialoguePointerSnapshot(), before the ordinary visit snapshot logic.
+
+3) UI/FlowScenePresentation.cs
+
+After the existing birthday/finale background overrides, add:
+
+    if(screen==GameFlowScreen.Life && activeLife?.IsCallbackPresentation==true)
+        backgroundSprite=activeLife.ResolveCallbackPresentationBackground(backgroundSprite);
+
+Callback's owner is still the same NPC visit. Existing NPC/BGM lookup stays unchanged;
+the resolver keeps the exact current visit backdrop while its source speaker may
+change (IDRO-CB7 includes an anonymous resident and narration).
+
+No extra fade-to-black is inserted at visit→callback or callback→result.
+Source selection is skipped entirely if no attested eligible callback exists.
+After a completed callback reload, TickCallbackPresentation detects its current
+paid-owner completion receipt and directly restores its existing result panel.
+
+Audit-only clone file to sync after production import:
+CallbackPatch/CallbackDomainAudit.cs → Assets/_UDT3/Scripts/Editor/CallbackDomainAudit.cs
+Entry: UDT3.EditorTools.CallbackDomainAudit.Execute. Child has not run Unity.
+
+Source/canon boundary remains unchanged: eight actual current-Core witnesses can
+qualify; 88 original situations remain explicitly gated pending their own evidence.

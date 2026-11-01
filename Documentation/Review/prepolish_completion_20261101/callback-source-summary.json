@@ -1,0 +1,954 @@
+[
+  {
+    "id": "IDRO-CB1",
+    "npc": "이드로",
+    "title": "이름으로 부르더군",
+    "cause": [
+      "C01 《물이 넘친 날》 완료",
+      "MEM_C01_NAME_RECOGNIZED_LOCAL",
+      "이드로가 해당 생활사건과 이름 인지 변화를 알 수 있는 상황"
+    ],
+    "guard": [
+      "C01만으로 “마을 사람들이 다 플레이어를 안다”고 확대하지 않는다.",
+      "한 명 이상이 이름과 생활사건을 연결해 기억하기 시작했다는 C01의 실제 보상만 회수한다."
+    ],
+    "otherSections": [
+      "원인",
+      "현재 장면",
+      "경계"
+    ]
+  },
+  {
+    "id": "IDRO-CB2",
+    "npc": "이드로",
+    "title": "이름 옆에 맡은 일",
+    "cause": [
+      "C02 《내 이름을 걸고》 완료",
+      "이드로가 창고 작업 결과를 실제로 전달받았거나 확인함"
+    ],
+    "guard": [
+      "C02의 실제 승인 원고대로,",
+      "플레이어는 남쪽 3구역을 자기 이름으로 맡았고,",
+      "사건 종료 시 요안나가 플레이어 이름 옆에 실제로 끝낸 일 하나를 남긴다.",
+      "이드로가 이 사실을 알았다는 별도 Knowledge가 있어야 사용한다."
+    ],
+    "otherSections": [
+      "원인",
+      "현재 장면",
+      "경계"
+    ]
+  },
+  {
+    "id": "IDRO-CB3",
+    "npc": "이드로",
+    "title": "받는 곳부터 보자",
+    "cause": [
+      "C05 《없어진 목적지》 완료",
+      "IDRO_KNOWS_C05_LOGISTICS_RESULT"
+    ],
+    "guard": [
+      "현재 정본은 C05에서 공동창고 배송 라벨의 목적지가 지워져 실제 물류 혼선이 생긴다는 것까지 보",
+      "장한다.",
+      "누가 지웠는지, 이드로가 범인을 안다는 식의 정보는 붙이지 않는다.",
+      "C05 상세 원고가 Owner LOCK된 뒤 실제 표현과 다시 대조한다."
+    ],
+    "otherSections": [
+      "원인",
+      "현재 장면",
+      "경계"
+    ]
+  },
+  {
+    "id": "IDRO-CB4",
+    "npc": "이드로",
+    "title": "끝낼 사람도 정하고",
+    "cause": [
+      "Trust Event 《남은 몫》 실제 완료"
+    ],
+    "guard": [],
+    "otherSections": [
+      "원인",
+      "현재 장면"
+    ]
+  },
+  {
+    "id": "IDRO-CB5",
+    "npc": "이드로",
+    "title": "지난번에도 먼저 정했지",
+    "cause": [
+      "Trust Event 《내가 없는 동안》 실제 완료",
+      "현재도 범위가 명확한 작은 위임"
+    ],
+    "guard": [],
+    "otherSections": [
+      "원인",
+      "현재 장면"
+    ]
+  },
+  {
+    "id": "IDRO-CB6",
+    "npc": "이드로",
+    "title": "이번에는 기다려보지",
+    "cause": [
+      "Personal 《여기 없는 사람은 누구지?》 실제 감상"
+    ],
+    "guard": [],
+    "otherSections": [
+      "원인",
+      "현재 장면"
+    ]
+  },
+  {
+    "id": "IDRO-CB7",
+    "npc": "이드로",
+    "title": "사람 이름은 그다음",
+    "cause": [
+      "C17 《누가 책임질 건데?》 완료",
+      "이드로가 현재 공동체 분위기와 사건 결과를 실제로 경험함"
+    ],
+    "guard": [
+      "C17 정본이 보장하는 것은",
+      "중요한 기록·물자가 사라지고",
+      "공동체의 첫 질문이 “어떻게 해결하지?”에서 “누가 맡았어?”로 이동한다.",
+      "는 것이다.",
+      "Callback은 그 경험 이후 이드로가 책임 추적보다 현재 문제 확인을 먼저 두는 행동만 회수한다.",
+      "C17 상세 대사가 아직 Owner LOCK 전이므로 특정 범인·분기·플레이어 행동을 추가하지 않는다."
+    ],
+    "otherSections": [
+      "원인",
+      "현재 장면",
+      "경계"
+    ]
+  },
+  {
+    "id": "IDRO-CB8",
+    "npc": "이드로",
+    "title": "그거까지 네 몫인가?",
+    "cause": [
+      "C18 《내 이름을 지키는 법》 완료",
+      "현재 플레이어가 실제로 자기 몫을 넘어 새 일을 집어 들려는 장면",
+      "이드로가 그 상황을 직접 볼 수 있음"
+    ],
+    "guard": [
+      "C18 정본은 사람들의 좋은 성향이 두려움 속에서 자기방어로 과장되고, 플레이어에게도 “내가 더",
+      "잘하면 바로잡을 수 있다”는 자기증명의 압력이 생기는 사건이다.",
+      "하지만 Callback에서는",
+      "플레이어가 왜 일을 더 잡는지 심리를 단정하지 않고,",
+      "현재 실제로 자기 몫 이상을 집어 들려는 장면이 있을 때만 사용한다.",
+      "단순히 피로가 높다는 이유만으로 “너 또 책임 다 떠안고 있지?”라고 진단하지 않는다."
+    ],
+    "otherSections": [
+      "원인",
+      "현재 장면",
+      "경계"
+    ]
+  },
+  {
+    "id": "PHOEBE-CB1",
+    "npc": "뵈뵈",
+    "title": "이번에도 먼저 봐줘",
+    "cause": [
+      "Trust Event 1 《내 눈이 닿지 않는 한쪽》 실제 완료",
+      "사용 상황",
+      "뵈뵈가 다시 여러 약초 구역을 동시에 살펴야 하는 평범한 날.",
+      "연출 | 뵈뵈가 약초밭 안쪽을 한번 보고 플레이어 쪽으로 고개를 돌린다.",
+      "뵈뵈 | 나는 안쪽부터 볼게.",
+      "뵈뵈 | 지난번처럼 저쪽 먼저 봐줄래?",
+      "뵈뵈 | 다른 게 보이면 그것만 불러줘.",
+      "EV1 실제 분기에 따른 짧은 변형 가능",
+      "말리는 잎을 봤던 경우",
+      "뵈뵈 | 붙어 있는 잎 있으면 그것부터 말해줘.",
+      "옮겨 심은 포기를 봤던 경우",
+      "뵈뵈 | 다른 것보다 처진 포기 있으면 불러주고.",
+      "씨앗을 봤던 경우",
+      "뵈뵈 | 벌어진 꼬투리 있으면 먼저 알려줘.",
+      "※ 셋을 동시에 말하지 않는다."
+    ],
+    "guard": [],
+    "otherSections": [
+      "원인"
+    ]
+  },
+  {
+    "id": "PHOEBE-CB2",
+    "npc": "뵈뵈",
+    "title": "오늘도 남겨둘 것",
+    "cause": [
+      "Trust Event 2 《비 오기 전에 남겨둘 것》 실제 완료",
+      "사용 상황",
+      "급하지 않은 약초 일이 남아 있고 안전하게 다음 날로 넘길 수 있음.",
+      "연출 | 뵈뵈가 아직 받지 않은 씨앗 줄기를 한번 본다.",
+      "뵈뵈 | 이건 내일까지 괜찮아.",
+      "연출 | 잠깐 손을 뻗었다가 그대로 거둔다.",
+      "뵈뵈 | 지난번에도 남겨뒀는데 아무 일 없었지.",
+      "뵈뵈 | 오늘은 여기까지 하자.",
+      "짧은 재회수",
+      "뵈뵈 | 얘는 오늘 몫 아니야. 내일까지 기다려도 돼."
+    ],
+    "guard": [],
+    "otherSections": [
+      "원인"
+    ]
+  },
+  {
+    "id": "PHOEBE-CB3",
+    "npc": "뵈뵈",
+    "title": "네가 느낀 것부터",
+    "cause": [
+      "Personal 《처음엔 정말 작은 차이》 실제 감상",
+      "사용 상황",
+      "플레이어가 자신의 상태가 평소와 조금 다르다고 먼저 말한 경우.",
+      "구체 질환을 자동 추정하지 않는다.",
+      "나 | 오늘은 평소하고 조금 다른 것 같아요.",
+      "뵈뵈 | 응.",
+      "연출 | 뵈뵈가 바로 약초를 집지 않고 플레이어를 본다.",
+      "뵈뵈 | 언제부터 달랐어?",
+      "뵈뵈 | 네가 느낀 것부터 말해줘."
+    ],
+    "guard": [
+      "진단명 생성 금지.",
+      "자동 처방 금지.",
+      "그때처럼 위험한 거 아니야? 라고 과거 사건과 동일시하지 않는다."
+    ],
+    "otherSections": [
+      "원인",
+      "경계"
+    ]
+  },
+  {
+    "id": "PHOEBE-CB4",
+    "npc": "뵈뵈",
+    "title": "이번엔 안 잊었지",
+    "cause": [
+      "Micro 《풀들 다음은 내 차례》 실제 감상",
+      "사용 상황",
+      "뵈뵈가 약초에 물을 주는 평범한 장면.",
+      "연출 | 뵈뵈가 화분에 물을 주기 전에 자기 컵부터 한쪽에 채워둔다.",
+      "나 | 오늘은 먼저 챙겨두셨네요.",
+      "뵈뵈 | 응.",
+      "연출 | 뵈뵈가 컵을 한번 들어 보인다.",
+      "뵈뵈 | 이번엔 안 잊었지.",
+      "연출 | 그제야 화분 쪽으로 물뿌리개를 가져간다."
+    ],
+    "guard": [],
+    "otherSections": [
+      "원인"
+    ]
+  },
+  {
+    "id": "PHOEBE-CB5",
+    "npc": "뵈뵈",
+    "title": "하루 지나서 보니까",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "PHOEBE-CB6",
+    "npc": "뵈뵈",
+    "title": "봉오리 다음",
+    "cause": [
+      "Micro 《어제는 봉오리였는데》 실제 감상",
+      "사용 상황",
+      "실제 시간이 지나 동일 식물에 씨앗이나 다음 성장 단계가 나타남.",
+      "연출 | 뵈뵈가 창가 화분 하나를 플레이어 쪽으로 살짝 돌린다.",
+      "뵈뵈 | 전에 같이 봤던 작은 꽃 기억나?",
+      "연출 | 꽃이 있던 자리에 작은 씨앗 꼬투리가 맺혀 있다.",
+      "뵈뵈 | 지금은 이렇게 됐어.",
+      "나 | 벌써요?",
+      "뵈뵈 | 꽃은 오래 안 있었는데.",
+      "뵈뵈 | 다음 건 벌써 준비하고 있었나 봐.",
+      "연출 | 두 사람은 작은 꼬투리를 잠깐 바라본다.",
+      "※ 약효나 상징적 운명을 부여하지 않는다. 단순한 생활의 시간 경과다."
+    ],
+    "guard": [],
+    "otherSections": [
+      "원인"
+    ]
+  },
+  {
+    "id": "PHOEBE-CB7",
+    "npc": "뵈뵈",
+    "title": "이제는 비워둔 자리",
+    "cause": [
+      "Micro 《화분 하나 비워둔 자리》 실제 감상",
+      "사용 상황",
+      "이후 충분한 반복 방문 이력이 있고 뵈뵈가 급한 업무 중이 아님.",
+      "연출 | 플레이어가 들어오자 늘 앉던 걸상이 이미 비어 있다.",
+      "나 | 오늘은 화분 안 옮기셔도 되네요.",
+      "뵈뵈 | 응.",
+      "연출 | 창가 쪽 화분을 한번 본다.",
+      "뵈뵈 | 자꾸 옮겼다 놨다 하느니 그냥 여기 비워두는 게 낫더라.",
+      "잠시 뒤,",
+      "뵈뵈 | 앉아. 이제 네가 어디 앉는지는 나도 아니까.",
+      "※ 전용 소유권이나 매일 방문 의무를 뜻하지 않는다."
+    ],
+    "guard": [],
+    "otherSections": [
+      "원인"
+    ]
+  },
+  {
+    "id": "PHOEBE-CB8",
+    "npc": "뵈뵈",
+    "title": "손대지 않았더니",
+    "cause": [
+      "Stage 2 《아직 손대지 않는 새순》 실제 감상",
+      "사용 상황",
+      "실제 시간이 흐른 뒤 동일 새순이 정상적으로 더 자람.",
+      "연출 | 전에 보았던 새순에 작은 잎이 몇 장 더 펼쳐져 있다.",
+      "뵈뵈 | 그때 내가 자꾸 만지려던 거 기억나?",
+      "나 | 기다려보기로 했던 거요?",
+      "뵈뵈 | 응.",
+      "연출 | 뵈뵈가 이번에도 손을 가까이 가져가지 않고 바라본다.",
+      "뵈뵈 | 안 건드렸더니 알아서 잘 컸네.",
+      "나 | 이번에도 그냥 둘까요?",
+      "뵈뵈 | 그래.",
+      "뵈뵈 | 지금은 그게 할 일이야."
+    ],
+    "guard": [],
+    "otherSections": [
+      "원인"
+    ]
+  },
+  {
+    "id": "BEN-CB1",
+    "npc": "브나야",
+    "title": "이쪽에서도 읽힌다",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "BEN-CB2",
+    "npc": "브나야",
+    "title": "걷어낸 뒤가 남는다",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "BEN-CB3",
+    "npc": "브나야",
+    "title": "두 번째 위험",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "BEN-CB4",
+    "npc": "브나야",
+    "title": "교대한 뒤의 자리",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "BEN-CB5",
+    "npc": "브나야",
+    "title": "못 본 쪽은 그대로",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "BEN-CB6",
+    "npc": "브나야",
+    "title": "표지의 위치를 함께",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "BEN-CB7",
+    "npc": "브나야",
+    "title": "순찰 뒤에 남는 냄새",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "BEN-CB8",
+    "npc": "브나야",
+    "title": "겨울 인계",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "BARUCH-CB1",
+    "npc": "바룩",
+    "title": "두 이름으로 찾는다",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "BARUCH-CB2",
+    "npc": "바룩",
+    "title": "두 날짜가 남아 있다",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "BARUCH-CB3",
+    "npc": "바룩",
+    "title": "조건까지 같이",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "BARUCH-CB4",
+    "npc": "바룩",
+    "title": "잘린 말은 채우지 않는다",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "BARUCH-CB5",
+    "npc": "바룩",
+    "title": "빈칸 옆의 표시",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "BARUCH-CB6",
+    "npc": "바룩",
+    "title": "안 적어도 남은 것",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "BARUCH-CB7",
+    "npc": "바룩",
+    "title": "그 문단 다음",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "BARUCH-CB8",
+    "npc": "바룩",
+    "title": "햇빛보다 먼저 덮기",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "JOANNA-CB1",
+    "npc": "요안나",
+    "title": "상자 자리의 이름",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "JOANNA-CB2",
+    "npc": "요안나",
+    "title": "바뀐 약속도 약속",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "JOANNA-CB3",
+    "npc": "요안나",
+    "title": "많아 보이는 날",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "JOANNA-CB4",
+    "npc": "요안나",
+    "title": "이름이 놓인 구역",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "JOANNA-CB5",
+    "npc": "요안나",
+    "title": "목적지가 빠진 뒤",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "JOANNA-CB6",
+    "npc": "요안나",
+    "title": "여기는 사람 자리",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "JOANNA-CB7",
+    "npc": "요안나",
+    "title": "상자에 붙인 마지막 표",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "JOANNA-CB8",
+    "npc": "요안나",
+    "title": "다음 사람이 꺼내는 쪽",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "LYDIA-CB1",
+    "npc": "루디아",
+    "title": "다른 모양이 쓸모였네",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "LYDIA-CB2",
+    "npc": "루디아",
+    "title": "이번에도 약속한 데부터",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "LYDIA-CB3",
+    "npc": "루디아",
+    "title": "내 예상은 옆에",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "LYDIA-CB4",
+    "npc": "루디아",
+    "title": "구경하고 간 사람",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "LYDIA-CB5",
+    "npc": "루디아",
+    "title": "물건 곁에 붙인 값",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "LYDIA-CB6",
+    "npc": "루디아",
+    "title": "목소리보다 먼저 든 손",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "LYDIA-CB7",
+    "npc": "루디아",
+    "title": "쓸 만큼 골랐던 묶음",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "LYDIA-CB8",
+    "npc": "루디아",
+    "title": "값 옆에 오는 날",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "MARTHA-CB1",
+    "npc": "마르다",
+    "title": "도착해서 고른 순서",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "MARTHA-CB2",
+    "npc": "마르다",
+    "title": "빈 의자도 제 몫을",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "MARTHA-CB3",
+    "npc": "마르다",
+    "title": "먼저 물어보는 자리",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "MARTHA-CB4",
+    "npc": "마르다",
+    "title": "첫눈 뒤의 문가",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "MARTHA-CB5",
+    "npc": "마르다",
+    "title": "작은 식탁의 간격",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "MARTHA-CB6",
+    "npc": "마르다",
+    "title": "내 컵은 이쪽",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "MARTHA-CB7",
+    "npc": "마르다",
+    "title": "따뜻할 때 마신 차",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "MARTHA-CB8",
+    "npc": "마르다",
+    "title": "이야기를 옮기지 않기",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "HURAM-CB1",
+    "npc": "후람",
+    "title": "쓰던 말도 공구였다",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "HURAM-CB2",
+    "npc": "후람",
+    "title": "받침에 남겨둔 표시",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "HURAM-CB3",
+    "npc": "후람",
+    "title": "빈 수레로만 보면",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "HURAM-CB4",
+    "npc": "후람",
+    "title": "갈린 이름 자리",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "HURAM-CB5",
+    "npc": "후람",
+    "title": "그 높이부터 다시",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "HURAM-CB6",
+    "npc": "후람",
+    "title": "귀도 쉬던 날",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "HURAM-CB7",
+    "npc": "후람",
+    "title": "수련품과 사용품",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "HURAM-CB8",
+    "npc": "후람",
+    "title": "그림자보다 작은 망치",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "TABITHA-CB1",
+    "npc": "다비다",
+    "title": "고르기 전의 표시",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "TABITHA-CB2",
+    "npc": "다비다",
+    "title": "금방 대신 가능한 날",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "TABITHA-CB3",
+    "npc": "다비다",
+    "title": "남기고 싶은 끈",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "TABITHA-CB4",
+    "npc": "다비다",
+    "title": "가위집은 닫혀 있고",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "TABITHA-CB5",
+    "npc": "다비다",
+    "title": "주머니를 꺼내는 손",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "TABITHA-CB6",
+    "npc": "다비다",
+    "title": "핀을 치운 자리",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "TABITHA-CB7",
+    "npc": "다비다",
+    "title": "잘라내지 않고 바꾼 것",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "TABITHA-CB8",
+    "npc": "다비다",
+    "title": "같이 걸었던 공방 앞",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "TITUS-CB1",
+    "npc": "디도",
+    "title": "다른 설명의 첫걸음",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "TITUS-CB2",
+    "npc": "디도",
+    "title": "연습장 밖의 조건",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "TITUS-CB3",
+    "npc": "디도",
+    "title": "같은 기준 다른 순서",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "TITUS-CB4",
+    "npc": "디도",
+    "title": "앉아 있던 연습장",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "TITUS-CB5",
+    "npc": "디도",
+    "title": "멈춘 자리를 기억한다",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "TITUS-CB6",
+    "npc": "디도",
+    "title": "놓을 곳을 먼저 본 날",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "TITUS-CB7",
+    "npc": "디도",
+    "title": "표식을 걷은 다음",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "TITUS-CB8",
+    "npc": "디도",
+    "title": "먼저 쉬는 시범",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "ETHAN-CB1",
+    "npc": "에단",
+    "title": "확신 전에도 남겼다",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "ETHAN-CB2",
+    "npc": "에단",
+    "title": "돌아와도 일이 이어진다",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "ETHAN-CB3",
+    "npc": "에단",
+    "title": "한 번만 더의 무게",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "ETHAN-CB4",
+    "npc": "에단",
+    "title": "쉼터에서 돌아온 뒤",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "ETHAN-CB5",
+    "npc": "에단",
+    "title": "손에 남은 흙",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "ETHAN-CB6",
+    "npc": "에단",
+    "title": "도구가 멈춘 자리",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "ETHAN-CB7",
+    "npc": "에단",
+    "title": "피곤한 말도 남긴다",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "ETHAN-CB8",
+    "npc": "에단",
+    "title": "확인한 경계까지만",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "RHODA-CB1",
+    "npc": "로다",
+    "title": "허락한 말의 길이",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "RHODA-CB2",
+    "npc": "로다",
+    "title": "떠날 틈이 있던 곡",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "RHODA-CB3",
+    "npc": "로다",
+    "title": "다음 절 전에",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "RHODA-CB4",
+    "npc": "로다",
+    "title": "빠진 절은 여전히",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "RHODA-CB5",
+    "npc": "로다",
+    "title": "노래 뒤의 목소리",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "RHODA-CB6",
+    "npc": "로다",
+    "title": "빗소리만 듣던 때",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "RHODA-CB7",
+    "npc": "로다",
+    "title": "박자를 빌려준 날",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  },
+  {
+    "id": "RHODA-CB8",
+    "npc": "로다",
+    "title": "우리만 생각나도",
+    "cause": [],
+    "guard": [],
+    "otherSections": []
+  }
+]

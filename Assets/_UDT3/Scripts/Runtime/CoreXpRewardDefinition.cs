@@ -20,6 +20,7 @@ namespace UDT3.Runtime
         public string ResponsibilityChoiceId { get; }
         public string JobId { get; }
         public IReadOnlyList<CoreXpRewardAmount> BaseAmounts { get; }
+        public int BaseXp { get { int total=0; foreach(var amount in BaseAmounts)total+=amount.Xp; return total; } }
         internal CoreXpRewardBranch(string responsibility, string job, List<CoreXpRewardAmount> amounts)
         { ResponsibilityChoiceId = responsibility; JobId = job; BaseAmounts = amounts.AsReadOnly(); }
     }
@@ -39,7 +40,8 @@ namespace UDT3.Runtime
         public string Depth { get; }
         public string StatIdUsed { get; }
         public int BonusXp { get; }
-        public int TotalXp => 18 + BonusXp;
+        public int BaseXp { get; }
+        public int TotalXp => BaseXp + BonusXp;
         public IReadOnlyList<CoreXpRewardAmount> BaseAmounts { get; }
         public IReadOnlyList<CoreXpRewardAmount> Amounts { get; }
 
@@ -51,7 +53,7 @@ namespace UDT3.Runtime
             ResponsibilityChoiceId = branch.ResponsibilityChoiceId; JobId = branch.JobId;
             StyleChoiceId = styleChoice; StyleAxis = axis; StyleSide = side;
             ResultNodeId = resultNode; ResultStateId = resultState; StatVariantId = statVariant;
-            Depth = depth; StatIdUsed = stat; BonusXp = bonus; BaseAmounts = branch.BaseAmounts;
+            Depth = depth; StatIdUsed = stat; BonusXp = bonus; BaseAmounts = branch.BaseAmounts; BaseXp = branch.BaseXp;
             var amounts = new List<CoreXpRewardAmount>();
             foreach (var amount in branch.BaseAmounts)
                 amounts.Add(new CoreXpRewardAmount(amount.StatId,
@@ -91,13 +93,15 @@ namespace UDT3.Runtime
     /// </summary>
     public sealed class CoreXpRewardDefinition
     {
-        public const string ResourcePath = "CoreRewards/FirstYearV1";
-        public const string PinnedDefinitionHash = "7024058ca2f83a81cf2e225f4ea22950ee09bbc54c05e72d9f44d09e463b12f5";
-        public const int CurrentVersion = 1;
-        public int Version => CurrentVersion;
-        public string DefinitionHash => PinnedDefinitionHash;
+        public const string LegacyResourcePath = "CoreRewards/FirstYearV1";
+        public const string LegacyDefinitionHash = "7024058ca2f83a81cf2e225f4ea22950ee09bbc54c05e72d9f44d09e463b12f5";
+        public const string ResourcePath = "CoreRewards/FullGameV2";
+        public const string PinnedDefinitionHash = "15b2128cb3d13c23d1bbf4d9a5870c8dba0437f7371ca19142eb4dc5dbf9039c";
+        public const int CurrentVersion = 2;
+        public int Version { get; }
+        public string DefinitionHash { get; }
         public IReadOnlyList<CoreXpRewardEvent> Events { get; }
-        private static CoreXpRewardDefinition cached;
+        private static readonly Dictionary<int,CoreXpRewardDefinition> cached = new Dictionary<int,CoreXpRewardDefinition>();
 
         private static readonly HashSet<string> KnownStats = new HashSet<string>(StringComparer.Ordinal)
         {
@@ -111,7 +115,7 @@ namespace UDT3.Runtime
             public EventDto[] events;
         }
         [Serializable] private sealed class EventDto
-        { public string eventId; public int contentVersion; public BranchDto[] branches; public RouteDto[] routes; }
+        { public string eventId; public int contentVersion, year, baseXp, basicBonusXp, deepBonusXp; public BranchDto[] branches; public RouteDto[] routes; }
         [Serializable] private sealed class BranchDto
         { public string responsibilityChoiceId, jobId; public AmountDto[] baseAmounts; }
         [Serializable] private sealed class AmountDto { public string statId; public int xp; }
@@ -122,16 +126,30 @@ namespace UDT3.Runtime
             public int bonusXp;
         }
 
-        private CoreXpRewardDefinition(List<CoreXpRewardEvent> events) { Events = events.AsReadOnly(); }
+        private CoreXpRewardDefinition(int version,string hash,List<CoreXpRewardEvent> events)
+        { Version=version;DefinitionHash=hash;Events = events.AsReadOnly(); }
 
         public static bool TryLoad(out CoreXpRewardDefinition definition, out string reason)
+            => TryLoad(CurrentVersion,PinnedDefinitionHash,out definition,out reason);
+
+        // An entry and every paid receipt keep their original definition identity.
+        // Adding a newer policy never reinterprets an older frozen route or grants again.
+        public static bool TryLoad(int version,string definitionHash,out CoreXpRewardDefinition definition,out string reason)
         {
-            definition = cached; reason = "";
-            if (definition != null) return true;
-            TextAsset asset = Resources.Load<TextAsset>(ResourcePath);
+            definition = null; reason = "";
+            string resource,expected;
+            if(version==1){resource=LegacyResourcePath;expected=LegacyDefinitionHash;}
+            else if(version==CurrentVersion){resource=ResourcePath;expected=PinnedDefinitionHash;}
+            else{reason="Core XP definition version is not supported.";return false;}
+            if(!string.Equals(definitionHash,expected,StringComparison.Ordinal))
+            {reason="Core XP stored definition identity differs from its pinned version.";return false;}
+            if(cached.TryGetValue(version,out definition))return true;
+            TextAsset asset = Resources.Load<TextAsset>(resource);
             if (asset == null) { reason = "Pinned Core XP resource is missing."; return false; }
             if (!TryParsePinned(asset.text, out definition, out reason)) return false;
-            cached = definition;
+            if(definition.Version!=version||definition.DefinitionHash!=expected)
+            {definition=null;reason="Loaded Core XP resource has another policy identity.";return false;}
+            cached.Add(version,definition);
             return true;
         }
 
@@ -143,20 +161,29 @@ namespace UDT3.Runtime
             using (var sha = SHA256.Create())
                 hash = BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(json)))
                     .Replace("-", "").ToLowerInvariant();
-            if (!string.Equals(hash, PinnedDefinitionHash, StringComparison.Ordinal))
+            int version=string.Equals(hash,LegacyDefinitionHash,StringComparison.Ordinal)?1:
+                string.Equals(hash,PinnedDefinitionHash,StringComparison.Ordinal)?CurrentVersion:0;
+            if (version==0)
             { reason = "Core XP definition digest differs from the approved frozen resource."; return false; }
             try
             {
                 var dto = JsonUtility.FromJson<CatalogDto>(json);
-                Need(dto != null && dto.schemaVersion == 1 && dto.definitionVersion == CurrentVersion &&
-                    dto.baseXp == 18 && dto.basicBonusXp == 6 && dto.deepBonusXp == 12 &&
-                    dto.events != null && dto.events.Length == 4, "Core XP header is invalid.");
+                Need(dto != null && dto.definitionVersion == version &&
+                    (version==1 ? dto.schemaVersion==1&&dto.baseXp==18&&dto.basicBonusXp==6&&dto.deepBonusXp==12 :
+                        dto.schemaVersion==2&&dto.baseXp==0&&dto.basicBonusXp==0&&dto.deepBonusXp==0) &&
+                    dto.events != null && dto.events.Length == (version==1?4:18), "Core XP header is invalid.");
                 var events = new List<CoreXpRewardEvent>();
                 var eventKeys = new HashSet<string>(StringComparer.Ordinal);
                 int branchCount = 0, routeCount = 0;
                 foreach (var ev in dto.events)
                 {
+                    int order=events.Count+1,expectedYear=(order-1)/4+1;
+                    int baseXp=version==1?dto.baseXp:ev.baseXp,basicBonus=version==1?dto.basicBonusXp:ev.basicBonusXp,
+                        deepBonus=version==1?dto.deepBonusXp:ev.deepBonusXp;
+                    int unit=6+2*(expectedYear-1);
                     Need(ev != null && Text(ev.eventId) && ev.contentVersion > 0 &&
+                        ev.eventId=="EV_CORE_C"+order.ToString("00")&&
+                        (version==1||ev.year==expectedYear)&&baseXp==unit*3&&basicBonus==unit&&deepBonus==unit*2&&
                         eventKeys.Add(ev.eventId + ":" + ev.contentVersion) && ev.branches != null &&
                         ev.branches.Length == 4 && ev.routes != null && ev.routes.Length > 0,
                         "Core XP event identity or rows are invalid.");
@@ -171,8 +198,8 @@ namespace UDT3.Runtime
                         var stats = new HashSet<string>(StringComparer.Ordinal);
                         foreach (var amount in b.baseAmounts)
                         {
-                            Need(amount != null && KnownStats.Contains(amount.statId ?? "") && amount.xp == 6 &&
-                                stats.Add(amount.statId), "Core XP base vector must contain three distinct existing stats at six XP.");
+                            Need(amount != null && KnownStats.Contains(amount.statId ?? "") && amount.xp == unit &&
+                                stats.Add(amount.statId), "Core XP base vector must contain three distinct existing stats at the authored year unit.");
                             amounts.Add(new CoreXpRewardAmount(amount.statId, amount.xp));
                         }
                         var branch = new CoreXpRewardBranch(b.responsibilityChoiceId, b.jobId, amounts);
@@ -192,7 +219,7 @@ namespace UDT3.Runtime
                         bool none = r.depth == "NONE";
                         Need(none ? r.statIdUsed == "" && r.statVariantId == "" && r.bonusXp == 0 :
                             (r.depth == "BASIC" || r.depth == "DEEP") && Text(r.statVariantId) &&
-                            KnownStats.Contains(r.statIdUsed ?? "") && r.bonusXp == (r.depth == "BASIC" ? 6 : 12),
+                            KnownStats.Contains(r.statIdUsed ?? "") && r.bonusXp == (r.depth == "BASIC" ? basicBonus : deepBonus),
                             "Core XP ending depth, used stat or single depth bonus is invalid.");
                         bool included = none;
                         foreach (var amount in branch.BaseAmounts) if (amount.StatId == r.statIdUsed) included = true;
@@ -219,8 +246,8 @@ namespace UDT3.Runtime
                     events.Add(new CoreXpRewardEvent(ev.eventId, ev.contentVersion, branches, routes));
                     branchCount += branches.Count; routeCount += routes.Count;
                 }
-                Need(branchCount == 16 && routeCount == 48, "Core XP first-year coverage is incomplete.");
-                definition = new CoreXpRewardDefinition(events);
+                Need(branchCount == (version==1?16:72) && routeCount == (version==1?48:242), "Core XP coverage is incomplete.");
+                definition = new CoreXpRewardDefinition(version,hash,events);
                 return true;
             }
             catch (Exception exception)

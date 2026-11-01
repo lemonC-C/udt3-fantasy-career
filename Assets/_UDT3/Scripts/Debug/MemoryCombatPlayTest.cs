@@ -279,7 +279,7 @@ namespace UDT3.DebugTools
             float left=28,right=size.x-28,enemySide=Mathf.Clamp(size.y*.35f,164,240);
             Rect enemy=BattleEnemyArt;
             using(Visual(EnemyAlpha)) {
-                DrawSprout(enemy,false,false);
+                DrawWorldOpposition(enemy);
                 Rect badge=BattleThreatBadge;
                 Track(badge);SceneUiDrawing.DrawTexture(badge,threatBadge);
                 Label(new Rect(enemy.xMax-44,enemy.y+24,44,36),session.EnemyThreatTotal.ToString(),new GUIStyle(section){fontSize=30,fontStyle=FontStyle.Bold,alignment=TextAnchor.MiddleCenter});
@@ -289,12 +289,13 @@ namespace UDT3.DebugTools
             PresentedPlayerStatusRect=ScreenRect(player);
             using(Visual(StatusAlpha,true)) {
                 Panel(stage);
-                Label(new Rect(stage.x+14,stage.y+10,stage.width-28,25),prototype.enemyTitle,new GUIStyle(section){fontSize=18});
+                Label(new Rect(stage.x+14,stage.y+10,stage.width-28,25),worldTeamInfo?.EnemyTeamLabel??prototype.enemyTitle,new GUIStyle(section){fontSize=18});
                 Meter(new Rect(stage.x+14,stage.y+48,stage.width-28,21),"기세",displayedVigor,Mathf.RoundToInt(displayedVigor),session.InitialVigor,gold);
                 Panel(player);
                 Label(new Rect(player.x+14,player.y+10,player.width-28,25),PlayerDisplayName,new GUIStyle(section){fontSize=18,wordWrap=false,clipping=TextClipping.Clip});
                 Meter(new Rect(player.x+14,player.y+48,player.width-28,21),"여유",displayedComposure,Mathf.RoundToInt(displayedComposure),session.InitialComposure,green);
             }
+            using(Visual(StatusAlpha,true))DrawWorldTeam();
             if(!ExplorationEncounterChoiceOpen && ActionAlpha>0) using(Visual(ActionAlpha,true)) {
                 float actionLeft=stage.xMax+24,actionWidth=Mathf.Min(statusWidth+40,enemy.x-actionLeft-16);
                 if(battleBackground!=null)Panel(new Rect(actionLeft-12,stage.y,actionWidth+24,80));
@@ -309,7 +310,7 @@ namespace UDT3.DebugTools
                 Rect action=new Rect(player.x,actionTop+stackHeight+stackGap,statusWidth,stackHeight);CombatShadow(action);
                 if(explorationPresentation && !memoryMenu)
                 {
-                    bool can=GUI.enabled;GUI.enabled=can&&CanEditReview;
+                    bool can=GUI.enabled;GUI.enabled=can&&CanEditReview&&explorationEscapeAllowed;
                     ExplorationEscapeButtonRect=ScreenRect(escape);
                     if(Button(escape,"도망치기",button))EscapeExplorationTurn();
                     GUI.enabled=can;

@@ -26,8 +26,8 @@ namespace UDT3.Runtime
         public static bool TryEnableOwnedFullAlpha(RunState run,out string reason)
         {
             reason="";
-            if(run==null||run.SaveVersion!=25||run.CoreXpRewards==null||!run.ValidateProgressionProfile()||
-                !run.ProgressionProfile.UsesCurrentCurriculum)return Fail("Owned current-profile Save25 run required.",out reason);
+            if(run==null||run.SaveVersion<25||run.SaveVersion>RunState.CurrentSaveVersion||run.CoreXpRewards==null||!run.ValidateProgressionProfile()||
+                !run.ProgressionProfile.UsesCurrentCurriculum)return Fail("Owned current-profile Core XP capable run required.",out reason);
             if(!Validate(run,out reason))return false;
             if(run.CoreXpRewards.OwnedFullAlphaEnabled)
             {run.AuthorizeOwnedFullAlphaCoreXp();return true;}
@@ -41,6 +41,31 @@ namespace UDT3.Runtime
 
         internal static CoreXpRewardState UpgradeLegacy(RunState run)
         {var state=CoreXpRewardState.Create();PreserveExistingZero(run,state);return state;}
+
+        // Called only by the genuine Save25 -> Save26 migration, before changing
+        // the top-level version. V1 did not freeze C05-C18: an already-entered
+        // unquoted event must finish at its prior zero reward, rather than
+        // acquiring V2 retrospectively. Existing positive and pending V1 rows stay.
+        internal static void PreserveUnsupportedLegacyActive(RunState run)
+        {
+            if(run==null||run.SaveVersion!=25||run.CoreXpRewards==null||!run.CoreXpRewards.OwnedFullAlphaEnabled)return;
+            if(run.EventStates?.CompletedEventIds!=null)
+                foreach(var id in run.EventStates.CompletedEventIds)
+                    if(run.CoreXpRewards.FindEntry(id.Value)==null&&run.CoreXpRewards.Find(id.Value)==null)
+                        run.CoreXpRewards.Exclude(id.Value);
+            string current=run.CurrentEventId.Value;
+            if(string.IsNullOrEmpty(current)||run.CoreXpRewards.FindEntry(current)!=null||run.CoreXpRewards.Find(current)!=null)return;
+            bool entered=run.LifeCoreVisitActive||!RunState.IsCleanCoreProgress(run.ActiveCoreEventState);
+            if(current==C01SequentialContent.EventId&&run.MemoryState?.ContainsGlobalTag(C01SequentialContent.EnteredTag)==true)entered=true;
+            if(entered)run.CoreXpRewards.Exclude(current);
+        }
+
+        private static bool LoadForEntry(RunState run,CoreXpRewardEntryState entry,out CoreXpRewardDefinition rewards,out string reason)
+        {
+            if(entry!=null)return CoreXpRewardDefinition.TryLoad(entry.DefinitionVersion,entry.DefinitionHash,out rewards,out reason);
+            return run.SaveVersion<26 ? CoreXpRewardDefinition.TryLoad(1,CoreXpRewardDefinition.LegacyDefinitionHash,out rewards,out reason) :
+                CoreXpRewardDefinition.TryLoad(out rewards,out reason);
+        }
 
         private static void PreserveExistingZero(RunState run,CoreXpRewardState state)
         {
@@ -62,7 +87,8 @@ namespace UDT3.Runtime
             if(run.SaveVersion<25)return true;
             var state=run.CoreXpRewards;
             if(!state.OwnedFullAlphaEnabled||state.IsLegacyExcluded(definition.EventId.Value))return true;
-            if(!CoreXpRewardDefinition.TryLoad(out var rewards,out reason))return false;
+            var existing=state.FindEntry(definition.EventId.Value);
+            if(!LoadForEntry(run,existing,out var rewards,out reason))return false;
             var ev=rewards.FindEvent(definition.EventId.Value,definition.ContentVersion);
             if(ev==null)return !HasEvent(rewards,definition.EventId.Value)||
                 Fail("Core XP event uses an unsupported content version.",out reason);
@@ -71,7 +97,6 @@ namespace UDT3.Runtime
             if(!rewards.TryValidateEvent(definition,out reason))return false;
             if(run.CurrentEventId.Value!=ev.EventId||run.EventStates.IsCompleted(ev.EventId)||
                 run.ActiveCoreEventState?.EventId.Value!=ev.EventId)return Fail("Fresh uncompleted Core entry required.",out reason);
-            var existing=state.FindEntry(ev.EventId);
             if(existing!=null)return existing.ContentVersion==ev.ContentVersion&&existing.SourceHalfMonth==run.HalfMonthIndex&&
                 existing.DefinitionHash==rewards.DefinitionHash||Fail("Core XP entry was already frozen differently.",out reason);
             if(!TryCaptureStats(run.PlayerState,out var stats,out _,out reason))return false;
@@ -89,13 +114,14 @@ namespace UDT3.Runtime
             if(!state.OwnedFullAlphaEnabled||state.IsLegacyExcluded(definition.EventId.Value))return true;
             var priorReceipt=state.Find(definition.EventId.Value);
             if(priorReceipt!=null){prepared.Receipt=priorReceipt;return true;}
-            if(!CoreXpRewardDefinition.TryLoad(out var rewards,out reason))return false;
+            var entry=state.FindEntry(definition.EventId.Value);
+            if(!LoadForEntry(run,entry,out var rewards,out reason))return false;
             var ev=rewards.FindEvent(definition.EventId.Value,definition.ContentVersion);
             if(ev==null)return !HasEvent(rewards,definition.EventId.Value)||
                 Fail("Core XP event uses an unsupported content version.",out reason);
             if(!run.HasOwnedFullAlphaCoreXpAuthorization)
                 return Fail("New Core XP completion requires an explicitly authorized owned FullAlpha runtime.",out reason);
-            var entry=state.FindEntry(ev.EventId);var existing=state.Find(ev.EventId);
+            var existing=state.Find(ev.EventId);
             if(existing!=null){prepared.Receipt=existing;return true;}
             if(entry==null)return Fail("Enabled Core XP completion has no frozen entry.",out reason);
             if(run.EventStates.IsCompleted(ev.EventId))return Fail("Completed eligible Core is missing its XP receipt.",out reason);
@@ -187,7 +213,7 @@ namespace UDT3.Runtime
             reason="";var state=run?.CoreXpRewards;
             if(run==null)return Fail("Core XP run missing.",out reason);
             if(run.SaveVersion<25)return state==null||!state.HasPayload||Fail("Legacy save asserts a new Core XP payload.",out reason);
-            if(run.SaveVersion!=25||state==null||state.SchemaVersion!=1||state.Entries==null||state.Receipts==null||
+            if(run.SaveVersion<25||run.SaveVersion>RunState.CurrentSaveVersion||state==null||state.SchemaVersion!=1||state.Entries==null||state.Receipts==null||
                 state.LegacyExcludedEventIds==null||!run.ValidateProgressionProfile())return Fail("Core XP ledger envelope invalid.",out reason);
             if(!state.OwnedFullAlphaEnabled&&(state.Entries.Count!=0||state.Receipts.Count!=0))
                 return Fail("Disabled Core XP ledger contains frozen awards.",out reason);
@@ -198,11 +224,13 @@ namespace UDT3.Runtime
                 if(string.IsNullOrWhiteSpace(eventId)||!excluded.Add(eventId)||
                     (!run.EventStates.IsCompleted(eventId)&&run.CurrentEventId.Value!=eventId))
                     return Fail("Legacy zero-reward exclusions are invalid.",out reason);
-            CoreXpRewardDefinition definition=null;
-            if(state.Entries.Count>0&&!CoreXpRewardDefinition.TryLoad(out definition,out reason))return false;
             var entries=new HashSet<string>(StringComparer.Ordinal);
             foreach(var entry in state.Entries)
             {
+                if(entry==null)return Fail("Null frozen Core XP entry.",out reason);
+                if(entry.DefinitionVersion>=2&&run.SaveVersion<26)
+                    return Fail("A pre-full-game save claims the newer Core XP policy.",out reason);
+                if(!CoreXpRewardDefinition.TryLoad(entry.DefinitionVersion,entry.DefinitionHash,out var definition,out reason))return false;
                 if(entry==null||!entries.Add(entry.EventId)||excluded.Contains(entry.EventId)||entry.SourceHalfMonth<0||
                     entry.SourceHalfMonth>run.HalfMonthIndex||entry.DefinitionVersion!=definition.Version||
                     entry.DefinitionHash!=definition.DefinitionHash||entry.ProfileId!=run.ProgressionProfileId||
@@ -227,8 +255,8 @@ namespace UDT3.Runtime
                 if(receipt==null||entry==null||!receipts.Add(receipt.EventId)||receipt.SourceHalfMonth<previousHalf||
                     receipt.SourceHalfMonth!=entry.SourceHalfMonth||receipt.ContentVersion!=entry.ContentVersion||
                     receipt.DefinitionVersion!=entry.DefinitionVersion||receipt.DefinitionHash!=entry.DefinitionHash||
-                    receipt.ProfileId!=entry.ProfileId||receipt.ProfileHash!=entry.ProfileHash||receipt.BaseXp!=18||
-                    receipt.TotalXp!=18+receipt.BonusXp||!ValidStats(receipt.StatChanges,run.ProgressionProfile,false)||
+                    receipt.ProfileId!=entry.ProfileId||receipt.ProfileHash!=entry.ProfileHash||
+                    !ValidStats(receipt.StatChanges,run.ProgressionProfile,false)||
                     !SameBefore(entry.EntryStats,receipt.StatChanges)||!run.EventStates.IsCompleted(receipt.EventId))
                     return Fail("Core XP receipt identity or arithmetic invalid.",out reason);
                 previousHalf=receipt.SourceHalfMonth;
@@ -236,7 +264,8 @@ namespace UDT3.Runtime
                 CoreXpFrozenRouteState route=null;
                 foreach(var candidate in entry.Routes)
                     if(candidate.ResultStateId==receipt.ResultStateId&&candidate.StyleChoiceId==receipt.StyleChoiceId)route=candidate;
-                if(route==null||!ReceiptMatchesRoute(receipt,route)||!route.Matches(memory)||
+                if(route==null||receipt.BaseXp!=route.BaseXp||receipt.TotalXp!=route.BaseXp+route.BonusXp||
+                    !ReceiptMatchesRoute(receipt,route)||!route.Matches(memory)||
                     memory.CompletedAtHalfMonthIndex!=receipt.SourceHalfMonth)return Fail("Core XP result lacks actual completion evidence.",out reason);
                 int total=0;
                 foreach(var stat in receipt.StatChanges)

@@ -1,0 +1,254 @@
+{
+  "status": "PASS_STATIC_RENDER_REVIEW_WITH_POLISH_NOTES",
+  "run": "r14",
+  "sourceDirectory": "D:\\unity\\project\\UDT3\\Review\\prepolish_completion_20261101\\native-ui-20261101-181722",
+  "reviewedUtc": "2026-11-01T18:24:34.926858+00:00",
+  "reviewMethod": "All21 PNG files from this r14 directory were actually opened using tools.view_image. full_game_inventory inspected nine non-world images; exploration_implementation inspected twelve world images. Earlier run screenshots/review verdicts were not substituted.",
+  "reviewedPngCount": 21,
+  "nonworldReviewed": 9,
+  "worldReviewed": 12,
+  "allPngNamesCoveredExactlyOnce": true,
+  "blockingVisualFindings": [],
+  "scope": "1280x720 captured static render review for blank/occluded/missing/clipped required content and obvious layout errors in these exact frames. Native API/OnGUI execution, source-fidelity checks and visual observations are separately identified. No Owner acceptance or physical pointer/keyboard input claim.",
+  "ownerPlayGate": "SKIPPED_BY_OWNER_20261101",
+  "ownerAcceptanceClaimed": false,
+  "ownerSaveAccess": false,
+  "productionCodeOrCloneChangedDuringReview": false,
+  "unityExecutedByReviewers": false,
+  "nativeExecution": {
+    "evidence": "ui-audit.json",
+    "status": "PASS",
+    "checks": 26278,
+    "cases": 16,
+    "screenshots": 21,
+    "actualBirthdayResultAckExitToC19": true,
+    "birthdayC19NativeTextVisible": true,
+    "endingResultNativeControls": true,
+    "endingResultPalePixelFraction": 0.9448243379592896
+  },
+  "endingResponsibilityTextSourceFidelity": {
+    "status": "PASS",
+    "evidence": "ending-evidence-texts.json",
+    "sha256": "fee6dd58e77a0527df3ff20f18054f888910c721440d669da6cf54511cb10e9c",
+    "events": 18,
+    "choices": 72,
+    "actualProductionPresenterInvoked": true,
+    "independentOriginalYamlMismatches": 0,
+    "newManuscriptsOrRewardsAuthored": false,
+    "visualFrameCoversActualRepresentativeCount": 2,
+    "all72ChoicesVisuallyScreenshotted": false
+  },
+  "titleMenuScope": {
+    "visibleRows": 6,
+    "individualInteractivityProvenByStaticImage": false,
+    "separateOnClickEvidence": "../title-menus-ui-audit.json",
+    "separateOnClickStatus": "PASS",
+    "separateOnClickAssertions": 3226,
+    "separateVisualEvidence": "../title-menus-visual-review.json"
+  },
+  "nonworldImages": [
+    {
+      "file": "c19-start.png",
+      "status": "PASS",
+      "observed": "C19 첫 나레이션 전문·다음 아이콘·상단 메뉴가 보인다. 검정 curtain이나 생일 결과 잔상이 없다.",
+      "sha256": "7bfa5136b6ef8a30fca7f464c2b37e0325c29e1c14c5a10d361ee9944726b0ad"
+    },
+    {
+      "file": "c19-reflection.png",
+      "status": "PASS",
+      "observed": "세 감정 선택지가 중앙에 분리되어 보이며 원문이 잘리지 않는다. 배경 흐림·dim 위 버튼과 상단 메뉴가 보인다.",
+      "sha256": "82efb1c16cbd7e75ca311648998b979cad34eaec3ce06d8de6d3dca6546d91fb"
+    },
+    {
+      "file": "c20-start.png",
+      "status": "PASS",
+      "observed": "C20 첫 나레이션과 다음 아이콘이 정상 표시되고 패널 밖으로 잘리지 않는다.",
+      "sha256": "14db15125c9d27d4930d22be730658b0e9cee1b7f4d9945973b101d19d792acc"
+    },
+    {
+      "file": "final-birthday-results.png",
+      "status": "PASS",
+      "observed": "2월28일 5회차 생일 결과: 전용 선물 이미지·피로0→0·후람100→100 및 마르다41→51·계속하기가 보인다. 고정 친구 친밀도는 별도로 나오지 않는다.",
+      "sha256": "e77a81e6e4f83a54b6bbcfbf7d4420586ac72219bdaf604d298b3fa5840d9c01"
+    },
+    {
+      "file": "final-birthday-c19.png",
+      "status": "PASS",
+      "observed": "생일 결과의 실제 ACK와 exit 이후 C19 첫 나레이션이 정상 표시된다. 생일 패널은 남지 않는다.",
+      "sha256": "4946ecd699b8b85e44430d61b8f4e0e13f21ffa7138140f8905d380ee45d4a13"
+    },
+    {
+      "file": "final-result.png",
+      "status": "PASS",
+      "observed": "제목·ESFP/연금술사·서로 다른 사건명 《꺼진 이름》/《빠진 노래》와 실제 책임 원문 두 줄·끝문구·타이틀 복귀 버튼이 모두 보인다. 일반 연금술사 fallback 중복이 사라졌고 현재 두 근거는 줄바꿈 후에도 잘리지 않는다.",
+      "sha256": "1d7b9c649fdaf8c38e968b24e2163a230036364548de504c1156e5ef9d93cd27"
+    },
+    {
+      "file": "final-title-return.png",
+      "status": "PASS_VISIBLE_SIX_MENU_ROWS",
+      "observed": "로고와 새게임·이어하기·뮤직룸·갤러리·옵션·그만하기 여섯 메뉴가 보인다. 정지 이미지 자체는 개별 onClick 동작의 증거가 아니며 활성/작동은 별도 Title 메뉴 API 감사로 구분한다.",
+      "sha256": "fda17750e17f559fd843ebec585f0701ea0d1efaf8c42959bea6db2e2bfb94e9"
+    },
+    {
+      "file": "joint-hub.png",
+      "status": "PASS",
+      "observed": "의뢰·공동작업 카드 및 뒤로가기 버튼이 읽히고 겹치지 않는다.",
+      "sha256": "73b7bd48a0b9703a8b13dcbaa9fe747e8d7e90a02d0cd070ccb555113ce58e29"
+    },
+    {
+      "file": "joint-cards.png",
+      "status": "PASS_EXPECTED_LOCKED",
+      "observed": "세 공동작업 카드·신뢰별1 요구·잠금·기력30·XP/돈/피로·뒤로가기가 보인다. 신뢰0의 새 fixture이므로 카드 비활성/흐림은 의도된 상태이며 해금 후 색상 검증으로 확대하지 않는다.",
+      "sha256": "c8dc8280eb45b235f006749f4dc7112568dbd8b45b0c214bc22d5f1d994965aa"
+    }
+  ],
+  "worldImages": [
+    {
+      "file": "return-dialogue.png",
+      "sha256": "f414ea482c9e78733f7be2711011ed5e658bc3247cad1909e19eae24e86633f5",
+      "screen": "귀환 대화",
+      "actuallyOpenedWithViewImageThisRun": true,
+      "blackOrBlankFullScreen": false,
+      "visibleTextOrButtonClippingFound": false,
+      "blockingOverlayFound": false,
+      "notes": "마을 입구 길·물 배경과 중앙 나레이션 전 문장, 파란 다음 아이콘 및 상단 메뉴가 보인다. 패널 바깥으로 빠진 글자는 보이지 않는다."
+    },
+    {
+      "file": "return-result.png",
+      "sha256": "de16e12c87d7a3edc5c84f1422216c1c3bb97e475b1afbf0975050d175ee1a47",
+      "screen": "귀환 결과",
+      "actuallyOpenedWithViewImageThisRun": true,
+      "blackOrBlankFullScreen": false,
+      "visibleTextOrButtonClippingFound": false,
+      "blockingOverlayFound": false,
+      "notes": "다시 쓰는 길 표지 제목, 변화 공유 문구, 새 기억카드 획득 안내와 계속하기 버튼이 보인다. 패널의 여백이 크지만 필수 텍스트와 버튼은 비어 있지 않다."
+    },
+    {
+      "file": "festival-dialogue.png",
+      "sha256": "74cc52bc32a07501c591c3730d022b6f2d088a97ffba134f6f04cb4b956a7c54",
+      "screen": "축제 대화",
+      "actuallyOpenedWithViewImageThisRun": true,
+      "blackOrBlankFullScreen": false,
+      "visibleTextOrButtonClippingFound": false,
+      "blockingOverlayFound": false,
+      "notes": "새봄 깃발·마을 축제 배경, 장작더미/낚시대/무대를 설명하는 중앙 나레이션과 다음 아이콘이 보인다."
+    },
+    {
+      "file": "festival-selection.png",
+      "sha256": "3eb9b69ac9f8c6759c36388dbed10ac1081d8abf3cc97408d6a7eea86b14fdb6",
+      "screen": "축제 선택",
+      "actuallyOpenedWithViewImageThisRun": true,
+      "blackOrBlankFullScreen": false,
+      "visibleTextOrButtonClippingFound": false,
+      "blockingOverlayFound": false,
+      "notes": "후람의 장작패기, 에단의 낚시, 로다의 음악회, 무예 대회 네 선택 버튼이 중앙 정렬로 보이고 글자 겹침이나 절단이 보이지 않는다."
+    },
+    {
+      "file": "festival-playback.png",
+      "sha256": "f52740395fbe1f183db30de6fcec646c10557f66398d2acb4947155d73ed9106",
+      "screen": "축제 진행",
+      "actuallyOpenedWithViewImageThisRun": true,
+      "blackOrBlankFullScreen": false,
+      "visibleTextOrButtonClippingFound": false,
+      "blockingOverlayFound": false,
+      "notes": "후람의 장작패기 10/32 진행과 여섯 참가자의 장작/시도 수가 읽힌다. 진행 중 캡처의 정지 화면이므로 다음 버튼 부재를 누락으로 판단하지 않는다."
+    },
+    {
+      "file": "team-selection.png",
+      "sha256": "50dfe16a817c137dc003742b5afacbbe328185cbeba6f01fa91763b30ddc1a37",
+      "screen": "팀 선택",
+      "actuallyOpenedWithViewImageThisRun": true,
+      "blackOrBlankFullScreen": false,
+      "visibleTextOrButtonClippingFound": false,
+      "blockingOverlayFound": false,
+      "notes": "세 동료 카드와 역할 설명, 우리야/드보라 체크가 보인다. 드보라 행은 파란 배경에 흰 글씨로 노출되어 색 대비가 유지된다. 하단 함께한다 버튼도 표시된다."
+    },
+    {
+      "file": "team-battle.png",
+      "sha256": "7c58dd74ec8c08c5d1abe80b7e2a73cd3ea724c2b991b4d318a6e866a800a72f",
+      "screen": "팀 전투",
+      "actuallyOpenedWithViewImageThisRun": true,
+      "blackOrBlankFullScreen": false,
+      "visibleTextOrButtonClippingFound": false,
+      "blockingOverlayFound": false,
+      "notes": "적 3명, 기세44/44, 행동 설명, 동료 나/우리야, 실행8/통찰5/연결5/기억카드, 도망치기/결정, 여유59/59가 보인다. 분리된 결정 라벨은 보이지 않는다."
+    },
+    {
+      "file": "team-battle-receipt.png",
+      "sha256": "5d1fcb33b223f903b73a3fdff88dfe53fe11b95e273f27f5bce197fd99654e61",
+      "screen": "팀 전투 턴 반영",
+      "actuallyOpenedWithViewImageThisRun": true,
+      "blackOrBlankFullScreen": false,
+      "visibleTextOrButtonClippingFound": false,
+      "blockingOverlayFound": false,
+      "notes": "기세42/44와 기록1/W 판정이 보이며 상태·능력 박스와 두 버튼이 화면 안에 정렬되어 있다."
+    },
+    {
+      "file": "team-escaped.png",
+      "sha256": "a1abcaf6a9dbe9c7eeb7cdc6c9cda61c198ccf398dc32caa29aebe7c8d484b3f",
+      "screen": "팀 후퇴",
+      "actuallyOpenedWithViewImageThisRun": true,
+      "blackOrBlankFullScreen": false,
+      "visibleTextOrButtonClippingFound": false,
+      "blockingOverlayFound": false,
+      "notes": "후퇴 제목, 여유59/상대기세44, 진행0턴 및 사용기억0장/2장, 계속하기 버튼이 모두 보인다."
+    },
+    {
+      "file": "team-escaped-result.png",
+      "sha256": "baede011c41d2bff3258d4ca098c10311558803eb8fcfe8e5de626cd2c4e8c2c",
+      "screen": "팀 사건 결과",
+      "actuallyOpenedWithViewImageThisRun": true,
+      "blackOrBlankFullScreen": false,
+      "visibleTextOrButtonClippingFound": false,
+      "blockingOverlayFound": false,
+      "notes": "무너진 징검다리 제목, 안전하게 물러났다는 문구, 경험기록 안내와 결과확인 버튼이 보인다."
+    },
+    {
+      "file": "martial-battle.png",
+      "sha256": "9269d2dbee470d753313ef1df7222d2d0d80dec8ad5dda7e0f258929ad9cebb5",
+      "screen": "무예 전투",
+      "actuallyOpenedWithViewImageThisRun": true,
+      "blackOrBlankFullScreen": false,
+      "visibleTextOrButtonClippingFound": false,
+      "blockingOverlayFound": false,
+      "notes": "우리야 이름과 기세13/13·호흡흔들기 설명·결정/도망 버튼·여유50/50가 보인다. 상대 아트는 기존 잎사귀 적 이미지다."
+    },
+    {
+      "file": "martial-battle-receipt.png",
+      "sha256": "77f72dedc677c53d17208cc568b5b0adfca2082ddc1791adb150ef5475b9c2d5",
+      "screen": "무예 턴 반영",
+      "actuallyOpenedWithViewImageThisRun": true,
+      "blackOrBlankFullScreen": false,
+      "visibleTextOrButtonClippingFound": false,
+      "blockingOverlayFound": false,
+      "notes": "우리야 기세9/13·기록1·W 판정·낮게파고들기 설명이 보이며 텍스트나 버튼이 가려지지 않는다. 잎사귀 임시 아트가 계속 사용된다."
+    }
+  ],
+  "worldReviewerEvidence": {
+    "file": "world-visual-review.json",
+    "sha256": "d3c67b09161b799b4b2b4023b1d3b7d38491f28c87459ab1c1f2d26d65b19666",
+    "method": "이 r14 폴더의 각 PNG 12장을 functions의 tools.view_image로 실제 새로 열어 육안 확인했다. r13 이미지나 판정 JSON을 읽어 복사하지 않았다."
+  },
+  "polishNotes": [
+    {
+      "severity": "POLISH_NOTE",
+      "finding": "귀환/축제/팀 선택·사건 결과의 큰 패널은 여백이 넓다. 문구·선택·완료 버튼은 보이므로 빈 필수 화면이나 차단으로 판정하지 않는다."
+    },
+    {
+      "severity": "ART_PLACEHOLDER_NOTE",
+      "files": [
+        "martial-battle.png",
+        "martial-battle-receipt.png"
+      ],
+      "finding": "무예 상대 이름은 우리야인데 기존 잎사귀 적 이미지가 표시된다. 임시 아트/최종 NPC 표현은 별도 폴리싱 항목이며 완성 아트로 승인한 것이 아니다."
+    }
+  ],
+  "limitations": [
+    "Each case binds an independent owned fixture. Consecutive images do not prove one uninterrupted route or companion-selection continuity.",
+    "C19/C20 captures show entrance and reflection frames, not every authored paragraph. Complete narrative ordering/restore has separate domain evidence.",
+    "The actual final-birthday preC19 source already drained vested NPC memory claims. Observed native memory lines/results are0/0 here; the separate memory-native audit covers those views.",
+    "PNG inspection cannot establish audio, entire transition timing, every hover/disabled/unlocked state, every resolution or physical device input.",
+    "World opponent placeholder art and large panel whitespace remain polishing notes; this is not final art approval.",
+    "Windows v5 build/smoke is owned by root and is outside this image-review PASS."
+  ]
+}

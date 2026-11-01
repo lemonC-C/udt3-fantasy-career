@@ -17,7 +17,7 @@ private CanvasGroup menuGroup,continueGroup,titleGroup;
         private FlowSceneController flow; private FlowSession session; private static string SavePath => FlowSceneController.SavePath;
         public void Initialize(FlowSceneController owner)
         {
-            flow=owner; session=FlowSession.Get();PrepareMenuTransitionUi();InitializeQuitButton();InitializeMusicRoomButton();waitingForEntrance=!owner.SeamlessEntry && flow.GetComponentInChildren<TitleTextEntrance>(true)!=null;menuGroup.alpha=waitingForEntrance ? 0 : 1;menuGroup.interactable=menuGroup.blocksRaycasts=!waitingForEntrance;continueGroup.alpha=0; continueButton.interactable=continuePanel!=null||File.Exists(SavePath);
+            flow=owner; session=FlowSession.Get();PrepareMenuTransitionUi();InitializeQuitButton();InitializeMusicRoomButton();InitializeExtraButtons();waitingForEntrance=!owner.SeamlessEntry && flow.GetComponentInChildren<TitleTextEntrance>(true)!=null;menuGroup.alpha=waitingForEntrance ? 0 : 1;menuGroup.interactable=menuGroup.blocksRaycasts=!waitingForEntrance;continueGroup.alpha=0; continueButton.interactable=continuePanel!=null||File.Exists(SavePath);
             if(continuePanel!=null)continuePanel.SetActive(false);if(titlePanel!=null)titlePanel.SetActive(true);feedback.text=session.feedback;session.feedback="";if(owner.SeamlessEntry)flow.GetComponentInChildren<TitleTextEntrance>(true)?.ShowImmediately();
             if(owner.TransitionPlan!=null&&flow.GetComponentInChildren<TitleTextEntrance>(true)?.controlledByTransitionPlan==true){
                 waitingForEntrance=true;menuGroup.alpha=0;menuGroup.interactable=menuGroup.blocksRaycasts=false;StartCoroutine(WaitForEntrance());
@@ -63,7 +63,7 @@ private CanvasGroup menuGroup,continueGroup,titleGroup;
             }else{titleGroup.alpha=showContinue?0:1;titleGroup.interactable=titleGroup.blocksRaycasts=!showContinue;continuePanel.SetActive(showContinue);continueGroup.alpha=showContinue?1:0;continueGroup.interactable=continueGroup.blocksRaycasts=showContinue;}
             switchingMenu=false;
         }
-        public bool IsMenuTransitioning=>switchingMenu || waitingForEntrance || (flow!=null && flow.IsUiTransitioning);
+        public bool IsMenuTransitioning=>switchingMenu || waitingForEntrance || IsExtraMenuOpen || (flow!=null && flow.IsUiTransitioning);
         public IEnumerator RevealInitialMenu(float delay,float seconds){if(delay>0)yield return new WaitForSecondsRealtime(delay);float started=Time.unscaledTime;menuGroup.interactable=menuGroup.blocksRaycasts=false;while(Time.unscaledTime-started<seconds){menuGroup.alpha=Mathf.Clamp01((Time.unscaledTime-started)/Mathf.Max(.01f,seconds));yield return null;}menuGroup.alpha=1;menuGroup.interactable=menuGroup.blocksRaycasts=true;waitingForEntrance=false;}
         public void BackFromContinue()
         {

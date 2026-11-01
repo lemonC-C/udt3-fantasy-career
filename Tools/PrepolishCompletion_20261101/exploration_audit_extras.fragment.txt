@@ -1,0 +1,263 @@
+        [Serializable] public sealed class ControlCase
+        { public string name, detail; public int checks, beforeVersion, afterVersion, xpBefore, xpAfter; public bool passed, playerUnchanged, roundTrip, lifeRestored; }
+        [Serializable] public sealed class BoundaryCase
+        { public int executionSum, totalHours, capacity, maximumXp, movesChecked; }
+        static void BoundaryArithmetic()
+        {
+            int before=report.checks;
+            foreach(int sum in Enumerable.Range(30,271))foreach(int hours in new[]{72,96})
+            {
+                int expectedCapacity=(int)((long)hours*(510+3*sum)/240);
+                Need(ExplorationXpPolicy.TryCalculateCapacity(sum/3.0,hours,out int capacity)&&capacity==expectedCapacity,"Production capacity arithmetic");
+                int last=-1;
+                for(int moved=0;moved<=capacity;moved++)
+                {
+                    Need(ExplorationXpPolicy.TryCalculateManual(sum/3.0,hours,moved,out int xp),"Production helper rejects legal contribution");
+                    Need(xp==Math.Min(24,(int)(24L*moved/capacity))&&xp>=last&&xp>=0&&xp<=24,"Production XP monotonic/conservation");
+                    last=xp;
+                }
+                Need(last==24,"Whole-step capacity must reach24");
+                report.boundaries.Add(new BoundaryCase{executionSum=sum,totalHours=hours,capacity=capacity,maximumXp=last,movesChecked=capacity+1});
+            }
+            foreach(double invalid in new[]{double.NaN,double.NegativeInfinity,double.PositiveInfinity,9.9,100.1,10.1})
+                Need(!ExplorationXpPolicy.TryCalculateCapacity(invalid,72,out _),"Invalid frozen execution accepted");
+            Need(!ExplorationXpPolicy.TryCalculateCapacity(10,0,out _)&&!ExplorationXpPolicy.TryCalculateCapacity(10,int.MaxValue,out _),"Invalid total hours accepted");
+            Need(!ExplorationXpPolicy.TryCalculateManual(10,72,-1,out _)&&!ExplorationXpPolicy.TryCalculateManual(10,72,181,out _)&&
+                !ExplorationXpPolicy.TryCalculateManual(10,72,int.MaxValue,out _),"Invalid move count accepted");
+            using(var hash=System.Security.Cryptography.SHA256.Create())
+                Need(BitConverter.ToString(hash.ComputeHash(System.Text.Encoding.UTF8.GetBytes(ExplorationXpPolicy.Definition))).Replace("-","").ToLowerInvariant()==ExplorationXpPolicy.ManualPolicyHash,"Definition fingerprint differs");
+            report.controls.Add(new ControlCase{name="production-policy-arithmetic",checks=report.checks-before,passed=true,detail="542 frozen execution-sum/duration boundaries and190961 successful-move values; actual compiled helper called."});
+        }
+
+        static string PlayerKey(RunState run)=>JsonUtility.ToJson(run.PlayerState);
+        static string Save(RunState run)
+        {Need(RunStateJsonSerializer.TrySerialize(run,out var json),"Serialize owned applied-policy fixture");return json;}
+        static RunState Read(string json)
+        {Need(RunStateJsonSerializer.TryDeserialize(json,out var run)&&run.TryUpgradeLegacyVersion(),"Decode/upgrade applied-policy fixture");return run;}
+        static bool RestoreWithCoreBaseline(RunState run,out HalfMonthXpProgression life,out string reason)
+        {
+            life=null;
+            if(!CoreXpPlanBaseline.TryCreate(run,run.LifeProgress,run.PlayerState,out var baseline,out reason))return false;
+            return HalfMonthXpProgression.TryRestore(new LifeCalendar(3,5,4),run.PlayerState,catalog.IsKnownActivity,
+                id=>ProgressionActivityRules.ResolveGrowth(catalog.FindCard(id),run.ProgressionProfile),StatXpOverflowPolicy.Discard,
+                run.LifeProgress,definition.CreatePolicy(),id=>definition.Resolve(catalog,id),out life,out reason,
+                LifeResourceCheckpoint.AllowsCoreResourceChanges(run,run.LifeProgress),baseline);
+        }
+        static RunState Restart(RunState run,out HalfMonthXpProgression life)
+        {
+            string player=PlayerKey(run);var copy=Read(Save(run));
+            Need(player==PlayerKey(copy),"Restart changed player resources/XP");
+            Need(RestoreWithCoreBaseline(copy,out life,out var why),"Restart life: "+why);return copy;
+        }
+        static void FinishCamping(RunState run)
+        {int guard=0;while(!run.ExplorationProgress.IsFinished){Need(++guard<=16,"Camp did not finish");Need(ExplorationSlotSession.Camp(run,out _),"Actual camp");}}
+        static void Pay(RunState run,HalfMonthXpProgression life)
+        {
+            var s=run.ExplorationProgress;int xp=s.AwardedXp,slot=s.SlotIndex;
+            Need(life.Settlement.TryResolveExplorationSlot(run,out var failure),"Strict owner-bound exploration resolve: "+failure);
+            Need(life.Settlement.TryResolveExplorationSlot(run,out _),"Owner-bound resolve idempotency before payment");
+            Need(life.TryApplySlot(life.Plan,slot,out var receipt,out failure),"Applied exploration payment: "+failure);
+            Need(receipt.TotalAwardedXp==xp,"Receipt differs from source-derived XP");
+            run.SetLifeProgress(life.CaptureState(),life.HalfMonthOffset,false);
+            var outcome=run.LifeProgress.Settlement.ExplorationOutcomes.Single(x=>x.SlotIndex==slot);
+            Need(outcome.XpPolicyVersion==s.XpPolicyVersion&&outcome.AwardedXp==xp,"Cause policy/XP missing");
+            if(s.XpPolicyVersion==1)Need(outcome.SourceRunId==run.RunId&&outcome.SourceHalfMonth==s.HalfMonthOffset&&
+                outcome.SourceMovedTiles==s.MovedTiles&&outcome.SourceTotalHours==s.TotalHours&&outcome.SourceExecution==s.FrozenExecution,"Movement causes not frozen");
+            Need(ExplorationSlotSession.MarkSettled(run,out _),"Mark paid exploration settled");
+            string paid=PlayerKey(run);
+            Need(!life.TryApplySlot(life.Plan,slot,out _,out _)&&PlayerKey(run)==paid,"Duplicate payment changed player");
+            Need(!life.Settlement.TryResolveExplorationSlot(run,out _)&&PlayerKey(run)==paid,"Settled source resolved again");
+        }
+        static RunState CreatePlan(string[] activities,out HalfMonthXpProgression life)
+        {
+            var run=Fresh();life=Progression(run);
+            for(int i=0;i<4;i++)Need(life.Plan.TrySetSlot(i,activities[i],out _),"Set multi-plan activity");
+            run.SetLifeProgress(life.CaptureState(),0,false);
+            for(int i=0;i<4;i++)if(activities[i]==ExplorationSlotSession.ActivityId)
+                Need(TrustQuestService.TrySetExplorationTarget(run,i,"W1",out _),"Set multi-plan region");
+            Need(life.TryConfirmPlan(out _),"Confirm multi-plan");run.SetLifeProgress(life.CaptureState(),0,false);return run;
+        }
+        static void ReturnAfterPatrol(RunState run,int moves)
+        {
+            var s=run.ExplorationProgress;var first=new Vector2Int(s.MapState.TileX,s.MapState.TileY);var second=FindNeighbor(s.MapState,first);
+            for(int guard=0;guard<4000&&!s.IsFinished;guard++)
+            {
+                if(s.EncounterPending){Need(ExplorationSlotSession.TryEscape(run,out _,out _),"Multi-route escape");continue;}
+                if(s.InCombat)
+                {
+                    Need(ExplorationSlotSession.RestoreCombat(run,out var battle,out _),"Multi-route replay");
+                    if(battle.IsFinished)Need(ExplorationSlotSession.CompleteCombat(run,out _),"Multi-route combat end");
+                    else if(battle.AwaitingAdvance)Need(ExplorationSlotSession.AdvanceCombatTurn(run,out _),"Multi-route advance");
+                    else Need(ExplorationSlotSession.DecideCombat(run,battle.TurnIndex,battle.CurrentAction.Axis,-1,out _,out _),"Multi-route decision");
+                    continue;
+                }
+                if(s.CurrentMargin<=0){Need(ExplorationSlotSession.Camp(run,out _),"Multi-route rest");continue;}
+                if(s.MovedTiles>=moves)
+                {
+                    bool returned=false;foreach(var d in Directions)if(ManualExplorationSession.IsVillageReturnStep(run,d.x,d.y))
+                    {Need(ManualExplorationSession.ReturnThroughVillageExit(run,d.x,d.y,out _),"Multi-route village return");returned=true;break;}
+                    if(returned)continue;
+                }
+                var current=new Vector2Int(s.MapState.TileX,s.MapState.TileY);
+                var direction=s.MovedTiles>=moves?VillageExitStep(s.MapState,current):(current==first?second:first)-current;
+                Need(ManualExplorationSession.Move(run,direction.x,direction.y,out _),"Multi-route move");
+            }
+            Need(s.IsFinished,"Multi-route did not finish");
+        }
+        static void MultipleOutingsAndWages()
+        {
+            int before=report.checks;
+            var run=CreatePlan(new[]{ExplorationSlotSession.ActivityId,ExplorationSlotSession.ActivityId,Rest,Rest},out var life);
+            Need(ManualExplorationSession.Begin(run,0,72,out _),"First multi outing");ReturnAfterPatrol(run,40);Pay(run,life);
+            int oldXp=run.LifeProgress.Settlement.ExplorationOutcomes[0].AwardedXp;
+            Need(oldXp>0,"First multi outing must earn movement XP");
+            run=Restart(run,out life);Need(ManualExplorationSession.Begin(run,1,96,out _),"Second multi outing");
+            Need(run.ExplorationProgress.XpPolicyVersion==1,"Second outing policy");FinishCamping(run);Pay(run,life);
+            Need(run.LifeProgress.Settlement.ExplorationOutcomes.Count==2&&
+                run.LifeProgress.Settlement.ExplorationOutcomes[0].AwardedXp==oldXp&&
+                run.LifeProgress.Settlement.ExplorationOutcomes[1].AwardedXp==0,"Previous cause lost after Progress replacement");
+            string multiple=Save(run);File.WriteAllText(Review+"/policy1-two-outing-fixture.json",multiple);
+            Reject(ChangeOutcome(multiple,0,o=>ReplaceField(o,"sourceMovedTiles","0")),"historical policy1 cause changes derived XP");
+            run=Restart(run,out life);
+            for(int slot=2;slot<4;slot++){Need(life.TryApplySlot(life.Plan,slot,out _,out _),"Remaining rest payment");run.SetLifeProgress(life.CaptureState(),0,false);}
+            Need(life.TryStartNextPlan(life.Plan,out _),"Next half after two applied outings");
+            run.SetLifeProgress(life.CaptureState(),life.HalfMonthOffset,false);run=Restart(run,out life);
+            Need(run.HalfMonthIndex==1&&life.Settlement==null,"Next-half progression mismatch");
+
+            var wageRun=CreatePlan(new[]{ExplorationSlotSession.ActivityId,"ACT_WORK_HERBALIST_DRY_HERBS",Rest,Rest},out var wageLife);
+            int promised=wageLife.Settlement.ResourceChanges[1].GoldDelta;
+            Need(ManualExplorationSession.Begin(wageRun,0,72,out _),"Wage projection outing");FinishCamping(wageRun);Pay(wageRun,wageLife);
+            wageRun=Restart(wageRun,out wageLife);
+            Need(wageLife.Settlement.ResourceChanges[1].GoldDelta==promised,"Lower actual XP changed already promised wages");
+            Need(wageLife.TryApplySlot(wageLife.Plan,1,out var wageReceipt,out _)&&wageReceipt.ResourceChange.GoldDelta==promised,"Pay frozen wage projection");
+            wageRun.SetLifeProgress(wageLife.CaptureState(),0,false);Restart(wageRun,out _);
+            report.controls.Add(new ControlCase{name="multiple-outings-next-half-and-wage-projection",checks=report.checks-before,passed=true,roundTrip=true,lifeRestored=true,detail="Two real outings replace Progress while older policy1 cause remains checked; next half works; original24XP wage projection retained."});
+        }
+        static void AtomicityAndQuotes()
+        {
+            int before=report.checks;var run=BeginOwned(10,72,out var life);string active=JsonUtility.ToJson(run);
+            Need(!life.Settlement.TryResolveExplorationSlot(run,out _)&&JsonUtility.ToJson(run)==active,"Unfinished source mutated on rejection");
+            var other=BeginOwned(10,72,out _);FinishCamping(other);
+            Need(!life.Settlement.TryResolveExplorationSlot(other,out _)&&JsonUtility.ToJson(run)==active,"Cross-runtime owner accepted");
+            FinishCamping(run);string beforeResolve=PlayerKey(run);
+            Need(life.Settlement.TryResolveExplorationSlot(run,out _)&&PlayerKey(run)==beforeResolve,"Resolve paid XP before ApplySlot");
+            run.SetLifeProgress(life.CaptureState(),0,false);string resolved=Save(run);
+            Need(!life.Settlement.TryResolveExplorationSlot(0,24,out _)&&PlayerKey(run)==beforeResolve,"Numeric path overwrote policy1 result");
+            run=Restart(run,out life);Pay(run,life);Need(run.ExplorationProgress.AwardedXp==0,"Stationary result changed after resolved restart");Restart(run,out _);
+            foreach(int quote in new[]{0,12,24})
+            {
+                var numeric=BeginOwned(10,72,out var nl);FinishCamping(numeric);
+                bool accepted=nl.Settlement.TryResolveExplorationSlot(0,quote,out _);
+                numeric.SetLifeProgress(nl.CaptureState(),0,false);
+                string raw=JsonUtility.ToJson(numeric);string snapshot=PlayerKey(numeric);
+                if(accepted)
+                {
+                    Need(!RunStateJsonSerializer.TrySerialize(numeric,out _)&&PlayerKey(numeric)==snapshot,"Mixed policy1 progress/policy0 quote serialized");
+                    Reject(raw,"mixed policy1 source with numeric policy0 quote"+quote);
+                }
+                else Need(PlayerKey(numeric)==snapshot&&RunStateJsonSerializer.TrySerialize(numeric,out _),"Rejected numeric call damaged unresolved valid source");
+                report.settlementCrosschecks.Add(new QuoteCase{stateDerivedXp=0,quotedXp=quote,actualApiQuoteAccepted=accepted,serialized=false,
+                    scope="Old numeric compatibility API; accepted policy0 quotes cannot pass save boundaries against policy1. Runtime rejection is also safe. Native flow uses owner-bound overload."});
+            }
+            // A low-level old generic payment cannot become a valid new-policy checkpoint without resolution.
+            var generic=BeginOwned(10,72,out var gl);FinishCamping(generic);
+            string genericBefore=PlayerKey(generic);bool genericPaid=gl.TryApplySlot(gl.Plan,0,out _,out _);generic.SetLifeProgress(gl.CaptureState(),0,false);
+            if(genericPaid)
+            {
+                Need(!RunStateJsonSerializer.TrySerialize(generic,out _),"Unresolved policy1 generic payment serialized");
+                Reject(JsonUtility.ToJson(generic),"missing movement-resolution receipt");
+            }
+            else Need(PlayerKey(generic)==genericBefore&&RunStateJsonSerializer.TrySerialize(generic,out _),"Rejected unresolved payment damaged valid source");
+            report.controls.Add(new ControlCase{name="owner-resolve-idempotency-and-numeric-compatibility-boundary",checks=report.checks-before,passed=true,playerUnchanged=true,roundTrip=true,detail="Normal runtime must use owner-bound resolver before payment. Old numeric API only creates policy0 and cannot validate against policy1. Generic old API payment possible="+genericPaid+"; its missing cause is rejected at both save boundaries, not represented as an atomic normal UI transaction."});
+        }
+        static void LegacyCases()
+        {
+            foreach(string name in new[]{"active","completed"})
+            {
+                int before=report.checks;string path=Review+"/legacy25-"+name+"-exploration.json";
+                Need(File.Exists(path),"Required genuine old-source owned fixture missing: "+path);
+                string source=File.ReadAllText(path);Need(Value(source,"saveVersion")=="25","Genuine old-source fixture must be Save25");
+                Need(!Value(source,"explorationProgress").Contains("xpPolicyVersion"),"Legacy fixture unexpectedly contains new policy field");
+                Need(RunStateJsonSerializer.TryDeserialize(source,out var run)&&run.SaveVersion==25,"Raw genuine Save25 rejected");
+                string player=PlayerKey(run);int xp=run.ExplorationProgress.AwardedXp;
+                Need(run.ExplorationProgress.XpPolicyVersion==0&&run.TryUpgradeLegacyVersion()&&run.SaveVersion==26&&
+                    run.ExplorationProgress.XpPolicyVersion==0&&run.ExplorationProgress.AwardedXp==xp&&PlayerKey(run)==player,"Save25→26 changed old time contract/player");
+                Need(RestoreWithCoreBaseline(run,out var life,out var why),"Legacy exploration life restore: "+why);
+                if(name=="active")
+                {Need(xp==4&&run.ExplorationProgress.ElapsedHours==12,"Old active clock fixture changed");FinishCamping(run);Need(run.ExplorationProgress.AwardedXp==24,"Old active camping stopped using time policy");Pay(run,life);}
+                else Need(xp==24&&run.ExplorationProgress.IsSettled,"Old completed reward changed");
+                run=Restart(run,out _);
+                report.legacyCases.Add(new ControlCase{name="genuine-save25-"+name,checks=report.checks-before,beforeVersion=25,afterVersion=26,xpBefore=xp,xpAfter=run.ExplorationProgress.AwardedXp,passed=true,playerUnchanged=true,roundTrip=true,lifeRestored=true,detail="Exported by owned old-source Save25 clone; not a synthetic label downgrade and not an Owner save."});
+                string legacyProgress=Value(source,"explorationProgress");
+                string injected=AppendField(AppendField(AppendField(legacyProgress,"xpPolicyVersion","1"),"xpPolicyId","\""+ExplorationXpPolicy.ManualPolicyId+"\""),"xpPolicyHash","\""+ExplorationXpPolicy.ManualPolicyHash+"\"");
+                Reject(ReplaceField(source,"explorationProgress",injected),"new movement policy hidden in old Save25 envelope");
+            }
+            int coreBefore=report.checks;
+            string coreSource=File.ReadAllText("D:/unity/project/UDT3/Review/core_xp_apply_20261031/pending-reward-fixture.json");
+            Need(Value(coreSource,"saveVersion")=="25"&&RunStateJsonSerializer.TryDeserialize(coreSource,out var core),"Genuine positive Core Save25 fixture rejected");
+            string corePlayer=PlayerKey(core),ledger=JsonUtility.ToJson(core.CoreXpRewards);int count=core.CoreXpRewards.Receipts.Count;
+            Need(count>0&&core.CoreXpRewards.PendingPresentation?.TotalXp==24,"Positive pending C02 fixture unavailable");
+            Need(core.TryUpgradeLegacyVersion()&&core.SaveVersion==26&&PlayerKey(core)==corePlayer&&JsonUtility.ToJson(core.CoreXpRewards)==ledger,"Core migration changed positive receipt/player");
+            core=Restart(core,out _);Need(core.CoreXpRewards.Receipts.Count==count&&core.CoreXpRewards.PendingPresentation?.TotalXp==24,"Core pending presentation lost/repaid");
+            Need(CoreXpRewardService.TryAcknowledge(core,"EV_CORE_C02",out _),"Migrated pending C02 ACK rejected");
+            Need(PlayerKey(core)==corePlayer&&core.CoreXpRewards.Receipts.Count==count,"ACK repaid migrated Core");Restart(core,out _);
+            report.legacyCases.Add(new ControlCase{name="genuine-save25-positive-pending-core",checks=report.checks-coreBefore,beforeVersion=25,afterVersion=26,xpBefore=24,xpAfter=24,passed=true,playerUnchanged=true,roundTrip=true,lifeRestored=true});
+        }
+        static void CorruptionCases()
+        {
+            var run=BeginOwned(10,72,out var life);ReturnAfterPatrol(run,40);Pay(run,life);string source=Save(run);
+            File.WriteAllText(Review+"/policy1-positive-fixture.json",source);
+            string progress=Value(source,"explorationProgress");
+            foreach(string field in new[]{"xpPolicyVersion","xpPolicyId","xpPolicyHash"})
+                Reject(ReplaceField(source,"explorationProgress",RemoveField(progress,field)),"missing Progress "+field);
+            foreach(var change in new[]{new[]{"xpPolicyVersion","true"},new[]{"xpPolicyVersion","2147483648"},new[]{"xpPolicyHash","\"wrong\""},
+                new[]{"xpPolicyId","null"},new[]{"execution","10.1"},new[]{"movedTiles","2147483648"},new[]{"elapsedHours","0"}})
+                Reject(ReplaceField(source,"explorationProgress",ReplaceField(progress,change[0],change[1])),"invalid Progress "+change[0]+"="+change[1]);
+            Reject(ReplaceField(source,"explorationProgress",AppendField(progress,"xpPolicyVersion","1")),"duplicate Progress policy field");
+            foreach(string field in new[]{"xpPolicyVersion","xpPolicyId","xpPolicyHash","sourceRunId","sourceHalfMonth","sourceMovedTiles","sourceTotalHours","sourceExecution"})
+                Reject(ChangeOutcome(source,0,o=>RemoveField(o,field)),"missing Outcome "+field);
+            foreach(var change in new[]{new[]{"xpPolicyVersion","true"},new[]{"xpPolicyVersion","2147483648"},new[]{"xpPolicyHash","\"wrong\""},
+                new[]{"sourceRunId","\"different-owner\""},new[]{"sourceHalfMonth","1"},new[]{"sourceMovedTiles","0"},
+                new[]{"sourceTotalHours","96"},new[]{"sourceExecution","10.1"}})
+                Reject(ChangeOutcome(source,0,o=>ReplaceField(o,change[0],change[1])),"invalid Outcome "+change[0]);
+            Reject(ChangeOutcome(source,0,o=>AppendField(o,"sourceExecution",Value(o,"sourceExecution"))),"duplicate cause field");
+            Reject(ChangeOutcome(source,0,o=>ReplaceField(o,"confirmedInput",ReplaceField(Value(o,"confirmedInput"),"primaryXp","5"))),"policy1 original projection altered");
+            string before=PlayerKey(run);JsonUtility.FromJsonOverwrite("{\"xpPolicyHash\":\"wrong\"}",run.ExplorationProgress);
+            Need(!RunStateJsonSerializer.TrySerialize(run,out _)&&PlayerKey(run)==before,"Corrupt source serialized or changed player");
+        }
+        static void Reject(string json,string reason)
+        {
+            bool accepted=RunStateJsonSerializer.TryDeserialize(json,out var run)&&run.TryUpgradeLegacyVersion();
+            Need(!accepted,"Malformed applied-policy payload accepted: "+reason);
+            report.rejectedPayloads++;report.mutations.Add(new ControlCase{name=reason,passed=true,detail="Raw deserialize/upgrade rejected; source fixture was not mutated."});
+        }
+        static string ChangeOutcome(string json,int index,Func<string,string> change)
+        {var outcomes=ArrayItems(Value(json,"explorationOutcomes"));Need(index>=0&&index<outcomes.Count,"Outcome corruption index");outcomes[index]=change(outcomes[index]);return ReplaceField(json,"explorationOutcomes","["+string.Join(",",outcomes)+"]");}
+        static string AppendField(string json,string key,string value)=>json.Substring(0,json.LastIndexOf('}'))+",\""+key+"\":"+value+"}";
+        static List<string> ArrayItems(string json)
+        {
+            var result=new List<string>();int index=1;
+            while(index<json.Length-1)
+            {
+                while(index<json.Length&&(char.IsWhiteSpace(json[index])||json[index]==','))index++;
+                if(index>=json.Length||json[index]==']')break;
+                int start=index,depth=0;bool quoted=false,escape=false;
+                for(;index<json.Length;index++)
+                {
+                    char c=json[index];if(quoted){if(escape)escape=false;else if(c=='\\')escape=true;else if(c=='\"')quoted=false;continue;}
+                    if(c=='\"'){quoted=true;continue;}if(c=='{'||c=='[')depth++;
+                    else if(c=='}'||c==']'){depth--;if(depth==0){index++;break;}}
+                }
+                result.Add(json.Substring(start,index-start));
+            }
+            return result;
+        }
+        static string Value(string json,string key){Bounds(json,key,out _,out int valueStart,out int end);return json.Substring(valueStart,end-valueStart).Trim();}
+        static string ReplaceField(string json,string key,string value){Bounds(json,key,out _,out int start,out int end);return json.Substring(0,start)+value+json.Substring(end);}
+        static string RemoveField(string json,string key){Bounds(json,key,out int start,out _,out int end);while(end<json.Length&&char.IsWhiteSpace(json[end]))end++;if(end<json.Length&&json[end]==',')end++;else{int p=start-1;while(p>=0&&char.IsWhiteSpace(json[p]))p--;if(p>=0&&json[p]==',')start=p;}return json.Substring(0,start)+json.Substring(end);}
+        static void Bounds(string json,string key,out int start,out int valueStart,out int end)
+        {
+            string token="\""+key+"\"";start=json.IndexOf(token,StringComparison.Ordinal);if(start<0)throw new InvalidOperationException("Missing fixture field "+key);
+            valueStart=json.IndexOf(':',start)+1;while(char.IsWhiteSpace(json[valueStart]))valueStart++;end=valueStart;bool quoted=false,escape=false;int level=0;
+            for(;end<json.Length;end++){char c=json[end];if(quoted){if(escape)escape=false;else if(c=='\\')escape=true;else if(c=='\"')quoted=false;continue;}if(c=='\"'){quoted=true;continue;}if(c=='{'||c=='['){level++;continue;}if(c=='}'||c==']'){if(level==0)break;level--;if(level==0){end++;break;}continue;}if(c==','&&level==0)break;}
+        }

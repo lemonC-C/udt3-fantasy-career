@@ -15,7 +15,8 @@ namespace UDT3.UI
         public static string ResourcePathFor(string activityId)
         {
             if (string.IsNullOrWhiteSpace(activityId)) return null;
-            string key = activityId.StartsWith("ACT_EXPLORE_", StringComparison.Ordinal) ? "ART_EXPLORE_GENERIC" :
+            string key = JointWorkPresentation.IsJointActivity(activityId) ? "ART_COOPERATION_GENERIC" :
+                activityId.StartsWith("ACT_EXPLORE_", StringComparison.Ordinal) ? "ART_EXPLORE_GENERIC" :
                 activityId.StartsWith("ACT_VISIT_", StringComparison.Ordinal) ? "ART_VISIT_CONVERSATION" :
                 FriendRestPresentation.IsDirectActivity(activityId)
                     ? FriendRestPresentation.Resolve(activityId, 0, 0, 0).IllustrationKey : activityId;
