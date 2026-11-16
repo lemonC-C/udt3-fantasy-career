@@ -1,0 +1,46 @@
+새봄 대축제 선택 입력 멈춤 수정 — 2026-11-16
+
+원인
+SceneFlowCurtain.Fade의 마지막 Set(0)이 IsAnimating=true를 보고 raycastTarget=true를 남겼다.
+이후 IsAnimating만 false가 되어 투명한 전체 화면 검정막이 축제 버튼을 가로챘다.
+수정 전 native EventSystem의 최상위 raycast로 재현했으며 버튼 자체는 활성 상태였다.
+
+변경
+생산 코드 Assets/_UDT3/Scripts/UI/SceneFlowCurtain.cs 하나.
+애니메이션 소유권을 끝낸 다음 최종 opacity와 raycast 상태를 갱신한다.
+명시적인 Block(true)는 별도 필드로 보존하여 Block(false)/Cancel까지 유지한다.
+저장 스키마/원고/보상/진행 규칙/공개 데모는 변경하지 않았다.
+
+검증
+수정 전 native-ui-20261116-132556: 투명 검정막이 최상위 클릭 대상인 실패 재현.
+수정 후 native-ui-20261116-132858: native 메뉴 클릭 → 실제 OnGUI 소비 → 경기 진입 PASS.
+전체 native-ui-20261116-133417: 26 native pointer clicks, 4 contests, 16 battle decisions,
+9 curtain invariants, result ACK → half-month4 life Home PASS.
+축 선택만 공개 전투 API, 결정/결과/계속하기는 실제 EventSystem 첫 raycast 대상을 클릭했다.
+이전 범용 harness의 ui-audit.json에 남은 미실행 finale 메타데이터는 이번 검증이 아니다.
+clean completion-proof.json이 실제 검증 범위를 명시한다.
+중간 검사기의 다음 경기 렌더 전 클릭 실패는 안정된 후속 native 프레임을 기다려 수정했다.
+추가 런타임 변경 없이 최종 전체 검사를 통과했다.
+
+Windows64 빌드 오류0/경고0, runtime234파일 SHA 대조 PASS.
+Assembly-CSharp.dll SHA-256:
+  이전 45c600136944dab76b6405a47451adb51cfafbc0039b9e1e19fd0fafdea71a99
+  수정 bfa8408b627213746362da7c79b17bb6185bdc0f99f2acb36d63b3865384f789
+새 어셈블리에 RefreshInputBlock/inputBlockRequested가 존재함을 확인했다.
+새 Windows 빌드는 전체 런타임 플레이 검수를 추가로 수행했다고 주장하지 않는다.
+Owner 저장을 읽거나 수정하지 않았으며 물리 OS 마우스 검수와 구별한다.
+
+실행본
+D:/unity/project/UDT3/Builds/UDT3_FullAlpha_FestivalFix_20261116/UDT3_FullAlpha.exe
+company/product/save profile은 기존 내부 실행본과 같으며 저장 초기화/마이그레이션은 없다.
+기존 실행본은 보존했다.
+
+검증 자료
+D:/unity/project/UDT3/Review/festival_input_fix_20261116/fix-verification.json
+생성형 검사기 재생성 순서: prepare_probe.py → prepare_completion_probe.py.
+검사기는 고립된 D:/Temp/UDT3TrustQuestAudit_20261020에서만 실행한다.
+finalize_fix.py는 실행한 build/fixture 경로에 묶인 일회성 기록 도구다.
+이미 존재하는 전달 폴더를 덮어쓰지 않는다.
+
+Notion 최신 정본에 수정 기록을 상단 추가하고 26회 클릭/새 실행본/기존 기록 보존을 재조회했다.
+https://app.notion.com/p/40b5072731a7811f9e80c148fcf8473e
